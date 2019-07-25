@@ -10,6 +10,7 @@
 #include "src/api/api-inl.h"
 #include "src/ast/modules.h"
 #include "src/builtins/accessors.h"
+#include "src/heap/heap-inl.h"
 #include "src/objects/cell-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-generator-inl.h"
@@ -55,7 +56,10 @@ void Module::RecordError(Isolate* isolate) {
   DCHECK(exception().IsTheHole(isolate));
   Object the_exception = isolate->pending_exception();
   DCHECK(!the_exception.IsTheHole(isolate));
+  RecordError(the_exception);
+}
 
+void Module::RecordError(Object error) {
   if (this->IsSourceTextModule()) {
     Handle<SourceTextModule> self(SourceTextModule::cast(*this), GetIsolate());
     self->set_code(self->info());
@@ -64,7 +68,7 @@ void Module::RecordError(Isolate* isolate) {
   PrintStatusTransition(Module::kErrored);
 #endif  // DEBUG
   set_status(Module::kErrored);
-  set_exception(the_exception);
+  set_exception(error);
 }
 
 void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
@@ -226,7 +230,8 @@ bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
   }
 }
 
-MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
+MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module,
+                                     v8::Local<v8::Context> context) {
 #ifdef DEBUG
   if (FLAG_trace_module_status) {
     StdoutStream os;
@@ -244,47 +249,29 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
 #endif  // OBJECT_PRINT
   }
 #endif  // DEBUG
+  // TODO(joshualitt) the spec returns the top level capability
+  // for evaluated modules that do not have an error.
+  // I *think* it may not throw here in the event of an asynchronous
+  // exception.
   if (module->status() == kErrored) {
     isolate->Throw(module->GetException());
     return MaybeHandle<Object>();
   }
-  DCHECK_NE(module->status(), kEvaluating);
-  DCHECK_GE(module->status(), kInstantiated);
-  Zone zone(isolate->allocator(), ZONE_NAME);
 
-  ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
-  unsigned dfs_index = 0;
-  Handle<Object> result;
-  if (!Evaluate(isolate, module, &stack, &dfs_index).ToHandle(&result)) {
-    for (auto& descendant : stack) {
-      DCHECK_EQ(descendant->status(), kEvaluating);
-      descendant->RecordError(isolate);
+  if (!FLAG_top_level_await) {
+    if (module->status() >= kEvaluating) {
+      return isolate->factory()->undefined_value();
     }
-    DCHECK_EQ(module->GetException(), isolate->pending_exception());
-    return MaybeHandle<Object>();
+    DCHECK_EQ(module->status(), kInstantiated);
   }
-  DCHECK_EQ(module->status(), kEvaluated);
-  DCHECK(stack.empty());
-  return result;
-}
-
-MaybeHandle<Object> Module::Evaluate(
-    Isolate* isolate, Handle<Module> module,
-    ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
-  if (module->status() == kErrored) {
-    isolate->Throw(module->GetException());
-    return MaybeHandle<Object>();
-  }
-  if (module->status() >= kEvaluating) {
-    return isolate->factory()->undefined_value();
-  }
-  DCHECK_EQ(module->status(), kInstantiated);
   STACK_CHECK(isolate, MaybeHandle<Object>());
 
   if (module->IsSourceTextModule()) {
     return SourceTextModule::Evaluate(
-        isolate, Handle<SourceTextModule>::cast(module), stack, dfs_index);
+        isolate, Handle<SourceTextModule>::cast(module), context);
   } else {
+    DCHECK_NE(module->status(), kEvaluating);
+    DCHECK_GE(module->status(), kInstantiated);
     return SyntheticModule::Evaluate(isolate,
                                      Handle<SyntheticModule>::cast(module));
   }

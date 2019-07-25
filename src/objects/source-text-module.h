@@ -6,6 +6,7 @@
 #define V8_OBJECTS_SOURCE_TEXT_MODULE_H_
 
 #include "src/objects/module.h"
+#include "src/objects/promise.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -14,6 +15,7 @@ namespace v8 {
 namespace internal {
 
 class UnorderedModuleSet;
+class JSGeneratorObject;
 
 // The runtime representation of an ECMAScript Source Text Module Record.
 // https://tc39.github.io/ecma262/#sec-source-text-module-records
@@ -72,6 +74,11 @@ class SourceTextModule : public Module {
   static Handle<JSModuleNamespace> GetModuleNamespace(
       Isolate* isolate, Handle<SourceTextModule> module, int module_request);
 
+  // Implementation of spec concrete method Evaluate.
+  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
+      Isolate* isolate, Handle<SourceTextModule> module,
+      v8::Local<v8::Context> context);
+
   // Layout description.
   DEFINE_FIELD_OFFSET_CONSTANTS(Module::kHeaderSize,
                                 TORQUE_GENERATED_SOURCE_TEXT_MODULE_FIELDS)
@@ -79,6 +86,25 @@ class SourceTextModule : public Module {
   using BodyDescriptor =
       SubclassBodyDescriptor<Module::BodyDescriptor,
                              FixedBodyDescriptor<kCodeOffset, kSize, kSize>>;
+
+  static void FinishEvaluating(Isolate* isolate,
+                               Handle<SourceTextModule> module);
+
+  DECL_INT_ACCESSORS(flags)
+  DECL_BOOLEAN_ACCESSORS(async)
+  DECL_BOOLEAN_ACCESSORS(async_evaluating)
+  DECL_ACCESSORS(top_level_capability, Object)
+  DECL_INT_ACCESSORS(pending_async_dependencies)
+  DECL_ACCESSORS(raw_async_parent_modules, Object)
+
+  inline ArrayList async_parent_modules() const;
+
+  // TODO(joshualitt) is it better to use a typed struct over a tuple?
+  inline void append_to_async_parent_modules(
+      Isolate* isolate, Handle<Tuple2> module_and_generator);
+
+  static const int kAsyncBit = 0;
+  static const int kAsyncEvaluatingBit = 1;
 
  private:
   friend class Factory;
@@ -125,13 +151,43 @@ class SourceTextModule : public Module {
                                Handle<SourceTextModule> module, Zone* zone,
                                UnorderedModuleSet* visited);
 
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
+  // Implementation of spec abstract operation InnerModuleEvaluation.
+  // TODO(joshualitt) spec now returns an index. why not?
+  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> InnerModuleEvaluation(
       Isolate* isolate, Handle<SourceTextModule> module,
+      v8::Local<v8::Context> context,
       ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index);
 
   static V8_WARN_UNUSED_RESULT bool MaybeTransitionComponent(
       Isolate* isolate, Handle<SourceTextModule> module,
       ZoneForwardList<Handle<SourceTextModule>>* stack, Status new_status);
+
+  // Implementation of spec GetCycleRoot.
+  static V8_WARN_UNUSED_RESULT Handle<SourceTextModule> GetCycleRoot(
+      Isolate* isolate, Handle<SourceTextModule> module);
+
+  // Implementation of spec ExecuteModule.
+  static MaybeHandle<Object> ExecuteModule(
+      Isolate* isolate, Handle<SourceTextModule> module,
+      Handle<JSGeneratorObject> generator,
+      MaybeHandle<JSPromise> capability = Handle<JSPromise>());
+
+  // Implementation of spec ExecuteAsyncModule.
+  static void ExecuteAsyncModule(Isolate* isolate,
+                                 Handle<SourceTextModule> module,
+                                 Handle<JSGeneratorObject> generator,
+                                 v8::Local<v8::Context> context);
+
+  static void CallAsyncModuleFulfilled(const FunctionCallbackInfo<Value>& info);
+  static void CallAsyncModuleRejected(const FunctionCallbackInfo<Value>& info);
+
+  static void AsyncModuleExecutionFulfilled(Isolate* isolate,
+                                            Handle<SourceTextModule> module,
+                                            Handle<JSGeneratorObject> generator,
+                                            v8::Local<v8::Context> context);
+  static void AsyncModuleExecutionRejected(Isolate* isolate,
+                                           Handle<SourceTextModule> module,
+                                           Handle<Object> exception);
 
   static void Reset(Isolate* isolate, Handle<SourceTextModule> module);
 
