@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "356f04b0_f5073592",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-26T10:11:37Z",
+      "side": 1,
+      "message": "Should the flag be called trace_old_generation_allocation_origins? Alternatively we could also track and output young generation origins (with the space name prefix to distinguish them).\n\nShould this flag imply --no-inline-new?",
+      "range": {
+        "startLine": 805,
+        "startChar": 12,
+        "endLine": 805,
+        "endChar": 40
+      },
+      "revId": "1404ed320d33bb54d9bb1ba84ba422eb7ce7dc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ad8dd5_97a03827",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-26T10:11:37Z",
+      "side": 1,
+      "message": "if (V8_UNLIKELY(FLAG_trace_gc_allocations_origins)) {\n}\n\nand let\u0027s move it to the end.",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 3
+      },
+      "revId": "1404ed320d33bb54d9bb1ba84ba422eb7ce7dc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cbdfffb_dc2cc59c",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-26T10:11:37Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "1404ed320d33bb54d9bb1ba84ba422eb7ce7dc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
