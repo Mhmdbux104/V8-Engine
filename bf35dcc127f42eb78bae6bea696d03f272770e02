@@ -22,6 +22,30 @@
       "revId": "bf35dcc127f42eb78bae6bea696d03f272770e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d04a952_b9afacfd",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T13:32:56Z",
+      "side": 1,
+      "message": "It\u0027s a pity we don\u0027t have proper representation information on the JS pipeline. On the CSA pipeline, there would be a BitcastWordToTaggedSigned or something like this. But for constants, we should always be able to tell if they are Smis or not.",
+      "parentUuid": "da06a61f_dfbcd6a9",
+      "range": {
+        "startLine": 122,
+        "startChar": 32,
+        "endLine": 122,
+        "endChar": 56
+      },
+      "revId": "bf35dcc127f42eb78bae6bea696d03f272770e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
