@@ -92,11 +92,13 @@ class EffectControlLinearizer {
   Node* LowerCheckedInt32ToTaggedSigned(Node* node, Node* frame_state);
   Node* LowerCheckedInt64ToInt32(Node* node, Node* frame_state);
   Node* LowerCheckedInt64ToTaggedSigned(Node* node, Node* frame_state);
+  Node* LowerCheckedInt64Add(Node* node, Node* frame_state);
   Node* LowerCheckedUint32Bounds(Node* node, Node* frame_state);
   Node* LowerCheckedUint32ToInt32(Node* node, Node* frame_state);
   Node* LowerCheckedUint32ToTaggedSigned(Node* node, Node* frame_state);
   Node* LowerCheckedUint64Bounds(Node* node, Node* frame_state);
   Node* LowerCheckedUint64ToInt32(Node* node, Node* frame_state);
+  Node* LowerCheckedUint64ToInt64(Node* node, Node* frame_state);
   Node* LowerCheckedUint64ToTaggedSigned(Node* node, Node* frame_state);
   Node* LowerCheckedFloat64ToInt32(Node* node, Node* frame_state);
   Node* LowerCheckedFloat64ToInt64(Node* node, Node* frame_state);
@@ -107,8 +109,10 @@ class EffectControlLinearizer {
   Node* LowerCheckedTaggedToTaggedSigned(Node* node, Node* frame_state);
   Node* LowerCheckedTaggedToTaggedPointer(Node* node, Node* frame_state);
   Node* LowerBigIntAsUintN(Node* node, Node* frame_state);
+  Node* LowerChangeInt64ToBigInt(Node* node);
   Node* LowerChangeUint64ToBigInt(Node* node);
   Node* LowerTruncateBigIntToUint64(Node* node);
+  Node* LowerCheckedBigIntToInt64(Node* node, Node* frame_state);
   Node* LowerCheckedCompressedToTaggedSigned(Node* node, Node* frame_state);
   Node* LowerCheckedCompressedToTaggedPointer(Node* node, Node* frame_state);
   Node* LowerCheckedTaggedToCompressedSigned(Node* node, Node* frame_state);
@@ -240,6 +244,8 @@ class EffectControlLinearizer {
   Node* ChangeSmiToInt64(Node* value);
   Node* ObjectIsSmi(Node* value);
   Node* LoadFromSeqString(Node* receiver, Node* position, Node* is_one_byte);
+
+  Node* Change64BitRepresentationToBigInt(Node* value, bool is_signed);
 
   Node* SmiMaxValueConstant();
   Node* SmiShiftBitsConstant();
@@ -973,6 +979,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kCheckedInt64ToTaggedSigned:
       result = LowerCheckedInt64ToTaggedSigned(node, frame_state);
       break;
+    case IrOpcode::kCheckedInt64Add:
+      result = LowerCheckedInt64Add(node, frame_state);
+      break;
     case IrOpcode::kCheckedUint32Bounds:
       result = LowerCheckedUint32Bounds(node, frame_state);
       break;
@@ -987,6 +996,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kCheckedUint64ToInt32:
       result = LowerCheckedUint64ToInt32(node, frame_state);
+      break;
+    case IrOpcode::kCheckedUint64ToInt64:
+      result = LowerCheckedUint64ToInt64(node, frame_state);
       break;
     case IrOpcode::kCheckedUint64ToTaggedSigned:
       result = LowerCheckedUint64ToTaggedSigned(node, frame_state);
@@ -1022,11 +1034,17 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kBigIntAsUintN:
       result = LowerBigIntAsUintN(node, frame_state);
       break;
+    case IrOpcode::kChangeInt64ToBigInt:
+      result = LowerChangeInt64ToBigInt(node);
+      break;
     case IrOpcode::kChangeUint64ToBigInt:
       result = LowerChangeUint64ToBigInt(node);
       break;
     case IrOpcode::kTruncateBigIntToUint64:
       result = LowerTruncateBigIntToUint64(node);
+      break;
+    case IrOpcode::kCheckedBigIntToInt64:
+      result = LowerCheckedBigIntToInt64(node, frame_state);
       break;
     case IrOpcode::kCheckedCompressedToTaggedSigned:
       result = LowerCheckedCompressedToTaggedSigned(node, frame_state);
@@ -2402,6 +2420,18 @@ Node* EffectControlLinearizer::LowerCheckedInt64ToTaggedSigned(
   }
 }
 
+Node* EffectControlLinearizer::LowerCheckedInt64Add(Node* node,
+                                                    Node* frame_state) {
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Node* value = __ Int64AddWithOverflow(lhs, rhs);
+  Node* check = __ Projection(1, value);
+  __ DeoptimizeIf(DeoptimizeReason::kOverflow, VectorSlotPair{}, check,
+                  frame_state);
+  return __ Projection(0, value);
+}
+
 Node* EffectControlLinearizer::LowerCheckedUint32Bounds(Node* node,
                                                         Node* frame_state) {
   Node* index = node->InputAt(0);
@@ -2474,6 +2504,18 @@ Node* EffectControlLinearizer::LowerCheckedUint64ToInt32(Node* node,
   __ DeoptimizeIfNot(DeoptimizeReason::kLostPrecision, params.feedback(), check,
                      frame_state);
   return __ TruncateInt64ToInt32(value);
+}
+
+Node* EffectControlLinearizer::LowerCheckedUint64ToInt64(Node* node,
+                                                         Node* frame_state) {
+  Node* value = node->InputAt(0);
+  const CheckParameters& params = CheckParametersOf(node->op());
+
+  Node* check = __ Uint64LessThanOrEqual(value, __ Int64Constant(kMaxInt64));
+  __ DeoptimizeIfNot(DeoptimizeReason::kLostPrecision, params.feedback(), check,
+                     frame_state);
+
+  return value;
 }
 
 Node* EffectControlLinearizer::LowerCheckedUint64ToTaggedSigned(
@@ -2754,27 +2796,47 @@ Node* EffectControlLinearizer::LowerBigIntAsUintN(Node* node,
   }
 }
 
-Node* EffectControlLinearizer::LowerChangeUint64ToBigInt(Node* node) {
+Node* EffectControlLinearizer::Change64BitRepresentationToBigInt(
+    Node* node, bool is_signed) {
   DCHECK(machine()->Is64());
 
   Node* value = node->InputAt(0);
   Node* map = jsgraph()->HeapConstant(factory()->bigint_map());
-  // BigInts with value 0 must be of size 0 (canonical form).
   auto if_zerodigits = __ MakeLabel();
   auto if_onedigit = __ MakeLabel();
+  auto canonicalized = __ MakeLabel(MachineRepresentation::kWord32,
+                                    MachineRepresentation::kWord64);
   auto done = __ MakeLabel(MachineRepresentation::kTagged);
 
-  __ GotoIf(__ Word64Equal(value, __ IntPtrConstant(0)), &if_zerodigits);
+  // BigInts with value 0 must be of size 0 (canonical form).
+  __ GotoIf(__ Word64Equal(value, __ Int64Constant(0)), &if_zerodigits);
   __ Goto(&if_onedigit);
 
   __ Bind(&if_onedigit);
   {
+    Node* bitfield = nullptr;
+    auto bf = BigInt::LengthBits::update(0, 1);
+    if (is_signed) {
+      Node* is_positive =
+          __ Word64Equal(__ Word64And(value, __ Int64Constant(1ULL << 63)),
+                         __ Int64Constant(0));
+      __ GotoIf(is_positive, &canonicalized, __ Int32Constant(bf), value);
+
+      bf = BigInt::SignBits::update(bf, 1);
+      __ Goto(&canonicalized, __ Int32Constant(bf),
+              __ Int64Sub(__ Int64Constant(0), value));
+
+      __ Bind(&canonicalized);
+      bitfield = canonicalized.PhiAt(0);
+      value = canonicalized.PhiAt(1);
+    } else {
+      bitfield = __ Int32Constant(bf);
+    }
+
     Node* result = __ Allocate(AllocationType::kYoung,
                                __ IntPtrConstant(BigInt::SizeFor(1)));
-    const auto bitfield = BigInt::LengthBits::update(0, 1);
     __ StoreField(AccessBuilder::ForMap(), result, map);
-    __ StoreField(AccessBuilder::ForBigIntBitfield(), result,
-                  __ IntPtrConstant(bitfield));
+    __ StoreField(AccessBuilder::ForBigIntBitfield(), result, bitfield);
     // BigInts have no padding on 64 bit architectures with pointer compression.
     if (BigInt::HasOptionalPadding()) {
       __ StoreField(AccessBuilder::ForBigIntOptionalPadding(), result,
@@ -2789,10 +2851,10 @@ Node* EffectControlLinearizer::LowerChangeUint64ToBigInt(Node* node) {
   {
     Node* result = __ Allocate(AllocationType::kYoung,
                                __ IntPtrConstant(BigInt::SizeFor(0)));
-    const auto bitfield = BigInt::LengthBits::update(0, 0);
+    const auto bf = BigInt::LengthBits::update(0, 0);
     __ StoreField(AccessBuilder::ForMap(), result, map);
     __ StoreField(AccessBuilder::ForBigIntBitfield(), result,
-                  __ IntPtrConstant(bitfield));
+                  __ IntPtrConstant(bf));
     // BigInts have no padding on 64 bit architectures with pointer compression.
     if (BigInt::HasOptionalPadding()) {
       __ StoreField(AccessBuilder::ForBigIntOptionalPadding(), result,
@@ -2803,6 +2865,18 @@ Node* EffectControlLinearizer::LowerChangeUint64ToBigInt(Node* node) {
 
   __ Bind(&done);
   return done.PhiAt(0);
+}
+
+Node* EffectControlLinearizer::LowerChangeInt64ToBigInt(Node* node) {
+  DCHECK(machine()->Is64());
+
+  return Change64BitRepresentationToBigInt(node, true);
+}
+
+Node* EffectControlLinearizer::LowerChangeUint64ToBigInt(Node* node) {
+  DCHECK(machine()->Is64());
+
+  return Change64BitRepresentationToBigInt(node, false);
 }
 
 Node* EffectControlLinearizer::LowerTruncateBigIntToUint64(Node* node) {
@@ -2830,6 +2904,42 @@ Node* EffectControlLinearizer::LowerTruncateBigIntToUint64(Node* node) {
     __ Bind(&if_neg);
     __ Goto(&done, __ Int64Sub(__ Int64Constant(0), lsd));
   }
+
+  __ Bind(&done);
+  return done.PhiAt(0);
+}
+
+Node* EffectControlLinearizer::LowerCheckedBigIntToInt64(Node* node,
+                                                         Node* frame_state) {
+  DCHECK(machine()->Is64());
+
+  auto if_neg = __ MakeLabel();
+  auto done = __ MakeLabel(MachineRepresentation::kWord64);
+  const CheckParameters& params = CheckParametersOf(node->op());
+
+  Node* value = node->InputAt(0);
+  const uint64_t mask = 1ULL << 63;
+
+  Node* bitfield = __ LoadField(AccessBuilder::ForBigIntBitfield(), value);
+  __ GotoIf(__ Word32Equal(bitfield, __ Int32Constant(0)), &done,
+            __ Int64Constant(0));
+  Node* length = __ Word32Shr(
+      __ Word32And(bitfield, __ Int32Constant(BigInt::LengthBits::kMask)),
+      __ Int32Constant(BigInt::LengthBits::kShift));
+  __ DeoptimizeIfNot(DeoptimizeReason::kNotABigInt64, params.feedback(),
+                     __ Word32Equal(length, __ Int32Constant(1)), frame_state);
+
+  Node* lsd =
+      __ LoadField(AccessBuilder::ForBigIntLeastSignificantDigit64(), value);
+  __ DeoptimizeIfNot(DeoptimizeReason::kNotABigInt64, params.feedback(),
+                     __ Word64Equal(__ Word64And(lsd, __ Int64Constant(mask)),
+                                    __ Int64Constant(0)),
+                     frame_state);
+
+  Node* sign =
+      __ Word32And(bitfield, __ Int32Constant(BigInt::SignBits::kMask));
+  __ GotoIf(__ Word32Equal(sign, __ Int32Constant(0)), &done, lsd);
+  __ Goto(&done, __ Int64Sub(__ Int64Constant(0), lsd));
 
   __ Bind(&done);
   return done.PhiAt(0);

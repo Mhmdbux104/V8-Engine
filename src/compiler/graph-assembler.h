@@ -93,7 +93,8 @@ namespace compiler {
   V(Int32Mod)                                \
   V(Int32Div)                                \
   V(Uint32Mod)                               \
-  V(Uint32Div)
+  V(Uint32Div)                               \
+  V(Int64AddWithOverflow)
 
 #define JSGRAPH_SINGLETON_CONSTANT_LIST(V)        \
   V(TrueConstant)                                 \
