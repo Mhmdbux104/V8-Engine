@@ -399,8 +399,12 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
   if (m.HasValue() && m.Value()->IsJSObject()) {
     receiver = Handle<JSObject>::cast(m.Value());
   } else if (p.feedback().IsValid()) {
-    FeedbackNexus nexus(p.feedback().vector(), p.feedback().slot());
-    if (!nexus.GetConstructorFeedback().ToHandle(&receiver)) return NoChange();
+    ProcessedFeedback const* feedback =
+        broker()->GetFeedbackForInstanceOf(FeedbackSource(p.feedback()));
+    if (feedback->IsInsufficient()) return NoChange();
+    base::Optional<JSObjectRef> ref = feedback->AsInstanceOf()->hint();
+    if (!ref.has_value()) return NoChange();
+    receiver = ref->object();
   } else {
     return NoChange();
   }
@@ -1793,6 +1797,11 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
       return ReduceElementAccess(node, key, value,
                                  *processed->AsElementAccess());
     case ProcessedFeedback::kGlobalAccess:
+    case ProcessedFeedback::kCall:
+    case ProcessedFeedback::kInstanceOf:
+    case ProcessedFeedback::kBinaryOperation:
+    case ProcessedFeedback::kCompareOperation:
+    case ProcessedFeedback::kForIn:
       UNREACHABLE();
   }
 }

@@ -950,7 +950,7 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       bytecode_array_(bytecode_array),
       feedback_vector_(feedback_vector),
       type_hint_lowering_(
-          jsgraph, feedback_vector.object(),
+          broker, jsgraph, feedback_vector,
           (flags & BytecodeGraphBuilderFlag::kBailoutOnUninitialized)
               ? JSTypeHintLowering::kBailoutOnUninitialized
               : JSTypeHintLowering::kNoFlags),
@@ -1016,6 +1016,7 @@ Node* BytecodeGraphBuilder::BuildLoadNativeContextField(int index) {
 
 VectorSlotPair BytecodeGraphBuilder::CreateVectorSlotPair(int slot_id) {
   FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
+  // TODO(mvstanton): eliminate this use of a FeedbackNexus.
   FeedbackNexus nexus(feedback_vector().object(), slot);
   return VectorSlotPair(feedback_vector().object(), slot, nexus.ic_state());
 }
@@ -2640,23 +2641,25 @@ void BytecodeGraphBuilder::BuildBinaryOp(const Operator* op) {
 BinaryOperationHint BytecodeGraphBuilder::GetBinaryOperationHint(
     int operand_index) {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(operand_index);
-  FeedbackNexus nexus(feedback_vector().object(), slot);
-  return nexus.GetBinaryOperationFeedback();
+  FeedbackSource source(feedback_vector(), slot);
+  return broker()->GetFeedbackForBinaryOperation(source);
 }
 
 // Helper function to create compare operation hint from the recorded type
 // feedback.
 CompareOperationHint BytecodeGraphBuilder::GetCompareOperationHint() {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(1);
-  FeedbackNexus nexus(feedback_vector().object(), slot);
-  return nexus.GetCompareOperationFeedback();
+  FeedbackSource source(feedback_vector(), slot);
+  return broker()->GetFeedbackForCompareOperation(source);
 }
 
 // Helper function to create for-in mode from the recorded type feedback.
 ForInMode BytecodeGraphBuilder::GetForInMode(int operand_index) {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(operand_index);
-  FeedbackNexus nexus(feedback_vector().object(), slot);
-  switch (nexus.GetForInFeedback()) {
+  FeedbackSource source(feedback_vector(), slot);
+  ForInHint hint = broker()->GetFeedbackForForIn(source);
+
+  switch (hint) {
     case ForInHint::kNone:
     case ForInHint::kEnumCacheKeysAndIndices:
       return ForInMode::kUseEnumCacheKeysAndIndices;
@@ -2670,9 +2673,18 @@ ForInMode BytecodeGraphBuilder::GetForInMode(int operand_index) {
 
 CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
   if (invocation_frequency_.IsUnknown()) return CallFrequency();
-  FeedbackNexus nexus(feedback_vector().object(),
-                      FeedbackVector::ToSlot(slot_id));
-  float feedback_frequency = nexus.ComputeCallFrequency();
+  FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
+  float feedback_frequency = 0.0f;
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const* feedback = broker()->GetFeedbackForCall(source);
+  // If the feedback was insufficient, a "dummy" frequency value is
+  // permissable because any created nodes will be preceded by a soft deopt.
+  // TODO(mvstanton): a nullptr is returned in the case of megamorphic
+  // feedback. Rather, devise a feedback type for this case.
+  if (feedback != nullptr && !feedback->IsInsufficient()) {
+    feedback_frequency = feedback->AsCall()->frequency();
+  }
+
   if (feedback_frequency == 0.0f) {
     // This is to prevent multiplying zero and infinity.
     return CallFrequency(0.0f);
@@ -2682,9 +2694,17 @@ CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
 }
 
 SpeculationMode BytecodeGraphBuilder::GetSpeculationMode(int slot_id) const {
-  FeedbackNexus nexus(feedback_vector().object(),
-                      FeedbackVector::ToSlot(slot_id));
-  return nexus.GetSpeculationMode();
+  FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const* feedback = broker()->GetFeedbackForCall(source);
+  // If the feedback was insufficient, a "dummy" frequency value is
+  // permissable because any created nodes will be preceded by a soft deopt.
+  // TODO(mvstanton): a nullptr is returned in the case of megamorphic
+  // feedback. Rather, devise a feedback type for this case.
+  if (feedback == nullptr || feedback->IsInsufficient()) {
+    return SpeculationMode::kAllowSpeculation;
+  }
+  return feedback->AsCall()->speculation_mode();
 }
 
 void BytecodeGraphBuilder::VisitBitwiseNot() {

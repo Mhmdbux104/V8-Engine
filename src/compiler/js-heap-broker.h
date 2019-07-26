@@ -9,6 +9,7 @@
 #include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/compiler/access-info.h"
+#include "src/compiler/processed-feedback.h"
 #include "src/compiler/refs-map.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-array-accessor.h"
@@ -29,6 +30,7 @@ std::ostream& operator<<(std::ostream& os, const ObjectRef& ref);
 struct FeedbackSource {
   FeedbackSource(Handle<FeedbackVector> vector_, FeedbackSlot slot_)
       : vector(vector_), slot(slot_) {}
+  FeedbackSource(FeedbackVectorRef vector_, FeedbackSlot slot_);
   explicit FeedbackSource(FeedbackNexus const& nexus);
   explicit FeedbackSource(VectorSlotPair const& pair);
 
@@ -108,10 +110,35 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       MapHandles const& maps, KeyedAccessMode const& keyed_mode);
   GlobalAccessFeedback const* ProcessFeedbackForGlobalAccess(
       FeedbackSource const& source);
-
   BytecodeAnalysis const& GetBytecodeAnalysis(
       Handle<BytecodeArray> bytecode_array, BailoutId osr_offset,
       bool analyze_liveness, bool serialize);
+
+  // Binary, comparison and for-in hints can be fully expressed via
+  // an enum. Insufficient feedback is signaled by <Hint enum>::kNone.
+  void ProcessFeedbackForBinaryOperation(FeedbackSource const& source);
+  BinaryOperationHint GetFeedbackForBinaryOperation(
+      FeedbackSource const& source) const;
+  void ProcessFeedbackForCompareOperation(FeedbackSource const& source);
+  CompareOperationHint GetFeedbackForCompareOperation(
+      FeedbackSource const& source) const;
+  void ProcessFeedbackForForIn(FeedbackSource const& source);
+  ForInHint GetFeedbackForForIn(FeedbackSource const& source) const;
+
+  ProcessedFeedback const* ProcessFeedbackForCall(FeedbackSource const& source);
+  // {GetCallFeedback} is not const because it potentially creates a
+  // HeapObjectRef for the returned ProcessedFeedback.
+  ProcessedFeedback const* GetFeedbackForCall(FeedbackSource const& source);
+
+  void ProcessFeedbackForInstanceOf(FeedbackSource const& source);
+  // {GetInstanceOfFeedback} is not const because it potentially creates a
+  // HeapObjectRef for the returned ProcessedFeedback.
+  ProcessedFeedback const* GetFeedbackForInstanceOf(
+      FeedbackSource const& source);
+
+  // Helper that queries the feedback vector if concurrent inlining is
+  // off, otherwise it consults feedback gathered during serialization time.
+  bool IsInsufficient(FeedbackSource const& source) const;
 
   base::Optional<NameRef> GetNameFeedback(FeedbackNexus const& nexus);
 
@@ -132,6 +159,24 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   friend class HeapObjectRef;
   friend class ObjectRef;
   friend class ObjectData;
+
+  // Bottleneck FeedbackNexus access here, for storage in the broker
+  // or on-the-fly usage elsewhere in the compiler.
+  ForInHint ReadForInFeedback(FeedbackSource const& source) const;
+  CompareOperationHint ReadCompareOperationFeedback(
+      FeedbackSource const& source) const;
+  BinaryOperationHint ReadBinaryOperationFeedback(
+      FeedbackSource const& source) const;
+
+  // Returns true if the feedback is initialized, false otherwise.
+  // Method is not const because it potentially creates a HeapObjectRef.
+  bool ReadCallFeedback(FeedbackSource const& source, float* frequency,
+                        SpeculationMode* mode,
+                        base::Optional<HeapObjectRef>* target);
+  // Returns true if the feedback is initialized, false otherwise.
+  // Method is not const because it potentially creates a HeapObjectRef.
+  bool ReadInstanceOfFeedback(FeedbackSource const& source,
+                              base::Optional<JSObjectRef>* ref);
 
   void SerializeShareableObjects();
   void CollectArrayAndObjectPrototypes();
