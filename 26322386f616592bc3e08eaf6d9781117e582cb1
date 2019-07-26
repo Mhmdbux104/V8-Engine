@@ -22,6 +22,30 @@
       "revId": "26322386f616592bc3e08eaf6d9781117e582cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ebba71_af88cb37",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-07-26T11:43:10Z",
+      "side": 1,
+      "message": "I believe we might want to remove the checkout_ios on mac, but erikchen@ would know for sure.\n\n(It\u0027s conceivable, but would be weird, if in an ios build we use system xcode for building ios code but use hermetic xcode for the host part of the build. In that case I think we\u0027d have to keep checkout_ios.\n\nAlso, I\u0027m not sure if checkout_mac is true if `target_os \u003d [\u0027ios\u0027]` -- maybe we always run the host hooks? If so, then having `checkout_ios and checkout_mac` is just a verbose spelling of `checkout_mac`)",
+      "parentUuid": "71b29057_662f1d1b",
+      "range": {
+        "startLine": 417,
+        "startChar": 18,
+        "endLine": 417,
+        "endChar": 46
+      },
+      "revId": "26322386f616592bc3e08eaf6d9781117e582cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
