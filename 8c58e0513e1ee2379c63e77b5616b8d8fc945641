@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3699471a_66903b07",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-26T09:31:18Z",
+      "side": 0,
+      "message": "I realize that but it\u0027s just a struct of two pointers so I think it\u0027s fine.",
+      "parentUuid": "1005a6cd_309dc0c4",
+      "range": {
+        "startLine": 436,
+        "startChar": 22,
+        "endLine": 436,
+        "endChar": 23
+      },
+      "revId": "8c58e0513e1ee2379c63e77b5616b8d8fc945641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfd97b87_9753e385",
         "filename": "src/compiler/bytecode-analysis.cc",
         "patchSetId": 6
@@ -59,6 +83,30 @@
       "writtenOn": "2019-07-26T09:14:42Z",
       "side": 0,
       "message": "This could be a const\u0026, if FunctionTemplateInfoRef::LookupHolderOfExpectedType becomes a const method.",
+      "range": {
+        "startLine": 1604,
+        "startChar": 4,
+        "endLine": 1604,
+        "endChar": 28
+      },
+      "revId": "8c58e0513e1ee2379c63e77b5616b8d8fc945641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "103a9509_9e5edead",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-26T09:31:18Z",
+      "side": 0,
+      "message": "Yep, had considered that too but decided against it (morally LookupHolderOfExpectedType mutates the reference).",
+      "parentUuid": "6efdb84e_87f633aa",
       "range": {
         "startLine": 1604,
         "startChar": 4,
