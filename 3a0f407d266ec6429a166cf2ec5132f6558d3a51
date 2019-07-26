@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6535d12_d1adbbde",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-26T03:19:54Z",
+      "side": 0,
+      "message": "Not sure why we initialize ool twice here, to minimize guards I have extracted them in bottom. same for ppc.",
+      "range": {
+        "startLine": 1622,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 12
+      },
+      "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
