@@ -1376,13 +1376,14 @@ VariableProxy* Parser::DeclareBoundVariable(const AstRawString* name,
   return proxy;
 }
 
-void Parser::DeclareAndBindVariable(VariableProxy* proxy, VariableKind kind,
-                                    VariableMode mode, InitializationFlag init,
-                                    Scope* scope, bool* was_added, int begin,
-                                    int end) {
+Variable* Parser::DeclareAndBindVariable(VariableProxy* proxy,
+                                         VariableKind kind, VariableMode mode,
+                                         InitializationFlag init, Scope* scope,
+                                         bool* was_added, int begin, int end) {
   Variable* var = DeclareVariable(proxy->raw_name(), kind, mode, init, scope,
                                   was_added, begin, end);
   proxy->BindTo(var);
+  return var;
 }
 
 Variable* Parser::DeclareVariable(const AstRawString* name, VariableKind kind,
