@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e52914a6_8e2d2288",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T12:44:34Z",
+      "side": 1,
+      "message": "I think it should be torque_internal, to avoid confusion with the C++ namespace v8::internal.",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "8852c2f0c8560eca1b4fdc311ccb957ca3d38e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ed0198_e93a1b1e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T12:44:34Z",
+      "side": 1,
+      "message": "You mean just passing the two values separately? When we implement {Load,Store}Reference in Torque, this might not even be necessary, no?",
+      "range": {
+        "startLine": 850,
+        "startChar": 36,
+        "endLine": 850,
+        "endChar": 77
+      },
+      "revId": "8852c2f0c8560eca1b4fdc311ccb957ca3d38e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0fb878_707825c4",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T12:44:34Z",
+      "side": 1,
+      "message": "In the rest of Torque, we usually use operator* for this.",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "8852c2f0c8560eca1b4fdc311ccb957ca3d38e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b4797a_dba85cd3",
+        "filename": "src/torque/type-oracle.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T12:44:34Z",
+      "side": 1,
+      "message": "It could also be more.",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "8852c2f0c8560eca1b4fdc311ccb957ca3d38e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f339e5_2cbaefdb",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T12:44:34Z",
+      "side": 1,
+      "message": "A random thought, not for this CL: If we had a strong, structured concept of names, then the specialized type would just have something like the specialization key as it\u0027s name.",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 57
+      },
+      "revId": "8852c2f0c8560eca1b4fdc311ccb957ca3d38e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
