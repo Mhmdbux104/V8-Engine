@@ -112,7 +112,7 @@ namespace compiler {
   V(Null,                     1u << 7)   \
   V(Undefined,                1u << 8)   \
   V(Boolean,                  1u << 9)   \
-  V(Unsigned30,               1u << 10)   \
+  V(Unsigned30,               1u << 10)  \
   V(MinusZero,                1u << 11)  \
   V(NaN,                      1u << 12)  \
   V(Symbol,                   1u << 13)  \
@@ -128,8 +128,14 @@ namespace compiler {
   V(OtherInternal,            1u << 24)  \
   V(ExternalPointer,          1u << 25)  \
   V(Array,                    1u << 26)  \
-  V(BigInt,                   1u << 27)  \
-  \
+  V(BigIntUnsigned63,         1u << 27)  \
+  V(BigIntOtherUnsigned64,    1u << 28)  \
+  V(BigIntNegative63,         1u << 29)  \
+  V(BigIntOther,              1u << 30)  \
+  V(BigInt64,                     kBigIntNegative63 | kBigIntUnsigned63) \
+  V(BigUint64,                    kBigIntUnsigned63 | kBigIntOtherUnsigned64) \
+  V(BigInt,                       kBigInt64 | kBigIntOtherUnsigned64 | \
+                                  kBigIntOther) \
   V(Signed31,                     kUnsigned30 | kNegative31) \
   V(Signed32,                     kSigned31 | kOtherUnsigned31 | \
                                   kOtherSigned32) \

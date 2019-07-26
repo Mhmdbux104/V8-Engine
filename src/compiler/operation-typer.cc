@@ -581,7 +581,7 @@ Type OperationTyper::NumberSilenceNaN(Type type) {
 
 Type OperationTyper::BigIntAsUintN(Type type) {
   DCHECK(type.Is(Type::BigInt()));
-  return Type::BigInt();
+  return Type::BigUint64();
 }
 
 Type OperationTyper::CheckBigInt(Type type) { return Type::BigInt(); }
@@ -1133,6 +1133,11 @@ Type OperationTyper::BigIntNegate(Type type) {
 Type OperationTyper::SpeculativeBigIntAdd(Type lhs, Type rhs) {
   if (lhs.IsNone() || rhs.IsNone()) return Type::None();
   return Type::BigInt();
+}
+
+Type OperationTyper::SpeculativeBigInt64Add(Type lhs, Type rhs) {
+  if (lhs.IsNone() || rhs.IsNone()) return Type::None();
+  return Type::BigInt64();
 }
 
 Type OperationTyper::SpeculativeBigIntNegate(Type type) {

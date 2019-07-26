@@ -496,6 +496,8 @@ std::ostream& operator<<(std::ostream& os, BigIntOperationHint hint) {
   switch (hint) {
     case BigIntOperationHint::kBigInt:
       return os << "BigInt";
+    case BigIntOperationHint::kBigInt64:
+      return os << "BigInt64";
   }
   UNREACHABLE();
 }
@@ -542,6 +544,11 @@ NumberOperationHint NumberOperationHintOf(const Operator* op) {
          op->opcode() == IrOpcode::kSpeculativeSafeIntegerAdd ||
          op->opcode() == IrOpcode::kSpeculativeSafeIntegerSubtract);
   return OpParameter<NumberOperationHint>(op);
+}
+
+BigIntOperationHint BigIntOperationHintOf(const Operator* op) {
+  DCHECK(op->opcode() == IrOpcode::kSpeculativeBigIntAdd);
+  return OpParameter<BigIntOperationHint>(op);
 }
 
 bool operator==(NumberOperationParameters const& lhs,
@@ -741,6 +748,7 @@ bool operator==(CheckMinusZeroParameters const& lhs,
   V(ChangeTaggedToBit, Operator::kNoProperties, 1, 0)              \
   V(ChangeBitToTagged, Operator::kNoProperties, 1, 0)              \
   V(TruncateBigIntToUint64, Operator::kNoProperties, 1, 0)         \
+  V(ChangeInt64ToBigInt, Operator::kNoProperties, 1, 0)            \
   V(ChangeUint64ToBigInt, Operator::kNoProperties, 1, 0)           \
   V(TruncateTaggedToBit, Operator::kNoProperties, 1, 0)            \
   V(TruncateTaggedPointerToBit, Operator::kNoProperties, 1, 0)     \
@@ -809,7 +817,8 @@ bool operator==(CheckMinusZeroParameters const& lhs,
   V(CheckedInt32Mod, 2, 1)                \
   V(CheckedInt32Sub, 2, 1)                \
   V(CheckedUint32Div, 2, 1)               \
-  V(CheckedUint32Mod, 2, 1)
+  V(CheckedUint32Mod, 2, 1)               \
+  V(CheckedInt64Add, 2, 1)
 
 #define CHECKED_WITH_FEEDBACK_OP_LIST(V)    \
   V(CheckBounds, 2, 1)                      \
@@ -832,7 +841,9 @@ bool operator==(CheckMinusZeroParameters const& lhs,
   V(CheckedUint32ToTaggedSigned, 1, 1)      \
   V(CheckedUint64Bounds, 2, 1)              \
   V(CheckedUint64ToInt32, 1, 1)             \
-  V(CheckedUint64ToTaggedSigned, 1, 1)
+  V(CheckedUint64ToInt64, 1, 1)             \
+  V(CheckedUint64ToTaggedSigned, 1, 1)      \
+  V(CheckedBigIntToInt64, 1, 1)
 
 #define CHECKED_BOUNDS_OP_LIST(V) V(CheckedUint32Bounds)
 
@@ -1443,6 +1454,12 @@ const Operator* SimplifiedOperatorBuilder::SpeculativeBigIntAdd(
   return new (zone()) Operator1<BigIntOperationHint>(
       IrOpcode::kSpeculativeBigIntAdd, Operator::kFoldable | Operator::kNoThrow,
       "SpeculativeBigIntAdd", 2, 1, 1, 1, 1, 0, hint);
+}
+
+const Operator* SimplifiedOperatorBuilder::SpeculativeBigInt64Add() {
+  return new (zone()) Operator(IrOpcode::kSpeculativeBigInt64Add,
+                               Operator::kFoldable | Operator::kNoThrow,
+                               "SpeculativeBigInt64Add", 2, 1, 1, 1, 1, 0);
 }
 
 const Operator* SimplifiedOperatorBuilder::SpeculativeBigIntNegate(

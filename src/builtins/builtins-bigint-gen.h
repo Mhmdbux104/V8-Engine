@@ -73,6 +73,43 @@ class BigIntBuiltinsAssembler : public CodeStubAssembler {
                       std::make_pair(MachineType::AnyTagged(), y)));
     return result;
   }
+
+  TNode<BigInt> TryBigInt64Add(Node* context, TNode<BigInt> lhs,
+                               TNode<BigInt> rhs, Label* if_overflow) {
+    DCHECK(Is64());
+    TNode<IntPtrT> lhs_length = ReadBigIntLength(lhs);
+    GotoIf(IntPtrGreaterThan(lhs_length, IntPtrConstant(1)), if_overflow);
+    TNode<IntPtrT> rhs_length = ReadBigIntLength(rhs);
+    GotoIf(IntPtrGreaterThan(rhs_length, IntPtrConstant(1)), if_overflow);
+
+    // If the two most significant bits of {lhs} and {rhs} are 0, the result
+    // is definitely in the safe int64 range.
+    const uint64_t mask = 3ULL << 62;
+    Label lhs_in_range(this), both_in_range(this);
+    GotoIf(IntPtrEqual(lhs_length, IntPtrConstant(0)), &lhs_in_range);
+    TNode<UintPtrT> lhs_lsd = LoadBigIntDigit(lhs, 0);
+    GotoIfNot(Word64Equal(Word64And(TNode<Word64T>::UncheckedCast(lhs_lsd),
+                                    Int64Constant(mask)),
+                          Int64Constant(0)),
+              if_overflow);
+    Goto(&lhs_in_range);
+
+    BIND(&lhs_in_range);
+    {
+      GotoIf(IntPtrEqual(rhs_length, IntPtrConstant(0)), &both_in_range);
+      TNode<UintPtrT> rhs_lsd = LoadBigIntDigit(rhs, 0);
+      GotoIf(Word64Equal(Word64And(TNode<Word64T>::UncheckedCast(rhs_lsd),
+                                   Int64Constant(mask)),
+                         Int64Constant(0)),
+             &both_in_range);
+      Goto(if_overflow);
+    }
+
+    BIND(&both_in_range);
+    {
+      return CAST(CallBuiltin(Builtins::kBigIntAddNoThrow, context, lhs, rhs));
+    }
+  }
 };
 
 }  // namespace internal
