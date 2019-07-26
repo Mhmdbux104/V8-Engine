@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9adec009_d0a5fc48",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-26T14:17:25Z",
+      "side": 1,
+      "message": "Yes. (In particular since, thanks to allocation folding, multiple objects can be allocated at the same time (and will be considered as a single allocation here))",
+      "parentUuid": "2c299276_126c21d6",
+      "range": {
+        "startLine": 807,
+        "startChar": 42,
+        "endLine": 807,
+        "endChar": 53
+      },
+      "revId": "b811135c44050cdaf5222cb6705a5d82b66157cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bd500d3_2b5dc088",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-26T14:03:23Z",
       "side": 1,
       "message": "We could DCHECK_EQ(AllocationOrigin::kRuntime, origin);",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 11
+      },
+      "revId": "b811135c44050cdaf5222cb6705a5d82b66157cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5619f910_fda36750",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-26T14:17:25Z",
+      "side": 1,
+      "message": "I don\u0027t think so: to trace allocations from the generated code, we use --no-inline-new, which causes allocations from the generated code to arrive here (with origin \u003d AllocationOrigin::kGeneratedCode). \nDCHECK_NE(AllocationOrigin::kGC, origin) should hold however.",
+      "parentUuid": "4bd500d3_2b5dc088",
       "range": {
         "startLine": 219,
         "startChar": 10,
