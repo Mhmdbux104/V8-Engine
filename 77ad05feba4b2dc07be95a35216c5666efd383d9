@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cebb5d01_d52e4b07",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T11:46:17Z",
+      "side": 1,
+      "message": "Just out of curiosity, is this operator inserted only for truncations to 64-bits or less?",
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab61e6c6_11231c94",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T11:46:17Z",
+      "side": 1,
+      "message": "Could we still have the Type::BigInt(), or is it exhausted by the BigInt64 and BigUint64 already?",
+      "range": {
+        "startLine": 443,
+        "startChar": 6,
+        "endLine": 443,
+        "endChar": 10
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82896f3_d23621b4",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T11:46:17Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s keep the comment\n// unit64 -\u003e BigInt\nand the one down also.",
+      "range": {
+        "startLine": 582,
+        "startChar": 6,
+        "endLine": 582,
+        "endChar": 8
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ac5c0c_bc305214",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T11:46:17Z",
+      "side": 1,
+      "message": "What about inserting a\n  CHECK(output_type.Is(Type::BigUint64())) \nor turning this into and else-if, to avoid surprises later?",
+      "range": {
+        "startLine": 1428,
+        "startChar": 8,
+        "endLine": 1428,
+        "endChar": 12
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5fd9667_18a16d73",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T11:46:17Z",
+      "side": 1,
+      "message": "Why not Type::BigInt here?",
+      "range": {
+        "startLine": 1473,
+        "startChar": 24,
+        "endLine": 1473,
+        "endChar": 38
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412ac6ce_050e31a2",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T11:46:17Z",
+      "side": 1,
+      "message": "Same here, why not Type::BigInt?",
+      "range": {
+        "startLine": 1477,
+        "startChar": 24,
+        "endLine": 1477,
+        "endChar": 39
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52884529_fec793ef",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T11:46:17Z",
+      "side": 1,
+      "message": "Do we have a tracking bug for that? If so, please add a link in the comments here.",
+      "range": {
+        "startLine": 1088,
+        "startChar": 22,
+        "endLine": 1088,
+        "endChar": 37
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
