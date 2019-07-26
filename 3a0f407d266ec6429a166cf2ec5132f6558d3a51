@@ -22,6 +22,30 @@
       "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81236a2e_db2eb8e4",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-26T11:28:48Z",
+      "side": 0,
+      "message": "This is done because \"offset\" is different in the two branches.\n\nMoving this out does not work because \"offset\" is not visible there.",
+      "parentUuid": "a6535d12_d1adbbde",
+      "range": {
+        "startLine": 1622,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 12
+      },
+      "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
