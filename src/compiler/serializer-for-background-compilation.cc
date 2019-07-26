@@ -1498,7 +1498,14 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
   FeedbackNexus nexus(environment()->function().feedback_vector(), slot);
   SpeculationMode speculation_mode = nexus.GetSpeculationMode();
 
+  // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
   for (auto hint : callee.constants()) {
+    if (hint->IsJSBoundFunction()) {
+      Handle<JSBoundFunction> function = Handle<JSBoundFunction>::cast(hint);
+      JSBoundFunctionRef(broker(), function).Serialize();
+      continue;
+    }
+
     if (!hint->IsJSFunction()) continue;
 
     Handle<JSFunction> function = Handle<JSFunction>::cast(hint);
@@ -1521,6 +1528,7 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
         arguments, with_spread));
   }
 
+  // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
   for (auto hint : callee.function_blueprints()) {
     Handle<SharedFunctionInfo> shared = hint.shared();
 
@@ -2052,20 +2060,31 @@ SerializerForBackgroundCompilation::ProcessFeedbackMapsForNamedAccess(
 
     // TODO(turbofan): We want to take receiver hints into account as well,
     // not only the feedback maps.
+
     // For JSNativeContextSpecialization::InlinePropertySetterCall
     // and InlinePropertyGetterCall.
     if (info.IsAccessorConstant() && !info.constant().is_null()) {
       if (info.constant()->IsJSFunction()) {
+        JSFunctionRef function(broker(),
+                               Handle<JSFunction>::cast(info.constant()));
+
+        // For JSCallReducer::ReduceJSCall.
+        function.Serialize();
+
         // For JSCallReducer::ReduceCallApiFunction.
-        Handle<SharedFunctionInfo> sfi(
-            handle(Handle<JSFunction>::cast(info.constant())->shared(),
-                   broker()->isolate()));
+        Handle<SharedFunctionInfo> sfi = function.shared().object();
         if (sfi->IsApiFunction()) {
           FunctionTemplateInfoRef fti_ref(
               broker(), handle(sfi->get_api_func_data(), broker()->isolate()));
           if (fti_ref.has_call_code()) fti_ref.SerializeCallCode();
           ProcessReceiverMapForApiCall(fti_ref, map);
         }
+      } else if (info.constant()->IsJSBoundFunction()) {
+        JSBoundFunctionRef function(
+            broker(), Handle<JSBoundFunction>::cast(info.constant()));
+
+        // For JSCallReducer::ReduceJSCall.
+        function.Serialize();
       } else {
         FunctionTemplateInfoRef fti_ref(
             broker(), Handle<FunctionTemplateInfo>::cast(info.constant()));
@@ -2162,6 +2181,8 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
     broker()->native_context().global_proxy_object().GetPropertyCell(name,
                                                                      true);
   }
+  // TODO(mslekova): Compute the property access infos as we do for feedback
+  // maps, store them somewhere. Add constants to the accumulator.
 }
 
 void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
