@@ -16,6 +16,24 @@
       "revId": "dd7190a97952ff61b140430468aa1689254c90ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45418bf7_90e82c33",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2223,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-07-26T06:28:08Z",
+      "side": 1,
+      "message": "We\u0027re hoping that this is the uncommon case. (But we won\u0027t *really* know until we get the results from this UseCounter...)",
+      "parentUuid": "e2f0ff27_6f454cd1",
+      "revId": "dd7190a97952ff61b140430468aa1689254c90ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
