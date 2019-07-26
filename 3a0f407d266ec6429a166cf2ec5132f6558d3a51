@@ -70,6 +70,30 @@
       "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d577a40_9dc4970d",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-26T12:27:20Z",
+      "side": 0,
+      "message": "s390 or s390x should work:\n\nhttps://cs.chromium.org/chromium/src/v8/tools/dev/gm.py?rcl\u003d4035531228d69a8e3ec475ef75b51db302e70473\u0026l\u003d37",
+      "parentUuid": "f4d1ea18_5cc2dfa6",
+      "range": {
+        "startLine": 1622,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 12
+      },
+      "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
