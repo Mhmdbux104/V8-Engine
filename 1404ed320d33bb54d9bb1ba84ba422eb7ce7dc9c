@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8da98d5_10880fac",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-26T11:37:54Z",
+      "side": 1,
+      "message": "- the flag now traces allocations in new/old/code/map spaces\n- the flag makes sense without --no-inline-new as it stills tracks allocations from Runtime/GC",
+      "parentUuid": "356f04b0_f5073592",
+      "range": {
+        "startLine": 805,
+        "startChar": 12,
+        "endLine": 805,
+        "endChar": 40
+      },
+      "revId": "1404ed320d33bb54d9bb1ba84ba422eb7ce7dc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ad8dd5_97a03827",
         "filename": "src/heap/spaces-inl.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e1120944_7b54a0ed",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-26T11:37:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ad8dd5_97a03827",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 3
+      },
+      "revId": "1404ed320d33bb54d9bb1ba84ba422eb7ce7dc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cbdfffb_dc2cc59c",
         "filename": "src/heap/spaces-inl.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "1404ed320d33bb54d9bb1ba84ba422eb7ce7dc9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65169d05_0883658b",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-26T11:37:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cbdfffb_dc2cc59c",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "1404ed320d33bb54d9bb1ba84ba422eb7ce7dc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
