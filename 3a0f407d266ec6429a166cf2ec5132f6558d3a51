@@ -46,6 +46,30 @@
       "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4d1ea18_5cc2dfa6",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-26T11:40:33Z",
+      "side": 0,
+      "message": "I see, will fix that.\n\nAlso gm.py s390c.optdebug d8 will return unkown architecture error when compile, is it not supported or am I using the wrong option?",
+      "parentUuid": "81236a2e_db2eb8e4",
+      "range": {
+        "startLine": 1622,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 12
+      },
+      "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
