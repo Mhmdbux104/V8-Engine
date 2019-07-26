@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a5105f9_45c54c78",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T14:08:58Z",
+      "side": 1,
+      "message": "Surprisingly, this guy actually moves the needle - when running test/mjsunit/compiler/function-bind.js for example with --trace-heap-broker, the missing data drops from 16 entries to just 6. All the functions needed by ReduceJSCall and ReduceJSConstruct are properly serialized.",
+      "range": {
+        "startLine": 1513,
+        "startChar": 24,
+        "endLine": 1513,
+        "endChar": 43
+      },
+      "revId": "6de0fd6df9eefdd2a982b662b107305dac334590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f9f3bc_05bae2a8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T14:08:58Z",
+      "side": 1,
+      "message": "Is this safe?",
+      "revId": "6de0fd6df9eefdd2a982b662b107305dac334590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
