@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d7fdec_c89b420e",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-26T10:39:32Z",
+      "side": 1,
+      "message": "nit: If we are lucky, this include isn\u0027t even needed here anymore after this change. Can you check whether it can be removed? If I am overlooking something and it is still needed, then please disregard this comment.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dfaee72_f383712f",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-26T10:39:32Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we should declare an accessors for {FirstDeoptEntry} since it is only a marker for where the index entries start, it doesn\u0027t really represent a field to be read. Also, there is no implementation of this accessor anyways, only the declaration.",
+      "range": {
+        "startLine": 891,
+        "startChar": 2,
+        "endLine": 891,
+        "endChar": 46
+      },
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
