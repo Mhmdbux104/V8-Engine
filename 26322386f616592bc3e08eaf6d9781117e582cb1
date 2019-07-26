@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71b29057_662f1d1b",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-26T09:42:06Z",
+      "side": 1,
+      "message": "Re https://crbug.com/986701#c7: This is copied from Chromium DEPS which also use checkout_ios:\nhttps://cs.chromium.org/chromium/src/DEPS?q\u003dDEPS\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d2391\n\nWhen it can be removed there, I\u0027ll remove it here. We also build for ios, so I wonder if I still need the osx_sdk recipe module for that or if everything will be installed via hooks now?",
+      "range": {
+        "startLine": 417,
+        "startChar": 18,
+        "endLine": 417,
+        "endChar": 46
+      },
+      "revId": "26322386f616592bc3e08eaf6d9781117e582cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
