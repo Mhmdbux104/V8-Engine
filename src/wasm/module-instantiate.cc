@@ -12,6 +12,7 @@
 #include "src/utils/utils.h"
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "src/wasm/wasm-host-call-wrapper-cache.h"
 #include "src/wasm/wasm-import-wrapper-cache.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
@@ -825,6 +826,18 @@ MaybeHandle<JSArrayBuffer> InstanceBuilder::FindImportedMemoryBuffer() const {
   return {};
 }
 
+namespace {
+
+typedef void (*WasmCCall)(Address data);
+
+void foo(Address data) {
+  double x = base::ReadUnalignedValue<double>(data);
+  double y = base::ReadUnalignedValue<double>(data + sizeof(x));
+  base::WriteUnalignedValue<double>(data, x + y);
+}
+
+}  // namespace
+
 bool InstanceBuilder::ProcessImportedFunction(
     Handle<WasmInstanceObject> instance, int import_index, int func_index,
     Handle<String> module_name, Handle<String> import_name,
@@ -882,8 +895,21 @@ bool InstanceBuilder::ProcessImportedFunction(
     default: {
       // The imported function is a callable.
       NativeModule* native_module = instance->module_object().native_module();
-      WasmCode* wasm_code =
-          native_module->import_wrapper_cache()->Get(kind, expected_sig);
+      WasmCode* wasm_code = nullptr;
+      void* host_address = isolate_->ResolveHostCall(module_name, import_name);
+      //
+      if (host_address == nullptr) host_address = reinterpret_cast<void*>(foo);
+      //
+      if (host_address != nullptr) {
+        wasm_code = native_module->host_call_wrapper_cache()->GetOrCompile(
+            isolate_->wasm_engine(), isolate_->counters(), expected_sig,
+            reinterpret_cast<Address>(host_address));
+        // Host calls are compiled like wasm-to-wasm functions.
+        kind = compiler::WasmImportCallKind::kWasmToHost;
+      } else {
+        wasm_code =
+            native_module->import_wrapper_cache()->Get(kind, expected_sig);
+      }
       DCHECK_NOT_NULL(wasm_code);
       ImportedFunctionEntry entry(instance, func_index);
       if (wasm_code->kind() == WasmCode::kWasmToJsWrapper) {
@@ -891,8 +917,9 @@ bool InstanceBuilder::ProcessImportedFunction(
         entry.SetWasmToJs(isolate_, js_receiver, wasm_code);
       } else {
         // Wasm math intrinsics are compiled as regular Wasm functions.
-        DCHECK(kind >= compiler::WasmImportCallKind::kFirstMathIntrinsic &&
-               kind <= compiler::WasmImportCallKind::kLastMathIntrinsic);
+        DCHECK(kind == compiler::WasmImportCallKind::kWasmToHost ||
+               (kind >= compiler::WasmImportCallKind::kFirstMathIntrinsic &&
+                kind <= compiler::WasmImportCallKind::kLastMathIntrinsic));
         entry.SetWasmToWasm(*instance, wasm_code->instruction_start());
       }
       break;
