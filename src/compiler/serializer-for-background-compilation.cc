@@ -349,6 +349,16 @@ class SerializerForBackgroundCompilation {
   SUPPORTED_BYTECODE_LIST(DECLARE_VISIT_BYTECODE)
 #undef DECLARE_VISIT_BYTECODE
 
+  // Returns whether the callee with the given SFI should be processed further,
+  // i.e. whether it's inlineable.
+  bool ProcessSFIForCallOrConstruct(Handle<SharedFunctionInfo> shared,
+                                    const HintsVector& arguments,
+                                    SpeculationMode speculation_mode);
+  // Returns whether the passed {function} should be processed further, i.e.
+  // whether the child serializer should be run on it.
+  bool ProcessCalleeForCallOrConstruct(Handle<JSFunction> function,
+                                       const HintsVector& arguments,
+                                       SpeculationMode speculation_mode);
   void ProcessCallOrConstruct(Hints callee, base::Optional<Hints> new_target,
                               const HintsVector& arguments, FeedbackSlot slot,
                               bool with_spread = false);
@@ -1471,6 +1481,69 @@ base::Optional<HeapObjectRef> GetHeapObjectFeedback(
   if (!nexus.GetFeedback()->GetHeapObject(&object)) return base::nullopt;
   return HeapObjectRef(broker, handle(object, broker->isolate()));
 }
+
+}  // namespace
+
+bool SerializerForBackgroundCompilation::ProcessSFIForCallOrConstruct(
+    Handle<SharedFunctionInfo> shared, const HintsVector& arguments,
+    SpeculationMode speculation_mode) {
+  if (shared->IsApiFunction()) {
+    ProcessApiCall(shared, arguments);
+    DCHECK(!shared->IsInlineable());
+  } else if (shared->HasBuiltinId()) {
+    ProcessBuiltinCall(shared, arguments, speculation_mode);
+    DCHECK(!shared->IsInlineable());
+  }
+  return shared->IsInlineable();
+}
+
+bool SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
+    Handle<JSFunction> function, const HintsVector& arguments,
+    SpeculationMode speculation_mode) {
+  JSFunctionRef(broker(), function).Serialize();
+
+  Handle<SharedFunctionInfo> shared(function->shared(), broker()->isolate());
+
+  return ProcessSFIForCallOrConstruct(shared, arguments, speculation_mode) &&
+         function->has_feedback_vector();
+}
+
+namespace {
+// Returns the innermost bound target, if it's a JSFunction.
+MaybeHandle<JSFunction> ProcessBoundTargets(
+    Handle<JSBoundFunction> bound_function, const HintsVector& arguments,
+    JSHeapBroker* broker, HintsVector* bound_arguments) {
+  Handle<JSFunction> function;
+  while (true) {
+    JSBoundFunctionRef(broker, bound_function).Serialize();
+    Handle<JSReceiver> target =
+        handle(bound_function->bound_target_function(), broker->isolate());
+    if (target->IsJSFunction()) {
+      function = Handle<JSFunction>::cast(target);
+      break;
+    } else if (target->IsJSBoundFunction()) {
+      // Simulate binding of the arguments
+      FixedArray args_array = bound_function->bound_arguments();
+      for (int i = 0; i < args_array.length(); ++i) {
+        Object arg = args_array.get(broker->isolate(), i);
+        Hints arg_hints(broker->zone());
+        arg_hints.AddConstant(handle(arg, broker->isolate()));
+        bound_arguments->push_back(arg_hints);
+      }
+
+      bound_function = Handle<JSBoundFunction>::cast(target);
+      continue;
+    } else {
+      return MaybeHandle<JSFunction>();
+    }
+  }
+
+  // Push the rest of the arguments
+  for (auto arg_hints : arguments) {
+    bound_arguments->push_back(arg_hints);
+  }
+  return function;
+}
 }  // namespace
 
 void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
@@ -1497,41 +1570,39 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
   FeedbackNexus nexus(environment()->function().feedback_vector(), slot);
   SpeculationMode speculation_mode = nexus.GetSpeculationMode();
 
+  // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
   for (auto hint : callee.constants()) {
-    if (!hint->IsJSFunction()) continue;
-
-    Handle<JSFunction> function = Handle<JSFunction>::cast(hint);
-    JSFunctionRef(broker(), function).Serialize();
-
-    Handle<SharedFunctionInfo> shared(function->shared(), broker()->isolate());
-
-    if (shared->IsApiFunction()) {
-      ProcessApiCall(shared, arguments);
-      DCHECK(!shared->IsInlineable());
-    } else if (shared->HasBuiltinId()) {
-      ProcessBuiltinCall(shared, arguments, speculation_mode);
-      DCHECK(!shared->IsInlineable());
+    HintsVector* actual_arguments = &const_cast<HintsVector&>(arguments);
+    Handle<JSFunction> function;
+    HintsVector bound_arguments(zone());
+    if (hint->IsJSBoundFunction()) {
+      MaybeHandle<JSFunction> maybe_function =
+          ProcessBoundTargets(Handle<JSBoundFunction>::cast(hint), arguments,
+                              broker(), &bound_arguments);
+      if (maybe_function.is_null()) continue;
+      function = maybe_function.ToHandleChecked();
+      actual_arguments = &bound_arguments;
+    } else if (hint->IsJSFunction()) {
+      function = Handle<JSFunction>::cast(hint);
+    } else {
+      continue;
     }
 
-    if (!shared->IsInlineable() || !function->has_feedback_vector()) continue;
+    if (!ProcessCalleeForCallOrConstruct(function, *actual_arguments,
+                                         speculation_mode))
+      continue;
 
     environment()->accumulator_hints().Add(RunChildSerializer(
         CompilationSubject(function, broker()->isolate(), zone()), new_target,
-        arguments, with_spread));
+        *actual_arguments, with_spread));
   }
 
+  // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
   for (auto hint : callee.function_blueprints()) {
     Handle<SharedFunctionInfo> shared = hint.shared();
+    if (!ProcessSFIForCallOrConstruct(shared, arguments, speculation_mode))
+      continue;
 
-    if (shared->IsApiFunction()) {
-      ProcessApiCall(shared, arguments);
-      DCHECK(!shared->IsInlineable());
-    } else if (shared->HasBuiltinId()) {
-      ProcessBuiltinCall(shared, arguments, speculation_mode);
-      DCHECK(!shared->IsInlineable());
-    }
-
-    if (!shared->IsInlineable()) continue;
     environment()->accumulator_hints().Add(RunChildSerializer(
         CompilationSubject(hint), new_target, arguments, with_spread));
   }
@@ -2051,20 +2122,31 @@ SerializerForBackgroundCompilation::ProcessFeedbackMapsForNamedAccess(
 
     // TODO(turbofan): We want to take receiver hints into account as well,
     // not only the feedback maps.
+
     // For JSNativeContextSpecialization::InlinePropertySetterCall
     // and InlinePropertyGetterCall.
     if (info.IsAccessorConstant() && !info.constant().is_null()) {
       if (info.constant()->IsJSFunction()) {
+        JSFunctionRef function(broker(),
+                               Handle<JSFunction>::cast(info.constant()));
+
+        // For JSCallReducer::ReduceJSCall.
+        function.Serialize();
+
         // For JSCallReducer::ReduceCallApiFunction.
-        Handle<SharedFunctionInfo> sfi(
-            handle(Handle<JSFunction>::cast(info.constant())->shared(),
-                   broker()->isolate()));
+        Handle<SharedFunctionInfo> sfi = function.shared().object();
         if (sfi->IsApiFunction()) {
           FunctionTemplateInfoRef fti_ref(
               broker(), handle(sfi->get_api_func_data(), broker()->isolate()));
           if (fti_ref.has_call_code()) fti_ref.SerializeCallCode();
           ProcessReceiverMapForApiCall(fti_ref, map);
         }
+      } else if (info.constant()->IsJSBoundFunction()) {
+        JSBoundFunctionRef function(
+            broker(), Handle<JSBoundFunction>::cast(info.constant()));
+
+        // For JSCallReducer::ReduceJSCall.
+        function.Serialize();
       } else {
         FunctionTemplateInfoRef fti_ref(
             broker(), Handle<FunctionTemplateInfo>::cast(info.constant()));
@@ -2161,6 +2243,8 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
     broker()->native_context().global_proxy_object().GetPropertyCell(name,
                                                                      true);
   }
+  // TODO(mslekova): Compute the property access infos as we do for feedback
+  // maps, store them somewhere. Add constants to the accumulator.
 }
 
 void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
