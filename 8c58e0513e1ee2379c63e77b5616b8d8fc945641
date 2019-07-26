@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "87dc3e09_603ed1e4",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T10:42:22Z",
+      "side": 0,
+      "message": "I see, it\u0027s fine since UpdateLiveness doesn\u0027t actually modify liveness. But in this case, UpdateLiveness should take BytecodeLiveness by value or by const\u0026. This way, it looks like we are modifying the local variable, which we are not.",
+      "parentUuid": "3699471a_66903b07",
+      "range": {
+        "startLine": 436,
+        "startChar": 22,
+        "endLine": 436,
+        "endChar": 23
+      },
+      "revId": "8c58e0513e1ee2379c63e77b5616b8d8fc945641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfd97b87_9753e385",
         "filename": "src/compiler/bytecode-analysis.cc",
         "patchSetId": 6
@@ -107,6 +131,30 @@
       "side": 0,
       "message": "Yep, had considered that too but decided against it (morally LookupHolderOfExpectedType mutates the reference).",
       "parentUuid": "6efdb84e_87f633aa",
+      "range": {
+        "startLine": 1604,
+        "startChar": 4,
+        "endLine": 1604,
+        "endChar": 28
+      },
+      "revId": "8c58e0513e1ee2379c63e77b5616b8d8fc945641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "955395e5_7ad125b2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-26T10:42:22Z",
+      "side": 0,
+      "message": "Right, although interpreting const in this way doesn\u0027t really make sense, since these references have, well, reference semantics, and allow copying, so the whole const-ness ting doesn\u0027t work:\nconst HeapObjectRef a \u003d ...\nHeapObjectRef b \u003d a;\nb.MutateBadly();\nSo in a way, it would be OK to make all methods on HeapObjectRef const, since none of them modify the pointer.\nIn any case, I agree, it doesn\u0027t make sense to pass by reference here in the first place, and passing references by value is the right solution.",
+      "parentUuid": "103a9509_9e5edead",
       "range": {
         "startLine": 1604,
         "startChar": 4,
