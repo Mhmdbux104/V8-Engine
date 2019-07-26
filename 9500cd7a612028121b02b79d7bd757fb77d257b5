@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "396ffdb9_967a60da",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-26T15:04:36Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion!",
+      "parentUuid": "0f72e6cb_cc8e0239",
+      "range": {
+        "startLine": 98,
+        "startChar": 26,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "9500cd7a612028121b02b79d7bd757fb77d257b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11df77a4_afa0a440",
         "filename": "src/compiler/decompression-elimination.cc",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2019-07-26T13:43:51Z",
       "side": 1,
       "message": "Instead, I think we should compute here if the value can be tagged pointer, Smi, or both. And then just pick the right node to put after the phi. This will be able to be extended to handle the constants more cleverly (or other representation signals).",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 70
+      },
+      "revId": "9500cd7a612028121b02b79d7bd757fb77d257b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "696d2245_7bd7f1d0",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-26T15:04:36Z",
+      "side": 1,
+      "message": "Would that be heuristics? Or can we do something exact?",
+      "parentUuid": "9f8b66de_7509ff1f",
       "range": {
         "startLine": 108,
         "startChar": 2,
