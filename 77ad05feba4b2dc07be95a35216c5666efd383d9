@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "13747671_18b57ab7",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T12:37:00Z",
+      "side": 1,
+      "message": "Nit: You can extract this in a helper function.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 27
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2997903_cb5f5a03",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T12:37:00Z",
+      "side": 1,
+      "message": "Are we guaranteed that this works with an int64 type for the rhs? How about comparing to \u003c0, as LowerCheckedUint32ToInt32 does?\nEdit: After looking at LowerCheckedUint64ToInt32, it\u0027s probably guaranteed, so please feel free to ignore.",
+      "range": {
+        "startLine": 2514,
+        "startChar": 19,
+        "endLine": 2514,
+        "endChar": 40
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a527b0_378af426",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T12:37:00Z",
+      "side": 1,
+      "message": "Nit: define this as close as possible to its usage.",
+      "range": {
+        "startLine": 2921,
+        "startChar": 17,
+        "endLine": 2921,
+        "endChar": 21
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dd0aa9_1c259620",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T12:37:00Z",
+      "side": 1,
+      "message": "Nit: I see it\u0027s not the style of the file, but some comments on what cases do we handle at each branch would be nice for readability. E.g. I assume this is something like \"All 0\u0027s bitfield means length 0, which implies the value 0\".",
+      "range": {
+        "startLine": 2924,
+        "startChar": 5,
+        "endLine": 2924,
+        "endChar": 11
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cebb5d01_d52e4b07",
         "filename": "src/compiler/operation-typer.cc",
         "patchSetId": 4
@@ -127,6 +219,52 @@
         "startChar": 24,
         "endLine": 1477,
         "endChar": 39
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5e3f05_fba592ee",
+        "filename": "test/mjsunit/compiler/bigint-speculative-add-64.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T12:37:00Z",
+      "side": 1,
+      "message": "As far as I see we only pass 2-argument functions? Do you plan to write more tests?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0536f814_b1999616",
+        "filename": "test/mjsunit/compiler/bigint-speculative-add-64.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-26T12:37:00Z",
+      "side": 1,
+      "message": "How does this stay optimized, when we\u0027re passing the same arguments as in the case where it deopts, 3 lines above?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 17
       },
       "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
