@@ -95,36 +95,66 @@ Reduction DecompressionElimination::ReduceDecompress(Node* node) {
 Reduction DecompressionElimination::ReducePhi(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kPhi);
 
+  // We only care for Tagged(Any|Signed|Pointer) Phis.
+  if (!IsAnyTagged(PhiRepresentationOf(node->op()))) {
+    return NoChange();
+  }
+
   const int value_input_count = node->op()->ValueInputCount();
 
-  // Check if all input are decompress nodes, and if all are the same.
-  bool same_decompresses = true;
+  // Check if all input are either decompress or constant nodes. In the case of
+  // having all decompresses, check if all have the same operator.
   IrOpcode::Value first_opcode = node->InputAt(0)->opcode();
+  bool same_decompresses = IrOpcode::IsDecompressOpcode(first_opcode);
+  bool at_least_one_decompress = IrOpcode::IsDecompressOpcode(first_opcode);
   for (int i = 0; i < value_input_count; ++i) {
     Node* input = node->InputAt(i);
     if (IrOpcode::IsDecompressOpcode(input->opcode())) {
       same_decompresses &= first_opcode == input->opcode();
+      at_least_one_decompress = true;
+    } else if (IsReducibleConstantOpcode(input->opcode())) {
+      same_decompresses = false;
     } else {
       return NoChange();
     }
   }
 
-  // By now, we know that all inputs are decompress nodes. If all are the same,
-  // we can grab the first one to be used after the Phi. If we have different
-  // Decompress nodes as inputs, we need to use a conservative decompression
-  // after the Phi.
+  // Our goal is to propagate decompresses. If no inputs are decompresses, this
+  // goes against the goal since we will be inserting a decompression after the
+  // Phi.
+  if (!at_least_one_decompress) {
+    return NoChange();
+  }
+
   const Operator* op;
-  if (same_decompresses) {
-    op = node->InputAt(0)->op();
+  MachineRepresentation mach_rep = PhiRepresentationOf(node->op());
+  // If we are on a Tagged Signed or Pointer Phi, we can safely use that op.
+  if (mach_rep == MachineRepresentation::kTaggedSigned) {
+    op = machine()->ChangeCompressedSignedToTaggedSigned();
+  } else if (mach_rep == MachineRepresentation::kTaggedPointer) {
+    op = machine()->ChangeCompressedPointerToTaggedPointer();
   } else {
-    op = machine()->ChangeCompressedToTagged();
+    // In the case of having all decompresses, if all have the same operator
+    // we can grab the first one to be used after the Phi. If we have different
+    // Decompress nodes as inputs or at least one constant, we need to use a
+    // conservative decompression after the Phi.
+    if (same_decompresses) {
+      op = node->InputAt(0)->op();
+    } else {
+      op = machine()->ChangeCompressedToTagged();
+    }
   }
 
   // Rewire phi's inputs to be the compressed inputs.
   for (int i = 0; i < value_input_count; ++i) {
     Node* input = node->InputAt(i);
-    DCHECK_EQ(input->InputCount(), 1);
-    node->ReplaceInput(i, input->InputAt(0));
+    if (IrOpcode::IsDecompressOpcode(input->opcode())) {
+      DCHECK_EQ(input->InputCount(), 1);
+      node->ReplaceInput(i, input->InputAt(0));
+    } else {
+      DCHECK(IsReducibleConstantOpcode(input->opcode()));
+      node->ReplaceInput(i, GetCompressedConstant(input));
+    }
   }
 
   // Update the MachineRepresentation on the Phi.
@@ -165,6 +195,37 @@ Reduction DecompressionElimination::ReduceTypedStateValues(Node* node) {
     }
   }
   return any_change ? Changed(node) : NoChange();
+}
+
+Reduction DecompressionElimination::ReduceWord64And(Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kWord64And);
+
+  DCHECK_EQ(node->InputCount(), 2);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  bool lhs_is_decompress = IrOpcode::IsDecompressOpcode(lhs->opcode());
+  bool rhs_is_decompress = IrOpcode::IsDecompressOpcode(rhs->opcode());
+  bool lhs_is_constant = IsReducibleConstantOpcode(lhs->opcode());
+  bool rhs_is_constant = IsReducibleConstantOpcode(rhs->opcode());
+
+  if ((lhs_is_decompress && rhs_is_constant) ||
+      (lhs_is_constant && rhs_is_decompress)) {
+    node->ReplaceInput(
+        0, lhs_is_decompress ? lhs->InputAt(0) : GetCompressedConstant(lhs));
+    node->ReplaceInput(
+        1, lhs_is_decompress ? GetCompressedConstant(rhs) : rhs->InputAt(0));
+    NodeProperties::ChangeOp(node, machine()->Word32And());
+
+    // Propagate the same decompress after the Word32And.
+    Node* decompress =
+        graph()->NewNode(lhs_is_decompress ? lhs->op() : rhs->op(), node);
+    ReplaceWithValue(node, decompress);
+    decompress->ReplaceInput(0, node);
+    return Changed(node);
+  }
+
+  return NoChange();
 }
 
 Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
@@ -220,6 +281,8 @@ Reduction DecompressionElimination::Reduce(Node* node) {
       return ReducePhi(node);
     case IrOpcode::kTypedStateValues:
       return ReduceTypedStateValues(node);
+    case IrOpcode::kWord64And:
+      return ReduceWord64And(node);
     case IrOpcode::kWord64Equal:
       return ReduceWord64Equal(node);
     default:

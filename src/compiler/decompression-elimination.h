@@ -52,11 +52,18 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   Reduction ReduceDecompress(Node* node);
 
   // Replaces Phi's input decompressions with their input node, if and only if
-  // all of the Phi's inputs are Decompress nodes.
+  // at least one of the Phi's inputs is a Decompress node, and the rest are
+  // either Decompress nodes or Constant nodes.
   Reduction ReducePhi(Node* node);
 
   // Replaces TypedStateValues's input decompressions with their input node.
   Reduction ReduceTypedStateValues(Node* node);
+
+  // Replaces a Word64And with a Word32And if one input is a Decompress node and
+  // the other a constant. In the case of a decompress, it uses the original
+  // inputs before it is decompressed. In the case of having a constant, it uses
+  // the compressed value of that constant.
+  Reduction ReduceWord64And(Node* node);
 
   // Replaces a Word64Equal with a Word32Equal if both of its inputs are
   // Decompress nodes, or if one is a Decompress node and the other a constant.
