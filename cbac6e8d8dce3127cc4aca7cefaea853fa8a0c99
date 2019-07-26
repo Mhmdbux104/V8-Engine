@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44c4bceb_7ca08b17",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "This ifdef is redundant.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37be45a_26bccadf",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "we could also std::move(worker) here.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c9cfcf_f9501939",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2574,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "nit: another std::move opportunity.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3fd36bf_ce227f1d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "this could take a \"const std::shared_ptr\u003cWorker\u003e\u0026\" to save an up-ref and down-ref.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657a2bf4_b3b6ea0e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "nit: use \"auto\u0026\" to avoid another up-ref and down-ref.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f92cb2_d8214a7d",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "nit: std::move improves performance here.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4efec40e_dbe23339",
+        "filename": "test/mjsunit/d8/d8-worker-shutdown-empty.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "nit: this should be indented.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9cf9bef_c3ca973c",
+        "filename": "test/mjsunit/d8/d8-worker-shutdown-gc.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c284e1b_1fab01c0",
+        "filename": "test/mjsunit/d8/d8-worker-shutdown.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-26T10:12:54Z",
+      "side": 1,
+      "message": "nit: should be indented.",
+      "revId": "cbac6e8d8dce3127cc4aca7cefaea853fa8a0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
