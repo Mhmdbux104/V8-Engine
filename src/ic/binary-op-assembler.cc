@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/ic/binary-op-assembler.h"
+#include "src/builtins/builtins-bigint-gen.h"
 
 #include "src/common/globals.h"
 
@@ -182,14 +183,29 @@ Node* BinaryOpAssembler::Generate_AddWithFeedback(Node* context, Node* lhs,
   BIND(&bigint);
   {
     // Both {lhs} and {rhs} are of BigInt type.
-    Label bigint_too_big(this);
-    var_result.Bind(
-        CallBuiltin(Builtins::kBigIntAddNoThrow, context, lhs, rhs));
-    // Check for sentinel that signals BigIntTooBig exception.
-    GotoIf(TaggedIsSmi(var_result.value()), &bigint_too_big);
+    Label bigint_too_big(this, Label::kDeferred);
 
-    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kBigInt));
-    Goto(&end);
+    if (Is64()) {
+      // Gather BigInt64 feedback on 64 bit architectures.
+      BigIntBuiltinsAssembler bigint_assembler(state());
+
+      Label no_bigint64(this);
+      var_result.Bind(bigint_assembler.TryBigInt64Add(context, CAST(lhs),
+                                                      CAST(rhs), &no_bigint64));
+      var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kBigInt64));
+      Goto(&end);
+
+      BIND(&no_bigint64);
+    }
+    {
+      var_result.Bind(
+          CallBuiltin(Builtins::kBigIntAddNoThrow, context, lhs, rhs));
+      // Check for sentinel that signals BigIntTooBig exception.
+      GotoIf(TaggedIsSmi(var_result.value()), &bigint_too_big);
+
+      var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kBigInt));
+      Goto(&end);
+    }
 
     BIND(&bigint_too_big);
     {

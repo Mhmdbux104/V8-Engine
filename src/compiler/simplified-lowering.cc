@@ -2703,10 +2703,12 @@ class RepresentationSelector {
         return;
       }
       case IrOpcode::kSpeculativeBigIntAdd: {
+        DCHECK(BigIntOperationHintOf(node->op()) ==
+               BigIntOperationHint::kBigInt);
         if (truncation.IsUsedAsWord64()) {
           VisitBinop(node,
                      UseInfo::CheckedBigIntTruncatingWord64(VectorSlotPair{}),
-                     MachineRepresentation::kWord64);
+                     MachineRepresentation::kWord64, Type::BigUint64());
           if (lower()) {
             ChangeToPureOp(node, lowering->machine()->Int64Add());
           }
@@ -2716,6 +2718,20 @@ class RepresentationSelector {
                      MachineRepresentation::kTaggedPointer);
           if (lower()) {
             NodeProperties::ChangeOp(node, lowering->simplified()->BigIntAdd());
+          }
+        }
+        return;
+      }
+      case IrOpcode::kSpeculativeBigInt64Add: {
+        DCHECK(jsgraph_->machine()->Is64());
+        VisitBinop(node, UseInfo::CheckedBigInt64AsWord64(VectorSlotPair{}),
+                   MachineRepresentation::kWord64);
+        if (lower()) {
+          if (truncation.IsUsedAsWord64()) {
+            ChangeToPureOp(node, lowering->machine()->Int64Add());
+          } else {
+            NodeProperties::ChangeOp(node,
+                                     lowering->simplified()->CheckedInt64Add());
           }
         }
         return;
