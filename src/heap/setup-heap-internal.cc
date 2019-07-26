@@ -114,9 +114,10 @@ AllocationResult Heap::AllocateMap(InstanceType instance_type,
   HeapObject result;
   // JSObjects have maps with a mutable prototype_validity_cell, so they cannot
   // go in RO_SPACE.
-  AllocationResult allocation =
-      AllocateRaw(Map::kSize, is_js_object ? AllocationType::kMap
-                                           : AllocationType::kReadOnly);
+  AllocationResult allocation = AllocateRaw(
+      Map::kSize,
+      is_js_object ? AllocationType::kMap : AllocationType::kReadOnly,
+      AllocationOrigin::kRuntime);
   if (!allocation.To(&result)) return allocation;
 
   result.set_map_after_allocation(ReadOnlyRoots(this).meta_map(),
@@ -131,8 +132,8 @@ AllocationResult Heap::AllocateMap(InstanceType instance_type,
 AllocationResult Heap::AllocatePartialMap(InstanceType instance_type,
                                           int instance_size) {
   Object result;
-  AllocationResult allocation =
-      AllocateRaw(Map::kSize, AllocationType::kReadOnly);
+  AllocationResult allocation = AllocateRaw(
+      Map::kSize, AllocationType::kReadOnly, AllocationOrigin::kRuntime);
   if (!allocation.To(&result)) return allocation;
   // Map::cast cannot be used due to uninitialized map field.
   Map map = Map::unchecked_cast(result);
@@ -179,7 +180,8 @@ AllocationResult Heap::Allocate(Map map, AllocationType allocation_type) {
   DCHECK(map.instance_type() != MAP_TYPE);
   int size = map.instance_size();
   HeapObject result;
-  AllocationResult allocation = AllocateRaw(size, allocation_type);
+  AllocationResult allocation =
+      AllocateRaw(size, allocation_type, AllocationOrigin::kRuntime);
   if (!allocation.To(&result)) return allocation;
   // New space objects are allocated white.
   WriteBarrierMode write_barrier_mode =
@@ -231,7 +233,8 @@ bool Heap::CreateInitialMaps() {
   // Allocate the empty array.
   {
     AllocationResult alloc =
-        AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly);
+        AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly,
+                    AllocationOrigin::kRuntime);
     if (!alloc.To(&obj)) return false;
     obj.set_map_after_allocation(roots.fixed_array_map(), SKIP_WRITE_BARRIER);
     FixedArray::cast(obj).set_length(0);
@@ -240,7 +243,8 @@ bool Heap::CreateInitialMaps() {
 
   {
     AllocationResult alloc =
-        AllocateRaw(WeakFixedArray::SizeFor(0), AllocationType::kReadOnly);
+        AllocateRaw(WeakFixedArray::SizeFor(0), AllocationType::kReadOnly,
+                    AllocationOrigin::kRuntime);
     if (!alloc.To(&obj)) return false;
     obj.set_map_after_allocation(roots.weak_fixed_array_map(),
                                  SKIP_WRITE_BARRIER);
@@ -249,8 +253,9 @@ bool Heap::CreateInitialMaps() {
   set_empty_weak_fixed_array(WeakFixedArray::cast(obj));
 
   {
-    AllocationResult allocation = AllocateRaw(WeakArrayList::SizeForCapacity(0),
-                                              AllocationType::kReadOnly);
+    AllocationResult allocation =
+        AllocateRaw(WeakArrayList::SizeForCapacity(0),
+                    AllocationType::kReadOnly, AllocationOrigin::kRuntime);
     if (!allocation.To(&obj)) return false;
     obj.set_map_after_allocation(roots.weak_array_list_map(),
                                  SKIP_WRITE_BARRIER);
@@ -307,7 +312,10 @@ bool Heap::CreateInitialMaps() {
   // Allocate the empty descriptor array.
   {
     int size = DescriptorArray::SizeFor(0);
-    if (!AllocateRaw(size, AllocationType::kReadOnly).To(&obj)) return false;
+    if (!AllocateRaw(size, AllocationType::kReadOnly,
+                     AllocationOrigin::kRuntime)
+             .To(&obj))
+      return false;
     obj.set_map_after_allocation(roots.descriptor_array_map(),
                                  SKIP_WRITE_BARRIER);
     DescriptorArray array = DescriptorArray::cast(obj);
@@ -416,7 +424,8 @@ bool Heap::CreateInitialMaps() {
     {
       // The invalid_prototype_validity_cell is needed for JSObject maps.
       Smi value = Smi::FromInt(Map::kPrototypeChainInvalid);
-      AllocationResult alloc = AllocateRaw(Cell::kSize, AllocationType::kOld);
+      AllocationResult alloc = AllocateRaw(Cell::kSize, AllocationType::kOld,
+                                           AllocationOrigin::kRuntime);
       if (!alloc.To(&obj)) return false;
       obj.set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
       Cell::cast(obj).set_value(value);
@@ -508,7 +517,8 @@ bool Heap::CreateInitialMaps() {
 
   {
     AllocationResult alloc =
-        AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly);
+        AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly,
+                    AllocationOrigin::kRuntime);
     if (!alloc.To(&obj)) return false;
     obj.set_map_after_allocation(roots.scope_info_map(), SKIP_WRITE_BARRIER);
     FixedArray::cast(obj).set_length(0);
@@ -518,7 +528,8 @@ bool Heap::CreateInitialMaps() {
   {
     // Empty boilerplate needs a field for literal_flags
     AllocationResult alloc =
-        AllocateRaw(FixedArray::SizeFor(1), AllocationType::kReadOnly);
+        AllocateRaw(FixedArray::SizeFor(1), AllocationType::kReadOnly,
+                    AllocationOrigin::kRuntime);
     if (!alloc.To(&obj)) return false;
     obj.set_map_after_allocation(roots.object_boilerplate_description_map(),
                                  SKIP_WRITE_BARRIER);
@@ -562,7 +573,9 @@ bool Heap::CreateInitialMaps() {
 
   // Empty arrays.
   {
-    if (!AllocateRaw(ByteArray::SizeFor(0), AllocationType::kReadOnly).To(&obj))
+    if (!AllocateRaw(ByteArray::SizeFor(0), AllocationType::kReadOnly,
+                     AllocationOrigin::kRuntime)
+             .To(&obj))
       return false;
     obj.set_map_after_allocation(roots.byte_array_map(), SKIP_WRITE_BARRIER);
     ByteArray::cast(obj).set_length(0);
@@ -570,7 +583,8 @@ bool Heap::CreateInitialMaps() {
   }
 
   {
-    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly)
+    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly,
+                     AllocationOrigin::kRuntime)
              .To(&obj)) {
       return false;
     }
@@ -581,7 +595,8 @@ bool Heap::CreateInitialMaps() {
   }
 
   {
-    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly)
+    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly,
+                     AllocationOrigin::kRuntime)
              .To(&obj)) {
       return false;
     }
