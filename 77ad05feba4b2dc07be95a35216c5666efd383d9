@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "551da35c_fb409fd6",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Good idea, extracted the entire check into a separate function.",
+      "parentUuid": "13747671_18b57ab7",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 27
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2997903_cb5f5a03",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a484f91_c83ba54d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Yes, thought about the same thing, but I think it should be correct this way. Let\u0027s see what Georg thinks.",
+      "parentUuid": "a2997903_cb5f5a03",
+      "range": {
+        "startLine": 2514,
+        "startChar": 19,
+        "endLine": 2514,
+        "endChar": 40
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d4d47e74_5a3f79f9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32a527b0_378af426",
+      "range": {
+        "startLine": 2921,
+        "startChar": 17,
+        "endLine": 2921,
+        "endChar": 21
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38dd0aa9_1c259620",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "3b1b59b6_5740ee35",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38dd0aa9_1c259620",
+      "range": {
+        "startLine": 2924,
+        "startChar": 5,
+        "endLine": 2924,
+        "endChar": 11
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cebb5d01_d52e4b07",
         "filename": "src/compiler/operation-typer.cc",
         "patchSetId": 4
@@ -108,6 +204,24 @@
       "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d92b715_01fd589c",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Yes, exactly.",
+      "parentUuid": "cebb5d01_d52e4b07",
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "5d1481e7_7e5aea6f",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "It is not exhaustive, BigInt64 and BigUint64 are both strict subtypes of BigInt. However, a BigInt operation that produces its output in a Word64 has to be correctly typed to 64 bit BigInt type (either one of the above). Other types should never reach this case, thus the TypeError.",
+      "parentUuid": "ab61e6c6_11231c94",
+      "range": {
+        "startLine": 443,
+        "startChar": 6,
+        "endLine": 443,
+        "endChar": 10
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b82896f3_d23621b4",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 4
@@ -154,6 +292,30 @@
       "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674ea17b_65aef394",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Added it back in, this must gone lost during cleanup.",
+      "parentUuid": "b82896f3_d23621b4",
+      "range": {
+        "startLine": 582,
+        "startChar": 6,
+        "endLine": 582,
+        "endChar": 8
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "d67b3b86_a2f806a8",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "The else is reached by Type::BigInt64() only, as the if has a negation. I changed the order to make this more clear here.",
+      "parentUuid": "c9ac5c0c_bc305214",
+      "range": {
+        "startLine": 1428,
+        "startChar": 8,
+        "endLine": 1428,
+        "endChar": 12
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5fd9667_18a16d73",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 4
@@ -200,6 +386,30 @@
       "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec9a3a0_2477922b",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "This operator reconstructs a BigInt (heap object) from a 64 bit machine word (interpreted as a signed int64). So we know that the resulting bigint is in BigInt64 range. I wonder whether/when this node is typed/verified at all, since it is only introduced during SimplifiedLowering.",
+      "parentUuid": "f5fd9667_18a16d73",
+      "range": {
+        "startLine": 1473,
+        "startChar": 24,
+        "endLine": 1473,
+        "endChar": 38
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "f2f8b16c_56b1a7a8",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "412ac6ce_050e31a2",
+      "range": {
+        "startLine": 1477,
+        "startChar": 24,
+        "endLine": 1477,
+        "endChar": 39
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab5e3f05_fba592ee",
         "filename": "test/mjsunit/compiler/bigint-speculative-add-64.js",
         "patchSetId": 4
@@ -246,6 +480,30 @@
       "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744d5f00_51caf9c0",
+        "filename": "test/mjsunit/compiler/bigint-speculative-add-64.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Yeah, I was actually using it somewhere else where there were other tests, but now that I moved all the stuff to a separate, BigInt64-only file, they are no longer required. Removing them.",
+      "parentUuid": "ab5e3f05_fba592ee",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "baa07a17_126b18d4",
+        "filename": "test/mjsunit/compiler/bigint-speculative-add-64.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "This is the crucial point here to prevent a deopt loop. Initially, the feedback is BigInt64 and when we see a larger input, we need to deoptimize. But when this happens, the feedback must be generalized to BigInt and following calls with large BigInts must not deopt.",
+      "parentUuid": "0536f814_b1999616",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52884529_fec793ef",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 4
@@ -292,6 +574,30 @@
       "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfa4e07_34011dc0",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-26T13:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52884529_fec793ef",
+      "range": {
+        "startLine": 1088,
+        "startChar": 22,
+        "endLine": 1088,
+        "endChar": 37
+      },
+      "revId": "77ad05feba4b2dc07be95a35216c5666efd383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
