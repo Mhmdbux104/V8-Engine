@@ -9,7 +9,8 @@
 #include "src/ic/stub-cache.h"
 #include "src/logging/counters.h"
 
-#if defined(DEBUG) && defined(V8_OS_LINUX) && !defined(V8_OS_ANDROID)
+#if defined(DEBUG) && (defined(V8_OS_LINUX) && !defined(V8_OS_ANDROID)) ||
+    defined(V8_OS_FREEBSD)
 #define SYMBOLIZE_FUNCTION
 #include <execinfo.h>
 #include <vector>
