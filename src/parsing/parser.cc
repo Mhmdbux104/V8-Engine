@@ -575,8 +575,31 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
           BuildInitialYield(kNoSourcePosition, kGeneratorFunction);
       body.Add(
           factory()->NewExpressionStatement(initial_yield, kNoSourcePosition));
+      if (i::FLAG_top_level_await) {
+        // First parse statements into a buffer. Then, if there was a
+        // top level await, create an inner block and rewrite the body of the
+        // module as an async function. Otherwise merge the statements back
+        // into the main body.
+        std::unique_ptr<StatementListT> statements(
+            new StatementListT(pointer_buffer()));
+        ParseModuleItemList(statements.get());
 
-      ParseModuleItemList(&body);
+        // Modules will always have an initial yield. If there are any
+        // additional suspends, i.e. awaits, then we treat the module as an
+        // AsyncModule.
+        if (function_state.suspend_count() > 1) {
+          scope->set_is_async_module();
+          BlockT block = factory()->NewBlock(true, *statements);
+          statements.reset();
+          impl()->RewriteAsyncFunctionBody(
+              &body, block, factory()->NewUndefinedLiteral(kNoSourcePosition));
+        } else {
+          DCHECK_EQ(function_state.suspend_count(), 1);
+          statements->MergeInto(&body);
+        }
+      } else {
+        ParseModuleItemList(&body);
+      }
       if (!has_error() &&
           !module()->Validate(this->scope()->AsModuleScope(),
                               pending_error_handler(), zone())) {
