@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65d0cecd_068f1222",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5589,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-27T06:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef283e1f_3a19acd5",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d62c04cd_26a0088a",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b2f8e9_1e252c54",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-27T06:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62c04cd_26a0088a",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9cfa4bec_77d4b297",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-27T06:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992d87c9_3e2b5ac3",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3966b977_0b91b76f",
         "filename": "src/diagnostics/unwinding-info-win64.h",
         "patchSetId": 12
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "eb7bf75b_021b0cab",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-27T06:38:32Z",
+      "side": 1,
+      "message": "`static const` looks a common pattern for constant definition in V8, and also this is from existing implementation for X64, so I\u0027d like to keep it.",
+      "parentUuid": "3966b977_0b91b76f",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56b1fece_ccc38d94",
         "filename": "test/cctest/test-stack-unwinding-win64.cc",
         "patchSetId": 12
@@ -84,6 +156,24 @@
       "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5973db09_c1e8d1da",
+        "filename": "test/cctest/test-stack-unwinding-win64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-27T06:38:32Z",
+      "side": 1,
+      "message": "This also comes from previous x64 code. I\u0027d like to keep the current code to minimize change for x64, and also this is test code. But I\u0027ll share this good suggestion with the owner of this file.",
+      "parentUuid": "56b1fece_ccc38d94",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
