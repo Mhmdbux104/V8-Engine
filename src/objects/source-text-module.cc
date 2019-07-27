@@ -381,6 +381,9 @@ bool SourceTextModule::RunInitializationCode(Isolate* isolate,
   }
   DCHECK_EQ(*function, Handle<JSGeneratorObject>::cast(generator)->function());
   module->set_code(*generator);
+  module->set_top_level_capability(*isolate->factory()->undefined_value());
+  module->set_async(
+      IsAsyncModule(function->shared().scope_info().function_kind()));
   return true;
 }
 
@@ -580,16 +583,275 @@ Handle<JSModuleNamespace> SourceTextModule::GetModuleNamespace(
   return Module::GetModuleNamespace(isolate, requested_module);
 }
 
-MaybeHandle<Object> SourceTextModule::Evaluate(
+MaybeHandle<Object> SourceTextModule::Evaluate(Isolate* isolate,
+                                               Handle<SourceTextModule> module,
+                                               v8::Local<v8::Context> context) {
+  DCHECK(module->status() == kInstantiated || module->status() == kEvaluated);
+  if (FLAG_top_level_await) {
+    if (module->status() == kEvaluated) {
+      module = GetAsyncCycleRoot(isolate, module);
+    }
+
+    if (!module->top_level_capability().IsUndefined(isolate)) {
+      DCHECK(module->top_level_capability().IsJSPromise());
+      return handle(JSPromise::cast(module->top_level_capability()), isolate);
+    }
+    Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
+    module->set_top_level_capability(*capability);
+  }
+
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
+  unsigned dfs_index = 0;
+  Handle<Object> result;
+  bool valid_handle =
+      InnerModuleEvaluation(isolate, module, context, &stack, &dfs_index)
+          .ToHandle(&result);
+  // Check for abrupt completion.
+  if (isolate->has_pending_exception()) {
+    for (auto& descendant : stack) {
+      DCHECK_EQ(descendant->status(), kEvaluating);
+      descendant->RecordError(isolate);
+    }
+    DCHECK_EQ(module->exception(), isolate->pending_exception());
+  } else {
+    DCHECK(stack.empty());
+  }
+  if (FLAG_top_level_await) {
+    DCHECK(module->top_level_capability().IsJSPromise());
+    Handle<JSPromise> capability =
+        handle(JSPromise::cast(module->top_level_capability()), isolate);
+    if (isolate->has_pending_exception()) {
+      isolate->clear_pending_exception();
+      JSPromise::Reject(capability, handle(module->exception(), isolate));
+    } else {
+      DCHECK_EQ(module->status(), kEvaluated);
+      DCHECK(module->exception().IsTheHole(isolate));
+      if (!module->async_evaluating()) {
+        JSPromise::Resolve(capability, isolate->factory()->undefined_value())
+            .ToHandleChecked();
+      }
+    }
+    return capability;
+  } else {
+    return valid_handle ? result : MaybeHandle<Object>();
+  }
+}
+
+namespace {
+
+struct ExecuteAsyncModuleData {
+  ExecuteAsyncModuleData(Isolate* isolate_, Handle<SourceTextModule> module_,
+                         Handle<JSGeneratorObject> generator_,
+                         v8::Local<v8::Context> context_)
+      : isolate(isolate_),
+        module(isolate_->global_handles()->Create(*module_)),
+        generator(isolate_->global_handles()->Create(*generator_)) {
+    v8::Isolate* api_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+    context.Reset(api_isolate, context_);
+  }
+
+  Isolate* isolate;
+  Handle<SourceTextModule> module;
+  Handle<JSGeneratorObject> generator;
+  v8::Global<v8::Context> context;
+};
+
+}  // namespace
+
+void SourceTextModule::CallAsyncModuleFulfilled(
+    const FunctionCallbackInfo<Value>& info) {
+  // TODO(joshualitt) unique ptr
+  ExecuteAsyncModuleData* data = static_cast<ExecuteAsyncModuleData*>(
+      info.Data().As<v8::External>()->Value());
+  v8::Isolate* api_isolate = reinterpret_cast<v8::Isolate*>(data->isolate);
+  AsyncModuleExecutionFulfilled(data->isolate, data->module, data->generator,
+                                data->context.Get(api_isolate));
+  delete data;
+}
+void SourceTextModule::CallAsyncModuleRejected(
+    const FunctionCallbackInfo<Value>& info) {
+  // TODO(joshualitt) unique ptr
+  DCHECK_EQ(info.Length(), 1);
+  ExecuteAsyncModuleData* data = static_cast<ExecuteAsyncModuleData*>(
+      info.Data().As<v8::External>()->Value());
+  Handle<Object> exception = Utils::OpenHandle(*info[0]);
+  AsyncModuleExecutionRejected(data->isolate, data->module, exception);
+  delete data;
+}
+
+void SourceTextModule::AsyncModuleExecutionFulfilled(
     Isolate* isolate, Handle<SourceTextModule> module,
+    Handle<JSGeneratorObject> generator, v8::Local<v8::Context> context) {
+  DCHECK_EQ(module->status(), kEvaluated);
+  if (!module->async_evaluating()) {
+    DCHECK(!module->exception().IsTheHole(isolate));
+    return;
+  }
+  DCHECK(module->exception().IsTheHole(isolate));
+  module->set_async_evaluating(false);
+  for (int i = 0; i < module->async_parent_modules().Length(); i++) {
+    Handle<Tuple2> module_and_generator(
+        Tuple2::cast(module->async_parent_modules().Get(i)), isolate);
+    Handle<SourceTextModule> m(
+        SourceTextModule::cast(module_and_generator->value1()), isolate);
+    Handle<JSGeneratorObject> g(
+        JSGeneratorObject::cast(module_and_generator->value2()), isolate);
+    if (module->dfs_index() != module->dfs_ancestor_index()) {
+      DCHECK_LE(m->dfs_ancestor_index(), module->dfs_ancestor_index());
+    }
+    m->set_pending_async_dependencies(m->pending_async_dependencies() - 1);
+    if (!m->pending_async_dependencies() && m->exception().IsTheHole(isolate)) {
+      DCHECK(m->async_evaluating());
+      auto cycle_root = GetAsyncCycleRoot(isolate, m);
+      if (!cycle_root->exception().IsTheHole(isolate)) {
+        return;
+      }
+      if (m->async()) {
+        ExecuteAsyncModule(isolate, m, g, context);
+      } else {
+        ExecuteModule(isolate, m, g);
+        if (!isolate->has_pending_exception()) {
+          AsyncModuleExecutionFulfilled(isolate, m, g, context);
+        } else {
+          Handle<Object> exception =
+              handle(isolate->pending_exception(), isolate);
+          isolate->clear_pending_exception();
+          AsyncModuleExecutionRejected(isolate, m, exception);
+        }
+      }
+    }
+  }
+  if (!module->top_level_capability().IsUndefined(isolate)) {
+    DCHECK(module->dfs_index() == module->dfs_ancestor_index());
+    Handle<JSPromise> capability(
+        JSPromise::cast(module->top_level_capability()), isolate);
+    JSPromise::Resolve(capability, isolate->factory()->undefined_value())
+        .ToHandleChecked();
+  }
+}
+void SourceTextModule::AsyncModuleExecutionRejected(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    Handle<Object> exception) {
+  DCHECK(module->status() == kEvaluated || module->status() == kErrored);
+  if (!module->async_evaluating()) {
+    DCHECK(!module->exception().IsTheHole(isolate));
+    return;
+  }
+  DCHECK(module->exception().IsTheHole(isolate));
+  module->RecordError(*exception);
+  module->set_async_evaluating(false);
+  for (int i = 0; i < module->async_parent_modules().Length(); i++) {
+    Handle<Tuple2> module_and_generator(
+        Tuple2::cast(module->async_parent_modules().Get(i)), isolate);
+    Handle<SourceTextModule> m(
+        SourceTextModule::cast(module_and_generator->value1()), isolate);
+    if (module->dfs_index() != module->dfs_ancestor_index()) {
+      DCHECK(m->dfs_ancestor_index() == module->dfs_ancestor_index());
+    }
+    AsyncModuleExecutionRejected(isolate, m, exception);
+  }
+  if (!module->top_level_capability().IsUndefined(isolate)) {
+    DCHECK(module->dfs_index() == module->dfs_ancestor_index());
+    Handle<JSPromise> capability(
+        JSPromise::cast(module->top_level_capability()), isolate);
+    JSPromise::Reject(capability, exception);
+  }
+}
+
+void SourceTextModule::ExecuteAsyncModule(Isolate* isolate,
+                                          Handle<SourceTextModule> module,
+                                          Handle<JSGeneratorObject> generator,
+                                          v8::Local<v8::Context> context) {
+  DCHECK(module->status() == kEvaluating || module->status() == kEvaluated);
+  DCHECK(module->async());
+  module->set_async_evaluating(true);
+  Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
+  v8::Isolate* api_isolate =
+      reinterpret_cast<v8::Isolate*>(context->GetIsolate());
+
+  // setup handlers
+  ExecuteAsyncModuleData* data =
+      new ExecuteAsyncModuleData(isolate, module, generator, context);
+  Local<v8::External> edata = External::New(api_isolate, data);
+
+  Local<Function> on_fulfilled;
+  CHECK(v8::Function::New(context, CallAsyncModuleFulfilled, edata)
+            .ToLocal(&on_fulfilled));
+
+  Local<Function> on_rejected;
+  CHECK(v8::Function::New(context, CallAsyncModuleRejected, edata)
+            .ToLocal(&on_rejected));
+
+  Handle<Object> argv[] = {Utils::OpenHandle(*on_fulfilled),
+                           Utils::OpenHandle(*on_rejected)};
+  Execution::CallBuiltin(isolate, isolate->promise_then(), capability,
+                         arraysize(argv), argv)
+      .ToHandleChecked();
+  ExecuteModule(isolate, module, generator, capability).ToHandleChecked();
+}
+
+MaybeHandle<Object> SourceTextModule::ExecuteModule(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    Handle<JSGeneratorObject> generator, MaybeHandle<JSPromise> capability) {
+  // If we have an async module, then it has an associated
+  // JSAsyncFunctionObject, which we then evaluate with the passed in promise
+  // capability. Otherwise, we have a regular module with an associated
+  // JSGeneratorObject.
+  if (module->async()) {
+    DCHECK(capability.ToHandleChecked()->IsJSPromise());
+    Handle<JSAsyncFunctionObject> async_function_object =
+        Handle<JSAsyncFunctionObject>::cast(generator);
+    async_function_object->set_promise(*capability.ToHandleChecked());
+
+    Handle<JSFunction> resume(
+        isolate->native_context()->async_module_evaluate_internal(), isolate);
+    Handle<Object> result;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        Execution::Call(isolate, resume, async_function_object, 0, nullptr),
+        Object);
+    return result;
+  } else {
+    DCHECK(capability.is_null());
+    Handle<JSFunction> resume(
+        isolate->native_context()->generator_next_internal(), isolate);
+    Handle<Object> result;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        Execution::Call(isolate, resume, generator, 0, nullptr), Object);
+    DCHECK(JSIteratorResult::cast(*result).done().BooleanValue(isolate));
+    // To match the pre-async behavior, we return the value of the iterator.
+    return handle(JSIteratorResult::cast(*result).value(), isolate);
+  }
+}
+
+MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    v8::Local<v8::Context> context,
     ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
+  if (module->status() == kEvaluated) {
+    if (module->exception().IsTheHole(isolate)) {
+      return handle(Smi::FromInt(*dfs_index), isolate);
+    } else {
+      return handle(module->exception(), isolate);
+    }
+  }
+  if (module->status() == kEvaluating) {
+    return handle(Smi::FromInt(*dfs_index), isolate);
+  }
+  // TODO(joshualitt) preserving this optimization means we need to create a
+  // tuple of module and generator in the async case. Is it worth it?
   Handle<JSGeneratorObject> generator(JSGeneratorObject::cast(module->code()),
                                       isolate);
+  Handle<ArrayList> async_parent_modules = ArrayList::New(isolate, 0);
   module->set_code(
       generator->function().shared().scope_info().ModuleDescriptorInfo());
   module->SetStatus(kEvaluating);
   module->set_dfs_index(*dfs_index);
   module->set_dfs_ancestor_index(*dfs_index);
+  module->set_pending_async_dependencies(0);
+  module->set_raw_async_parent_modules(*async_parent_modules);
   stack->push_front(module);
   (*dfs_index)++;
 
@@ -598,40 +860,89 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
   for (int i = 0, length = requested_modules->length(); i < length; ++i) {
     Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
                                     isolate);
-    RETURN_ON_EXCEPTION(
-        isolate, Module::Evaluate(isolate, requested_module, stack, dfs_index),
-        Object);
+    if (requested_module->IsSourceTextModule()) {
+      Handle<SourceTextModule> required_module(
+          SourceTextModule::cast(*requested_module), isolate);
+      RETURN_ON_EXCEPTION(isolate,
+                          InnerModuleEvaluation(isolate, required_module,
+                                                context, stack, dfs_index),
+                          Object);
+      DCHECK_GE(required_module->status(), kEvaluating);
+      DCHECK_NE(required_module->status(), kErrored);
+      SLOW_DCHECK(
+          // {requested_module} is evaluating iff it's on the {stack}.
+          (requested_module->status() == kEvaluating) ==
+          std::count_if(stack->begin(), stack->end(), [&](Handle<Module> m) {
+            return *m == *requested_module;
+          }));
 
-    DCHECK_GE(requested_module->status(), kEvaluating);
-    DCHECK_NE(requested_module->status(), kErrored);
-    SLOW_DCHECK(
-        // {requested_module} is evaluating iff it's on the {stack}.
-        (requested_module->status() == kEvaluating) ==
-        std::count_if(stack->begin(), stack->end(), [&](Handle<Module> m) {
-          return *m == *requested_module;
-        }));
+      if (required_module->status() == kEvaluating) {
+        module->set_dfs_ancestor_index(
+            std::min(module->dfs_ancestor_index(),
+                     required_module->dfs_ancestor_index()));
+      } else {
+        required_module = GetAsyncCycleRoot(isolate, required_module);
+        DCHECK(required_module->status() == kEvaluated);
+        if (!required_module->exception().IsTheHole(isolate)) {
+          return handle(required_module->exception(), isolate);
+        }
+      }
+      if (required_module->async_evaluating()) {
+        module->set_pending_async_dependencies(
+            module->pending_async_dependencies() + 1);
 
-    if (requested_module->status() == kEvaluating) {
-      // SyntheticModules go straight to kEvaluated so this must be a
-      // SourceTextModule
-      module->set_dfs_ancestor_index(
-          std::min(module->dfs_ancestor_index(),
-                   Handle<SourceTextModule>::cast(requested_module)
-                       ->dfs_ancestor_index()));
+        // Wrap the module and generator in a tuple for async execution.
+        Handle<SourceTextModule> global_module(
+            isolate->global_handles()->Create(*module));
+        Handle<JSGeneratorObject> global_generator(
+            isolate->global_handles()->Create(*generator));
+        Handle<Tuple2> global_tuple(
+            isolate->global_handles()->Create(*isolate->factory()->NewTuple2(
+                global_module, global_generator, AllocationType::kYoung)));
+        required_module->append_to_async_parent_modules(isolate, global_tuple);
+      }
+    } else {
+      RETURN_ON_EXCEPTION(isolate,
+                          Module::Evaluate(isolate, requested_module, context),
+                          Object);
     }
   }
 
-  // Evaluation of module body.
-  Handle<JSFunction> resume(
-      isolate->native_context()->generator_next_internal(), isolate);
-  Handle<Object> result;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result, Execution::Call(isolate, resume, generator, 0, nullptr),
-      Object);
-  DCHECK(JSIteratorResult::cast(*result).done().BooleanValue(isolate));
+  // The spec returns the module index, but before async modules v8 returned
+  // the value result from calling next on the module's implicit iterator, we
+  // compromise and return the value for synchronous execution and otherwise
+  // the module index.
+  // TODO(joshualitt) we should probably settle on one or the other.
+  Handle<Object> result = handle(Smi::FromInt(*dfs_index), isolate);
+  if (module->pending_async_dependencies() > 0) {
+    module->set_async_evaluating(true);
+  } else if (module->async()) {
+    SourceTextModule::ExecuteAsyncModule(isolate, module, generator, context);
+  } else {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result, ExecuteModule(isolate, module, generator), Object);
+  }
 
   CHECK(MaybeTransitionComponent(isolate, module, stack, kEvaluated));
-  return handle(JSIteratorResult::cast(*result).value(), isolate);
+  return result;
+}
+
+Handle<SourceTextModule> SourceTextModule::GetAsyncCycleRoot(
+    Isolate* isolate, Handle<SourceTextModule> module) {
+  DCHECK(module->status() == kEvaluated);
+  if (!module->async_parent_modules().Length()) {
+    return module;
+  }
+  while (module->dfs_index() > module->dfs_ancestor_index()) {
+    DCHECK(module->async_parent_modules().Length());
+    Handle<SourceTextModule> next_cycle_module(
+        SourceTextModule::cast(module->async_parent_modules().Get(0)), isolate);
+    DCHECK_LE(next_cycle_module->dfs_ancestor_index(),
+              module->dfs_ancestor_index());
+    module = next_cycle_module;
+  }
+  DCHECK(module->dfs_index() == module->dfs_ancestor_index());
+  return module;
 }
 
 void SourceTextModule::Reset(Isolate* isolate,
