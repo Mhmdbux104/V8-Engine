@@ -820,9 +820,11 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
             value <= Smi::kMaxValue && c0_ != '.' && !IsIdentifierStart(c0_)) {
           next().smi_value_ = static_cast<uint32_t>(value);
 
-          if (kind == DECIMAL_WITH_LEADING_ZERO) {
+          if (kind == IMPLICIT_OCTAL) {
             octal_pos_ = Location(start_pos, source_pos());
             octal_message_ = MessageTemplate::kStrictDecimalWithLeadingZero;
+          } else if (kind == DECIMAL_WITH_LEADING_ZERO) {
+            return Token::ILLEGAL;
           }
           return Token::SMI;
         }
