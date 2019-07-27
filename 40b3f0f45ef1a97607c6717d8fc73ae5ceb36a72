@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef283e1f_3a19acd5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5589,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2019-07-27T04:29:10Z",
+      "side": 1,
+      "message": "Does this mean not needed, or needed but not implemented? It would be good to clarify.",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62c04cd_26a0088a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2019-07-27T04:29:10Z",
+      "side": 1,
+      "message": "relies on a frame pointer",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992d87c9_3e2b5ac3",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2019-07-27T04:29:10Z",
+      "side": 1,
+      "message": "Why constexpr here and const elsewhere? For basic integer constants I would expect const to be sufficient.",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3966b977_0b91b76f",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2019-07-27T04:29:10Z",
+      "side": 1,
+      "message": "const implies static in C++, so the static can be omitted, FWIW.",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56b1fece_ccc38d94",
+        "filename": "test/cctest/test-stack-unwinding-win64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2019-07-27T04:29:10Z",
+      "side": 1,
+      "message": "You probably want this declared as const char* const, or const char unwinding_win64_test_source[]. The latter is generally preferable.\n\nCurrently you have a mutable pointer to const char, which I don\u0027t think you want. A const char array is inherently const, and avoids wasting space on a pointer as well as the actual array.",
+      "revId": "40b3f0f45ef1a97607c6717d8fc73ae5ceb36a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
