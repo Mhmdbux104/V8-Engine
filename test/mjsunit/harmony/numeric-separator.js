@@ -41,11 +41,6 @@
   assertEquals(binary, 0b01010);
 }
 {
-  const leadingZeros = 09_1_3;
-  assertEquals(leadingZeros, 0913);
-}
-
-{
   const dot1 = 9_1.1_3;
   assertEquals(dot1, 91.13);
 
@@ -114,3 +109,5 @@ assertThrows('0o7__77', SyntaxError);
 assertThrows('0777_', SyntaxError);
 assertThrows('07__77', SyntaxError);
 assertThrows('07_7_7', SyntaxError);
+assertThrows('09_1_3', SyntaxError);
+assertThrows('07_9_3', SyntaxError);
