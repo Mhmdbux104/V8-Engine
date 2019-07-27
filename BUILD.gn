@@ -633,6 +633,13 @@ config("toolchain") {
       ldflags += [ "-rdynamic" ]
     }
 
+    if (is_freebsd && v8_enable_backtrace) {
+      ldflags += [
+        "-rdynamic",
+        "-lexecinfo",
+      ]
+    }
+
     defines += [ "DEBUG" ]
     if (v8_enable_slow_dchecks) {
       defines += [ "ENABLE_SLOW_DCHECKS" ]
