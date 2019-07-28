@@ -62,6 +62,7 @@ namespace internal {
   /* Punctuators (ECMA-262, section 7.7, page 15). */              \
   /* BEGIN Property */                                             \
   T(PERIOD, ".", 0)                                                \
+  T(QUESTION_PERIOD, "?.", 0)                                      \
   T(LBRACK, "[", 0)                                                \
   /* END Property */                                               \
   /* END Member */                                                 \
@@ -262,7 +263,8 @@ class V8_EXPORT_PRIVATE Token {
   }
 
   static bool IsMember(Value token) {
-    return IsInRange(token, TEMPLATE_SPAN, LBRACK);
+    return IsInRange(token, TEMPLATE_SPAN, LBRACK) &&
+           token != Token::QUESTION_PERIOD;
   }
 
   static bool IsProperty(Value token) {
