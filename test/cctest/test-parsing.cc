@@ -390,6 +390,7 @@ bool TokenIsPropertyOrCall(Token::Value token) {
     case Token::TEMPLATE_SPAN:
     case Token::TEMPLATE_TAIL:
     case Token::PERIOD:
+    case Token::QUESTION_PERIOD:
     case Token::LBRACK:
     case Token::LPAREN:
       return true;
@@ -430,6 +431,7 @@ bool TokenIsTemplate(Token::Value token) {
 bool TokenIsProperty(Token::Value token) {
   switch (token) {
     case Token::PERIOD:
+    case Token::QUESTION_PERIOD:
     case Token::LBRACK:
       return true;
     default:
