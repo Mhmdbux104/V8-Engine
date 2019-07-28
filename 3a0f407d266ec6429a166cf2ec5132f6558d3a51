@@ -94,6 +94,30 @@
       "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5e11a0_d9435f1e",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-28T07:32:02Z",
+      "side": 0,
+      "message": "Fixed, s390x and ppc64 worked for me. I have changed using FLAG_no_write_barriers so that the structure won\u0027t be changed, and the compiler won\u0027t complain about un-used variable as well. Theses two architectures should be good",
+      "parentUuid": "9d577a40_9dc4970d",
+      "range": {
+        "startLine": 1622,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 12
+      },
+      "revId": "3a0f407d266ec6429a166cf2ec5132f6558d3a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
