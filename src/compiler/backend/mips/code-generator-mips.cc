@@ -878,22 +878,24 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                            i.InputDoubleRegister(0), DetermineStubCallMode());
       break;
     case kArchStoreWithWriteBarrier: {
-      RecordWriteMode mode =
-          static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
       Register object = i.InputRegister(0);
       Register index = i.InputRegister(1);
       Register value = i.InputRegister(2);
+      __ Addu(kScratchReg, object, index);
+      __ sw(value, MemOperand(kScratchReg));
+#ifndef V8_DISABLE_WRITE_BARRIERS
+      RecordWriteMode mode =
+          static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
       Register scratch0 = i.TempRegister(0);
       Register scratch1 = i.TempRegister(1);
       auto ool = new (zone())
           OutOfLineRecordWrite(this, object, index, value, scratch0, scratch1,
                                mode, DetermineStubCallMode());
-      __ Addu(kScratchReg, object, index);
-      __ sw(value, MemOperand(kScratchReg));
       __ CheckPageFlag(object, scratch0,
                        MemoryChunk::kPointersFromHereAreInterestingMask, ne,
                        ool->entry());
       __ bind(ool->exit());
+#endif
       break;
     }
     case kArchStackSlot: {
