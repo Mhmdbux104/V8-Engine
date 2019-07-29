@@ -161,7 +161,8 @@ Node* RepresentationChanger::GetRepresentationFor(
 
   // Handle the no-op shortcuts when no checking is necessary.
   if (use_info.type_check() == TypeCheckKind::kNone ||
-      output_rep != MachineRepresentation::kWord32) {
+      (output_rep != MachineRepresentation::kWord32 &&
+       output_rep != MachineRepresentation::kWord64)) {
     if (use_info.representation() == output_rep) {
       // Representations are the same. That's a no-op.
       return node;
@@ -223,7 +224,8 @@ Node* RepresentationChanger::GetRepresentationFor(
     case MachineRepresentation::kWord64:
       DCHECK(use_info.type_check() == TypeCheckKind::kNone ||
              use_info.type_check() == TypeCheckKind::kSigned64 ||
-             use_info.type_check() == TypeCheckKind::kBigInt);
+             use_info.type_check() == TypeCheckKind::kBigInt ||
+             use_info.type_check() == TypeCheckKind::kBigInt64);
       return GetWord64RepresentationFor(node, output_rep, output_type, use_node,
                                         use_info);
     case MachineRepresentation::kSimd128:
@@ -434,7 +436,9 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
       op = machine()->ChangeInt64ToFloat64();
       node = jsgraph()->graph()->NewNode(op, node);
       op = simplified()->ChangeFloat64ToTaggedPointer();
-    } else if (output_type.Is(Type::BigInt())) {
+    } else if (output_type.Is(Type::BigInt64())) {
+      op = simplified()->ChangeInt64ToBigInt();
+    } else if (output_type.Is(Type::BigUint64())) {
       op = simplified()->ChangeUint64ToBigInt();
     } else {
       return TypeError(node, output_rep, output_type,
@@ -574,9 +578,12 @@ Node* RepresentationChanger::GetTaggedRepresentationFor(
     } else if (output_type.Is(cache_->kSafeInteger)) {
       // int64 -> tagged
       op = simplified()->ChangeInt64ToTagged();
-    } else if (output_type.Is(Type::BigInt())) {
+    } else if (output_type.Is(Type::BigUint64())) {
       // uint64 -> BigInt
       op = simplified()->ChangeUint64ToBigInt();
+    } else if (output_type.Is(Type::BigInt64())) {
+      // int64 -> BigInt
+      op = simplified()->ChangeInt64ToBigInt();
     } else {
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kTagged);
@@ -876,6 +883,7 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
       case TypeCheckKind::kNumberOrOddball:
         return jsgraph()->Float64Constant(m.Value());
       case TypeCheckKind::kBigInt:
+      case TypeCheckKind::kBigInt64:
       case TypeCheckKind::kHeapObject:
       case TypeCheckKind::kSigned32:
       case TypeCheckKind::kSigned64:
@@ -1358,6 +1366,21 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kWord64);
     }
+  } else if (output_rep == MachineRepresentation::kWord64 &&
+             use_info.type_check() == TypeCheckKind::kBigInt64) {
+    if (output_type.Is(Type::BigInt64())) {
+      return node;
+    } else if (output_type.Is(Type::BigUint64())) {
+      op = simplified()->CheckedUint64ToInt64(use_info.feedback());
+    } else {
+      return TypeError(node, output_rep, output_type,
+                       MachineRepresentation::kWord64);
+    }
+  } else if (output_rep == MachineRepresentation::kWord64 &&
+             use_info.type_check() == TypeCheckKind::kBigInt &&
+             (output_type.Is(Type::BigInt64()) ||
+              output_type.Is(Type::BigUint64()))) {
+    return node;
   } else if (output_rep == MachineRepresentation::kFloat32) {
     if (output_type.Is(cache_->kInt64)) {
       // float32 -> float64 -> int64
@@ -1401,15 +1424,25 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kWord64);
     }
-  } else if (IsAnyTagged(output_rep) &&
-             use_info.truncation().IsUsedAsWord64() &&
-             (use_info.type_check() == TypeCheckKind::kBigInt ||
-              output_type.Is(Type::BigInt()))) {
-    node = GetTaggedPointerRepresentationFor(node, output_rep, output_type,
-                                             use_node, use_info);
-    op = simplified()->TruncateBigIntToUint64();
   } else if (CanBeTaggedPointer(output_rep)) {
-    if (output_type.Is(cache_->kInt64)) {
+    if (use_info.type_check() == TypeCheckKind::kBigInt64) {
+      if (!output_type.Is(Type::BigInt())) {
+        node = InsertConversion(
+            node, simplified()->CheckBigInt(use_info.feedback()), use_node);
+      }
+      if (output_type.Is(Type::BigInt64())) {
+        op = simplified()->TruncateBigIntToUint64();
+      } else {
+        op = simplified()->CheckedBigIntToInt64(use_info.feedback());
+      }
+    } else if (use_info.truncation().IsUsedAsWord64() &&
+               (use_info.type_check() == TypeCheckKind::kBigInt ||
+                output_type.Is(Type::BigInt()))) {
+      node = GetTaggedPointerRepresentationFor(node, output_rep, output_type,
+                                               use_node, use_info);
+      op = simplified()->TruncateBigIntToUint64();
+
+    } else if (output_type.Is(cache_->kInt64)) {
       op = simplified()->ChangeTaggedToInt64();
     } else if (use_info.type_check() == TypeCheckKind::kSigned64) {
       op = simplified()->CheckedTaggedToInt64(

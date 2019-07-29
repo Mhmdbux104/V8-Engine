@@ -689,6 +689,7 @@ struct JSOperatorGlobalCache final {
       k##Name##NumberOrOddballOperator;                                       \
   Name##Operator<BinaryOperationHint::kString> k##Name##StringOperator;       \
   Name##Operator<BinaryOperationHint::kBigInt> k##Name##BigIntOperator;       \
+  Name##Operator<BinaryOperationHint::kBigInt64> k##Name##BigInt64Operator;   \
   Name##Operator<BinaryOperationHint::kAny> k##Name##AnyOperator;
   BINARY_OP_LIST(BINARY_OP)
 #undef BINARY_OP
@@ -753,6 +754,8 @@ CACHED_OP_LIST(CACHED_OP)
         return &cache_.k##Name##StringOperator;                       \
       case BinaryOperationHint::kBigInt:                              \
         return &cache_.k##Name##BigIntOperator;                       \
+      case BinaryOperationHint::kBigInt64:                            \
+        return &cache_.k##Name##BigInt64Operator;                     \
       case BinaryOperationHint::kAny:                                 \
         return &cache_.k##Name##AnyOperator;                          \
     }                                                                 \

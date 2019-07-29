@@ -1083,4 +1083,11 @@
   '*': [SKIP],
 }], # variant == jitless and not embedded_builtins
 
+##############################################################################
+['arch not in [x64, arm64, mips64el, ppc64, s390x]', {
+  # BigInt64 feedback not implemented on 32 bit architectures
+  # crbug.com/v8/9407
+  'compiler/bigint-speculative-add-64': [SKIP],
+}] # arch not in [x64, arm64, mips64el, ppc64, s390x]
+
 ]

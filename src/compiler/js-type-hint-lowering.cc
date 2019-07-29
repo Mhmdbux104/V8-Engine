@@ -39,9 +39,10 @@ bool BinaryOperationHintToNumberOperationHint(
     case BinaryOperationHint::kNone:
     case BinaryOperationHint::kString:
     case BinaryOperationHint::kBigInt:
-      break;
+    case BinaryOperationHint::kBigInt64:
+      return false;
   }
-  return false;
+  UNREACHABLE();
 }
 
 bool BinaryOperationHintToBigIntOperationHint(
@@ -58,6 +59,9 @@ bool BinaryOperationHintToBigIntOperationHint(
       return false;
     case BinaryOperationHint::kBigInt:
       *bigint_hint = BigIntOperationHint::kBigInt;
+      return true;
+    case BinaryOperationHint::kBigInt64:
+      *bigint_hint = BigIntOperationHint::kBigInt64;
       return true;
   }
   UNREACHABLE();
@@ -165,7 +169,11 @@ class JSSpeculativeBinopBuilder final {
   const Operator* SpeculativeBigIntOp(BigIntOperationHint hint) {
     switch (op_->opcode()) {
       case IrOpcode::kJSAdd:
-        return simplified()->SpeculativeBigIntAdd(hint);
+        if (hint == BigIntOperationHint::kBigInt64) {
+          return simplified()->SpeculativeBigInt64Add();
+        } else {
+          return simplified()->SpeculativeBigIntAdd(hint);
+        }
       default:
         break;
     }

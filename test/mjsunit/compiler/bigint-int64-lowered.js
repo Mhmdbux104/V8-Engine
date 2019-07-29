@@ -62,10 +62,19 @@ function TestInt64LoweredOperations() {
   assertEquals(57n, BigInt.asUintN(8, x));
 
   let y = 7n;
-  for(let i = 0; i < 10; ++i) {
+  for (let i = 0; i < 10; ++i) {
     y = BigInt.asUintN(4, y + 16n);
   }
   assertEquals(7n, y);
+
+  let z = 0n;
+  let a = 0n;
+  for (let i = 0; i < 10; ++i) {
+    a = 18n;
+    z = BigInt.asUintN(64, -(a + 3n));
+  }
+  assertEquals(18n, a);
+  assertEquals(BigInt("0xFFFFFFFFFFFFFFEB"), z);
 }
 
 function OptimizeAndTest(fn) {

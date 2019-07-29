@@ -73,6 +73,37 @@ class BigIntBuiltinsAssembler : public CodeStubAssembler {
                       std::make_pair(MachineType::AnyTagged(), y)));
     return result;
   }
+
+  void GotoIfNotInSafeBigInt64AddRange(TNode<BigInt> bigint,
+                                       Label* if_overflow) {
+    DCHECK(Is64());
+
+    Label done(this);
+    TNode<IntPtrT> length = ReadBigIntLength(bigint);
+    GotoIf(IntPtrGreaterThan(length, IntPtrConstant(1)), if_overflow);
+    GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &done);
+
+    // If the two most significant bits of {bigint} are 0, the result of an
+    // addition is definitely in the safe int64 range.
+    const uint64_t mask = 3ULL << 62;
+    TNode<UintPtrT> lsd = LoadBigIntDigit(bigint, 0);
+    GotoIfNot(Word64Equal(Word64And(TNode<Word64T>::UncheckedCast(lsd),
+                                    Int64Constant(mask)),
+                          Int64Constant(0)),
+              if_overflow);
+    Goto(&done);
+
+    BIND(&done);
+  }
+
+  TNode<BigInt> TryBigInt64Add(Node* context, TNode<BigInt> lhs,
+                               TNode<BigInt> rhs, Label* if_overflow) {
+    DCHECK(Is64());
+
+    GotoIfNotInSafeBigInt64AddRange(lhs, if_overflow);
+    GotoIfNotInSafeBigInt64AddRange(rhs, if_overflow);
+    return CAST(CallBuiltin(Builtins::kBigIntAddNoThrow, context, lhs, rhs));
+  }
 };
 
 }  // namespace internal
