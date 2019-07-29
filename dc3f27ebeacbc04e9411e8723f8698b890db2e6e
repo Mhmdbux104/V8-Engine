@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05ee1570_6ec4aa9f",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-29T12:51:27Z",
+      "side": 1,
+      "message": "Is it possible for this transformation to destroy the split-edge form of a graph? I am thinking of the case where the {successor} being merged into the {block} has multiple successors, and the {block} has multiple predecessors. Could this lead to any problems when the special RPO is computed?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 31
+      },
+      "revId": "dc3f27ebeacbc04e9411e8723f8698b890db2e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e110938_61eadcb3",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-29T12:51:27Z",
+      "side": 1,
+      "message": "nit: These includes shouldn\u0027t be needed. Lets drop them.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "dc3f27ebeacbc04e9411e8723f8698b890db2e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7e6869_2b059527",
+        "filename": "src/compiler/schedule.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-29T12:51:27Z",
+      "side": 1,
+      "message": "nit: Doesn\u0027t look like this forward declaration is needed any longer. Lets drop it.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "dc3f27ebeacbc04e9411e8723f8698b890db2e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e329e9d6_66b86c02",
+        "filename": "src/compiler/schedule.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-29T12:51:27Z",
+      "side": 1,
+      "message": "nit: Doesn\u0027t look like this forward declaration is needed any longer. Lets drop it.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "dc3f27ebeacbc04e9411e8723f8698b890db2e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08fcc508_240fca56",
+        "filename": "src/compiler/schedule.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-29T12:51:27Z",
+      "side": 1,
+      "message": "suggestion: How would you feel about having a {ClearBlockById} instead of making this an arbitrarily mutable reference? AFAICT it is only used to null-out some blocks. I think a dedicated method for this would be much safer.",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 27
+      },
+      "revId": "dc3f27ebeacbc04e9411e8723f8698b890db2e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
