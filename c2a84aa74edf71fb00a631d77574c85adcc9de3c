@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aaa397b_09d9f033",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-29T05:46:39Z",
+      "side": 1,
+      "message": "Just a question: Why was this added here? Because we Tail call the builtin?",
+      "revId": "c2a84aa74edf71fb00a631d77574c85adcc9de3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
