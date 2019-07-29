@@ -22,6 +22,30 @@
       "revId": "f2abe6f99a20514ccb925f3e716facdf2cdc4535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7d02f8_99a04e31",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2831,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-29T23:53:43Z",
+      "side": 1,
+      "message": "Looks like this was the result of a git cl format, it\u0027s somehow finicky about having I8x16 in the Marco, I\u0027ve changed it to NARROW instead and it seems to fix itself.",
+      "parentUuid": "c010abee_8041a54a",
+      "range": {
+        "startLine": 2831,
+        "startChar": 0,
+        "endLine": 2831,
+        "endChar": 24
+      },
+      "revId": "f2abe6f99a20514ccb925f3e716facdf2cdc4535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
