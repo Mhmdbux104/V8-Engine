@@ -1680,9 +1680,9 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       }
       break;
     case Builtins::kFastFunctionPrototypeBind:
-      if (arguments.size() >= 2 &&
+      if (arguments.size() >= 1 &&
           speculation_mode != SpeculationMode::kDisallowSpeculation) {
-        Hints const& receiver_hints = arguments[1];
+        Hints const& receiver_hints = arguments[0];
         ProcessHintsForFunctionBind(receiver_hints);
       }
       break;
