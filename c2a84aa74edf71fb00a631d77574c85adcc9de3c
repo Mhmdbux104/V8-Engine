@@ -34,6 +34,24 @@
       "revId": "c2a84aa74edf71fb00a631d77574c85adcc9de3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b472b456_ce740b0f",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-29T23:12:56Z",
+      "side": 1,
+      "message": "Yes, as Jakob pointed out, we need it for deeply nested proxy case. E.g. https://cs.chromium.org/chromium/src/v8/test/mjsunit/regress/regress-7716.js?rcl\u003d3d031db7c516800cb87bcdea2378608ca726f10a\u0026l\u003d10",
+      "parentUuid": "391b11e5_6c85e266",
+      "revId": "c2a84aa74edf71fb00a631d77574c85adcc9de3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
