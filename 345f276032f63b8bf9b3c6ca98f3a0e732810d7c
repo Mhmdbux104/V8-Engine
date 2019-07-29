@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "31dea33f_9313d4d1",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-29T17:17:14Z",
+      "side": 1,
+      "message": "We might need to generalize this when you work on removing the remaining FastPropertyAt call.",
+      "parentUuid": "d9907076_0496a79c",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69b4ba77_1ee1399e",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-29T13:12:41Z",
       "side": 1,
       "message": "Nit: It\u0027d be nice to turn this into a function with a return value of walk_prototypes. The ProcessBuiltinCall is already long enough and IMO we should try to keep the cases as small as possible. Eventually you might want to inline ProcessConstantForOrdinaryHasInstance into it.",
+      "range": {
+        "startLine": 1691,
+        "startChar": 8,
+        "endLine": 1697,
+        "endChar": 9
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21d8d94_8133eb72",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-29T17:17:14Z",
+      "side": 1,
+      "message": "ProcessConstantForOrdinaryHasInstance is used in other places, so I\u0027m not sure what inlining you mean.\n\nI can introduce a separate function for this stuff above though.",
+      "parentUuid": "69b4ba77_1ee1399e",
       "range": {
         "startLine": 1691,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "77ff7a66_55d38041",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-29T17:17:14Z",
+      "side": 1,
+      "message": "Yes but then there\u0027s nothing to do.",
+      "parentUuid": "1e085336_6466ace4",
+      "range": {
+        "startLine": 2274,
+        "startChar": 2,
+        "endLine": 2274,
+        "endChar": 3
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a313e078_fa9fe4c4",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "708c86d4_a1542ed0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-29T17:17:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a313e078_fa9fe4c4",
+      "range": {
+        "startLine": 2283,
+        "startChar": 10,
+        "endLine": 2283,
+        "endChar": 36
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc21b56_22f3d76e",
         "filename": "test/mjsunit/compiler/instanceof4.js",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922abc0f_3863bf1d",
+        "filename": "test/mjsunit/compiler/instanceof4.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-29T17:17:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8dc21b56_22f3d76e",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

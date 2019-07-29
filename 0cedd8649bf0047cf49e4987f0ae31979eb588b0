@@ -22,6 +22,30 @@
       "revId": "0cedd8649bf0047cf49e4987f0ae31979eb588b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5f06eb_faa94d48",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-29T17:17:14Z",
+      "side": 0,
+      "message": "The determination happens during the prototype walk in the access info computation. The comment makes no sense to me.",
+      "parentUuid": "b405b1a4_759a2bb1",
+      "range": {
+        "startLine": 444,
+        "startChar": 7,
+        "endLine": 444,
+        "endChar": 31
+      },
+      "revId": "0cedd8649bf0047cf49e4987f0ae31979eb588b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
