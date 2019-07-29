@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b3ceb9_1d912142",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-29T14:58:23Z",
+      "side": 1,
+      "message": "Since macro-assemblers and backends of s390/pcc check for FLAG_no_write_barriers, lets change these and other backends to check FLAG_no_write_barriers.\n\nYou can use \"if (V8_UNLIKELY(FLAG_no_write_barriers))\"",
+      "range": {
+        "startLine": 961,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 33
+      },
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
