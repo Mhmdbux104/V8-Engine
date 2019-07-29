@@ -16,6 +16,24 @@
       "revId": "c2a84aa74edf71fb00a631d77574c85adcc9de3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391b11e5_6c85e266",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-29T06:38:24Z",
+      "side": 1,
+      "message": "+1 please add a comment why we do stack check here. AFAIK a manual stack check in CSA/Torque builtins is only needed if we can end up in a deep recursion not involving any JS frames.",
+      "parentUuid": "4aaa397b_09d9f033",
+      "revId": "c2a84aa74edf71fb00a631d77574c85adcc9de3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
