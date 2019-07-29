@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e6bec35_595e1e43",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-29T06:43:09Z",
+      "side": 1,
+      "message": "q: Is the length guaranteed to be non-negative / should we CSA_ASSERT that / or use Above rather than GreaterThan?",
+      "revId": "305dd794fee80cfdd833d3e17065f71ae28710bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
