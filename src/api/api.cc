@@ -8427,6 +8427,17 @@ void Isolate::SetJitCodeEventHandler(JitCodeEventOptions options,
   isolate->logger()->SetCodeEventHandler(options, event_handler);
 }
 
+void Isolate::SetHostCallResolver(HostCallResolver resolver) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->set_host_call_resolver(resolver);
+}
+
+Local<Value> Isolate::RegisterHostLocal(Local<Value> host_value) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::Handle<i::Object> result(*Utils::OpenHandle(*host_value), isolate);
+  return Utils::ToLocal(result);
+}
+
 void Isolate::SetStackLimit(uintptr_t stack_limit) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   CHECK(stack_limit);
