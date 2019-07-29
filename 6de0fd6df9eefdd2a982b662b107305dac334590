@@ -39,6 +39,24 @@
       "revId": "6de0fd6df9eefdd2a982b662b107305dac334590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c957ca95_2586bee1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-29T09:42:04Z",
+      "side": 1,
+      "message": "We don\u0027t want to modify this vector, that\u0027s why we pass it as const.",
+      "parentUuid": "f7f9f3bc_05bae2a8",
+      "revId": "6de0fd6df9eefdd2a982b662b107305dac334590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
