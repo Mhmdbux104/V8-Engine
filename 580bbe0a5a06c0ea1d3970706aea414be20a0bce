@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c4a7461_faecafe7",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4265,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-29T19:10:34Z",
+      "side": 1,
+      "message": "nit: for consistency, set op_encoding \u003d 0 here and move 0x4 * B8 to the return statement.",
+      "range": {
+        "startLine": 4265,
+        "startChar": 0,
+        "endLine": 4265,
+        "endChar": 29
+      },
+      "revId": "580bbe0a5a06c0ea1d3970706aea414be20a0bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c09e90_4faac6d0",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4084,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-29T19:10:34Z",
+      "side": 1,
+      "message": "Should you use ArithmeticShiftRight for signed T?",
+      "range": {
+        "startLine": 4084,
+        "startChar": 0,
+        "endLine": 4084,
+        "endChar": 27
+      },
+      "revId": "580bbe0a5a06c0ea1d3970706aea414be20a0bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
