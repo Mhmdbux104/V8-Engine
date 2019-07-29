@@ -22,6 +22,29 @@
       "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec479c1_332bedda",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-29T15:28:23Z",
+      "side": 1,
+      "message": "Some bots are red. I think moving this before the write barrier invocation will fix it.\n(the same for other architectures)",
+      "range": {
+        "startLine": 1049,
+        "startChar": 6,
+        "endLine": 1049,
+        "endChar": 42
+      },
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
