@@ -375,7 +375,9 @@ class Checksum {
     // alignment. However, we do not control alignment for external snapshots.
     // DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload.begin()),
     //                  kIntptrSize));
+#if !defined(V8_SNAPSHOT_COMPRESSION)
     DCHECK(IsAligned(payload.length(), kIntptrSize));
+#endif
     const uintptr_t* cur = reinterpret_cast<const uintptr_t*>(payload.begin());
     const uintptr_t* end = cur + payload.length() / kIntptrSize;
     while (cur < end) {
