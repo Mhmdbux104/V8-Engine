@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "337a37a2_beb3d1a5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-29T09:09:26Z",
+      "side": 1,
+      "message": "It looks like {OptimizedCompilationJob::stack_limit} is never used, we only use it for the {UnoptimizedCompilationJob}. So instead of having the field on the base class {CompilationJob}, I would vote to move it to {UnoptimizedCompilationJob}. That way it is statically clear that the value is actually unused and we don\u0027t need to pass a fake \"0\" here. WDYT?",
+      "range": {
+        "startLine": 1060,
+        "startChar": 8,
+        "endLine": 1060,
+        "endChar": 31
+      },
+      "revId": "cc0e62ae0adf5d2d49eb08b6b3b6516789232344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
