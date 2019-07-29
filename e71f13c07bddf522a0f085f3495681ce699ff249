@@ -22,6 +22,30 @@
       "revId": "e71f13c07bddf522a0f085f3495681ce699ff249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30cdc3c2_54e5af46",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-07-29T11:57:26Z",
+      "side": 1,
+      "message": "I wanted to keep things coherent with the constructor taking an intptr_t, but I can change both to uintptr_t.",
+      "parentUuid": "e2d6309a_bd557cbb",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 10
+      },
+      "revId": "e71f13c07bddf522a0f085f3495681ce699ff249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
