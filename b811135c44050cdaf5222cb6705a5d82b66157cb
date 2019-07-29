@@ -93,6 +93,30 @@
       "revId": "b811135c44050cdaf5222cb6705a5d82b66157cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efcd0529_3aa8f00e",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-07-29T08:52:48Z",
+      "side": 1,
+      "message": "Generated code should not allocated in RO.",
+      "parentUuid": "5619f910_fda36750",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 11
+      },
+      "revId": "b811135c44050cdaf5222cb6705a5d82b66157cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
