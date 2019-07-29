@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4c4b2b0_0c50d390",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4265,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-29T23:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c4a7461_faecafe7",
+      "range": {
+        "startLine": 4265,
+        "startChar": 0,
+        "endLine": 4265,
+        "endChar": 29
+      },
+      "revId": "580bbe0a5a06c0ea1d3970706aea414be20a0bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43a83854_0b47d000",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4c77ff03_9036d70e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-29T23:24:37Z",
+      "side": 1,
+      "message": "Good catch, we don\u0027t actually need it here since I\u0027ve split out the I64x2ShrS visitor down below. Fixed to UseUniqueRegister instead.",
+      "parentUuid": "43a83854_0b47d000",
+      "range": {
+        "startLine": 2758,
+        "startChar": 38,
+        "endLine": 2758,
+        "endChar": 41
+      },
+      "revId": "580bbe0a5a06c0ea1d3970706aea414be20a0bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3c09e90_4faac6d0",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "580bbe0a5a06c0ea1d3970706aea414be20a0bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c172541_22875189",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4084,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-29T23:24:37Z",
+      "side": 1,
+      "message": "Thanks for the pointer, that\u0027s definitely the more correct one. Fixed to use ArithmeticShiftRight.",
+      "parentUuid": "a3c09e90_4faac6d0",
+      "range": {
+        "startLine": 4084,
+        "startChar": 0,
+        "endLine": 4084,
+        "endChar": 27
+      },
+      "revId": "580bbe0a5a06c0ea1d3970706aea414be20a0bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
