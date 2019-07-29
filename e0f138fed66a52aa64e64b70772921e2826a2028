@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b0dc8e8_b2c80c98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-29T21:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5b4a7ae_a54625ed",
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57cdc4ac_a1ef8c01",
         "filename": "src/snapshot/serializer-common.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e8414c67_fe647fb7",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-29T21:22:04Z",
+      "side": 1,
+      "message": "Yea, CreateSnapshotBlob calls this, and since zlib messes up the alignment, this check shouldn\u0027t happen. Added comment",
+      "parentUuid": "57cdc4ac_a1ef8c01",
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3732c99e_a3919e3a",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9551ae11_2e9954a1",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-29T21:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3732c99e_a3919e3a",
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
