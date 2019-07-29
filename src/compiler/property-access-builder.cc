@@ -109,6 +109,7 @@ void PropertyAccessBuilder::BuildCheckMaps(
                              *effect, control);
 }
 
+// TODO(neis): Brokerize.
 Node* PropertyAccessBuilder::BuildCheckValue(Node* receiver, Node** effect,
                                              Node* control,
                                              Handle<HeapObject> value) {

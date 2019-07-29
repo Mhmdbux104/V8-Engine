@@ -79,3 +79,89 @@
   %OptimizeFunctionOnNextCall(foo);
   assertTrue(foo());
 })();
+
+(function() {
+  class A {};
+  var a = new A;
+
+  function foo() {
+    return A[Symbol.hasInstance](a);
+  };
+
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(foo());
+  assertTrue(foo());
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(foo());
+})();
+
+(function() {
+  class A {};
+  var a = new A;
+  a.bla = 42;
+
+  function foo() {
+    a.bla;
+    return A[Symbol.hasInstance](a);
+  };
+
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(foo());
+  assertTrue(foo());
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(foo());
+})();
+
+(function() {
+  class A {};
+  var a = new A;
+  var f = A.bind({});
+
+  function foo() {
+    return f[Symbol.hasInstance](a);
+  };
+
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(foo());
+  assertTrue(foo());
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(foo());
+
+  // JSCallReducer::ReduceFunctionPrototypeHasInstance ->
+  // JSNativeContextSpecialization::ReduceJSOrdinaryHasInstance ->
+  // JSNativeContextSpecialization::ReduceJSInstanceOf (on bound_target_function)
+  // ~~~~~>
+  // JSCallReducer::ReduceFunctionPrototypeHasInstance
+  // JSNativeContextSpecialization::ReduceJSOrdinaryHasInstance ->
+  // JSNativeContextSpecialization::ReduceJSHasInPrototypeChain
+})();
+
+(function() {
+  class A {};
+  var a = new A;
+
+  function foo() {
+    return a instanceof A;
+  };
+
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(foo());
+  assertTrue(foo());
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(foo());
+})();
+
+// simple test for bind serialization
+(function() {
+  function bla(x) { return this[x] }
+
+  function foo() {
+    return bla.bind([true])(0);
+  };
+
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(foo());
+  assertTrue(foo());
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(foo());
+})();
