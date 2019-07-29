@@ -73,6 +73,30 @@
       "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4d3b15_edc7778c",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-29T20:59:07Z",
+      "side": 1,
+      "message": "We considered this, but right now Chromium doesn\u0027t have a zlib repo checked in, it just has copy pasted code from an old zlib repo. We have a few options:\n\n1) Have v8 mirror Chromium\u0027s current third_party/zlib repo, minus third_party/zlib/google. We believe this would have to be approved by someone in V8?\n2) Have the \"official\" version of zlib checked into V8. https://github.com/madler/zlib We\u0027re not sure how different this version is from Chromium\u0027s version (hopefully not a lot), and this may have to go through third_party review\n3) Copy Chromium\u0027s third_party/zlib repo minus /google directly into V8\n4) Leave it as is",
+      "parentUuid": "6ce0ad84_226b4bff",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
