@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <float.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -78,39 +79,35 @@ void int64_to_float32_wrapper(Address data) {
   WriteUnalignedValue<float>(data, static_cast<float>(input));
 }
 
-void uint64_to_float32_wrapper(Address data) {
-  uint64_t input = ReadUnalignedValue<uint64_t>(data);
-  float result = static_cast<float>(input);
-
-#if V8_CC_MSVC
-  // With MSVC we use static_cast<float>(uint32_t) instead of
-  // static_cast<float>(uint64_t) to achieve round-to-nearest-ties-even
-  // semantics. The idea is to calculate
-  // static_cast<float>(high_word) * 2^32 + static_cast<float>(low_word). To
-  // achieve proper rounding in all cases we have to adjust the high_word
-  // with a "rounding bit" sometimes. The rounding bit is stored in the LSB of
-  // the high_word if the low_word may affect the rounding of the high_word.
-  uint32_t low_word = static_cast<uint32_t>(input & 0xFFFFFFFF);
-  uint32_t high_word = static_cast<uint32_t>(input >> 32);
-
-  float shift = static_cast<float>(1ull << 32);
-  // If the MSB of the high_word is set, then we make space for a rounding bit.
-  if (high_word < 0x80000000) {
-    high_word <<= 1;
-    shift = static_cast<float>(1ull << 31);
+#if defined(V8_OS_WIN)
+namespace {
+// On Windows, the precision of the FP stack registers can be set to less than
+// 64 bits (80 bits in total). In that case, the uint64-to-float32 conversion
+// of C++ does not satisfy the WebAssembly specification. With this scope, we
+// adjust the precision of the FP stack registers to do a correct computation.
+class FPIncreasePrecisionScope {
+ public:
+  FPIncreasePrecisionScope() {
+    // Save the current state.
+    _controlfp_s(&state_, 0, 0);
+    // Set the FP control state to full precision.
+    _controlfp(_PC_64, MCW_PC);
   }
 
-  if ((high_word & 0xFE000000) && low_word) {
-    // Set the rounding bit.
-    high_word |= 1;
-  }
+  ~FPIncreasePrecisionScope() { _controlfp(state_, MCW_PC); }
 
-  result = static_cast<float>(high_word);
-  result *= shift;
-  result += static_cast<float>(low_word);
+ private:
+  uint32_t state_;
+};
+}  // namespace
 #endif
 
-  WriteUnalignedValue<float>(data, result);
+void uint64_to_float32_wrapper(Address data) {
+  uint64_t input = ReadUnalignedValue<uint64_t>(data);
+#if defined(V8_OS_WIN)
+  FPIncreasePrecisionScope scope;
+#endif
+  WriteUnalignedValue<float>(data, static_cast<float>(input));
 }
 
 void int64_to_float64_wrapper(Address data) {
