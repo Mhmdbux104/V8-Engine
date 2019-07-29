@@ -1570,6 +1570,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsFloat32(node), VisitRoundUint32ToFloat32(node);
     case IrOpcode::kRoundUint64ToFloat32:
       return MarkAsFloat64(node), VisitRoundUint64ToFloat32(node);
+    case IrOpcode::kRoundUint32PairToFloat32:
+      return MarkAsFloat32(node), VisitRoundUint32PairToFloat32(node);
     case IrOpcode::kRoundUint64ToFloat64:
       return MarkAsFloat64(node), VisitRoundUint64ToFloat64(node);
     case IrOpcode::kBitcastFloat64ToInt64:

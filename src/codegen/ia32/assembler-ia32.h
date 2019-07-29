@@ -495,6 +495,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void mov(Register dst, Operand src);
   void mov(Register dst, Register src);
   void mov(Operand dst, const Immediate& x);
+  void mov(Operand dst, int32_t imm32);
   void mov(Operand dst, Handle<HeapObject> handle);
   void mov(Operand dst, Register src);
   void mov(Operand dst, Address src, RelocInfo::Mode);
@@ -791,6 +792,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   void fadd(int i);
   void fadd_i(int i);
+  void fadd_s(Operand src);
   void fsub(int i);
   void fsub_i(int i);
   void fmul(int i);

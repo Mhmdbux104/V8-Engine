@@ -723,6 +723,13 @@ void InstructionSelector::VisitWord32PairSar(Node* node) {
   VisitWord32PairShift(this, kIA32SarPair, node);
 }
 
+void InstructionSelector::VisitRoundUint32PairToFloat32(Node* node) {
+  IA32OperandGenerator g(this);
+  Emit(kIA32Uint32PairToFloat32, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+       g.UseFloatImmediate(18446744073709551616.0f));
+}
+
 void InstructionSelector::VisitWord32Ror(Node* node) {
   VisitShift(this, node, kIA32Ror);
 }
@@ -2446,6 +2453,7 @@ InstructionSelector::SupportedMachineOperatorFlags() {
              MachineOperatorBuilder::kFloat32RoundTiesEven |
              MachineOperatorBuilder::kFloat64RoundTiesEven;
   }
+  flags |= MachineOperatorBuilder::kRoundUint32PairToFloat32;
   return flags;
 }
 

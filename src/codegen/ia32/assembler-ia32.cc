@@ -603,6 +603,13 @@ void Assembler::mov(Operand dst, const Immediate& x) {
   emit(x);
 }
 
+void Assembler::mov(Operand dst, int32_t imm) {
+  EnsureSpace ensure_space(this);
+  EMIT(0xC7);
+  emit_operand(eax, dst);
+  emit(imm);
+}
+
 void Assembler::mov(Operand dst, Address src, RelocInfo::Mode rmode) {
   EnsureSpace ensure_space(this);
   EMIT(0xC7);
@@ -1889,6 +1896,12 @@ void Assembler::fninit() {
 void Assembler::fadd(int i) {
   EnsureSpace ensure_space(this);
   emit_farith(0xDC, 0xC0, i);
+}
+
+void Assembler::fadd_s(Operand src) {
+  EnsureSpace ensure_space(this);
+  EMIT(0xD8);
+  emit_operand(eax, src);
 }
 
 void Assembler::fadd_i(int i) {

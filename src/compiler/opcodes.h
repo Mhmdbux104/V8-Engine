@@ -690,6 +690,7 @@
   V(RoundInt64ToFloat64)                    \
   V(RoundUint32ToFloat32)                   \
   V(RoundUint64ToFloat32)                   \
+  V(RoundUint32PairToFloat32)               \
   V(RoundUint64ToFloat64)                   \
   V(BitcastFloat32ToInt32)                  \
   V(BitcastFloat64ToInt64)                  \

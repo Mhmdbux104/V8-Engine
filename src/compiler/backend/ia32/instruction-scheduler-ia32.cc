@@ -38,6 +38,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kIA32ShlPair:
     case kIA32ShrPair:
     case kIA32SarPair:
+    case kIA32Uint32PairToFloat32:
     case kIA32Ror:
     case kIA32Lzcnt:
     case kIA32Tzcnt:
