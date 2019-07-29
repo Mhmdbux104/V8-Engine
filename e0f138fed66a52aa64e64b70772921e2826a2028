@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "a5b4a7ae_a54625ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1286337
+      },
+      "writtenOn": "2019-07-29T20:33:42Z",
+      "side": 1,
+      "message": "nit: Chromium provides the zlib library in //third_party/zlib",
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57cdc4ac_a1ef8c01",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1286337
+      },
+      "writtenOn": "2019-07-29T20:33:42Z",
+      "side": 1,
+      "message": "Why are we ifdefing this check?\n\nI think the comment above could also have a note about why. I\u0027m presuming this is because zlib doesn\u0027t guarantee it will output a file that is a multiple of 8 bytes (or whatever alignment they are looking for)",
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3732c99e_a3919e3a",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1286337
+      },
+      "writtenOn": "2019-07-29T20:33:42Z",
+      "side": 1,
+      "message": "We are already conditionally using these lengths above to calculate size - maybe we just have 2 variables - startup_bytes_size and read_only_bytes_size",
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ce0ad84_226b4bff",
         "filename": "src/third_party/zlib/compression_utils.cc",
         "patchSetId": 3
