@@ -92,10 +92,13 @@ class Snapshot : public AllStatic {
   static uint32_t ExtractNumContexts(const v8::StartupData* data);
   static uint32_t ExtractContextOffset(const v8::StartupData* data,
                                        uint32_t index);
-  static Vector<const byte> ExtractStartupData(const v8::StartupData* data);
-  static Vector<const byte> ExtractReadOnlyData(const v8::StartupData* data);
+  static Vector<const byte> ExtractStartupData(const v8::StartupData* data,
+                                               std::string* output = nullptr);
+  static Vector<const byte> ExtractReadOnlyData(const v8::StartupData* data,
+                                                std::string* output = nullptr);
   static Vector<const byte> ExtractContextData(const v8::StartupData* data,
-                                               uint32_t index);
+                                               uint32_t index,
+                                               std::string* output = nullptr);
 
   static uint32_t GetHeaderValue(const v8::StartupData* data, uint32_t offset) {
     return base::ReadLittleEndianValue<uint32_t>(
