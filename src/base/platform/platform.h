@@ -333,15 +333,18 @@ class V8_BASE_EXPORT Thread {
   virtual ~Thread();
 
   // Start new thread by calling the Run() method on the new thread.
-  void Start();
+  bool Start();
 
   // Start new thread and wait until Run() method is called on the new thread.
-  void StartSynchronously() {
+  bool StartSynchronously() {
     start_semaphore_ = new Semaphore(0);
-    Start();
-    start_semaphore_->Wait();
-    delete start_semaphore_;
-    start_semaphore_ = nullptr;
+    if (Start()) {
+      start_semaphore_->Wait();
+      delete start_semaphore_;
+      start_semaphore_ = nullptr;
+      return true;
+    }
+    return false;
   }
 
   // Wait until thread terminates.
