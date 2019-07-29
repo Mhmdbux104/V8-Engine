@@ -716,6 +716,7 @@ class ArrowHeadParsingScope : public ExpressionParsingScope<Types> {
       VariableProxy* proxy = proxy_initializer_pair.first;
       int initializer_position = proxy_initializer_pair.second;
       bool was_added;
+      proxy->clear_is_assigned();
       this->parser()->DeclareAndBindVariable(proxy, kind, mode, result,
                                              &was_added, initializer_position);
       if (!was_added) {
