@@ -59,6 +59,13 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
   // Allocates pages at given address, returns true on success.
   bool AllocatePagesAt(Address address, size_t size, Permission access);
 
+  void* MapFile(void* address, size_t size, size_t alignment,
+                PageAllocator::Permission access, int fd,
+                off_t offset) override {
+    // TODO(jabolopes): Not implemented.
+    return reinterpret_cast<void*>(-1);
+  }
+
   bool FreePages(void* address, size_t size) override;
 
   bool ReleasePages(void* address, size_t size, size_t new_size) override;

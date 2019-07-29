@@ -250,6 +250,12 @@ class PageAllocator {
                               Permission permissions) = 0;
 
   /**
+   * Maps a file in range with the given alignment and permission.
+   */
+  virtual void* MapFile(void* address, size_t length, size_t alignment,
+                        Permission permissions, int fd, off_t offset) = 0;
+
+  /**
    * Frees memory in a range that was allocated by a call to AllocatePages.
    */
   virtual bool FreePages(void* address, size_t length) = 0;

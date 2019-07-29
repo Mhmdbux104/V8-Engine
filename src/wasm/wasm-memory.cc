@@ -137,6 +137,96 @@ void* TryAllocateBackingStore(WasmMemoryTracker* memory_tracker, Heap* heap,
   return memory;
 }
 
+// TODO(jabolopes): Copied from TryAllocateBackingStore. Deduplicate code.
+void* TryMapFile(WasmMemoryTracker* memory_tracker, Heap* heap, size_t size,
+                 size_t max_size, void** allocation_base,
+                 size_t* allocation_length, int fd, off_t offset) {
+  using AllocationStatus = WasmMemoryTracker::AllocationStatus;
+#if V8_TARGET_ARCH_64_BIT
+  constexpr bool kRequireFullGuardRegions = true;
+#else
+  constexpr bool kRequireFullGuardRegions = false;
+#endif
+  // Let the WasmMemoryTracker know we are going to reserve a bunch of
+  // address space.
+  size_t reservation_size = std::max(max_size, size);
+  bool did_retry = false;
+
+  auto reserve_memory_space = [&] {
+    // For guard regions, we always allocate the largest possible offset
+    // into the heap, so the addressable memory after the guard page can
+    // be made inaccessible.
+    //
+    // To protect against 32-bit integer overflow issues, we also
+    // protect the 2GiB before the valid part of the memory buffer.
+    *allocation_length =
+        kRequireFullGuardRegions
+            ? RoundUp(kWasmMaxHeapOffset + kNegativeGuardSize, CommitPageSize())
+            : RoundUp(base::bits::RoundUpToPowerOfTwo(reservation_size),
+                      kWasmPageSize);
+    DCHECK_GE(*allocation_length, size);
+    DCHECK_GE(*allocation_length, kWasmPageSize);
+
+    return memory_tracker->ReserveAddressSpace(*allocation_length);
+  };
+  if (!RunWithGCAndRetry(reserve_memory_space, heap, &did_retry)) {
+    // Reset reservation_size to initial size so that at least the initial size
+    // can be allocated if maximum size reservation is not possible.
+    reservation_size = size;
+
+    // We are over the address space limit. Fail.
+    //
+    // When running under the correctness fuzzer (i.e.
+    // --correctness-fuzzer-suppressions is preset), we crash
+    // instead so it is not incorrectly reported as a correctness
+    // violation. See https://crbug.com/828293#c4
+    if (FLAG_correctness_fuzzer_suppressions) {
+      FATAL("could not allocate wasm memory");
+    }
+    AddAllocationStatusSample(
+        heap->isolate(), AllocationStatus::kAddressSpaceLimitReachedFailure);
+    return nullptr;
+  }
+
+  // The Reserve makes the whole region inaccessible by default.
+  DCHECK_NULL(*allocation_base);
+  auto allocate_pages = [&] {
+    *allocation_base =
+        MapFile(GetPlatformPageAllocator(), nullptr, *allocation_length,
+                kWasmPageSize, PageAllocator::kNoAccess, fd, offset);
+    return *allocation_base != nullptr;
+  };
+  if (!RunWithGCAndRetry(allocate_pages, heap, &did_retry)) {
+    memory_tracker->ReleaseReservation(*allocation_length);
+    AddAllocationStatusSample(heap->isolate(), AllocationStatus::kOtherFailure);
+    return nullptr;
+  }
+
+  byte* memory = reinterpret_cast<byte*>(*allocation_base);
+  if (kRequireFullGuardRegions) {
+    memory += kNegativeGuardSize;
+  }
+
+  // Make the part we care about accessible.
+  auto commit_memory = [&] {
+    return size == 0 || SetPermissions(GetPlatformPageAllocator(), memory,
+                                       RoundUp(size, kWasmPageSize),
+                                       PageAllocator::kReadWrite);
+  };
+  // SetPermissions commits the extra memory, which may put us over the
+  // process memory limit. If so, report this as an OOM.
+  if (!RunWithGCAndRetry(commit_memory, heap, &did_retry)) {
+    V8::FatalProcessOutOfMemory(nullptr, "TryMapFile");
+  }
+
+  memory_tracker->RegisterAllocation(heap->isolate(), *allocation_base,
+                                     *allocation_length, memory, size);
+  AddAllocationStatusSample(heap->isolate(),
+                            did_retry ? AllocationStatus::kSuccessAfterRetry
+                                      : AllocationStatus::kSuccess);
+  return memory;
+}
+
 #if V8_TARGET_ARCH_MIPS64
 // MIPS64 has a user space of 2^40 bytes on most processors,
 // address space limits needs to be smaller.
@@ -626,6 +716,15 @@ void DetachMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer,
   buffer->set_is_wasm_memory(false);
   buffer->set_is_detachable(true);
   buffer->Detach();
+}
+
+void* MapFileToMemory(Isolate* isolate, size_t size, int fd, off_t offset) {
+  WasmMemoryTracker* memory_tracker = isolate->wasm_engine()->memory_tracker();
+
+  void* allocation_base = nullptr;
+  size_t allocation_length = 0;
+  return TryMapFile(memory_tracker, isolate->heap(), size, size,
+                    &allocation_base, &allocation_length, fd, offset);
 }
 
 }  // namespace wasm

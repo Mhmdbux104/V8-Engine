@@ -42,6 +42,14 @@ void* PageAllocator::AllocatePages(void* address, size_t size, size_t alignment,
                             static_cast<base::OS::MemoryPermission>(access));
 }
 
+void* PageAllocator::MapFile(void* address, size_t size, size_t alignment,
+                             PageAllocator::Permission access, int fd,
+                             off_t offset) {
+  return base::OS::MapFile(address, size, alignment,
+                           static_cast<base::OS::MemoryPermission>(access), fd,
+                           offset);
+}
+
 bool PageAllocator::FreePages(void* address, size_t size) {
   return base::OS::Free(address, size);
 }

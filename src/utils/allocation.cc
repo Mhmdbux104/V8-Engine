@@ -177,6 +177,23 @@ void* AllocatePages(v8::PageAllocator* page_allocator, void* address,
   return result;
 }
 
+void* MapFile(v8::PageAllocator* page_allocator, void* address, size_t size,
+              size_t alignment, PageAllocator::Permission access, int fd,
+              off_t offset) {
+  DCHECK_NOT_NULL(page_allocator);
+  DCHECK_EQ(address, AlignedAddress(address, alignment));
+  DCHECK(IsAligned(size, page_allocator->AllocatePageSize()));
+  void* result = nullptr;
+  for (int i = 0; i < kAllocationTries; ++i) {
+    result =
+        page_allocator->MapFile(address, size, alignment, access, fd, offset);
+    if (result != nullptr) break;
+    size_t request_size = size + alignment - page_allocator->AllocatePageSize();
+    if (!OnCriticalMemoryPressure(request_size)) break;
+  }
+  return result;
+}
+
 bool FreePages(v8::PageAllocator* page_allocator, void* address,
                const size_t size) {
   DCHECK_NOT_NULL(page_allocator);

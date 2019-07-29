@@ -145,6 +145,15 @@ void* Allocate(void* address, size_t size, OS::MemoryPermission access) {
   return result;
 }
 
+void* MapFile(void* address, size_t size, OS::MemoryPermission access, int fd,
+              off_t offset) {
+  const int prot = GetProtectionFromMemoryPermission(access);
+  const int flags = GetFlagsForMemoryPermission(access);
+  void* const result = mmap(address, size, prot, flags, fd, offset);
+  if (result == MAP_FAILED) return nullptr;
+  return result;
+}
+
 #endif  // !V8_OS_FUCHSIA
 
 }  // namespace
@@ -288,6 +297,43 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   size_t request_size = size + (alignment - page_size);
   request_size = RoundUp(request_size, OS::AllocatePageSize());
   void* result = base::Allocate(address, request_size, access);
+  if (result == nullptr) return nullptr;
+
+  // Unmap memory allocated before the aligned base address.
+  uint8_t* base = static_cast<uint8_t*>(result);
+  uint8_t* aligned_base = reinterpret_cast<uint8_t*>(
+      RoundUp(reinterpret_cast<uintptr_t>(base), alignment));
+  if (aligned_base != base) {
+    DCHECK_LT(base, aligned_base);
+    size_t prefix_size = static_cast<size_t>(aligned_base - base);
+    CHECK(Free(base, prefix_size));
+    request_size -= prefix_size;
+  }
+  // Unmap memory allocated after the potentially unaligned end.
+  if (size != request_size) {
+    DCHECK_LT(size, request_size);
+    size_t suffix_size = request_size - size;
+    CHECK(Free(aligned_base + size, suffix_size));
+    request_size -= suffix_size;
+  }
+
+  DCHECK_EQ(size, request_size);
+  return static_cast<void*>(aligned_base);
+}
+
+// static
+//
+// TODO(jabolopes): Copied from Allocate. Deduplicate alignment code.
+void* OS::MapFile(void* address, size_t size, size_t alignment,
+                  MemoryPermission access, int fd, off_t offset) {
+  size_t page_size = AllocatePageSize();
+  DCHECK_EQ(0, size % page_size);
+  DCHECK_EQ(0, alignment % page_size);
+  address = AlignedAddress(address, alignment);
+  // Add the maximum misalignment so we are guaranteed an aligned base address.
+  size_t request_size = size + (alignment - page_size);
+  request_size = RoundUp(request_size, OS::AllocatePageSize());
+  void* result = base::MapFile(address, request_size, access, fd, offset);
   if (result == nullptr) return nullptr;
 
   // Unmap memory allocated before the aligned base address.
