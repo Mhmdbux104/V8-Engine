@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66c238a9_6acedb85",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-29T15:25:05Z",
+      "side": 1,
+      "message": "The case you\u0027re describing produces a block that has both multiple predecessors and multiple successors, but this doesn\u0027t mean there is a critical edge that would need splitting. The case can happen in the normal pipeline too:\n\n  \\|/\n Merge\n   |\n  Branch\n  |     \\\n IfFalse IfTrue\n\nThis results in one basic block with multiple predecessors and successors.\nThe only way for us to destroy edge-split form is to add multiple predecessor to a (potentially morally) IfTrue-headed block or similar.",
+      "parentUuid": "05ee1570_6ec4aa9f",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 31
+      },
+      "revId": "dc3f27ebeacbc04e9411e8723f8698b890db2e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e110938_61eadcb3",
         "filename": "src/compiler/schedule.cc",
         "patchSetId": 4
