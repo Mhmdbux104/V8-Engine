@@ -1462,6 +1462,21 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
 }
 
 // static
+int32_t WasmMemoryObject::MapFile(Isolate* isolate,
+                                  Handle<WasmMemoryObject> memory_object,
+                                  size_t length, int fd, off_t offset) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"), "MapFile");
+  Handle<JSArrayBuffer> buffer(memory_object->array_buffer(), isolate);
+  if (buffer->is_shared() && !FLAG_wasm_grow_shared_memory) return -1;
+  auto* memory_tracker = isolate->wasm_engine()->memory_tracker();
+  if (!memory_tracker->IsWasmMemoryGrowable(buffer)) return -1;
+
+  // TODO(jabolopes): Handle return value.
+  (void)wasm::MapFileToMemory(isolate, length, fd, offset);
+  return 0;
+}
+
+// static
 MaybeHandle<WasmGlobalObject> WasmGlobalObject::New(
     Isolate* isolate, MaybeHandle<JSArrayBuffer> maybe_untagged_buffer,
     MaybeHandle<FixedArray> maybe_tagged_buffer, wasm::ValueType type,

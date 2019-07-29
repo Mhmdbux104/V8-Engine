@@ -29,6 +29,10 @@ class V8_BASE_EXPORT PageAllocator
   void* AllocatePages(void* address, size_t size, size_t alignment,
                       PageAllocator::Permission access) override;
 
+  void* MapFile(void* address, size_t size, size_t alignment,
+                PageAllocator::Permission access, int fd,
+                off_t offset) override;
+
   bool FreePages(void* address, size_t size) override;
 
   bool ReleasePages(void* address, size_t size, size_t new_size) override;

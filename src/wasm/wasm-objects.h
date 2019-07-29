@@ -366,6 +366,11 @@ class WasmMemoryObject : public JSObject {
   V8_EXPORT_PRIVATE static int32_t Grow(Isolate*, Handle<WasmMemoryObject>,
                                         uint32_t pages);
 
+  // TODO(jabolopes): What is the return type for a pointer?
+  V8_EXPORT_PRIVATE static int32_t MapFile(
+      Isolate* isolate, Handle<WasmMemoryObject> memory_object, size_t length,
+      int fd, off_t offset);
+
   OBJECT_CONSTRUCTORS(WasmMemoryObject, JSObject);
 };
 

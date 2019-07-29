@@ -282,6 +282,9 @@ V8_EXPORT_PRIVATE void DetachMemoryBuffer(Isolate* isolate,
                                           Handle<JSArrayBuffer> buffer,
                                           bool free_memory);
 
+V8_EXPORT_PRIVATE void* MapFileToMemory(Isolate* isolate, size_t size, int fd,
+                                        off_t offset);
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

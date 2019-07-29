@@ -112,6 +112,13 @@ V8_WARN_UNUSED_RESULT void* AllocatePages(v8::PageAllocator* page_allocator,
                                           size_t alignment,
                                           PageAllocator::Permission access);
 
+V8_EXPORT_PRIVATE
+V8_WARN_UNUSED_RESULT void* MapFile(v8::PageAllocator* page_allocator,
+                                    void* address, size_t size,
+                                    size_t alignment,
+                                    PageAllocator::Permission access, int fd,
+                                    off_t offset);
+
 // Frees memory allocated by a call to AllocatePages. |address| and |size| must
 // be multiples of AllocatePageSize(). Returns true on success, otherwise false.
 V8_EXPORT_PRIVATE

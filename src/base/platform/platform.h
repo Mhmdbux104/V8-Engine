@@ -270,6 +270,11 @@ class V8_BASE_EXPORT OS {
                                               size_t alignment,
                                               MemoryPermission access);
 
+  V8_WARN_UNUSED_RESULT static void* MapFile(void* address, size_t size,
+                                             size_t alignment,
+                                             MemoryPermission access, int fd,
+                                             off_t offset);
+
   V8_WARN_UNUSED_RESULT static bool Free(void* address, const size_t size);
 
   V8_WARN_UNUSED_RESULT static bool Release(void* address, size_t size);
