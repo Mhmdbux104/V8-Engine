@@ -22,6 +22,30 @@
       "revId": "6181e95259b3d3297454ab5f1ce41024c6821c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4fd37f_e68dda2a",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-29T07:58:28Z",
+      "side": 1,
+      "message": "Renamed to IsFastRegExp_Permissive and updated the comment.",
+      "parentUuid": "09193ef4_9c2f68cc",
+      "range": {
+        "startLine": 137,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "6181e95259b3d3297454ab5f1ce41024c6821c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
