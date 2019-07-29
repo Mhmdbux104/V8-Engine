@@ -1250,6 +1250,16 @@ int DisassemblerIA32::MemoryFPUInstruction(int escape_opcode, int modrm_byte,
   const char* mnem = "?";
   int regop = (modrm_byte >> 3) & 0x7;  // reg/op field of modrm byte.
   switch (escape_opcode) {
+    case 0xD8:
+      switch (regop) {
+        case 0:
+          mnem = "fadd";
+          break;
+        default:
+          UnimplementedInstruction();
+      }
+      break;
+
     case 0xD9:
       switch (regop) {
         case 0:

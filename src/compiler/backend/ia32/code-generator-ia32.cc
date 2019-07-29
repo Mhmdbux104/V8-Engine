@@ -1197,6 +1197,25 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ SarPair_cl(i.InputRegister(1), i.InputRegister(0));
       }
       break;
+    case kIA32Uint32PairToFloat32: {
+      __ AllocateStackSpace(kUInt64Size);
+      __ mov(Operand(esp, 0), i.InputRegister(0));
+      __ mov(Operand(esp, 4), i.InputRegister(1));
+      __ fild_d(Operand(esp, 0));
+      __ cmp(i.InputRegister(1), 0);
+      Label store_back;
+      __ j(positive, &store_back);
+      // The difference of the signed and unsigned interpretation of negative
+      // int64 values.
+      constexpr float uint64_to_int64_difference = 18446744073709551616.0f;
+      __ mov(Operand(esp, 0), bit_cast<int32_t>(uint64_to_int64_difference));
+      __ fadd_s(Operand(esp, 0));
+      __ bind(&store_back);
+      __ fstp_s(Operand(esp, 0));
+      __ movss(i.OutputFloatRegister(), Operand(esp, 0));
+      __ add(esp, Immediate(kUInt64Size));
+      break;
+    }
     case kIA32Ror:
       if (HasImmediateInput(instr, 1)) {
         __ ror(i.OutputOperand(), i.InputInt5(1));

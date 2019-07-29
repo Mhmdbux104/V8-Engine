@@ -926,7 +926,7 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       op = m->RoundInt64ToFloat32();
       break;
     case wasm::kExprF32UConvertI64:
-      if (m->Is32()) {
+      if (m->Is32() && !m->RoundUint32PairToFloat32().IsSupported()) {
         return BuildF32UConvertI64(input);
       }
       op = m->RoundUint64ToFloat32();

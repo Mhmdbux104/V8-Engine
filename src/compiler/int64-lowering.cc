@@ -406,6 +406,16 @@ void Int64Lowering::LowerNode(Node* node) {
       node->NullAllInputs();
       break;
     }
+    case IrOpcode::kRoundUint64ToFloat32: {
+      DCHECK_EQ(1, node->InputCount());
+      Node* input = node->InputAt(0);
+      node->ReplaceInput(0, GetReplacementLow(input));
+      node->AppendInput(zone(), GetReplacementHigh(input));
+      NodeProperties::ChangeOp(node,
+                               machine()->RoundUint32PairToFloat32().op());
+      ReplaceNode(node, node, nullptr);
+      break;
+    }
     case IrOpcode::kInt64Add: {
       DCHECK_EQ(2, node->InputCount());
 
