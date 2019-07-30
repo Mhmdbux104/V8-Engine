@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c240e16_5b670c96",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "nit: 80-char lines please.",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0d228ca_702726dc",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -19,6 +36,23 @@
         "endLine": 62,
         "endChar": 50
       },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20e440c_264eb1fc",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "nit: const auto\u0026",
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -48,6 +82,91 @@
     },
     {
       "key": {
+        "uuid": "b0c2a683_e965f579",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "I\u0027m curious, isn\u0027t startup_string.data() already \u0027const char*\u0027?",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a7365dc_6025969b",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "nit: to be consistent with above, \u0027context_bytes_length\u0027 and \u0027context_bytes\u0027.",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83115137_9e0ac1bb",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "Not \u0027context_strings_bytes\u0027?",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d3e275_a8f643f3",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL here and elsewhere",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb95bc7_f17ec750",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "nit: DCHECK_NULL here and elsewhere",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "612df79d_b16735b4",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -65,6 +184,57 @@
         "endLine": 324,
         "endChar": 6
       },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c570ce26_24a7a31c",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "I haven\u0027t looked at following files yet but this is a weird interface; looking at this without knowing the impl I wonder what the difference between string and Vector output is.",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fb12c7_76394808",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "If we end up keeping this file, please add a note that it is a modified copy of \nchromium/src/third_party/zlib/google/compression_utils.cc. I\u0027m also curious what the differences to that file are?",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4482179a_31fc4ec0",
+        "filename": "src/third_party/zlib/compression_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T09:03:05Z",
+      "side": 1,
+      "message": "Could this also be const\u0026?",
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
