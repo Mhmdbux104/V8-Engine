@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dea6004_c0381046",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-30T11:47:17Z",
+      "side": 1,
+      "message": "nit: I think this is unused now, lets drop it.",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 12
+      },
+      "revId": "e3ba04d2c8bc569b238cc39498ea6448c4c77080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ead158_44f903d1",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-30T11:47:17Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 1354,
+        "startChar": 0,
+        "endLine": 1354,
+        "endChar": 23
+      },
+      "revId": "e3ba04d2c8bc569b238cc39498ea6448c4c77080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
