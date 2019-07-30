@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "9ce07615_f7896ad9",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba33a616_f8a495a0",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c20e440c_264eb1fc",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -246,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "0f907b83_69d2b933",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:20:14Z",
+      "side": 1,
+      "message": "DChecks removed due to other changes",
+      "parentUuid": "72d3e275_a8f643f3",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb95bc7_f17ec750",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -260,6 +302,24 @@
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a436646_04db8e3f",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:20:14Z",
+      "side": 1,
+      "message": "DChecks removed due to other changes",
+      "parentUuid": "4cb95bc7_f17ec750",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -286,6 +346,30 @@
     },
     {
       "key": {
+        "uuid": "ad2b9cdf_c50f89a5",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "612df79d_b16735b4",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 6
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c570ce26_24a7a31c",
         "filename": "src/snapshot/snapshot.h",
         "patchSetId": 5
@@ -300,6 +384,24 @@
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1fa305_ac12c10b",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:20:14Z",
+      "side": 1,
+      "message": "Added a comment to clarify use",
+      "parentUuid": "c570ce26_24a7a31c",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -334,6 +436,24 @@
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e5139e_480c748a",
+        "filename": "src/third_party/zlib/compression_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4482179a_31fc4ec0",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
