@@ -637,6 +637,13 @@ class RegisterValues {
 
   Float32 GetFloatRegister(unsigned n) const {
     DCHECK(n < arraysize(double_registers_));
+#if V8_TARGET_ARCH_S390X
+    return Float32::FromBits(
+        static_cast<uint32_t>(double_registers_[n].get_bits() >> 32));
+#elif V8_TARGET_ARCH_PPC64
+    float float_val = static_cast<float>(double_registers_[n].get_scalar());
+    return Float32::FromBits(bit_cast<uint32_t>(float_val));
+#else
     if (kSimpleFPAliasing) {
       return Float32::FromBits(
           static_cast<uint32_t>(double_registers_[n].get_bits()));
@@ -646,6 +653,7 @@ class RegisterValues {
       return Float32::FromBits(
           static_cast<uint32_t>(double_registers_[n / 2].get_bits() >> kShift));
     }
+#endif
   }
 
   Float64 GetDoubleRegister(unsigned n) const {
