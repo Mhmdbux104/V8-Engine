@@ -298,6 +298,13 @@ V8StackTraceId V8InspectorImpl::storeCurrentStackTrace(
   return m_debugger->storeCurrentStackTrace(description);
 }
 
+V8StackTraceId V8InspectorImpl::unwrapStackTraceId(
+    std::unique_ptr<protocol::Runtime::API::StackTraceId> id) {
+  std::unique_ptr<protocol::Runtime::StackTraceId> casted(
+      static_cast<protocol::Runtime::StackTraceId*>(id.release()));
+  return m_debugger->unwrapStackTraceId(std::move(casted), 0);
+}
+
 void V8InspectorImpl::externalAsyncTaskStarted(const V8StackTraceId& parent) {
   m_debugger->externalAsyncTaskStarted(parent);
 }

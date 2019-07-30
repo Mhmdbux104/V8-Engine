@@ -107,7 +107,7 @@ void V8Debugger::disable() {
   if (--m_enableCount) return;
   clearContinueToLocation();
   m_taskWithScheduledBreak = nullptr;
-  m_taskWithScheduledBreakDebuggerId = String16();
+  m_taskWithScheduledBreakDebuggerId = std::make_pair(0, 0);
   m_pauseOnAsyncCall = false;
   m_wasmTranslation.Clear();
   v8::debug::SetDebugDelegate(m_isolate, nullptr);
@@ -276,13 +276,15 @@ bool V8Debugger::asyncStepOutOfFunction(int targetContextGroupId,
       std::shared_ptr<AsyncStackTrace>(parent)->suspendedTaskId();
   if (!parentTask) return false;
   pauseOnAsyncCall(targetContextGroupId,
-                   reinterpret_cast<uintptr_t>(parentTask), String16());
+                   reinterpret_cast<uintptr_t>(parentTask),
+                   std::make_pair(0, 0));
   continueProgram(targetContextGroupId);
   return true;
 }
 
-void V8Debugger::pauseOnAsyncCall(int targetContextGroupId, uintptr_t task,
-                                  const String16& debuggerId) {
+void V8Debugger::pauseOnAsyncCall(
+    int targetContextGroupId, uintptr_t task,
+    const std::pair<int64_t, int64_t>& debuggerId) {
   DCHECK(targetContextGroupId);
   m_targetContextGroupId = targetContextGroupId;
 
@@ -393,7 +395,7 @@ void V8Debugger::handleProgramBreak(
   m_breakRequested = false;
   m_pauseOnAsyncCall = false;
   m_taskWithScheduledBreak = nullptr;
-  m_taskWithScheduledBreakDebuggerId = String16();
+  m_taskWithScheduledBreakDebuggerId = std::make_pair(0, 0);
 
   bool scheduledOOMBreak = m_scheduledOOMBreak;
   bool scheduledAssertBreak = m_scheduledAssertBreak;
@@ -816,6 +818,22 @@ V8StackTraceId V8Debugger::storeCurrentStackTrace(
   return V8StackTraceId(id, debuggerIdFor(contextGroupId));
 }
 
+V8StackTraceId V8Debugger::unwrapStackTraceId(
+    std::unique_ptr<protocol::Runtime::StackTraceId> value,
+    int contextGroupId) {
+  bool isOk = false;
+  int64_t id = value->getId().toInteger64(&isOk);
+  if (!isOk) return V8StackTraceId();
+  std::pair<int64_t, int64_t> debuggerId;
+  if (value->hasDebuggerId()) {
+    debuggerId = stringToDebuggerId(value->getDebuggerId(String16()));
+  } else {
+    if (!contextGroupId) return V8StackTraceId();
+    debuggerId = debuggerIdFor(contextGroupId);
+  }
+  return V8StackTraceId(id, debuggerId);
+}
+
 uintptr_t V8Debugger::storeStackTrace(
     std::shared_ptr<AsyncStackTrace> asyncStack) {
   uintptr_t id = ++m_lastStackTraceId;
@@ -830,10 +848,8 @@ void V8Debugger::externalAsyncTaskStarted(const V8StackTraceId& parent) {
   m_currentTasks.push_back(reinterpret_cast<void*>(parent.id));
 
   if (m_breakRequested) return;
-  if (!m_taskWithScheduledBreakDebuggerId.isEmpty() &&
-      reinterpret_cast<uintptr_t>(m_taskWithScheduledBreak) == parent.id &&
-      m_taskWithScheduledBreakDebuggerId ==
-          debuggerIdToString(parent.debugger_id)) {
+  if (reinterpret_cast<uintptr_t>(m_taskWithScheduledBreak) == parent.id &&
+      m_taskWithScheduledBreakDebuggerId == parent.debugger_id) {
     v8::debug::SetBreakOnNextFunctionCall(m_isolate);
   }
 }
@@ -845,14 +861,12 @@ void V8Debugger::externalAsyncTaskFinished(const V8StackTraceId& parent) {
   DCHECK(m_currentTasks.back() == reinterpret_cast<void*>(parent.id));
   m_currentTasks.pop_back();
 
-  if (m_taskWithScheduledBreakDebuggerId.isEmpty() ||
-      reinterpret_cast<uintptr_t>(m_taskWithScheduledBreak) != parent.id ||
-      m_taskWithScheduledBreakDebuggerId !=
-          debuggerIdToString(parent.debugger_id)) {
+  if (reinterpret_cast<uintptr_t>(m_taskWithScheduledBreak) != parent.id ||
+      m_taskWithScheduledBreakDebuggerId != parent.debugger_id) {
     return;
   }
   m_taskWithScheduledBreak = nullptr;
-  m_taskWithScheduledBreakDebuggerId = String16();
+  m_taskWithScheduledBreakDebuggerId = std::make_pair(0, 0);
   if (m_breakRequested) return;
   v8::debug::ClearBreakOnNextFunctionCall(m_isolate);
 }
@@ -955,14 +969,16 @@ void V8Debugger::asyncTaskStartedForStepping(void* task) {
   if (m_breakRequested) return;
   // TODO(kozyatinskiy): we should search task in async chain to support
   // blackboxing.
-  if (m_taskWithScheduledBreakDebuggerId.isEmpty() &&
+  if (!m_taskWithScheduledBreakDebuggerId.first &&
+      !m_taskWithScheduledBreakDebuggerId.second &&
       task == m_taskWithScheduledBreak) {
     v8::debug::SetBreakOnNextFunctionCall(m_isolate);
   }
 }
 
 void V8Debugger::asyncTaskFinishedForStepping(void* task) {
-  if (!m_taskWithScheduledBreakDebuggerId.isEmpty() ||
+  if (m_taskWithScheduledBreakDebuggerId.first ||
+      m_taskWithScheduledBreakDebuggerId.second ||
       task != m_taskWithScheduledBreak) {
     return;
   }
@@ -972,7 +988,8 @@ void V8Debugger::asyncTaskFinishedForStepping(void* task) {
 }
 
 void V8Debugger::asyncTaskCanceledForStepping(void* task) {
-  if (!m_taskWithScheduledBreakDebuggerId.isEmpty() ||
+  if (m_taskWithScheduledBreakDebuggerId.first ||
+      m_taskWithScheduledBreakDebuggerId.second ||
       task != m_taskWithScheduledBreak)
     return;
   m_taskWithScheduledBreak = nullptr;
@@ -1082,16 +1099,7 @@ std::pair<int64_t, int64_t> V8Debugger::debuggerIdFor(int contextGroupId) {
   if (!debuggerId.first && !debuggerId.second) ++debuggerId.first;
   m_contextGroupIdToDebuggerId.insert(
       it, std::make_pair(contextGroupId, debuggerId));
-  m_serializedDebuggerIdToDebuggerId.insert(
-      std::make_pair(debuggerIdToString(debuggerId), debuggerId));
   return debuggerId;
-}
-
-std::pair<int64_t, int64_t> V8Debugger::debuggerIdFor(
-    const String16& serializedDebuggerId) {
-  auto it = m_serializedDebuggerIdToDebuggerId.find(serializedDebuggerId);
-  if (it != m_serializedDebuggerIdToDebuggerId.end()) return it->second;
-  return std::make_pair(0, 0);
 }
 
 bool V8Debugger::addInternalObject(v8::Local<v8::Context> context,

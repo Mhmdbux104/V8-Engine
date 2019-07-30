@@ -118,6 +118,15 @@ V8StackTraceId::V8StackTraceId(uintptr_t id,
 
 bool V8StackTraceId::IsInvalid() const { return !id; }
 
+std::unique_ptr<protocol::Runtime::API::StackTraceId>
+V8StackTraceId::ToProtocol() {
+  if (IsInvalid()) return nullptr;
+  return protocol::Runtime::StackTraceId::create()
+      .setId(stackTraceIdToString(id))
+      .setDebuggerId(debuggerIdToString(debugger_id))
+      .build();
+}
+
 StackFrame::StackFrame(v8::Isolate* isolate, v8::Local<v8::StackFrame> v8Frame)
     : m_functionName(toProtocolString(isolate, v8Frame->GetFunctionName())),
       m_scriptId(String16::fromInteger(v8Frame->GetScriptId())),

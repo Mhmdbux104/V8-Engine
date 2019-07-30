@@ -750,19 +750,10 @@ Response V8DebuggerAgentImpl::continueToLocation(
 Response V8DebuggerAgentImpl::getStackTrace(
     std::unique_ptr<protocol::Runtime::StackTraceId> inStackTraceId,
     std::unique_ptr<protocol::Runtime::StackTrace>* outStackTrace) {
-  bool isOk = false;
-  int64_t id = inStackTraceId->getId().toInteger64(&isOk);
-  std::pair<int64_t, int64_t> debuggerId;
-  if (inStackTraceId->hasDebuggerId()) {
-    debuggerId =
-        m_debugger->debuggerIdFor(inStackTraceId->getDebuggerId(String16()));
-  } else {
-    debuggerId = m_debugger->debuggerIdFor(m_session->contextGroupId());
-  }
-  V8StackTraceId v8StackTraceId(id, debuggerId);
-  if (!isOk || v8StackTraceId.IsInvalid()) {
+  V8StackTraceId v8StackTraceId = m_debugger->unwrapStackTraceId(
+      std::move(inStackTraceId), m_session->contextGroupId());
+  if (v8StackTraceId.IsInvalid())
     return Response::Error("Invalid stack trace id");
-  }
   auto stack =
       m_debugger->stackTraceFor(m_session->contextGroupId(), v8StackTraceId);
   if (!stack) {
@@ -1045,8 +1036,9 @@ Response V8DebuggerAgentImpl::pauseOnAsyncCall(
   if (!isOk) {
     return Response::Error("Invalid stack trace id");
   }
+  String16 debuggerId = inParentStackTraceId->getDebuggerId(String16());
   m_debugger->pauseOnAsyncCall(m_session->contextGroupId(), stackTraceId,
-                               inParentStackTraceId->getDebuggerId(String16()));
+                               stringToDebuggerId(debuggerId));
   return Response::OK();
 }
 

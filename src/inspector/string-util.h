@@ -150,6 +150,7 @@ class BinaryStringBuffer : public StringBuffer {
 };
 
 String16 debuggerIdToString(const std::pair<int64_t, int64_t>& debuggerId);
+std::pair<int64_t, int64_t> stringToDebuggerId(const String16& debuggerId);
 String16 stackTraceIdToString(uintptr_t id);
 
 }  //  namespace v8_inspector

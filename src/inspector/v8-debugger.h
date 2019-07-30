@@ -60,7 +60,7 @@ class V8Debugger : public v8::debug::DebugDelegate,
   void stepOverStatement(int targetContextGroupId);
   void stepOutOfFunction(int targetContextGroupId);
   void pauseOnAsyncCall(int targetContextGroupId, uintptr_t task,
-                        const String16& debuggerId);
+                        const std::pair<int64_t, int64_t>& debuggerId);
 
   void terminateExecution(std::unique_ptr<TerminateExecutionCallback> callback);
 
@@ -106,6 +106,8 @@ class V8Debugger : public v8::debug::DebugDelegate,
   void allAsyncTasksCanceled();
 
   V8StackTraceId storeCurrentStackTrace(const StringView& description);
+  V8StackTraceId unwrapStackTraceId(
+      std::unique_ptr<protocol::Runtime::StackTraceId>, int contextGroupId);
   void externalAsyncTaskStarted(const V8StackTraceId& parent);
   void externalAsyncTaskFinished(const V8StackTraceId& parent);
 
@@ -233,7 +235,7 @@ class V8Debugger : public v8::debug::DebugDelegate,
 
   std::unordered_map<V8DebuggerAgentImpl*, int> m_maxAsyncCallStackDepthMap;
   void* m_taskWithScheduledBreak = nullptr;
-  String16 m_taskWithScheduledBreakDebuggerId;
+  std::pair<int64_t, int64_t> m_taskWithScheduledBreakDebuggerId;
 
   bool m_breakRequested = false;
 
@@ -248,8 +250,6 @@ class V8Debugger : public v8::debug::DebugDelegate,
 
   std::unordered_map<int, std::pair<int64_t, int64_t>>
       m_contextGroupIdToDebuggerId;
-  std::unordered_map<String16, std::pair<int64_t, int64_t>>
-      m_serializedDebuggerIdToDebuggerId;
 
   std::unique_ptr<TerminateExecutionCallback> m_terminateExecutionCallback;
 

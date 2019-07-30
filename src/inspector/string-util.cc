@@ -170,12 +170,20 @@ StringBufferImpl::StringBufferImpl(String16& string) {
 }
 
 String16 debuggerIdToString(const std::pair<int64_t, int64_t>& debuggerId) {
-  const size_t kBufferSize = 35;
+  return String16::fromInteger64(debuggerId.first) + "." +
+         String16::fromInteger64(debuggerId.second);
+}
 
-  char buffer[kBufferSize];
-  v8::base::OS::SNPrintF(buffer, kBufferSize, "(%08" PRIX64 "%08" PRIX64 ")",
-                         debuggerId.first, debuggerId.second);
-  return String16(buffer);
+std::pair<int64_t, int64_t> stringToDebuggerId(const String16& debuggerId) {
+  const UChar dot = '.';
+  size_t pos = debuggerId.find(dot);
+  if (pos == String16::kNotFound) return std::make_pair(0, 0);
+  bool ok = false;
+  int64_t first = debuggerId.substring(0, pos).toInteger64(&ok);
+  if (!ok) return std::make_pair(0, 0);
+  int64_t second = debuggerId.substring(pos + 1).toInteger64(&ok);
+  if (!ok) return std::make_pair(0, 0);
+  return std::make_pair(first, second);
 }
 
 String16 stackTraceIdToString(uintptr_t id) {
