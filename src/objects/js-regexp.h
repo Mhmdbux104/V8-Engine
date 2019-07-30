@@ -104,9 +104,17 @@ class JSRegExp : public JSObject {
   inline Flags GetFlags();
   inline String Pattern();
   inline Object CaptureNameMap();
+  inline int ExecCount();
+  inline void SetExecCount(int value);
+  inline void UnitializeExecCount();
   inline Object DataAt(int index) const;
   // Set implementation data after the object has been prepared.
   inline void SetDataAt(int index, Object value);
+
+  inline bool NotTieredUp();
+  inline void CancelTierUp();
+  inline void ResetTierUp();
+  inline void SetTierUpForNextExec();
 
   static int code_index(bool is_latin1) {
     if (is_latin1) {
@@ -160,8 +168,9 @@ class JSRegExp : public JSObject {
   // Maps names of named capture groups (at indices 2i) to their corresponding
   // (1-based) capture group indices (at indices 2i + 1).
   static const int kIrregexpCaptureNameMapIndex = kDataIndex + 4;
+  static const int kIrregexpExecutionCountIndex = kDataIndex + 5;
 
-  static const int kIrregexpDataSize = kIrregexpCaptureNameMapIndex + 1;
+  static const int kIrregexpDataSize = kIrregexpExecutionCountIndex + 1;
 
   // In-object fields.
   static const int kLastIndexFieldIndex = 0;

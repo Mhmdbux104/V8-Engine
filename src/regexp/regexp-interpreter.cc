@@ -8,6 +8,7 @@
 
 #include "src/ast/ast.h"
 #include "src/base/small-vector.h"
+#include "src/objects/js-regexp-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/regexp/regexp-bytecodes.h"
 #include "src/regexp/regexp-macro-assembler.h"
@@ -683,9 +684,76 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
 
 // static
 IrregexpInterpreter::Result IrregexpInterpreter::Match(
+    Isolate* isolate, JSRegExp regexp, String subject_string, int* registers,
+    int registers_length, int start_position, RegExp::CallOrigin call_origin) {
+  DCHECK(subject_string.IsFlat());
+
+  // Note: Heap allocation *is* allowed in two situations if calling from
+  // Runtime:
+  // 1. When creating & throwing a stack overflow exception. The interpreter
+  //    aborts afterwards, and thus possible-moved objects are never used.
+  // 2. When handling interrupts. We manually relocate unhandlified references
+  //    after interrupts have run.
+  DisallowHeapAllocation no_gc;
+
+  // Reset registers to -1 (=undefined).
+  // This is necessary because registers are only written when a
+  // capture group matched.
+  // Resetting them ensures that previous matches are cleared.
+  memset(registers, -1, sizeof(registers[0]) * registers_length);
+
+  if (FLAG_regexp_tier_up && regexp.NotTieredUp()) {
+    regexp.SetTierUpForNextExec();
+  }
+
+  uc16 previous_char = '\n';
+  String::FlatContent subject_content = subject_string.GetFlatContent(no_gc);
+  if (subject_content.IsOneByte()) {
+    Vector<const uint8_t> subject_vector = subject_content.ToOneByteVector();
+    if (start_position != 0) previous_char = subject_vector[start_position - 1];
+    ByteArray code_array =
+        ByteArray::cast(regexp.DataAt(JSRegExp::kIrregexpLatin1CodeIndex));
+    return RawMatch(isolate, code_array, subject_string, subject_vector,
+                    registers, start_position, previous_char, call_origin);
+  } else {
+    DCHECK(subject_content.IsTwoByte());
+    Vector<const uc16> subject_vector = subject_content.ToUC16Vector();
+    if (start_position != 0) previous_char = subject_vector[start_position - 1];
+    ByteArray code_array =
+        ByteArray::cast(regexp.DataAt(JSRegExp::kIrregexpUC16CodeIndex));
+    return RawMatch(isolate, code_array, subject_string, subject_vector,
+                    registers, start_position, previous_char, call_origin);
+  }
+}
+
+// This method is called through an external reference from RegExpExecInternal
+// builtin.
+IrregexpInterpreter::Result IrregexpInterpreter::MatchForCallFromJs(
+    Isolate* isolate, Address regexp, Address subject, int* registers,
+    int32_t registers_length, int32_t start_position) {
+  DCHECK_NOT_NULL(isolate);
+  DCHECK_NOT_NULL(registers);
+
+  DisallowHeapAllocation no_gc;
+  DisallowJavascriptExecution no_js(isolate);
+
+  String subject_string = String::cast(Object(subject));
+  JSRegExp regexp_obj = JSRegExp::cast(Object(regexp));
+
+  return Match(isolate, regexp_obj, subject_string, registers, registers_length,
+               start_position, RegExp::CallOrigin::kFromJs);
+}
+
+IrregexpInterpreter::Result IrregexpInterpreter::MatchForCallFromRuntime(
+    Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject_string,
+    int* registers, int registers_length, int start_position) {
+  return Match(isolate, *regexp, *subject_string, registers, registers_length,
+               start_position, RegExp::CallOrigin::kFromRuntime);
+}
+
+IrregexpInterpreter::Result IrregexpInterpreter::MatchForTesting(
     Isolate* isolate, ByteArray code_array, String subject_string,
-    int* registers, int registers_length, int start_position,
-    RegExp::CallOrigin call_origin) {
+    int* registers, int registers_length, int start_position) {
   DCHECK(subject_string.IsFlat());
 
   // Note: Heap allocation *is* allowed in two situations if calling from
@@ -708,41 +776,16 @@ IrregexpInterpreter::Result IrregexpInterpreter::Match(
     Vector<const uint8_t> subject_vector = subject_content.ToOneByteVector();
     if (start_position != 0) previous_char = subject_vector[start_position - 1];
     return RawMatch(isolate, code_array, subject_string, subject_vector,
-                    registers, start_position, previous_char, call_origin);
+                    registers, start_position, previous_char,
+                    RegExp::CallOrigin::kFromRuntime);
   } else {
     DCHECK(subject_content.IsTwoByte());
     Vector<const uc16> subject_vector = subject_content.ToUC16Vector();
     if (start_position != 0) previous_char = subject_vector[start_position - 1];
     return RawMatch(isolate, code_array, subject_string, subject_vector,
-                    registers, start_position, previous_char, call_origin);
+                    registers, start_position, previous_char,
+                    RegExp::CallOrigin::kFromRuntime);
   }
-}
-
-// This method is called through an external reference from RegExpExecInternal
-// builtin.
-IrregexpInterpreter::Result IrregexpInterpreter::MatchForCallFromJs(
-    Isolate* isolate, Address code, Address subject, int* registers,
-    int32_t registers_length, int32_t start_position) {
-  DCHECK_NOT_NULL(isolate);
-  DCHECK_NOT_NULL(registers);
-
-  DisallowHeapAllocation no_gc;
-  DisallowJavascriptExecution no_js(isolate);
-
-  String subject_string = String::cast(Object(subject));
-  ByteArray code_array = ByteArray::cast(Object(code));
-
-  return Match(isolate, code_array, subject_string, registers, registers_length,
-               start_position, RegExp::CallOrigin::kFromJs);
-}
-
-IrregexpInterpreter::Result IrregexpInterpreter::MatchForCallFromRuntime(
-    Isolate* isolate, Handle<ByteArray> code_array,
-    Handle<String> subject_string, int* registers, int registers_length,
-    int start_position) {
-  return Match(isolate, *code_array, *subject_string, registers,
-               registers_length, start_position,
-               RegExp::CallOrigin::kFromRuntime);
 }
 
 }  // namespace internal

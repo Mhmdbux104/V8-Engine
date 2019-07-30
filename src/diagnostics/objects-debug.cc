@@ -1451,6 +1451,7 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
     }
     case JSRegExp::IRREGEXP: {
       bool is_native = RegExp::GeneratesNativeCode();
+      bool maybe_interpreted = RegExp::MaybeGeneratesByteCode();
 
       FixedArray arr = FixedArray::cast(data());
       Object one_byte_data = arr.get(JSRegExp::kIrregexpLatin1CodeIndex);
@@ -1458,14 +1459,19 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       // Code/ByteArray: Compiled code.
       CHECK((one_byte_data.IsSmi() &&
              Smi::ToInt(one_byte_data) == JSRegExp::kUninitializedValue) ||
+            (maybe_interpreted &&
+             (one_byte_data.IsCode() || one_byte_data.IsByteArray())) ||
             (is_native ? one_byte_data.IsCode() : one_byte_data.IsByteArray()));
       Object uc16_data = arr.get(JSRegExp::kIrregexpUC16CodeIndex);
       CHECK((uc16_data.IsSmi() &&
              Smi::ToInt(uc16_data) == JSRegExp::kUninitializedValue) ||
+            (maybe_interpreted &&
+             (uc16_data.IsCode() || uc16_data.IsByteArray())) ||
             (is_native ? uc16_data.IsCode() : uc16_data.IsByteArray()));
 
       CHECK(arr.get(JSRegExp::kIrregexpCaptureCountIndex).IsSmi());
       CHECK(arr.get(JSRegExp::kIrregexpMaxRegisterCountIndex).IsSmi());
+      CHECK(arr.get(JSRegExp::kIrregexpExecutionCountIndex).IsSmi());
       break;
     }
     default:
