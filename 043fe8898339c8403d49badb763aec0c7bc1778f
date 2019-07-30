@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6015c52_a5bbc9c8",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c240e16_5b670c96",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0d228ca_702726dc",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -131,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "e19ee765_b0bce58a",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20e440c_264eb1fc",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1a1a59b_f1107cae",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -219,6 +255,24 @@
     },
     {
       "key": {
+        "uuid": "bc9a50c2_cd850225",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:42:52Z",
+      "side": 1,
+      "message": "My bad. Done",
+      "parentUuid": "b0c2a683_e965f579",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a7365dc_6025969b",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -236,6 +290,24 @@
     },
     {
       "key": {
+        "uuid": "d1a95c26_48ad56cb",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7365dc_6025969b",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83115137_9e0ac1bb",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -247,6 +319,24 @@
       "writtenOn": "2019-07-30T09:03:05Z",
       "side": 1,
       "message": "Not \u0027context_strings_bytes\u0027?",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90cdf81a_4ac3a06e",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:42:52Z",
+      "side": 1,
+      "message": "We can only fetch the snapshot reservations from the uncompressed snapshot, hence why line 251 is needed.",
+      "parentUuid": "83115137_9e0ac1bb",
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -419,6 +509,24 @@
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f059764_51b3de34",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T18:42:52Z",
+      "side": 1,
+      "message": "The actual file has numerous Uncompress functions with different input/output types, as well as having dependencies on base::StringPiece.The main reason we copied this code over was because of dependencies to base:: and other Chromium-specific dependencies.",
+      "parentUuid": "49fb12c7_76394808",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
