@@ -940,22 +940,24 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchStoreWithWriteBarrier: {
-      RecordWriteMode mode =
-          static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
-      Register object = i.InputRegister(0);
       size_t index = 0;
       Operand operand = i.MemoryOperand(&index);
       Register value = i.InputRegister(index);
-      Register scratch0 = i.TempRegister(0);
-      Register scratch1 = i.TempRegister(1);
-      auto ool = new (zone())
-          OutOfLineRecordWrite(this, object, operand, value, scratch0, scratch1,
-                               mode, DetermineStubCallMode());
       __ mov(operand, value);
-      __ CheckPageFlag(object, scratch0,
-                       MemoryChunk::kPointersFromHereAreInterestingMask,
-                       not_zero, ool->entry());
-      __ bind(ool->exit());
+      if (V8_UNLIKELY(!FLAG_no_write_barriers)) {
+        RecordWriteMode mode =
+            static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
+        Register object = i.InputRegister(0);
+        Register scratch0 = i.TempRegister(0);
+        Register scratch1 = i.TempRegister(1);
+        auto ool = new (zone())
+            OutOfLineRecordWrite(this, object, operand, value, scratch0,
+                                 scratch1, mode, DetermineStubCallMode());
+        __ CheckPageFlag(object, scratch0,
+                         MemoryChunk::kPointersFromHereAreInterestingMask,
+                         not_zero, ool->entry());
+        __ bind(ool->exit());
+      }
       break;
     }
     case kArchStackSlot: {

@@ -1630,10 +1630,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                                  scratch1, mode, DetermineStubCallMode());
         __ StoreP(value, MemOperand(object, offset));
       }
-      __ CheckPageFlag(object, scratch0,
-                       MemoryChunk::kPointersFromHereAreInterestingMask, ne,
-                       ool->entry());
-      __ bind(ool->exit());
+      if (V8_UNLIKELY(!FLAG_no_write_barriers)) {
+        __ CheckPageFlag(object, scratch0,
+                         MemoryChunk::kPointersFromHereAreInterestingMask, ne,
+                         ool->entry());
+        __ bind(ool->exit());
+      }
       break;
     }
     case kArchStackSlot: {

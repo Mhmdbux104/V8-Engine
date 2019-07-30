@@ -849,8 +849,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                            i.InputDoubleRegister(0), DetermineStubCallMode());
       break;
     case kArchStoreWithWriteBarrier: {
-      RecordWriteMode mode =
-          static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
       AddressingMode addressing_mode =
           AddressingModeField::decode(instr->opcode());
       Register object = i.InputRegister(0);
@@ -862,13 +860,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         offset = Operand(i.InputRegister(1));
       }
       Register value = i.InputRegister(2);
-      auto ool = new (zone()) OutOfLineRecordWrite(
-          this, object, offset, value, mode, DetermineStubCallMode(),
-          &unwinding_info_writer_);
       __ StoreTaggedField(value, MemOperand(object, offset));
-      __ CheckPageFlag(object, MemoryChunk::kPointersFromHereAreInterestingMask,
-                       eq, ool->entry());
-      __ Bind(ool->exit());
+      if (V8_UNLIKELY(!FLAG_no_write_barriers)) {
+        RecordWriteMode mode =
+            static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
+        auto ool = new (zone()) OutOfLineRecordWrite(
+            this, object, offset, value, mode, DetermineStubCallMode(),
+            &unwinding_info_writer_);
+        __ CheckPageFlag(object,
+                         MemoryChunk::kPointersFromHereAreInterestingMask, eq,
+                         ool->entry());
+        __ Bind(ool->exit());
+      }
       break;
     }
     case kArchStackSlot: {
