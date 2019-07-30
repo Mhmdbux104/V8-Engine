@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "999cb55d_fa020925",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-07-30T17:42:23Z",
+      "side": 1,
+      "message": "50 still should be enough; I believe that 20 is enough for int64_t :)",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "72c8fa1b251cbf303fe1d0c8325970279a4da03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
