@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e35654d6_202c9d94",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-30T14:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2a8282_ab8c267b",
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b946102a_a885f920",
         "filename": "src/compiler/backend/code-generator-impl.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6092d5b9_8c3bb2bc",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-30T14:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b946102a_a885f920",
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d5daa697_405ffa33",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-30T14:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bcfac74_d7c86603",
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3d7fdec_c89b420e",
         "filename": "src/compiler/backend/code-generator.h",
         "patchSetId": 2
@@ -64,6 +118,30 @@
       "writtenOn": "2019-07-26T10:39:32Z",
       "side": 1,
       "message": "nit: If we are lucky, this include isn\u0027t even needed here anymore after this change. Can you check whether it can be removed? If I am overlooking something and it is still needed, then please disregard this comment.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cbec98_f2a52a90",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-30T14:07:01Z",
+      "side": 1,
+      "message": "It seems to still be needed for Translation and TranslationBuffer.",
+      "parentUuid": "e3d7fdec_c89b420e",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -96,6 +174,30 @@
       "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e865eec_b2e36632",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-30T14:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dfaee72_f383712f",
+      "range": {
+        "startLine": 891,
+        "startChar": 2,
+        "endLine": 891,
+        "endChar": 46
+      },
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
