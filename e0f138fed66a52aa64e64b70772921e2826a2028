@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9e27df00_52fe2fb8",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-30T05:36:37Z",
+      "side": 1,
+      "message": "Misaligning would be very unfortunate. We get a measurable performance difference when reading aligned data for checksumming, especially on ARM.\n\nMaybe zlib provides a checksum for the compressed data out of the box, and we could use that?",
+      "parentUuid": "e8414c67_fe647fb7",
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3732c99e_a3919e3a",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 3
@@ -142,6 +160,30 @@
       "side": 1,
       "message": "We considered this, but right now Chromium doesn\u0027t have a zlib repo checked in, it just has copy pasted code from an old zlib repo. We have a few options:\n\n1) Have v8 mirror Chromium\u0027s current third_party/zlib repo, minus third_party/zlib/google. We believe this would have to be approved by someone in V8?\n2) Have the \"official\" version of zlib checked into V8. https://github.com/madler/zlib We\u0027re not sure how different this version is from Chromium\u0027s version (hopefully not a lot), and this may have to go through third_party review\n3) Copy Chromium\u0027s third_party/zlib repo minus /google directly into V8\n4) Leave it as is",
       "parentUuid": "6ce0ad84_226b4bff",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960b8882_b129a892",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-30T05:36:37Z",
+      "side": 1,
+      "message": "Why is it important to remove third_party/zlib/google? We should use exactly the same copy as Chromium uses. I don\u0027t think getting approval for another entry to DEPS is an issue.\n\nLeaving as is sounds like a bad option, because that way, you cannot test V8 in all its configurations as stand-alone. For that, I\u0027d insist on using an API to off-load the compression/decompression to the embedder, like previously suggested.",
+      "parentUuid": "0b4d3b15_edc7778c",
       "range": {
         "startLine": 10,
         "startChar": 10,

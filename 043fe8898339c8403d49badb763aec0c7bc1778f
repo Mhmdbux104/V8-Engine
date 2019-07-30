@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0d228ca_702726dc",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-30T05:36:37Z",
+      "side": 1,
+      "message": "I don\u0027t think having #ifdef here is good style. Compression should stay encapsulated inside of Extract* methods. On the other hand, I have no issues with always allocating std::string even if they are not used.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a1a59b_f1107cae",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-30T05:36:37Z",
+      "side": 1,
+      "message": "Can we maybe not duplicate this part? The only reason we have lots of #ifdef in this method is because gzip produces a std::string and our regular SnapshotData*.\n\nIf you could, during compression, create the std::strings for to manage the life time, free the incoming uncompressed payload, and copy the start and length of these std::strings to the SnapshotData* variables, then you won\u0027t have to change anything below.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "612df79d_b16735b4",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-30T05:36:37Z",
+      "side": 1,
+      "message": "We should move this into a separate helper function to reduce code duplication.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 6
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
