@@ -530,6 +530,24 @@
     },
     {
       "key": {
+        "uuid": "4a8fd2be_daa9b8c9",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2019-07-30T19:48:30Z",
+      "side": 1,
+      "message": "I got say I would be happier if we could avoid code duplication.\n\nIt is not a big deal in this context, mostly because is just client code (i.e. no changes in core zlib).\n\nThat being said, I\u0027m working towards adding an alternate compression strategy (i.e. for medium compression helpful for medium/low entropy data) and V8 code would be missing that... Plus, odds are the code (i.e. this copy vs Chromium) will diverge with time.\n\nIf the only blocker is base::StringPiece, maybe we could just move it to a separate file (e.g. compression_utils_base.cc) and V8 could just *not* build/link with it?\n\nSimilar to what we did for Chromium redefine symbols, the user (i.e. V8) could opt-out of this functions.",
+      "parentUuid": "3f059764_51b3de34",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4482179a_31fc4ec0",
         "filename": "src/third_party/zlib/compression_utils.h",
         "patchSetId": 5
