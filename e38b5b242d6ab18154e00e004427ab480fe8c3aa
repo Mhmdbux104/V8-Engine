@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "39f1fecf_35eed806",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-30T12:52:32Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a2749b85_5ddfcd10",
+      "range": {
+        "startLine": 1196,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 6
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa7db3c4_a6c204a4",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "+1, we shouldn\u0027t have architecture specific headers in here.",
       "parentUuid": "aa7db3c4_a6c204a4",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc4491a4_7f3443ad",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-30T12:52:32Z",
+      "side": 1,
+      "message": "+1, I like Jaro\u0027s second suggestion of having a pointer-authentication.h file (probably in src/execution) to contain all the #ifdef magic if possible.",
+      "parentUuid": "aaa9bc7a_6505f5c8",
       "range": {
         "startLine": 29,
         "startChar": 0,
