@@ -33,6 +33,24 @@
       "revId": "8e4b62417640918f91e85f9df006c5cb18f8673a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfefe29_6ec9e48f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-30T11:06:51Z",
+      "side": 1,
+      "message": "\"Fast\" prototypes only have benefits in ICs and optimized code (feedback). That\u0027s why it was predicated. \"Fast\" may be slower than regular for the runtime ... :)\n\nI\u0027m fine with simplifying though... we should get rid of this concept anyway.",
+      "parentUuid": "1b8190e2_4a595087",
+      "revId": "8e4b62417640918f91e85f9df006c5cb18f8673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
