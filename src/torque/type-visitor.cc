@@ -91,16 +91,13 @@ void DeclareMethods(AggregateType* container_type,
                     const std::vector<Declaration*>& methods) {
   for (auto declaration : methods) {
     CurrentSourcePosition::Scope pos_scope(declaration->pos);
-    StandardDeclaration* standard_declaration =
-        StandardDeclaration::DynamicCast(declaration);
-    DCHECK(standard_declaration);
     TorqueMacroDeclaration* method =
-        TorqueMacroDeclaration::DynamicCast(standard_declaration->callable);
+        TorqueMacroDeclaration::DynamicCast(declaration);
     Signature signature = TypeVisitor::MakeSignature(method->signature.get());
     signature.parameter_names.insert(
         signature.parameter_names.begin() + signature.implicit_count,
         MakeNode<Identifier>(kThisParameterName));
-    Statement* body = *(standard_declaration->body);
+    Statement* body = *(method->body);
     std::string method_name(method->name);
     signature.parameter_types.types.insert(
         signature.parameter_types.types.begin() + signature.implicit_count,
@@ -226,7 +223,8 @@ const Type* TypeVisitor::ComputeType(TypeExpression* type_expression) {
   }
 }
 
-Signature TypeVisitor::MakeSignature(const CallableNodeSignature* signature) {
+Signature TypeVisitor::MakeSignature(
+    const CallableDeclarationSignature* signature) {
   LabelDeclarationVector definition_vector;
   for (const auto& label : signature->labels) {
     LabelDeclaration def = {label.name, ComputeTypeVector(label.types)};

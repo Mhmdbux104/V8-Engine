@@ -489,6 +489,8 @@ class Generic : public Declarable {
   }
   SpecializationMap<Callable>& specializations() { return specializations_; }
 
+  base::Optional<Statement*> CallableBody();
+
   base::Optional<TypeVector> InferSpecializationTypes(
       const TypeVector& explicit_specialization_types,
       const TypeVector& arguments);

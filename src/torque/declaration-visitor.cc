@@ -53,19 +53,6 @@ void DeclarationVisitor::Visit(Declaration* decl) {
   }
 }
 
-void DeclarationVisitor::Visit(CallableNode* decl, const Signature& signature,
-                               base::Optional<Statement*> body) {
-  switch (decl->kind) {
-#define ENUM_ITEM(name)        \
-  case AstNode::Kind::k##name: \
-    return Visit(name::cast(decl), signature, body);
-    AST_CALLABLE_NODE_KIND_LIST(ENUM_ITEM)
-#undef ENUM_ITEM
-    default:
-      UNIMPLEMENTED();
-  }
-}
-
 Builtin* DeclarationVisitor::CreateBuiltin(BuiltinDeclaration* decl,
                                            std::string external_name,
                                            std::string readable_name,
@@ -116,9 +103,16 @@ Builtin* DeclarationVisitor::CreateBuiltin(BuiltinDeclaration* decl,
       std::move(signature), decl->transitioning, body);
 }
 
-void DeclarationVisitor::Visit(ExternalRuntimeDeclaration* decl,
-                               const Signature& signature,
-                               base::Optional<Statement*> body) {
+void DeclarationVisitor::Visit(ExternalBuiltinDeclaration* decl) {
+  Declarations::Declare(
+      decl->name,
+      CreateBuiltin(decl, decl->name, decl->name,
+                    TypeVisitor::MakeSignature(decl->signature.get()),
+                    base::nullopt));
+}
+
+void DeclarationVisitor::Visit(ExternalRuntimeDeclaration* decl) {
+  Signature signature = TypeVisitor::MakeSignature(decl->signature.get());
   if (signature.parameter_types.types.size() == 0 ||
       !(signature.parameter_types.types[0] == TypeOracle::GetContextType())) {
     ReportError(
@@ -146,35 +140,33 @@ void DeclarationVisitor::Visit(ExternalRuntimeDeclaration* decl,
                                        decl->transitioning);
 }
 
-void DeclarationVisitor::Visit(ExternalMacroDeclaration* decl,
-                               const Signature& signature,
-                               base::Optional<Statement*> body) {
+void DeclarationVisitor::Visit(ExternalMacroDeclaration* decl) {
   Declarations::DeclareMacro(decl->name, true, decl->external_assembler_name,
-                             signature, decl->transitioning, body, decl->op);
+                             TypeVisitor::MakeSignature(decl->signature.get()),
+                             decl->transitioning, base::nullopt, decl->op);
 }
 
-void DeclarationVisitor::Visit(TorqueBuiltinDeclaration* decl,
-                               const Signature& signature,
-                               base::Optional<Statement*> body) {
+void DeclarationVisitor::Visit(TorqueBuiltinDeclaration* decl) {
   Declarations::Declare(
-      decl->name, CreateBuiltin(decl, decl->name, decl->name, signature, body));
+      decl->name,
+      CreateBuiltin(decl, decl->name, decl->name,
+                    TypeVisitor::MakeSignature(decl->signature.get()),
+                    decl->body));
 }
 
-void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl,
-                               const Signature& signature,
-                               base::Optional<Statement*> body) {
+void DeclarationVisitor::Visit(TorqueMacroDeclaration* decl) {
   Macro* macro = Declarations::DeclareMacro(
-      decl->name, decl->export_to_csa, base::nullopt, signature,
-      decl->transitioning, body, decl->op);
+      decl->name, decl->export_to_csa, base::nullopt,
+      TypeVisitor::MakeSignature(decl->signature.get()), decl->transitioning,
+      decl->body, decl->op);
   // TODO(szuend): Set identifier_position to decl->name->pos once all callable
   // names are changed from std::string to Identifier*.
   macro->SetPosition(decl->pos);
 }
 
-void DeclarationVisitor::Visit(IntrinsicDeclaration* decl,
-                               const Signature& signature,
-                               base::Optional<Statement*> body) {
-  Declarations::DeclareIntrinsic(decl->name, signature);
+void DeclarationVisitor::Visit(IntrinsicDeclaration* decl) {
+  Declarations::DeclareIntrinsic(
+      decl->name, TypeVisitor::MakeSignature(decl->signature.get()));
 }
 
 void DeclarationVisitor::Visit(ConstDeclaration* decl) {
@@ -182,20 +174,7 @@ void DeclarationVisitor::Visit(ConstDeclaration* decl) {
       decl->name, TypeVisitor::ComputeType(decl->type), decl->expression);
 }
 
-void DeclarationVisitor::Visit(StandardDeclaration* decl) {
-  Signature signature =
-      TypeVisitor::MakeSignature(decl->callable->signature.get());
-  Visit(decl->callable, signature, decl->body);
-}
-
 void DeclarationVisitor::Visit(SpecializationDeclaration* decl) {
-  if ((decl->body != nullptr) == decl->external) {
-    std::stringstream stream;
-    stream << "specialization of " << decl->name
-           << " must either be marked 'extern' or have a body";
-    ReportError(stream.str());
-  }
-
   std::vector<Generic*> generic_list =
       Declarations::LookupGeneric(decl->name->value);
   // Find the matching generic specialization based on the concrete parameter
@@ -245,11 +224,13 @@ void DeclarationVisitor::Visit(SpecializationDeclaration* decl) {
                                       matching_generic->IdentifierPosition());
   }
 
+  CallableDeclaration* generic_declaration =
+      matching_generic->declaration()->declaration;
+
   Specialize(SpecializationKey<Generic>{matching_generic,
                                         TypeVisitor::ComputeTypeVector(
                                             decl->generic_parameters)},
-             matching_generic->declaration()->callable, decl->signature.get(),
-             decl->body, decl->pos);
+             generic_declaration, decl->signature.get(), decl->body, decl->pos);
 }
 
 void DeclarationVisitor::Visit(ExternConstDeclaration* decl) {
@@ -298,22 +279,23 @@ Signature DeclarationVisitor::MakeSpecializedSignature(
   CurrentScope::Scope tmp_namespace_scope(&tmp_namespace);
   DeclareSpecializedTypes(key);
   return TypeVisitor::MakeSignature(
-      key.generic->declaration()->callable->signature.get());
+      key.generic->declaration()->declaration->signature.get());
 }
 
 Callable* DeclarationVisitor::SpecializeImplicit(
     const SpecializationKey<Generic>& key) {
-  if (!key.generic->declaration()->body &&
-      IntrinsicDeclaration::DynamicCast(key.generic->declaration()->callable) ==
-          nullptr) {
+  base::Optional<Statement*> body = key.generic->CallableBody();
+  if (!body && IntrinsicDeclaration::DynamicCast(
+                   key.generic->declaration()->declaration) == nullptr) {
     ReportError("missing specialization of ", key.generic->name(),
                 " with types <", key.specialized_types, "> declared at ",
                 key.generic->Position());
   }
   CurrentScope::Scope generic_scope(key.generic->ParentScope());
-  Callable* result = Specialize(key, key.generic->declaration()->callable,
-                                base::nullopt, key.generic->declaration()->body,
-                                CurrentSourcePosition::Get());
+  Callable* result = Specialize(
+      key,
+      CallableDeclaration::DynamicCast(key.generic->declaration()->declaration),
+      base::nullopt, body, CurrentSourcePosition::Get());
   result->SetIsUserDefined(false);
   CurrentScope::Scope callable_scope(result);
   DeclareSpecializedTypes(key);
@@ -321,8 +303,8 @@ Callable* DeclarationVisitor::SpecializeImplicit(
 }
 
 Callable* DeclarationVisitor::Specialize(
-    const SpecializationKey<Generic>& key, CallableNode* declaration,
-    base::Optional<const CallableNodeSignature*> signature,
+    const SpecializationKey<Generic>& key, CallableDeclaration* declaration,
+    base::Optional<const CallableDeclarationSignature*> signature,
     base::Optional<Statement*> body, SourcePosition position) {
   CurrentSourcePosition::Scope pos_scope(position);
   size_t generic_parameter_count =

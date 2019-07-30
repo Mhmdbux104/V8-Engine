@@ -104,9 +104,9 @@ base::Optional<TypeVector> Generic::InferSpecializationTypes(
        i < type_parameter_count; ++i) {
     const std::string type_name = declaration()->generic_parameters[i]->value;
     size_t implicit_count =
-        declaration()->callable->signature->parameters.implicit_count;
+        declaration()->declaration->signature->parameters.implicit_count;
     const std::vector<TypeExpression*>& parameters =
-        declaration()->callable->signature->parameters.types;
+        declaration()->declaration->signature->parameters.types;
     std::vector<TypeExpression*> explicit_parameters(
         parameters.begin() + implicit_count, parameters.end());
     base::Optional<const Type*> inferred =
@@ -115,6 +115,18 @@ base::Optional<TypeVector> Generic::InferSpecializationTypes(
     result.push_back(*inferred);
   }
   return result;
+}
+
+base::Optional<Statement*> Generic::CallableBody() {
+  if (auto* decl =
+          TorqueMacroDeclaration::DynamicCast(declaration_->declaration)) {
+    return decl->body;
+  } else if (auto* decl = TorqueBuiltinDeclaration::DynamicCast(
+                 declaration_->declaration)) {
+    return decl->body;
+  } else {
+    return base::nullopt;
+  }
 }
 
 bool Namespace::IsDefaultNamespace() const {
