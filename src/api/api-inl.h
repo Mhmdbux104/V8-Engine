@@ -128,6 +128,26 @@ OPEN_HANDLE_LIST(MAKE_OPEN_HANDLE)
 #undef MAKE_OPEN_HANDLE
 #undef OPEN_HANDLE_LIST
 
+V8_INLINE int32_t WasmValue::i32() const {
+  CHECK_EQ(type_, WasmValue::Type::I32);
+  return impl_.i32;
+}
+
+V8_INLINE int64_t WasmValue::i64() const {
+  CHECK_EQ(type_, WasmValue::Type::I64);
+  return impl_.i64;
+}
+
+V8_INLINE float WasmValue::f32() const {
+  CHECK_EQ(type_, WasmValue::Type::F32);
+  return impl_.f32;
+}
+
+V8_INLINE double WasmValue::f64() const {
+  CHECK_EQ(type_, WasmValue::Type::F64);
+  return impl_.f64;
+}
+
 namespace internal {
 
 Handle<Context> HandleScopeImplementer::LastEnteredContext() {

@@ -83,6 +83,7 @@ class Uint32;
 class Utils;
 class Value;
 class WasmModuleObject;
+class WasmRef;
 template <class T> class Local;
 template <class T>
 class MaybeLocal;
@@ -4065,6 +4066,136 @@ class PropertyCallbackInfo {
   internal::Address* args_;
 };
 
+/**
+ * A V8 WebAssembly Value.
+ * This type is used in a WasmCapiCallback to pass values to and from the VM.
+ */
+class V8_EXPORT WasmValue {
+ public:
+  enum class Type {
+    I32,
+    I64,
+    F32,
+    F64,
+    AnyRef,
+    FuncRef,
+  };
+
+  WasmValue() {}
+  /**
+   * Create an I32 Wasm value.
+   */
+  explicit WasmValue(int32_t i) : type_(Type::I32) { impl_.i32 = i; }
+
+  /**
+   * Create an I64 Wasm value.
+   */
+  explicit WasmValue(int64_t i) : type_(Type::I64) { impl_.i64 = i; }
+
+  /**
+   * Create an F32 Wasm value.
+   */
+  explicit WasmValue(float z) : type_(Type::F32) { impl_.f32 = z; }
+
+  /**
+   * Create an F64 Wasm value.
+   */
+  explicit WasmValue(double z) : type_(Type::F64) { impl_.f64 = z; }
+
+  /**
+   * Create an Anyref Wasm value.
+   */
+  explicit WasmValue(Isolate* isolate, Local<Value> value);
+
+  /**
+   * Create an Anyfunc Wasm value.
+   */
+  explicit WasmValue(Isolate* isolate, Local<Function> function);
+
+  WasmValue(WasmValue&& that) : type_(that.type_), impl_(that.impl_) {
+    if (type_ == Type::AnyRef) that.impl_.ref = nullptr;
+  }
+
+  ~WasmValue() { reset(); }
+
+  auto operator=(WasmValue&& that) -> WasmValue& {
+    reset();
+    type_ = that.type_;
+    impl_ = that.impl_;
+    if (is_ref()) that.impl_.ref = nullptr;
+    return *this;
+  }
+
+  /**
+   * Get the type of value this is.
+   */
+  V8_INLINE Type type() const { return type_; }
+
+  /**
+   * Check if this value is an AnyRef or FuncRef.
+   */
+  V8_INLINE bool is_ref() const {
+    return type_ == Type::AnyRef || type_ == Type::FuncRef;
+  }
+
+  /**
+   * Check if this value is an I32, I64, F32, or F64.
+   */
+  V8_INLINE bool is_num() const { return !is_ref(); }
+
+  /**
+   * Get the raw int32_t from this value.
+   * Aborts if this value is not a Wasm I32.
+   */
+  V8_INLINE int32_t i32() const;
+
+  /**
+   * Get the raw int64_t from this value.
+   * Aborts if this value is not a Wasm I64.
+   */
+  V8_INLINE int64_t i64() const;
+
+  /**
+   * Get the raw float from this value.
+   * Aborts if this value is not a Wasm F32.
+   */
+  V8_INLINE float f32() const;
+
+  /**
+   * Get the raw double value from this value.
+   * Aborts if this value is not a Wasm F64.
+   */
+  V8_INLINE double f64() const;
+
+  /**
+   * Get the raw JavaScript value from this value.
+   * Aborts if this value is not a Wasm AnyRef.
+   */
+  Local<Value> value() const;
+
+  /**
+   * Get the raw JavaScript function from this value.
+   * Aborts if this value is not a Wasm FuncRef.
+   */
+  Local<Function> function() const;
+
+ private:
+  Type type_;
+  union impl {
+    int32_t i32;
+    int64_t i64;
+    float f32;
+    double f64;
+    WasmRef* ref;
+  } impl_;
+
+  void reset();
+
+  friend class WasmRef;
+};
+
+typedef void (*WasmCapiCallback)(Isolate* isolate, const WasmValue params[],
+                                 WasmValue results[]);
 
 typedef void (*FunctionCallback)(const FunctionCallbackInfo<Value>& info);
 
@@ -4084,6 +4215,10 @@ class V8_EXPORT Function : public Object {
       Local<Value> data = Local<Value>(), int length = 0,
       ConstructorBehavior behavior = ConstructorBehavior::kAllow,
       SideEffectType side_effect_type = SideEffectType::kHasSideEffect);
+
+  static MaybeLocal<Function> NewForWasm(
+      Local<Context> context, const std::vector<WasmValue::Type>& params,
+      const std::vector<WasmValue::Type>& results, WasmCapiCallback callback);
 
   V8_WARN_UNUSED_RESULT MaybeLocal<Object> NewInstance(
       Local<Context> context, int argc, Local<Value> argv[]) const;

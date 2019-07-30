@@ -12580,6 +12580,87 @@ THREADED_TEST(NewTargetHandler) {
             .ToLocalChecked());
 }
 
+TEST(FunctionNewForWasm) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  LocalContext context;
+
+  Local<Function> func =
+      Function::NewForWasm(
+          context.local(), {v8::WasmValue::Type::I32, v8::WasmValue::Type::I32},
+          {v8::WasmValue::Type::I32},
+          [](v8::Isolate* isolate, const v8::WasmValue params[],
+             v8::WasmValue results[]) {
+            results[0] = v8::WasmValue(params[0].i32() + params[1].i32());
+          })
+          .ToLocalChecked();
+
+  CHECK(func->Get(context.local(), v8_str("length"))
+            .ToLocalChecked()
+            ->StrictEquals(v8::Number::New(isolate, 2)));
+
+  Local<Value> args[] = {
+      v8::Number::New(isolate, 5),
+      v8::Number::New(isolate, 6),
+  };
+  Local<Value> v = func->Call(context.local(), v8::Undefined(isolate), 2, args)
+                       .ToLocalChecked();
+
+  CHECK(v->StrictEquals(v8::Number::New(isolate, 11)));
+}
+
+TEST(FunctionNewForWasmThrow) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  LocalContext context;
+
+  Local<Function> func =
+      Function::NewForWasm(
+          context.local(), {v8::WasmValue::Type::I32},
+          {v8::WasmValue::Type::I32},
+          [](v8::Isolate* isolate, const v8::WasmValue params[],
+             v8::WasmValue results[]) {
+            isolate->ThrowException(v8::Number::New(isolate, 42));
+          })
+          .ToLocalChecked();
+
+  v8::TryCatch try_catch(isolate);
+  CHECK(func->Call(context.local(), v8::Undefined(isolate), 0, nullptr)
+            .IsEmpty());
+  CHECK(try_catch.HasCaught());
+  CHECK(try_catch.Exception()->StrictEquals(v8::Number::New(isolate, 42)));
+}
+
+TEST(FunctionNewForWasmRef) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  LocalContext context;
+
+  Local<Function> func =
+      Function::NewForWasm(
+          context.local(), {v8::WasmValue::Type::AnyRef},
+          {v8::WasmValue::Type::AnyRef},
+          [](v8::Isolate* isolate, const v8::WasmValue params[],
+             v8::WasmValue results[]) {
+            CHECK_EQ(params[0].type(), v8::WasmValue::Type::AnyRef);
+            results[0] = v8::WasmValue(isolate, params[0].value());
+          })
+          .ToLocalChecked();
+
+  Local<Value> v1 = v8::Object::New(isolate);
+  Local<Value> r1 = func->Call(context.local(), v8::Undefined(isolate), 1, &v1)
+                        .ToLocalChecked();
+  CHECK(v1->StrictEquals(r1));
+
+  Local<Value> v2 = v8::Number::New(isolate, 42);
+  Local<Value> r2 = func->Call(context.local(), v8::Undefined(isolate), 1, &v2)
+                        .ToLocalChecked();
+  CHECK(v2->StrictEquals(r2));
+}
+
 THREADED_TEST(ObjectProtoToString) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
