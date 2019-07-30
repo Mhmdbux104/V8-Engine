@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a638a848_a485efae",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-30T11:06:25Z",
+      "side": 1,
+      "message": "Enabling single generation without disabling write barrier is a valid mode: e.g. incremental marking for a single generation heap.",
+      "parentUuid": "d7914aa6_40dd8cc9",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ae1f2ec_b813daa9",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 6
@@ -100,6 +118,24 @@
       "writtenOn": "2019-07-30T05:59:27Z",
       "side": 1,
       "message": "- Let\u0027s stay consistent and put this after (or before) the kWrongAddressOrValuePassedToRecordWrite block on all architectures.\n- Do you know why the condition differs from arm here? arm had \u0027(remembered_set_action \u003d\u003d OMIT_REMEMBERED_SET \u0026\u0026\n       !FLAG_incremental_marking)\u0027, I wonder why this doesn\u0027t happen here.",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956d0aff_ef0fcb87",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-30T11:06:25Z",
+      "side": 1,
+      "message": "1) Agreed\n\n2) That looks like a (performance) bug on arm64. Adding that branch would slightly improve performance for maps write-barrier here.",
+      "parentUuid": "2ae1f2ec_b813daa9",
       "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -141,6 +177,30 @@
       "side": 1,
       "message": "Did you mean if (V8_UNLIKELY(!FLAG_no_write_barriers)) since the invocation of the write barrier should only be trigger if no_write_barriers \u003d false? Besides, I am not sure why do we put UNLIKELY here, since we did not put it during FLAG_single_generation.\n\nOther comments should be changed.",
       "parentUuid": "f3b3ceb9_1d912142",
+      "range": {
+        "startLine": 961,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 33
+      },
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86247e3e_eacdf3e7",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-30T11:06:25Z",
+      "side": 1,
+      "message": "Yes: if (V8_UNLIKELY(!FLAG_no_write_barriers))\n\nIt is also fine to skip V8_UNLIKELY",
+      "parentUuid": "184c43a8_546c1816",
       "range": {
         "startLine": 961,
         "startChar": 0,
