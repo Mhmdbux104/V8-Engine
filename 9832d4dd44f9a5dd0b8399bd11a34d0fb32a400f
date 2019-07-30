@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "4c2a8282_ab8c267b",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-30T09:50:44Z",
+      "side": 1,
+      "message": "This makes it sound as if conditional deopt exits return false, while that very much depends on when the method is called.\n\nHow about something like:\n\nReturns whether the deopt exit has already been emitted. Most deopt exits are emitted contiguously at the end of the code, but unconditional deopt exits (kArchDeoptimize) may be inlined where they are encountered.",
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b946102a_a885f920",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-30T09:50:44Z",
+      "side": 1,
+      "message": "Most of these can be const.",
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bcfac74_d7c86603",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-30T09:50:44Z",
+      "side": 1,
+      "message": "Nit: CHECK_NOT_NULL\nBut this makes more sense if you move it before line 867.",
+      "revId": "9832d4dd44f9a5dd0b8399bd11a34d0fb32a400f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3d7fdec_c89b420e",
         "filename": "src/compiler/backend/code-generator.h",
         "patchSetId": 2
