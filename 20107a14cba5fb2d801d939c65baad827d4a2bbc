@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb0225a_518876b1",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-30T08:49:25Z",
+      "side": 1,
+      "message": "is there a reason why these sentences are not capitalized?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 37
+      },
+      "revId": "20107a14cba5fb2d801d939c65baad827d4a2bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54df8079_55583856",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-30T08:49:25Z",
+      "side": 1,
+      "message": "This calculation is unclear to me, especially the subtraction of 130 (which will underflow). Can you describe somewhere what this does?",
+      "revId": "20107a14cba5fb2d801d939c65baad827d4a2bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
