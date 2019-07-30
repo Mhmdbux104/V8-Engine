@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "ba33a616_f8a495a0",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T14:22:56Z",
+      "side": 1,
+      "message": "Nvm, understood",
+      "parentUuid": "5ace1805_dca054ee",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c20e440c_264eb1fc",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -118,6 +142,30 @@
       "side": 1,
       "message": "Not too sure if we would be able to keep the alignment DCHECKs like before, since compression might screw that up",
       "parentUuid": "e1a1a59b_f1107cae",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27eefecc_75fec0a7",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T14:22:56Z",
+      "side": 1,
+      "message": "If we replace the SnapshotData\u0027s data_, this would break later calls to read that data like when getting Reservations in line 187 and line 215. However, these are behind the FLAG_profile_deserialization flag. Is there a way to make this flag still do what it\u0027s supposed to do with compression enabled?",
+      "parentUuid": "5ebd5774_322a71b1",
       "range": {
         "startLine": 164,
         "startChar": 0,
