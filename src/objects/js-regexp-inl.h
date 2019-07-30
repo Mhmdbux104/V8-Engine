@@ -66,6 +66,28 @@ Object JSRegExp::CaptureNameMap() {
   return value;
 }
 
+int JSRegExp::ExecCount() {
+  DCHECK(this->data().IsFixedArray());
+  if (TypeTag() != IRREGEXP) {
+    return kUninitializedValue;
+  }
+  int value = Smi::ToInt(DataAt(kIrregexpExecutionCountIndex));
+  return value;
+}
+
+void JSRegExp::SetExecCount(int value) {
+  // Negative execution count not allowed.
+  if (value >= 0) {
+    FixedArray::cast(data()).set(kIrregexpExecutionCountIndex,
+                                 Smi::FromInt(value));
+  }
+}
+
+void JSRegExp::UnitializeExecCount() {
+  FixedArray::cast(data()).set(kIrregexpExecutionCountIndex,
+                               Smi::FromInt(JSRegExp::kUninitializedValue));
+}
+
 Object JSRegExp::DataAt(int index) const {
   DCHECK(TypeTag() != NOT_COMPILED);
   return FixedArray::cast(data()).get(index);
@@ -98,6 +120,14 @@ void JSRegExp::DiscardCompiledCodeForSerialization() {
   SetDataAt(kIrregexpLatin1CodeIndex, Smi::FromInt(kUninitializedValue));
   SetDataAt(kIrregexpUC16CodeIndex, Smi::FromInt(kUninitializedValue));
 }
+
+bool JSRegExp::NotTieredUp() { return this->ExecCount() == 0; }
+
+void JSRegExp::CancelTierUp() { this->UnitializeExecCount(); }
+
+void JSRegExp::ResetTierUp() { this->SetExecCount(0); }
+
+void JSRegExp::SetTierUpForNextExec() { this->SetExecCount(1); }
 
 }  // namespace internal
 }  // namespace v8
