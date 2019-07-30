@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ece929d1_2a52e282",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-30T08:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c13ec11_a647f5a9",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f0bf70a_78c8238c",
         "filename": "BUILD.gn",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2019-07-30T05:59:27Z",
       "side": 1,
       "message": "For my understanding, why is there a second flag? Is it meaningful to disable write barriers without enabling single generation? Or enabling single generation without disabling write barriers?\n\nAlso: build-flags are currently all v8_enable_*. Adding a v8_disable_* may be slightly surprising.",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7914aa6_40dd8cc9",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-30T08:10:12Z",
+      "side": 1,
+      "message": "From my understanding, the initial intention is to add a NO_GC flag in V8 that disable all GC components(both mutator and collector) for the sake of future refactoring of GC interfaces. Here we spilt the flag into several smaller ones for reviewing.",
+      "parentUuid": "0f0bf70a_78c8238c",
       "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
