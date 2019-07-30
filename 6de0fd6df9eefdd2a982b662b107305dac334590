@@ -75,6 +75,24 @@
       "revId": "6de0fd6df9eefdd2a982b662b107305dac334590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4828331f_e06731d4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-30T13:10:47Z",
+      "side": 1,
+      "message": "Sorry, I misunderstood you. Now I\u0027m copying the whole array, instead of messing up with the const original.",
+      "parentUuid": "523f9cd9_91fc639a",
+      "revId": "6de0fd6df9eefdd2a982b662b107305dac334590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
