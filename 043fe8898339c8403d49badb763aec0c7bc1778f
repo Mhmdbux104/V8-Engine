@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "5ace1805_dca054ee",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T13:29:13Z",
+      "side": 1,
+      "message": "So it would be better to have the function always allocate a std::string? The reason we didn\u0027t go with that before is cause you would always need to make a copy of the snapshot\u0027s data bytes, which seemed unnecessary",
+      "parentUuid": "c0d228ca_702726dc",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c20e440c_264eb1fc",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -70,6 +94,30 @@
       "writtenOn": "2019-07-30T05:36:37Z",
       "side": 1,
       "message": "Can we maybe not duplicate this part? The only reason we have lots of #ifdef in this method is because gzip produces a std::string and our regular SnapshotData*.\n\nIf you could, during compression, create the std::strings for to manage the life time, free the incoming uncompressed payload, and copy the start and length of these std::strings to the SnapshotData* variables, then you won\u0027t have to change anything below.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ebd5774_322a71b1",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T13:29:13Z",
+      "side": 1,
+      "message": "Not too sure if we would be able to keep the alignment DCHECKs like before, since compression might screw that up",
+      "parentUuid": "e1a1a59b_f1107cae",
       "range": {
         "startLine": 164,
         "startChar": 0,

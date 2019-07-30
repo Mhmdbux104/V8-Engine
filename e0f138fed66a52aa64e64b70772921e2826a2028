@@ -211,6 +211,30 @@
       "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc42e2c_99d75449",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-30T13:29:13Z",
+      "side": 1,
+      "message": "third_party/zlib/google has dependencies on Chromium\u0027s base, so it can\u0027t be included. We can certainly have it as a DEPS for now, and switch to using the API in the future",
+      "parentUuid": "960b8882_b129a892",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "e0f138fed66a52aa64e64b70772921e2826a2028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
