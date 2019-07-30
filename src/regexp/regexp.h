@@ -46,12 +46,16 @@ struct RegExpCompileData {
 
   // The number of registers used by the generated code.
   int register_count = 0;
+
+  // The number of times the regexp has been executed.
+  int execution_count = 0;
 };
 
 class RegExp final : public AllStatic {
  public:
   // Whether the irregexp engine generates native code or interpreter bytecode.
   static bool GeneratesNativeCode() { return !FLAG_regexp_interpret_all; }
+  static bool MaybeGeneratesByteCode() { return FLAG_regexp_tier_up; }
 
   // Parses the RegExp pattern and prepares the JSRegExp object with
   // generic data and choice of implementation - as well as what
