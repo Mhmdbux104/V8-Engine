@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "584cdfcc_0f636fa2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-30T14:43:29Z",
+      "side": 1,
+      "message": "This is missing the bound receiver (bound_this), which is not part of bound_arguments. Also the bound arguments of inner targets must come before those of outer targets.\n\nThe Serialize call can actually be moved out of the loop because it\u0027s already recursive. If we move that even to the call site, this method can be purely about unrolling the function and building up the arguments:\n\nMaybeHandle\u003cJSFunction\u003e UnrollBoundFunction(\n    JSBoundFunctionRef const\u0026 bound_function, const HintsVector\u0026 original_arguments,\n    HintsVector* expanded_arguments) {\n  DCHECK(expanded_arguments.empty());\n\n  JSReceiver target \u003d bound_function;\n  while (; target.IsJSBoundFunction(); target \u003d target.bound_target_function()) {\n    for (int i \u003d target.bound_arguments().length() - 1; i \u003e\u003d 0; --i) {\n      reversed_bound_arguments.push_back(\n          Hints::SingleConstant(target.bound_arguments().get(i), broker-\u003ezone()));\n    }\n    reversed_bound_arguments.push_back(\n        Hints::SingleConstant(target.bound_this(), broker-\u003ezone()));\n  }\n\n  if (!target.IsJSFunction()) return MaybeHandle\u003cJSFunction\u003e();\n\n  expanded_arguments.insert(expanded_arguments.end(), \n      reversed_bound_arguments.rbegin(), reversed_bound_arguments.rend());\n  expanded_arguments.insert(expanded_arguments.end(),\n      original_arguments.begin(), original_arguments.end());\n\n  return target;\n}",
+      "revId": "d5a8d059ba14f3eeb14d7d9b56315d63a8bc1702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56421777_8f5c764f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-30T14:43:29Z",
+      "side": 1,
+      "message": "Please move this inside the branch.",
+      "revId": "d5a8d059ba14f3eeb14d7d9b56315d63a8bc1702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32ee665_365d4d97",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-30T14:43:29Z",
+      "side": 1,
+      "message": "{ continue; }\n\nOr better: if (Process...) { ...RunChildSerializer... }",
+      "revId": "d5a8d059ba14f3eeb14d7d9b56315d63a8bc1702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
