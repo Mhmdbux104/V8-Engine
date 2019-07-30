@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "e410274d_c277a252",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T05:59:27Z",
+      "side": 1,
+      "message": "Perhaps interesting that the effect of this flag is to disable generation of the RecordWrite builtin body, and also disable calls to it during Turbofan codegen.",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c13ec11_a647f5a9",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T05:59:27Z",
+      "side": 1,
+      "message": "nit: please stick to 80-char lines here and also below in L194.",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0bf70a_78c8238c",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T05:59:27Z",
+      "side": 1,
+      "message": "For my understanding, why is there a second flag? Is it meaningful to disable write barriers without enabling single generation? Or enabling single generation without disabling write barriers?\n\nAlso: build-flags are currently all v8_enable_*. Adding a v8_disable_* may be slightly surprising.",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae1f2ec_b813daa9",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T05:59:27Z",
+      "side": 1,
+      "message": "- Let\u0027s stay consistent and put this after (or before) the kWrongAddressOrValuePassedToRecordWrite block on all architectures.\n- Do you know why the condition differs from arm here? arm had \u0027(remembered_set_action \u003d\u003d OMIT_REMEMBERED_SET \u0026\u0026\n       !FLAG_incremental_marking)\u0027, I wonder why this doesn\u0027t happen here.",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3b3ceb9_1d912142",
         "filename": "src/compiler/backend/arm/code-generator-arm.cc",
         "patchSetId": 6
@@ -42,6 +110,23 @@
         "endLine": 1049,
         "endChar": 42
       },
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4464df7e_2d93f1c9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-30T05:59:27Z",
+      "side": 1,
+      "message": "nit: It would be nice for the build flag / macro name / runtime flag names to match. Wdyt about picking either \u0027disable\u0027 or \u0027no\u0027 (or possibly even \u0027enable\u0027 to stay consistent with other build-time flags)?",
       "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
