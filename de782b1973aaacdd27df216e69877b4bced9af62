@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40fcbc60_08d86861",
+        "filename": "src/numbers/conversions-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-30T05:43:34Z",
+      "side": 1,
+      "message": "Wouldn\u0027t a NaN fail the IsSmiDouble` check?",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "de782b1973aaacdd27df216e69877b4bced9af62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
