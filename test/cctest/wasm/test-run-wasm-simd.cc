@@ -1176,6 +1176,7 @@ void RunF64x2BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
       r.Call(x, y);
       for (int i = 0; i < 2; i++) {
         double actual = ReadLittleEndianValue<double>(&g[i]);
+        printf("i=%d x=%f y=%f ex=%f ac=%f\n", i, x, y, expected, actual);
         CheckDoubleResult(x, y, expected, actual, true /* exact */);
       }
     }
@@ -1207,6 +1208,14 @@ WASM_SIMD_TEST_NO_LOWERING(F64x2Sub) {
 
 WASM_SIMD_TEST_NO_LOWERING(F64x2Mul) {
   RunF64x2BinOpTest(execution_tier, lower_simd, kExprF64x2Mul, Mul);
+}
+
+WASM_SIMD_TEST_NO_LOWERING(F64x2Min) {
+  RunF64x2BinOpTest(execution_tier, lower_simd, kExprF64x2Min, JSMin);
+}
+
+WASM_SIMD_TEST_NO_LOWERING(F64x2Max) {
+  RunF64x2BinOpTest(execution_tier, lower_simd, kExprF64x2Max, JSMax);
 }
 
 #undef FOR_FLOAT64_NAN_INPUTS
