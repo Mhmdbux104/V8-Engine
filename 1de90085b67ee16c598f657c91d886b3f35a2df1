@@ -93,6 +93,30 @@
     },
     {
       "key": {
+        "uuid": "184c43a8_546c1816",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-30T08:04:59Z",
+      "side": 1,
+      "message": "Did you mean if (V8_UNLIKELY(!FLAG_no_write_barriers)) since the invocation of the write barrier should only be trigger if no_write_barriers \u003d false? Besides, I am not sure why do we put UNLIKELY here, since we did not put it during FLAG_single_generation.\n\nOther comments should be changed.",
+      "parentUuid": "f3b3ceb9_1d912142",
+      "range": {
+        "startLine": 961,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 33
+      },
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ec479c1_332bedda",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 6
