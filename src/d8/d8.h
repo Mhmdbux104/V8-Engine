@@ -150,6 +150,8 @@ class ExternalizedContents {
   }
   ~ExternalizedContents();
 
+  void* DeleterData() { return deleter_data_; }
+
  private:
   void* data_;
   size_t length_;
@@ -514,7 +516,6 @@ class Shell : public i::AllStatic {
   static base::LazyMutex workers_mutex_;  // Guards the following members.
   static bool allow_new_workers_;
   static std::unordered_set<std::shared_ptr<Worker>> running_workers_;
-  static std::vector<ExternalizedContents> externalized_contents_;
 
   // Multiple isolates may update this flag concurrently.
   static std::atomic<bool> script_executed_;
