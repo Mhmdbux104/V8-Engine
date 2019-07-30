@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "40c5dfdf_819e4055",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-30T07:11:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31dea33f_9313d4d1",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69b4ba77_1ee1399e",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "ProcessConstantForOrdinaryHasInstance is used in other places, so I\u0027m not sure what inlining you mean.\n\nI can introduce a separate function for this stuff above though.",
       "parentUuid": "69b4ba77_1ee1399e",
+      "range": {
+        "startLine": 1691,
+        "startChar": 8,
+        "endLine": 1697,
+        "endChar": 9
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23c000b_b9840119",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-30T07:11:09Z",
+      "side": 1,
+      "message": "SGTM. I didn\u0027t notice ProcessConstantForOrdinaryHasInstance is also used elsewhere.",
+      "parentUuid": "f21d8d94_8133eb72",
       "range": {
         "startLine": 1691,
         "startChar": 8,
@@ -140,6 +188,30 @@
       "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba12fde_c48864e6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-30T07:11:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77ff7a66_55d38041",
+      "range": {
+        "startLine": 2274,
+        "startChar": 2,
+        "endLine": 2274,
+        "endChar": 3
+      },
+      "revId": "345f276032f63b8bf9b3c6ca98f3a0e732810d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
