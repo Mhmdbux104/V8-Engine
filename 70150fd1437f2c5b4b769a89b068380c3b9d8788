@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bef5f5c3_801f3a9b",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-07-31T15:32:56Z",
+      "side": 1,
+      "message": "Sure, that\u0027s good idea.",
+      "parentUuid": "101c0452_b57fea75",
+      "range": {
+        "startLine": 638,
+        "startChar": 10,
+        "endLine": 638,
+        "endChar": 26
+      },
+      "revId": "70150fd1437f2c5b4b769a89b068380c3b9d8788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f553186a_07fcb10b",
         "filename": "src/deoptimizer/deoptimizer.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-31T08:50:09Z",
       "side": 1,
       "message": "I think going through a float case here is unsafe as it is not guaranteed to preserve the exact bit-pattern of a NaN value. Would it be possible to only work on the bit-pattern without ever using C++ floating point here?",
+      "range": {
+        "startLine": 644,
+        "startChar": 22,
+        "endLine": 644,
+        "endChar": 40
+      },
+      "revId": "70150fd1437f2c5b4b769a89b068380c3b9d8788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a0ed58_302a036d",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-07-31T15:32:56Z",
+      "side": 1,
+      "message": "So here is the description for \"frsp FRT,FRB\":\n\"The floating-point operand in register FRB is rounded to single-precision, using the rounding mode specified by RN, and placed into register FRT.\"\n\nAnd for \"stfs FRS,D(RA)\":\n\"Let the effective address (EA) be the sum (RA|0)+D. The contents of register FRS are converted to single format (see page 145) and stored into the word in storage addressed by EA.\"\n\nSo in both case, we are effectively doing rounding from float64 to float32. Therefore, they should do the same.\n\nAs for the Nan issue, we have problem with sNan/qNan preservation in the past and those tests that fail on this issue have been skipped.",
+      "parentUuid": "f553186a_07fcb10b",
       "range": {
         "startLine": 644,
         "startChar": 22,
