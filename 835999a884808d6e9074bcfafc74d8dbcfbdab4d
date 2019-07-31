@@ -138,6 +138,29 @@
     },
     {
       "key": {
+        "uuid": "cc24baa0_012e23a7",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-31T13:07:03Z",
+      "side": 1,
+      "message": "I would just DCHECK the value is \u003e\u003d 0 and then set it unconditionally",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 42
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5857225c_4436e7e0",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 4
@@ -308,6 +331,52 @@
     },
     {
       "key": {
+        "uuid": "0f8fdd24_12594df1",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-31T13:07:03Z",
+      "side": 1,
+      "message": "This gets kind of confusing when you are reading not-not-tiered-up, can you change it to TieredUp() and then just use TieredUp() or !TieredUp() as needed?",
+      "range": {
+        "startLine": 307,
+        "startChar": 26,
+        "endLine": 307,
+        "endChar": 44
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c93ef6ff_b1d29d3b",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-31T13:07:03Z",
+      "side": 1,
+      "message": "I think we want this flag to work even in release mode so please remove the ifdef",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 12
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "133a0114_3d09d124",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -376,6 +445,29 @@
     },
     {
       "key": {
+        "uuid": "350e1902_0ebb0554",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-31T13:07:03Z",
+      "side": 1,
+      "message": "Same thing here with debug",
+      "range": {
+        "startLine": 465,
+        "startChar": 7,
+        "endLine": 465,
+        "endChar": 12
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0718220f_4196cc8f",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -393,6 +485,29 @@
     },
     {
       "key": {
+        "uuid": "402a3688_2200048d",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-31T13:07:03Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to just compile the regexp (or defer to the normal tiering strategy) if we get a changed representation while interpreting - It\u0027s probably pretty rare that this happens and it would simplify the code here.",
+      "range": {
+        "startLine": 499,
+        "startChar": 10,
+        "endLine": 502,
+        "endChar": 11
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6dc3f0b_36deac3e",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -404,6 +519,29 @@
       "writtenOn": "2019-07-31T12:34:15Z",
       "side": 1,
       "message": "Why? I think it\u0027s fine to keep this as simple as possible and let recompilation compile native code immediately.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9b90fe_8aa0abba",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-31T13:07:03Z",
+      "side": 1,
+      "message": "Same thing here, can we just let the tier-up do whatever it wants (in this case, re-compile for the new string representation).",
+      "range": {
+        "startLine": 537,
+        "startChar": 6,
+        "endLine": 540,
+        "endChar": 7
+      },
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
