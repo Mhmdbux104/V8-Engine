@@ -16,6 +16,24 @@
       "revId": "305dd794fee80cfdd833d3e17065f71ae28710bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f82a6cfb_134aac79",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-31T19:35:40Z",
+      "side": 1,
+      "message": "Yes it is. No particular opinion regarding adding a CSA_ASSERT or replacing with Above.",
+      "parentUuid": "5e6bec35_595e1e43",
+      "revId": "305dd794fee80cfdd833d3e17065f71ae28710bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
