@@ -190,6 +190,10 @@ declare_args() {
 
   # Redirect allocation in young generation so that there will be only one single generation.
   v8_enable_single_generation = false
+
+  v8_use_system_zlib = true
+
+  v8_snapshot_compression = true
 }
 
 # We reuse the snapshot toolchain for building torque and other generators to
@@ -425,6 +429,9 @@ config("features") {
     defines += [ "V8_USE_SNAPSHOT" ]
     if (v8_enable_snapshot_native_code_counters) {
       defines += [ "V8_SNAPSHOT_NATIVE_CODE_COUNTERS" ]
+    }
+    if (v8_snapshot_compression) {
+      defines += [ "V8_SNAPSHOT_COMPRESSION" ]
     }
   }
   if (v8_enable_single_generation) {
@@ -740,6 +747,13 @@ config("v8_gcov_coverage_cflags") {
 
 config("v8_gcov_coverage_ldflags") {
   ldflags = [ "-fprofile-arcs" ]
+}
+
+if (v8_snapshot_compression) {
+  config("system_zlib_config") {
+    libs = [ "z" ]
+    defines = [ "USE_SYSTEM_ZLIB" ]
+  }
 }
 
 ###############################################################################
@@ -3302,6 +3316,18 @@ v8_source_set("v8_base_without_compiler") {
       "src/runtime/runtime-intl.cc",
       "src/strings/char-predicates.cc",
     ]
+  }
+
+  if (v8_snapshot_compression) {
+    sources += [
+      "src/third_party/zlib/compression_utils.cc",
+      "src/third_party/zlib/compression_utils.h",
+    ]
+    if (v8_use_system_zlib) {
+      public_configs = [ ":system_zlib_config" ]
+    } else {
+      deps += [ "//third_party/zlib" ]
+    }
   }
 
   if (v8_postmortem_support) {
