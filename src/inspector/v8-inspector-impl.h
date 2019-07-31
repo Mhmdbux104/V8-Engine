@@ -103,6 +103,8 @@ class V8InspectorImpl : public V8Inspector {
   void allAsyncTasksCanceled() override;
 
   V8StackTraceId storeCurrentStackTrace(const StringView& description) override;
+  V8StackTraceId unwrapStackTraceId(
+      std::unique_ptr<protocol::Runtime::API::StackTraceId>) override;
   void externalAsyncTaskStarted(const V8StackTraceId& parent) override;
   void externalAsyncTaskFinished(const V8StackTraceId& parent) override;
 
