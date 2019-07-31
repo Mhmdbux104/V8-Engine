@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "89644bc1_08bdf031",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-31T14:32:19Z",
+      "side": 1,
+      "message": "Refactored as suggested",
+      "parentUuid": "5627950f_996ba0af",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0c2a683_e965f579",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
