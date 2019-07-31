@@ -39,6 +39,24 @@
       "revId": "31ba6aea61d6ebd769e93a3325e584c4defe25fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650f0646_e9ad8deb",
+        "filename": "src/third_party/zlib/compression_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-31T21:33:28Z",
+      "side": 1,
+      "message": "No, this is V8\u0027s Vector class that consists of a pointer and the size. This function was changed to take in a vector for easier use",
+      "parentUuid": "ad350560_2e6b9633",
+      "revId": "31ba6aea61d6ebd769e93a3325e584c4defe25fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
