@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1cc38c4_3e51abb3",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3006,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-31T22:30:47Z",
+      "side": 1,
+      "message": "I have fixed the bug left here",
+      "range": {
+        "startLine": 3006,
+        "startChar": 0,
+        "endLine": 3006,
+        "endChar": 7
+      },
+      "revId": "b6b9b55b0c76118ce686c4ccf1780976128233fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
