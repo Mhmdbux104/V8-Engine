@@ -71,6 +71,11 @@
 #define CHECK(condition) assert(condition)
 #endif
 
+#define TRACE_BS(...)                                     \
+  do {                                                    \
+    if (i::FLAG_trace_backing_store) PrintF(__VA_ARGS__); \
+  } while (false)
+
 namespace v8 {
 
 namespace {
@@ -333,7 +338,6 @@ Global<Function> Shell::stringify_function_;
 base::LazyMutex Shell::workers_mutex_;
 bool Shell::allow_new_workers_ = true;
 std::unordered_set<std::shared_ptr<Worker>> Shell::running_workers_;
-std::vector<ExternalizedContents> Shell::externalized_contents_;
 std::atomic<bool> Shell::script_executed_{false};
 base::LazyMutex Shell::isolate_status_lock_;
 std::map<v8::Isolate*, bool> Shell::isolate_status_;
@@ -3131,6 +3135,17 @@ class Serializer : public ValueSerializer::Delegate {
   std::unique_ptr<SerializationData> Release() { return std::move(data_); }
 
   void AppendExternalizedContentsTo(std::vector<ExternalizedContents>* to) {
+    for (auto& contents : externalized_contents_) {
+      auto bs_indirection = reinterpret_cast<std::shared_ptr<i::BackingStore>*>(
+          contents.DeleterData());
+      if (bs_indirection) {
+        auto backing_store = bs_indirection->get();
+        TRACE_BS("d8:append bs=%p mem=%p (length=%zu)\n", backing_store,
+                 backing_store->buffer_start(), backing_store->byte_length());
+        USE(backing_store);
+      }
+    }
+
     to->insert(to->end(),
                std::make_move_iterator(externalized_contents_.begin()),
                std::make_move_iterator(externalized_contents_.end()));
@@ -3330,9 +3345,6 @@ std::unique_ptr<SerializationData> Shell::SerializeValue(
   if (serializer.WriteValue(context, value, transfer).To(&ok)) {
     data = serializer.Release();
   }
-  // Append externalized contents even when WriteValue fails.
-  base::MutexGuard lock_guard(workers_mutex_.Pointer());
-  serializer.AppendExternalizedContentsTo(&externalized_contents_);
   return data;
 }
 
@@ -3374,7 +3386,6 @@ void Shell::WaitForRunningWorkers() {
   base::MutexGuard lock_guard(workers_mutex_.Pointer());
   DCHECK(running_workers_.empty());
   allow_new_workers_ = true;
-  externalized_contents_.clear();
 }
 
 int Shell::Main(int argc, char* argv[]) {
@@ -3623,3 +3634,4 @@ int main(int argc, char* argv[]) { return v8::Shell::Main(argc, argv); }
 
 #undef CHECK
 #undef DCHECK
+#undef TRACE_BS
