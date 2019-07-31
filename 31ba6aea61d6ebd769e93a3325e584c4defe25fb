@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd4630ea_c56c707a",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1213279
+      },
+      "writtenOn": "2019-07-31T18:19:01Z",
+      "side": 1,
+      "message": "Nit: is",
+      "range": {
+        "startLine": 97,
+        "startChar": 56,
+        "endLine": 97,
+        "endChar": 57
+      },
+      "revId": "31ba6aea61d6ebd769e93a3325e584c4defe25fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
