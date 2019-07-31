@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62c9b5e2_8a96dc3c",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-31T10:49:58Z",
+      "side": 1,
+      "message": "All flags are renamed as disable_write_barriers and are replaced to instruction-selector.",
+      "range": {
+        "startLine": 513,
+        "startChar": 17,
+        "endLine": 513,
+        "endChar": 44
+      },
+      "revId": "edb0093f5dc3827ad7306964fa25f68e6a31d9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
