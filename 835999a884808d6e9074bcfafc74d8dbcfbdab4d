@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c83e6782_618612ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Please add line breaks with a max line length of 70 chars.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb647b6_1555d382",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Please add: \u0027It is currently disabled by default.\u0027",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4e8f647_4e67dfd7",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer not reading the flag value here; instead, just leave the execution count at 0 if tier-up is not enabled. Wdyt?",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f8d3f8_10ec834c",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Two comments:\n\n1. We don\u0027t need to not_tiering_up label if you use GotoIf(SmiAbove(...), \u0026runtime). So we could revert all the addtl nesting.\n\n2. `SmiAbove(exec_counter, SmiZero())` is equivalent to `SmiNotEqual(exec_counter, SmiZero())` is equivalent to just `exec_counter` (since smi zero equals intptr 0 equals boolean false). So we could additionally reduce this to `GotoIf(exec_counter, \u0026runtime)`.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecaeb7a7_47e41218",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "With the addition of tier-up, I think it makes sense to rename this as well:\n\n bool maybe_native \u003d RegExp::MaybeGeneratesNativeCode()\n\nThe semantics should be changed as well to return\n\n static bool GeneratesNativeCode() { return !FLAG_regexp_interpret_all || FLAG_regexp_tier_up; }",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5be4861_b09a90b0",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Then this would become \n\n (maybe_interpreted \u0026\u0026 one_byte_data.IsByteArray()) ||\n (maybe_native \u0026\u0026 one_byte_data.IsCode())\n\nSame below.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efaf86e7_8e3ab365",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "nit: \u0027enable regexp tier up\u0027, we have multiple interpreters in V8 so that might be confusing. Even better would be an extended description, see e.g. the description for wasm_tier_up.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60b7154_3d6f4f00",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "nit here and below: the \u0027this-\u003e\u0027 is not necessary is it?",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5857225c_4436e7e0",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "nit: let\u0027s remove \u0027inline\u0027 from all these functions and define them in objects.cc (we can move them to a new file js-regexp.cc later on).\n\nnit2: can this (and other new read-only methods) be marked const?",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cddd4d7_27b5fa57",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "typo: Uninitialize.\n\nIt\u0027s not clear when this function would be used. Please add a comment if we do need it.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35c4f1e_222a4247",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Let\u0027s only expose the functions that are actually used outside this class:\n\n - NotTieredUp could be inlined inside SetTierUpForNextExec and the method removed.\n - Likewise UninitializeExecCount \n - SetExecCount could be in an anonymous namespace in objects.cc.\n - ResetTierUp: is this needed? Why do we reset tier-up if the interpreter returns RETRY? Why not just let the native code be compiled?\n - CancelTierUp: I\u0027m still sceptical of the -1 magic value. It currently cancels tier-up for all eternity, right? Is that what we want? For the global-replace issue, could we force compilation to native code instead?",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9033db4d_e650408e",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Please add a comment. Especially if magic values (\u003d uninitialized) exist. \n\nDid you consider renaming to e.g. \u0027TierUpTicks\u0027 or something similar, since this is only maintained if tier-up is enabled? \u0027ExecutionCount\u0027 implies that it actually contains an execution count.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb35e894_740eba4b",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Let\u0027s not duplicate all this code from below, we can extract tier-up logic and fetching the ByteArray and keep the rest in a common helper function, right?",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5624a3a4_19b46eb0",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Suggestion: slightly rephrase this as\n\n if (FLAG_regexp_tier_up) regexp.RegisterExecutionForTierUp();\n\nNames subject to discussion of course.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f079081_88949c16",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Suggestion: Add a\n\n ByteArray JSRegExp::GetByteArray(bool is_latin1)\n\ngetter to JSRegExp and use that.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c2141af_8caa8847",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "nit: Please comment that this is needed by tests as an entry point without a JSRegExp object.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da59c23b_98aa15a5",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Does this ever happen? So we actually compile native code but then revert to bytecode?",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4083416f_d2dbe5b9",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "The double-negative is hard to read, IMO we should have a simple set of accessor functions on the JSRegExp object, such as `ShouldTierUpNow` for this case.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "133a0114_3d09d124",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "I think I\u0027d slightly prefer keeping the previous structure where we exit early (+ debug checks) if no action is needed. \n\nFor the debugging checks: let\u0027s either remove them or handle tier-up properly (we know whether to expect bytecode / code even with tier-up, right?).\n\nIt may also make sense to split up the conditions to e.g.\n\n bool needs_initial_compilation \u003d ...;\n bool needs_tier_up_compilation \u003d ...;",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38218c4c_7708b429",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Also here, please extend the DCHECK to understand tiering instead of disabling it.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48973804_c14d147e",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Let\u0027s just pass the information whether what kind of code to produce as an argument to Compile instead. I\u0027d suggest an enum argument like\n\n enum CompilationTarget {\n   kBytecode,\n   kNative,\n }\n\nThe condition would be something like\n\n auto compilation_target \u003d \n   (FLAG_regexp_interpret_all || !regexp-\u003eShouldTierUpNow()) \n     ? kBytecode : kNative;",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a537133_d5d5a0de",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Let\u0027s please make this decision in one bottleneck (like one helper method) instead of repeating it multiple times.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0718220f_4196cc8f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "nit: Just for easier reviewing, please keep the original order of if/else blocks (i.e. the *interpreted* block below native).",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6dc3f0b_36deac3e",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Why? I think it\u0027s fine to keep this as simple as possible and let recompilation compile native code immediately.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563b7855_2f3e3026",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Please add a comment here and below why we need to cancel tier-up. (See also earlier comments, ideally we can remove these calls by forcing compilation to native code.)",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c9389d_c417a3ac",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T12:34:15Z",
+      "side": 1,
+      "message": "Is this a left-over? It doesn\u0027t seem to fit in well with the expectations for --trace-regexp-tier-up, I\u0027d be surprised if a regexp object was printed in a seemingly arbitrary place. If anything, we should add tracing inside CancelTierUp.\n\nLooking at the other tracing spots, I also have the same comment there. If we introduce a --trace-regexp-tier-up flag (which I think can make sense) we should print meaningful output and not just the regexp object.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
