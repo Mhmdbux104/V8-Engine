@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3018e6b3_374a60e2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-31T07:48:56Z",
+      "side": 1,
+      "message": "Can we change the comments to just say \"Returns whether the function should be serialized for compilation.\"",
+      "revId": "008513f24c85b163e0df03274c3ec57489228791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5e475e_92d0a68f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-31T07:48:56Z",
+      "side": 1,
+      "message": "and inserts all bound arguments and {original_arguments} into {expanded_arguments} in the appropriate order.",
+      "revId": "008513f24c85b163e0df03274c3ec57489228791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107cfd5a_9aa854ec",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-31T07:48:56Z",
+      "side": 1,
+      "message": "Please call this expanded_arguments. It\u0027s the bound arguments plus the original arguments.",
+      "revId": "008513f24c85b163e0df03274c3ec57489228791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1488b2_f32b285e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-31T07:48:56Z",
+      "side": 1,
+      "message": "{...}",
+      "revId": "008513f24c85b163e0df03274c3ec57489228791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
