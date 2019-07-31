@@ -1175,7 +1175,8 @@ class Isolate final : private HiddenFactory {
   bool IsArrayOrObjectOrStringPrototype(Object object);
 
   inline bool IsArraySpeciesLookupChainIntact();
-  inline bool IsTypedArraySpeciesLookupChainIntact();
+  inline bool IsTypedArraySpeciesLookupChainIntact(
+      Handle<NativeContext> native_context);
   inline bool IsRegExpSpeciesLookupChainIntact(
       Handle<NativeContext> native_context);
 
@@ -1265,7 +1266,8 @@ class Isolate final : private HiddenFactory {
 
   void InvalidateArrayConstructorProtector();
   void InvalidateArraySpeciesProtector();
-  void InvalidateTypedArraySpeciesProtector();
+  void InvalidateTypedArraySpeciesProtector(
+      Handle<NativeContext> native_context);
   void InvalidateRegExpSpeciesProtector(Handle<NativeContext> native_context);
   void InvalidatePromiseSpeciesProtector();
   void InvalidateIsConcatSpreadableProtector();

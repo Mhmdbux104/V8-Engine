@@ -138,9 +138,10 @@ bool Isolate::IsArraySpeciesLookupChainIntact() {
          Smi::ToInt(species_cell.value()) == kProtectorValid;
 }
 
-bool Isolate::IsTypedArraySpeciesLookupChainIntact() {
-  PropertyCell species_cell =
-      PropertyCell::cast(root(RootIndex::kTypedArraySpeciesProtector));
+bool Isolate::IsTypedArraySpeciesLookupChainIntact(
+    Handle<NativeContext> native_context) {
+  DCHECK_EQ(*native_context, this->raw_native_context());
+  PropertyCell species_cell = native_context->typed_array_species_protector();
   return species_cell.value().IsSmi() &&
          Smi::ToInt(species_cell.value()) == kProtectorValid;
 }

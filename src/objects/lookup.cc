@@ -242,7 +242,7 @@ void LookupIterator::InternalUpdateProtector() {
     if (!isolate_->IsArraySpeciesLookupChainIntact() &&
         !isolate_->IsPromiseSpeciesLookupChainIntact() &&
         !isolate_->IsRegExpSpeciesLookupChainIntact(native_context) &&
-        !isolate_->IsTypedArraySpeciesLookupChainIntact()) {
+        !isolate_->IsTypedArraySpeciesLookupChainIntact(native_context)) {
       return;
     }
     // Setting the constructor property could change an instance's @@species
@@ -261,8 +261,10 @@ void LookupIterator::InternalUpdateProtector() {
       isolate_->InvalidateRegExpSpeciesProtector(native_context);
       return;
     } else if (receiver->IsJSTypedArray(isolate_)) {
-      if (!isolate_->IsTypedArraySpeciesLookupChainIntact()) return;
-      isolate_->InvalidateTypedArraySpeciesProtector();
+      if (!isolate_->IsTypedArraySpeciesLookupChainIntact(native_context)) {
+        return;
+      }
+      isolate_->InvalidateTypedArraySpeciesProtector(native_context);
       return;
     }
     if (receiver->map(isolate_).is_prototype_map()) {
@@ -289,8 +291,10 @@ void LookupIterator::InternalUpdateProtector() {
       } else if (isolate_->IsInAnyContext(
                      receiver->map(isolate_).prototype(isolate_),
                      Context::TYPED_ARRAY_PROTOTYPE_INDEX)) {
-        if (!isolate_->IsTypedArraySpeciesLookupChainIntact()) return;
-        isolate_->InvalidateTypedArraySpeciesProtector();
+        if (!isolate_->IsTypedArraySpeciesLookupChainIntact(native_context)) {
+          return;
+        }
+        isolate_->InvalidateTypedArraySpeciesProtector(native_context);
       }
     }
   } else if (*name_ == roots.next_string()) {
@@ -324,7 +328,7 @@ void LookupIterator::InternalUpdateProtector() {
     if (!isolate_->IsArraySpeciesLookupChainIntact() &&
         !isolate_->IsPromiseSpeciesLookupChainIntact() &&
         !isolate_->IsRegExpSpeciesLookupChainIntact(native_context) &&
-        !isolate_->IsTypedArraySpeciesLookupChainIntact()) {
+        !isolate_->IsTypedArraySpeciesLookupChainIntact(native_context)) {
       return;
     }
     // Setting the Symbol.species property of any Array, Promise or TypedArray
@@ -343,8 +347,10 @@ void LookupIterator::InternalUpdateProtector() {
       if (!isolate_->IsRegExpSpeciesLookupChainIntact(native_context)) return;
       isolate_->InvalidateRegExpSpeciesProtector(native_context);
     } else if (IsTypedArrayFunctionInAnyContext(isolate_, *receiver)) {
-      if (!isolate_->IsTypedArraySpeciesLookupChainIntact()) return;
-      isolate_->InvalidateTypedArraySpeciesProtector();
+      if (!isolate_->IsTypedArraySpeciesLookupChainIntact(native_context)) {
+        return;
+      }
+      isolate_->InvalidateTypedArraySpeciesProtector(native_context);
     }
   } else if (*name_ == roots.is_concat_spreadable_symbol()) {
     if (!isolate_->IsIsConcatSpreadableLookupChainIntact()) return;
