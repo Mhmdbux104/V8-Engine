@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "117a76eb_8e3bf35c",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-31T09:58:56Z",
+      "side": 1,
+      "message": "Georg suggested to add an assertion:\nassert(!v8_disable_write_barriers || v8_enable_single_generation,\n       \"Disabling write barriers works only with single generation\")",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 1
+      },
+      "revId": "aa4a5d1acff8d8a39e526944bfe38ef91db13394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67c8eb15_c06069ad",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 7
