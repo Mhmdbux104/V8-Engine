@@ -11,6 +11,7 @@
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/numbers/conversions.h"
+#include "src/objects/bigint.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-inl.h"
 
@@ -81,9 +82,24 @@ void AtomicsWaitWakeHandle::Wake() {
 enum WaitReturnValue : int { kOk = 0, kNotEqual = 1, kTimedOut = 2 };
 
 Object FutexEmulation::WaitJs(Isolate* isolate,
-                              Handle<JSArrayBuffer> array_buffer, size_t addr,
-                              int32_t value, double rel_timeout_ms) {
-  Object res = Wait32(isolate, array_buffer, addr, value, rel_timeout_ms);
+                              Handle<JSTypedArray> typed_array, size_t index,
+                              Handle<Object> value, double rel_timeout_ms) {
+  Handle<JSArrayBuffer> array_buffer = typed_array->GetBuffer();
+  size_t addr = (index << 2) + typed_array->byte_offset();
+
+  Object res;
+  if (typed_array->type() == kExternalBigInt64Array ||
+      typed_array->type() == kExternalBigUint64Array) {
+    Handle<BigInt> big_int_value(Handle<BigInt>::cast(value));
+    int64_t value_int64 = big_int_value->AsInt64();
+    res = Wait64(isolate, array_buffer, addr, value_int64, rel_timeout_ms);
+  } else {
+    DCHECK(typed_array->type() == kExternalInt32Array);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
+                                       Object::ToInt32(isolate, value));
+    int32_t value_int32 = NumberToInt32(*value);
+    res = Wait32(isolate, array_buffer, addr, value_int32, rel_timeout_ms);
+  }
   if (res.IsSmi()) {
     int val = Smi::ToInt(res);
     switch (val) {
