@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f553186a_07fcb10b",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-31T08:50:09Z",
+      "side": 1,
+      "message": "I think going through a float case here is unsafe as it is not guaranteed to preserve the exact bit-pattern of a NaN value. Would it be possible to only work on the bit-pattern without ever using C++ floating point here?",
+      "range": {
+        "startLine": 644,
+        "startChar": 22,
+        "endLine": 644,
+        "endChar": 40
+      },
+      "revId": "70150fd1437f2c5b4b769a89b068380c3b9d8788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
