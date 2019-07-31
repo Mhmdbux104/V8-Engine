@@ -70,7 +70,22 @@ void CheckForSerializedInlinee(const char* source, int argc = 0,
   Handle<Object> g;
   CHECK(g_obj.ToHandle(&g));
 
-  Handle<JSFunction> g_func = Handle<JSFunction>::cast(g);
+  Handle<JSFunction> g_func;
+  if (g->IsJSFunction()) {
+    g_func = Handle<JSFunction>::cast(g);
+  } else if (g->IsJSBoundFunction()) {
+    Handle<JSBoundFunction> bound_func = Handle<JSBoundFunction>::cast(g);
+    for (; bound_func->bound_target_function().IsJSBoundFunction();
+         bound_func = Handle<JSBoundFunction>::cast(
+             handle(bound_func->bound_target_function(), tester.isolate()))) {
+    }
+    g_func = Handle<JSFunction>::cast(
+        handle(bound_func->bound_target_function(), tester.isolate()));
+  } else {
+    CHECK_WITH_MSG(
+        false, "The return value of the outer function must be a function too");
+  }
+
   SharedFunctionInfoRef g_sfi(tester.broker(),
                               handle(g_func->shared(), tester.isolate()));
   FeedbackVectorRef g_fv(tester.broker(),
@@ -286,6 +301,18 @@ TEST(MergeJumpTargetEnvironment) {
       "%EnsureFeedbackVectorForFunction(f);"
       "%EnsureFeedbackVectorForFunction(f());"
       "f(); return f;");  // Two calls to f to make g() megamorhpic.
+}
+
+TEST(BoundFunctionArguments) {
+  CheckForSerializedInlinee(
+      "function apply(foo, arg) { return foo(arg); };"
+      "%EnsureFeedbackVectorForFunction(apply);"
+      "function test() {"
+      "  let bound = apply.bind(null, (a) => a).bind(null, 42);"
+      "  let value = bound(); return bound;"
+      "};"
+      "%EnsureFeedbackVectorForFunction(test);"
+      "test(); return test;");
 }
 
 }  // namespace compiler
