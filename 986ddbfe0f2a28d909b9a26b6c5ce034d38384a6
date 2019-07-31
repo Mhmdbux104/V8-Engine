@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3392a57f_4f5834cb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T13:17:55Z",
+      "side": 1,
+      "message": "Nit: These could still be updated to \u0027DISABLE\u0027",
+      "revId": "986ddbfe0f2a28d909b9a26b6c5ce034d38384a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

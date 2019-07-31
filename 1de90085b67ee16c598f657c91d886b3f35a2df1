@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "eb1b4333_b221fe66",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T13:17:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ece929d1_2a52e282",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f0bf70a_78c8238c",
         "filename": "BUILD.gn",
         "patchSetId": 6
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "73f0e548_717bf3d2",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T13:17:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a638a848_a485efae",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ae1f2ec_b813daa9",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 6
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "1) Agreed\n\n2) That looks like a (performance) bug on arm64. Adding that branch would slightly improve performance for maps write-barrier here.",
       "parentUuid": "2ae1f2ec_b813daa9",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3538c560_a48eaea1",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T13:17:55Z",
+      "side": 1,
+      "message": "For 2), could you leave a TODO or just fix it as a drive-by?",
+      "parentUuid": "956d0aff_ef0fcb87",
       "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -250,6 +304,24 @@
       "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d51630_c43c93e6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-31T13:17:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4464df7e_2d93f1c9",
+      "revId": "1de90085b67ee16c598f657c91d886b3f35a2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
