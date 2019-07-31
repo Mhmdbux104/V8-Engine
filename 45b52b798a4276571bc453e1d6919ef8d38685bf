@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87307b57_2c08fb79",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-31T13:10:59Z",
+      "side": 1,
+      "message": "As discussed: We should handle decl-\u003etransitioning here. Ideally transitioning would become part of Signature.",
+      "revId": "45b52b798a4276571bc453e1d6919ef8d38685bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507ce46d_c11f8350",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-31T13:10:59Z",
+      "side": 1,
+      "message": "I think this dynamic cast isn\u0027t necessary.",
+      "revId": "45b52b798a4276571bc453e1d6919ef8d38685bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
