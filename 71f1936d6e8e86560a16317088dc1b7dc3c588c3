@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "355a38ae_4be6dfbe",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-31T01:47:30Z",
+      "side": 1,
+      "message": "Perhaps we do need commas or underscores for constants. Good catch.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 0,
+        "endLine": 1055,
+        "endChar": 59
+      },
+      "revId": "71f1936d6e8e86560a16317088dc1b7dc3c588c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
