@@ -14,6 +14,7 @@ using v8::Isolate;
 using v8::Local;
 using v8::MaybeLocal;
 using v8::Module;
+using v8::Promise;
 using v8::ScriptCompiler;
 using v8::ScriptOrigin;
 using v8::String;
@@ -239,8 +240,23 @@ TEST(ModuleEvaluationError) {
                                 CompileSpecifierAsModuleResolveCallback)
             .FromJust());
   CHECK_EQ(Module::kInstantiated, module->GetStatus());
-
-  {
+  if (i::FLAG_top_level_await) {
+    // For top level await, the exception propagates on the modules returned
+    // top level capability and on the module's exception field itself.
+    // If execution results in a synchronous exception, then that exception
+    // is rethrown on future invocations of Module::Evaluate.
+    v8::TryCatch inner_try_catch(isolate);
+    Local<Promise> promise =
+        Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
+    CHECK(inner_try_catch.HasCaught());
+    CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
+    CHECK_EQ(Module::kErrored, module->GetStatus());
+    CHECK_EQ(promise->State(), v8::Promise::kRejected);
+    CHECK_EQ(promise->Result(), module->GetException());
+    Local<Value> exception = module->GetException();
+    CHECK(exception->StrictEquals(v8_str("boom")));
+    ExpectInt32("Object.x", 1);
+  } else {
     v8::TryCatch inner_try_catch(isolate);
     CHECK(module->Evaluate(env.local()).IsEmpty());
     CHECK(inner_try_catch.HasCaught());
@@ -250,7 +266,6 @@ TEST(ModuleEvaluationError) {
     CHECK(exception->StrictEquals(v8_str("boom")));
     ExpectInt32("Object.x", 1);
   }
-
   {
     v8::TryCatch inner_try_catch(isolate);
     CHECK(module->Evaluate(env.local()).IsEmpty());
@@ -303,10 +318,27 @@ TEST(ModuleEvaluationCompletion1) {
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
     CHECK_EQ(Module::kInstantiated, module->GetStatus());
-    CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
-    CHECK_EQ(Module::kEvaluated, module->GetStatus());
-    CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
-    CHECK_EQ(Module::kEvaluated, module->GetStatus());
+    if (i::FLAG_top_level_await) {
+      // Evaluate once
+      Local<Promise> promise =
+          Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+      CHECK_EQ(promise->State(), v8::Promise::kFulfilled);
+      CHECK(promise->Result()->IsUndefined());
+
+      // Evaluate twice, we should get back the same promise.
+      Local<Promise> promise_too =
+          Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
+      CHECK_EQ(promise, promise_too);
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+      CHECK_EQ(promise_too->State(), v8::Promise::kFulfilled);
+      CHECK(promise_too->Result()->IsUndefined());
+    } else {
+      CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+      CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+    }
   }
 
   CHECK(!try_catch.HasCaught());
@@ -349,12 +381,29 @@ TEST(ModuleEvaluationCompletion2) {
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
     CHECK_EQ(Module::kInstantiated, module->GetStatus());
-    CHECK(module->Evaluate(env.local())
-              .ToLocalChecked()
-              ->StrictEquals(v8_str("gaga")));
-    CHECK_EQ(Module::kEvaluated, module->GetStatus());
-    CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
-    CHECK_EQ(Module::kEvaluated, module->GetStatus());
+    if (i::FLAG_top_level_await) {
+      // Evaluate once
+      Local<Promise> promise =
+          Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+      CHECK_EQ(promise->State(), v8::Promise::kFulfilled);
+      CHECK(promise->Result()->IsUndefined());
+
+      // Evaluate twice, we should get back the same promise.
+      Local<Promise> promise_too =
+          Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
+      CHECK_EQ(promise, promise_too);
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+      CHECK_EQ(promise_too->State(), v8::Promise::kFulfilled);
+      CHECK(promise_too->Result()->IsUndefined());
+    } else {
+      CHECK(module->Evaluate(env.local())
+                .ToLocalChecked()
+                ->StrictEquals(v8_str("gaga")));
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+      CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+    }
   }
 
   CHECK(!try_catch.HasCaught());
@@ -471,4 +520,5 @@ TEST(ModuleNamespace) {
 
   CHECK(!try_catch.HasCaught());
 }
+
 }  // anonymous namespace
