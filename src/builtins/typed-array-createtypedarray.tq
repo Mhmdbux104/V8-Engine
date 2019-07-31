@@ -368,7 +368,7 @@ namespace typed_array_createtypedarray {
 
     try {
       if (!IsPrototypeTypedArrayPrototype(exemplar.map)) goto IfSlow;
-      if (IsTypedArraySpeciesProtectorCellInvalid()) goto IfSlow;
+      if (IsTypedArraySpeciesProtectorCellInvalid(context)) goto IfSlow;
 
       const typedArray = CreateTypedArray(
           context, defaultConstructor, defaultConstructor, arg0, arg1, arg2);

@@ -115,12 +115,14 @@ void TestSpeciesProtector(char* code,
 
       v8::internal::Isolate* i_isolate =
           reinterpret_cast<v8::internal::Isolate*>(isolate);
-      CHECK(i_isolate->IsTypedArraySpeciesLookupChainIntact());
+      Handle<v8::internal::NativeContext> native_context =
+          i_isolate->native_context();
+      CHECK(i_isolate->IsTypedArraySpeciesLookupChainIntact(native_context));
       CompileRun(code);
       if (invalidates_species_protector) {
-        CHECK(!i_isolate->IsTypedArraySpeciesLookupChainIntact());
+        CHECK(!i_isolate->IsTypedArraySpeciesLookupChainIntact(native_context));
       } else {
-        CHECK(i_isolate->IsTypedArraySpeciesLookupChainIntact());
+        CHECK(i_isolate->IsTypedArraySpeciesLookupChainIntact(native_context));
       }
 
       v8::Local<v8::Value> my_typed_array = CompileRun("MyTypedArray");

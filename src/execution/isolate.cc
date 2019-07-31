@@ -3999,14 +3999,17 @@ void Isolate::InvalidateArraySpeciesProtector() {
   DCHECK(!IsArraySpeciesLookupChainIntact());
 }
 
-void Isolate::InvalidateTypedArraySpeciesProtector() {
-  DCHECK(factory()->typed_array_species_protector()->value().IsSmi());
-  DCHECK(IsTypedArraySpeciesLookupChainIntact());
+void Isolate::InvalidateTypedArraySpeciesProtector(
+    Handle<NativeContext> native_context) {
+  DCHECK_EQ(*native_context, this->raw_native_context());
+  DCHECK(native_context->typed_array_species_protector().value().IsSmi());
+  DCHECK(IsTypedArraySpeciesLookupChainIntact(native_context));
+  Handle<PropertyCell> species_cell(
+      native_context->typed_array_species_protector(), this);
   PropertyCell::SetValueWithInvalidation(
-      this, "typed_array_species_protector",
-      factory()->typed_array_species_protector(),
+      this, "typed_array_species_protector", species_cell,
       handle(Smi::FromInt(kProtectorInvalid), this));
-  DCHECK(!IsTypedArraySpeciesLookupChainIntact());
+  DCHECK(!IsTypedArraySpeciesLookupChainIntact(native_context));
 }
 
 void Isolate::InvalidateRegExpSpeciesProtector(
