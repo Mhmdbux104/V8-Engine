@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "5627950f_996ba0af",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-07-31T13:33:45Z",
+      "side": 1,
+      "message": "Disregard the previous comment, but I will probably have to add if notdef checks around the reservation calls",
+      "parentUuid": "6511eb67_67b8532b",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0c2a683_e965f579",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
