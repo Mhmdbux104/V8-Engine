@@ -22,6 +22,30 @@
       "revId": "7f82d827fa30783a57b1a2a829c0c59a8ae53576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc1683b_119c8668",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-07-31T10:33:41Z",
+      "side": 1,
+      "message": "As discussed this is more complicated. I think the issue is that the wrapped function is not the one with the problem. The problem is with the wrapper function which does not get flagged. I\u0027ll add a TODO here to try and fix this properly later, but for now this works and unblocks my other work.",
+      "parentUuid": "69a84352_ccff92b5",
+      "range": {
+        "startLine": 2115,
+        "startChar": 4,
+        "endLine": 2115,
+        "endChar": 50
+      },
+      "revId": "7f82d827fa30783a57b1a2a829c0c59a8ae53576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
