@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a67df443_3539b319",
+        "filename": "src/builtins/reflect.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-31T07:41:28Z",
+      "side": 0,
+      "message": "I think we should keep this ToName here since this is the implementation for Reflect.deleteProperty and that\u0027s what it does; even if it\u0027s not absolutely as efficient as it could be for the path that you\u0027re currently working on.",
+      "revId": "f57efec544506e4dd6855cbc71713ca1701084de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
