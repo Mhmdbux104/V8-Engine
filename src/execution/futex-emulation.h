@@ -120,6 +120,10 @@ class FutexEmulation : public AllStatic {
   static Object WaitJs(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
                        size_t addr, int32_t value, double rel_timeout_ms);
 
+  // An version of WaitJs for int64_t values.
+  static Object WaitJs(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
+                       size_t addr, int64_t value, double rel_timeout_ms);
+
   // Same as WaitJs above except it returns 0 (ok), 1 (not equal) and 2 (timed
   // out) as expected by Wasm.
   static Object Wait32(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
