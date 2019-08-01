@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "61cc1204_34d814b5",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-01T11:19:45Z",
+      "side": 1,
+      "message": "Cool. LGTM once this is addressed.",
+      "parentUuid": "bef5f5c3_801f3a9b",
+      "range": {
+        "startLine": 638,
+        "startChar": 10,
+        "endLine": 638,
+        "endChar": 26
+      },
+      "revId": "70150fd1437f2c5b4b769a89b068380c3b9d8788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f553186a_07fcb10b",
         "filename": "src/deoptimizer/deoptimizer.h",
         "patchSetId": 6
@@ -93,6 +117,30 @@
       "revId": "70150fd1437f2c5b4b769a89b068380c3b9d8788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36100d5a_09f1c294",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-01T11:19:45Z",
+      "side": 1,
+      "message": "Ack. Thanks for digging into this and elaborating on the issue. I wasn\u0027t aware that those two sequences would effectively do the same. Since the NaN issue is known for PPC anyways, I am totally fine with landing this version for PPC as is.",
+      "parentUuid": "a9a0ed58_302a036d",
+      "range": {
+        "startLine": 644,
+        "startChar": 22,
+        "endLine": 644,
+        "endChar": 40
+      },
+      "revId": "70150fd1437f2c5b4b769a89b068380c3b9d8788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
