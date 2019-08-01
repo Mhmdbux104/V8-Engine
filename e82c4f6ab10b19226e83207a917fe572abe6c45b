@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8172dfec_347290b5",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T16:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d722d4_598a3adc",
+      "range": {
+        "startLine": 1677,
+        "startChar": 2,
+        "endLine": 1677,
+        "endChar": 23
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d590bdb1_9e7ac2e6",
         "filename": "src/ast/ast.h",
         "patchSetId": 4
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a5d0f279_d13985aa",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T16:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d590bdb1_9e7ac2e6",
+      "range": {
+        "startLine": 1777,
+        "startChar": 7,
+        "endLine": 1777,
+        "endChar": 22
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7b69b10_3ef9c980",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 4
@@ -116,6 +164,30 @@
       "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9814b8e0_dee605ef",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3088,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T16:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b69b10_3ef9c980",
+      "range": {
+        "startLine": 3088,
+        "startChar": 4,
+        "endLine": 3088,
+        "endChar": 56
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "433492ba_f8da2682",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T16:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83bb4852_4b15b3ce",
+      "range": {
+        "startLine": 3090,
+        "startChar": 18,
+        "endLine": 3090,
+        "endChar": 42
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "208cac87_d0c78904",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 4
@@ -201,6 +297,30 @@
       "writtenOn": "2019-08-01T14:01:50Z",
       "side": 1,
       "message": "this could, on the other hand, be a peek() check in the Token::QUESTION_PERIOD case.",
+      "range": {
+        "startLine": 3176,
+        "startChar": 0,
+        "endLine": 3182,
+        "endChar": 9
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf117ab_2b703a68",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T16:48:47Z",
+      "side": 1,
+      "message": "I did it this way to avoid duplicating logic from ParsePropertyOrPrivatePropertyName. Is there a performance/memory benefit to explicitly check IsPropertyName/PRIVATE_NAME?",
+      "parentUuid": "208cac87_d0c78904",
       "range": {
         "startLine": 3176,
         "startChar": 0,
@@ -236,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "ac1559b6_c88dde5a",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T16:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bbedaae_0fa4a007",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 32
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ec6499a_f21cc71c",
         "filename": "test/mjsunit/optional-chaining.js",
         "patchSetId": 4
@@ -250,6 +394,24 @@
       "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c034219_9b1682b0",
+        "filename": "test/mjsunit/optional-chaining.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T16:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec6499a_f21cc71c",
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
