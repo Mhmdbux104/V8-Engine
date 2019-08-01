@@ -65,6 +65,7 @@ namespace internal {
   T(LBRACK, "[", 0)                                                \
   /* END Property */                                               \
   /* END Member */                                                 \
+  T(QUESTION_PERIOD, "?.", 0)                                      \
   T(LPAREN, "(", 0)                                                \
   /* END PropertyOrCall */                                         \
   T(RPAREN, ")", 0)                                                \
@@ -262,7 +263,8 @@ class V8_EXPORT_PRIVATE Token {
   }
 
   static bool IsMember(Value token) {
-    return IsInRange(token, TEMPLATE_SPAN, LBRACK);
+    return IsInRange(token, TEMPLATE_SPAN, LBRACK) &&
+           token != Token::QUESTION_PERIOD;
   }
 
   static bool IsProperty(Value token) {
