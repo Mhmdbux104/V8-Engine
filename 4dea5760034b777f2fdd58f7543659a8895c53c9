@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa04770_47240be9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-01T08:27:15Z",
+      "side": 1,
+      "message": "If we use this only for undefined values, why not bake it in the helper function?",
+      "range": {
+        "startLine": 1581,
+        "startChar": 40,
+        "endLine": 1581,
+        "endChar": 55
+      },
+      "revId": "4dea5760034b777f2fdd58f7543659a8895c53c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
