@@ -47,8 +47,8 @@ int StackTraceFrame::GetScriptId(Handle<StackTraceFrame> frame) {
 }
 
 // static
-int StackTraceFrame::GetPromiseAllIndex(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->promise_all_index();
+int StackTraceFrame::GetPromiseCombinatorIndex(Handle<StackTraceFrame> frame) {
+  return GetFrameInfo(frame)->promise_combinator_index();
 }
 
 // static
@@ -133,6 +133,11 @@ bool StackTraceFrame::IsAsync(Handle<StackTraceFrame> frame) {
 // static
 bool StackTraceFrame::IsPromiseAll(Handle<StackTraceFrame> frame) {
   return GetFrameInfo(frame)->is_promise_all();
+}
+
+// static
+bool StackTraceFrame::IsPromiseAllSettled(Handle<StackTraceFrame> frame) {
+  return GetFrameInfo(frame)->is_promise_all_settled();
 }
 
 // static
@@ -295,6 +300,8 @@ void SerializeJSStackFrame(
   const bool is_toplevel = StackTraceFrame::IsToplevel(frame);
   const bool is_async = StackTraceFrame::IsAsync(frame);
   const bool is_promise_all = StackTraceFrame::IsPromiseAll(frame);
+  const bool is_promise_all_settled =
+      StackTraceFrame::IsPromiseAllSettled(frame);
   const bool is_constructor = StackTraceFrame::IsConstructor(frame);
   // Note: Keep the {is_method_call} predicate in sync with the corresponding
   //       predicate in factory.cc where the StackFrameInfo is created.
@@ -308,6 +315,12 @@ void SerializeJSStackFrame(
   if (is_promise_all) {
     builder.AppendCString("Promise.all (index ");
     builder.AppendInt(StackTraceFrame::GetPromiseAllIndex(frame));
+    builder.AppendCString(")");
+    return;
+  }
+  if (is_promise_all_settled) {
+    builder.AppendCString("Promise.allSettled (index ");
+    builder.AppendInt(StackTraceFrame::GetPromiseAllSettledIndex(frame));
     builder.AppendCString(")");
     return;
   }
