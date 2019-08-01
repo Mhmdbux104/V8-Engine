@@ -48,6 +48,16 @@ ACCESSORS(SourceTextModule, import_meta, Object, kImportMetaOffset)
 SMI_ACCESSORS(SourceTextModule, dfs_index, kDfsIndexOffset)
 SMI_ACCESSORS(SourceTextModule, dfs_ancestor_index, kDfsAncestorIndexOffset)
 
+SMI_ACCESSORS(SourceTextModule, flags, kFlagsOffset)
+BOOL_ACCESSORS(SourceTextModule, flags, async, kAsyncBit)
+BOOL_ACCESSORS(SourceTextModule, flags, async_evaluating, kAsyncEvaluatingBit)
+SMI_ACCESSORS(SourceTextModule, pending_async_dependencies,
+              kPendingAsyncDependenciesOffset)
+ACCESSORS(SourceTextModule, raw_async_parent_modules, Object,
+          kRawAsyncParentModulesOffset)
+ACCESSORS(SourceTextModule, top_level_capability, Object,
+          kTopLevelCapabilityOffset)
+
 ACCESSORS(SyntheticModule, name, String, kNameOffset)
 ACCESSORS(SyntheticModule, export_names, FixedArray, kExportNamesOffset)
 ACCESSORS(SyntheticModule, evaluation_steps, Foreign, kEvaluationStepsOffset)
@@ -131,6 +141,19 @@ class UnorderedModuleSet
             2 /* bucket count */, ModuleHandleHash(), ModuleHandleEqual(),
             ZoneAllocator<Handle<Module>>(zone)) {}
 };
+
+ArrayList SourceTextModule::async_parent_modules() const {
+  return ArrayList::cast(raw_async_parent_modules());
+}
+
+void SourceTextModule::append_to_async_parent_modules(
+    Isolate* isolate, Handle<Tuple2> module_and_generator) {
+  Handle<ArrayList> array =
+      handle(ArrayList::cast(raw_async_parent_modules()), isolate);
+  Handle<ArrayList> new_array =
+      ArrayList::Add(isolate, array, module_and_generator);
+  set_raw_async_parent_modules(*new_array);
+}
 
 }  // namespace internal
 }  // namespace v8
