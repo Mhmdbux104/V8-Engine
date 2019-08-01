@@ -264,8 +264,10 @@ Handle<Object> StoreHandler::StoreThroughPrototype(
 
   handler->set_smi_handler(*smi_handler);
   handler->set_validity_cell(*validity_cell);
+
   InitPrototypeChecks(isolate, handler, receiver_map, holder, data1,
                       maybe_data2);
+
   return handler;
 }
 

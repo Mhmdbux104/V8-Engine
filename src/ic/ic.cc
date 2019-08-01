@@ -1286,16 +1286,7 @@ bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
         case LookupIterator::JSPROXY:
           return true;
         case LookupIterator::INTERCEPTOR: {
-          Handle<JSObject> holder = it->GetHolder<JSObject>();
-          InterceptorInfo info = holder->GetNamedInterceptor();
-          if (it->HolderIsReceiverOrHiddenPrototype()) {
-            return !info.non_masking() && receiver.is_identical_to(holder) &&
-                   !info.setter().IsUndefined(isolate());
-          } else if (!info.getter().IsUndefined(isolate()) ||
-                     !info.query().IsUndefined(isolate())) {
-            return false;
-          }
-          break;
+          return true;
         }
         case LookupIterator::ACCESS_CHECK:
           if (it->GetHolder<JSObject>()->IsAccessCheckNeeded()) return false;
@@ -1463,8 +1454,6 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
         return;
       }
     }
-    handler = ComputeHandler(lookup);
-  } else {
     if (state() == UNINITIALIZED && IsStoreGlobalIC() &&
         lookup->state() == LookupIterator::INTERCEPTOR) {
       InterceptorInfo info =
@@ -1482,7 +1471,8 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
         return;
       }
     }
-
+    handler = ComputeHandler(lookup);
+  } else {
     set_slow_stub_reason("LookupForWrite said 'false'");
     // TODO(marja): change slow_stub to return MaybeObjectHandle.
     handler = MaybeObjectHandle(slow_stub());
@@ -1525,13 +1515,41 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
     }
 
     case LookupIterator::INTERCEPTOR: {
+      v8::base::OS::Print("HERE\n");
       Handle<JSObject> holder = lookup->GetHolder<JSObject>();
+      // Handle<Object> receiver = lookup->GetReceiver();
       USE(holder);
+      v8::base::OS::Print("HEREq\n");
+      Handle<Smi> smi_handler = StoreHandler::StoreInterceptor(isolate());
+      InterceptorInfo info = holder->GetNamedInterceptor();
 
-      DCHECK(!holder->GetNamedInterceptor().setter().IsUndefined(isolate()));
-      // TODO(jgruber): Update counter name.
-      TRACE_HANDLER_STATS(isolate(), StoreIC_StoreInterceptorStub);
-      return MaybeObjectHandle(BUILTIN_CODE(isolate(), StoreInterceptorIC));
+      if (receiver_map().is_identical_to(holder)) {
+        return MaybeObjectHandle(smi_handler);
+      }
+
+      if (!info.getter().IsUndefined(isolate()) ||
+          !info.query().IsUndefined(isolate()) || info.non_masking()) {
+        smi_handler = StoreHandler::StoreSlow(isolate());
+      }
+      // if (lookup->HolderIsReceiverOrHiddenPrototype()) {
+      //     DCHECK(!info.non_masking() &&
+      //              !info.setter().IsUndefined(isolate()));
+      //     } else if (info.getter().IsUndefined(isolate()) &&
+      //                info.query().IsUndefined(isolate())) {
+
+      //     }
+
+      // interceptor case when lookup on prototype chain.
+      // if(!info.getter().IsUndefined(isolate()) ||
+      // !info.query().IsUndefined(isolate())
+      // || info.setter().IsUndefined(isolate()) || info.non_masking()){
+      //   smi_handler = StoreHandler::StoreSlow(isolate());
+      // }
+
+      // TRACE_HANDLER_STATS(isolate(), StoreIC_StoreInterceptorFromPrototype);
+      Handle<Object> handler = StoreHandler::StoreThroughPrototype(
+          isolate(), receiver_map(), holder, smi_handler);
+      return MaybeObjectHandle(handler);
     }
 
     case LookupIterator::ACCESSOR: {
