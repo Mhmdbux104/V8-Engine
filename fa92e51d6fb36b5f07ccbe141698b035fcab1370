@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7b8eaf5_5eb4d41b",
+        "filename": "src/builtins/builtins-sharedarraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-01T20:16:25Z",
+      "side": 1,
+      "message": "Casting to BigInt is not the same as the spec operation `ToBigInt`! You need to call BigInt::FromObject here, which is the converts-or-throws-as-needed equivalent of Object::ToInt32 below, so wrap it in ASSIGN_RETURN_FAILURE_ON_EXCEPTION. The cast would simply fail a DCHECK if `value` is not already a BigInt.\n\nIn fact, you can get by without the templatized Wait, if you just overwrite `value` in these two branches here, then have the shared code, and in the end another branch:\n\n  if (sta-\u003etype() \u003d\u003d kExternalBigInt64Array) {\n    int64_t value \u003d BigInt::cast(*value).AsInt64();\n    return FutexEmulation::WaitJs(isolate, array_buffer, addr, value,\n                                  timeout_number);\n  } else {\n    DCHECK(...)\n    int32_t value \u003d NumberToInt32(*value);\n    return FutexEmulation::WaitJS(isolate, array_buffer, addr, value, \n                                  timeout_number);\n  }\n\n(Note that BigInt::cast is okay if you did BigInt::FromObject before.)\nOne could even consider de-templatizing more of FutexEmulation::WaitJS to save binary size, but that might not be worth it.",
+      "range": {
+        "startLine": 201,
+        "startChar": 33,
+        "endLine": 201,
+        "endChar": 53
+      },
+      "revId": "fa92e51d6fb36b5f07ccbe141698b035fcab1370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
