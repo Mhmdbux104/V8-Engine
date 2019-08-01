@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b17e76f_db95e1b6",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T14:01:50Z",
+      "side": 1,
+      "message": "we get a lot of properties, so I\u0027m not a massive fan of adding a whole byte to each property AST node. Could you instead do this as a new node type (kOptionalProperty)? You can still redirect VisitOptionalProperty to VisitProperty in most places.",
+      "range": {
+        "startLine": 1677,
+        "startChar": 2,
+        "endLine": 1677,
+        "endChar": 23
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d590bdb1_9e7ac2e6",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T14:01:50Z",
+      "side": 1,
+      "message": "similar to above, could this be kOptionalCall?",
+      "range": {
+        "startLine": 1777,
+        "startChar": 7,
+        "endLine": 1777,
+        "endChar": 22
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b69b10_3ef9c980",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3088,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T14:01:50Z",
+      "side": 1,
+      "message": "is there a way for this to be part of the switch statement below? This function is very hot and every branch counts. I\u0027m imagining something like:\n\nbool is_optional \u003d false;\ndo {\n  switch(peek()) {\n    case Token::QUESTION_PERIOD:\n      ...\n      is_optional \u003d true;\n      continue;\n    case ...\n  }\n  is_optional \u003d false;\n} while (is_optional || Token::IsPropertyOrCall(peek()));\n\nThat continue should get compiled to a goto to the top of the do loop and the is_optional check should get eliminated (like in https://godbolt.org/z/xpWDsm)",
+      "range": {
+        "startLine": 3088,
+        "startChar": 4,
+        "endLine": 3088,
+        "endChar": 56
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ef25b7_2f5dda20",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T14:01:50Z",
+      "side": 1,
+      "message": "why not do this check in ParseSuperExpression, next to the `new super()` and `super.#private` checks?",
+      "range": {
+        "startLine": 3090,
+        "startChar": 18,
+        "endLine": 3090,
+        "endChar": 42
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208cac87_d0c78904",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T14:01:50Z",
+      "side": 1,
+      "message": "this could, on the other hand, be a peek() check in the Token::QUESTION_PERIOD case.",
+      "range": {
+        "startLine": 3176,
+        "startChar": 0,
+        "endLine": 3182,
+        "endChar": 9
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bbedaae_0fa4a007",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T14:01:50Z",
+      "side": 1,
+      "message": "Is this correct? The token after may not be a property access after all (but a call).",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 32
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec6499a_f21cc71c",
+        "filename": "test/mjsunit/optional-chaining.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T14:01:50Z",
+      "side": 1,
+      "message": "can you add tests for the not-actually-an-optional IsDecimalDigit case? e.g. foo?.5 : 6",
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
