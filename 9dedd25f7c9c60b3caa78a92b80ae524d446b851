@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efccdef1_52887e77",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-01T08:14:43Z",
+      "side": 1,
+      "message": "I\u0027ve also considered the name SerializationPolicy since we have so many \"modes\" already. Let me know if you prefer that.",
+      "revId": "9dedd25f7c9c60b3caa78a92b80ae524d446b851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
