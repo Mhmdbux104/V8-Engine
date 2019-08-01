@@ -111,7 +111,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   BytecodeAnalysis const& GetBytecodeAnalysis(
       Handle<BytecodeArray> bytecode_array, BailoutId osr_offset,
-      bool analyze_liveness, bool serialize);
+      bool analyze_liveness,
+      SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
   base::Optional<NameRef> GetNameFeedback(FeedbackNexus const& nexus);
 
