@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d399c94_26e674a7",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T15:03:03Z",
+      "side": 1,
+      "message": "Would using the ast node\u0027s bitfield also be acceptable?",
+      "parentUuid": "9b17e76f_db95e1b6",
+      "range": {
+        "startLine": 1677,
+        "startChar": 2,
+        "endLine": 1677,
+        "endChar": 23
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d590bdb1_9e7ac2e6",
         "filename": "src/ast/ast.h",
         "patchSetId": 4
@@ -82,6 +106,30 @@
       "writtenOn": "2019-08-01T14:01:50Z",
       "side": 1,
       "message": "why not do this check in ParseSuperExpression, next to the `new super()` and `super.#private` checks?",
+      "range": {
+        "startLine": 3090,
+        "startChar": 18,
+        "endLine": 3090,
+        "endChar": 42
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018808c5_4fc2baa8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-01T15:03:03Z",
+      "side": 1,
+      "message": "I thought it made more sense to do it lazily after we actually reach the point where it could be an optional chain expression, but I can move it.",
+      "parentUuid": "11ef25b7_2f5dda20",
       "range": {
         "startLine": 3090,
         "startChar": 18,
