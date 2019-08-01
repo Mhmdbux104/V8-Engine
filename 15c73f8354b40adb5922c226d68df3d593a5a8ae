@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fabe926_1676204c",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-01T06:31:24Z",
+      "side": 1,
+      "message": "1.) Thanks to a recent extension of Turbofan, we can now simply define predicates (here: IsSafeBigInt64AddRange) and then branch on the result of these, while still generating good code.\n\n2.) There is the notion of safe integer in the floating point context, but there\u0027s no notion of safe bigint, so this name is a little confusing.",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f12eb2_cd398b7f",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-01T06:31:24Z",
+      "side": 1,
+      "message": "That depends on what you add it to.",
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3367e46a_7078aa47",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-01T06:31:24Z",
+      "side": 1,
+      "message": "Please add a DCHECK here asserting that 0 \u003c\u003d N \u003c\u003d 64.",
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4aaa1d3_419d9df8",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-01T06:31:24Z",
+      "side": 1,
+      "message": "Please rename this to BigIntUnsigned64, and BigInt64 to BigIntSigned64, in line with the others.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 13
+      },
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
