@@ -22,6 +22,30 @@
       "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff78738a_bfaaf7f3",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-08-01T21:54:44Z",
+      "side": 1,
+      "message": "This is a public constructor exposed in v8-inspector.h. I would like to not change the public API in non-compatible way, or mention internal classes in public API methods.",
+      "parentUuid": "2ac13988_9f3fb0a6",
+      "range": {
+        "startLine": 116,
+        "startChar": 31,
+        "endLine": 116,
+        "endChar": 76
+      },
+      "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
