@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b4d722d4_598a3adc",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T15:14:22Z",
+      "side": 1,
+      "message": "Oh yeah, even better. Good call (no pun intended).",
+      "parentUuid": "7d399c94_26e674a7",
+      "range": {
+        "startLine": 1677,
+        "startChar": 2,
+        "endLine": 1677,
+        "endChar": 23
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d590bdb1_9e7ac2e6",
         "filename": "src/ast/ast.h",
         "patchSetId": 4
@@ -130,6 +154,30 @@
       "side": 1,
       "message": "I thought it made more sense to do it lazily after we actually reach the point where it could be an optional chain expression, but I can move it.",
       "parentUuid": "11ef25b7_2f5dda20",
+      "range": {
+        "startLine": 3090,
+        "startChar": 18,
+        "endLine": 3090,
+        "endChar": 42
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83bb4852_4b15b3ce",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-01T15:14:22Z",
+      "side": 1,
+      "message": "Yeah, I can see how that makes sense too. In general we tend to trigger errors as soon as they\u0027re obvious, but often it\u0027s just a case of deciding which path is hotter and checking on the cooler path. This function is super hot so smaller code-size here is better -- cf. how we check for private property access in ParseSuperExpression and not here (where ParsePropertyOrPrivatePropertyName is).\n\nThis way you also don\u0027t have to make the preparser change, which is nice.",
+      "parentUuid": "018808c5_4fc2baa8",
       "range": {
         "startLine": 3090,
         "startChar": 18,
