@@ -16,6 +16,24 @@
       "revId": "9dedd25f7c9c60b3caa78a92b80ae524d446b851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08457c70_08d733b0",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-01T08:36:18Z",
+      "side": 1,
+      "message": "Yes, right, \"mode\" here conflicts slightly with BrokerMode. Let\u0027s call it SerializationPolicy instead.",
+      "parentUuid": "efccdef1_52887e77",
+      "revId": "9dedd25f7c9c60b3caa78a92b80ae524d446b851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
