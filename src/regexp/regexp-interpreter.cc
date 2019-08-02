@@ -55,43 +55,6 @@ static bool BackRefMatchesNoCase(Isolate* isolate, int from, int current,
   return true;
 }
 
-#ifdef DEBUG
-static void TraceInterpreter(const byte* code_base, const byte* pc,
-                             int stack_depth, int current_position,
-                             uint32_t current_char, int bytecode_length,
-                             const char* bytecode_name) {
-  if (FLAG_trace_regexp_bytecodes) {
-    bool printable = (current_char < 127 && current_char >= 32);
-    const char* format =
-        printable
-            ? "pc = %02x, sp = %d, curpos = %d, curchar = %08x (%c), bc = %s"
-            : "pc = %02x, sp = %d, curpos = %d, curchar = %08x .%c., bc = %s";
-    PrintF(format, pc - code_base, stack_depth, current_position, current_char,
-           printable ? current_char : '.', bytecode_name);
-    for (int i = 0; i < bytecode_length; i++) {
-      printf(", %02x", pc[i]);
-    }
-    printf(" ");
-    for (int i = 1; i < bytecode_length; i++) {
-      unsigned char b = pc[i];
-      if (b < 127 && b >= 32) {
-        printf("%c", b);
-      } else {
-        printf(".");
-      }
-    }
-    printf("\n");
-  }
-}
-
-#define BYTECODE(name)                                             \
-  case BC_##name:                                                  \
-    TraceInterpreter(code_base, pc, backtrack_stack.sp(), current, \
-                     current_char, BC_##name##_LENGTH, #name);
-#else
-#define BYTECODE(name) case BC_##name:
-#endif
-
 static int32_t Load32Aligned(const byte* pc) {
   DCHECK_EQ(0, reinterpret_cast<intptr_t>(pc) & 3);
   return *reinterpret_cast<const int32_t*>(pc);
@@ -182,6 +145,15 @@ IrregexpInterpreter::Result HandleInterrupts(
   DisallowHeapAllocation no_gc;
 
   StackLimitCheck check(isolate);
+
+  // JsHasOverflowed implies InterruptRequested when not using simulator and it
+  // is likely that no interrupt occurred, so we can skip all explicit checks.
+#ifndef USE_SIMULATOR
+  if (V8_LIKELY(!check.InterruptRequested())) {
+    return IrregexpInterpreter::SUCCESS;
+  }
+#endif
+
   bool js_has_overflowed = check.JsHasOverflowed();
 
   if (call_origin == RegExp::CallOrigin::kFromJs) {
@@ -233,6 +205,66 @@ IrregexpInterpreter::Result HandleInterrupts(
   return IrregexpInterpreter::SUCCESS;
 }
 
+// Getting the location of the next instruction to process early reduces stall
+// if we don't hit the cache. This is why PC manipulation and DECODE() are
+// separated from DISPATCH().
+#define ADVANCE_PC(name) next_pc = pc + BC_##name##_LENGTH;
+#define SET_RELATIVE_PC(offset) next_pc = code_base + offset;
+
+#if USE_COMPUTED_GOTO
+#define BC_LABEL(name) BC_##name:
+#define DECODE()                      \
+  next_insn = Load32Aligned(next_pc); \
+  next_code_addr = dispatch_table[next_insn & BYTECODE_MASK];
+#define DISPATCH()  \
+  pc = next_pc;     \
+  insn = next_insn; \
+  goto* next_code_addr;
+#else
+#define BC_LABEL(name) case BC_##name:
+#define DECODE()
+#define DISPATCH() \
+  pc = next_pc;    \
+  break;
+#endif
+
+#ifdef DEBUG
+static void TraceInterpreter(const byte* code_base, const byte* pc,
+                             int stack_depth, int current_position,
+                             uint32_t current_char, int bytecode_length,
+                             const char* bytecode_name) {
+  if (FLAG_trace_regexp_bytecodes) {
+    bool printable = (current_char < 127 && current_char >= 32);
+    const char* format =
+        printable
+            ? "pc = %02x, sp = %d, curpos = %d, curchar = %08x (%c), bc = %s"
+            : "pc = %02x, sp = %d, curpos = %d, curchar = %08x .%c., bc = %s";
+    PrintF(format, pc - code_base, stack_depth, current_position, current_char,
+           printable ? current_char : '.', bytecode_name);
+    for (int i = 0; i < bytecode_length; i++) {
+      printf(", %02x", pc[i]);
+    }
+    printf(" ");
+    for (int i = 1; i < bytecode_length; i++) {
+      unsigned char b = pc[i];
+      if (b < 127 && b >= 32) {
+        printf("%c", b);
+      } else {
+        printf(".");
+      }
+    }
+    printf("\n");
+  }
+}
+
+#define BYTECODE(name)                                                         \
+  BC_LABEL(name)                                                               \
+  TraceInterpreter(code_base, pc, backtrack_stack.sp(), current, current_char, \
+                   BC_##name##_LENGTH, #name);
+#else
+#define BYTECODE(name) BC_LABEL(name)
+#endif
+
 template <typename Char>
 IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
                                      String subject_string,
@@ -243,6 +275,7 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
 
   const byte* pc = code_array.GetDataStartAddress();
   const byte* code_base = pc;
+  const byte* next_pc = pc;
 
   BacktrackStack backtrack_stack;
 
@@ -251,150 +284,194 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
     PrintF("\n\nStart bytecode interpreter\n\n");
   }
 #endif
+
+#if USE_COMPUTED_GOTO
+#define DECLARE_DISPATCH_TABLE_ENTRY(name, code, length) &&BC_##name,
+  static const void* const dispatch_table[] = {
+      BYTECODE_ITERATOR(DECLARE_DISPATCH_TABLE_ENTRY)};
+#undef DECLARE_DISPATCH_TABLE_ENTRY
+
+  int32_t insn = Load32Aligned(pc);
+  int32_t next_insn;
+  const void* next_code_addr;
+  DECODE();
+  DISPATCH();
+  goto* dispatch_table[insn & BYTECODE_MASK];
+#else
   while (true) {
     const int32_t insn = Load32Aligned(pc);
     switch (insn & BYTECODE_MASK) {
+#endif
+  // clang-format off
       BYTECODE(BREAK) { UNREACHABLE(); }
       BYTECODE(PUSH_CP) {
+        ADVANCE_PC(PUSH_CP);
+        DECODE();
         backtrack_stack.push(current);
-        pc += BC_PUSH_CP_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(PUSH_BT) {
+        ADVANCE_PC(PUSH_BT);
+        DECODE();
         backtrack_stack.push(Load32Aligned(pc + 4));
-        pc += BC_PUSH_BT_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(PUSH_REGISTER) {
+        ADVANCE_PC(PUSH_REGISTER);
+        DECODE();
         backtrack_stack.push(registers[insn >> BYTECODE_SHIFT]);
-        pc += BC_PUSH_REGISTER_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(SET_REGISTER) {
+        ADVANCE_PC(SET_REGISTER);
+        DECODE();
         registers[insn >> BYTECODE_SHIFT] = Load32Aligned(pc + 4);
-        pc += BC_SET_REGISTER_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(ADVANCE_REGISTER) {
+        ADVANCE_PC(ADVANCE_REGISTER);
+        DECODE();
         registers[insn >> BYTECODE_SHIFT] += Load32Aligned(pc + 4);
-        pc += BC_ADVANCE_REGISTER_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(SET_REGISTER_TO_CP) {
+        ADVANCE_PC(SET_REGISTER_TO_CP);
+        DECODE();
         registers[insn >> BYTECODE_SHIFT] = current + Load32Aligned(pc + 4);
-        pc += BC_SET_REGISTER_TO_CP_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(SET_CP_TO_REGISTER) {
+        ADVANCE_PC(SET_CP_TO_REGISTER);
+        DECODE();
         current = registers[insn >> BYTECODE_SHIFT];
-        pc += BC_SET_CP_TO_REGISTER_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(SET_REGISTER_TO_SP) {
+        ADVANCE_PC(SET_REGISTER_TO_SP);
+        DECODE();
         registers[insn >> BYTECODE_SHIFT] = backtrack_stack.sp();
-        pc += BC_SET_REGISTER_TO_SP_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(SET_SP_TO_REGISTER) {
+        ADVANCE_PC(SET_SP_TO_REGISTER);
+        DECODE();
         backtrack_stack.set_sp(registers[insn >> BYTECODE_SHIFT]);
-        pc += BC_SET_SP_TO_REGISTER_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(POP_CP) {
+        ADVANCE_PC(POP_CP);
+        DECODE();
         current = backtrack_stack.pop();
-        pc += BC_POP_CP_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(POP_BT) {
         IrregexpInterpreter::Result return_code =
             HandleInterrupts(isolate, call_origin, &code_array, &subject_string,
                              &code_base, &subject, &pc);
+        SET_RELATIVE_PC(backtrack_stack.pop());
+        DECODE();
         if (return_code != IrregexpInterpreter::SUCCESS) return return_code;
 
-        pc = code_base + backtrack_stack.pop();
-        break;
+        DISPATCH();
       }
       BYTECODE(POP_REGISTER) {
+        ADVANCE_PC(POP_REGISTER);
+        DECODE();
         registers[insn >> BYTECODE_SHIFT] = backtrack_stack.pop();
-        pc += BC_POP_REGISTER_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(FAIL) { return IrregexpInterpreter::FAILURE; }
       BYTECODE(SUCCEED) { return IrregexpInterpreter::SUCCESS; }
       BYTECODE(ADVANCE_CP) {
+        ADVANCE_PC(ADVANCE_CP);
+        DECODE();
         current += insn >> BYTECODE_SHIFT;
-        pc += BC_ADVANCE_CP_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(GOTO) {
-        pc = code_base + Load32Aligned(pc + 4);
-        break;
+        SET_RELATIVE_PC(Load32Aligned(pc + 4));
+        DECODE();
+        DISPATCH();
       }
       BYTECODE(ADVANCE_CP_AND_GOTO) {
+        SET_RELATIVE_PC(Load32Aligned(pc + 4));
+        DECODE();
         current += insn >> BYTECODE_SHIFT;
-        pc = code_base + Load32Aligned(pc + 4);
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_GREEDY) {
         if (current == backtrack_stack.peek()) {
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
           backtrack_stack.pop();
-          pc = code_base + Load32Aligned(pc + 4);
         } else {
-          pc += BC_CHECK_GREEDY_LENGTH;
+          ADVANCE_PC(CHECK_GREEDY);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(LOAD_CURRENT_CHAR) {
         int pos = current + (insn >> BYTECODE_SHIFT);
         if (pos >= subject.length() || pos < 0) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
+          ADVANCE_PC(LOAD_CURRENT_CHAR);
+          DECODE();
           current_char = subject[pos];
-          pc += BC_LOAD_CURRENT_CHAR_LENGTH;
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(LOAD_CURRENT_CHAR_UNCHECKED) {
+        ADVANCE_PC(LOAD_CURRENT_CHAR_UNCHECKED);
+        DECODE();
         int pos = current + (insn >> BYTECODE_SHIFT);
         current_char = subject[pos];
-        pc += BC_LOAD_CURRENT_CHAR_UNCHECKED_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(LOAD_2_CURRENT_CHARS) {
         int pos = current + (insn >> BYTECODE_SHIFT);
         if (pos + 2 > subject.length() || pos < 0) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
+          ADVANCE_PC(LOAD_2_CURRENT_CHARS);
+          DECODE();
           Char next = subject[pos + 1];
           current_char =
               (subject[pos] | (next << (kBitsPerByte * sizeof(Char))));
-          pc += BC_LOAD_2_CURRENT_CHARS_LENGTH;
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(LOAD_2_CURRENT_CHARS_UNCHECKED) {
+        ADVANCE_PC(LOAD_2_CURRENT_CHARS_UNCHECKED);
+        DECODE();
         int pos = current + (insn >> BYTECODE_SHIFT);
         Char next = subject[pos + 1];
-        current_char = (subject[pos] | (next << (kBitsPerByte * sizeof(Char))));
-        pc += BC_LOAD_2_CURRENT_CHARS_UNCHECKED_LENGTH;
-        break;
+        current_char =
+            (subject[pos] | (next << (kBitsPerByte * sizeof(Char))));
+        DISPATCH();
       }
       BYTECODE(LOAD_4_CURRENT_CHARS) {
         DCHECK_EQ(1, sizeof(Char));
         int pos = current + (insn >> BYTECODE_SHIFT);
         if (pos + 4 > subject.length() || pos < 0) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
+          ADVANCE_PC(LOAD_4_CURRENT_CHARS);
+          DECODE();
           Char next1 = subject[pos + 1];
           Char next2 = subject[pos + 2];
           Char next3 = subject[pos + 3];
           current_char =
               (subject[pos] | (next1 << 8) | (next2 << 16) | (next3 << 24));
-          pc += BC_LOAD_4_CURRENT_CHARS_LENGTH;
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(LOAD_4_CURRENT_CHARS_UNCHECKED) {
+        ADVANCE_PC(LOAD_4_CURRENT_CHARS_UNCHECKED);
+        DECODE();
         DCHECK_EQ(1, sizeof(Char));
         int pos = current + (insn >> BYTECODE_SHIFT);
         Char next1 = subject[pos + 1];
@@ -402,173 +479,208 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
         Char next3 = subject[pos + 3];
         current_char =
             (subject[pos] | (next1 << 8) | (next2 << 16) | (next3 << 24));
-        pc += BC_LOAD_4_CURRENT_CHARS_UNCHECKED_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_4_CHARS) {
         uint32_t c = Load32Aligned(pc + 4);
         if (c == current_char) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_CHECK_4_CHARS_LENGTH;
+          ADVANCE_PC(CHECK_4_CHARS);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_CHAR) {
         uint32_t c = (insn >> BYTECODE_SHIFT);
         if (c == current_char) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_CHAR_LENGTH;
+          ADVANCE_PC(CHECK_CHAR);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_NOT_4_CHARS) {
         uint32_t c = Load32Aligned(pc + 4);
         if (c != current_char) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_CHECK_NOT_4_CHARS_LENGTH;
+          ADVANCE_PC(CHECK_NOT_4_CHARS);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_NOT_CHAR) {
         uint32_t c = (insn >> BYTECODE_SHIFT);
         if (c != current_char) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_NOT_CHAR_LENGTH;
+          ADVANCE_PC(CHECK_NOT_CHAR);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(AND_CHECK_4_CHARS) {
         uint32_t c = Load32Aligned(pc + 4);
         if (c == (current_char & Load32Aligned(pc + 8))) {
-          pc = code_base + Load32Aligned(pc + 12);
+          SET_RELATIVE_PC(Load32Aligned(pc + 12));
+          DECODE();
         } else {
-          pc += BC_AND_CHECK_4_CHARS_LENGTH;
+          ADVANCE_PC(AND_CHECK_4_CHARS);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(AND_CHECK_CHAR) {
         uint32_t c = (insn >> BYTECODE_SHIFT);
         if (c == (current_char & Load32Aligned(pc + 4))) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_AND_CHECK_CHAR_LENGTH;
+          ADVANCE_PC(AND_CHECK_CHAR);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(AND_CHECK_NOT_4_CHARS) {
         uint32_t c = Load32Aligned(pc + 4);
         if (c != (current_char & Load32Aligned(pc + 8))) {
-          pc = code_base + Load32Aligned(pc + 12);
+          SET_RELATIVE_PC(Load32Aligned(pc + 12));
+          DECODE();
         } else {
-          pc += BC_AND_CHECK_NOT_4_CHARS_LENGTH;
+          ADVANCE_PC(AND_CHECK_NOT_4_CHARS);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(AND_CHECK_NOT_CHAR) {
         uint32_t c = (insn >> BYTECODE_SHIFT);
         if (c != (current_char & Load32Aligned(pc + 4))) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_AND_CHECK_NOT_CHAR_LENGTH;
+          ADVANCE_PC(AND_CHECK_NOT_CHAR);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(MINUS_AND_CHECK_NOT_CHAR) {
         uint32_t c = (insn >> BYTECODE_SHIFT);
         uint32_t minus = Load16Aligned(pc + 4);
         uint32_t mask = Load16Aligned(pc + 6);
         if (c != ((current_char - minus) & mask)) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_MINUS_AND_CHECK_NOT_CHAR_LENGTH;
+          ADVANCE_PC(MINUS_AND_CHECK_NOT_CHAR);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_CHAR_IN_RANGE) {
         uint32_t from = Load16Aligned(pc + 4);
         uint32_t to = Load16Aligned(pc + 6);
         if (from <= current_char && current_char <= to) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_CHECK_CHAR_IN_RANGE_LENGTH;
+          ADVANCE_PC(CHECK_CHAR_IN_RANGE);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_CHAR_NOT_IN_RANGE) {
         uint32_t from = Load16Aligned(pc + 4);
         uint32_t to = Load16Aligned(pc + 6);
         if (from > current_char || current_char > to) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_CHECK_CHAR_NOT_IN_RANGE_LENGTH;
+          ADVANCE_PC(CHECK_CHAR_NOT_IN_RANGE);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_BIT_IN_TABLE) {
         int mask = RegExpMacroAssembler::kTableMask;
         byte b = pc[8 + ((current_char & mask) >> kBitsPerByteLog2)];
         int bit = (current_char & (kBitsPerByte - 1));
         if ((b & (1 << bit)) != 0) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_BIT_IN_TABLE_LENGTH;
+          ADVANCE_PC(CHECK_BIT_IN_TABLE);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_LT) {
         uint32_t limit = (insn >> BYTECODE_SHIFT);
         if (current_char < limit) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_LT_LENGTH;
+          ADVANCE_PC(CHECK_LT);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_GT) {
         uint32_t limit = (insn >> BYTECODE_SHIFT);
         if (current_char > limit) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_GT_LENGTH;
+          ADVANCE_PC(CHECK_GT);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_REGISTER_LT) {
         if (registers[insn >> BYTECODE_SHIFT] < Load32Aligned(pc + 4)) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_CHECK_REGISTER_LT_LENGTH;
+          ADVANCE_PC(CHECK_REGISTER_LT);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_REGISTER_GE) {
         if (registers[insn >> BYTECODE_SHIFT] >= Load32Aligned(pc + 4)) {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         } else {
-          pc += BC_CHECK_REGISTER_GE_LENGTH;
+          ADVANCE_PC(CHECK_REGISTER_GE);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_REGISTER_EQ_POS) {
         if (registers[insn >> BYTECODE_SHIFT] == current) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_REGISTER_EQ_POS_LENGTH;
+          ADVANCE_PC(CHECK_REGISTER_EQ_POS);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_NOT_REGS_EQUAL) {
         if (registers[insn >> BYTECODE_SHIFT] ==
             registers[Load32Aligned(pc + 4)]) {
-          pc += BC_CHECK_NOT_REGS_EQUAL_LENGTH;
+          ADVANCE_PC(CHECK_NOT_REGS_EQUAL);
+          DECODE();
         } else {
-          pc = code_base + Load32Aligned(pc + 8);
+          SET_RELATIVE_PC(Load32Aligned(pc + 8));
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_NOT_BACK_REF) {
         int from = registers[insn >> BYTECODE_SHIFT];
@@ -576,13 +688,15 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
         if (from >= 0 && len > 0) {
           if (current + len > subject.length() ||
               CompareChars(&subject[from], &subject[current], len) != 0) {
-            pc = code_base + Load32Aligned(pc + 4);
-            break;
+            SET_RELATIVE_PC(Load32Aligned(pc + 4));
+            DECODE();
+            DISPATCH();
           }
           current += len;
         }
-        pc += BC_CHECK_NOT_BACK_REF_LENGTH;
-        break;
+        ADVANCE_PC(CHECK_NOT_BACK_REF);
+        DECODE();
+        DISPATCH();
       }
       BYTECODE(CHECK_NOT_BACK_REF_BACKWARD) {
         int from = registers[insn >> BYTECODE_SHIFT];
@@ -590,94 +704,142 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
         if (from >= 0 && len > 0) {
           if (current - len < 0 ||
               CompareChars(&subject[from], &subject[current - len], len) != 0) {
-            pc = code_base + Load32Aligned(pc + 4);
-            break;
+            SET_RELATIVE_PC(Load32Aligned(pc + 4));
+            DECODE();
+            DISPATCH();
           }
           current -= len;
         }
-        pc += BC_CHECK_NOT_BACK_REF_BACKWARD_LENGTH;
-        break;
+        ADVANCE_PC(CHECK_NOT_BACK_REF_BACKWARD);
+        DECODE();
+        DISPATCH();
       }
-      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE_UNICODE)
-      V8_FALLTHROUGH;
-      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE) {
-        bool unicode =
-            (insn & BYTECODE_MASK) == BC_CHECK_NOT_BACK_REF_NO_CASE_UNICODE;
+      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE_UNICODE) {
         int from = registers[insn >> BYTECODE_SHIFT];
         int len = registers[(insn >> BYTECODE_SHIFT) + 1] - from;
         if (from >= 0 && len > 0) {
           if (current + len > subject.length() ||
               !BackRefMatchesNoCase(isolate, from, current, len, subject,
-                                    unicode)) {
-            pc = code_base + Load32Aligned(pc + 4);
-            break;
+                                    true)) {
+            SET_RELATIVE_PC(Load32Aligned(pc + 4));
+            DECODE();
+            DISPATCH();
           }
           current += len;
         }
-        pc += BC_CHECK_NOT_BACK_REF_NO_CASE_LENGTH;
-        break;
+        ADVANCE_PC(CHECK_NOT_BACK_REF_NO_CASE);
+        DECODE();
+        DISPATCH();
       }
-      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE_UNICODE_BACKWARD)
-      V8_FALLTHROUGH;
-      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE_BACKWARD) {
-        bool unicode = (insn & BYTECODE_MASK) ==
-                       BC_CHECK_NOT_BACK_REF_NO_CASE_UNICODE_BACKWARD;
+      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE) {
+        int from = registers[insn >> BYTECODE_SHIFT];
+        int len = registers[(insn >> BYTECODE_SHIFT) + 1] - from;
+        if (from >= 0 && len > 0) {
+          if (current + len > subject.length() ||
+              !BackRefMatchesNoCase(isolate, from, current, len, subject,
+                                    false)) {
+            SET_RELATIVE_PC(Load32Aligned(pc + 4));
+            DECODE();
+            DISPATCH();
+          }
+          current += len;
+        }
+        ADVANCE_PC(CHECK_NOT_BACK_REF_NO_CASE);
+        DECODE();
+        DISPATCH();
+      }
+      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE_UNICODE_BACKWARD) {
         int from = registers[insn >> BYTECODE_SHIFT];
         int len = registers[(insn >> BYTECODE_SHIFT) + 1] - from;
         if (from >= 0 && len > 0) {
           if (current - len < 0 ||
               !BackRefMatchesNoCase(isolate, from, current - len, len, subject,
-                                    unicode)) {
-            pc = code_base + Load32Aligned(pc + 4);
-            break;
+                                    true)) {
+            SET_RELATIVE_PC(Load32Aligned(pc + 4));
+            DECODE();
+            DISPATCH();
           }
           current -= len;
         }
-        pc += BC_CHECK_NOT_BACK_REF_NO_CASE_BACKWARD_LENGTH;
-        break;
+        ADVANCE_PC(CHECK_NOT_BACK_REF_NO_CASE_BACKWARD);
+        DECODE();
+        DISPATCH();
+      }
+      BYTECODE(CHECK_NOT_BACK_REF_NO_CASE_BACKWARD) {
+        int from = registers[insn >> BYTECODE_SHIFT];
+        int len = registers[(insn >> BYTECODE_SHIFT) + 1] - from;
+        if (from >= 0 && len > 0) {
+          if (current - len < 0 ||
+              !BackRefMatchesNoCase(isolate, from, current - len, len, subject,
+                                    false)) {
+            SET_RELATIVE_PC(Load32Aligned(pc + 4));
+            DECODE();
+            DISPATCH();
+          }
+          current -= len;
+        }
+        ADVANCE_PC(CHECK_NOT_BACK_REF_NO_CASE_BACKWARD);
+        DECODE();
+        DISPATCH();
       }
       BYTECODE(CHECK_AT_START) {
         if (current == 0) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_AT_START_LENGTH;
+          ADVANCE_PC(CHECK_AT_START);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_NOT_AT_START) {
         if (current + (insn >> BYTECODE_SHIFT) == 0) {
-          pc += BC_CHECK_NOT_AT_START_LENGTH;
+          ADVANCE_PC(CHECK_NOT_AT_START);
+          DECODE();
         } else {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
       BYTECODE(SET_CURRENT_POSITION_FROM_END) {
+        ADVANCE_PC(SET_CURRENT_POSITION_FROM_END);
+        DECODE();
         int by = static_cast<uint32_t>(insn) >> BYTECODE_SHIFT;
         if (subject.length() - current > by) {
           current = subject.length() - by;
           current_char = subject[current - 1];
         }
-        pc += BC_SET_CURRENT_POSITION_FROM_END_LENGTH;
-        break;
+        DISPATCH();
       }
       BYTECODE(CHECK_CURRENT_POSITION) {
         int pos = current + (insn >> BYTECODE_SHIFT);
         if (pos > subject.length() || pos < 0) {
-          pc = code_base + Load32Aligned(pc + 4);
+          SET_RELATIVE_PC(Load32Aligned(pc + 4));
+          DECODE();
         } else {
-          pc += BC_CHECK_CURRENT_POSITION_LENGTH;
+          ADVANCE_PC(CHECK_CURRENT_POSITION);
+          DECODE();
         }
-        break;
+        DISPATCH();
       }
+  // clang-format on
+#if USE_COMPUTED_GOTO
+// Lint gets confused a lot if we just use !USE_COMPUTED_GOTO here.
+#else
       default:
         UNREACHABLE();
-        break;
-    }
-  }
+    }  // NOLINT(readability/namespace) end of switch, not namespace
+  }    // NOLINT(readability/namespace) end of while, not a namespace
+#endif
 }
 
 #undef BYTECODE
+#undef DISPATCH
+#undef DECODE
+#undef SET_RELATIVE_PC
+#undef ADVANCE_PC
+#undef BC_LABEL
 
 }  // namespace
 

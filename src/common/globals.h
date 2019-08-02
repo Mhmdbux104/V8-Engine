@@ -109,6 +109,13 @@ constexpr int kStackSpaceRequiredForCompilation = 40;
 #define V8_OS_WIN64 true
 #endif
 
+// Determine whether computed goto (a GNU extension) is available.
+#if defined(__GNUC__) && __GNUC__ >= 2
+#define USE_COMPUTED_GOTO true
+#else
+#define USE_COMPUTED_GOTO false
+#endif
+
 // Superclass for classes only using static method functions.
 // The subclass of AllStatic cannot be instantiated at all.
 class AllStatic {
