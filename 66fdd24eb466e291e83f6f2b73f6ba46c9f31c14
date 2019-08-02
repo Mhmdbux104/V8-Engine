@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8e55c02_dfe75c4a",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-02T09:41:23Z",
+      "side": 1,
+      "message": "This line can now go too.",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 56
+      },
+      "revId": "66fdd24eb466e291e83f6f2b73f6ba46c9f31c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
