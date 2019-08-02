@@ -2,6 +2,115 @@
   "comments": [
     {
       "key": {
+        "uuid": "68ffa98d_6b299855",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-02T09:47:33Z",
+      "side": 1,
+      "message": "nit bytecode_generator please",
+      "range": {
+        "startLine": 920,
+        "startChar": 58,
+        "endLine": 920,
+        "endChar": 60
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ba4fdd_abf41307",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4440,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-02T09:47:33Z",
+      "side": 1,
+      "message": "nit - Could you move the Bind(\u0026done) to a new line (i.e., builder()-\u003eBind(\u0026done)) for clarity",
+      "range": {
+        "startLine": 4440,
+        "startChar": 28,
+        "endLine": 4440,
+        "endChar": 41
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14221396_b7a3790c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4577,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-02T09:47:33Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9e9c94_6329be48",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4854,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-02T09:47:33Z",
+      "side": 1,
+      "message": "nit - please move this down immediately before StoreAccumulatorInRegister so that VisitForAccumulatorValue and the jumps are next to each other.",
+      "range": {
+        "startLine": 4854,
+        "startChar": 6,
+        "endLine": 4854,
+        "endChar": 60
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124cbc3e_f2a01320",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4862,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-02T09:47:33Z",
+      "side": 1,
+      "message": "Could you move the Bind(\u0026done) to a new line (i.e., builder()-\u003eBind(\u0026done)) for clarity",
+      "range": {
+        "startLine": 4862,
+        "startChar": 27,
+        "endLine": 4862,
+        "endChar": 39
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97b6bc43_0d05e226",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 6
