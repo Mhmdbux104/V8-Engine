@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2ba0f99e_acbd4eb3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4440,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-02T14:46:12Z",
+      "side": 1,
+      "message": "if you do it as:\nbuilder()-\u003eBind(\u0026done) instead of chaining from the previous LoadUndefined call then you can put it on a new line.",
+      "parentUuid": "e8020b2c_80b59d49",
+      "range": {
+        "startLine": 4440,
+        "startChar": 28,
+        "endLine": 4440,
+        "endChar": 41
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14221396_b7a3790c",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
