@@ -925,17 +925,31 @@ Variable* Scope::DeclareVariable(
   Variable* var = LookupLocal(name);
   // Declare the variable in the declaration scope.
   *was_added = var == nullptr;
-  if (V8_LIKELY(*was_added)) {
+  bool found = false;
+  if (V8_UNLIKELY(*was_added)) {
+    for (Variable* eval_var : eval_decls_) {
+      if (eval_var->raw_name() == name) {
+        found = true;
+        var = eval_var;
+        break;
+      }
+    }
+  }
+  if (V8_LIKELY(*was_added && !found)) {
     if (V8_UNLIKELY(is_eval_scope() && is_sloppy(language_mode()) &&
                     mode == VariableMode::kVar)) {
-      // In a var binding in a sloppy direct eval, pollute the enclosing scope
-      // with this new binding by doing the following:
-      // The proxy is bound to a lookup variable to force a dynamic declaration
-      // using the DeclareEvalVar or DeclareEvalFunction runtime functions.
+      // Create the new variable but don't add to the scope because the
+      // information is lost when lazily compiling.
+      // TODO(delphick): This is necessary because eval ScopeInfos are elided
+      // when they don't have local variables, so perhaps create the ScopeInfo
+      // unconditionally?
       DCHECK_EQ(NORMAL_VARIABLE, kind);
-      var = NonLocal(name, VariableMode::kDynamic);
+      var = new (zone()) Variable(this, name, VariableMode::kDynamic, kind,
+                                  kCreatedInitialized, kNotAssigned);
+      var->AllocateTo(VariableLocation::LOOKUP, -1);
       // Mark the var as used in case anyone outside the eval wants to use it.
       var->set_is_used();
+      eval_decls_.Add(var);
     } else {
       // Declare the name.
       var = DeclareLocal(name, mode, kind, was_added, init);

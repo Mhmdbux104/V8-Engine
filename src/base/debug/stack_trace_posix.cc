@@ -117,6 +117,31 @@ void DemangleSymbols(std::string* text) {
       search_from = mangled_start + 2;
     }
   }
+
+  const char* out_dir = "out.gn/x64.debug/";
+  std::string::size_type pos = text->find(out_dir);
+  if (pos != std::string::npos) {
+    text->erase(0, pos + strlen(out_dir));
+  }
+
+  const char* internal = "v8::internal::";
+  const char* internal_replace = "i::";
+  pos = 0;
+  while (true) {
+    pos = text->find(internal, pos);
+    if (pos == std::string::npos) break;
+    text->replace(pos, strlen(internal), internal_replace);
+    pos += strlen(internal_replace);
+  }
+
+  pos = text->find("(");
+  if (pos != std::string::npos) {
+    std::string::size_type last_pos = text->find("(", pos + 1);
+    if (last_pos != std::string::npos) {
+      text->insert(last_pos, "\033[0m");
+      text->insert(pos + 1, "\033[1m");
+    }
+  }
 }
 #endif  // HAVE_EXECINFO_H
 

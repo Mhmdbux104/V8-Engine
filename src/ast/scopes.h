@@ -671,6 +671,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   UnresolvedList unresolved_list_;
   // Declarations.
   base::ThreadedList<Declaration> decls_;
+  base::ThreadedList<Variable> eval_decls_;
 
   // Serialized scope info support.
   Handle<ScopeInfo> scope_info_;

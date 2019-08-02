@@ -25,7 +25,7 @@ def print_failure_header(test):
     negative_marker = '[negative] '
   else:
     negative_marker = ''
-  print("=== %(label)s %(negative)s===" % {
+  print("\033[1m=== %(label)s %(negative)s===\033[0m" % {
     'label': test,
     'negative': negative_marker,
   })
