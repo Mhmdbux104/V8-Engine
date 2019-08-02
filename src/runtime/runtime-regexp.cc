@@ -613,6 +613,10 @@ V8_WARN_UNUSED_RESULT static Object StringReplaceGlobalRegExpWithString(
 
   JSRegExp::Type typeTag = regexp->TypeTag();
   if (typeTag == JSRegExp::IRREGEXP) {
+    // Force the tier up to native code for global replaces.
+    if (FLAG_regexp_tier_up) {
+      regexp->MarkTierUpForNextExec();
+    }
     // Ensure the RegExp is compiled so we can access the capture-name map.
     if (RegExp::IrregexpPrepare(isolate, regexp, subject) == -1) {
       DCHECK(isolate->has_pending_exception());
@@ -1084,6 +1088,17 @@ static Object SearchRegExpMultiple(Isolate* isolate, Handle<String> subject,
   DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
   DCHECK_NE(has_capture, regexp->CaptureCount() == 0);
   DCHECK(subject->IsFlat());
+
+#ifdef DEBUG
+  if (FLAG_trace_regexp_tier_up && regexp->TypeTag() == JSRegExp::IRREGEXP) {
+    regexp->Print();
+  }
+#endif
+
+  // Force tier up to native code for global replaces.
+  if (FLAG_regexp_tier_up && regexp->TypeTag() == JSRegExp::IRREGEXP) {
+    regexp->MarkTierUpForNextExec();
+  }
 
   int capture_count = regexp->CaptureCount();
   int subject_length = subject->length();
