@@ -333,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "7f30ad6e_b212cd58",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-02T08:56:52Z",
+      "side": 1,
+      "message": "Well, I thought this way you\u0027d at least avoid a once-around the do-loop for the (presumably) common case of optional property access, but I guess it\u0027s unclear which is better. Fine to leave it as-is.",
+      "parentUuid": "9bf117ab_2b703a68",
+      "range": {
+        "startLine": 3176,
+        "startChar": 0,
+        "endLine": 3182,
+        "endChar": 9
+      },
+      "revId": "e82c4f6ab10b19226e83207a917fe572abe6c45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bbedaae_0fa4a007",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 4

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97b6bc43_0d05e226",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-02T08:56:52Z",
+      "side": 1,
+      "message": "nit: Optional Property. You could even DCHECK that scanner()-\u003ecurrent_token() is QUESTION_PERIOD",
+      "range": {
+        "startLine": 3181,
+        "startChar": 8,
+        "endLine": 3181,
+        "endChar": 22
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3068dac3_af4ae0bc",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3194,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-02T08:56:52Z",
+      "side": 1,
+      "message": "I think this should be moved up to before to if (optional_chaining). Also /* Call */ is the wrong comment, should be /* Template Literal */ (this was wrong before already, but you may as well fix it :) ).",
+      "range": {
+        "startLine": 3193,
+        "startChar": 8,
+        "endLine": 3194,
+        "endChar": 42
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a567b42d_7464ab65",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-02T08:56:52Z",
+      "side": 1,
+      "message": "Completely optional bikeshedding: For other \u0027single use\u0027 tokens we name them semantically (e.g. CONDITIONAL) rather than syntactically (e.g. QUESTION_MARK). So, I think this would make sense as e.g. OPTIONAL_ACCESS.\n\nI don\u0027t have a strong opinion though, so your call. Certainly e.g. PERIOD is named syntactically.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
