@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2df33527_0dc5743a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-02T17:52:56Z",
+      "side": 1,
+      "message": "nit: s/Revert \"Revert/Reland/, and s/\"\"/\"/ at the end.\n\nFor bonus points, include a link to the earlier codereview, e.g. \"Previously reviewed at ...\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "1fbaa62594a51577a8737ac2a2ea449fbf7720b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
