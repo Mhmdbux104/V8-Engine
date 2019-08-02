@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "152cdb59_c98c11ff",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "You\u0027re completely right, this check was actually unnecessary. The execution count already remains 0 if tier-up is not enabled, so it\u0027s sufficient to just check that.",
+      "parentUuid": "c4e8f647_4e67dfd7",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7f8d3f8_10ec834c",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 4
@@ -64,6 +82,41 @@
       "writtenOn": "2019-07-31T12:34:15Z",
       "side": 1,
       "message": "Two comments:\n\n1. We don\u0027t need to not_tiering_up label if you use GotoIf(SmiAbove(...), \u0026runtime). So we could revert all the addtl nesting.\n\n2. `SmiAbove(exec_counter, SmiZero())` is equivalent to `SmiNotEqual(exec_counter, SmiZero())` is equivalent to just `exec_counter` (since smi zero equals intptr 0 equals boolean false). So we could additionally reduce this to `GotoIf(exec_counter, \u0026runtime)`.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de5552b_cd7a48b8",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "I reverted the nesting and took your advice, but because the exec_counter is a Smi, I need to untag it so that it can be used in the GotoIf. Wdyt, should we go for this approach, or SmiNotEqual?",
+      "parentUuid": "e7f8d3f8_10ec834c",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e73d136_fffb8e48",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Since this is not used anymore, I think I should I delete this method, right?",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "31154a84_d4521086",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecaeb7a7_47e41218",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5be4861_b09a90b0",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 4
@@ -101,6 +172,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c917ab_9c62fb98",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5be4861_b09a90b0",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +210,24 @@
     },
     {
       "key": {
+        "uuid": "8fdc3493_e69810e6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efaf86e7_8e3ab365",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c60b7154_3d6f4f00",
         "filename": "src/objects/js-regexp-inl.h",
         "patchSetId": 4
@@ -135,6 +242,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f154d663_2cb6ade1",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60b7154_3d6f4f00",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +283,30 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c985d4d1_f0ac305a",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc24baa0_012e23a7",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 42
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +344,24 @@
     },
     {
       "key": {
+        "uuid": "9061485c_ca482f39",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cddd4d7_27b5fa57",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c4f1e_222a4247",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 4
@@ -229,6 +396,24 @@
     },
     {
       "key": {
+        "uuid": "4d87517c_ea85680d",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done - renamed it; we\u0027re not using magic values anymore",
+      "parentUuid": "9033db4d_e650408e",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb35e894_740eba4b",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -246,6 +431,24 @@
     },
     {
       "key": {
+        "uuid": "e7767c7e_87e82562",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb35e894_740eba4b",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5624a3a4_19b46eb0",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -257,6 +460,24 @@
       "writtenOn": "2019-07-31T12:34:15Z",
       "side": 1,
       "message": "Suggestion: slightly rephrase this as\n\n if (FLAG_regexp_tier_up) regexp.RegisterExecutionForTierUp();\n\nNames subject to discussion of course.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62dca49d_12089898",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it to MarkTierUpForNextExec, wdyt?",
+      "parentUuid": "5624a3a4_19b46eb0",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -280,6 +501,24 @@
     },
     {
       "key": {
+        "uuid": "eb052f9e_183e6f55",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "I\u0027ve added a \n\n Object JSRegExp::CompiledCode(bool is_latin1) const\n\ngetter to JSRegExp since this is used in various places in the code. Do you want me to add the specialised version as well?",
+      "parentUuid": "6f079081_88949c16",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c2141af_8caa8847",
         "filename": "src/regexp/regexp-interpreter.h",
         "patchSetId": 4
@@ -291,6 +530,24 @@
       "writtenOn": "2019-07-31T12:34:15Z",
       "side": 1,
       "message": "nit: Please comment that this is needed by tests as an entry point without a JSRegExp object.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59da220f_b6040e6e",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "As per your suggestion, I\u0027ve refactored the code so that this becomes the MatchInternal method, called from Match where we deal with the tier up logic and directly from the tests. I think adding this comment now would be a bit confusing, wdyt?",
+      "parentUuid": "3c2141af_8caa8847",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -311,6 +568,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a0763e_0c60cbf7",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Deleted this part of the comment now.",
+      "parentUuid": "da59c23b_98aa15a5",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -354,6 +629,48 @@
     },
     {
       "key": {
+        "uuid": "24ccd699_fe11e12f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f8fdd24_12594df1",
+      "range": {
+        "startLine": 307,
+        "startChar": 26,
+        "endLine": 307,
+        "endChar": 44
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91266be5_123bfc30",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4083416f_d2dbe5b9",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c93ef6ff_b1d29d3b",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -377,6 +694,30 @@
     },
     {
       "key": {
+        "uuid": "8b7d35a1_4ce97122",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93ef6ff_b1d29d3b",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 12
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "133a0114_3d09d124",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -388,6 +729,24 @@
       "writtenOn": "2019-07-31T12:34:15Z",
       "side": 1,
       "message": "I think I\u0027d slightly prefer keeping the previous structure where we exit early (+ debug checks) if no action is needed. \n\nFor the debugging checks: let\u0027s either remove them or handle tier-up properly (we know whether to expect bytecode / code even with tier-up, right?).\n\nIt may also make sense to split up the conditions to e.g.\n\n bool needs_initial_compilation \u003d ...;\n bool needs_tier_up_compilation \u003d ...;",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad3d904_0b9daa07",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Changed the conditions and went back to the previous structure. For the debug check - I\u0027ve left it the same way as it was, with an added explanation of what type of compiled code can be expected at this point.\n\nShould we also have debug checks for the tier-up? What kind? And should they be here or in another part of the code?",
+      "parentUuid": "133a0114_3d09d124",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -428,6 +787,24 @@
     },
     {
       "key": {
+        "uuid": "05f54b0f_c685fc5e",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "I really like this suggestion. Currently, the problem is that the RegExpImpl::Compile is also called by RegExp::CompileForTesting which doesn\u0027t follow the same execution path. Can we discuss this offline on Monday, I think there should be an easy fix for this?",
+      "parentUuid": "48973804_c14d147e",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a537133_d5d5a0de",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -442,6 +819,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ca52ff_bf6537c6",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a537133_d5d5a0de",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -468,6 +863,30 @@
     },
     {
       "key": {
+        "uuid": "e9d5220a_594e9917",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "350e1902_0ebb0554",
+      "range": {
+        "startLine": 465,
+        "startChar": 7,
+        "endLine": 465,
+        "endChar": 12
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0718220f_4196cc8f",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -482,6 +901,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ecfbf58_5bfc3a38",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0718220f_4196cc8f",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -525,6 +962,24 @@
     },
     {
       "key": {
+        "uuid": "cf03d7b0_24521354",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Yes, I was wrong about this, sorry - completely missed the fact that by changing the value of is_one_byte we ensure that the native code will recompile. Thanks for pointing it out!",
+      "parentUuid": "a6dc3f0b_36deac3e",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b9b90fe_8aa0abba",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 4
@@ -548,6 +1003,47 @@
     },
     {
       "key": {
+        "uuid": "06dbdbd6_7afef118",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b9b90fe_8aa0abba",
+      "range": {
+        "startLine": 537,
+        "startChar": 6,
+        "endLine": 540,
+        "endChar": 7
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e194553b_bf80029b",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "I think we can get rid of this call to IrregexpPrepare, it\u0027s not using the return value of the function, and the call to EnsureCompiledIrregexp will only be repeated at the beginning of the loop. Wdyt?",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "563b7855_2f3e3026",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 4
@@ -565,6 +1061,24 @@
     },
     {
       "key": {
+        "uuid": "d6e9e174_9354016b",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Changed this to forcing compilation to native code. This was basically what was happening in the first version as well, I made a mistake of calling it a misleading name and adding a special value for this situation, when it wasn\u0027t really necessary.\n\nNow the method is called MarkTierUpForNextExec and sets the tier_up_ticks field to 1.",
+      "parentUuid": "563b7855_2f3e3026",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70c9389d_c417a3ac",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 4
@@ -576,6 +1090,24 @@
       "writtenOn": "2019-07-31T12:34:15Z",
       "side": 1,
       "message": "Is this a left-over? It doesn\u0027t seem to fit in well with the expectations for --trace-regexp-tier-up, I\u0027d be surprised if a regexp object was printed in a seemingly arbitrary place. If anything, we should add tracing inside CancelTierUp.\n\nLooking at the other tracing spots, I also have the same comment there. If we introduce a --trace-regexp-tier-up flag (which I think can make sense) we should print meaningful output and not just the regexp object.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e855a2_e6e0ef1b",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-02T14:52:23Z",
+      "side": 1,
+      "message": "Peter and I discussed this offline, I was thinking of maybe extending the Print method for the regex object to include some meaningful information about the tier-up state in a future CL. That\u0027s why I left the tracing spots in a couple of places that I found to be useful when implementing the tier-up, as a some sort of placeholder? Do you think this makes sense?",
+      "parentUuid": "70c9389d_c417a3ac",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
