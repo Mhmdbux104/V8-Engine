@@ -117,6 +117,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   void SetFeedback(FeedbackSource const& source,
                    ProcessedFeedback const* feedback);
   ProcessedFeedback const* GetFeedback(FeedbackSource const& source) const;
+  bool IsMegamorphic(FeedbackSource const& source) const;
 
   // Convenience wrappers around GetFeedback.
   GlobalAccessFeedback const* GetGlobalAccessFeedback(

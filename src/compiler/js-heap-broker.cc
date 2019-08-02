@@ -26,6 +26,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/objects/literal-objects-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/template-objects-inl.h"
@@ -451,6 +452,31 @@ void JSTypedArrayData::Serialize(JSHeapBroker* broker) {
     buffer_ = broker->GetOrCreateData(typed_array->buffer())->AsHeapObject();
   }
 }
+
+class ArrayBoilerplateDescriptionData : public HeapObjectData {
+ public:
+  ArrayBoilerplateDescriptionData(JSHeapBroker* broker, ObjectData** storage,
+                                  Handle<ArrayBoilerplateDescription> object)
+      : HeapObjectData(broker, storage, object),
+        length_(object->constant_elements().length()) {}
+
+  int length() const { return length_; }
+
+ private:
+  int const length_;
+};
+
+class ObjectBoilerplateDescriptionData : public HeapObjectData {
+ public:
+  ObjectBoilerplateDescriptionData(JSHeapBroker* broker, ObjectData** storage,
+                                   Handle<ObjectBoilerplateDescription> object)
+      : HeapObjectData(broker, storage, object), size_(object->size()) {}
+
+  int size() const { return size_; }
+
+ private:
+  int const size_;
+};
 
 class JSDataViewData : public JSObjectData {
  public:
@@ -2835,6 +2861,22 @@ base::Optional<double> StringRef::ToNumber() {
   return data()->AsString()->to_number();
 }
 
+int ArrayBoilerplateDescriptionRef::length() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    return object()->constant_elements().length();
+  }
+  return data()->AsArrayBoilerplateDescription()->length();
+}
+
+int ObjectBoilerplateDescriptionRef::size() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    return object()->size();
+  }
+  return data()->AsObjectBoilerplateDescription()->size();
+}
+
 ObjectRef FixedArrayRef::get(int i) const {
   if (broker()->mode() == JSHeapBroker::kDisabled) {
     AllowHandleAllocation handle_allocation;
@@ -4037,6 +4079,12 @@ ProcessedFeedback const* JSHeapBroker::GetFeedback(
   auto it = feedback_.find(source);
   CHECK_NE(it, feedback_.end());
   return it->second;
+}
+
+bool JSHeapBroker::IsMegamorphic(FeedbackSource const& source) const {
+  auto const* feedback = GetFeedback(source);
+  // TODO(mvstanton): null is not the best signifier for this state.
+  return feedback == nullptr;
 }
 
 GlobalAccessFeedback const* JSHeapBroker::GetGlobalAccessFeedback(

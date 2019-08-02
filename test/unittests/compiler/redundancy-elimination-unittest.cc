@@ -41,10 +41,8 @@ class RedundancyEliminationTest : public GraphTest {
     Handle<FeedbackVector> feedback_vector =
         FeedbackVector::New(isolate(), shared, closure_feedback_cell_array);
     vector_slot_pairs_.push_back(VectorSlotPair());
-    vector_slot_pairs_.push_back(
-        VectorSlotPair(feedback_vector, slot1, UNINITIALIZED));
-    vector_slot_pairs_.push_back(
-        VectorSlotPair(feedback_vector, slot2, UNINITIALIZED));
+    vector_slot_pairs_.push_back(VectorSlotPair(feedback_vector, slot1));
+    vector_slot_pairs_.push_back(VectorSlotPair(feedback_vector, slot2));
   }
   ~RedundancyEliminationTest() override = default;
 
