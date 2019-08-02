@@ -66,6 +66,21 @@ Object JSRegExp::CaptureNameMap() {
   return value;
 }
 
+int JSRegExp::TierUpTicks() const {
+  DCHECK(data().IsFixedArray());
+  if (TypeTag() != IRREGEXP) {
+    return kUninitializedValue;
+  }
+  int value = Smi::ToInt(DataAt(kIrregexpTierUpTicksIndex));
+  return value;
+}
+
+void JSRegExp::SetTierUpTicks(int value) {
+  // Negative execution count not allowed.
+  DCHECK_GE(value, 0);
+  FixedArray::cast(data()).set(kIrregexpTierUpTicksIndex, Smi::FromInt(value));
+}
+
 Object JSRegExp::DataAt(int index) const {
   DCHECK(TypeTag() != NOT_COMPILED);
   return FixedArray::cast(data()).get(index);
@@ -76,6 +91,10 @@ void JSRegExp::SetDataAt(int index, Object value) {
   DCHECK_GE(index,
             kDataIndex);  // Only implementation data can be set this way.
   FixedArray::cast(data()).set(index, value);
+}
+
+Object JSRegExp::CompiledCode(bool is_latin1) const {
+  return DataAt(code_index(is_latin1));
 }
 
 bool JSRegExp::HasCompiledCode() const {
@@ -93,11 +112,24 @@ bool JSRegExp::HasCompiledCode() const {
           DataAt(kIrregexpUC16CodeIndex) != uninitialized);
 }
 
+bool JSRegExp::ShouldProduceByteCode() {
+  return FLAG_regexp_interpret_all ||
+         (FLAG_regexp_tier_up && !MarkedForTierUp());
+}
+
 void JSRegExp::DiscardCompiledCodeForSerialization() {
   DCHECK(HasCompiledCode());
   SetDataAt(kIrregexpLatin1CodeIndex, Smi::FromInt(kUninitializedValue));
   SetDataAt(kIrregexpUC16CodeIndex, Smi::FromInt(kUninitializedValue));
 }
+
+// TODO(anapesko): have separate methods for already tiered up state and
+// cancelled/force tier up state
+bool JSRegExp::MarkedForTierUp() { return TierUpTicks() != 0; }
+
+void JSRegExp::ResetTierUp() { SetTierUpTicks(0); }
+
+void JSRegExp::MarkTierUpForNextExec() { SetTierUpTicks(1); }
 
 }  // namespace internal
 }  // namespace v8
