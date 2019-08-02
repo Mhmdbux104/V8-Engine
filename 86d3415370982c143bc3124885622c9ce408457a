@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98457f18_dd0e22fc",
+        "filename": "src/builtins/builtins-sharedarraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-02T18:04:27Z",
+      "side": 1,
+      "message": "I think I missed this on the first attempt.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "86d3415370982c143bc3124885622c9ce408457a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
