@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e8020b2c_80b59d49",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4440,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-02T14:29:15Z",
+      "side": 1,
+      "message": "That\u0027s how i had it originally, but presubmit formats it to one line.",
+      "parentUuid": "c4ba4fdd_abf41307",
+      "range": {
+        "startLine": 4440,
+        "startChar": 28,
+        "endLine": 4440,
+        "endChar": 41
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14221396_b7a3790c",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "cf77c41a_8bfeabc1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4854,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-02T14:29:15Z",
+      "side": 1,
+      "message": "Do you mean to restructure it like this?\n\nbuilder()-\u003eJumpIfUndefined()\n         .JumpIfNull()\nRegister object \u003d NewRegister()\nbuilder()-\u003eStoreAccumulatorInRegister(object)\nVisitForAccumulatorValue(property-\u003ekey());",
+      "parentUuid": "ce9e9c94_6329be48",
+      "range": {
+        "startLine": 4854,
+        "startChar": 6,
+        "endLine": 4854,
+        "endChar": 60
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "124cbc3e_f2a01320",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -99,6 +147,30 @@
       "writtenOn": "2019-08-02T09:47:33Z",
       "side": 1,
       "message": "Could you move the Bind(\u0026done) to a new line (i.e., builder()-\u003eBind(\u0026done)) for clarity",
+      "range": {
+        "startLine": 4862,
+        "startChar": 27,
+        "endLine": 4862,
+        "endChar": 39
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bbc1a4e_e7cf5c6d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4862,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-02T14:29:15Z",
+      "side": 1,
+      "message": "That\u0027s how i had it originally, but presubmit formats it to one line.",
+      "parentUuid": "124cbc3e_f2a01320",
       "range": {
         "startLine": 4862,
         "startChar": 27,
@@ -145,6 +217,30 @@
       "writtenOn": "2019-08-02T08:56:52Z",
       "side": 1,
       "message": "I think this should be moved up to before to if (optional_chaining). Also /* Call */ is the wrong comment, should be /* Template Literal */ (this was wrong before already, but you may as well fix it :) ).",
+      "range": {
+        "startLine": 3193,
+        "startChar": 8,
+        "endLine": 3194,
+        "endChar": 42
+      },
+      "revId": "bf25723f677c1da2def6b5bed834bad3b70597f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbeb34cf_42be1fbe",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3194,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-02T14:29:15Z",
+      "side": 1,
+      "message": "If i put it above and have |a?.``|, won\u0027t this abort instead of throwing a syntax error?",
+      "parentUuid": "3068dac3_af4ae0bc",
       "range": {
         "startLine": 3193,
         "startChar": 8,
