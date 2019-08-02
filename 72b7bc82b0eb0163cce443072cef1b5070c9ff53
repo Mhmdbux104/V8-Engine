@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "af228d41_2a491d9d",
+        "filename": "mythri.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-02T14:27:30Z",
+      "side": 1,
+      "message": "builtin\u0027s name?",
+      "range": {
+        "startLine": 13,
+        "startChar": 51,
+        "endLine": 13,
+        "endChar": 70
+      },
+      "revId": "72b7bc82b0eb0163cce443072cef1b5070c9ff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbdfc404_d76baa5f",
+        "filename": "mythri.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-02T14:27:30Z",
+      "side": 1,
+      "message": "builtin assembly source?",
+      "range": {
+        "startLine": 14,
+        "startChar": 53,
+        "endLine": 14,
+        "endChar": 83
+      },
+      "revId": "72b7bc82b0eb0163cce443072cef1b5070c9ff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cfd04519_83c188f7",
         "filename": "mythri.py",
         "patchSetId": 5
@@ -41,6 +87,30 @@
         "startChar": 66,
         "endLine": 15,
         "endChar": 72
+      },
+      "revId": "72b7bc82b0eb0163cce443072cef1b5070c9ff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d3af1f_6ef4c2e5",
+        "filename": "mythri.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-02T14:27:30Z",
+      "side": 1,
+      "message": "The line could be renamed to \"output filename\"",
+      "parentUuid": "cfd04519_83c188f7",
+      "range": {
+        "startLine": 15,
+        "startChar": 58,
+        "endLine": 15,
+        "endChar": 62
       },
       "revId": "72b7bc82b0eb0163cce443072cef1b5070c9ff53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
