@@ -46,6 +46,30 @@
       "revId": "90e180119cc849c58562310b7b6490767fd334f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c514663_c4b35579",
+        "filename": "src/date/dateparser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-02T08:58:26Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "d31c2685_8ecbc1d4",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "90e180119cc849c58562310b7b6490767fd334f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
