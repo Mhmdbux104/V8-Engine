@@ -22,6 +22,30 @@
       "revId": "90e180119cc849c58562310b7b6490767fd334f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31c2685_8ecbc1d4",
+        "filename": "src/date/dateparser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-08-02T08:41:23Z",
+      "side": 1,
+      "message": "Thanks for the explanation. We will make the output a simple double array and pass the pointer:\n\ndouble output[OUTPUT_SIZE];\nstatic bool Parse(Isolate* isolate, Vector\u003cChar\u003e str, output);\n\nIs that all right?",
+      "parentUuid": "20abf64b_1bb9564b",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "90e180119cc849c58562310b7b6490767fd334f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
