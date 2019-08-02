@@ -192,14 +192,15 @@ BUILTIN(AtomicsWait) {
   }
 
   Handle<JSArrayBuffer> array_buffer = sta->GetBuffer();
-  size_t addr = (i << 2) + sta->byte_offset();
 
   if (sta->type() == kExternalBigInt64Array) {
+    size_t addr = (i << 3) + sta->byte_offset();
     return FutexEmulation::WaitJs64(isolate, array_buffer, addr,
                                     Handle<BigInt>::cast(value)->AsInt64(),
                                     timeout_number);
   } else {
     DCHECK(sta->type() == kExternalInt32Array);
+    size_t addr = (i << 2) + sta->byte_offset();
     return FutexEmulation::WaitJs32(isolate, array_buffer, addr,
                                     NumberToInt32(*value), timeout_number);
   }
