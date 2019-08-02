@@ -1859,6 +1859,8 @@ int DisassemblerX64::TwoByteOpcodeInstruction(byte* data) {
           mnemonic = "cvtps2dq";
         } else if (opcode == 0x5C) {
           mnemonic = "subpd";
+        } else if (opcode == 0x5E) {
+          mnemonic = "divpd";
         } else if (opcode == 0x60) {
           mnemonic = "punpcklbw";
         } else if (opcode == 0x61) {
