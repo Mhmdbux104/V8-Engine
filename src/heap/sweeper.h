@@ -76,6 +76,7 @@ class Sweeper {
     CLEAR_TYPED_SLOTS
   };
   enum AddPageMode { REGULAR, READD_TEMPORARY_REMOVED_PAGE };
+  enum CleanupMode { kCleanupInvalidatedSlots, kDoNotCleanupInvalidatedSlots };
 
   Sweeper(Heap* heap, MajorNonAtomicMarkingState* marking_state);
 
@@ -84,13 +85,15 @@ class Sweeper {
   void AddPage(AllocationSpace space, Page* page, AddPageMode mode);
 
   int ParallelSweepSpace(AllocationSpace identity, int required_freed_bytes,
-                         int max_pages = 0);
-  int ParallelSweepPage(Page* page, AllocationSpace identity);
+                         int max_pages, CleanupMode cleanup_mode);
+  int ParallelSweepPage(Page* page, AllocationSpace identity,
+                        CleanupMode cleanup_mode);
 
   void ScheduleIncrementalSweepingTask();
 
   int RawSweep(Page* p, FreeListRebuildingMode free_list_mode,
-               FreeSpaceTreatmentMode free_space_mode);
+               FreeSpaceTreatmentMode free_space_mode,
+               CleanupMode cleanup_mode);
 
   // After calling this function sweeping is considered to be in progress
   // and the main thread can sweep lazily, but the background sweeper tasks
