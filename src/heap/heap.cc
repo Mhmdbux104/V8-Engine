@@ -270,10 +270,13 @@ size_t Heap::MinOldGenerationSize() {
 size_t Heap::MaxOldGenerationSize(uint64_t physical_memory) {
   size_t max_size = V8HeapTrait::kMaxSize;
   // Finch experiment: Increase the heap size from 2GB to 4GB for 64-bit
-  // systems with physical memory bigger than 16GB.
+  // systems with physical memory bigger than 15GB. physical_memory is actually
+  // less than the installed memory size due to the small portion reserved by
+  // hardware. In order to include the most popoular computer configuration of
+  // 16GB installed memory, the threadthold here is set to 15GB.
   constexpr bool x64_bit = Heap::kPointerMultiplier >= 2;
   if (FLAG_huge_max_old_generation_size && x64_bit &&
-      physical_memory / GB > 16) {
+      physical_memory / GB > 15) {
     DCHECK_EQ(max_size / GB, 2);
     max_size *= 2;
   }
