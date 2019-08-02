@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f2bd40e_e37778f5",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-02T14:45:22Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "b1f297e7d26412c501dcc123fbe39cb2b44af3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
