@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20abf64b_1bb9564b",
+        "filename": "src/date/dateparser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-02T08:31:16Z",
+      "side": 1,
+      "message": "presubmit is complaining about non-const reference:\n\nv8/src/date/dateparser.h:41:  Is this a non-const reference? If so, make const or use a pointer: std::array\u003cdouble, OUTPUT_SIZE\u003e\u0026 output  [runtime/references] [2]",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "90e180119cc849c58562310b7b6490767fd334f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
