@@ -56,7 +56,6 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsCleanup {
  public:
   static InvalidatedSlotsCleanup OldToOld(MemoryChunk* chunk);
   static InvalidatedSlotsCleanup OldToNew(MemoryChunk* chunk);
-  static InvalidatedSlotsCleanup NoCleanup(MemoryChunk* chunk);
 
   explicit InvalidatedSlotsCleanup(MemoryChunk* chunk,
                                    InvalidatedSlots* invalidated_slots);

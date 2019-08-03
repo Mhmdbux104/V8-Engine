@@ -54,10 +54,6 @@ InvalidatedSlotsCleanup InvalidatedSlotsCleanup::OldToNew(MemoryChunk* chunk) {
   return InvalidatedSlotsCleanup(chunk, chunk->invalidated_slots<OLD_TO_NEW>());
 }
 
-InvalidatedSlotsCleanup InvalidatedSlotsCleanup::NoCleanup(MemoryChunk* chunk) {
-  return InvalidatedSlotsCleanup(chunk, nullptr);
-}
-
 InvalidatedSlotsCleanup::InvalidatedSlotsCleanup(
     MemoryChunk* chunk, InvalidatedSlots* invalidated_slots) {
   invalidated_slots_ = invalidated_slots ? invalidated_slots : &empty_;

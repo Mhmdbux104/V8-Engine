@@ -3472,8 +3472,7 @@ bool PagedSpace::SweepAndRetryAllocation(int size_in_bytes) {
 bool CompactionSpace::SweepAndRetryAllocation(int size_in_bytes) {
   MarkCompactCollector* collector = heap()->mark_compact_collector();
   if (FLAG_concurrent_sweeping && collector->sweeping_in_progress()) {
-    collector->sweeper()->ParallelSweepSpace(identity(), 0, 0,
-                                             Sweeper::kCleanupInvalidatedSlots);
+    collector->sweeper()->ParallelSweepSpace(identity(), 0);
     RefillFreeList();
     return RefillLinearAllocationAreaFromFreeList(size_in_bytes);
   }
@@ -3515,13 +3514,9 @@ bool PagedSpace::RawSlowRefillLinearAllocationArea(int size_in_bytes) {
             static_cast<size_t>(size_in_bytes)))
       return true;
 
-    Sweeper::CleanupMode cleanup_mode =
-        is_local() ? Sweeper::kCleanupInvalidatedSlots
-                   : Sweeper::kDoNotCleanupInvalidatedSlots;
-
     // If sweeping is still in progress try to sweep pages.
     int max_freed = collector->sweeper()->ParallelSweepSpace(
-        identity(), size_in_bytes, kMaxPagesToSweep, cleanup_mode);
+        identity(), size_in_bytes, kMaxPagesToSweep);
     RefillFreeList();
     if (max_freed >= size_in_bytes) {
       if (RefillLinearAllocationAreaFromFreeList(
