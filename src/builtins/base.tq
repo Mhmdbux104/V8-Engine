@@ -1279,6 +1279,12 @@ extern class JSRegExpResult extends JSArray {
   index: Object;
   input: Object;
   groups: Object;
+  indices: Object;
+}
+
+@hasSameInstanceTypeAsParent
+extern class JSRegExpIndicesResult extends JSArray {
+  groups: Object;
 }
 
 extern class JSRegExpStringIterator extends JSObject {

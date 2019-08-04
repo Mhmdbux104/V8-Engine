@@ -226,6 +226,7 @@ enum ContextLookupFlags {
   V(PROMISE_PROTOTYPE_INDEX, JSObject, promise_prototype)                      \
   V(REGEXP_EXEC_FUNCTION_INDEX, JSFunction, regexp_exec_function)              \
   V(REGEXP_FUNCTION_INDEX, JSFunction, regexp_function)                        \
+  V(REGEXP_INDICES_RESULT_MAP_INDEX, Map, regexp_indices_result_map)           \
   V(REGEXP_LAST_MATCH_INFO_INDEX, RegExpMatchInfo, regexp_last_match_info)     \
   V(REGEXP_MATCH_ALL_FUNCTION_INDEX, JSFunction, regexp_match_all_function)    \
   V(REGEXP_MATCH_FUNCTION_INDEX, JSFunction, regexp_match_function)            \
