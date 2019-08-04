@@ -32,10 +32,11 @@ TNode<IntPtrT> RegExpBuiltinsAssembler::IntPtrZero() {
 
 // -----------------------------------------------------------------------------
 // ES6 section 21.2 RegExp Objects
-
-TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
+std::pair<TNode<JSRegExpResult>, TNode<JSRegExpIndicesResult>>
+RegExpBuiltinsAssembler::AllocateRegExpResult(
     TNode<Context> context, TNode<Smi> length, TNode<Smi> index,
-    TNode<String> input, TNode<FixedArray>* elements_out) {
+    TNode<String> input, TNode<FixedArray>* elements_out,
+    TNode<FixedArray>* indices_elements_out) {
   CSA_ASSERT(this, SmiLessThanOrEqual(
                        length, SmiConstant(JSArray::kMaxFastArrayLength)));
   CSA_ASSERT(this, SmiGreaterThan(length, SmiConstant(0)));
@@ -48,6 +49,24 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
   Node* no_allocation_site = nullptr;
   TNode<IntPtrT> length_intptr = SmiUntag(length);
   TNode<IntPtrT> capacity = length_intptr;
+
+  // Create indicies object.
+  TNode<JSArray> indices_array;
+  TNode<FixedArrayBase> indices_elements;
+  TNode<Map> indices_map = CAST(LoadContextElement(
+      LoadNativeContext(context), Context::REGEXP_INDICES_RESULT_MAP_INDEX));
+  std::tie(indices_array, indices_elements) =
+      AllocateUninitializedJSArrayWithElements(
+          elements_kind, indices_map, length, no_allocation_site, capacity,
+          INTPTR_PARAMETERS, kAllowLargeObjectAllocation,
+          JSRegExpIndicesResult::kSize);
+
+  TNode<JSRegExpIndicesResult> indices_result = CAST(indices_array);
+  StoreObjectField(indices_result, JSRegExpIndicesResult::kGroupsOffset,
+                   UndefinedConstant());
+
+  FillFixedArrayWithValue(elements_kind, indices_elements, IntPtrZero(),
+                          length_intptr, RootIndex::kUndefinedValue);
 
   // Note: The returned `elements` may be in young large object space, but
   // `array` is guaranteed to be in new space so we could skip write barriers
@@ -68,13 +87,16 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
   StoreObjectFieldNoWriteBarrier(result, JSRegExpResult::kGroupsOffset,
                                  UndefinedConstant());
 
+  StoreObjectField(result, JSRegExpResult::kIndicesOffset, indices_array);
+
   // Finish elements initialization.
 
   FillFixedArrayWithValue(elements_kind, elements, IntPtrZero(), length_intptr,
                           RootIndex::kUndefinedValue);
 
   if (elements_out) *elements_out = CAST(elements);
-  return result;
+  if (indices_elements_out) *indices_elements_out = CAST(indices_elements);
+  return {result, indices_result};
 }
 
 TNode<Object> RegExpBuiltinsAssembler::RegExpCreate(
@@ -147,6 +169,20 @@ void RegExpBuiltinsAssembler::StoreLastIndex(TNode<Context> context,
   }
 }
 
+void RegExpBuiltinsAssembler::AddIndexArray(TNode<FixedArray> indices_elements,
+                                            TNode<Map> array_map,
+                                            TNode<IntPtrT> index,
+                                            TNode<Smi> from_index,
+                                            TNode<Smi> to_index) {
+  TNode<FixedArray> index_elements =
+      AllocateZeroedFixedArray(IntPtrConstant(2));
+  TNode<JSArray> index_array =
+      AllocateJSArray(array_map, index_elements, SmiConstant(2));
+  StoreFixedArrayElement(index_elements, IntPtrConstant(0), from_index);
+  StoreFixedArrayElement(index_elements, IntPtrConstant(1), to_index);
+  StoreFixedArrayElement(indices_elements, index, index_array);
+}
+
 TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     TNode<Context> context, TNode<JSReceiver> maybe_regexp,
     TNode<RegExpMatchInfo> match_info, TNode<String> string) {
@@ -167,10 +203,21 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
       CAST(CallBuiltin(Builtins::kSubString, context, string, start, end));
 
   TNode<FixedArray> result_elements;
-  TNode<JSRegExpResult> result = AllocateRegExpResult(
-      context, num_results, start, string, &result_elements);
+  TNode<FixedArray> indices_elements;
+  TNode<JSRegExpResult> result;
+  TNode<JSRegExpIndicesResult> indices_result;
+  std::tie(result, indices_result) = AllocateRegExpResult(
+      context, num_results, start, string, &result_elements, &indices_elements);
 
   UnsafeStoreFixedArrayElement(result_elements, 0, first);
+
+  // Store indices of first cature.
+  // TODO(joshualitt) is it better to preallocate these vs inside the loop?
+  // Load array map for indices arrays.
+  TNode<Context> const native_context = LoadNativeContext(context);
+  TNode<Map> const array_map =
+      LoadJSArrayElementsMap(PACKED_ELEMENTS, native_context);
+  AddIndexArray(indices_elements, array_map, IntPtrZero(), start, end);
 
   // If no captures exist we can skip named capture handling as well.
   GotoIf(SmiEqual(num_results, SmiConstant(1)), &out);
@@ -182,13 +229,16 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
   TVARIABLE(IntPtrT, var_from_cursor,
             IntPtrConstant(RegExpMatchInfo::kFirstCaptureIndex + 2));
   TVARIABLE(IntPtrT, var_to_cursor, IntPtrConstant(1));
+  TVARIABLE(IntPtrT, var_index, IntPtrConstant(1));
 
-  Variable* vars[] = {&var_from_cursor, &var_to_cursor};
-  Label loop(this, 2, vars);
+  Variable* vars[] = {&var_from_cursor, &var_to_cursor, &var_index};
+  const int vars_count = sizeof(vars) / sizeof(vars[0]);
+  Label loop(this, vars_count, vars);
 
   Goto(&loop);
   BIND(&loop);
   {
+    TNode<IntPtrT> index = var_index.value();
     TNode<IntPtrT> from_cursor = var_from_cursor.value();
     TNode<IntPtrT> to_cursor = var_to_cursor.value();
     TNode<Smi> start =
@@ -205,11 +255,15 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     TNode<String> capture =
         CAST(CallBuiltin(Builtins::kSubString, context, string, start, end));
     UnsafeStoreFixedArrayElement(result_elements, to_cursor, capture);
+
+    AddIndexArray(indices_elements, array_map, index, start, end);
+
     Goto(&next_iter);
 
     BIND(&next_iter);
     var_from_cursor = IntPtrAdd(from_cursor, IntPtrConstant(2));
     var_to_cursor = IntPtrAdd(to_cursor, IntPtrConstant(1));
+    var_index = IntPtrAdd(index, IntPtrConstant(1));
     Branch(UintPtrLessThan(var_from_cursor.value(), limit), &loop,
            &named_captures);
   }
@@ -247,16 +301,21 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     // Allocate a new object to store the named capture properties.
     // TODO(jgruber): Could be optimized by adding the object map to the heap
     // root list.
-
     TNode<IntPtrT> num_properties = WordSar(names_length, 1);
-    TNode<Context> native_context = LoadNativeContext(context);
     TNode<Map> map = CAST(LoadContextElement(
         native_context, Context::SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP));
     TNode<NameDictionary> properties =
         AllocateNameDictionary(num_properties, kAllowLargeObjectAllocation);
-
     TNode<JSObject> group_object = AllocateJSObjectFromMap(map, properties);
     StoreObjectField(result, JSRegExpResult::kGroupsOffset, group_object);
+
+    // Allocate a new object to store indices for named capture groups.
+    TNode<NameDictionary> indices_groups_properties =
+        AllocateNameDictionary(num_properties, kAllowLargeObjectAllocation);
+    TNode<JSObject> indices_groups_object =
+        AllocateJSObjectFromMap(map, indices_groups_properties);
+    StoreObjectField(indices_result, JSRegExpIndicesResult::kGroupsOffset,
+                     indices_groups_object);
 
     TVARIABLE(IntPtrT, var_i, IntPtrZero());
 
@@ -291,6 +350,12 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
       // - Receiver has no interceptors
       Label add_dictionary_property_slow(this, Label::kDeferred);
       Add<NameDictionary>(properties, name, capture,
+                          &add_dictionary_property_slow);
+
+      // Populate indices groups dictionary.
+      TNode<HeapObject> indices_array =
+          CAST(LoadFixedArrayElement(indices_elements, SmiUntag(index)));
+      Add<NameDictionary>(indices_groups_properties, name, indices_array,
                           &add_dictionary_property_slow);
 
       var_i = i_plus_2;
