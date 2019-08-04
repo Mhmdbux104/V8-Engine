@@ -18,6 +18,7 @@
 #include "src/objects/code.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/objects/literal-objects-inl.h"
 #include "src/objects/shared-function-info-inl.h"
 #include "src/zone/zone-containers.h"
 #include "src/zone/zone.h"
@@ -41,12 +42,9 @@ namespace compiler {
   V(CallRuntime)                  \
   V(CloneObject)                  \
   V(CreateArrayFromIterable)      \
-  V(CreateArrayLiteral)           \
   V(CreateEmptyArrayLiteral)      \
   V(CreateEmptyObjectLiteral)     \
   V(CreateMappedArguments)        \
-  V(CreateObjectLiteral)          \
-  V(CreateRegExpLiteral)          \
   V(CreateRestParameter)          \
   V(CreateUnmappedArguments)      \
   V(DeletePropertySloppy)         \
@@ -163,11 +161,14 @@ namespace compiler {
   V(CallWithSpread)                   \
   V(Construct)                        \
   V(ConstructWithSpread)              \
+  V(CreateArrayLiteral)               \
   V(CreateBlockContext)               \
   V(CreateCatchContext)               \
   V(CreateClosure)                    \
   V(CreateEvalContext)                \
   V(CreateFunctionContext)            \
+  V(CreateObjectLiteral)              \
+  V(CreateRegExpLiteral)              \
   V(CreateWithContext)                \
   V(ForInNext)                        \
   V(ForInPrepare)                     \
@@ -425,7 +426,11 @@ class SerializerForBackgroundCompilation {
       MapRef const& receiver_map, NameRef const& name, AccessMode mode,
       base::Optional<JSObjectRef> receiver = base::nullopt);
 
-  void ProcessCreateContext();
+  // Creates a virtual constant from hints, also serializes the ScopeInfo
+  // given by the {iterator} at {operand_index}.
+  void ProcessCreateContext(interpreter::BytecodeArrayIterator* iterator,
+                            int operand_index);
+
   enum ContextProcessingMode {
     kIgnoreSlot,
     kSerializeSlot,
@@ -1294,27 +1299,60 @@ void SerializerForBackgroundCompilation::VisitMov(
 
 void SerializerForBackgroundCompilation::VisitCreateFunctionContext(
     BytecodeArrayIterator* iterator) {
-  ProcessCreateContext();
+  ProcessCreateContext(iterator, 0);
+}
+
+void SerializerForBackgroundCompilation::VisitCreateRegExpLiteral(
+    BytecodeArrayIterator* iterator) {
+  Handle<String> constant_pattern = Handle<String>::cast(
+      iterator->GetConstantForIndexOperand(0, broker()->isolate()));
+  StringRef description(broker(), constant_pattern);
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::VisitCreateArrayLiteral(
+    BytecodeArrayIterator* iterator) {
+  Handle<ArrayBoilerplateDescription> array_boilerplate_description =
+      Handle<ArrayBoilerplateDescription>::cast(
+          iterator->GetConstantForIndexOperand(0, broker()->isolate()));
+  ArrayBoilerplateDescriptionRef description(broker(),
+                                             array_boilerplate_description);
+  // TODO(mvstanton): Should I serialize the slot information? For the
+  // moment this is done elsewhere en-masse.
+  // int const slot_id = bytecode_iterator().GetIndexOperand(1);
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::VisitCreateObjectLiteral(
+    BytecodeArrayIterator* iterator) {
+  Handle<ObjectBoilerplateDescription> constant_properties =
+      Handle<ObjectBoilerplateDescription>::cast(
+          iterator->GetConstantForIndexOperand(0, broker()->isolate()));
+  ObjectBoilerplateDescriptionRef description(broker(), constant_properties);
+  // TODO(mvstanton): Should I serialize the slot information? For the
+  // moment this is done elsewhere en-masse.
+  // int const slot_id = bytecode_iterator().GetIndexOperand(1);
+  environment()->accumulator_hints().Clear();
 }
 
 void SerializerForBackgroundCompilation::VisitCreateBlockContext(
     BytecodeArrayIterator* iterator) {
-  ProcessCreateContext();
+  ProcessCreateContext(iterator, 0);
 }
 
 void SerializerForBackgroundCompilation::VisitCreateEvalContext(
     BytecodeArrayIterator* iterator) {
-  ProcessCreateContext();
+  ProcessCreateContext(iterator, 0);
 }
 
 void SerializerForBackgroundCompilation::VisitCreateWithContext(
     BytecodeArrayIterator* iterator) {
-  ProcessCreateContext();
+  ProcessCreateContext(iterator, 1);
 }
 
 void SerializerForBackgroundCompilation::VisitCreateCatchContext(
     BytecodeArrayIterator* iterator) {
-  ProcessCreateContext();
+  ProcessCreateContext(iterator, 1);
 }
 
 void SerializerForBackgroundCompilation::VisitForInNext(
@@ -1329,9 +1367,15 @@ void SerializerForBackgroundCompilation::VisitForInPrepare(
   ProcessFeedbackForForIn(slot);
 }
 
-void SerializerForBackgroundCompilation::ProcessCreateContext() {
+void SerializerForBackgroundCompilation::ProcessCreateContext(
+    BytecodeArrayIterator* iterator, int operand_index) {
   Hints& accumulator_hints = environment()->accumulator_hints();
   accumulator_hints.Clear();
+
+  Handle<ScopeInfo> scope_info = Handle<ScopeInfo>::cast(
+      iterator->GetConstantForIndexOperand(operand_index, broker()->isolate()));
+  ScopeInfoRef scope_info_ref(broker(), scope_info);
+
   Hints& current_context_hints = environment()->current_context_hints();
 
   // For each constant context, we must create a virtual context from
@@ -1357,17 +1401,18 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
 
   Handle<SharedFunctionInfo> shared = Handle<SharedFunctionInfo>::cast(
       iterator->GetConstantForIndexOperand(0, broker()->isolate()));
-  Handle<FeedbackCell> feedback_cell =
-      environment()->function().feedback_vector()->GetClosureFeedbackCell(
-          iterator->GetIndexOperand(1));
-  FeedbackCellRef feedback_cell_ref(broker(), feedback_cell);
-  Handle<Object> cell_value(feedback_cell->value(), broker()->isolate());
-  ObjectRef cell_value_ref(broker(), cell_value);
+  SharedFunctionInfoRef shared_ref(broker(), shared);
+  FeedbackVectorRef feedback_vector_ref(
+      broker(), environment()->function().feedback_vector());
+  feedback_vector_ref.SerializeCells();
+  FeedbackCellRef feedback_cell_ref =
+      feedback_vector_ref.get_cell(iterator->GetIndexOperand(1));
+  ObjectRef cell_value_ref = feedback_cell_ref.value();
 
-  if (cell_value->IsFeedbackVector()) {
-    FunctionBlueprint blueprint(shared,
-                                Handle<FeedbackVector>::cast(cell_value),
-                                environment()->current_context_hints());
+  if (cell_value_ref.object()->IsFeedbackVector()) {
+    FunctionBlueprint blueprint(
+        shared, Handle<FeedbackVector>::cast(cell_value_ref.object()),
+        environment()->current_context_hints());
     environment()->accumulator_hints().AddFunctionBlueprint(blueprint);
   }
 }

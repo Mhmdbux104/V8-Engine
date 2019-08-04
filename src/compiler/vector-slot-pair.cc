@@ -17,8 +17,7 @@ int VectorSlotPair::index() const {
 
 bool operator==(VectorSlotPair const& lhs, VectorSlotPair const& rhs) {
   return lhs.slot() == rhs.slot() &&
-         lhs.vector().location() == rhs.vector().location() &&
-         lhs.ic_state() == rhs.ic_state();
+         lhs.vector().location() == rhs.vector().location();
 }
 
 bool operator!=(VectorSlotPair const& lhs, VectorSlotPair const& rhs) {
@@ -27,14 +26,13 @@ bool operator!=(VectorSlotPair const& lhs, VectorSlotPair const& rhs) {
 
 std::ostream& operator<<(std::ostream& os, const VectorSlotPair& p) {
   if (p.IsValid()) {
-    return os << "VectorSlotPair(" << p.slot() << ", "
-              << InlineCacheState2String(p.ic_state()) << ")";
+    return os << "VectorSlotPair(" << p.slot() << ")";
   }
   return os << "VectorSlotPair(INVALID)";
 }
 
 size_t hash_value(VectorSlotPair const& p) {
-  return base::hash_combine(p.slot(), p.vector().location(), p.ic_state());
+  return base::hash_combine(p.slot(), p.vector().location());
 }
 
 }  // namespace internal

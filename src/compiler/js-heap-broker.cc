@@ -26,6 +26,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/objects/literal-objects-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/template-objects-inl.h"
@@ -451,6 +452,31 @@ void JSTypedArrayData::Serialize(JSHeapBroker* broker) {
     buffer_ = broker->GetOrCreateData(typed_array->buffer())->AsHeapObject();
   }
 }
+
+class ArrayBoilerplateDescriptionData : public HeapObjectData {
+ public:
+  ArrayBoilerplateDescriptionData(JSHeapBroker* broker, ObjectData** storage,
+                                  Handle<ArrayBoilerplateDescription> object)
+      : HeapObjectData(broker, storage, object),
+        length_(object->constant_elements().length()) {}
+
+  int length() const { return length_; }
+
+ private:
+  int const length_;
+};
+
+class ObjectBoilerplateDescriptionData : public HeapObjectData {
+ public:
+  ObjectBoilerplateDescriptionData(JSHeapBroker* broker, ObjectData** storage,
+                                   Handle<ObjectBoilerplateDescription> object)
+      : HeapObjectData(broker, storage, object), size_(object->size()) {}
+
+  int size() const { return size_; }
+
+ private:
+  int const size_;
+};
 
 class JSDataViewData : public JSObjectData {
  public:
@@ -1235,21 +1261,28 @@ FeedbackCellData::FeedbackCellData(JSHeapBroker* broker, ObjectData** storage,
 class FeedbackVectorData : public HeapObjectData {
  public:
   const ZoneVector<ObjectData*>& feedback() { return feedback_; }
+  const ZoneVector<ObjectData*>& feedback_cells() { return feedback_cells_; }
 
   FeedbackVectorData(JSHeapBroker* broker, ObjectData** storage,
                      Handle<FeedbackVector> object);
 
   void SerializeSlots(JSHeapBroker* broker);
 
+  void SerializeCells(JSHeapBroker* broker);
+
  private:
   bool serialized_ = false;
+  bool serialized_cells_ = false;
   ZoneVector<ObjectData*> feedback_;
+  ZoneVector<ObjectData*> feedback_cells_;
 };
 
 FeedbackVectorData::FeedbackVectorData(JSHeapBroker* broker,
                                        ObjectData** storage,
                                        Handle<FeedbackVector> object)
-    : HeapObjectData(broker, storage, object), feedback_(broker->zone()) {}
+    : HeapObjectData(broker, storage, object),
+      feedback_(broker->zone()),
+      feedback_cells_(broker->zone()) {}
 
 void FeedbackVectorData::SerializeSlots(JSHeapBroker* broker) {
   if (serialized_) return;
@@ -1276,6 +1309,24 @@ void FeedbackVectorData::SerializeSlots(JSHeapBroker* broker) {
   }
   DCHECK_EQ(vector->length(), feedback_.size());
   TRACE(broker, "Copied " << feedback_.size() << " slots");
+}
+
+void FeedbackVectorData::SerializeCells(JSHeapBroker* broker) {
+  if (serialized_cells_) return;
+  serialized_cells_ = true;
+
+  TraceScope tracer(broker, this, "FeedbackVectorData::SerializeCells");
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>::cast(object());
+  ClosureFeedbackCellArray cells = vector->closure_feedback_cell_array();
+  DCHECK(feedback_cells_.empty());
+  feedback_cells_.reserve(cells.length());
+  for (int i = 0; i < cells.length(); ++i) {
+    Object value = cells.get(i);
+    ObjectData* slot_value = broker->GetOrCreateData(value);
+    feedback_cells_.push_back(slot_value);
+  }
+  DCHECK_EQ(cells.length(), feedback_cells_.size());
+  TRACE(broker, "Copied " << feedback_cells_.size() << " cells");
 }
 
 class FixedArrayBaseData : public HeapObjectData {
@@ -2249,6 +2300,7 @@ void JSHeapBroker::SerializeShareableObjects() {
         Builtins::kCallFunction_ReceiverIsAny,
         Builtins::kCallFunction_ReceiverIsNotNullOrUndefined,
         Builtins::kCallFunction_ReceiverIsNullOrUndefined,
+        Builtins::kCompileLazy,
         Builtins::kConstructFunctionForwardVarargs,
         Builtins::kForInFilter,
         Builtins::kJSBuiltinsConstructStub,
@@ -2344,6 +2396,7 @@ void JSHeapBroker::SerializeStandardObjects() {
   GetOrCreateData(f->function_string());
   GetOrCreateData(f->heap_number_map());
   GetOrCreateData(f->length_string());
+  GetOrCreateData(f->many_closures_cell());
   GetOrCreateData(f->many_closures_cell_map());
   GetOrCreateData(f->minus_zero_value());
   GetOrCreateData(f->mutable_heap_number_map());
@@ -2658,6 +2711,16 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
   return ObjectRef(broker(), data()->AsFeedbackVector()->feedback().at(i));
 }
 
+FeedbackCellRef FeedbackVectorRef::get_cell(int index) const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference handle_dereference;
+    return FeedbackCellRef(broker(), object()->GetClosureFeedbackCell(index));
+  }
+  return FeedbackCellRef(
+      broker(), data()->AsFeedbackVector()->feedback_cells().at(index));
+}
+
 double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
   if (broker()->mode() == JSHeapBroker::kDisabled) {
     AllowHandleDereference handle_dereference;
@@ -2833,6 +2896,22 @@ base::Optional<double> StringRef::ToNumber() {
     return StringToDouble(broker()->isolate(), object(), flags);
   }
   return data()->AsString()->to_number();
+}
+
+int ArrayBoilerplateDescriptionRef::length() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    return object()->constant_elements().length();
+  }
+  return data()->AsArrayBoilerplateDescription()->length();
+}
+
+int ObjectBoilerplateDescriptionRef::size() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    return object()->size();
+  }
+  return data()->AsObjectBoilerplateDescription()->size();
 }
 
 ObjectRef FixedArrayRef::get(int i) const {
@@ -3551,6 +3630,10 @@ void FeedbackVectorRef::SerializeSlots() {
   data()->AsFeedbackVector()->SerializeSlots(broker());
 }
 
+void FeedbackVectorRef::SerializeCells() {
+  data()->AsFeedbackVector()->SerializeCells(broker());
+}
+
 bool NameRef::IsUniqueName() const {
   // Must match Name::IsUniqueName.
   return IsInternalizedString() || IsSymbol();
@@ -4037,6 +4120,12 @@ ProcessedFeedback const* JSHeapBroker::GetFeedback(
   auto it = feedback_.find(source);
   CHECK_NE(it, feedback_.end());
   return it->second;
+}
+
+bool JSHeapBroker::IsMegamorphic(FeedbackSource const& source) const {
+  auto const* feedback = GetFeedback(source);
+  // TODO(mvstanton): null is not the best signifier for this state.
+  return feedback == nullptr;
 }
 
 GlobalAccessFeedback const* JSHeapBroker::GetGlobalAccessFeedback(
