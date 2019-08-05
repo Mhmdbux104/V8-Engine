@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10753a79_e1c5cc41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-05T14:34:16Z",
+      "side": 1,
+      "message": "please don\u0027t forget to refer the bug on the issue tracker",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "84a0a7caa0413c4074b7eceee382e0c3d5232f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
