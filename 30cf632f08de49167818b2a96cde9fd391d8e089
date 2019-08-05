@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a788813_b41398d4",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-05T15:53:28Z",
+      "side": 1,
+      "message": "Can you remove this now that it\u0027s unused? Same with the external-reference.cc/.h stuff needed for it",
+      "range": {
+        "startLine": 2348,
+        "startChar": 15,
+        "endLine": 2348,
+        "endChar": 33
+      },
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6036dc66_bf5506dd",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-05T15:53:28Z",
+      "side": 1,
+      "message": "Fun fact: Did you know that \u0027canceled\u0027 with one \u0027l\u0027 is the American spelling? I am all for sneaking more British spelling into the codebase though so LGTM",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbc9a08_cefcf6b9",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-05T15:53:28Z",
+      "side": 1,
+      "message": "I was not sure what this did until I look at the definition and comment, I think CanGenerate{Bytecode,NativeCode} would be clearer, WDYT?\n\nOr even.. InterpreterEnabled and CompilerEnabled?",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

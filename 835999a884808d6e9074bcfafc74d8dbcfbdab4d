@@ -1290,6 +1290,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ae21c1_1f184a5b",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-05T15:53:28Z",
+      "side": 1,
+      "message": "I think for the --trace-regexp-tier-up flag it makes sense to print comments with context like Jakob suggests, e.g. the address of the object when it is initially compiled to bytecode, when we compile native code, mark it for tier-up etc. Possibly we should print the source string for the regexp in these too, to make it easier to see what\u0027s going on.\n\nI think it still makes sense to extend Print() for regexps so that you can get all the useful debug info you need at development-time. But printing the whole regexp is probably too much for a trace flag.",
+      "parentUuid": "fc4dbd52_3363dd44",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

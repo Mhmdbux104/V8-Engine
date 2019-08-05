@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "cdfbbbdd_69d8bc9e",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-05T15:53:28Z",
+      "side": 1,
+      "message": "I think Code is fine for now - on SharedFunctionInfo we call it GetCode()",
+      "parentUuid": "bab761a2_15fcfb46",
+      "revId": "ec4e88ea0eb2acd6b34d90c0b05f5904878fdec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c6aea56_263c0a23",
         "filename": "src/objects/js-regexp-inl.h",
         "patchSetId": 6
