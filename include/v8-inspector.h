@@ -24,6 +24,7 @@ namespace Runtime {
 namespace API {
 class RemoteObject;
 class StackTrace;
+class StackTraceId;
 }
 }
 namespace Schema {
@@ -235,6 +236,7 @@ struct V8_EXPORT V8StackTraceId {
   ~V8StackTraceId() = default;
 
   bool IsInvalid() const;
+  std::unique_ptr<protocol::Runtime::API::StackTraceId> ToProtocol();
 };
 
 class V8_EXPORT V8Inspector {
@@ -262,6 +264,8 @@ class V8_EXPORT V8Inspector {
 
   virtual V8StackTraceId storeCurrentStackTrace(
       const StringView& description) = 0;
+  virtual V8StackTraceId unwrapStackTraceId(
+      std::unique_ptr<protocol::Runtime::API::StackTraceId>) = 0;
   virtual void externalAsyncTaskStarted(const V8StackTraceId& parent) = 0;
   virtual void externalAsyncTaskFinished(const V8StackTraceId& parent) = 0;
 
