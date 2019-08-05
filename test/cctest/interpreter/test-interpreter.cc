@@ -426,7 +426,11 @@ TEST(InterpreterBinaryOpsBigInt) {
         if (tester.HasFeedbackMetadata()) {
           MaybeObject feedback = callable.vector().Get(slot);
           CHECK(feedback->IsSmi());
-          CHECK_EQ(BinaryOperationFeedback::kBigInt, feedback->ToSmi().value());
+          // For some operators, we can collect kBigInt64 feedback on 64 bit
+          // architectures.
+          const auto fb = feedback->ToSmi().value();
+          CHECK(fb == BinaryOperationFeedback::kBigInt ||
+                fb == BinaryOperationFeedback::kBigInt64);
         }
       }
     }

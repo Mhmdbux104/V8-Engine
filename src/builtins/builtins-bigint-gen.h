@@ -73,6 +73,33 @@ class BigIntBuiltinsAssembler : public CodeStubAssembler {
                       std::make_pair(MachineType::AnyTagged(), y)));
     return result;
   }
+
+  TNode<BoolT> IsBigInt64(TNode<BigInt> bigint) {
+    DCHECK(Is64());
+
+    Label is_bigint64(this), done(this);
+    TVARIABLE(BoolT, result, BoolConstant(false));
+
+    TNode<IntPtrT> length = ReadBigIntLength(bigint);
+    GotoIf(UintPtrGreaterThan(length, UintPtrConstant(1)), &done);
+    GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &is_bigint64);
+
+    // The most significant bit of {bigint} must be 0 to fit in int64.
+    const uint64_t mask = 1ULL << 63;
+    TNode<UintPtrT> lsd = LoadBigIntDigit(bigint, 0);
+    GotoIf(Word64Equal(Word64And(TNode<Word64T>::UncheckedCast(lsd),
+                                 Int64Constant(mask)),
+                       Int64Constant(0)),
+           &is_bigint64);
+    Goto(&done);
+
+    BIND(&is_bigint64);
+    result = BoolConstant(true);
+    Goto(&done);
+
+    BIND(&done);
+    return result.value();
+  }
 };
 
 }  // namespace internal

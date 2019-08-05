@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/ic/binary-op-assembler.h"
+#include "src/builtins/builtins-bigint-gen.h"
 
 #include "src/common/globals.h"
 
@@ -182,14 +183,38 @@ Node* BinaryOpAssembler::Generate_AddWithFeedback(Node* context, Node* lhs,
   BIND(&bigint);
   {
     // Both {lhs} and {rhs} are of BigInt type.
-    Label bigint_too_big(this);
-    var_result.Bind(
-        CallBuiltin(Builtins::kBigIntAddNoThrow, context, lhs, rhs));
-    // Check for sentinel that signals BigIntTooBig exception.
-    GotoIf(TaggedIsSmi(var_result.value()), &bigint_too_big);
+    Label set_bigint_feedback(this), bigint_too_big(this, Label::kDeferred);
 
-    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kBigInt));
-    Goto(&end);
+    if (Is64()) {
+      // Gather BigInt64 feedback on 64 bit architectures.
+      BigIntBuiltinsAssembler bigint_assembler(state());
+      TNode<BigInt> lhs_bigint = CAST(lhs);
+      TNode<BigInt> rhs_bigint = CAST(rhs);
+
+      Label bigint64(this), no_bigint64(this);
+      GotoIfNot(bigint_assembler.IsBigInt64(lhs_bigint), &no_bigint64);
+      GotoIfNot(bigint_assembler.IsBigInt64(rhs_bigint), &no_bigint64);
+      var_result.Bind(CallBuiltin(Builtins::kBigIntAddNoThrow, context,
+                                  lhs_bigint, rhs_bigint));
+      CSA_ASSERT(this, TaggedIsNotSmi(var_result.value()));
+      GotoIfNot(bigint_assembler.IsBigInt64(CAST(var_result.value())),
+                &set_bigint_feedback);
+      var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kBigInt64));
+      Goto(&end);
+
+      BIND(&no_bigint64);
+    }
+    {
+      var_result.Bind(
+          CallBuiltin(Builtins::kBigIntAddNoThrow, context, lhs, rhs));
+      // Check for sentinel that signals BigIntTooBig exception.
+      GotoIf(TaggedIsSmi(var_result.value()), &bigint_too_big);
+      Goto(&set_bigint_feedback);
+
+      BIND(&set_bigint_feedback);
+      var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kBigInt));
+      Goto(&end);
+    }
 
     BIND(&bigint_too_big);
     {
