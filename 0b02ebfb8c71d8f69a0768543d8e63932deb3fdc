@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "485280b0_7cfd8a3d",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-05T10:22:14Z",
+      "side": 0,
+      "message": "The type ...TaggedSigned seems to assume that we only access fast JSArrays, right? Your change makes sense but I\u0027m wondering if this was correct in the first place. For example, it seems that in JSNativeContextSpecialization::BuildElementAccess we do a\n simplified()-\u003eLoadField(\n                      AccessBuilder::ForJSArrayLength(elements_kind))\nwhere the receiver might be a dictionary-mode array.",
+      "revId": "0b02ebfb8c71d8f69a0768543d8e63932deb3fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
