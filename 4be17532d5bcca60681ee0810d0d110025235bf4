@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5c1abb05_133e005c",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-05T07:16:17Z",
+      "side": 1,
+      "message": "Can we have some comments explaining this class?\n\nAfaict the two numbers are random, but it\u0027s not obvious to me why there are two (to reduce chance of collision?). I know this was not introduced with this CL, but some explanation would be nice :)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ac13988_9f3fb0a6",
         "filename": "src/inspector/v8-stack-trace-impl.cc",
         "patchSetId": 3
@@ -46,6 +69,29 @@
       "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c802200_5fcaf1c7",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-05T07:16:17Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "range": {
+        "startLine": 122,
+        "startChar": 16,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
