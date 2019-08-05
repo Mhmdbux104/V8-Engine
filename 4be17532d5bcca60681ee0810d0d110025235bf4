@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ca3f459_d4b727ae",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-08-05T22:09:37Z",
+      "side": 1,
+      "message": "Two numbers instead of one were copied from base::UnguessableToken in Chromium, where security team thinks two ints are secure enough.\n\nAdded a class comment.",
+      "parentUuid": "5c1abb05_133e005c",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ac13988_9f3fb0a6",
         "filename": "src/inspector/v8-stack-trace-impl.cc",
         "patchSetId": 3
@@ -92,6 +116,30 @@
       "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3713d4b_28404303",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-08-05T22:09:37Z",
+      "side": 1,
+      "message": "This is declared in v8-inspector.h, to be used on the Chromium side (see https://chromium-review.googlesource.com/c/chromium/src/+/1725223).",
+      "parentUuid": "8c802200_5fcaf1c7",
+      "range": {
+        "startLine": 122,
+        "startChar": 16,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "4be17532d5bcca60681ee0810d0d110025235bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
