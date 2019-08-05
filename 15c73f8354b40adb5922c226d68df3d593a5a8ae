@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ad2563d_0333bd9d",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-08-05T11:46:15Z",
+      "side": 1,
+      "message": "Changed to a IsBigInt64 predicate.",
+      "parentUuid": "9fabe926_1676204c",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99f12eb2_cd398b7f",
         "filename": "src/builtins/builtins-bigint-gen.h",
         "patchSetId": 7
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "121a5e8e_5c22bf27",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-08-05T11:46:15Z",
+      "side": 1,
+      "message": "Changed to a check of the inputs and the result using IsBigInt64 according to how this is done for numbers.",
+      "parentUuid": "99f12eb2_cd398b7f",
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3367e46a_7078aa47",
         "filename": "src/compiler/operation-typer.cc",
         "patchSetId": 7
@@ -56,6 +98,24 @@
       "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450317dd_bac1f47a",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-08-05T11:46:15Z",
+      "side": 1,
+      "message": "I think this is not possible here, as the operator cannot be accessed.",
+      "parentUuid": "3367e46a_7078aa47",
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd9b5bc2_147ca14f",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-08-05T11:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4aaa1d3_419d9df8",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 13
+      },
+      "revId": "15c73f8354b40adb5922c226d68df3d593a5a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
