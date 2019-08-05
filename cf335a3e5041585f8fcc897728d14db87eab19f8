@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0f9e83a_88912b30",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-08-05T09:53:38Z",
+      "side": 1,
+      "message": "Please remove the local variable and return directly instead of assigning to \"result\".",
+      "revId": "cf335a3e5041585f8fcc897728d14db87eab19f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87d022d_4f3ef27b",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-08-05T09:53:38Z",
+      "side": 1,
+      "message": "Please make this a regular for loop:\nfor (elf_auxv_t *entry \u003d reinterpret_cast\u003celf_auxv_t *\u003e(head); entry-\u003ea_type !\u003d AT_NULL; ++entry) {\n  ...\n}",
+      "revId": "cf335a3e5041585f8fcc897728d14db87eab19f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d009c1_4854058e",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-08-05T09:53:38Z",
+      "side": 1,
+      "message": "Same here: Just return directly.",
+      "revId": "cf335a3e5041585f8fcc897728d14db87eab19f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fd8c156_76bbe614",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-08-05T09:53:38Z",
+      "side": 1,
+      "message": "Please also make this a regular for-loop as above.",
+      "revId": "cf335a3e5041585f8fcc897728d14db87eab19f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
