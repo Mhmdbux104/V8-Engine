@@ -415,6 +415,24 @@
     },
     {
       "key": {
+        "uuid": "eb2b7f2e_796fec8f",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T14:19:45Z",
+      "side": 1,
+      "message": "Oh I think I misread. Sorry for the noise.",
+      "parentUuid": "90cdf81a_4ac3a06e",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72d3e275_a8f643f3",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 5
@@ -564,6 +582,24 @@
       "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e465727_ef167e4c",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T14:19:45Z",
+      "side": 1,
+      "message": "This is still unclear to me; so both the returned Vector and |output| string have the same contents. I assume the std::string exists solely to manage the lifetime of the decompressed data (as sort of a std::unique_ptr)? Is that correct?\n\nI think what I\u0027m struggling to grasp is that this API combines \u0027extract\u0027 operations (\u003d give me a certain section of the snapshot blob) with \u0027decompress\u0027. I feel the API would improve by putting these two operations in separate functions.\n\nYou could also abstract between builds with / without snapshot compression with a \u0027MaybeDecompress\u0027 function. The function is called unconditionally, but does nothing in non-compressed builds. Lifetime mgmt could likewise be handled by a scope object whose implementation differs based on the build kind.\n\nI\u0027d love to get this into a shape which fits in naturally with what we currently have.",
+      "parentUuid": "eb1fa305_ac12c10b",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
