@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e36fac99_37967b49",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Thanks, this is much nicer :) One more suggestion, let\u0027s just call this \n\u0027ticks\u0027 now.",
+      "revId": "ec4e88ea0eb2acd6b34d90c0b05f5904878fdec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab761a2_15fcfb46",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "nit: \u0027Code\u0027 is perhaps less misleading than CompiledCode (this can return Code, a ByteArray, or a Smi). It\u0027s still a bad name though, maybe we can come up with something better :)",
+      "revId": "ec4e88ea0eb2acd6b34d90c0b05f5904878fdec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6aea56_263c0a23",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "nit: \u0027Bytecode\u0027 (lower-case c) seems more common in V8.",
+      "revId": "ec4e88ea0eb2acd6b34d90c0b05f5904878fdec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baaeed45_7590db4e",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "nit: To what? When? If you\u0027re planning to land this TODO please be more concrete :)",
+      "revId": "ec4e88ea0eb2acd6b34d90c0b05f5904878fdec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcdefc27_5cb7d634",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "For consistency please remove DEBUG around FLAG_trace_tier_up everywhere (if we end up keeping the flag).",
+      "revId": "ec4e88ea0eb2acd6b34d90c0b05f5904878fdec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

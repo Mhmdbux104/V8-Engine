@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "54911a14_128e441a",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Seems we lost this part of the comment :) Also please update the comment now that we no longer check the tier-up flag.",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4e8f647_4e67dfd7",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 4
@@ -71,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "5f0cf69f_758fd00a",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Just making sure: do we still have special values (e.g. denoting \u0027never tier-up\u0027)? And if so, would they be handled correctly here?",
+      "parentUuid": "152cdb59_c98c11ff",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7f8d3f8_10ec834c",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 4
@@ -100,6 +135,24 @@
       "side": 1,
       "message": "I reverted the nesting and took your advice, but because the exec_counter is a Smi, I need to untag it so that it can be used in the GotoIf. Wdyt, should we go for this approach, or SmiNotEqual?",
       "parentUuid": "e7f8d3f8_10ec834c",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c56c080_b0e747e7",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "I think we can even avoid SmiUntag (a runtime operation) by using BitcastTaggedToWord (a compile-time op). Perhaps also add a short comment to explain the optimization, e.g. \u0027Tier-up in runtime if ticks are non-zero.\u0027",
+      "parentUuid": "3de5552b_cd7a48b8",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -484,6 +537,24 @@
     },
     {
       "key": {
+        "uuid": "a8c1a621_8e59bc33",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62dca49d_12089898",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f079081_88949c16",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -513,6 +584,24 @@
       "side": 1,
       "message": "I\u0027ve added a \n\n Object JSRegExp::CompiledCode(bool is_latin1) const\n\ngetter to JSRegExp since this is used in various places in the code. Do you want me to add the specialised version as well?",
       "parentUuid": "6f079081_88949c16",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af7b28e_d9162617",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Depends what those places are. Do we know in those spots if we expect bytecode or code? If so, I would add specialized getters and remove the generic one.",
+      "parentUuid": "eb052f9e_183e6f55",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -551,6 +640,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a0fb31_bb239d50",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Ack, agreed.",
+      "parentUuid": "59da220f_b6040e6e",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -747,6 +854,24 @@
       "side": 1,
       "message": "Changed the conditions and went back to the previous structure. For the debug check - I\u0027ve left it the same way as it was, with an added explanation of what type of compiled code can be expected at this point.\n\nShould we also have debug checks for the tier-up? What kind? And should they be here or in another part of the code?",
       "parentUuid": "133a0114_3d09d124",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf686df_7fd5f963",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "\u003e Should we also have debug checks for the tier-up? What kind? And should they be here or in another part of the code?\n\nHmm afaict the only interesting remaining case is \n\n DCHECK_IMPLIES(needs_tier_up_compilation, compiled_code.IsByteArray());\n\nI think it\u0027s okay to check that here, good idea.",
+      "parentUuid": "6ad3d904_0b9daa07",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1044,6 +1169,24 @@
     },
     {
       "key": {
+        "uuid": "aebaeb75_d7c28ae1",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Yes agreed, nice simplification.",
+      "parentUuid": "e194553b_bf80029b",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "563b7855_2f3e3026",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 4
@@ -1079,6 +1222,24 @@
     },
     {
       "key": {
+        "uuid": "ecb49ef7_87492424",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "Thanks. Could you also extend the comment with why we need to force the tier-up?",
+      "parentUuid": "d6e9e174_9354016b",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70c9389d_c417a3ac",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 4
@@ -1108,6 +1269,24 @@
       "side": 1,
       "message": "Peter and I discussed this offline, I was thinking of maybe extending the Print method for the regex object to include some meaningful information about the tier-up state in a future CL. That\u0027s why I left the tracing spots in a couple of places that I found to be useful when implementing the tier-up, as a some sort of placeholder? Do you think this makes sense?",
       "parentUuid": "70c9389d_c417a3ac",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc4dbd52_3363dd44",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-05T13:16:53Z",
+      "side": 1,
+      "message": "I\u0027ll defer to whatever you guys decided on for this. Personally I would either remove these spots or replace them with real, useful messages, e.g.:\n\n i::PrintF(\"Forcing tier-up of JSRegExp object %p in SearchRegExpMultiple\\n\", regexp.ptr());",
+      "parentUuid": "02e855a2_e6e0ef1b",
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
