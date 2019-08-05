@@ -115,9 +115,34 @@ TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS(CHECK_VALUE)
 // Adapts one STRUCT_LIST_GENERATOR entry to (Name, NAME) format.
 #define STRUCT_INSTANCE_TYPE_ADAPTER(V, NAME, Name, name) V(Name, NAME)
 
-#define TQ_INSTANCE_TYPES_SINGLE(V)     \
-  TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS(V) \
-  STRUCT_LIST_GENERATOR(STRUCT_INSTANCE_TYPE_ADAPTER, V)
+// Mappings from string types to the most appropriate Torque-defined types.
+// This part contains classes that are not included in
+// INSTANCE_TYPE_CHECKERS_SINGLE_BASE but are important for debugging.
+#define TQ_STRING_TYPES(V)                                             \
+  V(SeqTwoByteString, INTERNALIZED_STRING_TYPE)                        \
+  V(SeqOneByteString, ONE_BYTE_INTERNALIZED_STRING_TYPE)               \
+  V(ExternalTwoByteString, EXTERNAL_INTERNALIZED_STRING_TYPE)          \
+  V(ExternalOneByteString, EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE) \
+  V(ExternalTwoByteString, UNCACHED_EXTERNAL_INTERNALIZED_STRING_TYPE) \
+  V(ExternalOneByteString,                                             \
+    UNCACHED_EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE)               \
+  V(SeqTwoByteString, STRING_TYPE)                                     \
+  V(SeqOneByteString, ONE_BYTE_STRING_TYPE)                            \
+  V(ConsString, CONS_STRING_TYPE)                                      \
+  V(ConsString, CONS_ONE_BYTE_STRING_TYPE)                             \
+  V(SlicedString, SLICED_STRING_TYPE)                                  \
+  V(SlicedString, SLICED_ONE_BYTE_STRING_TYPE)                         \
+  V(ExternalTwoByteString, EXTERNAL_STRING_TYPE)                       \
+  V(ExternalOneByteString, EXTERNAL_ONE_BYTE_STRING_TYPE)              \
+  V(ExternalTwoByteString, UNCACHED_EXTERNAL_STRING_TYPE)              \
+  V(ExternalOneByteString, UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE)     \
+  V(ThinString, THIN_STRING_TYPE)                                      \
+  V(ThinString, THIN_ONE_BYTE_STRING_TYPE)
+
+#define TQ_INSTANCE_TYPES_SINGLE(V)                      \
+  TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS(V)                  \
+  STRUCT_LIST_GENERATOR(STRUCT_INSTANCE_TYPE_ADAPTER, V) \
+  TQ_STRING_TYPES(V)
 
 // Likewise, these are the subset of INSTANCE_TYPE_CHECKERS_RANGE that have
 // definitions in .tq files, rearranged with more specific things first. Also
@@ -226,6 +251,7 @@ std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
 #undef TQ_INSTANCE_TYPES_SINGLE
 #undef TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS
 #undef TQ_INSTANCE_TYPES_RANGE
+#undef TQ_STRING_TYPES
 
 std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
     uintptr_t address, d::MemoryAccessor memory_accessor, const d::Roots& roots,
