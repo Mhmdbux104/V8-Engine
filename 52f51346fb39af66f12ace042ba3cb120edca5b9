@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8f1abd1_53796185",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-08-05T07:54:10Z",
+      "side": 1,
+      "message": "Nit/tip: instead of using re1, re2, etc. you could just wrap each individual test in its own block:\n\n```\n{\n  const re \u003d /foo/;\n  const s \u003d \u0027foo\u0027;\n  const m \u003d re.exec(s);\n}\n\n{\n  const re \u003d /bar/;\n  const s \u003d \u0027bar\u0027;\n  const m \u003d re.exec(s);\n}\n```",
+      "revId": "52f51346fb39af66f12ace042ba3cb120edca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
