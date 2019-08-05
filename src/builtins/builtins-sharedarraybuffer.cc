@@ -23,7 +23,7 @@ namespace internal {
 // SharedArrayBuffer.prototye.byteLength and SharedArrayBuffer.prototype.slice
 
 inline bool AtomicIsLockFree(double size) {
-  return size == 1 || size == 2 || size == 4;
+  return size == 1 || size == 2 || size == 4 || size == 8;
 }
 
 // ES #sec-atomics.islockfree

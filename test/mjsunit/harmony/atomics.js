@@ -396,10 +396,11 @@ function clearArray(sab) {
     assertEquals(false, Atomics.isLockFree(v), JSON.stringify(v));
   });
 
-  // For all platforms we support, 1, 2 and 4 bytes should be lock-free.
+  // For all platforms we support, 1, 2, 4, and 8 bytes should be lock-free.
   assertEquals(true, Atomics.isLockFree(1));
   assertEquals(true, Atomics.isLockFree(2));
   assertEquals(true, Atomics.isLockFree(4));
+  assertEquals(true, Atomics.isLockFree(8));
 
   // Sizes that aren't equal to a typedarray BYTES_PER_ELEMENT always return
   // false.
@@ -407,6 +408,10 @@ function clearArray(sab) {
   IntegerTypedArrayConstructors.forEach(function(t) {
     validSizes[t.constr.BYTES_PER_ELEMENT] = true;
   });
+
+  // TODO(should we add variations of all of these tests for BigInt64Arrays?
+  // Ensure BigInt64Array.BYTES_PER_ELEMENT is also true.
+  validSizes[BigInt64Array.BYTES_PER_ELEMENT] = true;
 
   for (var i = 0; i < 1000; ++i) {
     if (!validSizes[i]) {
