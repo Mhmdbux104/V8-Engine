@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "079fe54a_89e2b3e2",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-05T23:46:42Z",
+      "side": 1,
+      "message": "Besides this line, I think it\u0027d be good to have some basic parsing tests for this feature in this file. That\u0027ll make it easy to ensure that the feature is properly flag-guarded, and that preparser and parser behavior are identical.\n\nSee the NumericSuperator tests for an example of some recently-added parser tests.",
+      "revId": "bd575792ea0ee736d183931625b040dd624c9017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa35585_e7000bc0",
+        "filename": "test/mjsunit/optional-chaining.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-05T23:46:42Z",
+      "side": 1,
+      "message": "Please use the shortened license header you\u0027ll find in recent files:\n\n// Copyright 2019 the V8 project authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\nAlso, please move this to test/mjsunit/harmony/",
+      "revId": "bd575792ea0ee736d183931625b040dd624c9017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
