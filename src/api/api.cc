@@ -2805,6 +2805,62 @@ bool v8::TryCatch::IsVerbose() const { return is_verbose_; }
 
 void v8::TryCatch::SetCaptureMessage(bool value) { capture_message_ = value; }
 
+void v8::TryCatch::PrintException(FILE* file, Local<Context> context) {
+  v8::Isolate* isolate = reinterpret_cast<Isolate*>(isolate_);
+  v8::HandleScope handle_scope(isolate);
+  // Converts a V8 value to a C string.
+  auto ToCString = [](const v8::String::Utf8Value& value) {
+    return *value ? *value : "<string conversion failed>";
+  };
+
+  v8::String::Utf8Value exception(isolate, Exception());
+  const char* exception_string = ToCString(exception);
+  v8::Local<v8::Message> message = Message();
+  if (message.IsEmpty()) {
+    // V8 didn't provide any extra information about this error; just
+    // print the exception.
+    i::PrintF(file, "%s\n", exception_string);
+  } else if (message->GetScriptOrigin().Options().IsWasm()) {
+    // Print wasm-function[(function index)]:(offset): (message).
+    int function_index = message->GetLineNumber(context).FromJust() - 1;
+    int offset = message->GetStartColumn(context).FromJust();
+    i::PrintF(file, "wasm-function[%d]:%d: %s\n", function_index, offset,
+              exception_string);
+  } else {
+    // Print (filename):(line number): (message).
+    v8::String::Utf8Value filename(isolate,
+                                   message->GetScriptOrigin().ResourceName());
+    const char* filename_string = ToCString(filename);
+    int linenum = message->GetLineNumber(context).FromMaybe(-1);
+    i::PrintF(file, "%s:%i: %s\n", filename_string, linenum, exception_string);
+    Local<String> sourceline;
+    if (message->GetSourceLine(context).ToLocal(&sourceline)) {
+      // Print line of source code.
+      v8::String::Utf8Value sourcelinevalue(isolate, sourceline);
+      const char* sourceline_string = ToCString(sourcelinevalue);
+      i::PrintF(file, "%s\n", sourceline_string);
+      // Print wavy underline (GetUnderline is deprecated).
+      int start = message->GetStartColumn(context).FromJust();
+      for (int i = 0; i < start; i++) {
+        i::PrintF(file, " ");
+      }
+      int end = message->GetEndColumn(context).FromJust();
+      for (int i = start; i < end; i++) {
+        i::PrintF(file, "^");
+      }
+      i::PrintF(file, "\n");
+    }
+  }
+  Local<Value> stack_trace_string;
+  if (StackTrace(context).ToLocal(&stack_trace_string) &&
+      stack_trace_string->IsString()) {
+    v8::String::Utf8Value stack_trace(isolate,
+                                      Local<String>::Cast(stack_trace_string));
+    i::PrintF(file, "%s\n", ToCString(stack_trace));
+  }
+  i::PrintF(file, "\n");
+}
+
 // --- M e s s a g e ---
 
 Local<String> Message::Get() const {

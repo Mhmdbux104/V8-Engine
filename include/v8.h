@@ -9313,6 +9313,11 @@ class V8_EXPORT TryCatch {
     return handler->js_stack_comparable_address_;
   }
 
+  /**
+   * Print the exception (if it has been caught) to FILE.
+   */
+  void PrintException(FILE* out, Local<Context> context);
+
   TryCatch(const TryCatch&) = delete;
   void operator=(const TryCatch&) = delete;
 
