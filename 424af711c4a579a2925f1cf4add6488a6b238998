@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "414c64ed_bbf9e65f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "With switch-based dispatch you jump to your single branching point (jump 1) and then jump to the correct code location (jump 2). With computed gotos you jump directly to the correct code location (jump 1). Therefore you save 1 jump at every dispatch (not jumping to the single branching point).",
+      "parentUuid": "10a3c1dd_8bb76f58",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf9e7706_4d274afb",
         "filename": "src/common/globals.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-05T10:42:29Z",
       "side": 1,
       "message": "I\u0027d suggest following the V8_HAS_... pattern and perhaps moving this to v8config.h next to all the other feature detection things.\n\nInteresting that __has_extension does not seem to know about computed gotos (https://clang.llvm.org/docs/LanguageExtensions.html).\n\nDo you have a link to docs that describe using this condition to detect computed goto availability?",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ecd1ce8_4bab3140",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Moved to v8config.h and renamed as suggested.\nDidn\u0027t find anything specific in official docs. \nThe feature in general is described here: https://gcc.gnu.org/onlinedocs/gcc/Labels-as-Values.html\n\nVersion \u003e\u003d 2 is used in OCaml as well, and I couldn\u0027t find anything in gcc changelogs since when it is supported (no Changelogs prior to Version 2.95 online) and also nothing about clang version.",
+      "parentUuid": "cf9e7706_4d274afb",
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4d0f80e3_839eeb68",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "As far as I understand it, JsHasOverflowed() can be true even when InterruptRequested() is false when simulator is used?\nInterruptRequested checks if current stack pos \u003c stack_guard-\u003eclimit.\nJsHasOverflowed checks if current stack pos \u003c stack_guard-\u003ereal_climit.\nWhen USE_SIMULATOR is defined, JsHasOverflowed also checks if simulator stack pointer \u003c stack_guard-\u003ereal_jslimit (which can be true independent of climit/real_climit?).\n\nEDIT: As discussed offline I removed this for now, as it is not related to the CL. I will create a new CL for this change.",
+      "parentUuid": "c1717319_d1dc4540",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "428fb8f1_a4af167c",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2019-08-05T10:42:29Z",
       "side": 1,
       "message": "q: is all of this in an anonymous namespace already? If not please do that.\n\nAlso, I have a bit of a hard time parsing this comment, and it\u0027ll be harder for future readers with less context. Please rephrase / expand / clarify if possible. What cache? What stall?",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3dc067_8a581faf",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Yes, all of this is in an anonymous namespace. \n\nIs the comment easier to understand now?",
+      "parentUuid": "428fb8f1_a4af167c",
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "769fe54f_502cd9f4",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597aa74c_273e04fb",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5b591e4_8a0feb9f",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a89fc3_28e8fe84",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b591e4_8a0feb9f",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "3222715d_678990a1",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587aeae7_8f21c141",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ead9f8f_622a59d1",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -135,6 +261,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb94e1d9_1a1da268",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "As DECODE is now only called in ADVANCE and SET_PC_FROM_OFFSET I think it is quite safe, but changing it does no harm and so I agree/think it\u0027s a good idea.\n\nI agree it would make sense for DISPATCH, as it is used throughout the method, but we can\u0027t use it for the DISPATCH in the case when we don\u0027t have computed gotos (because of the break for the switch case). \nIn the worst case a DISPATCH is placed in the \"wrong\" position and will break the code only for some compilers. I think it is better to have wrong behavior unconditionally than correct/wrong behavior dependent on the compiler you use. Wdyt?\n\nEDIT: Discussed offline.",
+      "parentUuid": "3ead9f8f_622a59d1",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "c3a8d867_eb51d1db",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Yes and I overlooked that change by the formatter.\nAdded clang-format off.",
+      "parentUuid": "f369a073_45e9ca34",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ba56892_46a04821",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -169,6 +331,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6916ed_7093f4ac",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ba56892_46a04821",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "f6522dad_b5569c17",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a9d029c_d10ec7ec",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "324f42d1_01df72ba",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -203,6 +401,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126aecd3_fb872fd3",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "324f42d1_01df72ba",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "50d7b6aa_911da758",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Yes it is unchanged.\nI moved it because I thought it is better to define all macros related to dispatch in a single place instead of splitting it up (BC_LABEL used here) and found it a bit awkward that all the macros used in RawMatch (DISPATCH, ADVANCE, ...) are defined far away from their actual use. \nDo you want me to:\n   Move the section back to its original position and \n      a) split the definitions of BC_LABEL and the other macros\n      b) also define the other macros together with BC_LABEL\n   or leave as is now?\n\nEDIT: Discussed offline: Move just TraceInterpreter back up.",
+      "parentUuid": "12b9d786_08672d7d",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "585f7f6a_ddc723c3",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -237,6 +471,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7434983e_f67af118",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "585f7f6a_ddc723c3",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "9fc1284b_7172f3a6",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7adadd91_2a9f23a5",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61a19c28_b7417681",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -268,6 +538,24 @@
       "writtenOn": "2019-08-05T10:42:29Z",
       "side": 1,
       "message": "Suggestions for readability:\n\n- Put the dispatch table in an anonymous namespace (that way it\u0027s not in the middle of a RawMatch function). \n- Keep the while (true) loop even in the computed goto case to make the ifdefs less awkward.\n- As suggested above, use next_insn in both cases if possible.",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cddb18_ab6910dc",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "The dispatch table has to be inside RawMatch (computed gotos are only allowed within the same function that declare the labels). I pushed it to the top of the function so it\u0027s not in the middle. Better?\n\nOther points are Done.",
+      "parentUuid": "61a19c28_b7417681",
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "1ef1efce_c8d6334e",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84cc141a_288703a8",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebde6361_b2c65adf",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -308,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "5df3f50d_275bf315",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebde6361_b2c65adf",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f21b2b3a_6f1b3e5f",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -319,6 +643,24 @@
       "writtenOn": "2019-08-05T10:42:29Z",
       "side": 1,
       "message": "Oh I see, fall-through\u0027s don\u0027t work any more with computed gotos. For a future refactoring, perhaps it makes sense to move handler definitions into helper functions. Handlers with the same code (that used to have fallthroughs) could just call another helper function to avoid code duplication. The switch statement could be auto-generated. Wdyt, does that make sense?",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad1a204_4e213441",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Fall-through\u0027s do work, but [[clang::fallthrough]] (expanded from V8_FALLTHROUGH) does not. \nI thought it\u0027s more readable to just duplicate the code (also saving some cycles for the extra check against the current insn) instead of defining and using another macro here. You disagree?\n\nI think your suggestion makes sense. We just have to make sure/check that all functions get inlined.\nWould like to leave this for a follow-up if OK.",
+      "parentUuid": "f21b2b3a_6f1b3e5f",
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -342,6 +684,24 @@
     },
     {
       "key": {
+        "uuid": "3760bc3b_8bfd02c5",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56b6b01_7ed1dba1",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab8ce04_9f7b8ae7",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -356,6 +716,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c22473_1bb4a902",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab8ce04_9f7b8ae7",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -376,6 +754,24 @@
     },
     {
       "key": {
+        "uuid": "d940a864_35390bf8",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Discussed offline. \nShort summary: The DECODE() inside if/else is on purpose for performance considerations actually.\nThe jump in DISPATCH() depends on next_handler_addr which is loaded from memory in DECODE().\nSo if we don\u0027t hit the cache when accessing dispatch_table, the unconditional jump generated at the end of the if/else block is executed while waiting for the memory bus instead of before, thus saving some cycles. I hope it also makes more sense with the changed comments for ADVANCE/SET_PC_FROM_OFFSET above.",
+      "parentUuid": "a8a34228_04aba033",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7727775a_9681d8b6",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -387,6 +783,24 @@
       "writtenOn": "2019-08-05T10:42:29Z",
       "side": 1,
       "message": "Does #ifndef work?",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0baa820_038db599",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Unfortunately not.",
+      "parentUuid": "7727775a_9681d8b6",
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -407,6 +821,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b3e9a9_7c8ce3bf",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T09:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6dcb41d_d19f11aa",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
