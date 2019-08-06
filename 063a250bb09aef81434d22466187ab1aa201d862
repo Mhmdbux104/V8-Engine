@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "837e581c_29deaef7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-06T07:42:58Z",
+      "side": 1,
+      "message": "It should be 512 * MB or GB / 2",
+      "range": {
+        "startLine": 277,
+        "startChar": 25,
+        "endLine": 277,
+        "endChar": 33
+      },
+      "revId": "063a250bb09aef81434d22466187ab1aa201d862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
