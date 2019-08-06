@@ -67,6 +67,10 @@ declare_args() {
   # Use Perfetto (https://perfetto.dev) as the default TracingController. Not
   # currently implemented.
   v8_use_perfetto = false
+
+  # Use token threaded dispatch for the regular expression interpreter.
+  # Use switch-based dispatch if this is false
+  v8_enable_regexp_interpreter_threaded_dispatch = true
 }
 
 if (v8_use_external_startup_data == "") {
