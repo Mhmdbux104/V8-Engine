@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0285e97_537a924f",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-08-06T11:56:45Z",
+      "side": 0,
+      "message": "We should have removed those when we added the builder to CQ. It was running with too low prio.",
+      "range": {
+        "startLine": 486,
+        "startChar": 3,
+        "endLine": 490,
+        "endChar": 6
+      },
+      "revId": "bea2651b56f2be489c4072fca334f5faca3d702a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
