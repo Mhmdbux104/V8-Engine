@@ -319,3 +319,33 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertEquals(instance.exports.main(2), 8);
   assertEquals(instance.exports.main(10), 200);
 })();
+
+(function MultiJSReturnTest() {
+  print("MultiJSReturnTest");
+  let builder = new WasmModuleBuilder();
+
+  builder.addFunction("swap", kSig_fi_if)
+    .addBody([
+      kExprGetLocal, 1,
+      kExprGetLocal, 0])
+    .exportAs("swap");
+  builder.addFunction("addsubmul", kSig_iii_i)
+      .addBody([
+        kExprGetLocal, 0,
+        kExprGetLocal, 0,
+        kExprI32Add,
+        kExprGetLocal, 0,
+        kExprGetLocal, 0,
+        kExprI32Sub,
+        kExprGetLocal, 0,
+        kExprGetLocal, 0,
+        kExprI32Mul])
+    .exportAs("addsubmul");
+
+  let module = new WebAssembly.Module(builder.toBuffer());
+  let instance = new WebAssembly.Instance(module);
+  assertEquals(instance.exports.swap(0, 1.2), [Math.fround(1.2), 0]);
+  assertEquals(instance.exports.swap(2, 3.9), [Math.fround(3.9), 2]);
+  assertEquals(instance.exports.addsubmul(4), [8, 0, 16]);
+  assertEquals(instance.exports.addsubmul(5), [10, 0, 25]);
+})();
