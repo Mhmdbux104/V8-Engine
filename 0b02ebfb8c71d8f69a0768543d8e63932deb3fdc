@@ -16,6 +16,24 @@
       "revId": "0b02ebfb8c71d8f69a0768543d8e63932deb3fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137bd551_6c346fb1",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-06T10:44:28Z",
+      "side": 0,
+      "message": "I think you are right. Length seems to be an Object (https://cs.chromium.org/chromium/src/v8/src/objects/js-array.h?q\u003dclass+JSArray\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d27). Also, on Torque it has the type Number which suggests that it may or may not be a Smi. (https://cs.chromium.org/chromium/src/v8/src/builtins/base.tq?sq\u003dpackage:chromium\u0026q\u003dbase.tq\u0026g\u003d0\u0026l\u003d443).\n\nI think the write_barrier_kind \u003d kNoWriteBarrier are safe on the if-else since those are guaranteed to be ints. Updated the machine type to match in those two cases.",
+      "parentUuid": "485280b0_7cfd8a3d",
+      "revId": "0b02ebfb8c71d8f69a0768543d8e63932deb3fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
