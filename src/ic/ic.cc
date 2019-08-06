@@ -376,7 +376,7 @@ void IC::ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
 }
 
 MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
-  bool use_ic = (state() != NO_FEEDBACK) && FLAG_use_ic;
+  bool use_ic = FLAG_use_ic;
 
   // If the object is undefined or null it's illegal to try to get any
   // of its properties; throw a TypeError in that case.
@@ -426,6 +426,10 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
   }
 
   if (it.IsFound() || !ShouldThrowReferenceError()) {
+    if (state() == NO_FEEDBACK) {
+      use_ic = IsLoadIC() && it.GetReceiver()->IsJSApiObject();
+    }
+
     // Update inline cache and stub cache.
     if (use_ic) UpdateCaches(&it);
 
@@ -618,6 +622,8 @@ void IC::PatchCache(Handle<Name> name, const MaybeObjectHandle& handler) {
   DCHECK(IsAnyLoad() || IsAnyStore() || IsAnyHas());
   switch (state()) {
     case NO_FEEDBACK:
+      DCHECK_EQ(receiver_map()->instance_type(), JS_API_OBJECT_TYPE);
+      UpdateMegamorphicCache(receiver_map(), name, handler);
       break;
     case UNINITIALIZED:
     case PREMONOMORPHIC:

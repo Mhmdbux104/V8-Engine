@@ -1262,6 +1262,14 @@ void WriteAndFlush(FILE* file,
   fflush(file);
 }
 
+void Shell::Getter(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Local<String> val =
+      String::NewFromUtf8(args.GetIsolate(), "wat", NewStringType::kNormal)
+          .ToLocalChecked();
+  args.GetReturnValue().Set(val);
+}
+void Shell::Setter(const v8::FunctionCallbackInfo<v8::Value>& args) {}
+
 void Shell::Print(const v8::FunctionCallbackInfo<v8::Value>& args) {
   WriteAndFlush(stdout, args);
 }
@@ -1758,6 +1766,11 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
       String::NewFromUtf8(isolate, "quit", NewStringType::kNormal)
           .ToLocalChecked(),
       FunctionTemplate::New(isolate, Quit));
+  test_template->SetAccessorProperty(
+      String::NewFromUtf8(isolate, "covfefe", NewStringType::kNormal)
+          .ToLocalChecked(),
+      FunctionTemplate::New(isolate, Getter),
+      FunctionTemplate::New(isolate, Setter));
 
   global_template->Set(
       String::NewFromUtf8(isolate, "version", NewStringType::kNormal)

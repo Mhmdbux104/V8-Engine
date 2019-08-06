@@ -87,6 +87,11 @@ DEF_GETTER(HeapObject, IsClassBoilerplate, bool) {
   return IsFixedArrayExact(isolate);
 }
 
+bool Object::IsJSApiObject() const {
+  return IsHeapObject() &&
+         (HeapObject::cast(*this).map().instance_type() == JS_API_OBJECT_TYPE);
+}
+
 #define IS_TYPE_FUNCTION_DEF(type_)                                      \
   bool Object::Is##type_() const {                                       \
     return IsHeapObject() && HeapObject::cast(*this).Is##type_();        \
