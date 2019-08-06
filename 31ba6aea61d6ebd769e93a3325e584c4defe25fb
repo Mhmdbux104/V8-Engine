@@ -60,6 +60,23 @@
     },
     {
       "key": {
+        "uuid": "1aa920a8_15c2f73d",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2019-08-06T19:35:22Z",
+      "side": 1,
+      "message": "Another question: did you have to make any change on the GzipHelpers or is this copied verbatim?",
+      "revId": "31ba6aea61d6ebd769e93a3325e584c4defe25fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad350560_2e6b9633",
         "filename": "src/third_party/zlib/compression_utils.h",
         "patchSetId": 13
