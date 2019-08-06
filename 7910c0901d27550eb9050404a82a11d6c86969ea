@@ -22,6 +22,30 @@
       "revId": "7910c0901d27550eb9050404a82a11d6c86969ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6668cd27_d72b4b8d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1273562
+      },
+      "writtenOn": "2019-08-06T14:50:14Z",
+      "side": 1,
+      "message": "Done! Round up to GBs now.",
+      "parentUuid": "6feb39e8_ddc0d9da",
+      "range": {
+        "startLine": 279,
+        "startChar": 28,
+        "endLine": 279,
+        "endChar": 29
+      },
+      "revId": "7910c0901d27550eb9050404a82a11d6c86969ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
