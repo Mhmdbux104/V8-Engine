@@ -603,6 +603,24 @@
     },
     {
       "key": {
+        "uuid": "67fff6de_c13ed103",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-08-06T13:13:22Z",
+      "side": 1,
+      "message": "Yes, the std::string is needed since the Vector contains a pointer, and since GzipUncompress generates a string that the Vector points to, the string\u0027s lifetime must be managed this way.\n\nI will work on making extraction and decompression more separated",
+      "parentUuid": "1e465727_ef167e4c",
+      "revId": "043fe8898339c8403d49badb763aec0c7bc1778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49fb12c7_76394808",
         "filename": "src/third_party/zlib/compression_utils.cc",
         "patchSetId": 5
