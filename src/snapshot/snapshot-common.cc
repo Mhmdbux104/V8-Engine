@@ -371,9 +371,14 @@ bool RunExtraCode(v8::Isolate* isolate, v8::Local<v8::Context> context,
   v8::ScriptOrigin origin(resource_name);
   v8::ScriptCompiler::Source source(source_string, origin);
   v8::Local<v8::Script> script;
-  if (!v8::ScriptCompiler::Compile(context, &source).ToLocal(&script))
+  if (!v8::ScriptCompiler::Compile(context, &source).ToLocal(&script)) {
+    try_catch.PrintException(stdout, context);
     return false;
-  if (script->Run(context).IsEmpty()) return false;
+  }
+  if (script->Run(context).IsEmpty()) {
+    try_catch.PrintException(stdout, context);
+    return false;
+  }
   CHECK(!try_catch.HasCaught());
   return true;
 }
