@@ -58,7 +58,7 @@ std::ostream& operator<<(std::ostream& os, const RuntimeFunction& b) {
 std::ostream& operator<<(std::ostream& os, const Generic& g) {
   os << "generic " << g.name() << "<";
   PrintCommaSeparatedList(
-      os, g.declaration()->generic_parameters,
+      os, g.generic_parameters(),
       [](const Identifier* identifier) { return identifier->value; });
   os << ">";
 
@@ -96,17 +96,16 @@ base::Optional<TypeVector> Generic::InferSpecializationTypes(
     const TypeVector& explicit_specialization_types,
     const TypeVector& arguments) {
   TypeVector result = explicit_specialization_types;
-  size_t type_parameter_count = declaration()->generic_parameters.size();
+  size_t type_parameter_count = generic_parameters().size();
   if (explicit_specialization_types.size() > type_parameter_count) {
     return base::nullopt;
   }
   for (size_t i = explicit_specialization_types.size();
        i < type_parameter_count; ++i) {
-    const std::string type_name = declaration()->generic_parameters[i]->value;
-    size_t implicit_count =
-        declaration()->callable->signature->parameters.implicit_count;
+    const std::string type_name = generic_parameters()[i]->value;
+    size_t implicit_count = declaration()->parameters.implicit_count;
     const std::vector<TypeExpression*>& parameters =
-        declaration()->callable->signature->parameters.types;
+        declaration()->parameters.types;
     std::vector<TypeExpression*> explicit_parameters(
         parameters.begin() + implicit_count, parameters.end());
     base::Optional<const Type*> inferred =
@@ -115,6 +114,17 @@ base::Optional<TypeVector> Generic::InferSpecializationTypes(
     result.push_back(*inferred);
   }
   return result;
+}
+
+base::Optional<Statement*> Generic::CallableBody() {
+  if (auto* decl = TorqueMacroDeclaration::DynamicCast(declaration())) {
+    return decl->body;
+  } else if (auto* decl =
+                 TorqueBuiltinDeclaration::DynamicCast(declaration())) {
+    return decl->body;
+  } else {
+    return base::nullopt;
+  }
 }
 
 bool Namespace::IsDefaultNamespace() const {
