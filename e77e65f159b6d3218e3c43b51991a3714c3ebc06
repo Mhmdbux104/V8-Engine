@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36076257_2313f7d7",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115913
+      },
+      "writtenOn": "2019-08-06T11:47:12Z",
+      "side": 1,
+      "message": "Hi Yang,\n\ntl;dr: would it be possible to invoke the callback even when the execution target is microtasks?\n\n\nI realized that this callback is invoked when the execution target is NOT microtasks. However, as far as I understand, it is theoretically possible to execute a V8 microtask just after a non-V8 task.\n\nI wrote some test and confirmed the callback is not invoked when microtasks are executed. The part of the test is like this:\n\n  isolate-\u003eSetMicrotasksPolicy(v8::MicrotasksPolicy::kExplicit);\n  {\n    v8::Context::Scope context_scope(context);\n    v8::Local\u003cv8::String\u003e source_str \u003d\n        v8::String::NewFromUtf8(isolate, \"console.log(1+1);\",\n                                v8::NewStringType::kNormal)\n            .ToLocalChecked();\n    v8::ScriptCompiler::Source script_source(source_str);\n    v8::Local\u003cv8::Function\u003e v8_func \u003d\n        v8::ScriptCompiler::CompileFunctionInContext(context, \u0026script_source, 0,\n                                                     nullptr, 0, nullptr)\n            .ToLocalChecked();\n    isolate-\u003eEnqueueMicrotask(v8_func);\n    isolate-\u003eRunMicrotasks();\n  }\n\nThen, I was wondering if it would be possible to invoke the callback for microtask executions.\n\nSimply I removed this \u0027if\u0027 condition, and found there are many tests crashed:\n\n  ./out/x64.release/d8 --test test/mjsunit/mjsunit.js test/mjsunit/wasm/trap-location.js\n\n  (The stack trace had only addressed)\n\nIt looks like getting the native context causes the crash, but I have no idea how to fix this.\n\nThanks,",
+      "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
