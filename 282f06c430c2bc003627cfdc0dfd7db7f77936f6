@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3d165e72_6c2d9d50",
+        "filename": "include/v8config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T12:08:07Z",
+      "side": 1,
+      "message": "I haven\u0027t found anything about a specific version. As computed gotos are supported for \u003e15 years in gcc and clang is only like 12 years old I can just assume that once clang supported gcc features (and also set __GNUC__), computed gotos were included.",
+      "parentUuid": "12d83a54_7f76ecf5",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "351a429e_7ff6167d",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb2ff30_68647509",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T12:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351a429e_7ff6167d",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "285e28d9_054d1949",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T12:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91383af2_7d46570e",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9e55305_e5bcf2ae",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2019-08-06T10:09:00Z",
       "side": 1,
       "message": "Out of curiosity, do we need the clang-format annotation here? What happens if we remove it?",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35fbc6e_8623481b",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T12:08:07Z",
+      "side": 1,
+      "message": "Without clang-format annotation, indents will be changed. Everything will be shifted to the left (same level as switch). I thought it looks awkward.",
+      "parentUuid": "a9e55305_e5bcf2ae",
       "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
