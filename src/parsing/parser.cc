@@ -1549,6 +1549,24 @@ Block* Parser::IgnoreCompletion(Statement* statement) {
   return block;
 }
 
+Expression* Parser::BranchIfUndefined(Expression* test,
+                                      Expression* if_undefined, int pos,
+                                      bool use_strict) {
+  // temp = test
+  Variable* temp = NewTemporary(ast_value_factory()->empty_string());
+  Assignment* assign = factory()->NewAssignment(
+      Token::ASSIGN, factory()->NewVariableProxy(temp), test, pos);
+
+  // use_strict ? temp === undefined : temp == undefined;
+  Expression* is_undefined = factory()->NewCompareOperation(
+      use_strict ? Token::EQ_STRICT : Token::EQ, assign,
+      factory()->NewUndefinedLiteral(kNoSourcePosition), pos);
+
+  // is_undefined ? if_undefined : temp
+  return factory()->NewConditional(is_undefined, if_undefined,
+                                   factory()->NewVariableProxy(temp), pos);
+}
+
 Expression* Parser::RewriteReturn(Expression* return_value, int pos) {
   if (IsDerivedConstructor(function_state_->kind())) {
     // For subclass constructors we need to return this in case of undefined;
@@ -1559,26 +1577,26 @@ Expression* Parser::RewriteReturn(Expression* return_value, int pos) {
     // Is rewritten as:
     //
     //   return (temp = expr) === undefined ? this : temp;
-
-    // temp = expr
-    Variable* temp = NewTemporary(ast_value_factory()->empty_string());
-    Assignment* assign = factory()->NewAssignment(
-        Token::ASSIGN, factory()->NewVariableProxy(temp), return_value, pos);
-
-    // temp === undefined
-    Expression* is_undefined = factory()->NewCompareOperation(
-        Token::EQ_STRICT, assign,
-        factory()->NewUndefinedLiteral(kNoSourcePosition), pos);
-
-    // is_undefined ? this : temp
+    //
     // We don't need to call UseThis() since it's guaranteed to be called
     // for derived constructors after parsing the constructor in
     // ParseFunctionBody.
     return_value =
-        factory()->NewConditional(is_undefined, factory()->ThisExpression(),
-                                  factory()->NewVariableProxy(temp), pos);
+        BranchIfUndefined(return_value, factory()->ThisExpression(), pos, true);
   }
   return return_value;
+}
+
+Expression* Parser::RewriteNullish(Expression* coalesce_head,
+                                   Expression* bitwise_or, int pos) {
+  // Rewrite nullish:
+  //
+  // coalesce_head ?? bitwise_or
+  //
+  // Is rewritten as:
+  //
+  // (temp = coalesce_head) == undefined ? bitwise_or : temp;
+  return BranchIfUndefined(coalesce_head, bitwise_or, pos, false);
 }
 
 Statement* Parser::RewriteSwitchStatement(SwitchStatement* switch_statement,
