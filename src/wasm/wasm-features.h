@@ -17,37 +17,21 @@ namespace internal {
 class Isolate;
 namespace wasm {
 
-#define COMMA ,
-#define SPACE
-#define DECL_FIELD(feat, desc, val) bool feat = false;
-#define JUST_TRUE(feat, desc, val) true
-#define JUST_FALSE(feat, desc, val) false
-#define DECL_PARAM(feat, desc, val) bool p##feat
-#define DO_INIT(feat, desc, val) feat(p##feat)
-
 // Enabled or detected features.
 struct WasmFeatures {
-  FOREACH_WASM_FEATURE(DECL_FIELD, SPACE)
-
+#define DECL_FIELD(feat, desc, val) bool feat = false;
+  FOREACH_WASM_FEATURE(DECL_FIELD)
+#undef DECL_FIELD
   constexpr WasmFeatures() = default;
-
-  explicit constexpr WasmFeatures(FOREACH_WASM_FEATURE(DECL_PARAM, COMMA))
-      : FOREACH_WASM_FEATURE(DO_INIT, COMMA) {}
 };
 
-static constexpr WasmFeatures kAllWasmFeatures{
-    FOREACH_WASM_FEATURE(JUST_TRUE, COMMA)};
-
-static constexpr WasmFeatures kNoWasmFeatures{
-    FOREACH_WASM_FEATURE(JUST_FALSE, COMMA)};
-
+#define JUST_TRUE(feat, desc, val) true,
+static constexpr WasmFeatures kAllWasmFeatures{FOREACH_WASM_FEATURE(JUST_TRUE)};
 #undef JUST_TRUE
+
+#define JUST_FALSE(feat, desc, val) false,
+static constexpr WasmFeatures kNoWasmFeatures{FOREACH_WASM_FEATURE(JUST_FALSE)};
 #undef JUST_FALSE
-#undef DECL_FIELD
-#undef DECL_PARAM
-#undef DO_INIT
-#undef COMMA
-#undef SPACE
 
 static constexpr WasmFeatures kAsmjsWasmFeatures = kNoWasmFeatures;
 
