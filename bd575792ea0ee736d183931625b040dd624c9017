@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "78247140_26c5faa0",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-06T00:08:39Z",
+      "side": 1,
+      "message": "I think you\u0027ll want to thread this through to the scanner in the same way we do for, e.g., numeric separators.",
+      "revId": "bd575792ea0ee736d183931625b040dd624c9017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "079fe54a_89e2b3e2",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 8
