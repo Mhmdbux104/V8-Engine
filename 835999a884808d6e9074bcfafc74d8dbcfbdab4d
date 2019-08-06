@@ -1308,6 +1308,24 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb9581b_1dc49b80",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T05:29:59Z",
+      "side": 1,
+      "message": "\u003e I think it still makes sense to extend Print() for regexps so that you can get all the useful debug info you need at development-time. But printing the whole regexp is probably too much for a trace flag.\n\nAgreed, Print() should print all fields contained on the JSRegExp instance and possibly also the data FixedArray (not necessarily as part of this CL though).",
+      "parentUuid": "d1ae21c1_1f184a5b",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
