@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa4db407_a000017c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-06T12:02:04Z",
+      "side": 1,
+      "message": "patching",
+      "range": {
+        "startLine": 9,
+        "startChar": 61,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "4c76d74c4f8ae8a751ba73a1006bdc58147419b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734116aa_8136c898",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-06T12:02:04Z",
+      "side": 1,
+      "message": "Would it be possible to write the long name of the instruction here has well? It would make the comment much more understandable for everybody who does not understand \"ic ivau\" (Instruction Cache line Invalidate by Virtual Address to Point of Unification) in its abbreviated form.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "4c76d74c4f8ae8a751ba73a1006bdc58147419b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d68cc958_d965bbdb",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-06T12:02:04Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "4c76d74c4f8ae8a751ba73a1006bdc58147419b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
