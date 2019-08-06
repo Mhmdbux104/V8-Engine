@@ -354,7 +354,6 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
         case Token::RBRACE:
         case Token::LBRACK:
         case Token::RBRACK:
-        case Token::CONDITIONAL:
         case Token::COLON:
         case Token::SEMICOLON:
         case Token::COMMA:
@@ -505,6 +504,14 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
 
         case Token::IDENTIFIER:
           return ScanIdentifierOrKeyword();
+
+        case Token::CONDITIONAL:
+          // ?
+          Advance();
+          if (c0_ == '?') {
+            return Select(Token::NULLISH);
+          }
+          return Token::CONDITIONAL;
 
         default:
           UNREACHABLE();

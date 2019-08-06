@@ -1081,6 +1081,11 @@ class PreParser : public ParserBase<PreParser> {
   RewriteReturn(const PreParserExpression& return_value, int pos) {
     return return_value;
   }
+  V8_INLINE PreParserExpression
+  RewriteNullish(const PreParserExpression& coalesce_head,
+                 const PreParserExpression& bitwise_or, int pos) {
+    return PreParserExpression::Default();
+  }
   V8_INLINE PreParserStatement
   RewriteSwitchStatement(PreParserStatement switch_statement, Scope* scope) {
     return PreParserStatement::Default();

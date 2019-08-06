@@ -1581,6 +1581,30 @@ Expression* Parser::RewriteReturn(Expression* return_value, int pos) {
   return return_value;
 }
 
+Expression* Parser::RewriteNullish(Expression* coalesce_head,
+                                   Expression* bitwise_or, int pos) {
+  // Rewrite nullish:
+  //
+  // coalesce_head ?? bitwise_or
+  //
+  // Is rewritten as:
+  //
+  // (temp = coalesce_head) ? temp : bitwise_or
+
+  // temp = coalesce_head
+  Variable* temp = NewTemporary(ast_value_factory()->empty_string());
+  Assignment* assign = factory()->NewAssignment(
+      Token::ASSIGN, factory()->NewVariableProxy(temp), coalesce_head, pos);
+
+  // temp == null
+  Expression* is_nullish = factory()->NewCompareOperation(
+      Token::EQ, assign, factory()->NewNullLiteral(kNoSourcePosition), pos);
+
+  // is_nullish ? bitwise_or : temp
+  return factory()->NewConditional(is_nullish, bitwise_or,
+                                   factory()->NewVariableProxy(temp), pos);
+}
+
 Statement* Parser::RewriteSwitchStatement(SwitchStatement* switch_statement,
                                           Scope* scope) {
   // In order to get the CaseClauses to execute in their own lexical scope,
