@@ -115,9 +115,34 @@ TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS(CHECK_VALUE)
 // Adapts one STRUCT_LIST_GENERATOR entry to (Name, NAME) format.
 #define STRUCT_INSTANCE_TYPE_ADAPTER(V, NAME, Name, name) V(Name, NAME)
 
-#define TQ_INSTANCE_TYPES_SINGLE(V)     \
-  TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS(V) \
-  STRUCT_LIST_GENERATOR(STRUCT_INSTANCE_TYPE_ADAPTER, V)
+// Mappings from string types to the most appropriate Torque-defined types.
+// This part contains classes that are not included in
+// INSTANCE_TYPE_CHECKERS_SINGLE_BASE but are important for debugging.
+#define TQ_STRING_TYPES(V)                                             \
+  V(SeqTwoByteString, INTERNALIZED_STRING_TYPE)                        \
+  V(SeqOneByteString, ONE_BYTE_INTERNALIZED_STRING_TYPE)               \
+  V(ExternalTwoByteString, EXTERNAL_INTERNALIZED_STRING_TYPE)          \
+  V(ExternalOneByteString, EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE) \
+  V(ExternalTwoByteString, UNCACHED_EXTERNAL_INTERNALIZED_STRING_TYPE) \
+  V(ExternalOneByteString,                                             \
+    UNCACHED_EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE)               \
+  V(SeqTwoByteString, STRING_TYPE)                                     \
+  V(SeqOneByteString, ONE_BYTE_STRING_TYPE)                            \
+  V(ConsString, CONS_STRING_TYPE)                                      \
+  V(ConsString, CONS_ONE_BYTE_STRING_TYPE)                             \
+  V(SlicedString, SLICED_STRING_TYPE)                                  \
+  V(SlicedString, SLICED_ONE_BYTE_STRING_TYPE)                         \
+  V(ExternalTwoByteString, EXTERNAL_STRING_TYPE)                       \
+  V(ExternalOneByteString, EXTERNAL_ONE_BYTE_STRING_TYPE)              \
+  V(ExternalTwoByteString, UNCACHED_EXTERNAL_STRING_TYPE)              \
+  V(ExternalOneByteString, UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE)     \
+  V(ThinString, THIN_STRING_TYPE)                                      \
+  V(ThinString, THIN_ONE_BYTE_STRING_TYPE)
+
+#define TQ_INSTANCE_TYPES_SINGLE(V)                      \
+  TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS(V)                  \
+  STRUCT_LIST_GENERATOR(STRUCT_INSTANCE_TYPE_ADAPTER, V) \
+  TQ_STRING_TYPES(V)
 
 // Likewise, these are the subset of INSTANCE_TYPE_CHECKERS_RANGE that have
 // definitions in .tq files, rearranged with more specific things first. Also
@@ -139,6 +164,25 @@ std::string AppendAddressAndType(const std::string& brief, uintptr_t address,
   brief_stream << "0x" << std::hex << address << " <" << type << ">";
   return brief.empty() ? brief_stream.str()
                        : brief + " (" + brief_stream.str() + ")";
+}
+
+std::tuple<d::TypeCheckResult, std::string,
+           std::vector<std::unique_ptr<ObjectProperty>>>
+GetTypeNameAndPropsByHint(uintptr_t address, d::MemoryAccessor accessor,
+                          std::string type_hint_string) {
+#define TYPE_NAME_CASE(ClassName, ...)                       \
+  if (type_hint_string == "v8::internal::" #ClassName) {     \
+    return {d::TypeCheckResult::kUsedTypeHint, #ClassName,   \
+            Tq##ClassName(address).GetProperties(accessor)}; \
+  }
+
+  TQ_INSTANCE_TYPES_SINGLE(TYPE_NAME_CASE)
+  TQ_INSTANCE_TYPES_RANGE(TYPE_NAME_CASE)
+
+#undef TYPE_NAME_CASE
+
+  return {d::TypeCheckResult::kUnknownTypeHint, "",
+          std::vector<std::unique_ptr<ObjectProperty>>()};
 }
 
 std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
@@ -177,21 +221,8 @@ std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
   } else if (type_hint != nullptr) {
     // Try to use the provided type hint, since the real instance type is
     // unavailable.
-    std::string type_hint_string(type_hint);
-    type_check_result = d::TypeCheckResult::kUsedTypeHint;
-
-#define TYPE_NAME_CASE(ClassName, ...)                      \
-  if (type_hint_string == "v8::internal::" #ClassName) {    \
-    type_name = #ClassName;                                 \
-    props = Tq##ClassName(address).GetProperties(accessor); \
-  } else
-    TQ_INSTANCE_TYPES_SINGLE(TYPE_NAME_CASE)
-    TQ_INSTANCE_TYPES_RANGE(TYPE_NAME_CASE)
-    /*else*/ {
-      type_check_result = d::TypeCheckResult::kUnknownTypeHint;
-    }
-#undef TYPE_NAME_CASE
-
+    std::tie(type_check_result, type_name, props) =
+        GetTypeNameAndPropsByHint(address, accessor, type_hint);
   } else {
     // TODO(v8:9376): Use known maps here. If known map is just a guess (because
     // root pointers weren't provided), then create a synthetic property with
@@ -226,6 +257,7 @@ std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
 #undef TQ_INSTANCE_TYPES_SINGLE
 #undef TQ_INSTANCE_TYPES_SINGLE_NOSTRUCTS
 #undef TQ_INSTANCE_TYPES_RANGE
+#undef TQ_STRING_TYPES
 
 std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
     uintptr_t address, d::MemoryAccessor memory_accessor, const d::Roots& roots,
