@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78de0011_142d56e6",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1349110
+      },
+      "writtenOn": "2019-08-06T13:07:28Z",
+      "side": 1,
+      "message": "Since CreateSnapshotBlob is no longer a const function, (since we are modifying the snapshots), the style guide requires that parameters passed in be pointers",
+      "parentUuid": "20b024f3_fcfd0dda",
+      "revId": "31ba6aea61d6ebd769e93a3325e584c4defe25fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd4630ea_c56c707a",
         "filename": "src/snapshot/snapshot.h",
         "patchSetId": 13
