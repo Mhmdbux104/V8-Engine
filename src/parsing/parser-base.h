@@ -2792,8 +2792,8 @@ template <typename Impl>
 typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseConditionalExpression() {
   // ConditionalExpression ::
-  //   LogicalOrExpression
-  //   LogicalOrExpression '?' AssignmentExpression ':' AssignmentExpression
+  //   LogicalExpression
+  //   LogicalExpression '?' AssignmentExpression ':' AssignmentExpression
 
   int pos = peek_position();
   // We start using the binary expression parser for prec >= 4 only!
@@ -2869,10 +2869,14 @@ ParserBase<Impl>::ParseBinaryContinuation(ExpressionT x, int prec, int prec1) {
       } else if (!impl()->ShortcutNumericLiteralBinaryExpression(&x, y, op,
                                                                  pos) &&
                  !impl()->CollapseNaryExpression(&x, y, op, pos, right_range)) {
-        // We have a "normal" binary operation.
-        x = factory()->NewBinaryOperation(op, x, y, pos);
-        if (op == Token::OR || op == Token::AND) {
-          impl()->RecordBinaryOperationSourceRange(x, right_range);
+        if (op == Token::NULLISH) {
+          x = impl()->RewriteNullish(x, y, pos);
+        } else {
+          // We have a "normal" binary operation.
+          x = factory()->NewBinaryOperation(op, x, y, pos);
+          if (op == Token::OR || op == Token::AND) {
+            impl()->RecordBinaryOperationSourceRange(x, right_range);
+          }
         }
       }
     }
