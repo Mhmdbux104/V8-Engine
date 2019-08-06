@@ -274,9 +274,13 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                     VariableProxy* expr);
   bool ContainsLabel(ZonePtrList<const AstRawString>* labels,
                      const AstRawString* label);
+  Expression* BranchIfUndefined(Expression* test, Expression* if_undefined,
+                                int pos, bool use_strict);
   Expression* RewriteReturn(Expression* return_value, int pos);
   Statement* RewriteSwitchStatement(SwitchStatement* switch_statement,
                                     Scope* scope);
+  Expression* RewriteNullish(Expression* coalesce_head, Expression* bitwise_or,
+                             int pos);
   Block* RewriteCatchPattern(CatchInfo* catch_info);
   void ReportVarRedeclarationIn(const AstRawString* name, Scope* scope);
   Statement* RewriteTryStatement(Block* try_block, Block* catch_block,
