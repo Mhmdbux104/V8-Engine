@@ -295,6 +295,9 @@ class ErrorUtils : public AllStatic {
   static Object ThrowLoadFromNullOrUndefined(Isolate* isolate,
                                              Handle<Object> object,
                                              MaybeHandle<Object> key);
+
+  static void PrintException(v8::Isolate* isolate, v8::TryCatch* try_catch,
+                             v8::Local<v8::Context> context, FILE* file);
 };
 
 class MessageFormatter {
