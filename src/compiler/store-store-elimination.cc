@@ -188,12 +188,19 @@ unsigned int RepSizeOf(FieldAccess access) {
   return RepSizeOf(access.machine_type.representation());
 }
 
+bool CompressedAccess(FieldAccess access) {
+  return COMPRESS_POINTERS_BOOL &&
+         IsAnyCompressed(access.machine_type.representation());
+}
+
 bool AtMostTagged(FieldAccess access) {
-  return RepSizeOf(access) <= RepSizeOf(MachineRepresentation::kTagged);
+  return RepSizeOf(access) <= RepSizeOf(MachineRepresentation::kTagged) ||
+         CompressedAccess(access);
 }
 
 bool AtLeastTagged(FieldAccess access) {
-  return RepSizeOf(access) >= RepSizeOf(MachineRepresentation::kTagged);
+  return RepSizeOf(access) >= RepSizeOf(MachineRepresentation::kTagged) ||
+         CompressedAccess(access);
 }
 
 }  // namespace
