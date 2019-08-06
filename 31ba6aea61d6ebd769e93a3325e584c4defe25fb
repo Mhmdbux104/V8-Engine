@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "9daffb69_0158c3b7",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2019-08-06T21:51:38Z",
+      "side": 1,
+      "message": "So in theory, if we move this to a new file (e.g. compression_utils_portable.cc) it should help to avoid code duplication?",
+      "parentUuid": "91e75d89_4e74b61f",
+      "revId": "31ba6aea61d6ebd769e93a3325e584c4defe25fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad350560_2e6b9633",
         "filename": "src/third_party/zlib/compression_utils.h",
         "patchSetId": 13
