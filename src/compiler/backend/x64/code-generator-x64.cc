@@ -159,6 +159,10 @@ bool HasImmediateInput(Instruction* instr, size_t index) {
   return instr->InputAt(index)->IsImmediate();
 }
 
+bool HasRegisterInput(Instruction* instr, size_t index) {
+  return instr->InputAt(index)->IsRegister();
+}
+
 class OutOfLineLoadFloat32NaN final : public OutOfLineCode {
  public:
   OutOfLineLoadFloat32NaN(CodeGenerator* gen, XMMRegister result)
@@ -1014,6 +1018,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ movq(i.OutputRegister(), Operand(rbp, 0));
       } else {
         __ movq(i.OutputRegister(), rbp);
+      }
+      break;
+    case kArchStackPointerGreaterThan:
+      if (HasRegisterInput(instr, 0)) {
+        __ cmpq(rsp, i.InputRegister(0));
+      } else {
+        __ cmpq(rsp, i.MemoryOperand(static_cast<size_t>(0)));
       }
       break;
     case kArchTruncateDoubleToI: {
