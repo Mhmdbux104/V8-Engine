@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12d83a54_7f76ecf5",
+        "filename": "include/v8config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "nit: end with a \u0027.\u0027\n\nDo all clang versions support computed gotos or do we need to check versions as below?",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351a429e_7ff6167d",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Tbh in this case I like the clang-format annotations less than the slight discrepancy in \u0027goto* next_handler_addr\u0027 :)",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91383af2_7d46570e",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "q: could this also be inside the while loop, just above next_insn?",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e55305_e5bcf2ae",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Out of curiosity, do we need the clang-format annotation here? What happens if we remove it?",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

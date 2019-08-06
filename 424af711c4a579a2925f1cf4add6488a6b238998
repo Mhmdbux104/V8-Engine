@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8cb89650_0388cb57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "414c64ed_bbf9e65f",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf9e7706_4d274afb",
         "filename": "src/common/globals.h",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Moved to v8config.h and renamed as suggested.\nDidn\u0027t find anything specific in official docs. \nThe feature in general is described here: https://gcc.gnu.org/onlinedocs/gcc/Labels-as-Values.html\n\nVersion \u003e\u003d 2 is used in OCaml as well, and I couldn\u0027t find anything in gcc changelogs since when it is supported (no Changelogs prior to Version 2.95 online) and also nothing about clang version.",
       "parentUuid": "cf9e7706_4d274afb",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c777b422_4d50f06a",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Ack. Please include that link in v8config.h.",
+      "parentUuid": "3ecd1ce8_4bab3140",
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "2447c8f7_cb4dccba",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Ack. I misread ifndef as ifdef. But keeping this in a separate CL sgtm.",
+      "parentUuid": "4d0f80e3_839eeb68",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "428fb8f1_a4af167c",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -139,6 +193,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b0d137_ce64284f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Yup, thanks.",
+      "parentUuid": "4b3dc067_8a581faf",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -276,6 +348,24 @@
       "side": 1,
       "message": "As DECODE is now only called in ADVANCE and SET_PC_FROM_OFFSET I think it is quite safe, but changing it does no harm and so I agree/think it\u0027s a good idea.\n\nI agree it would make sense for DISPATCH, as it is used throughout the method, but we can\u0027t use it for the DISPATCH in the case when we don\u0027t have computed gotos (because of the break for the switch case). \nIn the worst case a DISPATCH is placed in the \"wrong\" position and will break the code only for some compilers. I think it is better to have wrong behavior unconditionally than correct/wrong behavior dependent on the compiler you use. Wdyt?\n\nEDIT: Discussed offline.",
       "parentUuid": "3ead9f8f_622a59d1",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2217ad5b_f561e43d",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb94e1d9_1a1da268",
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -562,6 +652,24 @@
     },
     {
       "key": {
+        "uuid": "d4ee510e_51d47e11",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "c7cddb18_ab6910dc",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84cc141a_288703a8",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -664,6 +772,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d491251c_b6e54775",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Definitely okay. While I like the idea of organizing handlers consistently as functions, let\u0027s only do this if it makes the code cleaner and clang can still generate efficient code. Low-prio.",
+      "parentUuid": "9ad1a204_4e213441",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -804,6 +930,24 @@
       "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eae1007_101d25ef",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-06T10:09:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0baa820_038db599",
+      "revId": "424af711c4a579a2925f1cf4add6488a6b238998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
