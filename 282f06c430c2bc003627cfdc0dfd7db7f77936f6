@@ -139,6 +139,24 @@
       "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661bb911_f222bcd5",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-06T12:55:34Z",
+      "side": 1,
+      "message": "removed clang-format after offline discussion",
+      "parentUuid": "a35fbc6e_8623481b",
+      "revId": "282f06c430c2bc003627cfdc0dfd7db7f77936f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
