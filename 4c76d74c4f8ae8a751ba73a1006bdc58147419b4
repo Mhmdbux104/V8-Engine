@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03144c77_394a27db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-08-06T12:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4db407_a000017c",
+      "range": {
+        "startLine": 9,
+        "startChar": 61,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "4c76d74c4f8ae8a751ba73a1006bdc58147419b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "734116aa_8136c898",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c4b7e4d7_a35c1e20",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-08-06T12:06:51Z",
+      "side": 1,
+      "message": "Sure, if that helps. Done.",
+      "parentUuid": "734116aa_8136c898",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "4c76d74c4f8ae8a751ba73a1006bdc58147419b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d68cc958_d965bbdb",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "4c76d74c4f8ae8a751ba73a1006bdc58147419b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e1ec22_6846cbf0",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-08-06T12:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68cc958_d965bbdb",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "4c76d74c4f8ae8a751ba73a1006bdc58147419b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
