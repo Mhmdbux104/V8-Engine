@@ -6,6 +6,7 @@
 #define V8_OBJECTS_SOURCE_TEXT_MODULE_H_
 
 #include "src/objects/module.h"
+#include "src/objects/promise.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -13,6 +14,7 @@
 namespace v8 {
 namespace internal {
 
+class JSGeneratorObject;
 class UnorderedModuleSet;
 
 // The runtime representation of an ECMAScript Source Text Module Record.
@@ -54,6 +56,10 @@ class SourceTextModule : public Module {
   // a JSObject afterwards.
   DECL_ACCESSORS(import_meta, Object)
 
+  // Whether or not this module is an async module. Set during instantiation
+  // and does not change afterwards.
+  DECL_BOOLEAN_ACCESSORS(async)
+
   // Get the SourceTextModuleInfo associated with the code.
   inline SourceTextModuleInfo info() const;
 
@@ -84,9 +90,49 @@ class SourceTextModule : public Module {
   friend class Factory;
   friend class Module;
 
+  // Appends a tuple of module and generator to the async parent modules
+  // ArrayList.
+  inline void AddAsyncParentModule(Isolate* isolate,
+                                   Handle<SourceTextModule> module,
+                                   Handle<JSGeneratorObject> generator);
+
+  // Returns a pair representing a single logical SourceTextModule, the
+  // ith parent in depth first traversal order of a given async child.
+  inline std::pair<Handle<SourceTextModule>, Handle<JSGeneratorObject>>
+  GetAsyncParentModule(Isolate* isolate, int index);
+
+  // Returns the number of async parent modules for a given async child.
+  inline int AsyncParentModuleCount();
+
   // TODO(neis): Don't store those in the module object?
   DECL_INT_ACCESSORS(dfs_index)
   DECL_INT_ACCESSORS(dfs_ancestor_index)
+
+  // Storage for boolean flags.
+  DECL_INT_ACCESSORS(flags)
+
+  // Bits for flags.
+  static const int kAsyncBit = 0;
+  static const int kAsyncEvaluatingBit = 1;
+
+  // async_evaluating, top_level_capability, pending_async_dependencies, and
+  // async_parent_modules are used exclusively during evaluation of async
+  // modules and the modules which depend on them.
+  //
+  // Whether or not this module is async and evaluating or currently evaluating
+  // an async child.
+  DECL_BOOLEAN_ACCESSORS(async_evaluating)
+
+  // The top level promise capability of this module. Will only be defined
+  // for cycle roots.
+  DECL_ACCESSORS(top_level_capability, HeapObject)
+
+  // The number of currently evaluating async dependencies of this module.
+  DECL_INT_ACCESSORS(pending_async_dependencies)
+
+  // The parent modules of a given async dependency, use async_parent_modules()
+  // to retrieve the ArrayList representation.
+  DECL_ACCESSORS(async_parent_modules, ArrayList)
 
   // Helpers for Instantiate and Evaluate.
 
@@ -125,13 +171,48 @@ class SourceTextModule : public Module {
                                Handle<SourceTextModule> module, Zone* zone,
                                UnorderedModuleSet* visited);
 
+  // Implementation of spec concrete method Evaluate.
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
       Isolate* isolate, Handle<SourceTextModule> module,
+      v8::Local<v8::Context> context);
+
+  // Implementation of spec abstract operation InnerModuleEvaluation.
+  // TODO(joshualitt) spec now returns an index. why not?
+  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> InnerModuleEvaluation(
+      Isolate* isolate, Handle<SourceTextModule> module,
+      v8::Local<v8::Context> context,
       ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index);
 
   static V8_WARN_UNUSED_RESULT bool MaybeTransitionComponent(
       Isolate* isolate, Handle<SourceTextModule> module,
       ZoneForwardList<Handle<SourceTextModule>>* stack, Status new_status);
+
+  // Implementation of spec GetAsyncCycleRoot.
+  static V8_WARN_UNUSED_RESULT Handle<SourceTextModule> GetAsyncCycleRoot(
+      Isolate* isolate, Handle<SourceTextModule> module);
+
+  // Implementation of spec ExecuteModule.
+  static MaybeHandle<Object> ExecuteModule(
+      Isolate* isolate, Handle<SourceTextModule> module,
+      Handle<JSGeneratorObject> generator,
+      MaybeHandle<JSPromise> capability = Handle<JSPromise>());
+
+  // Implementation of spec ExecuteAsyncModule.
+  static void ExecuteAsyncModule(Isolate* isolate,
+                                 Handle<SourceTextModule> module,
+                                 Handle<JSGeneratorObject> generator,
+                                 v8::Local<v8::Context> context);
+
+  static void CallAsyncModuleFulfilled(const FunctionCallbackInfo<Value>& info);
+  static void CallAsyncModuleRejected(const FunctionCallbackInfo<Value>& info);
+
+  static void AsyncModuleExecutionFulfilled(Isolate* isolate,
+                                            Handle<SourceTextModule> module,
+                                            Handle<JSGeneratorObject> generator,
+                                            v8::Local<v8::Context> context);
+  static void AsyncModuleExecutionRejected(Isolate* isolate,
+                                           Handle<SourceTextModule> module,
+                                           Handle<Object> exception);
 
   static void Reset(Isolate* isolate, Handle<SourceTextModule> module);
 

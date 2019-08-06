@@ -9,6 +9,7 @@
 #include "src/objects/source-text-module.h"
 #include "src/objects/synthetic-module.h"
 
+#include "src/objects/js-generator-inl.h"  // Needed for JSGeneratorObject.
 #include "src/objects/objects-inl.h"  // Needed for write barriers
 #include "src/objects/scope-info.h"
 #include "src/objects/string-inl.h"
@@ -47,6 +48,16 @@ ACCESSORS(SourceTextModule, script, Script, kScriptOffset)
 ACCESSORS(SourceTextModule, import_meta, Object, kImportMetaOffset)
 SMI_ACCESSORS(SourceTextModule, dfs_index, kDfsIndexOffset)
 SMI_ACCESSORS(SourceTextModule, dfs_ancestor_index, kDfsAncestorIndexOffset)
+
+SMI_ACCESSORS(SourceTextModule, flags, kFlagsOffset)
+BOOL_ACCESSORS(SourceTextModule, flags, async, kAsyncBit)
+BOOL_ACCESSORS(SourceTextModule, flags, async_evaluating, kAsyncEvaluatingBit)
+SMI_ACCESSORS(SourceTextModule, pending_async_dependencies,
+              kPendingAsyncDependenciesOffset)
+ACCESSORS(SourceTextModule, async_parent_modules, ArrayList,
+          kAsyncParentModulesOffset)
+ACCESSORS(SourceTextModule, top_level_capability, HeapObject,
+          kTopLevelCapabilityOffset)
 
 ACCESSORS(SyntheticModule, name, String, kNameOffset)
 ACCESSORS(SyntheticModule, export_names, FixedArray, kExportNamesOffset)
@@ -131,6 +142,33 @@ class UnorderedModuleSet
             2 /* bucket count */, ModuleHandleHash(), ModuleHandleEqual(),
             ZoneAllocator<Handle<Module>>(zone)) {}
 };
+
+void SourceTextModule::AddAsyncParentModule(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    Handle<JSGeneratorObject> generator) {
+  Handle<ArrayList> new_array_list = ArrayList::Add(
+      isolate, handle(async_parent_modules(), isolate), module, generator);
+  set_async_parent_modules(*new_array_list);
+}
+
+std::pair<Handle<SourceTextModule>, Handle<JSGeneratorObject>>
+SourceTextModule::GetAsyncParentModule(Isolate* isolate, int index) {
+  index <<= 1;
+  int module_index = index;
+  int generator_index = index + 1;
+  Handle<SourceTextModule> module(
+      SourceTextModule::cast(async_parent_modules().Get(module_index)),
+      isolate);
+  Handle<JSGeneratorObject> generator(
+      JSGeneratorObject::cast(async_parent_modules().Get(generator_index)),
+      isolate);
+  return {module, generator};
+}
+
+int SourceTextModule::AsyncParentModuleCount() {
+  DCHECK_EQ(async_parent_modules().Length() % 2, 0);
+  return async_parent_modules().Length() >> 1;
+}
 
 }  // namespace internal
 }  // namespace v8

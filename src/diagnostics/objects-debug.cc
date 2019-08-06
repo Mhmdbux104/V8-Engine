@@ -1569,10 +1569,42 @@ void Module::ModuleVerify(Isolate* isolate) {
 void SourceTextModule::SourceTextModuleVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::SourceTextModuleVerify(*this, isolate);
 
-  CHECK((status() >= kEvaluating && code().IsSourceTextModuleInfo()) ||
-        (status() == kInstantiated && code().IsJSGeneratorObject()) ||
-        (status() == kInstantiating && code().IsJSFunction()) ||
-        (code().IsSharedFunctionInfo()));
+  if (status() >= kEvaluating) {
+    CHECK(code().IsSourceTextModuleInfo());
+
+    if (i::FLAG_top_level_await) {
+      if (status() >= kEvaluated) {
+        CHECK(!pending_async_dependencies());
+        Handle<SourceTextModule> async_cycle_root =
+            GetAsyncCycleRoot(isolate, handle(*this, isolate));
+        Handle<JSPromise> capability(
+            JSPromise::cast(async_cycle_root->top_level_capability()), isolate);
+
+        // Maybe Verify properties of the async cycle root, but only if it has
+        // completed evaluation.
+        if (async_cycle_root->status() >= kEvaluated) {
+          if (async_cycle_root->status() == kEvaluated) {
+            CHECK_EQ(status(), kEvaluated);
+            CHECK_EQ(capability->status(), Promise::kFulfilled);
+            CHECK(capability->result().IsUndefined(isolate));
+          } else if (async_cycle_root->status() == kErrored) {
+            CHECK_EQ(capability->status(), Promise::kRejected);
+            CHECK(!capability->result().IsUndefined(isolate));
+            CHECK_EQ(capability->result(), async_cycle_root->GetException());
+          } else if (status() == kEvaluating) {
+            CHECK_EQ(capability->status(), Promise::kPending);
+            CHECK(capability->result().IsUndefined(isolate));
+          }
+        }
+      }
+    }
+  } else {
+    CHECK(top_level_capability().IsUndefined() && !AsyncParentModuleCount() &&
+          !pending_async_dependencies() && !async_evaluating());
+    CHECK((status() == kInstantiated && code().IsJSGeneratorObject()) ||
+          (status() == kInstantiating && code().IsJSFunction()) ||
+          (code().IsSharedFunctionInfo() && !async()));
+  }
 
   CHECK_EQ(requested_modules().length(), info().module_requests().length());
 }
