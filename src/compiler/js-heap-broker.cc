@@ -2168,7 +2168,7 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
       ais_for_loading_exec_(zone()),
       ais_for_loading_has_instance_(zone()),
       ais_for_loading_then_(zone()),
-      property_access_infos_for_load_(zone()) {
+      property_access_infos_(zone()) {
   // Note that this initialization of the refs_ pointer with the minimal
   // initial capacity is redundant in the normal use case (concurrent
   // compilation enabled, standard objects to be serialized), as the map
@@ -3859,6 +3859,8 @@ bool CanInlineElementAccess(MapRef const& map) {
   return false;
 }
 
+MegamorphicFeedback::MegamorphicFeedback() : ProcessedFeedback(kMegamorphic) {}
+
 InsufficientFeedback::InsufficientFeedback()
     : ProcessedFeedback(kInsufficient) {}
 
@@ -3881,29 +3883,30 @@ bool GlobalAccessFeedback::IsPropertyCell() const {
   return cell_or_context_.IsPropertyCell();
 }
 PropertyCellRef GlobalAccessFeedback::property_cell() const {
-  DCHECK(IsPropertyCell());
+  CHECK(IsPropertyCell());
   return cell_or_context_.AsPropertyCell();
 }
 ContextRef GlobalAccessFeedback::script_context() const {
-  DCHECK(IsScriptContextSlot());
+  CHECK(IsScriptContextSlot());
   return cell_or_context_.AsContext();
 }
 int GlobalAccessFeedback::slot_index() const {
-  CHECK(IsScriptContextSlot());
+  DCHECK(IsScriptContextSlot());
   return FeedbackNexus::SlotIndexBits::decode(index_and_immutable_);
 }
 bool GlobalAccessFeedback::immutable() const {
-  CHECK(IsScriptContextSlot());
+  DCHECK(IsScriptContextSlot());
   return FeedbackNexus::ImmutabilityBit::decode(index_and_immutable_);
 }
 
 base::Optional<ObjectRef> GlobalAccessFeedback::GetConstantHint() const {
-  if (IsScriptContextSlot()) {
-    if (immutable()) return script_context().get(slot_index());
-  } else {
+  if (IsPropertyCell()) {
     return property_cell().value();
+  } else if (immutable()) {
+    return script_context().get(slot_index());
+  } else {
+    return base::nullopt;
   }
-  return {};
 }
 
 KeyedAccessMode KeyedAccessMode::FromNexus(FeedbackNexus const& nexus) {
@@ -3999,12 +4002,10 @@ ElementAccessFeedback::MapIterator ElementAccessFeedback::all_maps(
   return MapIterator(*this, broker);
 }
 
-NamedAccessFeedback::NamedAccessFeedback(
-    NameRef const& name, ZoneVector<PropertyAccessInfo> const& access_infos)
-    : ProcessedFeedback(kNamedAccess),
-      name_(name),
-      access_infos_(access_infos) {
-  CHECK(!access_infos.empty());
+NamedAccessFeedback::NamedAccessFeedback(NameRef const& name,
+                                         ZoneVector<Handle<Map>> const& maps)
+    : ProcessedFeedback(kNamedAccess), name_(name), maps_(maps) {
+  CHECK(!maps.empty());
 }
 
 FeedbackSource::FeedbackSource(Handle<FeedbackVector> vector_,
@@ -4032,22 +4033,285 @@ bool JSHeapBroker::HasFeedback(FeedbackSource const& source) const {
   return feedback_.find(source) != feedback_.end();
 }
 
-ProcessedFeedback const* JSHeapBroker::GetFeedback(
+ProcessedFeedback const& JSHeapBroker::GetFeedback(
     FeedbackSource const& source) const {
   auto it = feedback_.find(source);
   CHECK_NE(it, feedback_.end());
-  return it->second;
+  return *it->second;
 }
 
-GlobalAccessFeedback const* JSHeapBroker::GetGlobalAccessFeedback(
+bool JSHeapBroker::FeedbackIsInsufficient(FeedbackSource const& source) const {
+  return FLAG_concurrent_inlining
+             ? GetFeedback(source).IsInsufficient()
+             : FeedbackNexus(source.vector, source.slot).IsUninitialized();
+}
+
+namespace {
+template <class MapContainer>
+MapHandles GetRelevantReceiverMaps(Isolate* isolate, MapContainer const& maps) {
+  MapHandles result;
+  for (Handle<Map> map : maps) {
+    if (Map::TryUpdate(isolate, map).ToHandle(&map) &&
+        !map->is_abandoned_prototype_map()) {
+      DCHECK(!map->is_deprecated());
+      result.push_back(map);
+    }
+  }
+  return result;
+}
+}  // namespace
+
+ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
+    FeedbackSource const& source, AccessMode mode,
+    base::Optional<NameRef> static_name) {
+  FeedbackNexus nexus(source.vector, source.slot);
+  if (nexus.IsUninitialized()) return *new (zone()) InsufficientFeedback();
+  if (nexus.IsMegamorphic()) return *new (zone()) MegamorphicFeedback();
+
+  MapHandles maps;
+  nexus.ExtractMaps(&maps);
+  maps = GetRelevantReceiverMaps(isolate(), maps);
+  if (maps.empty()) return *new (zone()) InsufficientFeedback();
+
+  base::Optional<NameRef> name =
+      static_name.has_value() ? static_name : GetNameFeedback(nexus);
+  if (name.has_value()) {
+    return *new (zone()) NamedAccessFeedback(
+        *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()));
+  } else if (nexus.GetKeyType() == ELEMENT) {
+    return ProcessFeedbackMapsForElementAccess(
+        maps, KeyedAccessMode::FromNexus(nexus));
+  } else {
+    UNREACHABLE();
+  }
+}
+
+ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
+    FeedbackSource const& source) {
+  FeedbackNexus nexus(source.vector, source.slot);
+  DCHECK(nexus.kind() == FeedbackSlotKind::kLoadGlobalInsideTypeof ||
+         nexus.kind() == FeedbackSlotKind::kLoadGlobalNotInsideTypeof ||
+         nexus.kind() == FeedbackSlotKind::kStoreGlobalSloppy ||
+         nexus.kind() == FeedbackSlotKind::kStoreGlobalStrict);
+  if (nexus.IsMegamorphic()) return *new (zone()) MegamorphicFeedback();
+  if (nexus.ic_state() != MONOMORPHIC || nexus.GetFeedback()->IsCleared()) {
+    return *new (zone()) InsufficientFeedback();
+  }
+
+  Handle<Object> feedback_value(nexus.GetFeedback()->GetHeapObjectOrSmi(),
+                                isolate());
+
+  if (feedback_value->IsSmi()) {
+    // The wanted name belongs to a script-scope variable and the feedback tells
+    // us where to find its value.
+    int number = feedback_value->Number();
+    int const script_context_index =
+        FeedbackNexus::ContextIndexBits::decode(number);
+    int const context_slot_index = FeedbackNexus::SlotIndexBits::decode(number);
+    bool const immutable = FeedbackNexus::ImmutabilityBit::decode(number);
+    Handle<Context> context = ScriptContextTable::GetContext(
+        isolate(), native_context().script_context_table().object(),
+        script_context_index);
+    {
+      ObjectRef contents(this,
+                         handle(context->get(context_slot_index), isolate()));
+      CHECK(!contents.equals(
+          ObjectRef(this, isolate()->factory()->the_hole_value())));
+    }
+    ContextRef context_ref(this, context);
+    if (immutable) {
+      context_ref.get(context_slot_index,
+                      SerializationPolicy::kSerializeIfNeeded);
+    }
+    return *new (zone())
+        GlobalAccessFeedback(context_ref, context_slot_index, immutable);
+  }
+
+  CHECK(feedback_value->IsPropertyCell());
+  // The wanted name belongs (or did belong) to a property on the global
+  // object and the feedback is the cell holding its value.
+  PropertyCellRef cell(this, Handle<PropertyCell>::cast(feedback_value));
+  cell.Serialize();
+  return *new (zone()) GlobalAccessFeedback(cell);
+}
+
+BinaryOperationHint JSHeapBroker::ReadFeedbackForBinaryOperation(
     FeedbackSource const& source) const {
-  ProcessedFeedback const* feedback = GetFeedback(source);
-  if (feedback == nullptr) return nullptr;
-  CHECK_EQ(feedback->kind(), ProcessedFeedback::kGlobalAccess);
-  return static_cast<GlobalAccessFeedback const*>(feedback);
+  return FeedbackNexus(source.vector, source.slot).GetBinaryOperationFeedback();
 }
 
-ElementAccessFeedback const* JSHeapBroker::ProcessFeedbackMapsForElementAccess(
+CompareOperationHint JSHeapBroker::ReadFeedbackForCompareOperation(
+    FeedbackSource const& source) const {
+  return FeedbackNexus(source.vector, source.slot)
+      .GetCompareOperationFeedback();
+}
+
+ForInHint JSHeapBroker::ReadFeedbackForForIn(
+    FeedbackSource const& source) const {
+  return FeedbackNexus(source.vector, source.slot).GetForInFeedback();
+}
+
+ProcessedFeedback const& JSHeapBroker::ReadFeedbackForInstanceOf(
+    FeedbackSource const& source) {
+  FeedbackNexus nexus(source.vector, source.slot);
+  if (nexus.IsUninitialized()) return *new (zone()) InsufficientFeedback();
+
+  base::Optional<JSObjectRef> optional_constructor;
+  {
+    MaybeHandle<JSObject> maybe_constructor = nexus.GetConstructorFeedback();
+    Handle<JSObject> constructor;
+    if (maybe_constructor.ToHandle(&constructor)) {
+      optional_constructor = JSObjectRef(this, constructor);
+    }
+  }
+  return *new (zone()) InstanceOfFeedback(optional_constructor);
+}
+
+ProcessedFeedback const& JSHeapBroker::ReadFeedbackForCall(
+    FeedbackSource const& source) {
+  FeedbackNexus nexus(source.vector, source.slot);
+  if (nexus.IsUninitialized()) return *new (zone()) InsufficientFeedback();
+
+  base::Optional<HeapObjectRef> target_ref;
+  {
+    MaybeObject maybe_target = nexus.GetFeedback();
+    HeapObject target_object;
+    if (maybe_target->GetHeapObject(&target_object)) {
+      target_ref = HeapObjectRef(this, handle(target_object, isolate()));
+    }
+  }
+  float frequency = nexus.ComputeCallFrequency();
+  SpeculationMode mode = nexus.GetSpeculationMode();
+  return *new (zone()) CallFeedback(target_ref, frequency, mode);
+}
+
+BinaryOperationHint JSHeapBroker::GetFeedbackForBinaryOperation(
+    FeedbackSource const& source) const {
+  if (!FLAG_concurrent_inlining) return ReadFeedbackForBinaryOperation(source);
+  ProcessedFeedback const& feedback = GetFeedback(source);
+  return feedback.IsInsufficient() ? BinaryOperationHint::kNone
+                                   : feedback.AsBinaryOperation().value();
+}
+
+CompareOperationHint JSHeapBroker::GetFeedbackForCompareOperation(
+    FeedbackSource const& source) const {
+  if (!FLAG_concurrent_inlining) return ReadFeedbackForCompareOperation(source);
+  ProcessedFeedback const& feedback = GetFeedback(source);
+  return feedback.IsInsufficient() ? CompareOperationHint::kNone
+                                   : feedback.AsCompareOperation().value();
+}
+
+ForInHint JSHeapBroker::GetFeedbackForForIn(
+    FeedbackSource const& source) const {
+  if (!FLAG_concurrent_inlining) return ReadFeedbackForForIn(source);
+  ProcessedFeedback const& feedback = GetFeedback(source);
+  return feedback.IsInsufficient() ? ForInHint::kNone
+                                   : feedback.AsForIn().value();
+}
+
+ProcessedFeedback const& JSHeapBroker::GetFeedbackForPropertyAccess(
+    FeedbackSource const& source, AccessMode mode,
+    base::Optional<NameRef> static_name) {
+  return FLAG_concurrent_inlining
+             ? GetFeedback(source)
+             : ReadFeedbackForPropertyAccess(source, mode, static_name);
+}
+
+ProcessedFeedback const& JSHeapBroker::GetFeedbackForInstanceOf(
+    FeedbackSource const& source) {
+  return FLAG_concurrent_inlining ? GetFeedback(source)
+                                  : ReadFeedbackForInstanceOf(source);
+}
+
+ProcessedFeedback const& JSHeapBroker::GetFeedbackForCall(
+    FeedbackSource const& source) {
+  return FLAG_concurrent_inlining ? GetFeedback(source)
+                                  : ReadFeedbackForCall(source);
+}
+
+ProcessedFeedback const& JSHeapBroker::GetFeedbackForGlobalAccess(
+    FeedbackSource const& source) {
+  return FLAG_concurrent_inlining ? GetFeedback(source)
+                                  : ReadFeedbackForGlobalAccess(source);
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForBinaryOperation(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  BinaryOperationHint hint = ReadFeedbackForBinaryOperation(source);
+  ProcessedFeedback const* feedback;
+  if (hint == BinaryOperationHint::kNone) {
+    feedback = new (zone()) InsufficientFeedback();
+  } else {
+    feedback = new (zone()) BinaryOperationFeedback(hint);
+  }
+  SetFeedback(source, feedback);
+  return *feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForCompareOperation(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  CompareOperationHint hint = ReadFeedbackForCompareOperation(source);
+  ProcessedFeedback const* feedback;
+  if (hint == CompareOperationHint::kNone) {
+    feedback = new (zone()) InsufficientFeedback();
+  } else {
+    feedback = new (zone()) CompareOperationFeedback(hint);
+  }
+  SetFeedback(source, feedback);
+  return *feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForForIn(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  ForInHint hint = ReadFeedbackForForIn(source);
+  ProcessedFeedback const* feedback;
+  if (hint == ForInHint::kNone) {
+    feedback = new (zone()) InsufficientFeedback();
+  } else {
+    feedback = new (zone()) ForInFeedback(hint);
+  }
+  SetFeedback(source, feedback);
+  return *feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForPropertyAccess(
+    FeedbackSource const& source, AccessMode mode,
+    base::Optional<NameRef> static_name) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  ProcessedFeedback const& feedback =
+      ReadFeedbackForPropertyAccess(source, mode, static_name);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForInstanceOf(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  ProcessedFeedback const& feedback = ReadFeedbackForInstanceOf(source);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForCall(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  ProcessedFeedback const& feedback = ReadFeedbackForCall(source);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForGlobalAccess(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  ProcessedFeedback const& feedback = ReadFeedbackForGlobalAccess(source);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
+ElementAccessFeedback const& JSHeapBroker::ProcessFeedbackMapsForElementAccess(
     MapHandles const& maps, KeyedAccessMode const& keyed_mode) {
   DCHECK(!maps.empty());
 
@@ -4094,204 +4358,7 @@ ElementAccessFeedback const* JSHeapBroker::ProcessFeedbackMapsForElementAccess(
 #endif
   CHECK(!result->receiver_maps.empty());
 
-  return result;
-}
-
-GlobalAccessFeedback const* JSHeapBroker::ProcessFeedbackForGlobalAccess(
-    FeedbackSource const& source) {
-  FeedbackNexus nexus(source.vector, source.slot);
-  DCHECK(nexus.kind() == FeedbackSlotKind::kLoadGlobalInsideTypeof ||
-         nexus.kind() == FeedbackSlotKind::kLoadGlobalNotInsideTypeof ||
-         nexus.kind() == FeedbackSlotKind::kStoreGlobalSloppy ||
-         nexus.kind() == FeedbackSlotKind::kStoreGlobalStrict);
-  if (nexus.ic_state() != MONOMORPHIC || nexus.GetFeedback()->IsCleared()) {
-    return nullptr;
-  }
-
-  Handle<Object> feedback_value(nexus.GetFeedback()->GetHeapObjectOrSmi(),
-                                isolate());
-
-  if (feedback_value->IsSmi()) {
-    // The wanted name belongs to a script-scope variable and the feedback tells
-    // us where to find its value.
-    int number = feedback_value->Number();
-    int const script_context_index =
-        FeedbackNexus::ContextIndexBits::decode(number);
-    int const context_slot_index = FeedbackNexus::SlotIndexBits::decode(number);
-    bool const immutable = FeedbackNexus::ImmutabilityBit::decode(number);
-    Handle<Context> context = ScriptContextTable::GetContext(
-        isolate(), native_context().script_context_table().object(),
-        script_context_index);
-    {
-      ObjectRef contents(this,
-                         handle(context->get(context_slot_index), isolate()));
-      CHECK(!contents.equals(
-          ObjectRef(this, isolate()->factory()->the_hole_value())));
-    }
-    ContextRef context_ref(this, context);
-    if (immutable) {
-      context_ref.get(context_slot_index,
-                      SerializationPolicy::kSerializeIfNeeded);
-    }
-    return new (zone())
-        GlobalAccessFeedback(context_ref, context_slot_index, immutable);
-  }
-
-  CHECK(feedback_value->IsPropertyCell());
-  // The wanted name belongs (or did belong) to a property on the global
-  // object and the feedback is the cell holding its value.
-  PropertyCellRef cell(this, Handle<PropertyCell>::cast(feedback_value));
-  cell.Serialize();
-  return new (zone()) GlobalAccessFeedback(cell);
-}
-
-bool JSHeapBroker::FeedbackIsInsufficient(FeedbackSource const& source) const {
-  if (FLAG_concurrent_inlining) {
-    ProcessedFeedback const* feedback = GetFeedback(source);
-    // TODO(mvstanton): handling nullptr is a workaround until
-    // we find a way to express megamorphic feedback.
-    return feedback != nullptr && feedback->IsInsufficient();
-  }
-  return FeedbackNexus(source.vector, source.slot).IsUninitialized();
-}
-
-BinaryOperationHint JSHeapBroker::ReadBinaryOperationFeedback(
-    FeedbackSource const& source) const {
-  return FeedbackNexus(source.vector, source.slot).GetBinaryOperationFeedback();
-}
-
-CompareOperationHint JSHeapBroker::ReadCompareOperationFeedback(
-    FeedbackSource const& source) const {
-  return FeedbackNexus(source.vector, source.slot)
-      .GetCompareOperationFeedback();
-}
-
-ForInHint JSHeapBroker::ReadForInFeedback(FeedbackSource const& source) const {
-  return FeedbackNexus(source.vector, source.slot).GetForInFeedback();
-}
-
-ProcessedFeedback const* JSHeapBroker::ReadInstanceOfFeedback(
-    FeedbackSource const& source) {
-  FeedbackNexus nexus(source.vector, source.slot);
-  if (nexus.IsUninitialized()) return new (zone()) InsufficientFeedback();
-
-  base::Optional<JSObjectRef> optional_constructor;
-  {
-    MaybeHandle<JSObject> maybe_constructor = nexus.GetConstructorFeedback();
-    Handle<JSObject> constructor;
-    if (maybe_constructor.ToHandle(&constructor)) {
-      optional_constructor = JSObjectRef(this, constructor);
-    }
-  }
-  return new (zone()) InstanceOfFeedback(optional_constructor);
-}
-
-ProcessedFeedback const* JSHeapBroker::ReadCallFeedback(
-    FeedbackSource const& source) {
-  FeedbackNexus nexus(source.vector, source.slot);
-  if (nexus.IsUninitialized()) return new (zone()) InsufficientFeedback();
-
-  base::Optional<HeapObjectRef> target_ref;
-  {
-    MaybeObject maybe_target = nexus.GetFeedback();
-    HeapObject target_object;
-    if (maybe_target->GetHeapObject(&target_object)) {
-      target_ref = HeapObjectRef(this, handle(target_object, isolate()));
-    }
-  }
-  float frequency = nexus.ComputeCallFrequency();
-  SpeculationMode mode = nexus.GetSpeculationMode();
-  return new (zone()) CallFeedback(target_ref, frequency, mode);
-}
-
-BinaryOperationHint JSHeapBroker::GetFeedbackForBinaryOperation(
-    FeedbackSource const& source) const {
-  if (!FLAG_concurrent_inlining) return ReadBinaryOperationFeedback(source);
-  ProcessedFeedback const* feedback = GetFeedback(source);
-  return feedback->IsInsufficient() ? BinaryOperationHint::kNone
-                                    : feedback->AsBinaryOperation()->value();
-}
-
-CompareOperationHint JSHeapBroker::GetFeedbackForCompareOperation(
-    FeedbackSource const& source) const {
-  if (!FLAG_concurrent_inlining) return ReadCompareOperationFeedback(source);
-  ProcessedFeedback const* feedback = GetFeedback(source);
-  return feedback->IsInsufficient() ? CompareOperationHint::kNone
-                                    : feedback->AsCompareOperation()->value();
-}
-
-ForInHint JSHeapBroker::GetFeedbackForForIn(
-    FeedbackSource const& source) const {
-  if (!FLAG_concurrent_inlining) return ReadForInFeedback(source);
-  ProcessedFeedback const* feedback = GetFeedback(source);
-  return feedback->IsInsufficient() ? ForInHint::kNone
-                                    : feedback->AsForIn()->value();
-}
-
-ProcessedFeedback const* JSHeapBroker::GetFeedbackForInstanceOf(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining ? GetFeedback(source)
-                                  : ReadInstanceOfFeedback(source);
-}
-
-ProcessedFeedback const* JSHeapBroker::GetFeedbackForCall(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining ? GetFeedback(source)
-                                  : ReadCallFeedback(source);
-}
-
-void JSHeapBroker::ProcessFeedbackForBinaryOperation(
-    FeedbackSource const& source) {
-  if (HasFeedback(source)) return;
-  BinaryOperationHint hint = ReadBinaryOperationFeedback(source);
-  ProcessedFeedback const* feedback;
-  if (hint == BinaryOperationHint::kNone) {
-    feedback = new (zone()) InsufficientFeedback();
-  } else {
-    feedback = new (zone()) BinaryOperationFeedback(hint);
-  }
-  SetFeedback(source, feedback);
-}
-
-void JSHeapBroker::ProcessFeedbackForCompareOperation(
-    FeedbackSource const& source) {
-  if (HasFeedback(source)) return;
-  CompareOperationHint hint = ReadCompareOperationFeedback(source);
-  ProcessedFeedback const* feedback;
-  if (hint == CompareOperationHint::kNone) {
-    feedback = new (zone()) InsufficientFeedback();
-  } else {
-    feedback = new (zone()) CompareOperationFeedback(hint);
-  }
-  SetFeedback(source, feedback);
-}
-
-void JSHeapBroker::ProcessFeedbackForForIn(FeedbackSource const& source) {
-  if (HasFeedback(source)) return;
-  ForInHint hint = ReadForInFeedback(source);
-  ProcessedFeedback const* feedback;
-  if (hint == ForInHint::kNone) {
-    feedback = new (zone()) InsufficientFeedback();
-  } else {
-    feedback = new (zone()) ForInFeedback(hint);
-  }
-  SetFeedback(source, feedback);
-}
-
-ProcessedFeedback const* JSHeapBroker::ProcessFeedbackForInstanceOf(
-    FeedbackSource const& source) {
-  if (HasFeedback(source)) return GetFeedback(source);
-  ProcessedFeedback const* feedback = ReadInstanceOfFeedback(source);
-  SetFeedback(source, feedback);
-  return feedback;
-}
-
-ProcessedFeedback const* JSHeapBroker::ProcessFeedbackForCall(
-    FeedbackSource const& source) {
-  if (HasFeedback(source)) return GetFeedback(source);
-  ProcessedFeedback const* feedback = ReadCallFeedback(source);
-  SetFeedback(source, feedback);
-  return feedback;
+  return *result;
 }
 
 std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
@@ -4371,53 +4438,65 @@ PropertyAccessInfo const& JSHeapBroker::CreateAccessInfoForLoadingExec(
   return ais_for_loading_exec_.insert({map, access_info}).first->second;
 }
 
-void JSHeapBroker::StorePropertyAccessInfoForLoad(
-    MapRef map, NameRef name, PropertyAccessInfo const& access_info) {
-  MapNameRefPair pair({map, name});
-  auto it = property_access_infos_for_load_.find(pair);
-  if (it != property_access_infos_for_load_.end()) {
-    return;
+PropertyAccessInfo JSHeapBroker::GetPropertyAccessInfo(
+    MapRef map, NameRef name, AccessMode access_mode,
+    CompilationDependencies* dependencies, SerializationPolicy policy) {
+  PropertyAccessTarget target({map, name, access_mode});
+  auto it = property_access_infos_.find(target);
+  if (it != property_access_infos_.end()) return it->second;
+
+  CHECK_EQ(policy, SerializationPolicy::kSerializeIfNeeded);
+  AccessInfoFactory factory(this, dependencies, zone());
+  PropertyAccessInfo access_info = factory.ComputePropertyAccessInfo(
+      map.object(), name.object(), access_mode);
+  if (FLAG_concurrent_inlining) {
+    CHECK(SerializingAllowed());
+    TRACE(this, "Storing PropertyAccessInfo for "
+                    << access_mode << " of property " << name << " on map "
+                    << map);
+    property_access_infos_.insert({target, access_info});
   }
-
-  auto inserted_ai =
-      property_access_infos_for_load_.insert(std::make_pair(pair, access_info));
-  DCHECK(inserted_ai.second);
-  USE(inserted_ai);
+  return access_info;
 }
 
-ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {
-  CHECK_EQ(kElementAccess, kind());
-  return static_cast<ElementAccessFeedback const*>(this);
-}
-
-NamedAccessFeedback const* ProcessedFeedback::AsNamedAccess() const {
-  CHECK_EQ(kNamedAccess, kind());
-  return static_cast<NamedAccessFeedback const*>(this);
-}
-
-CallFeedback const* ProcessedFeedback::AsCall() const {
-  CHECK_EQ(kCall, kind());
-  return static_cast<CallFeedback const*>(this);
-}
-
-InstanceOfFeedback const* ProcessedFeedback::AsInstanceOf() const {
-  CHECK_EQ(kInstanceOf, kind());
-  return static_cast<InstanceOfFeedback const*>(this);
-}
-
-BinaryOperationFeedback const* ProcessedFeedback::AsBinaryOperation() const {
+BinaryOperationFeedback const& ProcessedFeedback::AsBinaryOperation() const {
   CHECK_EQ(kBinaryOperation, kind());
-  return static_cast<BinaryOperationFeedback const*>(this);
+  return *static_cast<BinaryOperationFeedback const*>(this);
 }
 
-CompareOperationFeedback const* ProcessedFeedback::AsCompareOperation() const {
+CallFeedback const& ProcessedFeedback::AsCall() const {
+  CHECK_EQ(kCall, kind());
+  return *static_cast<CallFeedback const*>(this);
+}
+
+CompareOperationFeedback const& ProcessedFeedback::AsCompareOperation() const {
   CHECK_EQ(kCompareOperation, kind());
-  return static_cast<CompareOperationFeedback const*>(this);
+  return *static_cast<CompareOperationFeedback const*>(this);
 }
 
-ForInFeedback const* ProcessedFeedback::AsForIn() const {
+ElementAccessFeedback const& ProcessedFeedback::AsElementAccess() const {
+  CHECK_EQ(kElementAccess, kind());
+  return *static_cast<ElementAccessFeedback const*>(this);
+}
+
+ForInFeedback const& ProcessedFeedback::AsForIn() const {
   CHECK_EQ(kForIn, kind());
-  return static_cast<ForInFeedback const*>(this);
+  return *static_cast<ForInFeedback const*>(this);
+}
+
+GlobalAccessFeedback const& ProcessedFeedback::AsGlobalAccess() const {
+  CHECK_EQ(kGlobalAccess, kind());
+  return *static_cast<GlobalAccessFeedback const*>(this);
+}
+
+InstanceOfFeedback const& ProcessedFeedback::AsInstanceOf() const {
+  CHECK_EQ(kInstanceOf, kind());
+  return *static_cast<InstanceOfFeedback const*>(this);
+}
+
+NamedAccessFeedback const& ProcessedFeedback::AsNamedAccess() const {
+  CHECK_EQ(kNamedAccess, kind());
+  return *static_cast<NamedAccessFeedback const*>(this);
 }
 
 BytecodeAnalysis const& JSHeapBroker::GetBytecodeAnalysis(

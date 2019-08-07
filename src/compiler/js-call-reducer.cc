@@ -3437,14 +3437,14 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   }
 
   if (!p.feedback().IsValid()) return NoChange();
-  ProcessedFeedback const* feedback =
+  ProcessedFeedback const& feedback =
       broker()->GetFeedbackForCall(FeedbackSource(p.feedback()));
-  if (feedback->IsInsufficient()) {
+  if (feedback.IsInsufficient()) {
     return ReduceSoftDeoptimize(
         node, DeoptimizeReason::kInsufficientTypeFeedbackForCall);
   }
 
-  base::Optional<HeapObjectRef> feedback_target = feedback->AsCall()->target();
+  base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
   if (feedback_target.has_value() && ShouldUseCallICFeedback(target) &&
       feedback_target->map().is_callable()) {
     Node* target_function = jsgraph()->Constant(*feedback_target);
@@ -3866,15 +3866,14 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
   Node* control = NodeProperties::GetControlInput(node);
 
   if (p.feedback().IsValid()) {
-    ProcessedFeedback const* feedback =
+    ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(FeedbackSource(p.feedback()));
-    if (feedback->IsInsufficient()) {
+    if (feedback.IsInsufficient()) {
       return ReduceSoftDeoptimize(
           node, DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
     }
 
-    base::Optional<HeapObjectRef> feedback_target =
-        feedback->AsCall()->target();
+    base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
     if (feedback_target.has_value() && feedback_target->IsAllocationSite()) {
       // The feedback is an AllocationSite, which means we have called the
       // Array function and collected transition (and pretenuring) feedback

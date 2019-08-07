@@ -2674,10 +2674,9 @@ CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
   if (invocation_frequency_.IsUnknown()) return CallFrequency();
   FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
   FeedbackSource source(feedback_vector(), slot);
-  ProcessedFeedback const* feedback = broker()->GetFeedbackForCall(source);
-  CHECK_NOT_NULL(feedback);
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForCall(source);
   float feedback_frequency =
-      feedback->IsInsufficient() ? 0.0f : feedback->AsCall()->frequency();
+      feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
   if (feedback_frequency == 0.0f) {  // Prevent multiplying zero and infinity.
     return CallFrequency(0.0f);
   } else {
@@ -2688,10 +2687,9 @@ CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
 SpeculationMode BytecodeGraphBuilder::GetSpeculationMode(int slot_id) const {
   FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
   FeedbackSource source(feedback_vector(), slot);
-  ProcessedFeedback const* feedback = broker()->GetFeedbackForCall(source);
-  CHECK_NOT_NULL(feedback);
-  return feedback->IsInsufficient() ? SpeculationMode::kDisallowSpeculation
-                                    : feedback->AsCall()->speculation_mode();
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForCall(source);
+  return feedback.IsInsufficient() ? SpeculationMode::kDisallowSpeculation
+                                   : feedback.AsCall().speculation_mode();
 }
 
 void BytecodeGraphBuilder::VisitBitwiseNot() {

@@ -16,6 +16,7 @@ class CallFeedback;
 class CompareOperationFeedback;
 class ElementAccessFeedback;
 class ForInFeedback;
+class GlobalAccessFeedback;
 class InstanceOfFeedback;
 class NamedAccessFeedback;
 
@@ -31,18 +32,21 @@ class ProcessedFeedback : public ZoneObject {
     kGlobalAccess,
     kInstanceOf,
     kNamedAccess,
+    kMegamorphic,
   };
   Kind kind() const { return kind_; }
 
   bool IsInsufficient() const { return kind() == kInsufficient; }
+  bool IsMegamorphic() const { return kind() == kMegamorphic; }
 
-  BinaryOperationFeedback const* AsBinaryOperation() const;
-  CallFeedback const* AsCall() const;
-  CompareOperationFeedback const* AsCompareOperation() const;
-  ElementAccessFeedback const* AsElementAccess() const;
-  ForInFeedback const* AsForIn() const;
-  InstanceOfFeedback const* AsInstanceOf() const;
-  NamedAccessFeedback const* AsNamedAccess() const;
+  BinaryOperationFeedback const& AsBinaryOperation() const;
+  CallFeedback const& AsCall() const;
+  CompareOperationFeedback const& AsCompareOperation() const;
+  ElementAccessFeedback const& AsElementAccess() const;
+  ForInFeedback const& AsForIn() const;
+  GlobalAccessFeedback const& AsGlobalAccess() const;
+  InstanceOfFeedback const& AsInstanceOf() const;
+  NamedAccessFeedback const& AsNamedAccess() const;
 
  protected:
   explicit ProcessedFeedback(Kind kind) : kind_(kind) {}
@@ -54,6 +58,11 @@ class ProcessedFeedback : public ZoneObject {
 class InsufficientFeedback final : public ProcessedFeedback {
  public:
   InsufficientFeedback();
+};
+
+class MegamorphicFeedback final : public ProcessedFeedback {
+ public:
+  MegamorphicFeedback();
 };
 
 class GlobalAccessFeedback : public ProcessedFeedback {
@@ -134,17 +143,14 @@ class ElementAccessFeedback : public ProcessedFeedback {
 
 class NamedAccessFeedback : public ProcessedFeedback {
  public:
-  NamedAccessFeedback(NameRef const& name,
-                      ZoneVector<PropertyAccessInfo> const& access_infos);
+  NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps);
 
   NameRef const& name() const { return name_; }
-  ZoneVector<PropertyAccessInfo> const& access_infos() const {
-    return access_infos_;
-  }
+  ZoneVector<Handle<Map>> const& maps() const { return maps_; }
 
  private:
   NameRef const name_;
-  ZoneVector<PropertyAccessInfo> const access_infos_;
+  ZoneVector<Handle<Map>> const maps_;
 };
 
 class CallFeedback : public ProcessedFeedback {

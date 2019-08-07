@@ -352,7 +352,7 @@ class SerializerForBackgroundCompilation {
       const HintsVector& arguments,
       SerializerForBackgroundCompilationFlags flags);
 
-  bool BailoutOnUninitialized(FeedbackSlot slot);
+  bool BailoutOnUninitialized(ProcessedFeedback const& feedback);
 
   void TraverseBytecode();
 
@@ -387,11 +387,15 @@ class SerializerForBackgroundCompilation {
   void ProcessJump(interpreter::BytecodeArrayIterator* iterator);
 
   void ProcessKeyedPropertyAccess(Hints const& receiver, Hints const& key,
-                                  FeedbackSlot slot, AccessMode mode);
-  void ProcessNamedPropertyAccess(interpreter::BytecodeArrayIterator* iterator,
-                                  AccessMode mode);
-  void ProcessNamedPropertyAccess(Hints const& receiver, NameRef const& name,
-                                  FeedbackSlot slot, AccessMode mode);
+                                  FeedbackSlot slot, AccessMode access_mode);
+  void ProcessNamedPropertyAccess(Hints receiver, NameRef const& name,
+                                  FeedbackSlot slot, AccessMode access_mode);
+  void ProcessNamedAccess(Hints receiver, NamedAccessFeedback const& feedback,
+                          AccessMode access_mode, Hints* new_accumulator_hints);
+  void ProcessElementAccess(Hints receiver, Hints key,
+                            ElementAccessFeedback const& feedback,
+                            AccessMode access_mode);
+
   void ProcessMapHintsForPromises(Hints const& receiver_hints);
   void ProcessHintsForPromiseResolve(Hints const& resolution_hints);
   void ProcessHintsForHasInPrototypeChain(Hints const& instance_hints);
@@ -406,36 +410,35 @@ class SerializerForBackgroundCompilation {
   void ProcessHintsForOrdinaryHasInstance(Hints const& constructor_hints,
                                           Hints const& instance_hints);
 
-  GlobalAccessFeedback const* ProcessFeedbackForGlobalAccess(FeedbackSlot slot);
+  void ProcessGlobalAccess(FeedbackSlot slot, bool is_load);
 
   NamedAccessFeedback const* ProcessFeedbackMapsForNamedAccess(
-      const MapHandles& maps, AccessMode mode, NameRef const& name);
+      const MapHandles& maps, AccessMode access_mode, NameRef const& name);
   ElementAccessFeedback const* ProcessFeedbackMapsForElementAccess(
-      const MapHandles& maps, AccessMode mode,
+      const MapHandles& maps, AccessMode access_mode,
       KeyedAccessMode const& keyed_mode);
 
-  void ProcessFeedbackForCompareOperation(FeedbackSlot slot);
-  void ProcessFeedbackForForIn(FeedbackSlot slot);
-  void ProcessFeedbackForUnaryOrBinaryOperation(
-      FeedbackSlot slot, bool honor_bailout_on_uninitialized);
+  void ProcessCompareOperation(FeedbackSlot slot);
+  void ProcessForIn(FeedbackSlot slot);
+  void ProcessUnaryOrBinaryOperation(FeedbackSlot slot,
+                                     bool honor_bailout_on_uninitialized);
 
-  void ProcessFeedbackForPropertyAccess(FeedbackSlot slot, AccessMode mode,
-                                        base::Optional<NameRef> static_name);
   PropertyAccessInfo ProcessMapForNamedPropertyAccess(
-      MapRef const& receiver_map, NameRef const& name, AccessMode mode,
-      base::Optional<JSObjectRef> receiver = base::nullopt);
+      MapRef const& receiver_map, NameRef const& name, AccessMode access_mode,
+      base::Optional<JSObjectRef> receiver, Hints* new_accumulator_hints);
 
   void ProcessCreateContext();
   enum ContextProcessingMode {
     kIgnoreSlot,
     kSerializeSlot,
-    kSerializeSlotAndAddToAccumulator
   };
 
-  void ProcessContextAccess(const Hints& context_hints, int slot, int depth,
-                            ContextProcessingMode mode);
+  void ProcessContextAccess(Hints const& context_hints, int slot, int depth,
+                            ContextProcessingMode mode,
+                            Hints* new_accumulator_hints = nullptr);
   void ProcessImmutableLoad(ContextRef const& context, int slot,
-                            ContextProcessingMode mode);
+                            ContextProcessingMode mode,
+                            Hints* new_accumulator_hints);
   void ProcessLdaLookupGlobalSlot(interpreter::BytecodeArrayIterator* iterator);
   void ProcessLdaLookupContextSlot(
       interpreter::BytecodeArrayIterator* iterator);
@@ -458,6 +461,7 @@ class SerializerForBackgroundCompilation {
   void ContributeToJumpTargetEnvironment(int target_offset);
   void IncorporateJumpTargetEnvironment(int target_offset);
 
+  Handle<FeedbackVector> feedback_vector() const;
   Handle<BytecodeArray> bytecode_array() const;
   BytecodeAnalysis const& GetBytecodeAnalysis(
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
@@ -871,7 +875,7 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
 }
 
 bool SerializerForBackgroundCompilation::BailoutOnUninitialized(
-    FeedbackSlot slot) {
+    ProcessedFeedback const& feedback) {
   DCHECK(!environment()->IsDead());
   if (!(flags() &
         SerializerForBackgroundCompilationFlag::kBailoutOnUninitialized)) {
@@ -882,16 +886,16 @@ bool SerializerForBackgroundCompilation::BailoutOnUninitialized(
     // OSR entry point. TODO(neis): Support OSR?
     return false;
   }
-  FeedbackNexus nexus(environment()->function().feedback_vector(), slot);
-  if (!slot.IsInvalid() && nexus.IsUninitialized()) {
-    FeedbackSource source(nexus);
-    if (broker()->HasFeedback(source)) {
-      DCHECK_EQ(broker()->GetFeedback(source)->kind(),
-                ProcessedFeedback::kInsufficient);
-    } else {
-      broker()->SetFeedback(source,
-                            new (broker()->zone()) InsufficientFeedback());
-    }
+  if (feedback.IsInsufficient()) {  // XXX
+    // if (!slot.IsInvalid() && nexus.IsUninitialized()) {
+    //  FeedbackSource source(nexus);
+    //  if (broker()->HasFeedback(source)) {
+    //    DCHECK_EQ(broker()->GetFeedback(source)->kind(),
+    //              ProcessedFeedback::kInsufficient);
+    //  } else {
+    //    broker()->SetFeedback(source,
+    //                          new (broker()->zone()) InsufficientFeedback());
+    //  }
     environment()->Kill();
     return true;
   }
@@ -901,15 +905,14 @@ bool SerializerForBackgroundCompilation::BailoutOnUninitialized(
 Hints SerializerForBackgroundCompilation::Run() {
   TraceScope tracer(broker(), this, "SerializerForBackgroundCompilation::Run");
   SharedFunctionInfoRef shared(broker(), environment()->function().shared());
-  FeedbackVectorRef feedback_vector(
-      broker(), environment()->function().feedback_vector());
-  if (shared.IsSerializedForCompilation(feedback_vector)) {
+  FeedbackVectorRef feedback_vector_ref(broker(), feedback_vector());
+  if (shared.IsSerializedForCompilation(feedback_vector_ref)) {
     TRACE_BROKER(broker(), "Already ran serializer for SharedFunctionInfo "
                                << Brief(*shared.object())
                                << ", bailing out.\n");
     return Hints(zone());
   }
-  shared.SetSerializedForCompilation(feedback_vector);
+  shared.SetSerializedForCompilation(feedback_vector_ref);
 
   // We eagerly call the {EnsureSourcePositionsAvailable} for all serialized
   // SFIs while still on the main thread. Source positions will later be used
@@ -920,7 +923,7 @@ Hints SerializerForBackgroundCompilation::Run() {
                                                        shared.object());
   }
 
-  feedback_vector.SerializeSlots();
+  feedback_vector_ref.SerializeSlots();
   TraverseBytecode();
   return environment()->return_value_hints();
 }
@@ -953,6 +956,11 @@ class ExceptionHandlerMatcher {
   std::set<int> handlers_;
   std::set<int>::const_iterator handlers_iterator_;
 };
+
+Handle<FeedbackVector> SerializerForBackgroundCompilation::feedback_vector()
+    const {
+  return environment()->function().feedback_vector();
+}
 
 Handle<BytecodeArray> SerializerForBackgroundCompilation::bytecode_array()
     const {
@@ -1041,11 +1049,10 @@ void SerializerForBackgroundCompilation::VisitGetTemplateObject(
   ObjectRef description(
       broker(), iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
-  FeedbackVectorRef feedback_vector(
-      broker(), environment()->function().feedback_vector());
+  FeedbackVectorRef feedback_vector_ref(broker(), feedback_vector());
   SharedFunctionInfoRef shared(broker(), environment()->function().shared());
   JSArrayRef template_object =
-      shared.GetTemplateObject(description, feedback_vector, slot,
+      shared.GetTemplateObject(description, feedback_vector_ref, slot,
                                SerializationPolicy::kSerializeIfNeeded);
   environment()->accumulator_hints().Clear();
   environment()->accumulator_hints().AddConstant(template_object.object());
@@ -1135,7 +1142,7 @@ void SerializerForBackgroundCompilation::VisitPushContext(
   saved_context_hints.Clear();
   saved_context_hints.Add(current_context_hints);
 
-  // New Context is in the accumulator. Put those hints into the current context
+  // New context is in the accumulator. Put those hints into the current context
   // register hints.
   current_context_hints.Clear();
   current_context_hints.Add(environment()->accumulator_hints());
@@ -1151,20 +1158,21 @@ void SerializerForBackgroundCompilation::VisitPopContext(
 }
 
 void SerializerForBackgroundCompilation::ProcessImmutableLoad(
-    ContextRef const& context_ref, int slot, ContextProcessingMode mode) {
-  DCHECK(mode == kSerializeSlot || mode == kSerializeSlotAndAddToAccumulator);
+    ContextRef const& context_ref, int slot, ContextProcessingMode mode,
+    Hints* new_accumulator_hints) {
+  DCHECK_EQ(mode, kSerializeSlot);
   base::Optional<ObjectRef> slot_value =
       context_ref.get(slot, SerializationPolicy::kSerializeIfNeeded);
 
-  // Also, put the object into the constant hints for the accumulator.
-  if (mode == kSerializeSlotAndAddToAccumulator && slot_value.has_value()) {
-    environment()->accumulator_hints().AddConstant(slot_value.value().object());
+  // If requested, record the object as a new hint for the accumulator.
+  if (new_accumulator_hints != nullptr && slot_value.has_value()) {
+    new_accumulator_hints->AddConstant(slot_value.value().object());
   }
 }
 
 void SerializerForBackgroundCompilation::ProcessContextAccess(
-    const Hints& context_hints, int slot, int depth,
-    ContextProcessingMode mode) {
+    Hints const& context_hints, int slot, int depth, ContextProcessingMode mode,
+    Hints* new_accumulator_hints) {
   // This function is for JSContextSpecialization::ReduceJSLoadContext and
   // ReduceJSStoreContext. Those reductions attempt to eliminate as many
   // loads as possible by making use of constant Context objects. In the
@@ -1178,7 +1186,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
       if (remaining_depth == 0 && mode != kIgnoreSlot) {
-        ProcessImmutableLoad(context_ref, slot, mode);
+        ProcessImmutableLoad(context_ref, slot, mode, new_accumulator_hints);
       }
     }
   }
@@ -1189,7 +1197,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
       if (remaining_depth == 0 && mode != kIgnoreSlot) {
-        ProcessImmutableLoad(context_ref, slot, mode);
+        ProcessImmutableLoad(context_ref, slot, mode, new_accumulator_hints);
       }
     }
   }
@@ -1197,67 +1205,75 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
 
 void SerializerForBackgroundCompilation::VisitLdaContextSlot(
     BytecodeArrayIterator* iterator) {
-  Hints& context_hints =
+  Hints const& context_hints =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   const int slot = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
+  Hints new_accumulator_hints(zone());
+  ProcessContextAccess(context_hints, slot, depth, kIgnoreSlot,
+                       &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
-  ProcessContextAccess(context_hints, slot, depth, kIgnoreSlot);
+  environment()->accumulator_hints().Add(new_accumulator_hints);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaCurrentContextSlot(
     BytecodeArrayIterator* iterator) {
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
-  Hints& context_hints = environment()->current_context_hints();
+  Hints const& context_hints = environment()->current_context_hints();
+  Hints new_accumulator_hints(zone());
+  ProcessContextAccess(context_hints, slot, depth, kIgnoreSlot,
+                       &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
-  ProcessContextAccess(context_hints, slot, depth, kIgnoreSlot);
+  environment()->accumulator_hints().Add(new_accumulator_hints);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaImmutableContextSlot(
     BytecodeArrayIterator* iterator) {
   const int slot = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
-  Hints& context_hints =
+  Hints const& context_hints =
       environment()->register_hints(iterator->GetRegisterOperand(0));
+  Hints new_accumulator_hints(zone());
+  ProcessContextAccess(context_hints, slot, depth, kSerializeSlot,
+                       &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
-  ProcessContextAccess(context_hints, slot, depth,
-                       kSerializeSlotAndAddToAccumulator);
+  environment()->accumulator_hints().Add(new_accumulator_hints);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaImmutableCurrentContextSlot(
     BytecodeArrayIterator* iterator) {
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
-  Hints& context_hints = environment()->current_context_hints();
+  Hints const& context_hints = environment()->current_context_hints();
+  Hints new_accumulator_hints(zone());
+  ProcessContextAccess(context_hints, slot, depth, kSerializeSlot,
+                       &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
-  ProcessContextAccess(context_hints, slot, depth,
-                       kSerializeSlotAndAddToAccumulator);
+  environment()->accumulator_hints().Add(new_accumulator_hints);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaModuleVariable(
     BytecodeArrayIterator* iterator) {
+  const int slot = Context::EXTENSION_INDEX;
   const int depth = iterator->GetUnsignedImmediateOperand(1);
-
-  // TODO(mvstanton): If we have a constant module, should we serialize the
-  // cell as well? Then we could put the value in the accumulator.
-  environment()->accumulator_hints().Clear();
-  ProcessContextAccess(environment()->current_context_hints(),
-                       Context::EXTENSION_INDEX, depth, kSerializeSlot);
+  Hints const& context_hints = environment()->current_context_hints();
+  ProcessContextAccess(context_hints, slot, depth, kSerializeSlot);
 }
 
 void SerializerForBackgroundCompilation::VisitStaModuleVariable(
     BytecodeArrayIterator* iterator) {
+  const int slot = Context::EXTENSION_INDEX;
   const int depth = iterator->GetUnsignedImmediateOperand(1);
-  ProcessContextAccess(environment()->current_context_hints(),
-                       Context::EXTENSION_INDEX, depth, kSerializeSlot);
+  Hints const& context_hints = environment()->current_context_hints();
+  ProcessContextAccess(context_hints, slot, depth, kSerializeSlot);
 }
 
 void SerializerForBackgroundCompilation::VisitStaContextSlot(
     BytecodeArrayIterator* iterator) {
   const int slot = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
-  Hints& register_hints =
+  Hints const& register_hints =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   ProcessContextAccess(register_hints, slot, depth, kIgnoreSlot);
 }
@@ -1266,7 +1282,7 @@ void SerializerForBackgroundCompilation::VisitStaCurrentContextSlot(
     BytecodeArrayIterator* iterator) {
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
-  Hints& context_hints = environment()->current_context_hints();
+  Hints const& context_hints = environment()->current_context_hints();
   ProcessContextAccess(context_hints, slot, depth, kIgnoreSlot);
 }
 
@@ -1320,19 +1336,19 @@ void SerializerForBackgroundCompilation::VisitCreateCatchContext(
 void SerializerForBackgroundCompilation::VisitForInNext(
     BytecodeArrayIterator* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(3);
-  ProcessFeedbackForForIn(slot);
+  ProcessForIn(slot);
 }
 
 void SerializerForBackgroundCompilation::VisitForInPrepare(
     BytecodeArrayIterator* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(1);
-  ProcessFeedbackForForIn(slot);
+  ProcessForIn(slot);
 }
 
 void SerializerForBackgroundCompilation::ProcessCreateContext() {
+  Hints const& current_context_hints = environment()->current_context_hints();
   Hints& accumulator_hints = environment()->accumulator_hints();
   accumulator_hints.Clear();
-  Hints& current_context_hints = environment()->current_context_hints();
 
   // For each constant context, we must create a virtual context from
   // it of distance one.
@@ -1358,8 +1374,7 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
   Handle<SharedFunctionInfo> shared = Handle<SharedFunctionInfo>::cast(
       iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   Handle<FeedbackCell> feedback_cell =
-      environment()->function().feedback_vector()->GetClosureFeedbackCell(
-          iterator->GetIndexOperand(1));
+      feedback_vector()->GetClosureFeedbackCell(iterator->GetIndexOperand(1));
   FeedbackCellRef feedback_cell_ref(broker(), feedback_cell);
   Handle<Object> cell_value(feedback_cell->value(), broker()->isolate());
   ObjectRef cell_value_ref(broker(), cell_value);
@@ -1478,13 +1493,12 @@ void SerializerForBackgroundCompilation::VisitCallWithSpread(
 
 void SerializerForBackgroundCompilation::VisitCallJSRuntime(
     BytecodeArrayIterator* iterator) {
-  environment()->accumulator_hints().Clear();
-
   // BytecodeGraphBuilder::VisitCallJSRuntime needs the {runtime_index}
   // slot in the native context to be serialized.
   const int runtime_index = iterator->GetNativeContextIndexOperand(0);
   broker()->native_context().get(runtime_index,
                                  SerializationPolicy::kSerializeIfNeeded);
+  environment()->accumulator_hints().Clear();
 }
 
 Hints SerializerForBackgroundCompilation::RunChildSerializer(
@@ -1578,16 +1592,15 @@ MaybeHandle<JSFunction> UnrollBoundFunction(
 void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     Hints callee, base::Optional<Hints> new_target,
     const HintsVector& arguments, FeedbackSlot slot, bool with_spread) {
-  if (BailoutOnUninitialized(slot)) return;
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const& feedback = broker()->ProcessFeedbackForCall(source);
+  if (BailoutOnUninitialized(feedback)) return;
 
-  FeedbackSource source(environment()->function().feedback_vector(), slot);
-  ProcessedFeedback const* feedback = broker()->ProcessFeedbackForCall(source);
-
-  // Incorporate feedback into hints.
+  // Incorporate feedback into hints copy to simplify processing.
   SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation;
-  if (!feedback->IsInsufficient()) {
-    speculation_mode = feedback->AsCall()->speculation_mode();
-    base::Optional<HeapObjectRef> target = feedback->AsCall()->target();
+  if (!feedback.IsInsufficient()) {
+    speculation_mode = feedback.AsCall().speculation_mode();
+    base::Optional<HeapObjectRef> target = feedback.AsCall().target();
     if (target.has_value() && target->map().is_callable()) {
       // TODO(mvstanton): if the map isn't callable then we have an allocation
       // site, and it may make sense to add the Array JSFunction constant.
@@ -2005,12 +2018,12 @@ void SerializerForBackgroundCompilation::Environment::ExportRegisterHints(
 
 void SerializerForBackgroundCompilation::VisitConstruct(
     BytecodeArrayIterator* iterator) {
-  const Hints& callee =
+  Hints const& new_target = environment()->accumulator_hints();
+  Hints const& callee =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   size_t reg_count = iterator->GetRegisterCountOperand(2);
   FeedbackSlot slot = iterator->GetSlotOperand(3);
-  const Hints& new_target = environment()->accumulator_hints();
 
   HintsVector arguments(zone());
   environment()->ExportRegisterHints(first_reg, reg_count, &arguments);
@@ -2020,12 +2033,12 @@ void SerializerForBackgroundCompilation::VisitConstruct(
 
 void SerializerForBackgroundCompilation::VisitConstructWithSpread(
     BytecodeArrayIterator* iterator) {
-  const Hints& callee =
+  Hints const& new_target = environment()->accumulator_hints();
+  Hints const& callee =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   size_t reg_count = iterator->GetRegisterCountOperand(2);
   FeedbackSlot slot = iterator->GetSlotOperand(3);
-  const Hints& new_target = environment()->accumulator_hints();
 
   HintsVector arguments(zone());
   environment()->ExportRegisterHints(first_reg, reg_count, &arguments);
@@ -2033,36 +2046,32 @@ void SerializerForBackgroundCompilation::VisitConstructWithSpread(
   ProcessCallOrConstruct(callee, new_target, arguments, slot, true);
 }
 
-GlobalAccessFeedback const*
-SerializerForBackgroundCompilation::ProcessFeedbackForGlobalAccess(
-    FeedbackSlot slot) {
-  if (slot.IsInvalid()) return nullptr;
-  if (environment()->function().feedback_vector().is_null()) return nullptr;
-  FeedbackSource source(environment()->function().feedback_vector(), slot);
-
-  if (broker()->HasFeedback(source)) {
-    return broker()->GetGlobalAccessFeedback(source);
-  }
-
-  const GlobalAccessFeedback* feedback =
+void SerializerForBackgroundCompilation::ProcessGlobalAccess(FeedbackSlot slot,
+                                                             bool is_load) {
+  if (slot.IsInvalid() || feedback_vector().is_null()) return;
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const& feedback =
       broker()->ProcessFeedbackForGlobalAccess(source);
-  broker()->SetFeedback(source, feedback);
-  return feedback;
+
+  if (is_load) {
+    environment()->accumulator_hints().Clear();
+    if (feedback.kind() == ProcessedFeedback::kGlobalAccess) {
+      // We may be able to contribute to accumulator constant hints.
+      base::Optional<ObjectRef> value =
+          feedback.AsGlobalAccess().GetConstantHint();
+      if (value.has_value()) {
+        environment()->accumulator_hints().AddConstant(value->object());
+      }
+    } else {
+      DCHECK(feedback.IsInsufficient() || feedback.IsMegamorphic());
+    }
+  }
 }
 
 void SerializerForBackgroundCompilation::VisitLdaGlobal(
     BytecodeArrayIterator* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(1);
-
-  environment()->accumulator_hints().Clear();
-  GlobalAccessFeedback const* feedback = ProcessFeedbackForGlobalAccess(slot);
-  if (feedback != nullptr) {
-    // We may be able to contribute to accumulator constant hints.
-    base::Optional<ObjectRef> value = feedback->GetConstantHint();
-    if (value.has_value()) {
-      environment()->accumulator_hints().AddConstant(value->object());
-    }
-  }
+  ProcessGlobalAccess(slot, true);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaGlobalInsideTypeof(
@@ -2100,7 +2109,7 @@ void SerializerForBackgroundCompilation::VisitLdaLookupGlobalSlotInsideTypeof(
 void SerializerForBackgroundCompilation::VisitStaGlobal(
     BytecodeArrayIterator* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(1);
-  ProcessFeedbackForGlobalAccess(slot);
+  ProcessGlobalAccess(slot, false);
 }
 
 void SerializerForBackgroundCompilation::ProcessLdaLookupContextSlot(
@@ -2108,9 +2117,9 @@ void SerializerForBackgroundCompilation::ProcessLdaLookupContextSlot(
   const int slot_index = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
   ProcessCheckContextExtensions(depth);
-  Hints& context_hints = environment()->current_context_hints();
   environment()->accumulator_hints().Clear();
-  ProcessContextAccess(context_hints, slot_index, depth, kIgnoreSlot);
+  ProcessContextAccess(environment()->current_context_hints(), slot_index,
+                       depth, kIgnoreSlot);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupContextSlot(
@@ -2123,6 +2132,7 @@ void SerializerForBackgroundCompilation::VisitLdaLookupContextSlotInsideTypeof(
   ProcessLdaLookupContextSlot(iterator);
 }
 
+// XXX duplicated
 namespace {
 template <class MapContainer>
 MapHandles GetRelevantReceiverMaps(Isolate* isolate, MapContainer const& maps) {
@@ -2138,15 +2148,228 @@ MapHandles GetRelevantReceiverMaps(Isolate* isolate, MapContainer const& maps) {
 }
 }  // namespace
 
-ElementAccessFeedback const*
-SerializerForBackgroundCompilation::ProcessFeedbackMapsForElementAccess(
-    const MapHandles& maps, AccessMode mode,
-    KeyedAccessMode const& keyed_mode) {
-  ElementAccessFeedback const* result =
-      broker()->ProcessFeedbackMapsForElementAccess(maps, keyed_mode);
-  for (ElementAccessFeedback::MapIterator it = result->all_maps(broker());
+void SerializerForBackgroundCompilation::ProcessCompareOperation(
+    FeedbackSlot slot) {
+  if (slot.IsInvalid() || feedback_vector().is_null()) return;
+  FeedbackSource source(environment()->function().feedback_vector(), slot);
+  ProcessedFeedback const& feedback =
+      broker()->ProcessFeedbackForCompareOperation(source);
+  if (BailoutOnUninitialized(feedback)) return;
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::ProcessForIn(FeedbackSlot slot) {
+  if (slot.IsInvalid() || feedback_vector().is_null()) return;
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const& feedback = broker()->ProcessFeedbackForForIn(source);
+  if (BailoutOnUninitialized(feedback)) return;
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::ProcessUnaryOrBinaryOperation(
+    FeedbackSlot slot, bool honor_bailout_on_uninitialized) {
+  if (slot.IsInvalid() || feedback_vector().is_null()) return;
+  FeedbackSource source(feedback_vector(), slot);
+  // Internally V8 uses binary op feedback also for unary ops.
+  ProcessedFeedback const& feedback =
+      broker()->ProcessFeedbackForBinaryOperation(source);
+  if (honor_bailout_on_uninitialized && BailoutOnUninitialized(feedback))
+    return;
+  environment()->accumulator_hints().Clear();
+}
+
+PropertyAccessInfo
+SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
+    MapRef const& receiver_map, NameRef const& name, AccessMode access_mode,
+    base::Optional<JSObjectRef> receiver, Hints* new_accumulator_hints) {
+  // For JSNativeContextSpecialization::ReduceNamedAccess.
+  if (receiver_map.IsMapOfCurrentGlobalProxy()) {
+    broker()->native_context().global_proxy_object().GetPropertyCell(
+        name, SerializationPolicy::kSerializeIfNeeded);
+  }
+
+  PropertyAccessInfo const& access_info = broker()->GetPropertyAccessInfo(
+      receiver_map, name, access_mode, dependencies(),
+      SerializationPolicy::kSerializeIfNeeded);
+
+  // For JSNativeContextSpecialization::InlinePropertySetterCall
+  // and InlinePropertyGetterCall.
+  if (access_info.IsAccessorConstant() && !access_info.constant().is_null()) {
+    if (access_info.constant()->IsJSFunction()) {
+      JSFunctionRef function(broker(), access_info.constant());
+
+      // For JSCallReducer::ReduceJSCall.
+      function.Serialize();
+
+      // For JSCallReducer::ReduceCallApiFunction.
+      Handle<SharedFunctionInfo> sfi = function.shared().object();
+      if (sfi->IsApiFunction()) {
+        FunctionTemplateInfoRef fti_ref(
+            broker(), handle(sfi->get_api_func_data(), broker()->isolate()));
+        if (fti_ref.has_call_code()) fti_ref.SerializeCallCode();
+        ProcessReceiverMapForApiCall(fti_ref, receiver_map.object());
+      }
+    } else if (access_info.constant()->IsJSBoundFunction()) {
+      JSBoundFunctionRef function(broker(), access_info.constant());
+
+      // For JSCallReducer::ReduceJSCall.
+      function.Serialize();
+    } else {
+      FunctionTemplateInfoRef fti(broker(), access_info.constant());
+      if (fti.has_call_code()) fti.SerializeCallCode();
+    }
+  }
+
+  // For PropertyAccessBuilder::TryBuildLoadConstantDataField
+  if (access_mode == AccessMode::kLoad) {
+    if (access_info.IsDataConstant()) {
+      base::Optional<JSObjectRef> holder;
+      Handle<JSObject> prototype;
+      if (access_info.holder().ToHandle(&prototype)) {
+        holder = JSObjectRef(broker(), prototype);
+      } else {
+        CHECK_IMPLIES(receiver.has_value(),
+                      receiver->map().equals(receiver_map));
+        holder = receiver;
+      }
+
+      if (holder.has_value()) {
+        base::Optional<ObjectRef> constant(holder->GetOwnDataProperty(
+            access_info.field_representation(), access_info.field_index(),
+            SerializationPolicy::kSerializeIfNeeded));
+        if (constant.has_value()) {
+          new_accumulator_hints->AddConstant(constant->object());
+        }
+      }
+    }
+  }
+
+  return access_info;
+}
+
+void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
+    BytecodeArrayIterator* iterator) {
+  Hints const& key = environment()->accumulator_hints();
+  Hints const& receiver =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  ProcessKeyedPropertyAccess(receiver, key, slot, AccessMode::kLoad);
+}
+
+void SerializerForBackgroundCompilation::ProcessKeyedPropertyAccess(
+    Hints const& receiver, Hints const& key, FeedbackSlot slot,
+    AccessMode access_mode) {
+  if (slot.IsInvalid() || feedback_vector().is_null()) return;
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const& feedback =
+      broker()->ProcessFeedbackForPropertyAccess(source, access_mode,
+                                                 base::nullopt);
+  if (BailoutOnUninitialized(feedback)) return;
+
+  Hints new_accumulator_hints(zone());
+  switch (feedback.kind()) {
+    case ProcessedFeedback::kElementAccess:
+      ProcessElementAccess(receiver, key, feedback.AsElementAccess(),
+                           access_mode);
+      break;
+    case ProcessedFeedback::kNamedAccess:
+      ProcessNamedAccess(receiver, feedback.AsNamedAccess(), access_mode,
+                         &new_accumulator_hints);
+      break;
+    case ProcessedFeedback::kMegamorphic:
+    case ProcessedFeedback::kInsufficient:
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  if (access_mode == AccessMode::kLoad) {
+    environment()->accumulator_hints().Clear();
+    environment()->accumulator_hints().Add(new_accumulator_hints);
+  } else {
+    DCHECK(new_accumulator_hints.IsEmpty());
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessNamedPropertyAccess(
+    Hints receiver, NameRef const& name, FeedbackSlot slot,
+    AccessMode access_mode) {
+  if (slot.IsInvalid() || feedback_vector().is_null()) return;
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const& feedback =
+      broker()->ProcessFeedbackForPropertyAccess(source, access_mode, name);
+  if (BailoutOnUninitialized(feedback)) return;
+
+  Hints new_accumulator_hints(zone());
+  switch (feedback.kind()) {
+    case ProcessedFeedback::kNamedAccess:
+      DCHECK(name.equals(feedback.AsNamedAccess().name()));
+      ProcessNamedAccess(receiver, feedback.AsNamedAccess(), access_mode,
+                         &new_accumulator_hints);
+      break;
+    case ProcessedFeedback::kMegamorphic:
+    case ProcessedFeedback::kInsufficient:
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  if (access_mode == AccessMode::kLoad) {
+    environment()->accumulator_hints().Clear();
+    environment()->accumulator_hints().Add(new_accumulator_hints);
+  } else {
+    DCHECK(new_accumulator_hints.IsEmpty());
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessNamedAccess(
+    Hints receiver, NamedAccessFeedback const& feedback,  // XXX as reference
+    AccessMode access_mode, Hints* new_accumulator_hints) {
+  // XXX Filter out irrelevant?
+  for (Handle<Map> map : feedback.AsNamedAccess().maps()) {
+    ProcessMapForNamedPropertyAccess(MapRef(broker(), map), feedback.name(),
+                                     access_mode, base::nullopt,
+                                     new_accumulator_hints);
+  }
+
+  for (Handle<Map> map :
+       GetRelevantReceiverMaps(broker()->isolate(), receiver.maps())) {
+    ProcessMapForNamedPropertyAccess(MapRef(broker(), map), feedback.name(),
+                                     access_mode, base::nullopt,
+                                     new_accumulator_hints);
+  }
+
+  JSGlobalProxyRef global_proxy =
+      broker()->native_context().global_proxy_object();
+  for (Handle<Object> hint : receiver.constants()) {
+    ObjectRef object(broker(), hint);
+    if (access_mode == AccessMode::kLoad && object.IsJSObject()) {
+      ProcessMapForNamedPropertyAccess(
+          object.AsJSObject().map(), feedback.name(), access_mode,
+          object.AsJSObject(), new_accumulator_hints);
+    }
+    // For JSNativeContextSpecialization::ReduceNamedAccessFromNexus.
+    // TODO(neis): This should be done even if megamorphic.
+    if (object.equals(global_proxy)) {
+      global_proxy.GetPropertyCell(feedback.name(),
+                                   SerializationPolicy::kSerializeIfNeeded);
+    }
+    // For JSNativeContextSpecialization::ReduceJSLoadNamed.
+    if (access_mode == AccessMode::kLoad && object.IsJSFunction() &&
+        feedback.name().equals(ObjectRef(
+            broker(), broker()->isolate()->factory()->prototype_string()))) {
+      object.AsJSFunction().Serialize();
+    }
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessElementAccess(
+    Hints receiver, Hints key, ElementAccessFeedback const& feedback,
+    AccessMode access_mode) {
+  for (ElementAccessFeedback::MapIterator it =
+           feedback.AsElementAccess().all_maps(broker());
        !it.done(); it.advance()) {
-    switch (mode) {
+    switch (access_mode) {
       case AccessMode::kHas:
       case AccessMode::kLoad:
         it.current().SerializeForElementLoad();
@@ -2159,129 +2382,6 @@ SerializerForBackgroundCompilation::ProcessFeedbackMapsForElementAccess(
         break;
     }
   }
-  return result;
-}
-
-void SerializerForBackgroundCompilation::ProcessFeedbackForCompareOperation(
-    FeedbackSlot slot) {
-  if (BailoutOnUninitialized(slot)) return;
-  FeedbackSource source(environment()->function().feedback_vector(), slot);
-  broker()->ProcessFeedbackForCompareOperation(source);
-  environment()->accumulator_hints().Clear();
-}
-
-void SerializerForBackgroundCompilation::ProcessFeedbackForForIn(
-    FeedbackSlot slot) {
-  if (BailoutOnUninitialized(slot)) return;
-  FeedbackSource source(environment()->function().feedback_vector(), slot);
-  broker()->ProcessFeedbackForForIn(source);
-  environment()->accumulator_hints().Clear();
-}
-
-void SerializerForBackgroundCompilation::
-    ProcessFeedbackForUnaryOrBinaryOperation(
-        FeedbackSlot slot, bool honor_bailout_on_uninitialized) {
-  if (honor_bailout_on_uninitialized && BailoutOnUninitialized(slot)) return;
-  FeedbackSource source(environment()->function().feedback_vector(), slot);
-  // Internally V8 uses binary op feedback also for unary ops.
-  broker()->ProcessFeedbackForBinaryOperation(source);
-  environment()->accumulator_hints().Clear();
-}
-
-NamedAccessFeedback const*
-SerializerForBackgroundCompilation::ProcessFeedbackMapsForNamedAccess(
-    const MapHandles& maps, AccessMode mode, NameRef const& name) {
-  ZoneVector<PropertyAccessInfo> access_infos(broker()->zone());
-  for (Handle<Map> map : maps) {
-    MapRef map_ref(broker(), map);
-    PropertyAccessInfo info =
-        ProcessMapForNamedPropertyAccess(map_ref, name, mode);
-    access_infos.push_back(info);
-
-    // TODO(turbofan): We want to take receiver hints into account as well,
-    // not only the feedback maps.
-
-    // For JSNativeContextSpecialization::InlinePropertySetterCall
-    // and InlinePropertyGetterCall.
-    if (info.IsAccessorConstant() && !info.constant().is_null()) {
-      if (info.constant()->IsJSFunction()) {
-        JSFunctionRef function(broker(),
-                               Handle<JSFunction>::cast(info.constant()));
-
-        // For JSCallReducer::ReduceJSCall.
-        function.Serialize();
-
-        // For JSCallReducer::ReduceCallApiFunction.
-        Handle<SharedFunctionInfo> sfi = function.shared().object();
-        if (sfi->IsApiFunction()) {
-          FunctionTemplateInfoRef fti_ref(
-              broker(), handle(sfi->get_api_func_data(), broker()->isolate()));
-          if (fti_ref.has_call_code()) fti_ref.SerializeCallCode();
-          ProcessReceiverMapForApiCall(fti_ref, map);
-        }
-      } else if (info.constant()->IsJSBoundFunction()) {
-        JSBoundFunctionRef function(
-            broker(), Handle<JSBoundFunction>::cast(info.constant()));
-
-        // For JSCallReducer::ReduceJSCall.
-        function.Serialize();
-      } else {
-        FunctionTemplateInfoRef fti_ref(
-            broker(), Handle<FunctionTemplateInfo>::cast(info.constant()));
-        if (fti_ref.has_call_code()) fti_ref.SerializeCallCode();
-      }
-    }
-  }
-
-  DCHECK(!access_infos.empty());
-  return new (broker()->zone()) NamedAccessFeedback(name, access_infos);
-}
-
-void SerializerForBackgroundCompilation::ProcessFeedbackForPropertyAccess(
-    FeedbackSlot slot, AccessMode mode, base::Optional<NameRef> static_name) {
-  if (slot.IsInvalid()) return;
-  if (environment()->function().feedback_vector().is_null()) return;
-
-  FeedbackNexus nexus(environment()->function().feedback_vector(), slot);
-  FeedbackSource source(nexus);
-  if (broker()->HasFeedback(source)) return;
-
-  if (nexus.ic_state() == UNINITIALIZED) {
-    broker()->SetFeedback(source,
-                          new (broker()->zone()) InsufficientFeedback());
-    return;
-  }
-
-  MapHandles maps;
-  if (nexus.ExtractMaps(&maps) == 0) {  // Megamorphic.
-    broker()->SetFeedback(source, nullptr);
-    return;
-  }
-
-  maps = GetRelevantReceiverMaps(broker()->isolate(), maps);
-  if (maps.empty()) {
-    broker()->SetFeedback(source,
-                          new (broker()->zone()) InsufficientFeedback());
-    return;
-  }
-
-  ProcessedFeedback const* processed = nullptr;
-  base::Optional<NameRef> name =
-      static_name.has_value() ? static_name : broker()->GetNameFeedback(nexus);
-  if (name.has_value()) {
-    processed = ProcessFeedbackMapsForNamedAccess(maps, mode, *name);
-  } else if (nexus.GetKeyType() == ELEMENT) {
-    DCHECK_NE(nexus.ic_state(), MEGAMORPHIC);
-    processed = ProcessFeedbackMapsForElementAccess(
-        maps, mode, KeyedAccessMode::FromNexus(nexus));
-  }
-  broker()->SetFeedback(source, processed);
-}
-
-void SerializerForBackgroundCompilation::ProcessKeyedPropertyAccess(
-    Hints const& receiver, Hints const& key, FeedbackSlot slot,
-    AccessMode mode) {
-  if (BailoutOnUninitialized(slot)) return;
 
   for (Handle<Object> hint : receiver.constants()) {
     ObjectRef receiver_ref(broker(), hint);
@@ -2292,7 +2392,7 @@ void SerializerForBackgroundCompilation::ProcessKeyedPropertyAccess(
     }
 
     // For JSNativeContextSpecialization::ReduceElementLoadFromHeapConstant.
-    if (mode == AccessMode::kLoad || mode == AccessMode::kHas) {
+    if (access_mode == AccessMode::kLoad || access_mode == AccessMode::kHas) {
       for (Handle<Object> hint : key.constants()) {
         ObjectRef key_ref(broker(), hint);
         // TODO(neis): Do this for integer-HeapNumbers too?
@@ -2311,147 +2411,39 @@ void SerializerForBackgroundCompilation::ProcessKeyedPropertyAccess(
       }
     }
   }
-
-  environment()->accumulator_hints().Clear();
-
-  ProcessFeedbackForPropertyAccess(slot, mode, base::nullopt);
 }
 
-PropertyAccessInfo
-SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
-    MapRef const& receiver_map, NameRef const& name, AccessMode mode,
-    base::Optional<JSObjectRef> receiver) {
-  // For JSNativeContextSpecialization::ReduceNamedAccess.
-  if (receiver_map.IsMapOfCurrentGlobalProxy()) {
-    broker()->native_context().global_proxy_object().GetPropertyCell(
-        name, SerializationPolicy::kSerializeIfNeeded);
-  }
-
-  AccessInfoFactory access_info_factory(broker(), dependencies(),
-                                        broker()->zone());
-  PropertyAccessInfo access_info(access_info_factory.ComputePropertyAccessInfo(
-      receiver_map.object(), name.object(), mode));
-
-  // For JSNativeContextSpecialization::InlinePropertySetterCall
-  // and InlinePropertyGetterCall.
-  if (access_info.IsAccessorConstant() && !access_info.constant().is_null()) {
-    if (access_info.constant()->IsJSFunction()) {
-      // For JSCallReducer::ReduceCallApiFunction.
-      Handle<SharedFunctionInfo> sfi(
-          handle(Handle<JSFunction>::cast(access_info.constant())->shared(),
-                 broker()->isolate()));
-      if (sfi->IsApiFunction()) {
-        FunctionTemplateInfoRef fti_ref(
-            broker(), handle(sfi->get_api_func_data(), broker()->isolate()));
-        if (fti_ref.has_call_code()) fti_ref.SerializeCallCode();
-        ProcessReceiverMapForApiCall(fti_ref, receiver_map.object());
-      }
-    } else {
-      FunctionTemplateInfoRef fti_ref(
-          broker(), Handle<FunctionTemplateInfo>::cast(access_info.constant()));
-      if (fti_ref.has_call_code()) fti_ref.SerializeCallCode();
-    }
-  }
-
-  // For PropertyAccessBuilder::TryBuildLoadConstantDataField
-  if (mode == AccessMode::kLoad) {
-    broker()->StorePropertyAccessInfoForLoad(receiver_map, name, access_info);
-
-    if (access_info.IsDataConstant()) {
-      base::Optional<JSObjectRef> holder;
-      Handle<JSObject> prototype;
-      if (access_info.holder().ToHandle(&prototype)) {
-        holder = JSObjectRef(broker(), prototype);
-      } else {
-        CHECK_IMPLIES(receiver.has_value(),
-                      receiver->map().equals(receiver_map));
-        holder = receiver;
-      }
-
-      if (holder.has_value()) {
-        base::Optional<ObjectRef> constant(holder->GetOwnDataProperty(
-            access_info.field_representation(), access_info.field_index(),
-            SerializationPolicy::kSerializeIfNeeded));
-        if (constant.has_value()) {
-          environment()->accumulator_hints().AddConstant(constant->object());
-        }
-      }
-    }
-  }
-
-  return access_info;
-}
-
-void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
+void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
     BytecodeArrayIterator* iterator) {
-  Hints const& key = environment()->accumulator_hints();
-  Hints const& receiver =
-      environment()->register_hints(iterator->GetRegisterOperand(0));
-  FeedbackSlot slot = iterator->GetSlotOperand(1);
-  ProcessKeyedPropertyAccess(receiver, key, slot, AccessMode::kLoad);
-}
-
-void SerializerForBackgroundCompilation::ProcessNamedPropertyAccess(
-    Hints const& receiver, NameRef const& name, FeedbackSlot slot,
-    AccessMode mode) {
-  if (BailoutOnUninitialized(slot)) return;
-
-  JSGlobalProxyRef global_proxy =
-      broker()->native_context().global_proxy_object();
-
-  for (Handle<Object> hint : receiver.constants()) {
-    ObjectRef object(broker(), hint);
-    if (mode == AccessMode::kLoad && object.IsJSObject()) {
-      ProcessMapForNamedPropertyAccess(object.AsJSObject().map(), name, mode,
-                                       object.AsJSObject());
-    }
-    // For JSNativeContextSpecialization::ReduceNamedAccessFromNexus.
-    if (object.equals(global_proxy)) {
-      global_proxy.GetPropertyCell(name,
-                                   SerializationPolicy::kSerializeIfNeeded);
-    }
-    // For JSNativeContextSpecialization::ReduceJSLoadNamed.
-    if (mode == AccessMode::kLoad && object.IsJSFunction() &&
-        name.equals(ObjectRef(
-            broker(), broker()->isolate()->factory()->prototype_string()))) {
-      object.AsJSFunction().Serialize();
-    }
-  }
-
-  DCHECK_NE(&environment()->accumulator_hints(), &receiver);
-  environment()->accumulator_hints().Clear();
-
-  ProcessFeedbackForPropertyAccess(slot, mode, name);
-
-  for (Handle<Map> map :
-       GetRelevantReceiverMaps(broker()->isolate(), receiver.maps())) {
-    ProcessMapForNamedPropertyAccess(MapRef(broker(), map), name, mode);
-  }
-}
-
-void SerializerForBackgroundCompilation::ProcessNamedPropertyAccess(
-    BytecodeArrayIterator* iterator, AccessMode mode) {
   Hints const& receiver =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   Handle<Name> name = Handle<Name>::cast(
       iterator->GetConstantForIndexOperand(1, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
-  ProcessNamedPropertyAccess(receiver, NameRef(broker(), name), slot, mode);
-}
-
-void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
-    BytecodeArrayIterator* iterator) {
-  ProcessNamedPropertyAccess(iterator, AccessMode::kLoad);
+  ProcessNamedPropertyAccess(receiver, NameRef(broker(), name), slot,
+                             AccessMode::kLoad);
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedProperty(
     BytecodeArrayIterator* iterator) {
-  ProcessNamedPropertyAccess(iterator, AccessMode::kStore);
+  Hints const& receiver =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  Handle<Name> name = Handle<Name>::cast(
+      iterator->GetConstantForIndexOperand(1, broker()->isolate()));
+  FeedbackSlot slot = iterator->GetSlotOperand(2);
+  ProcessNamedPropertyAccess(receiver, NameRef(broker(), name), slot,
+                             AccessMode::kStore);
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedOwnProperty(
     BytecodeArrayIterator* iterator) {
-  ProcessNamedPropertyAccess(iterator, AccessMode::kStoreInLiteral);
+  Hints const& receiver =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  Handle<Name> name = Handle<Name>::cast(
+      iterator->GetConstantForIndexOperand(1, broker()->isolate()));
+  FeedbackSlot slot = iterator->GetSlotOperand(2);
+  ProcessNamedPropertyAccess(receiver, NameRef(broker(), name), slot,
+                             AccessMode::kStoreInLiteral);
 }
 
 void SerializerForBackgroundCompilation::VisitTestIn(
@@ -2516,29 +2508,33 @@ void SerializerForBackgroundCompilation::ProcessConstantForInstanceOf(
   }
 }
 
+// XXX do we actually need to distinguish between uninitialized and
+// other insufficient?
+
 void SerializerForBackgroundCompilation::VisitTestInstanceOf(
     BytecodeArrayIterator* iterator) {
   Hints const& lhs =
       environment()->register_hints(iterator->GetRegisterOperand(0));
-  Hints& rhs = environment()->accumulator_hints();
+  Hints rhs = environment()->accumulator_hints();
   FeedbackSlot slot = iterator->GetSlotOperand(1);
-  if (BailoutOnUninitialized(slot)) return;
+  Hints new_accumulator_hints(zone());
 
-  // Incorporate feedback (about the rhs of the operator) into hints.
-  {
-    Handle<FeedbackVector> feedback_vector =
-        environment()->function().feedback_vector();
-    FeedbackSource source(feedback_vector, slot);
-    ProcessedFeedback const* feedback =
-        broker()->ProcessFeedbackForInstanceOf(source);
-    if (!feedback->IsInsufficient()) {
-      InstanceOfFeedback const* rhs_feedback = feedback->AsInstanceOf();
-      if (rhs_feedback->value().has_value()) {
-        Handle<JSObject> constructor = rhs_feedback->value()->object();
-        rhs.AddConstant(constructor);
-      }
+  if (slot.IsInvalid() || feedback_vector().is_null()) return;
+  FeedbackSource source(feedback_vector(), slot);
+  ProcessedFeedback const& feedback =
+      broker()->ProcessFeedbackForInstanceOf(source);
+
+  // Incorporate feedback (about rhs) into hints copy to simplify processing.
+  if (!feedback.IsInsufficient()) {  // XXX elsewhere?
+    InstanceOfFeedback const& rhs_feedback = feedback.AsInstanceOf();
+    if (rhs_feedback.value().has_value()) {
+      Handle<JSObject> constructor = rhs_feedback.value()->object();
+      rhs.AddConstant(constructor);
     }
   }
+
+  // XXX Idea of incorporating feedback into hints doesn't make sense for
+  // object in accumulator
 
   bool walk_prototypes = false;
   for (Handle<Object> constant : rhs.constants()) {
@@ -2546,18 +2542,21 @@ void SerializerForBackgroundCompilation::VisitTestInstanceOf(
                                  &walk_prototypes);
   }
   if (walk_prototypes) ProcessHintsForHasInPrototypeChain(lhs);
+
+  environment()->accumulator_hints().Clear();
+  environment()->accumulator_hints().Add(new_accumulator_hints);
 }
 
 void SerializerForBackgroundCompilation::VisitToNumeric(
     BytecodeArrayIterator* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(0);
-  ProcessFeedbackForUnaryOrBinaryOperation(slot, false);
+  ProcessUnaryOrBinaryOperation(slot, false);
 }
 
 void SerializerForBackgroundCompilation::VisitToNumber(
     BytecodeArrayIterator* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(0);
-  ProcessFeedbackForUnaryOrBinaryOperation(slot, false);
+  ProcessUnaryOrBinaryOperation(slot, false);
 }
 
 void SerializerForBackgroundCompilation::VisitStaKeyedProperty(
@@ -2635,11 +2634,11 @@ UNREACHABLE_BYTECODE_LIST(DEFINE_UNREACHABLE)
 KILL_ENVIRONMENT_LIST(DEFINE_KILL)
 #undef DEFINE_KILL
 
-#define DEFINE_BINARY_OP(name, ...)                       \
-  void SerializerForBackgroundCompilation::Visit##name(   \
-      BytecodeArrayIterator* iterator) {                  \
-    FeedbackSlot slot = iterator->GetSlotOperand(1);      \
-    ProcessFeedbackForUnaryOrBinaryOperation(slot, true); \
+#define DEFINE_BINARY_OP(name, ...)                     \
+  void SerializerForBackgroundCompilation::Visit##name( \
+      BytecodeArrayIterator* iterator) {                \
+    FeedbackSlot slot = iterator->GetSlotOperand(1);    \
+    ProcessUnaryOrBinaryOperation(slot, true);          \
   }
 BINARY_OP_LIST(DEFINE_BINARY_OP)
 #undef DEFINE_BINARY_OP
@@ -2648,16 +2647,16 @@ BINARY_OP_LIST(DEFINE_BINARY_OP)
   void SerializerForBackgroundCompilation::Visit##name( \
       BytecodeArrayIterator* iterator) {                \
     FeedbackSlot slot = iterator->GetSlotOperand(1);    \
-    ProcessFeedbackForCompareOperation(slot);           \
+    ProcessCompareOperation(slot);                      \
   }
 COMPARE_OP_LIST(DEFINE_COMPARE_OP)
 #undef DEFINE_COMPARE_OP
 
-#define DEFINE_UNARY_OP(name, ...)                        \
-  void SerializerForBackgroundCompilation::Visit##name(   \
-      BytecodeArrayIterator* iterator) {                  \
-    FeedbackSlot slot = iterator->GetSlotOperand(0);      \
-    ProcessFeedbackForUnaryOrBinaryOperation(slot, true); \
+#define DEFINE_UNARY_OP(name, ...)                      \
+  void SerializerForBackgroundCompilation::Visit##name( \
+      BytecodeArrayIterator* iterator) {                \
+    FeedbackSlot slot = iterator->GetSlotOperand(0);    \
+    ProcessUnaryOrBinaryOperation(slot, true);          \
   }
 UNARY_OP_LIST(DEFINE_UNARY_OP)
 #undef DEFINE_UNARY_OP
