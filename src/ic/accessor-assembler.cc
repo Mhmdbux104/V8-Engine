@@ -2182,7 +2182,7 @@ void AccessorAssembler::GenericElementLoad(Node* receiver, Node* receiver_map,
 void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
                                             SloppyTNode<Int32T> instance_type,
                                             const LoadICParameters* p,
-                                            Label* slow,
+                                            Label* slow, Label* stub_cache_miss,
                                             UseStubCache use_stub_cache) {
   ExitPoint direct_exit(this);
 
@@ -2223,6 +2223,10 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
   if (use_stub_cache == kUseStubCache) {
     Label stub_cache(this);
     BIND(&try_stub_cache);
+
+    // Special fast path for JS_API_OBJECT_TYPE
+    GotoIf(InstanceTypeEqual(instance_type, JS_API_OBJECT_TYPE), &stub_cache);
+
     // When there is no feedback vector don't use stub cache.
     GotoIfNot(IsUndefined(p->vector()), &stub_cache);
     // Fall back to the slow path for private symbols.
@@ -2231,23 +2235,14 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
     BIND(&stub_cache);
     Comment("stub cache probe for fast property load");
     TVARIABLE(MaybeObject, var_handler);
-    Label found_handler(this, &var_handler), stub_cache_miss(this);
+    Label found_handler(this, &var_handler);
     TryProbeStubCache(isolate()->load_stub_cache(), receiver, p->name(),
-                      &found_handler, &var_handler, &stub_cache_miss);
+                      &found_handler, &var_handler, stub_cache_miss);
     BIND(&found_handler);
     {
       LazyLoadICParameters lazy_p(p);
       HandleLoadICHandlerCase(&lazy_p, CAST(var_handler.value()),
-                              &stub_cache_miss, &direct_exit);
-    }
-
-    BIND(&stub_cache_miss);
-    {
-      // TODO(jkummerow): Check if the property exists on the prototype
-      // chain. If it doesn't, then there's no point in missing.
-      Comment("KeyedLoadGeneric_miss");
-      TailCallRuntime(Runtime::kKeyedLoadIC_Miss, p->context(), p->receiver(),
-                      p->name(), p->slot(), p->vector());
+                              stub_cache_miss, &direct_exit);
     }
   }
 
@@ -2650,8 +2645,8 @@ void AccessorAssembler::LoadIC_Uninitialized(const LoadICParameters* p) {
     BIND(&not_function_prototype);
   }
 
-  GenericPropertyLoad(receiver, receiver_map, instance_type, p, &miss,
-                      kDontUseStubCache);
+  GenericPropertyLoad(receiver, receiver_map, instance_type, p, &miss, &miss,
+                      kUseStubCache);
 
   BIND(&miss);
   {
@@ -2887,6 +2882,7 @@ void AccessorAssembler::KeyedLoadICGeneric(const LoadICParameters* p) {
   VARIABLE(var_index, MachineType::PointerRepresentation());
   VARIABLE(var_unique, MachineRepresentation::kTagged, p->name());
   Label if_index(this), if_unique_name(this), if_notunique(this),
+      if_stub_cache_miss(this, Label::kDeferred),
       if_other(this, Label::kDeferred), if_runtime(this, Label::kDeferred);
 
   Node* receiver = p->receiver();
@@ -2917,8 +2913,8 @@ void AccessorAssembler::KeyedLoadICGeneric(const LoadICParameters* p) {
     LoadICParameters pp(p, var_unique.value());
     Node* receiver_map = LoadMap(receiver);
     Node* instance_type = LoadMapInstanceType(receiver_map);
-    GenericPropertyLoad(receiver, receiver_map, instance_type, &pp,
-                        &if_runtime);
+    GenericPropertyLoad(receiver, receiver_map, instance_type, &pp, &if_runtime,
+                        &if_stub_cache_miss);
   }
 
   BIND(&if_notunique);
@@ -2944,11 +2940,19 @@ void AccessorAssembler::KeyedLoadICGeneric(const LoadICParameters* p) {
         Node* receiver_map = LoadMap(receiver);
         Node* instance_type = LoadMapInstanceType(receiver_map);
         GenericPropertyLoad(receiver, receiver_map, instance_type, &pp,
-                            &if_runtime, kDontUseStubCache);
+                            &if_runtime, &if_runtime, kDontUseStubCache);
       }
     } else {
       Goto(&if_runtime);
     }
+  }
+
+  BIND(&if_stub_cache_miss);
+  {
+    // TODO(jkummerow): Check if the property exists on the prototype
+    // chain. If it doesn't, then there's no point in missing.
+    TailCallRuntime(Runtime::kKeyedLoadIC_Miss, p->context(), p->receiver(),
+                    p->name(), p->slot(), p->vector());
   }
 
   BIND(&if_runtime);

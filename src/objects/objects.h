@@ -287,6 +287,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   IS_TYPE_FUNCTION_DECL(NullOrUndefined, /* unused */)
 #undef IS_TYPE_FUNCTION_DECL
 
+  V8_INLINE bool IsJSApiObject() const;
   V8_INLINE bool IsZero() const;
   V8_INLINE bool IsNoSharedNameSentinel() const;
 
