@@ -22,6 +22,30 @@
       "revId": "cceefb093e8c5231dd5a7eb2b5c7c59331224e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e959c5_86fd038c",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-08-07T10:50:47Z",
+      "side": 1,
+      "message": "Not quite the same. The \"case \" is only if we use switch.",
+      "parentUuid": "df71d0d9_2481d114",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 38
+      },
+      "revId": "cceefb093e8c5231dd5a7eb2b5c7c59331224e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
