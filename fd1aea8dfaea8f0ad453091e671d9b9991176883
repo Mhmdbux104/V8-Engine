@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7dab192_b150e91d",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-08-07T07:21:29Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary anymore. Unless you specify testing shards for this with lower prio.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 6,
+        "endLine": 1223,
+        "endChar": 46
+      },
+      "revId": "fd1aea8dfaea8f0ad453091e671d9b9991176883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744b97ad_4204d52b",
+        "filename": "gatekeeper/mail_notifiers.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-08-07T07:21:29Z",
+      "side": 1,
+      "message": "remove hyphen?",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "fd1aea8dfaea8f0ad453091e671d9b9991176883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
