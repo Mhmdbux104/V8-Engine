@@ -34,6 +34,24 @@
       "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714e1ba6_cd6ae248",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-07T12:56:04Z",
+      "side": 1,
+      "message": "Isn\u0027t the execution context is defined by each microtask? So for microtasks we need to find the context explicitly somehow.",
+      "parentUuid": "b4baea6a_a9242d39",
+      "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
