@@ -16,6 +16,24 @@
       "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4baea6a_a9242d39",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115913
+      },
+      "writtenOn": "2019-08-07T11:06:39Z",
+      "side": 1,
+      "message": "\u003e   (The stack trace had only addressed)\n\nI meant addresses.",
+      "parentUuid": "36076257_2313f7d7",
+      "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
