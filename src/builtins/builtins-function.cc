@@ -56,6 +56,7 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
     builder.AppendCharacter('\n');
     parameters_end_pos = builder.Length();
     builder.AppendCString(") {\n");
+
     if (argc > 0) {
       Handle<String> body;
       ASSIGN_RETURN_ON_EXCEPTION(
@@ -91,6 +92,11 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
         Object);
     function = Handle<JSFunction>::cast(result);
     function->shared().set_name_should_print_as_anonymous(true);
+  }
+
+  Handle<Script> script(Script::cast(function->shared().script()), isolate);
+  if (script->line_offset() == 0) {
+    script->set_line_offset(-2);
   }
 
   // If new.target is equal to target then the function created
