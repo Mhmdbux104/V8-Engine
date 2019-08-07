@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c50377e_13a07ddb",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-07T07:18:53Z",
+      "side": 1,
+      "message": "Can we maybe simplify the below steps a bit? What I could imagine is:\n\n- always get {stack}\n- always get {message}\n- if {stack} and {message} exist:\n  - if {message} is included in {stack}, return {stack}\n  - else, return {class name}:{message}\n- if {stack} exists:\n  - return {stack}\n- if {message} exists:\n  - return {class name}: {message}\n- return {class name}",
+      "range": {
+        "startLine": 210,
+        "startChar": 9,
+        "endLine": 210,
+        "endChar": 28
+      },
+      "revId": "134f17bccc37f3719acf691ebf33387e27281468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a846c4cf_1bd20f22",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-07T07:18:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be described in the rules above. Why do we care about the Error type?",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 68
+      },
+      "revId": "134f17bccc37f3719acf691ebf33387e27281468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ebd61f_bf6f59fb",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-07T07:18:53Z",
+      "side": 1,
+      "message": "What happens if stack is shorter than className?",
+      "range": {
+        "startLine": 228,
+        "startChar": 22,
+        "endLine": 228,
+        "endChar": 54
+      },
+      "revId": "134f17bccc37f3719acf691ebf33387e27281468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
