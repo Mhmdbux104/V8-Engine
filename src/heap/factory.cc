@@ -3743,6 +3743,7 @@ Handle<StackFrameInfo> Factory::NewStackFrameInfo(
   info->set_type_name(*type_name);
   info->set_eval_origin(*eval_origin);
   info->set_wasm_module_name(*wasm_module_name);
+  info->set_wasm_instance(*frame->GetWasmInstance());
 
   info->set_is_eval(frame->IsEval());
   info->set_is_constructor(is_constructor);

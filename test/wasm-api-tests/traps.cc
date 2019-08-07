@@ -10,6 +10,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+using ::wasm::Frame;
 using ::wasm::Message;
 
 namespace {
@@ -34,7 +35,9 @@ TEST_F(WasmCapiTest, Traps) {
   uint32_t callback_index = builder()->AddImport(CStrVector("callback"), &sig);
   byte code[] = {WASM_CALL_FUNCTION0(callback_index)};
   AddExportedFunction(CStrVector("callback"), code, sizeof(code), &sig);
-  byte code2[] = {WASM_UNREACHABLE, WASM_I32V_1(1)};
+  // The first constant is a 4-byte dummy so that the {unreachable} trap
+  // has a more interesting offset.
+  byte code2[] = {WASM_I32V_3(0), WASM_UNREACHABLE, WASM_I32V_1(1)};
   AddExportedFunction(CStrVector("unreachable"), code2, sizeof(code2), &sig);
 
   own<FuncType*> func_type = FuncType::make(
@@ -48,11 +51,35 @@ TEST_F(WasmCapiTest, Traps) {
   own<Trap*> cpp_trap = cpp_trapping_func->call();
   EXPECT_NE(nullptr, cpp_trap.get());
   ExpectMessage("Uncaught Error: callback abort", cpp_trap->message());
+  own<Frame*> frame = cpp_trap->origin();
+  EXPECT_TRUE(frame->instance()->same(instance()));
+  EXPECT_EQ(1u, frame->func_index());
+  EXPECT_EQ(1u, frame->func_offset());
+  EXPECT_EQ(97u, frame->module_offset());
+  vec<Frame*> trace = cpp_trap->trace();
+  EXPECT_EQ(1u, trace.size());
+  frame = trace[0].move();
+  EXPECT_TRUE(frame->instance()->same(instance()));
+  EXPECT_EQ(1u, frame->func_index());
+  EXPECT_EQ(1u, frame->func_offset());
+  EXPECT_EQ(97u, frame->module_offset());
 
   Func* wasm_trapping_func = GetExportedFunction(1);
   own<Trap*> wasm_trap = wasm_trapping_func->call();
   EXPECT_NE(nullptr, wasm_trap.get());
   ExpectMessage("Uncaught RuntimeError: unreachable", wasm_trap->message());
+  frame = wasm_trap->origin();
+  EXPECT_TRUE(frame->instance()->same(instance()));
+  EXPECT_EQ(2u, frame->func_index());
+  EXPECT_EQ(5u, frame->func_offset());
+  EXPECT_EQ(106u, frame->module_offset());
+  trace = wasm_trap->trace();
+  EXPECT_EQ(1u, trace.size());
+  frame = trace[0].move();
+  EXPECT_TRUE(frame->instance()->same(instance()));
+  EXPECT_EQ(2u, frame->func_index());
+  EXPECT_EQ(5u, frame->func_offset());
+  EXPECT_EQ(106u, frame->module_offset());
 }
 
 }  // namespace wasm

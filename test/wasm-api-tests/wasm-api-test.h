@@ -136,6 +136,7 @@ class WasmCapiTest : public ::testing::Test {
   Engine* engine() { return engine_.get(); }
   Store* store() { return store_.get(); }
   Module* module() { return module_.get(); }
+  Instance* instance() { return instance_.get(); }
   const vec<Extern*>& exports() { return exports_; }
 
   FunctionSig* wasm_i_i_sig() { return &wasm_i_i_sig_; }
