@@ -155,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "1db76c07_0c06f06c",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2019-08-07T19:38:42Z",
+      "side": 1,
+      "message": "I\u0027m suggesting a change in Chromium\u0027s zlib to make your use case easier while avoiding code duplication, check: https://chromium-review.googlesource.com/c/chromium/src/+/1742295\n\nThat should allow to just include the compression_utils_portable.h/cc and that should avoid duplicating the GZipHelpers code.\n:-)",
+      "parentUuid": "5c99e57f_c9fe33bd",
+      "revId": "31ba6aea61d6ebd769e93a3325e584c4defe25fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad350560_2e6b9633",
         "filename": "src/third_party/zlib/compression_utils.h",
         "patchSetId": 13
