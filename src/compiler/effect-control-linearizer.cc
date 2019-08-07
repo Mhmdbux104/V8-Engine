@@ -4778,6 +4778,8 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
     // The {index} is equal to the negated out of property index plus 1.
     __ Bind(&if_outofobject);
     {
+      // TODO(solanes): Is properties a known pointer? What about the other
+      // ForJSObjectPropertiesOrHash?
       Node* properties =
           __ LoadField(AccessBuilder::ForJSObjectPropertiesOrHash(), object);
       Node* offset =

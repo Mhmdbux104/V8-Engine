@@ -472,6 +472,20 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
       return node;
     }
     op = simplified()->CheckBigInt(use_info.feedback());
+  } else if (output_rep == MachineRepresentation::kTagged) {
+    if (!output_type.Maybe(Type::SignedSmall()) ||
+        /* node->opcode() == IrOpcode::kOsrValue ||*/
+        node->opcode() == IrOpcode::kPhi) {
+      return node;
+    }
+
+    // if (node->opcode() == IrOpcode::kOsrValue) {
+    //   DCHECK_EQ(OsrValueIndexOf(node->op()), -500);
+    // }
+
+    // TODO(turbofan): Consider adding a Bailout operator that just deopts
+    // for TaggedSigned output representation.
+    op = simplified()->CheckedTaggedToTaggedPointer(use_info.feedback());
   } else if (output_rep == MachineRepresentation::kCompressedPointer) {
     if (use_info.type_check() == TypeCheckKind::kBigInt &&
         !output_type.Is(Type::BigInt())) {
@@ -489,6 +503,14 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
     op = simplified()->CheckBigInt(use_info.feedback());
   } else if (CanBeCompressedSigned(output_rep) &&
              use_info.type_check() == TypeCheckKind::kHeapObject) {
+    if (!output_type.Maybe(Type::SignedSmall())) {
+      op = machine()->ChangeCompressedPointerToTaggedPointer();
+    } else {
+      // TODO(turbofan): Consider adding a Bailout operator that just deopts
+      // for CompressedSigned output representation.
+      op = simplified()->CheckedCompressedToTaggedPointer(use_info.feedback());
+    }
+  } else if (output_rep == MachineRepresentation::kCompressed) {
     if (!output_type.Maybe(Type::SignedSmall())) {
       op = machine()->ChangeCompressedPointerToTaggedPointer();
     } else {
@@ -1743,8 +1765,8 @@ Node* RepresentationChanger::InsertTruncateInt64ToInt32(Node* node) {
 
 Node* RepresentationChanger::InsertChangeCompressedPointerToTaggedPointer(
     Node* node) {
-  return jsgraph()->graph()->NewNode(machine()->ChangeCompressedToTagged(),
-                                     node);
+  return jsgraph()->graph()->NewNode(
+      machine()->ChangeCompressedPointerToTaggedPointer(), node);
 }
 
 Node* RepresentationChanger::InsertChangeCompressedToTagged(Node* node) {
