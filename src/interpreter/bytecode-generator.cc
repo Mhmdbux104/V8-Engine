@@ -1978,8 +1978,49 @@ bool BytecodeGenerator::ShouldOptimizeAsOneShot() const {
          info()->literal()->is_oneshot_iife();
 }
 
+struct ClassAccessors : public ZoneObject {
+  ClassAccessors() : getter(nullptr), setter(nullptr) {}
+  bool has_both() const { return getter != nullptr && setter != nullptr; }
+  ClassLiteral::Property* getter;
+  ClassLiteral::Property* setter;
+};
+
+class BytecodeGenerator::ClassAccessorTable : public ZoneHashMap {
+ public:
+  explicit ClassAccessorTable(Zone* zone)
+      : ZoneHashMap(8, ZoneAllocationPolicy(zone)) {}
+
+  // Track the accessor property in the accessor table. Returns the accessor
+  // pair inserted or updated.
+  ClassAccessors* Add(Zone* zone, ClassLiteral::Property* property) {
+    DCHECK(property->kind() == ClassLiteral::Property::GETTER ||
+           property->kind() == ClassLiteral::Property::SETTER);
+    const AstRawString* name = property->private_name_var()->raw_name();
+    Entry* p =
+        ZoneHashMap::LookupOrInsert(const_cast<AstRawString*>(name),
+                                    name->Hash(), ZoneAllocationPolicy(zone));
+    ClassAccessors* accessors = reinterpret_cast<ClassAccessors*>(p->value);
+
+    if (accessors == nullptr) {
+      DCHECK_EQ(name, p->key);
+      accessors = new (zone) ClassAccessors();
+      p->value = accessors;
+    }
+
+    if (property->kind() == ClassLiteral::Property::GETTER) {
+      DCHECK_NULL(accessors->getter);
+      accessors->getter = property;
+    } else {
+      DCHECK_NULL(accessors->setter);
+      accessors->setter = property;
+    }
+
+    return accessors;
+  }
+};
+
 void BytecodeGenerator::BuildPrivateClassMemberNameAssignment(
-    ClassLiteral::Property* property) {
+    ClassLiteral::Property* property, ClassAccessorTable* map) {
   DCHECK(property->is_private());
   switch (property->kind()) {
     case ClassLiteral::Property::FIELD: {
@@ -2007,8 +2048,35 @@ void BytecodeGenerator::BuildPrivateClassMemberNameAssignment(
     }
     case ClassLiteral::Property::GETTER:
     case ClassLiteral::Property::SETTER: {
-      // TODO(joyee): Private accessors are not yet supported.
-      // Make them noops for now.
+      ClassAccessors* accessors = map->Add(zone(), property);
+
+      // We need to keep the order in which the code is emitted stable.
+      // The first accessor with all necessary declarations present is
+      // compiled first.
+      // Delay assignment until we have all necessary components.
+      if (property->private_name_var()->mode() ==
+              VariableMode::kPrivateGetterAndSetter &&
+          !accessors->has_both()) {
+        break;
+      }
+
+      RegisterAllocationScope register_scope(this);
+      RegisterList accessors_reg = register_allocator()->NewRegisterList(2);
+      if (accessors->getter == nullptr) {
+        builder()->LoadNull().StoreAccumulatorInRegister(accessors_reg[0]);
+      } else {
+        VisitForRegisterValue(accessors->getter->value(), accessors_reg[0]);
+      }
+
+      if (accessors->setter == nullptr) {
+        builder()->LoadNull().StoreAccumulatorInRegister(accessors_reg[1]);
+      } else {
+        VisitForRegisterValue(accessors->setter->value(), accessors_reg[1]);
+      }
+      builder()->CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
+      BuildVariableAssignment(property->private_name_var(), Token::INIT,
+                              HoleCheckMode::kElided);
+      break;
     }
   }
 }
@@ -2042,6 +2110,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         .LoadConstantPoolEntry(class_boilerplate_entry)
         .StoreAccumulatorInRegister(class_boilerplate);
 
+    ClassAccessorTable private_accessors(zone());
     // Create computed names and method values nodes to store into the literal.
     for (int i = 0; i < expr->properties()->length(); i++) {
       ClassLiteral::Property* property = expr->properties()->at(i);
@@ -2078,7 +2147,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
       }
 
       if (property->is_private()) {
-        BuildPrivateClassMemberNameAssignment(property);
+        BuildPrivateClassMemberNameAssignment(property, &private_accessors);
         // The private fields are initialized in the initializer function and
         // the private brand for the private methods are initialized in the
         // constructor instead.
@@ -2131,12 +2200,31 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     for (int i = 0; i < expr->properties()->length(); i++) {
       RegisterAllocationScope register_scope(this);
       ClassLiteral::Property* property = expr->properties()->at(i);
-      // TODO(joyee): do the same for private accessors when they are
-      // implemented.
       if (property->NeedsHomeObjectOnClassPrototype()) {
         Register func = register_allocator()->NewRegister();
         BuildVariableLoad(property->private_name_var(), HoleCheckMode::kElided);
         builder()->StoreAccumulatorInRegister(func);
+        switch (property->kind()) {
+          // Getters and setters need to be loaded from the AccessorPair.
+          case ClassLiteral::Property::GETTER: {
+            builder()
+                ->CallRuntime(Runtime::kLoadPrivateGetter, func)
+                .StoreAccumulatorInRegister(func);
+            break;
+          }
+          case ClassLiteral::Property::SETTER: {
+            builder()
+                ->CallRuntime(Runtime::kLoadPrivateSetter, func)
+                .StoreAccumulatorInRegister(func);
+            break;
+          }
+          case ClassLiteral::Property::METHOD: {
+            // Methods can be directly loaded from the variable.
+            break;
+          }
+          default:
+            UNREACHABLE();
+        }
         VisitSetHomeObject(func, prototype, property);
       }
     }
