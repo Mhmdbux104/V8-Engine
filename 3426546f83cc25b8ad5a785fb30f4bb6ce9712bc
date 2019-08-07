@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "acfd57a3_5ef03c24",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d61c35_8db73586",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b59ce5cf_b64823c0",
         "filename": "src/objects/objects.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feecfadd_8ccb3a3c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6163,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59ce5cf_b64823c0",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1bf1b909_e41f2cbd",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6165,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cbbcbca_7696397c",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1a007e9_a444da33",
         "filename": "src/objects/objects.cc",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df50342_1814c6f4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6173,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a007e9_a444da33",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d1dbeb2e_fffb748d",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Yes, in MatchFromCallFromJs, line:\n  JSRegExp regexp_obj \u003d JSRegExp::cast(Object(regexp));",
+      "parentUuid": "be9b4111_d3cc0011",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c231be8_c3044170",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 9
@@ -98,6 +188,24 @@
       "writtenOn": "2019-08-07T12:43:50Z",
       "side": 1,
       "message": "nit: Also here (and MatchForCallFromRuntime), it would be easier to grasp changes if the code didn\u0027t move unnecessarily.",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f9f400_1cd1be1b",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Changed this so the order of methods is more similar.",
+      "parentUuid": "9c231be8_c3044170",
       "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "8df5173d_a251529f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0051a748_3e3220b4",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13738a9f_ab3b0071",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 9
@@ -135,6 +261,24 @@
       "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890b676d_bfa58f68",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13738a9f_ab3b0071",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "562dd0fd_11e8972f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Changed back to the original order and added a DCHECK for else branch.",
+      "parentUuid": "683f912a_02450783",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f75b16e3_d6ac8d83",
         "filename": "src/regexp/regexp.h",
         "patchSetId": 9
@@ -169,6 +331,24 @@
       "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88b9acb_a30d584f",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T16:10:42Z",
+      "side": 1,
+      "message": "Changed to the second option so that we avoid having to reference the values as:\n  RegExpCompileData::CompilationTarget::{kBytecode, kNative}",
+      "parentUuid": "f75b16e3_d6ac8d83",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
