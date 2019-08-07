@@ -1016,6 +1016,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ movq(i.OutputRegister(), rbp);
       }
       break;
+    case kArchStackPointerGreaterThan: {
+      const size_t value_index = 0;
+      if (instr->InputAt(value_index)->IsRegister()) {
+        __ cmpq(rsp, i.InputRegister(value_index));
+      } else {
+        __ cmpq(rsp, i.MemoryOperand(value_index));
+      }
+      break;
+    }
     case kArchTruncateDoubleToI: {
       auto result = i.OutputRegister();
       auto input = i.InputDoubleRegister(0);
