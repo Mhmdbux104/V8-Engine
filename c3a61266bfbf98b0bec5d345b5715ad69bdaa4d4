@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc4c52f4_7b7811c8",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-07T16:31:19Z",
+      "side": 1,
+      "message": "Is this safe?",
+      "range": {
+        "startLine": 2217,
+        "startChar": 29,
+        "endLine": 2217,
+        "endChar": 68
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a9f7e4_3624b6bd",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-07T16:31:19Z",
+      "side": 1,
+      "message": "Is this safe?",
+      "range": {
+        "startLine": 2376,
+        "startChar": 38,
+        "endLine": 2376,
+        "endChar": 77
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f01c9750_a1515097",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-07T16:31:19Z",
+      "side": 1,
+      "message": "Is this safe?",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 66
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
