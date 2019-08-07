@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "256486af_8287c51e",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-07T13:24:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in an anonymous namespace?",
+      "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff68be3f_774288f3",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-07T13:24:28Z",
+      "side": 1,
+      "message": "Is something missing here? This looks like a recursion...",
+      "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa460700_8412acc1",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-07T13:24:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in an anonymous namespace?",
+      "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff760803_6a03c504",
+        "filename": "test/wasm-api-tests/traps.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-07T13:24:28Z",
+      "side": 1,
+      "message": "Having this constant here seems fragile. I wonder if it were worth to decode the module bytes here in the test, extract the start offset of the function, then add the func_offset on it, and then check if that\u0027s the same as frame-\u003emodule_offset(). I already see this test hurting us every time we update something in the wasm-module-builder.",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
