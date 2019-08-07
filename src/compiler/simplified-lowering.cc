@@ -156,6 +156,11 @@ UseInfo TruncatingUseInfoFromRepresentation(MachineRepresentation rep) {
   UNREACHABLE();
 }
 
+// TODO(solanes): Why is this either tagged or word? Is it because of the deopt?
+// This asks for an AnyTagged, and since we have an AnyCompressed, we just
+// insert the Change node Figure out if we can do something here, or in
+// representation changer.
+// TODO(solanes): Can we change this to TaggedPointer?
 UseInfo UseInfoForBasePointer(const FieldAccess& access) {
   return access.tag() != 0 ? UseInfo::AnyTagged() : UseInfo::Word();
 }
