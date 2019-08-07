@@ -163,9 +163,9 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
     maybe_result = Execution::TryRunMicrotasks(isolate, this, &maybe_exception);
     processed_microtask_count =
         static_cast<int>(finished_microtask_count_ - base_count);
-    TRACE_EVENT_END1("v8.execute", "RunMicrotasks", "microtask_count",
-                     processed_microtask_count);
   }
+  TRACE_EVENT_END1("v8.execute", "RunMicrotasks", "microtask_count",
+                   processed_microtask_count);
 
   // If execution is terminating, clean up and propagate that to TryCatch scope.
   if (maybe_result.is_null() && maybe_exception.is_null()) {
