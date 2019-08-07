@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98237747_11160f74",
+        "filename": "src/execution/microtask-queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-07T11:01:11Z",
+      "side": 1,
+      "message": "Could we instead insert this (and the code below) into a new scope and leave the TRACE_EVENT_END1 in the same scope as the corresponding TRACE_EVENT_BEGIN0?",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 33
+      },
+      "revId": "d2c83aad2f9910ebab8a62b283778e9ed8bd8e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
