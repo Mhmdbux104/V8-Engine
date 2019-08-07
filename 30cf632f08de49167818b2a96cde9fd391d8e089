@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a25355e_4e9573d2",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T11:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a788813_b41398d4",
+      "range": {
+        "startLine": 2348,
+        "startChar": 15,
+        "endLine": 2348,
+        "endChar": 33
+      },
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6036dc66_bf5506dd",
         "filename": "src/objects/js-regexp-inl.h",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b1032577_658cfd95",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T11:57:17Z",
+      "side": 1,
+      "message": "Unfortunately, I deleted this comment :(",
+      "parentUuid": "6036dc66_bf5506dd",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccbc9a08_cefcf6b9",
         "filename": "src/regexp/regexp.h",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1796f034_05dc88f4",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-07T11:57:17Z",
+      "side": 1,
+      "message": "I changed it the method names to CanGenerate{Bytecode,NativeCode} and the corresponding bool values in JSRegExp::JsRegExpVerify to can_be_{interpreted,native}. I think this makes more sense when you take into account the purpose of the methods. :)",
+      "parentUuid": "ccbc9a08_cefcf6b9",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
