@@ -16,6 +16,24 @@
       "revId": "9d57f3095fc0e613ce93d8e84765f377585528bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de6fa8ec_df4dc851",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1116071
+      },
+      "writtenOn": "2019-08-07T21:38:29Z",
+      "side": 1,
+      "message": "Done. Extracted the logic of wrapping exception and saving it to the details so that it\u0027s shared between other methods too.",
+      "parentUuid": "a31997db_e310dea5",
+      "revId": "9d57f3095fc0e613ce93d8e84765f377585528bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
