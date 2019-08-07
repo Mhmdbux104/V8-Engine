@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "06771858_b8ea0998",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T09:36:50Z",
+      "side": 1,
+      "message": "I created the constant because it is used in 3 (far-removed) spots in the source. It helps make the connection between the spots and makes it less likely that someone will change 1 spot and forget about the other in the future. Wdyt, still want me to inline it?",
+      "parentUuid": "6a0ba986_cee84264",
+      "revId": "ad8c21ac8f8ec7a9e13a757596cf6725049bd7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "427c25bb_9ada2502",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "da57edfe_3ce13a63",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T09:36:50Z",
+      "side": 1,
+      "message": "Yes I agree. I didn\u0027t want to clutter this CL by updating all related spots, was planning to do this in a follow-up. I can revert this change here and apply all of it later.",
+      "parentUuid": "427c25bb_9ada2502",
+      "revId": "ad8c21ac8f8ec7a9e13a757596cf6725049bd7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6edcab53_460c517a",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "ad8c21ac8f8ec7a9e13a757596cf6725049bd7d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba58805f_8ecaebe9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T09:36:50Z",
+      "side": 1,
+      "message": "I switched to a named constant for the 0, that makes it clearer.",
+      "parentUuid": "6edcab53_460c517a",
+      "revId": "ad8c21ac8f8ec7a9e13a757596cf6725049bd7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
