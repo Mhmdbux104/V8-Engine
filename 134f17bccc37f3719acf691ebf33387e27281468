@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a76ea86_4f98d53f",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-07T08:09:13Z",
+      "side": 1,
+      "message": "Simplified even more (as discussed offline):\n\n- if {stack} exists:\n  - return {stack}\n- if {message} exists:\n  - return {class name}: {message}\n- return {class name}",
+      "parentUuid": "4c50377e_13a07ddb",
+      "range": {
+        "startLine": 210,
+        "startChar": 9,
+        "endLine": 210,
+        "endChar": 28
+      },
+      "revId": "134f17bccc37f3719acf691ebf33387e27281468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a846c4cf_1bd20f22",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "17bf88da_c0e9ec8e",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-07T08:09:13Z",
+      "side": 1,
+      "message": "No idea, removed for now.",
+      "parentUuid": "a846c4cf_1bd20f22",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 68
+      },
+      "revId": "134f17bccc37f3719acf691ebf33387e27281468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1ebd61f_bf6f59fb",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "134f17bccc37f3719acf691ebf33387e27281468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4290da35_3756a38c",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-07T08:09:13Z",
+      "side": 1,
+      "message": "Removed as well. Just as an FYI, {substring} uses std::string::substr under the hood, which is safe and will return as many characters as possible, but not read past the bounds of {stack}.",
+      "parentUuid": "d1ebd61f_bf6f59fb",
+      "range": {
+        "startLine": 228,
+        "startChar": 22,
+        "endLine": 228,
+        "endChar": 54
+      },
+      "revId": "134f17bccc37f3719acf691ebf33387e27281468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
