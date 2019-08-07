@@ -96,6 +96,40 @@
     },
     {
       "key": {
+        "uuid": "12e26335_828a1717",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Oh, let me clarify from offline discussion: I did not mean to just remove the #ifdef DEBUG. My suggestion was to move the verification code into a helper function\n\n #ifdef DEBUG\n namespace {\n   bool RegExpCodeIsValidForPreCompilation(...) { ... }\n }\n #endif\n\nand then this spot inside CompileIrregexp becomes simply\n\n DCHECK(RegExpCodeIsValidForPreCompilation(...))\n\nWe can also not use the helper function, but then please keep the #ifdef DEBUG.",
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81231da9_0464e108",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Just making sure, is this the right line to replace? We are in the branch for non-interpreted regexps here, interpreted regexps start below in line 518.",
+      "revId": "30cf632f08de49167818b2a96cde9fd391d8e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccbc9a08_cefcf6b9",
         "filename": "src/regexp/regexp.h",
         "patchSetId": 8

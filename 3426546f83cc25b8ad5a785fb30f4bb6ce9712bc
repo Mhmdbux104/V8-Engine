@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2d61c35_8db73586",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Please comment here that this could be Smi kUninitializedValue, a ByteArray, or Code.",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59ce5cf_b64823c0",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6163,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Huh? This method returns a bool, so I guess this would be \u0027return false\u0027?",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cbbcbca_7696397c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Please do an explicit conversion to bool: \u0027Smi::ToInt(...) !\u003d 0\u0027",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a007e9_a444da33",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Please add DCHECKS for FLAG_trace_regexp_tier_up and TypeTag() \u003d\u003d JSRegExp::IRREGEXP here. Likewise, as appropriate, in the other methods above.",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9b4111_d3cc0011",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Nit: is this include still needed?",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c231be8_c3044170",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "nit: Also here (and MatchForCallFromRuntime), it would be easier to grasp changes if the code didn\u0027t move unnecessarily.",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0051a748_3e3220b4",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "You could move this inside the PrintF above:\n\n PrintF(\"JSRegExp object %p %s size: %d\\n\",\n   reinterpret_cast\u003cvoid*\u003e(re-\u003eptr()),\n   re-\u003eShouldProduceBytecode() ? \"bytecode\" : \"native code\",\n   ...\n   );",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13738a9f_ab3b0071",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Please add DCHECK(regexp-\u003eShouldProduceBytecode()) to clarify what the if condition was.",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "683f912a_02450783",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "So nothing changed here besides the if condition, right? For future CLs, this would be clearer by keeping unchanged code unmodified (in this case the branch order was changed).",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f75b16e3_d6ac8d83",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-07T12:43:50Z",
+      "side": 1,
+      "message": "Nit: Since we\u0027re in v8::internal here, I\u0027d suggest disambiguating this somehow. Either move the declaration inside RegExpCompileData or RegExp, or make it an \u0027enum class RegExpCompilationTarget\u0027.",
+      "revId": "3426546f83cc25b8ad5a785fb30f4bb6ce9712bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
