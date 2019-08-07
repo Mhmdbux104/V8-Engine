@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df71d0d9_2481d114",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-07T09:52:59Z",
+      "side": 1,
+      "message": "This seems to be the same both times? You could pull it out of the #if V8_USE_COMPUTED_GOTO. Up to you.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 38
+      },
+      "revId": "cceefb093e8c5231dd5a7eb2b5c7c59331224e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
