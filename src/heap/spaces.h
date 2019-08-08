@@ -749,7 +749,7 @@ class MemoryChunk : public BasicMemoryChunk {
   // Updates invalidated_slots after array left-trimming.
   template <RememberedSetType type>
   void MoveObjectWithInvalidatedSlots(HeapObject old_start,
-                                      HeapObject new_start);
+                                      HeapObject new_start, int new_size);
   template <RememberedSetType type>
   bool RegisteredObjectWithInvalidatedSlots(HeapObject object);
   template <RememberedSetType type>

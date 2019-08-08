@@ -1528,23 +1528,30 @@ bool MemoryChunk::RegisteredObjectWithInvalidatedSlots(HeapObject object) {
 }
 
 template void MemoryChunk::MoveObjectWithInvalidatedSlots<OLD_TO_NEW>(
-    HeapObject old_start, HeapObject new_start);
+    HeapObject old_start, HeapObject new_start, int new_size);
 template void MemoryChunk::MoveObjectWithInvalidatedSlots<OLD_TO_OLD>(
-    HeapObject old_start, HeapObject new_start);
+    HeapObject old_start, HeapObject new_start, int new_size);
 
 template <RememberedSetType type>
 void MemoryChunk::MoveObjectWithInvalidatedSlots(HeapObject old_start,
-                                                 HeapObject new_start) {
+                                                 HeapObject new_start,
+                                                 int new_size) {
   DCHECK_LT(old_start, new_start);
   DCHECK_EQ(MemoryChunk::FromHeapObject(old_start),
             MemoryChunk::FromHeapObject(new_start));
-  if (!ShouldSkipEvacuationSlotRecording() && invalidated_slots<type>()) {
+  if (!ShouldSkipEvacuationSlotRecording()) {
+    if (invalidated_slots<type>() == nullptr) {
+      AllocateInvalidatedSlots<type>();
+    }
+
     auto it = invalidated_slots<type>()->find(old_start);
     if (it != invalidated_slots<type>()->end()) {
       int old_size = it->second;
       int delta = static_cast<int>(new_start.address() - old_start.address());
       invalidated_slots<type>()->erase(it);
       (*invalidated_slots<type>())[new_start] = old_size - delta;
+    } else {
+      invalidated_slots<type>()->insert(std::make_pair(new_start, new_size));
     }
   }
 }
