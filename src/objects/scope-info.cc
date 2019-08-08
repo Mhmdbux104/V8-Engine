@@ -508,26 +508,22 @@ bool ScopeInfo::is_declaration_scope() const {
 }
 
 int ScopeInfo::ContextLength() const {
-  if (length() > 0) {
-    int context_locals = ContextLocalCount();
-    bool function_name_context_slot =
-        FunctionVariableField::decode(Flags()) == CONTEXT;
-    bool force_context = ForceContextAllocationField::decode(Flags());
-    bool has_context =
-        context_locals > 0 || force_context || function_name_context_slot ||
-        scope_type() == WITH_SCOPE || scope_type() == CLASS_SCOPE ||
-        (scope_type() == BLOCK_SCOPE && CallsSloppyEval() &&
-         is_declaration_scope()) ||
-        (scope_type() == FUNCTION_SCOPE && CallsSloppyEval()) ||
-        (scope_type() == FUNCTION_SCOPE && IsAsmModule()) ||
-        scope_type() == MODULE_SCOPE;
+  if (length() == 0) return 0;
+  int context_locals = ContextLocalCount();
+  bool function_name_context_slot =
+      FunctionVariableField::decode(Flags()) == CONTEXT;
+  bool force_context = ForceContextAllocationField::decode(Flags());
+  bool has_context = context_locals > 0 || force_context ||
+                     function_name_context_slot || scope_type() == WITH_SCOPE ||
+                     (scope_type() == BLOCK_SCOPE && CallsSloppyEval() &&
+                      is_declaration_scope()) ||
+                     (scope_type() == FUNCTION_SCOPE && CallsSloppyEval()) ||
+                     (scope_type() == FUNCTION_SCOPE && IsAsmModule()) ||
+                     scope_type() == MODULE_SCOPE;
 
-    if (has_context) {
-      return Context::MIN_CONTEXT_SLOTS + context_locals +
-             (function_name_context_slot ? 1 : 0);
-    }
-  }
-  return 0;
+  if (!has_context) return 0;
+  return Context::MIN_CONTEXT_SLOTS + context_locals +
+         (function_name_context_slot ? 1 : 0);
 }
 
 bool ScopeInfo::HasReceiver() const {

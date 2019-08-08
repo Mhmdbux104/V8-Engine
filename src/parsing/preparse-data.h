@@ -173,7 +173,9 @@ class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
 
   // Saves the information needed for allocating the Scope's (and its
   // subscopes') variables.
-  void SaveScopeAllocationData(DeclarationScope* scope, Parser* parser);
+  inline void SaveScopeAllocationData(DeclarationScope* scope, Parser* parser) {
+    if (has_data_) SaveScopeAllocationDataImpl(scope, parser);
+  }
 
   // In some cases, PreParser cannot produce the same Scope structure as
   // Parser. If it happens, we're unable to produce the data that would enable
@@ -210,10 +212,11 @@ class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
   void FinalizeChildren(Zone* zone);
   void AddChild(PreparseDataBuilder* child);
 
+  void SaveScopeAllocationDataImpl(DeclarationScope* scope, Parser* parser);
   void SaveDataForScope(Scope* scope);
   void SaveDataForVariable(Variable* var);
   void SaveDataForInnerScopes(Scope* scope);
-  bool SaveDataForSkippableFunction(PreparseDataBuilder* builder);
+  V8_INLINE bool SaveDataForSkippableFunction(PreparseDataBuilder* builder);
 
   void CopyByteData(Zone* zone);
 

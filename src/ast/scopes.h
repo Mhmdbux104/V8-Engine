@@ -1034,7 +1034,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   bool has_this_reference() const { return has_this_reference_; }
   void UsesThis() {
     set_has_this_reference();
-    GetReceiverScope()->receiver()->ForceContextAllocation();
+    GetReceiverScope()->receiver()->set_force_context_allocation();
   }
 
  private:
