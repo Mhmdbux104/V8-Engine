@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3230bfa6_7741887b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-08T12:28:59Z",
+      "side": 1,
+      "message": "Hmm but this isn\u0027t just when there are no feedback vectors -- the IsUndfined(p-\u003evector()) check below is skipped. We always check the stub cache for generic property load. Should this be gated on no feedback vectors?",
+      "parentUuid": "430a7bbe_0408289a",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fb30aad_03c2b8d6",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 6
@@ -53,6 +71,42 @@
     },
     {
       "key": {
+        "uuid": "63c6c3b0_8f94ceba",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-08T12:28:59Z",
+      "side": 1,
+      "message": "But we are using it for IsUndefined(p-\u003evector()) right now.. unless I\u0027m missing something. We check the instance type and directly jump to the stub cache if it\u0027s an API object irrespective of whether the feedback vector exists or not.",
+      "parentUuid": "6b204e5a_67ad8f38",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988b620a_0508d238",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-08T12:28:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2fb30aad_03c2b8d6",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9948c00_5900f875",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec97113_ce3f83d1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-08T12:28:59Z",
+      "side": 1,
+      "message": "The lookup iterator isn\u0027t set up until much later. I used `object` which I think should be the same as it.GetReceiver()",
+      "parentUuid": "f9948c00_5900f875",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
