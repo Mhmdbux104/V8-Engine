@@ -52,6 +52,24 @@
       "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f39bf3_37b61ea5",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115913
+      },
+      "writtenOn": "2019-08-08T05:45:32Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not sure how to get the context explicitly. It looks like accessing |native_context()| causes crashes on some unit tests. Would it be possible to check if the context exists safely?",
+      "parentUuid": "714e1ba6_cd6ae248",
+      "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
