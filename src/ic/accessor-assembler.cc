@@ -426,38 +426,20 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
       module_export(this, Label::kDeferred), proxy(this, Label::kDeferred),
       native_data_property(this, Label::kDeferred),
       api_getter(this, Label::kDeferred);
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)), &field);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
-         &constant);
+  Label* labels[11] = {&field,      &constant,     &nonexistent,
+                       &normal,     &accessor,     &native_data_property,
+                       &api_getter, &api_getter,   &global,
+                       &proxy,      &module_export};
+  int32_t values[11] = {
+      LoadHandler::kField,       LoadHandler::kConstant,
+      LoadHandler::kNonExistent, LoadHandler::kNormal,
+      LoadHandler::kAccessor,    LoadHandler::kNativeDataProperty,
+      LoadHandler::kApiGetter,   LoadHandler::kApiGetterHolderIsPrototype,
+      LoadHandler::kGlobal,      LoadHandler::kProxy,
+      LoadHandler::kModuleExport};
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
-         &nonexistent);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNormal)),
-         &normal);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kAccessor)),
-         &accessor);
-
-  GotoIf(
-      WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNativeDataProperty)),
-      &native_data_property);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiGetter)),
-         &api_getter);
-
-  GotoIf(WordEqual(handler_kind,
-                   IntPtrConstant(LoadHandler::kApiGetterHolderIsPrototype)),
-         &api_getter);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kGlobal)),
-         &global);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kProxy)), &proxy);
-
-  Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kModuleExport)),
-         &module_export, &interceptor);
+  Switch(TruncateIntPtrToInt32(handler_kind), &interceptor, values, labels, 11);
 
   BIND(&field);
   HandleLoadField(holder, handler_word, var_double_value, rebox_double,
@@ -617,42 +599,51 @@ void AccessorAssembler::HandleLoadICSmiHandlerHasNamedCase(
     const LazyLoadICParameters* p, Node* holder, TNode<IntPtrT> handler_kind,
     Label* miss, ExitPoint* exit_point) {
   Label return_true(this), return_false(this), return_lookup(this),
-      normal(this), global(this);
+      normal_or_global(this), normal(this), global(this);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)),
-         &return_true);
+  const int kNormalOrGlobalIfKindBelow = 4;
+  STATIC_ASSERT(LoadHandler::kNormal < kNormalOrGlobalIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kGlobal < kNormalOrGlobalIfKindBelow);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
-         &return_true);
+  // Every kind between 3 and 10 returns true.
+  const int kAlwaysTrueIfKindBelow = 10;
+  STATIC_ASSERT(LoadHandler::kField >= kNormalOrGlobalIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kConstant >= kNormalOrGlobalIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kAccessor >= kNormalOrGlobalIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kNativeDataProperty >= kNormalOrGlobalIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kApiGetter >= kNormalOrGlobalIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kApiGetterHolderIsPrototype >=
+                kNormalOrGlobalIfKindBelow);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
-         &return_false);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNormal)),
-         &normal);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kAccessor)),
-         &return_true);
+  STATIC_ASSERT(LoadHandler::kField < kAlwaysTrueIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kConstant < kAlwaysTrueIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kAccessor < kAlwaysTrueIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kNativeDataProperty < kAlwaysTrueIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kApiGetter < kAlwaysTrueIfKindBelow);
+  STATIC_ASSERT(LoadHandler::kApiGetterHolderIsPrototype <
+                kAlwaysTrueIfKindBelow);
 
   GotoIf(
-      WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNativeDataProperty)),
-      &return_true);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiGetter)),
+      IntPtrLessThan(handler_kind, IntPtrConstant(kNormalOrGlobalIfKindBelow)),
+      &normal_or_global);
+  GotoIf(IntPtrLessThan(handler_kind, IntPtrConstant(kAlwaysTrueIfKindBelow)),
          &return_true);
-
-  GotoIf(WordEqual(handler_kind,
-                   IntPtrConstant(LoadHandler::kApiGetterHolderIsPrototype)),
-         &return_true);
-
-  Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kGlobal)), &global,
-         &return_lookup);
+  Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
+         &return_false, &return_lookup);
 
   BIND(&return_true);
   exit_point->Return(TrueConstant());
 
   BIND(&return_false);
   exit_point->Return(FalseConstant());
+
+  BIND(&normal_or_global);
+  CSA_ASSERT(
+      this,
+      Word32Or(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNormal)),
+               WordEqual(handler_kind, IntPtrConstant(LoadHandler::kGlobal))));
+  Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNormal)), &normal,
+         &global);
 
   BIND(&return_lookup);
   {
