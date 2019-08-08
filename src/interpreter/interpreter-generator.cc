@@ -2288,6 +2288,57 @@ IGNITION_HANDLER(JumpIfNotUndefinedConstant, InterpreterAssembler) {
   JumpIfWordNotEqual(accumulator, UndefinedConstant(), relative_jump);
 }
 
+// JumpIfUndefinedOrNull <imm>
+//
+// Jump by the number of bytes represented by an immediate operand if the object
+// referenced by the accumulator is the undefined constant or the null constant.
+IGNITION_HANDLER(JumpIfUndefinedOrNull, InterpreterAssembler) {
+  Node* accumulator = GetAccumulator();
+  Node* relative_jump = BytecodeOperandUImmWord(0);
+
+  Label if_undefined(this), if_notundefined(this), if_null(this),
+      if_notnull(this);
+  Branch(IsUndefined(accumulator), &if_undefined, &if_notundefined);
+
+  BIND(&if_undefined);
+  Jump(relative_jump);
+
+  BIND(&if_notundefined);
+  Branch(IsNull(accumulator), &if_null, &if_notnull);
+
+  BIND(&if_null);
+  Jump(relative_jump);
+
+  BIND(&if_notnull);
+  Dispatch();
+}
+
+// JumpIfUndefinedOrNullConstant <idx>
+//
+// Jump by the number of bytes in the Smi in the |idx| entry in the constant
+// pool if the object referenced by the accumulator is the undefined constant or
+// the null constant.
+IGNITION_HANDLER(JumpIfUndefinedOrNullConstant, InterpreterAssembler) {
+  Node* accumulator = GetAccumulator();
+  Node* relative_jump = LoadAndUntagConstantPoolEntryAtOperandIndex(0);
+
+  Label if_undefined(this), if_notundefined(this), if_null(this),
+      if_notnull(this);
+  Branch(IsUndefined(accumulator), &if_undefined, &if_notundefined);
+
+  BIND(&if_undefined);
+  Jump(relative_jump);
+
+  BIND(&if_notundefined);
+  Branch(IsNull(accumulator), &if_null, &if_notnull);
+
+  BIND(&if_null);
+  Jump(relative_jump);
+
+  BIND(&if_notnull);
+  Dispatch();
+}
+
 // JumpIfJSReceiver <imm>
 //
 // Jump by the number of bytes represented by an immediate operand if the object
