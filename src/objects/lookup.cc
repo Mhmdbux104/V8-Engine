@@ -467,7 +467,7 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
   Handle<Map> new_map = Map::Update(isolate_, old_map);
   if (!new_map->is_dictionary_map()) {
     new_map = Map::PrepareForDataProperty(
-        isolate(), new_map, descriptor_number(), new_constness, value);
+        isolate_, new_map, descriptor_number(), new_constness, value);
 
     if (old_map.is_identical_to(new_map)) {
       // Update the property details if the representation was None.
