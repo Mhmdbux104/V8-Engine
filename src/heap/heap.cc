@@ -2996,17 +2996,15 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   FixedArrayBase new_object =
       FixedArrayBase::cast(HeapObject::FromAddress(new_start));
 
-  // Move corresponding invalidated object to the right
-  MemoryChunk::FromHeapObject(new_object)
-      ->MoveObjectWithInvalidatedSlots<OLD_TO_NEW>(filler, new_object);
+  // FixedArrays should never be invalidated.
+  DCHECK(!MemoryChunk::FromHeapObject(object)
+              ->IsRegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(object));
+  DCHECK(!MemoryChunk::FromHeapObject(object)
+              ->IsRegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(object));
 
   // Handle invalidated old-to-old slots.
   if (incremental_marking()->IsCompacting() &&
       MayContainRecordedSlots(new_object)) {
-    // If the array was right-trimmed before, then it is registered in
-    // the invalidated_slots.
-    MemoryChunk::FromHeapObject(new_object)
-        ->MoveObjectWithInvalidatedSlots<OLD_TO_OLD>(filler, new_object);
     // We have to clear slots in the free space to avoid stale old-to-old slots.
     // Note we cannot use ClearFreedMemoryMode of CreateFillerObjectAt because
     // we need pointer granularity writes to avoid race with the concurrent
@@ -3084,19 +3082,6 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   int old_size = object.Size();
   Address old_end = object.address() + old_size;
   Address new_end = old_end - bytes_to_trim;
-
-  // Register the array as an object with invalidated old-to-old slots. We
-  // cannot use NotifyObjectLayoutChange as it would mark the array black,
-  // which is not safe for left-trimming because left-trimming re-pushes
-  // only grey arrays onto the marking worklist.
-  if (incremental_marking()->IsCompacting() &&
-      MayContainRecordedSlots(object)) {
-    // Ensure that the object survives because the InvalidatedSlotsFilter will
-    // compute its size from its map during pointers updating phase.
-    incremental_marking()->WhiteToGreyAndPush(object);
-    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-    chunk->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, old_size);
-  }
 
   // Technically in new space this write might be omitted (except for
   // debug mode which iterates through the heap), but to play safer

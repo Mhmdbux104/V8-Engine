@@ -1520,33 +1520,21 @@ bool MemoryChunk::RegisteredObjectWithInvalidatedSlots(HeapObject object) {
     // Invalidated slots do not matter if we are not recording slots.
     return true;
   }
+  return IsRegisteredObjectWithInvalidatedSlots<type>(object);
+}
+
+template bool MemoryChunk::IsRegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(
+    HeapObject object);
+template bool MemoryChunk::IsRegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(
+    HeapObject object);
+
+template <RememberedSetType type>
+bool MemoryChunk::IsRegisteredObjectWithInvalidatedSlots(HeapObject object) {
   if (invalidated_slots<type>() == nullptr) {
     return false;
   }
   return invalidated_slots<type>()->find(object) !=
          invalidated_slots<type>()->end();
-}
-
-template void MemoryChunk::MoveObjectWithInvalidatedSlots<OLD_TO_NEW>(
-    HeapObject old_start, HeapObject new_start);
-template void MemoryChunk::MoveObjectWithInvalidatedSlots<OLD_TO_OLD>(
-    HeapObject old_start, HeapObject new_start);
-
-template <RememberedSetType type>
-void MemoryChunk::MoveObjectWithInvalidatedSlots(HeapObject old_start,
-                                                 HeapObject new_start) {
-  DCHECK_LT(old_start, new_start);
-  DCHECK_EQ(MemoryChunk::FromHeapObject(old_start),
-            MemoryChunk::FromHeapObject(new_start));
-  if (!ShouldSkipEvacuationSlotRecording() && invalidated_slots<type>()) {
-    auto it = invalidated_slots<type>()->find(old_start);
-    if (it != invalidated_slots<type>()->end()) {
-      int old_size = it->second;
-      int delta = static_cast<int>(new_start.address() - old_start.address());
-      invalidated_slots<type>()->erase(it);
-      (*invalidated_slots<type>())[new_start] = old_size - delta;
-    }
-  }
 }
 
 void MemoryChunk::ReleaseLocalTracker() {

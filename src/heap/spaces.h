@@ -746,12 +746,10 @@ class MemoryChunk : public BasicMemoryChunk {
   template <RememberedSetType type>
   V8_EXPORT_PRIVATE void RegisterObjectWithInvalidatedSlots(HeapObject object,
                                                             int size);
-  // Updates invalidated_slots after array left-trimming.
-  template <RememberedSetType type>
-  void MoveObjectWithInvalidatedSlots(HeapObject old_start,
-                                      HeapObject new_start);
   template <RememberedSetType type>
   bool RegisteredObjectWithInvalidatedSlots(HeapObject object);
+  template <RememberedSetType type>
+  bool IsRegisteredObjectWithInvalidatedSlots(HeapObject object);
   template <RememberedSetType type>
   InvalidatedSlots* invalidated_slots() {
     return invalidated_slots_[type];
