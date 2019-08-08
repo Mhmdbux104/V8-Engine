@@ -2996,17 +2996,15 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   FixedArrayBase new_object =
       FixedArrayBase::cast(HeapObject::FromAddress(new_start));
 
-  // Move corresponding invalidated object to the right
-  MemoryChunk::FromHeapObject(new_object)
-      ->MoveObjectWithInvalidatedSlots<OLD_TO_NEW>(filler, new_object);
+  // FixedArrays should never be invalidated.
+  DCHECK(!MemoryChunk::FromAddress(object)
+              ->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(object));
+  DCHECK(!MemoryChunk::FromAddress(object)
+              ->RegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(object));
 
   // Handle invalidated old-to-old slots.
   if (incremental_marking()->IsCompacting() &&
       MayContainRecordedSlots(new_object)) {
-    // If the array was right-trimmed before, then it is registered in
-    // the invalidated_slots.
-    MemoryChunk::FromHeapObject(new_object)
-        ->MoveObjectWithInvalidatedSlots<OLD_TO_OLD>(filler, new_object);
     // We have to clear slots in the free space to avoid stale old-to-old slots.
     // Note we cannot use ClearFreedMemoryMode of CreateFillerObjectAt because
     // we need pointer granularity writes to avoid race with the concurrent
