@@ -70,6 +70,24 @@
       "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c74f3134_05cb677b",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-08T06:33:57Z",
+      "side": 1,
+      "message": "accession isolate-\u003enative_context() only gives you the context that you have entered. This doesn\u0027t work for running the microtask queue since we enter the context of every microtask before executing it, so there may not be a current context here.\n\nMicrotasks are run in generated code, see here: https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-microtask-queue-gen.cc?q\u003dbuiltins-micro\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d149",
+      "parentUuid": "61f39bf3_37b61ea5",
+      "revId": "e77e65f159b6d3218e3c43b51991a3714c3ebc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
