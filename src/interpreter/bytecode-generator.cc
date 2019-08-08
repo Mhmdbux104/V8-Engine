@@ -5005,6 +5005,9 @@ void BytecodeGenerator::VisitBinaryOperation(BinaryOperation* binop) {
     case Token::AND:
       VisitLogicalAndExpression(binop);
       break;
+    case Token::NULLISH:
+      VisitNullishExpression(binop);
+      break;
     default:
       VisitArithmeticExpression(binop);
       break;
@@ -5021,6 +5024,9 @@ void BytecodeGenerator::VisitNaryOperation(NaryOperation* expr) {
       break;
     case Token::AND:
       VisitNaryLogicalAndExpression(expr);
+      break;
+    case Token::NULLISH:
+      VisitNaryNullishExpression(expr);
       break;
     default:
       VisitNaryArithmeticExpression(expr);
@@ -5463,6 +5469,47 @@ void BytecodeGenerator::VisitNaryLogicalTest(
                else_labels, fallthrough);
 }
 
+void BytecodeGenerator::VisitNullishTestSubExpression(
+    Expression* expr, BytecodeLabels* then_labels, BytecodeLabels* else_labels,
+    int coverage_slot) {
+  BytecodeLabels test_next(zone());
+  test_next.Bind(builder());
+
+  BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
+}
+
+void BytecodeGenerator::VisitNullishTest(Expression* left, Expression* right,
+                                         int right_coverage_slot) {
+  TestResultScope* test_result = execution_result()->AsTest();
+  BytecodeLabels* then_labels = test_result->then_labels();
+  BytecodeLabels* else_labels = test_result->else_labels();
+  TestFallthrough fallthrough = test_result->fallthrough();
+
+  VisitNullishTestSubExpression(left, then_labels, else_labels,
+                                right_coverage_slot);
+  // The last test has the same then, else and fallthrough as the parent test.
+  VisitForNullish(right, then_labels, else_labels, fallthrough);
+}
+
+void BytecodeGenerator::VisitNaryNullishTest(
+    NaryOperation* expr, const NaryCodeCoverageSlots* coverage_slots) {
+  DCHECK_GT(expr->subsequent_length(), 0);
+
+  TestResultScope* test_result = execution_result()->AsTest();
+  BytecodeLabels* then_labels = test_result->then_labels();
+  BytecodeLabels* else_labels = test_result->else_labels();
+  TestFallthrough fallthrough = test_result->fallthrough();
+
+  VisitNullishTestSubExpression(expr->first(), then_labels, else_labels,
+                                coverage_slots->GetSlotFor(0));
+  for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
+    VisitNullishTestSubExpression(expr->subsequent(i), then_labels, else_labels,
+                                  coverage_slots->GetSlotFor(i + 1));
+  }
+  // The last test has the same then, else and fallthrough as the parent test.
+  VisitForNullish(expr->subsequent(expr->subsequent_length() - 1), then_labels,
+                  else_labels, fallthrough);
+}
 bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
                                                     BytecodeLabels* end_labels,
                                                     int coverage_slot) {
@@ -5492,6 +5539,22 @@ bool BytecodeGenerator::VisitLogicalAndSubExpression(Expression* expr,
     TypeHint type_hint = VisitForAccumulatorValue(expr);
     builder()->JumpIfFalse(ToBooleanModeFromTypeHint(type_hint),
                            end_labels->New());
+  }
+
+  BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
+
+  return false;
+}
+
+bool BytecodeGenerator::VisitNullishSubExpression(Expression* expr,
+                                                  BytecodeLabels* end_labels,
+                                                  int coverage_slot) {
+  if (!expr->IsNullOrUndefinedLiteral()) {
+    VisitForAccumulatorValue(expr);
+    end_labels->Bind(builder());
+    return true;
+  } else {
+    builder()->JumpIfNull(end_labels->New()).JumpIfUndefined(end_labels->New());
   }
 
   BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
@@ -5615,6 +5678,68 @@ void BytecodeGenerator::VisitNaryLogicalAndExpression(NaryOperation* expr) {
       }
     }
     // We have to visit the last value even if it's false, because we need its
+    // actual value.
+    VisitForAccumulatorValue(expr->subsequent(expr->subsequent_length() - 1));
+    end_labels.Bind(builder());
+  }
+}
+
+void BytecodeGenerator::VisitNullishExpression(BinaryOperation* binop) {
+  Expression* left = binop->left();
+  Expression* right = binop->right();
+
+  int right_coverage_slot =
+      AllocateBlockCoverageSlotIfEnabled(binop, SourceRangeKind::kRight);
+
+  if (execution_result()->IsTest()) {
+    TestResultScope* test_result = execution_result()->AsTest();
+    if (!left->IsNullOrUndefinedLiteral()) {
+      builder()->Jump(test_result->NewThenLabel());
+    } else if (left->IsNullOrUndefinedLiteral() &&
+               right->IsNullOrUndefinedLiteral()) {
+      BuildIncrementBlockCoverageCounterIfEnabled(right_coverage_slot);
+      builder()->Jump(test_result->NewElseLabel());
+    } else {
+      VisitNullishTest(left, right, right_coverage_slot);
+    }
+    test_result->SetResultConsumedByTest();
+  } else {
+    BytecodeLabels end_labels(zone());
+    if (VisitNullishSubExpression(left, &end_labels, right_coverage_slot)) {
+      return;
+    }
+    VisitForAccumulatorValue(right);
+    end_labels.Bind(builder());
+  }
+}
+
+void BytecodeGenerator::VisitNaryNullishExpression(NaryOperation* expr) {
+  Expression* first = expr->first();
+  DCHECK_GT(expr->subsequent_length(), 0);
+
+  NaryCodeCoverageSlots coverage_slots(this, expr);
+
+  if (execution_result()->IsTest()) {
+    TestResultScope* test_result = execution_result()->AsTest();
+    if (!first->IsNullOrUndefinedLiteral()) {
+      builder()->Jump(test_result->NewThenLabel());
+    } else {
+      VisitNaryNullishTest(expr, &coverage_slots);
+    }
+    test_result->SetResultConsumedByTest();
+  } else {
+    BytecodeLabels end_labels(zone());
+    if (VisitNullishSubExpression(first, &end_labels,
+                                  coverage_slots.GetSlotFor(0))) {
+      return;
+    }
+    for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
+      if (VisitNullishSubExpression(expr->subsequent(i), &end_labels,
+                                    coverage_slots.GetSlotFor(i + 1))) {
+        return;
+      }
+    }
+    // We have to visit the last value even if it's true, because we need its
     // actual value.
     VisitForAccumulatorValue(expr->subsequent(expr->subsequent_length() - 1));
     end_labels.Bind(builder());
@@ -5962,6 +6087,52 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
   if (!result_consumed) {
     BuildTest(ToBooleanModeFromTypeHint(type_hint), then_labels, else_labels,
               fallthrough);
+  }
+}
+
+void BytecodeGenerator::BuildNullish(BytecodeLabels* then_labels,
+                                     BytecodeLabels* else_labels,
+                                     TestFallthrough fallthrough) {
+  switch (fallthrough) {
+    case TestFallthrough::kThen:
+      builder()
+          ->JumpIfNull(else_labels->New())
+          .JumpIfUndefined(else_labels->New());
+      break;
+    case TestFallthrough::kElse:
+      builder()->JumpIfNotNull(then_labels->New());
+      break;
+    case TestFallthrough::kNone:
+      builder()->JumpIfNotNull(then_labels->New());
+      builder()->Jump(else_labels->New());
+      break;
+  }
+}
+
+// Visits the expression |expr| for testing its boolean value and jumping to the
+// |then| or |other| label depending on value and short-circuit semantics
+void BytecodeGenerator::VisitForNullish(Expression* expr,
+                                        BytecodeLabels* then_labels,
+                                        BytecodeLabels* else_labels,
+                                        TestFallthrough fallthrough) {
+  bool result_consumed;
+  TypeHint type_hint;
+  {
+    // To make sure that all temporary registers are returned before generating
+    // jumps below, we ensure that the result scope is deleted before doing so.
+    // Dead registers might be materialized otherwise.
+    TestResultScope test_result(this, then_labels, else_labels, fallthrough);
+    Visit(expr);
+    result_consumed = test_result.result_consumed_by_test();
+    type_hint = test_result.type_hint();
+    // Labels and fallthrough might have been mutated, so update based on
+    // TestResultScope.
+    then_labels = test_result.then_labels();
+    else_labels = test_result.else_labels();
+    fallthrough = test_result.fallthrough();
+  }
+  if (!result_consumed) {
+    BuildNullish(then_labels, else_labels, fallthrough);
   }
 }
 

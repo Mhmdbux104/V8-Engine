@@ -30,18 +30,18 @@ namespace internal {
 /* Binary operators */
 /* ADD and SUB are at the end since they are UnaryOp */
 #define BINARY_OP_TOKEN_LIST(T, E) \
-  E(T, BIT_OR, "|", 6)             \
-  E(T, BIT_XOR, "^", 7)            \
-  E(T, BIT_AND, "&", 8)            \
-  E(T, SHL, "<<", 11)              \
-  E(T, SAR, ">>", 11)              \
-  E(T, SHR, ">>>", 11)             \
-  E(T, MUL, "*", 13)               \
-  E(T, DIV, "/", 13)               \
-  E(T, MOD, "%", 13)               \
-  E(T, EXP, "**", 14)              \
-  E(T, ADD, "+", 12)               \
-  E(T, SUB, "-", 12)
+  E(T, BIT_OR, "|", 7)             \
+  E(T, BIT_XOR, "^", 8)            \
+  E(T, BIT_AND, "&", 9)            \
+  E(T, SHL, "<<", 12)              \
+  E(T, SAR, ">>", 12)              \
+  E(T, SHR, ">>>", 12)             \
+  E(T, MUL, "*", 14)               \
+  E(T, DIV, "/", 14)               \
+  E(T, MOD, "%", 14)               \
+  E(T, EXP, "**", 15)              \
+  E(T, ADD, "+", 13)               \
+  E(T, SUB, "-", 13)
 
 #define EXPAND_BINOP_ASSIGN_TOKEN(T, name, string, precedence) \
   T(ASSIGN_##name, string "=", 2)
@@ -95,8 +95,9 @@ namespace internal {
   /* IsBinaryOp() relies on this block of enum values */           \
   /* being contiguous and sorted in the same order! */             \
   T(COMMA, ",", 1)                                                 \
-  T(OR, "||", 4)                                                   \
-  T(AND, "&&", 5)                                                  \
+  T(NULLISH, "??", 4)                                              \
+  T(OR, "||", 5)                                                   \
+  T(AND, "&&", 6)                                                  \
                                                                    \
   /* Unary operators, starting at ADD in BINARY_OP_TOKEN_LIST  */  \
   /* IsUnaryOp() relies on this block of enum values */            \
@@ -118,16 +119,16 @@ namespace internal {
   /* Compare operators sorted by precedence. */                    \
   /* IsCompareOp() relies on this block of enum values */          \
   /* being contiguous and sorted in the same order! */             \
-  T(EQ, "==", 9)                                                   \
-  T(EQ_STRICT, "===", 9)                                           \
-  T(NE, "!=", 9)                                                   \
-  T(NE_STRICT, "!==", 9)                                           \
-  T(LT, "<", 10)                                                   \
-  T(GT, ">", 10)                                                   \
-  T(LTE, "<=", 10)                                                 \
-  T(GTE, ">=", 10)                                                 \
-  K(INSTANCEOF, "instanceof", 10)                                  \
-  K(IN, "in", 10)                                                  \
+  T(EQ, "==", 10)                                                  \
+  T(EQ_STRICT, "===", 10)                                          \
+  T(NE, "!=", 10)                                                  \
+  T(NE_STRICT, "!==", 10)                                          \
+  T(LT, "<", 11)                                                   \
+  T(GT, ">", 11)                                                   \
+  T(LTE, "<=", 11)                                                 \
+  T(GTE, ">=", 11)                                                 \
+  K(INSTANCEOF, "instanceof", 11)                                  \
+  K(IN, "in", 11)                                                  \
                                                                    \
   /* Keywords (ECMA-262, section 7.5.2, page 13). */               \
   K(BREAK, "break", 0)                                             \
