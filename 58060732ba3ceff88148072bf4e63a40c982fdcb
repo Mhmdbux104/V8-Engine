@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "430a7bbe_0408289a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-08-08T08:54:10Z",
+      "side": 1,
+      "message": "May be also add even when there are no feedback vectors.",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb30aad_03c2b8d6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-08-08T08:54:10Z",
+      "side": 1,
+      "message": "Since we now also check the stub cache, LoadIC_Uninitialized would be larger. I don\u0027t think it would cause a noticeable perf regressions. Just in case we see any, we could try deferring this path for LoadIC_Uninitialized.",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9948c00_5900f875",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-08-08T08:54:10Z",
+      "side": 1,
+      "message": "How about\nuse_ic \u003d FLAG_use_ic \u0026\u0026 (state() !\u003d NO_FEEDBACK || (ISLoadIC() \u0026\u0026 it.GetReceiver()-\u003eIsJSApiObject()). Then we could avoid on NO_FEEDBACK below.",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
