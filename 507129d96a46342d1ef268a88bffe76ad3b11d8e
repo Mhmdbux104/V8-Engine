@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aaf46c44_4058799b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 10263,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-08T11:11:26Z",
+      "side": 1,
+      "message": "To calculate the index value bits in case the string doesn\u0027t have it? \n\nAgreed, I\u0027ll add a TODO for now and add it in the follow on patch. I think the current CL improves the status quo so it\u0027s ok land without this. Let me know if you think otherwise.",
+      "parentUuid": "2f0bcd1a_07f56d65",
+      "revId": "507129d96a46342d1ef268a88bffe76ad3b11d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9af3fc06_b3d9f119",
         "filename": "src/ic/ic.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "507129d96a46342d1ef268a88bffe76ad3b11d8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02ae44d_d74374d9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-08T11:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af3fc06_b3d9f119",
+      "revId": "507129d96a46342d1ef268a88bffe76ad3b11d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
