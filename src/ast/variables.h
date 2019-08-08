@@ -62,28 +62,28 @@ class Variable final : public ZoneObject {
   bool has_forced_context_allocation() const {
     return ForceContextAllocationField::decode(bit_field_);
   }
-  void ForceContextAllocation() {
-    DCHECK(IsUnallocated() || IsContextSlot() || IsLookupSlot() ||
-           location() == VariableLocation::MODULE);
-    bit_field_ = ForceContextAllocationField::update(bit_field_, true);
+  void set_force_context_allocation(bool value = true) {
+    DCHECK_IMPLIES(value, IsUnallocated() || IsContextSlot() ||
+                              IsLookupSlot() ||
+                              location() == VariableLocation::MODULE);
+    bit_field_ |= ForceContextAllocationField::encode(value);
   }
   bool is_used() { return IsUsedField::decode(bit_field_); }
-  void set_is_used() { bit_field_ = IsUsedField::update(bit_field_, true); }
+  void set_is_used(bool value = true) {
+    bit_field_ |= IsUsedField::encode(value);
+  }
   MaybeAssignedFlag maybe_assigned() const {
     return MaybeAssignedFlagField::decode(bit_field_);
   }
-  void SetMaybeAssigned() {
-    // If this variable is dynamically shadowing another variable, then that
-    // variable could also be assigned (in the non-shadowing case).
-    if (has_local_if_not_shadowed()) {
-      // Avoid repeatedly marking the same tree of variables by only recursing
-      // when this variable's maybe_assigned status actually changes.
-      if (!maybe_assigned()) {
-        local_if_not_shadowed()->SetMaybeAssigned();
-      }
-      DCHECK(local_if_not_shadowed()->maybe_assigned());
+  void SetMaybeAssigned(bool value = true) {
+    if (!value) return;
+    Variable* var = this;
+    // Mark variable and all unmarked shadowed variables as assigned.
+    while (!var->maybe_assigned()) {
+      var->set_maybe_assigned();
+      if (V8_LIKELY(!var->has_local_if_not_shadowed())) return;
+      var = var->local_if_not_shadowed();
     }
-    set_maybe_assigned();
   }
 
   bool requires_brand_check() const {
@@ -234,7 +234,8 @@ class Variable final : public ZoneObject {
   uint16_t bit_field_;
 
   void set_maybe_assigned() {
-    bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
+    STATIC_ASSERT(kMaybeAssigned == (kMaybeAssigned | kNotAssigned));
+    bit_field_ |= MaybeAssignedFlagField::encode(kMaybeAssigned);
   }
 
   using VariableModeField = BitField16<VariableMode, 0, 4>;

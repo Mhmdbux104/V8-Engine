@@ -977,7 +977,7 @@ class ParserBase {
       expression_scope()->RecordThisUse();
     } else {
       closure_scope->set_has_this_reference();
-      var->ForceContextAllocation();
+      var->set_force_context_allocation();
     }
     return var;
   }

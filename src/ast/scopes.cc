@@ -891,7 +891,7 @@ Variable* Scope::DeclareLocal(const AstRawString* name, VariableMode mode,
   // assigned because they might be accessed by a lazily parsed top-level
   // function, which, for efficiency, we preparse without variable tracking.
   if (is_script_scope() || is_module_scope()) {
-    if (mode != VariableMode::kConst) var->SetMaybeAssigned();
+    var->SetMaybeAssigned(mode != VariableMode::kConst);
     var->set_is_used();
   }
 
@@ -1068,7 +1068,7 @@ Variable* Scope::NewTemporary(const AstRawString* name,
   Variable* var = new (zone()) Variable(scope, name, VariableMode::kTemporary,
                                         NORMAL_VARIABLE, kCreatedInitialized);
   scope->AddLocal(var);
-  if (maybe_assigned == kMaybeAssigned) var->SetMaybeAssigned();
+  var->SetMaybeAssigned(maybe_assigned == kMaybeAssigned);
   return var;
 }
 
@@ -1372,8 +1372,8 @@ void Scope::CollectNonLocals(DeclarationScope* max_outer_scope,
         // allocated. If we resolved variables from lazy parsed scopes, we need
         // to context allocate the var.
         scope->ResolveTo(info, proxy, var);
-        if (!var->is_dynamic() && lookup != scope)
-          var->ForceContextAllocation();
+        var->set_force_context_allocation(!var->is_dynamic() &&
+                                          lookup != scope);
       }
     }
 
@@ -1406,7 +1406,7 @@ void Scope::AnalyzePartially(DeclarationScope* max_outer_scope,
         }
       } else {
         var->set_is_used();
-        if (proxy->is_assigned()) var->SetMaybeAssigned();
+        var->SetMaybeAssigned(proxy->is_assigned());
       }
     }
 
@@ -1823,10 +1823,9 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
     // optimisation.
     if (var != nullptr &&
         !(scope->is_eval_scope() && var->mode() == VariableMode::kDynamic)) {
-      if (mode == kParsedScope && force_context_allocation &&
-          !var->is_dynamic()) {
-        var->ForceContextAllocation();
-      }
+      var->set_force_context_allocation(mode == kParsedScope &&
+                                        force_context_allocation &&
+                                        !var->is_dynamic());
       return var;
     }
 
@@ -1894,8 +1893,8 @@ Variable* Scope::LookupWith(VariableProxy* proxy, Scope* scope,
   if (!var->is_dynamic() && var->IsUnallocated()) {
     DCHECK(!scope->already_resolved_);
     var->set_is_used();
-    var->ForceContextAllocation();
-    if (proxy->is_assigned()) var->SetMaybeAssigned();
+    var->set_force_context_allocation();
+    var->SetMaybeAssigned(proxy->is_assigned());
   }
   if (entry_point != nullptr) entry_point->variables_.Remove(var);
   Scope* target = entry_point == nullptr ? scope : entry_point;
@@ -2028,8 +2027,8 @@ void Scope::ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
     if (var != nullptr) {
       var->set_is_used();
       if (!var->is_dynamic()) {
-        var->ForceContextAllocation();
-        if (proxy->is_assigned()) var->SetMaybeAssigned();
+        var->set_force_context_allocation();
+        var->SetMaybeAssigned(proxy->is_assigned());
         return;
       }
     }
@@ -2073,7 +2072,7 @@ bool Scope::MustAllocate(Variable* var) {
   if (!var->raw_name()->IsEmpty() &&
       (inner_scope_calls_eval_ || is_catch_scope() || is_script_scope())) {
     var->set_is_used();
-    if (inner_scope_calls_eval_) var->SetMaybeAssigned();
+    var->SetMaybeAssigned(inner_scope_calls_eval_);
   }
   DCHECK(!var->has_forced_context_allocation() || var->is_used());
   // Global variables do not need to be allocated.
@@ -2147,7 +2146,7 @@ void DeclarationScope::AllocateParameterLocals() {
     if (has_mapped_arguments) {
       var->set_is_used();
       var->SetMaybeAssigned();
-      var->ForceContextAllocation();
+      var->set_force_context_allocation();
     }
     AllocateParameter(var, i);
   }
@@ -2360,7 +2359,7 @@ Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
     *was_added = true;
     result->set_mode(VariableMode::kPrivateGetterAndSetter);
   }
-  result->ForceContextAllocation();
+  result->set_force_context_allocation();
   return result;
 }
 
@@ -2569,7 +2568,7 @@ Variable* ClassScope::DeclareBrandVariable(AstValueFactory* ast_value_factory,
                             InitializationFlag::kNeedsInitialization,
                             MaybeAssignedFlag::kMaybeAssigned, &was_added);
   DCHECK(was_added);
-  brand->ForceContextAllocation();
+  brand->set_force_context_allocation();
   brand->set_is_used();
   EnsureRareData()->brand = brand;
   brand->set_initializer_position(class_token_pos);

@@ -2777,7 +2777,7 @@ void Parser::DeclareClassVariable(const AstRawString* name,
 Variable* Parser::CreateSyntheticContextVariable(const AstRawString* name) {
   VariableProxy* proxy =
       DeclareBoundVariable(name, VariableMode::kConst, kNoSourcePosition);
-  proxy->var()->ForceContextAllocation();
+  proxy->var()->set_force_context_allocation();
   return proxy->var();
 }
 
