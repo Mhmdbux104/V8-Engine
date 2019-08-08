@@ -44,6 +44,7 @@ class Code : public HeapObject {
   V(WASM_FUNCTION)          \
   V(WASM_TO_CAPI_FUNCTION)  \
   V(WASM_TO_JS_FUNCTION)    \
+  V(WASM_TO_HOST_FUNCTION)  \
   V(JS_TO_WASM_FUNCTION)    \
   V(JS_TO_JS_FUNCTION)      \
   V(WASM_INTERPRETER_ENTRY) \
