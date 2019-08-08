@@ -770,6 +770,24 @@
     },
     {
       "key": {
+        "uuid": "70791f2a_38b45133",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-08T10:58:29Z",
+      "side": 1,
+      "message": "Marking this as done now after offline confirmation.",
+      "parentUuid": "89004403_59be81ed",
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c2141af_8caa8847",
         "filename": "src/regexp/regexp-interpreter.h",
         "patchSetId": 4
@@ -1283,6 +1301,30 @@
       "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789f162a_996e3dd6",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-08T10:58:29Z",
+      "side": 1,
+      "message": "As per offline discussion, I\u0027ll leave this unchanged for now. I\u0027ll investigate futher and make the appropriate changes after https://chromium-review.googlesource.com/c/v8/v8/+/1692936 lands.",
+      "parentUuid": "402a3688_2200048d",
+      "range": {
+        "startLine": 499,
+        "startChar": 10,
+        "endLine": 502,
+        "endChar": 11
+      },
+      "revId": "835999a884808d6e9074bcfafc74d8dbcfbdab4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
