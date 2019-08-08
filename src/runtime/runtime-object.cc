@@ -235,7 +235,8 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
 
   Handle<Name> key;
   uint32_t index;
-  bool key_is_array_index = property->ToArrayIndex(&index);
+  bool key_is_array_index =
+      !property->IsString() && property->ToArrayIndex(&index);
 
   if (!key_is_array_index) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, key,

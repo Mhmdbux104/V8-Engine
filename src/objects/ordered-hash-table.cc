@@ -164,7 +164,7 @@ Handle<FixedArray> OrderedHashSet::ConvertToKeysArray(
     Object key = table->get(index);
     if (convert == GetKeysConversion::kConvertToString) {
       uint32_t index_value;
-      if (key.ToArrayIndex(&index_value)) {
+      if (!key.IsString() && key.ToArrayIndex(&index_value)) {
         // Avoid trashing the Number2String cache if indices get very large.
         bool use_cache = i < kMaxStringTableEntries;
         key = *isolate->factory()->Uint32ToString(index_value, use_cache);

@@ -570,6 +570,7 @@ bool Object::FitsRepresentation(Representation representation) {
 }
 
 bool Object::ToUint32(uint32_t* value) const {
+  DCHECK(!IsString());
   if (IsSmi()) {
     int num = Smi::ToInt(*this);
     if (num < 0) return false;
@@ -847,10 +848,12 @@ bool Map::IsCustomElementsReceiverMap() const {
 }
 
 bool Object::ToArrayLength(uint32_t* index) const {
+  DCHECK(!IsString());
   return Object::ToUint32(index);
 }
 
 bool Object::ToArrayIndex(uint32_t* index) const {
+  DCHECK(!IsString());
   return Object::ToUint32(index) && *index != kMaxUInt32;
 }
 
