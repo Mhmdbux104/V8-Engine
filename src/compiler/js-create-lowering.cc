@@ -1654,7 +1654,14 @@ Node* JSCreateLowering::AllocateFastLiteral(Node* effect, Node* control,
         value = effect = AllocateFastLiteral(effect, control,
                                              boilerplate_object, allocation);
       } else if (property_details.representation().IsDouble()) {
-        double number = boilerplate_value.AsHeapNumber().value();
+        double number;
+        DCHECK(boilerplate_value.IsHeapObject());
+        if (boilerplate_value.AsHeapObject().map().oddball_type() ==
+            OddballType::kUninitialized) {
+          number = bit_cast<double>(kHoleNanInt64);
+        } else {
+          number = boilerplate_value.AsHeapNumber().value();
+        }
         // Allocate a mutable HeapNumber box and store the value into it.
         AllocationBuilder builder(jsgraph(), effect, control);
         builder.Allocate(HeapNumber::kSize, allocation);
