@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c5a5b1_60f9539e",
+        "filename": "test/mjsunit/harmony/nullish.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-08-08T16:35:14Z",
+      "side": 1,
+      "message": "?? cannot immediately contain, or be contained within, an \u0026\u0026 or || operation. This should require parenthesis.",
+      "revId": "5d82b0c3a41613bdfa1d6113e95acdabe1890898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
