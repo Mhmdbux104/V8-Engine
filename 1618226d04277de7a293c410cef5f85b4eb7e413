@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "421a65f7_e0fa98a5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-08T10:46:35Z",
+      "side": 1,
+      "message": "As discussed offline, adding \"Null\" might fix the DCHECK crash on isolate tear down.",
+      "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9221494_1d43ad4a",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-08T10:46:35Z",
+      "side": 1,
+      "message": "Suggestion: {constexpr int kStackLimit \u003d 10;} directly in front for readability",
+      "range": {
+        "startLine": 314,
+        "startChar": 59,
+        "endLine": 314,
+        "endChar": 61
+      },
+      "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "256486af_8287c51e",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 1
@@ -47,6 +87,29 @@
       "writtenOn": "2019-08-07T13:24:28Z",
       "side": 1,
       "message": "Shouldn\u0027t this be in an anonymous namespace?",
+      "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1239e10_07ef53c2",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-08T10:46:35Z",
+      "side": 1,
+      "message": "nit: This could be extracted into a small helper \"CreateApiFrameFromInternal\" (or similar) that could take a frame or the array plus an index. Using it here and below could improve readability. No strong opinion though.",
+      "range": {
+        "startLine": 862,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 77
+      },
       "revId": "1618226d04277de7a293c410cef5f85b4eb7e413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
