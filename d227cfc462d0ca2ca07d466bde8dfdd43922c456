@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddce29e6_07fd0515",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2297,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T15:09:04Z",
+      "side": 1,
+      "message": "nit - you could move this after Bind(\u0026do_jump) for a micro-optimization",
+      "revId": "d227cfc462d0ca2ca07d466bde8dfdd43922c456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61beeec9_71270487",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T15:09:04Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d227cfc462d0ca2ca07d466bde8dfdd43922c456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
