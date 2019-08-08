@@ -22,6 +22,30 @@
       "revId": "f62367932dcd538c53b12dde957258d15776264f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1f596b_51a91fa2",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-08-08T11:26:18Z",
+      "side": 1,
+      "message": "Done. As discussed offline I moved this check to avoid nested if\u0027s. HasOptimizationMarker is necessary because we have a DCHECK for HasOptimizedCode in ClearOptimizationMarker in feedback vector to ensure we always clear optimization markers when optimizing.",
+      "parentUuid": "dd1cca95_c7a734f9",
+      "range": {
+        "startLine": 280,
+        "startChar": 8,
+        "endLine": 280,
+        "endChar": 48
+      },
+      "revId": "f62367932dcd538c53b12dde957258d15776264f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
