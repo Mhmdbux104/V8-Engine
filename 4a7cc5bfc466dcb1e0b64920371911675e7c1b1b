@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "924f474b_2306178c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-08T13:44:11Z",
+      "side": 1,
+      "message": "Suggestion: Rather than pass in the isolate just to initialize the StackGuard, you could pass in an initialized stack guard e.g. (not sure on the exact syntax)\n\n  isolate_data_(std::move(StackGuard(this))\n\nThen you avoid this cyclic dependency Isolate \u003c-\u003e IsolateData (although the IsolateData doesn\u0027t really depend on the Isolate as-is, so that\u0027s fine)",
+      "range": {
+        "startLine": 2888,
+        "startChar": 20,
+        "endLine": 2888,
+        "endChar": 24
+      },
+      "revId": "4a7cc5bfc466dcb1e0b64920371911675e7c1b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d9d1bb_7f63737e",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-08T13:44:11Z",
+      "side": 1,
+      "message": "There are a few places e.g. here where we mix int and intptr_t arithmetic or assign from intptr to int, which makes me a bit nervous - could you leave `interrupt_flags_` as an int for now or make all the arithmetic explicitly intptr?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "4a7cc5bfc466dcb1e0b64920371911675e7c1b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
