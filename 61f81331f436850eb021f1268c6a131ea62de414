@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48cb375c_29b9b5b9",
+        "filename": "test/unittests/api/access-check-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-08T06:38:55Z",
+      "side": 1,
+      "message": "Does it make sense to implement console.log in the delegate as unreachable?",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "61f81331f436850eb021f1268c6a131ea62de414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
