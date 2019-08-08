@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa070b0_0f96879b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T15:44:41Z",
+      "side": 1,
+      "message": "Any reason we can\u0027t just use AccessorTable (and template it so it can hold either ObjectLiteral::Accessors or ClassLiteral::Accessors? \nYou could also move ObjectLiteral::Accessors to be local in bytecode-generator since it\u0027s unused otherwise, and make that a templated Accessors\u003cClassLiteral::Property\u003e and Accessors\u003cObjectLiteral::Property\u003e to share this code.",
+      "range": {
+        "startLine": 1988,
+        "startChar": 25,
+        "endLine": 1988,
+        "endChar": 44
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dace2970_1bd6f347",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T15:44:41Z",
+      "side": 1,
+      "message": "Rather than doing this here, let\u0027s rework this to be more similar to VisitObjectLiteral, i.e., let\u0027s inline the BuildPrivateClassMemberNameAssignment into BuildClassLiteral, and only add the accessors to the accessors table here, then afterwards loop through accessor_table.ordered_accessors() and define the names there.\n\n(I\u0027m not sure on the syntax for private accessors, but this potentially behaves differently than object literals in the case of multiple definitions of the same getter / setter - in object literals we only ever define the accessors for the last with the name, here we would define an accessor pair each time we redefine an existing getter / setter).",
+      "range": {
+        "startLine": 2057,
+        "startChar": 6,
+        "endLine": 2061,
+        "endChar": 7
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a31374_4910c671",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2069,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T15:44:41Z",
+      "side": 1,
+      "message": "Let\u0027s use VisitObjectLiteralAccessor here (and rename it to VisitLiteralAccessor)",
+      "range": {
+        "startLine": 2065,
+        "startChar": 6,
+        "endLine": 2069,
+        "endChar": 7
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9268552_6a739bfd",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T15:44:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this need be defined in the header if my other comments are implemented.",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 27
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
