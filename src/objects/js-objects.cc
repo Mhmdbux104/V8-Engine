@@ -2607,7 +2607,7 @@ namespace {
 //     store.
 void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
                        Handle<Map> new_map) {
-  Handle<Map> old_map(object->map(), isolate);
+  Handle<Map> old_map(object->map(isolate), isolate);
   // In case of a regular transition.
   if (new_map->GetBackPointer(isolate) == *old_map) {
     // If the map does not add named properties, simply set the map.
@@ -3077,7 +3077,7 @@ void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
 }
 
 void JSObject::MigrateInstance(Isolate* isolate, Handle<JSObject> object) {
-  Handle<Map> original_map(object->map(), isolate);
+  Handle<Map> original_map(object->map(isolate), isolate);
   Handle<Map> map = Map::Update(isolate, original_map);
   map->set_is_migration_target(true);
   JSObject::MigrateToMap(isolate, object, map);
@@ -3138,18 +3138,6 @@ void JSObject::AddProperty(Isolate* isolate, Handle<JSObject> object,
   JSObject::AddProperty(isolate, object,
                         isolate->factory()->InternalizeUtf8String(name), value,
                         attributes);
-}
-
-// Reconfigures a property to a data property with attributes, even if it is not
-// reconfigurable.
-// Requires a LookupIterator that does not look at the prototype chain beyond
-// hidden prototypes.
-MaybeHandle<Object> JSObject::DefineOwnPropertyIgnoreAttributes(
-    LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
-    AccessorInfoHandling handling) {
-  MAYBE_RETURN_NULL(DefineOwnPropertyIgnoreAttributes(
-      it, value, attributes, Just(ShouldThrow::kThrowOnError), handling));
-  return value;
 }
 
 Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
@@ -3248,23 +3236,6 @@ MaybeHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
   return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
 }
 
-MaybeHandle<Object> JSObject::SetOwnElementIgnoreAttributes(
-    Handle<JSObject> object, uint32_t index, Handle<Object> value,
-    PropertyAttributes attributes) {
-  Isolate* isolate = object->GetIsolate();
-  LookupIterator it(isolate, object, index, object, LookupIterator::OWN);
-  return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
-}
-
-MaybeHandle<Object> JSObject::DefinePropertyOrElementIgnoreAttributes(
-    Handle<JSObject> object, Handle<Name> name, Handle<Object> value,
-    PropertyAttributes attributes) {
-  Isolate* isolate = object->GetIsolate();
-  LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, object, name, object, LookupIterator::OWN);
-  return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
-}
-
 Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithInterceptor(
     LookupIterator* it) {
   return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor());
@@ -3276,7 +3247,7 @@ void JSObject::NormalizeProperties(Isolate* isolate, Handle<JSObject> object,
                                    const char* reason) {
   if (!object->HasFastProperties()) return;
 
-  Handle<Map> map(object->map(), isolate);
+  Handle<Map> map(object->map(isolate), isolate);
   Handle<Map> new_map =
       Map::Normalize(isolate, map, map->elements_kind(), mode, reason);
 
@@ -5441,7 +5412,7 @@ bool JSFunction::SetName(Handle<JSFunction> function, Handle<Name> name,
   RETURN_ON_EXCEPTION_VALUE(
       isolate,
       JSObject::DefinePropertyOrElementIgnoreAttributes(
-          function, isolate->factory()->name_string(), function_name,
+          isolate, function, isolate->factory()->name_string(), function_name,
           static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY)),
       false);
   return true;

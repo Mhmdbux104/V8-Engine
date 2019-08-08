@@ -362,11 +362,12 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // to the default behavior that calls the setter.
   enum AccessorInfoHandling { FORCE_FIELD, DONT_FORCE_FIELD };
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
+  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object>
   DefineOwnPropertyIgnoreAttributes(
       LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
       AccessorInfoHandling handling = DONT_FORCE_FIELD);
 
+  V8_EXPORT_PRIVATE
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnPropertyIgnoreAttributes(
       LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
       Maybe<ShouldThrow> should_throw,
@@ -377,15 +378,16 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
                                  Handle<Object> value,
                                  PropertyAttributes attributes);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  SetOwnElementIgnoreAttributes(Handle<JSObject> object, uint32_t index,
-                                Handle<Object> value,
+  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object>
+  SetOwnElementIgnoreAttributes(Isolate* isolate, Handle<JSObject> object,
+                                uint32_t index, Handle<Object> value,
                                 PropertyAttributes attributes);
 
   // Equivalent to one of the above depending on whether |name| can be converted
   // to an array index.
-  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  DefinePropertyOrElementIgnoreAttributes(Handle<JSObject> object,
+  V8_WARN_UNUSED_RESULT inline static MaybeHandle<Object>
+  DefinePropertyOrElementIgnoreAttributes(Isolate* isolate,
+                                          Handle<JSObject> object,
                                           Handle<Name> name,
                                           Handle<Object> value,
                                           PropertyAttributes attributes = NONE);

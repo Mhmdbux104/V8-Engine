@@ -1003,6 +1003,33 @@ Maybe<PropertyAttributes> JSReceiver::GetOwnElementAttributes(
   return GetPropertyAttributes(&it);
 }
 
+MaybeHandle<Object> JSObject::SetOwnElementIgnoreAttributes(
+    Isolate* isolate, Handle<JSObject> object, uint32_t index,
+    Handle<Object> value, PropertyAttributes attributes) {
+  LookupIterator it(isolate, object, index, object, LookupIterator::OWN);
+  return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
+}
+
+MaybeHandle<Object> JSObject::DefinePropertyOrElementIgnoreAttributes(
+    Isolate* isolate, Handle<JSObject> object, Handle<Name> name,
+    Handle<Object> value, PropertyAttributes attributes) {
+  LookupIterator it = LookupIterator::PropertyOrElement(
+      isolate, object, name, object, LookupIterator::OWN);
+  return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
+}
+
+// Reconfigures a property to a data property with attributes, even if it is not
+// reconfigurable.
+// Requires a LookupIterator that does not look at the prototype chain beyond
+// hidden prototypes.
+MaybeHandle<Object> JSObject::DefineOwnPropertyIgnoreAttributes(
+    LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
+    AccessorInfoHandling handling) {
+  MAYBE_RETURN_NULL(DefineOwnPropertyIgnoreAttributes(
+      it, value, attributes, Just(ShouldThrow::kThrowOnError), handling));
+  return value;
+}
+
 bool JSGlobalObject::IsDetached() {
   return global_proxy().IsDetachedFrom(*this);
 }
