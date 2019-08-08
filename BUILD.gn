@@ -202,6 +202,10 @@ declare_args() {
   # Use token threaded dispatch for the regular expression interpreter.
   # Use switch-based dispatch if this is false
   v8_enable_regexp_interpreter_threaded_dispatch = true
+
+  # Whether the top-level built V8 library should be shared rather than static.
+  # By default, matches is_component_build.
+  v8_build_shared_library = ""
 }
 
 # Derived defaults.
@@ -240,9 +244,12 @@ if (v8_enable_shared_ro_heap == "") {
 if (v8_enable_fast_torque == "") {
   v8_enable_fast_torque = v8_enable_fast_mksnapshot
 }
-
 if (v8_enable_single_generation == "") {
   v8_enable_single_generation = v8_disable_write_barriers
+}
+if (v8_build_shared_library == "") {
+  # TEMP exercise the change by not matching is_component_build
+  v8_build_shared_library = !is_component_build
 }
 
 assert(!v8_disable_write_barriers || v8_enable_single_generation,
@@ -288,8 +295,15 @@ config("internal_config") {
     ":v8_header_features",
   ]
 
-  if (is_component_build) {
+  if (v8_build_shared_library) {
     defines += [ "BUILDING_V8_SHARED" ]
+    if (is_win && is_clang) {
+      cflags = [
+        # Do not export inline member functions. This is not just an
+        # optimization; it is necessary for the build to complete.
+        "/Zc:dllexportInlines-",
+      ]
+    }
   }
 }
 
@@ -322,8 +336,15 @@ config("libsampler_config") {
 config("external_config") {
   defines = []
   configs = [ ":v8_header_features" ]
-  if (is_component_build) {
+  if (v8_build_shared_library) {
     defines += [ "USING_V8_SHARED" ]
+    if (is_win && is_clang) {
+      cflags = [
+        # Do not expect inline member functions to be exported from V8 (because
+        # they aren't, due to a similar rule in internal_config).
+        "/Zc:dllexportInlines-",
+      ]
+    }
   }
   include_dirs = [
     "include",
@@ -1339,6 +1360,7 @@ action("v8_dump_build_config") {
     "v8_enable_verify_csa=$v8_enable_verify_csa",
     "v8_enable_lite_mode=$v8_enable_lite_mode",
     "v8_enable_pointer_compression=$v8_enable_pointer_compression",
+    "v8_build_shared_library=$v8_build_shared_library",
   ]
 
   if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||
@@ -3768,6 +3790,7 @@ v8_source_set("fuzzer_support") {
 if (v8_monolithic) {
   # A component build is not monolithic.
   assert(!is_component_build)
+  assert(!v8_build_shared_library)
 
   # Using external startup data would produce separate files.
   assert(!v8_use_external_startup_data)
@@ -4081,8 +4104,8 @@ group("v8_fuzzers") {
   ]
 }
 
-if (is_component_build) {
-  v8_component("v8") {
+if (v8_build_shared_library) {
+  v8_shared_library("v8") {
     sources = [
       "src/utils/v8dll-main.cc",
     ]
@@ -4097,7 +4120,7 @@ if (is_component_build) {
     public_configs = [ ":external_config" ]
   }
 
-  v8_component("v8_for_testing") {
+  v8_shared_library("v8_for_testing") {
     testonly = true
 
     sources = [
