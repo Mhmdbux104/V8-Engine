@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "6b204e5a_67ad8f38",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-08T11:45:30Z",
+      "side": 1,
+      "message": "Isn\u0027t it beneficial to use the stubcache for IsUndefined(p-\u003evector()) as well? What\u0027s the performance if you simply remove the next condition (and make sure we update the cache)?",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9948c00_5900f875",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
