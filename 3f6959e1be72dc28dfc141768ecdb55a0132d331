@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97fefacd_d92250eb",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T11:27:03Z",
+      "side": 1,
+      "message": "Let\u0027s try to avoid the Jump(..) twice (since it generates a fair amount of machine code). Could you structure this as:\n\n  Label do_jump(this);\n  GotoIf(IsUndefined(accumulator), \u0026do_jump);\n  GotoIf(IsNull(accumulator), \u0026do_jump);\n  Dispatch();\n\n  BIND(\u0026do_jump);\n  Jump(relative_jump);",
+      "range": {
+        "startLine": 2301,
+        "startChar": 2,
+        "endLine": 2314,
+        "endChar": 1
+      },
+      "revId": "3f6959e1be72dc28dfc141768ecdb55a0132d331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53dc5eca_311a6d57",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-08T11:27:03Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3f6959e1be72dc28dfc141768ecdb55a0132d331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
