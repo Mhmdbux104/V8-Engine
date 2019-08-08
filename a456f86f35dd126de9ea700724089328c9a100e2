@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df24ae2_4615f92b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-08T05:52:11Z",
+      "side": 1,
+      "message": "Please update the message, we now eagerly tier-up, right?",
+      "revId": "a456f86f35dd126de9ea700724089328c9a100e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c36b4d_496a6e79",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-08T05:52:11Z",
+      "side": 1,
+      "message": "This second part can be removed, no?",
+      "revId": "a456f86f35dd126de9ea700724089328c9a100e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020b80c6_6e589a05",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-08T05:52:11Z",
+      "side": 1,
+      "message": "Leftover :)",
+      "revId": "a456f86f35dd126de9ea700724089328c9a100e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6314bae_63e5970a",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-08T05:52:11Z",
+      "side": 1,
+      "message": "// The compilation target (bytecode or native code).",
+      "revId": "a456f86f35dd126de9ea700724089328c9a100e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
