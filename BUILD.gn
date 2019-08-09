@@ -202,6 +202,10 @@ declare_args() {
   # Use token threaded dispatch for the regular expression interpreter.
   # Use switch-based dispatch if this is false
   v8_enable_regexp_interpreter_threaded_dispatch = true
+
+  # Enables snapshot compression via external compression library (zlib),
+  # used in Chrome.
+  v8_snapshot_compression = false
 }
 
 # Derived defaults.
@@ -439,6 +443,9 @@ config("features") {
     defines += [ "V8_USE_SNAPSHOT" ]
     if (v8_enable_snapshot_native_code_counters) {
       defines += [ "V8_SNAPSHOT_NATIVE_CODE_COUNTERS" ]
+    }
+    if (v8_snapshot_compression) {
+      defines += [ "V8_SNAPSHOT_COMPRESSION" ]
     }
   }
   if (v8_enable_single_generation) {
@@ -3332,6 +3339,14 @@ v8_source_set("v8_base_without_compiler") {
       "src/runtime/runtime-intl.cc",
       "src/strings/char-predicates.cc",
     ]
+  }
+
+  if (v8_snapshot_compression) {
+    sources += [
+      "src/third_party/zlib/compression_utils.cc",
+      "src/third_party/zlib/compression_utils.h",
+    ]
+    deps += [ "//third_party/zlib" ]
   }
 
   if (v8_postmortem_support) {
