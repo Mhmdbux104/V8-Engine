@@ -202,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "a9e624f0_6956bf11",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-09T09:44:12Z",
+      "side": 1,
+      "message": "Yeah, Crankshaft simply inserted a CheckSmi rather than ToNumber afair if the IC was initialized..\n\nApparently in this case we\u0027ll end up putting a keyedloadIC in optimized code in the case I expected to deopt, so that won\u0027t deopt. It won\u0027t stay monomorphic either though, so this found_index isn\u0027t actually helpful:\n\nvar o \u003d new Array(40000000);\nfunction f() {\n  for (let i \u003d 0; i \u003c 1; i++) {\n    o[\"1\"+i];\n  }\n}\n%PrepareFunctionForOptimization(f);\nf();\n%OptimizeFunctionOnNextCall(f);\nf();\n\nThere you\u0027ll see the keyedloadIC in optimzied code, and trace-IC shows you that it goes megamorphic even though you are trying to just let it go through. That\u0027s because the IC will miss if it can\u0027t do the conversion you are doing here (AsArrayIndex), causing it to add the same map twice, causing it to bail out to megamorphic. You\u0027d need to add support for AsArrayIndex if you want this to work in the IC (which may still cause the deopt if the KeyedLoad actually gets lowered).",
+      "parentUuid": "0147fc42_00afca74",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1617c069_d0a964db",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
