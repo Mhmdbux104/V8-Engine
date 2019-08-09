@@ -48,12 +48,22 @@ ACCESSORS(SourceTextModule, import_meta, Object, kImportMetaOffset)
 SMI_ACCESSORS(SourceTextModule, dfs_index, kDfsIndexOffset)
 SMI_ACCESSORS(SourceTextModule, dfs_ancestor_index, kDfsAncestorIndexOffset)
 
+SMI_ACCESSORS(SourceTextModule, flags, kFlagsOffset)
+BOOL_ACCESSORS(SourceTextModule, flags, async, kAsyncBit)
+BOOL_ACCESSORS(SourceTextModule, flags, async_evaluating, kAsyncEvaluatingBit)
+SMI_ACCESSORS(SourceTextModule, pending_async_dependencies,
+              kPendingAsyncDependenciesOffset)
+ACCESSORS(SourceTextModule, async_parent_modules, ArrayList,
+          kAsyncParentModulesOffset)
+ACCESSORS(SourceTextModule, top_level_capability, HeapObject,
+          kTopLevelCapabilityOffset)
+
 ACCESSORS(SyntheticModule, name, String, kNameOffset)
 ACCESSORS(SyntheticModule, export_names, FixedArray, kExportNamesOffset)
 ACCESSORS(SyntheticModule, evaluation_steps, Foreign, kEvaluationStepsOffset)
 
 SourceTextModuleInfo SourceTextModule::info() const {
-  return (status() >= kEvaluating)
+  return status() == kErrored
              ? SourceTextModuleInfo::cast(code())
              : GetSharedFunctionInfo().scope_info().ModuleDescriptorInfo();
 }
@@ -131,6 +141,24 @@ class UnorderedModuleSet
             2 /* bucket count */, ModuleHandleHash(), ModuleHandleEqual(),
             ZoneAllocator<Handle<Module>>(zone)) {}
 };
+
+void SourceTextModule::AddAsyncParentModule(Isolate* isolate,
+                                            Handle<SourceTextModule> module) {
+  Handle<ArrayList> new_array_list =
+      ArrayList::Add(isolate, handle(async_parent_modules(), isolate), module);
+  set_async_parent_modules(*new_array_list);
+}
+
+Handle<SourceTextModule> SourceTextModule::GetAsyncParentModule(
+    Isolate* isolate, int index) {
+  Handle<SourceTextModule> module(
+      SourceTextModule::cast(async_parent_modules().Get(index)), isolate);
+  return module;
+}
+
+int SourceTextModule::AsyncParentModuleCount() {
+  return async_parent_modules().Length();
+}
 
 }  // namespace internal
 }  // namespace v8
