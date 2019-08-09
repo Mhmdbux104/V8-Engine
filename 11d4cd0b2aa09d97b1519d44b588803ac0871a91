@@ -22,6 +22,30 @@
       "revId": "11d4cd0b2aa09d97b1519d44b588803ac0871a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee02b0ee_84e104d2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-09T14:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa60354_7f83b0f0",
+      "range": {
+        "startLine": 411,
+        "startChar": 32,
+        "endLine": 411,
+        "endChar": 45
+      },
+      "revId": "11d4cd0b2aa09d97b1519d44b588803ac0871a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
