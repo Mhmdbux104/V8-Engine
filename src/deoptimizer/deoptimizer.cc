@@ -2036,6 +2036,11 @@ void Translation::StoreInt64Register(Register reg) {
   buffer_->Add(reg.code());
 }
 
+void Translation::StoreInt64TruncatedBigIntRegister(Register reg) {
+  buffer_->Add(INT64_TRUNCATED_BIGINT_REGISTER);
+  buffer_->Add(reg.code());
+}
+
 void Translation::StoreUint32Register(Register reg) {
   buffer_->Add(UINT32_REGISTER);
   buffer_->Add(reg.code());
@@ -2091,6 +2096,11 @@ void Translation::StoreDoubleStackSlot(int index) {
   buffer_->Add(index);
 }
 
+void Translation::StoreInt64TruncatedBigIntStackSlot(int index) {
+  buffer_->Add(INT64_TRUNCATED_BIGINT_STACK_SLOT);
+  buffer_->Add(index);
+}
+
 void Translation::StoreLiteral(int literal_id) {
   buffer_->Add(LITERAL);
   buffer_->Add(literal_id);
@@ -2121,6 +2131,7 @@ int Translation::NumberOfOperandsFor(Opcode opcode) {
     case BOOL_REGISTER:
     case FLOAT_REGISTER:
     case DOUBLE_REGISTER:
+    case INT64_TRUNCATED_BIGINT_REGISTER:
     case STACK_SLOT:
     case INT32_STACK_SLOT:
     case INT64_STACK_SLOT:
@@ -2128,6 +2139,7 @@ int Translation::NumberOfOperandsFor(Opcode opcode) {
     case BOOL_STACK_SLOT:
     case FLOAT_STACK_SLOT:
     case DOUBLE_STACK_SLOT:
+    case INT64_TRUNCATED_BIGINT_STACK_SLOT:
     case LITERAL:
       return 1;
     case ARGUMENTS_ADAPTOR_FRAME:
@@ -2354,6 +2366,14 @@ TranslatedValue TranslatedValue::NewDuplicateObject(TranslatedState* container,
 }
 
 // static
+TranslatedValue TranslatedValue::NewInt64TruncatedBigInt(
+    TranslatedState* container, uint64_t value) {
+  TranslatedValue slot{container, kInt64TruncatedBigInt};
+  slot.int64_value_ = static_cast<int64_t>(value);
+  return slot;
+}
+
+// static
 TranslatedValue TranslatedValue::NewFloat(TranslatedState* container,
                                           Float32 value) {
   TranslatedValue slot(container, kFloat);
@@ -2427,7 +2447,7 @@ int32_t TranslatedValue::int32_value() const {
 }
 
 int64_t TranslatedValue::int64_value() const {
-  DCHECK_EQ(kInt64, kind());
+  DCHECK(kind() == kInt64 || kind() == kInt64TruncatedBigInt);
   return int64_value_;
 }
 
@@ -2528,7 +2548,8 @@ Handle<Object> TranslatedValue::GetValue() {
     case TranslatedValue::kUInt32:
     case TranslatedValue::kBoolBit:
     case TranslatedValue::kFloat:
-    case TranslatedValue::kDouble: {
+    case TranslatedValue::kDouble:
+    case TranslatedValue::kInt64TruncatedBigInt: {
       MaterializeSimple();
       return storage_;
     }
@@ -2599,6 +2620,12 @@ void TranslatedValue::MaterializeSimple() {
       double scalar_value = double_value().get_scalar();
       set_initialized_storage(
           Handle<Object>(isolate()->factory()->NewNumber(scalar_value)));
+      return;
+    }
+
+    case kInt64TruncatedBigInt: {
+      uint64_t scalar_value = static_cast<uint64_t>(int64_value());
+      set_initialized_storage(BigInt::FromUint64(isolate(), scalar_value));
       return;
     }
 
@@ -2871,6 +2898,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case Translation::BOOL_REGISTER:
     case Translation::FLOAT_REGISTER:
     case Translation::DOUBLE_REGISTER:
+    case Translation::INT64_TRUNCATED_BIGINT_REGISTER:
     case Translation::STACK_SLOT:
     case Translation::INT32_STACK_SLOT:
     case Translation::INT64_STACK_SLOT:
@@ -2878,6 +2906,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case Translation::BOOL_STACK_SLOT:
     case Translation::FLOAT_STACK_SLOT:
     case Translation::DOUBLE_STACK_SLOT:
+    case Translation::INT64_TRUNCATED_BIGINT_STACK_SLOT:
     case Translation::LITERAL:
       break;
   }
@@ -3109,6 +3138,25 @@ int TranslatedState::CreateNextTranslatedValue(
       return translated_value.GetChildrenCount();
     }
 
+    case Translation::INT64_TRUNCATED_BIGINT_REGISTER: {
+      int input_reg = iterator->Next();
+      if (registers == nullptr) {
+        TranslatedValue translated_value = TranslatedValue::NewInvalid(this);
+        frame.Add(translated_value);
+        return translated_value.GetChildrenCount();
+      }
+      intptr_t value = registers->GetRegister(input_reg);
+      if (trace_file != nullptr) {
+        PrintF(trace_file, "%" V8PRIdPTR " ; %s (bigint)", value,
+               converter.NameOfCPURegister(input_reg));
+      }
+      TranslatedValue translated_value =
+          TranslatedValue::NewInt64TruncatedBigInt(
+              this, static_cast<uint64_t>(value));
+      frame.Add(translated_value);
+      return translated_value.GetChildrenCount();
+    }
+
     case Translation::UINT32_REGISTER: {
       int input_reg = iterator->Next();
       if (registers == nullptr) {
@@ -3275,6 +3323,21 @@ int TranslatedState::CreateNextTranslatedValue(
       }
       TranslatedValue translated_value =
           TranslatedValue::NewDouble(this, value);
+      frame.Add(translated_value);
+      return translated_value.GetChildrenCount();
+    }
+
+    case Translation::INT64_TRUNCATED_BIGINT_STACK_SLOT: {
+      int slot_offset =
+          OptimizedFrame::StackSlotOffsetRelativeToFp(iterator->Next());
+      uint64_t value = GetUInt64Slot(fp, slot_offset);
+      if (trace_file != nullptr) {
+        PrintF(trace_file, "%" V8PRIdPTR " ; (bigint) [fp %c %3d] ",
+               static_cast<intptr_t>(value), slot_offset < 0 ? '-' : '+',
+               std::abs(slot_offset));
+      }
+      TranslatedValue translated_value =
+          TranslatedValue::NewInt64TruncatedBigInt(this, value);
       frame.Add(translated_value);
       return translated_value.GetChildrenCount();
     }

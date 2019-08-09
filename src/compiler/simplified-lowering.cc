@@ -218,6 +218,12 @@ class InputUseInfos {
     }
     // Check that the new use informatin is a super-type of the old
     // one.
+    if (!IsUseLessGeneral(input_use_infos_[index], use_info)) {
+      std::cout << "!IsUseLessGeneral:\n\tinput_use_infos_: "
+                << input_use_infos_[index].truncation().description()
+                << "\n\tuse_info: " << use_info.truncation().description()
+                << std::endl;
+    }
     DCHECK(IsUseLessGeneral(input_use_infos_[index], use_info));
     input_use_infos_[index] = use_info;
   }
@@ -1054,6 +1060,12 @@ class RepresentationSelector {
     // feedback. (Feedback typing will set the representation.)
     SetOutput(node, output);
 
+    /*
+        std::cout << "VisitPhi(node: " << node->id() << "):\n"
+          << "\tTruncation: " << truncation.description()
+          << "\n\toutput: " << output << std::endl;
+    */
+
     int values = node->op()->ValueInputCount();
     if (lower()) {
       // Update the phi operator.
@@ -1157,7 +1169,9 @@ class RepresentationSelector {
     }
     if (rep == MachineRepresentation::kWord64) {
       if (type.Is(Type::BigInt())) {
-        return MachineType::AnyTagged();
+        return MachineType::Int64TruncatedBigInt();
+        //        return MachineType::Int64();
+        //        return MachineType::AnyTagged();
       }
 
       DCHECK(type.Is(TypeCache::Get()->kSafeInteger));
@@ -1181,11 +1195,11 @@ class RepresentationSelector {
         // insert the necessary conversions.
         // TODO(nicohartmann): Remove, once the deoptimizer can rematerialize
         // truncated BigInts.
-        if (TypeOf(node->InputAt(i)).Is(Type::BigInt())) {
-          EnqueueInput(node, i, UseInfo::AnyTagged());
-        } else {
-          EnqueueInput(node, i, UseInfo::Any());
-        }
+        //        if (TypeOf(node->InputAt(i)).Is(Type::BigInt())) {
+        //          EnqueueInput(node, i, UseInfo::AnyTagged());
+        //        } else {
+        EnqueueInput(node, i, UseInfo::AnyNonOptimizedOut());
+        //        }
       }
     } else if (lower()) {
       Zone* zone = jsgraph_->zone();
@@ -1196,9 +1210,11 @@ class RepresentationSelector {
         Node* input = node->InputAt(i);
         // TODO(nicohartmann): Remove, once the deoptimizer can rematerialize
         // truncated BigInts.
+        /*
         if (TypeOf(input).Is(Type::BigInt())) {
           ProcessInput(node, i, UseInfo::AnyTagged());
         }
+        */
 
         (*types)[i] =
             DeoptMachineTypeOf(GetInfo(input)->representation(), TypeOf(input));

@@ -956,6 +956,13 @@ void CodeGenerator::TranslateStateValueDescriptor(
       AddTranslationForOperand(translation, iter->instruction(), op,
                                desc->type());
     }
+    /*
+  } else if (desc->IsInt64TruncatedBigInt()) {
+//    if(translation != nullptr) {
+//      translation->AddInt64TruncatedBigInt();
+//    }
+//    InstructionOperand* op = iter->Advance();
+*/
   } else {
     DCHECK(desc->IsOptimizedOut());
     if (translation != nullptr) {
@@ -1092,6 +1099,9 @@ void CodeGenerator::AddTranslationForOperand(Translation* translation,
       translation->StoreUint32StackSlot(LocationOperand::cast(op)->index());
     } else if (type == MachineType::Int64()) {
       translation->StoreInt64StackSlot(LocationOperand::cast(op)->index());
+    } else if (type.IsInt64TruncatedBigInt()) {
+      translation->StoreInt64TruncatedBigIntStackSlot(
+          LocationOperand::cast(op)->index());
     } else {
 #if defined(V8_COMPRESS_POINTERS)
       CHECK(MachineRepresentation::kTagged == type.representation() ||
@@ -1120,6 +1130,8 @@ void CodeGenerator::AddTranslationForOperand(Translation* translation,
       translation->StoreUint32Register(converter.ToRegister(op));
     } else if (type == MachineType::Int64()) {
       translation->StoreInt64Register(converter.ToRegister(op));
+    } else if (type.IsInt64TruncatedBigInt()) {
+      translation->StoreInt64TruncatedBigIntRegister(converter.ToRegister(op));
     } else {
 #if defined(V8_COMPRESS_POINTERS)
       CHECK(MachineRepresentation::kTagged == type.representation() ||

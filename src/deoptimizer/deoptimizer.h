@@ -62,12 +62,15 @@ class TranslatedValue {
     kBoolBit,
     kFloat,
     kDouble,
-    kCapturedObject,   // Object captured by the escape analysis.
-                       // The number of nested objects can be obtained
-                       // with the DeferredObjectLength() method
-                       // (the values of the nested objects follow
-                       // this value in the depth-first order.)
-    kDuplicatedObject  // Duplicated object of a deferred object.
+    kCapturedObject,        // Object captured by the escape analysis.
+                            // The number of nested objects can be obtained
+                            // with the DeferredObjectLength() method
+                            // (the values of the nested objects follow
+                            // this value in the depth-first order.)
+    kDuplicatedObject,      // Duplicated object of a deferred object.
+    kInt64TruncatedBigInt,  // Turbofan has truncated a BigInt to an int64
+                            // value. The heap object must be rematerialized by
+                            // the deoptimizer.
   };
 
   enum MaterializationState : uint8_t {
@@ -90,6 +93,8 @@ class TranslatedValue {
   static TranslatedValue NewDeferredObject(TranslatedState* container,
                                            int length, int object_index);
   static TranslatedValue NewDuplicateObject(TranslatedState* container, int id);
+  static TranslatedValue NewInt64TruncatedBigInt(TranslatedState* container,
+                                                 uint64_t value);
   static TranslatedValue NewFloat(TranslatedState* container, Float32 value);
   static TranslatedValue NewDouble(TranslatedState* container, Float64 value);
   static TranslatedValue NewInt32(TranslatedState* container, int32_t value);
@@ -866,6 +871,7 @@ class TranslationIterator {
   V(BOOL_REGISTER)                                     \
   V(FLOAT_REGISTER)                                    \
   V(DOUBLE_REGISTER)                                   \
+  V(INT64_TRUNCATED_BIGINT_REGISTER)                   \
   V(STACK_SLOT)                                        \
   V(INT32_STACK_SLOT)                                  \
   V(INT64_STACK_SLOT)                                  \
@@ -873,6 +879,7 @@ class TranslationIterator {
   V(BOOL_STACK_SLOT)                                   \
   V(FLOAT_STACK_SLOT)                                  \
   V(DOUBLE_STACK_SLOT)                                 \
+  V(INT64_TRUNCATED_BIGINT_STACK_SLOT)                 \
   V(LITERAL)                                           \
   V(UPDATE_FEEDBACK)
 
@@ -921,6 +928,7 @@ class Translation {
   void StoreBoolRegister(Register reg);
   void StoreFloatRegister(FloatRegister reg);
   void StoreDoubleRegister(DoubleRegister reg);
+  void StoreInt64TruncatedBigIntRegister(Register reg);
   void StoreStackSlot(int index);
   void StoreInt32StackSlot(int index);
   void StoreInt64StackSlot(int index);
@@ -928,6 +936,7 @@ class Translation {
   void StoreBoolStackSlot(int index);
   void StoreFloatStackSlot(int index);
   void StoreDoubleStackSlot(int index);
+  void StoreInt64TruncatedBigIntStackSlot(int index);
   void StoreLiteral(int literal_id);
   void StoreJSFrameFunction();
 

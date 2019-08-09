@@ -35,6 +35,16 @@ const char* Truncation::description() const {
         case kDistinguishZeros:
           return "truncate-oddball&bigint-to-number (distinguish zeros)";
       }
+    case TruncationKind::kAnyNonOptimizedOut:
+      return "truncate-to-non-optimized-out";
+      /*
+       switch (identify_zeros()) {
+        case kIdentifyZeros:
+          return "truncate-to-non-optimized-out (but identify zeros)";
+        case kDistinguishZeros:
+          return "truncate-to-non-optimized-out (but distinguish zeros)";
+      }
+      */
     case TruncationKind::kAny:
       switch (identify_zeros()) {
         case kIdentifyZeros:
@@ -48,23 +58,22 @@ const char* Truncation::description() const {
 
 // Partial order for truncations:
 //
-//               kAny <-------+
-//                 ^          |
-//                 |          |
-//  kOddballAndBigIntToNumber |
-//               ^            |
-//               /            |
-//        kWord64             |
-//             ^              |
-//             |              |
-//        kWord32           kBool
-//              ^            ^
-//              \            /
-//               \          /
-//                \        /
-//                 \      /
-//                  \    /
-//                  kNone
+//                 +-------> kAny <-------+
+//                 |          ^           |
+//                 |          |        kWord64
+//  kOddballAndBigIntToNumber |           ^
+//               ^            |           |
+//               /            |           |
+//              /             |           |
+//             |              |           |
+//        kWord32           kBool   kAnyNonOptimizedOut
+//              ^            ^            ^
+//              |            |            |
+//               \           |           /
+//                \          |          /
+//                 +---------+---------+
+//                           |
+//                         kNone
 //
 // TODO(jarin) We might consider making kBool < kOddballAndBigIntToNumber.
 
@@ -107,16 +116,17 @@ bool Truncation::LessGeneral(TruncationKind rep1, TruncationKind rep2) {
       return rep2 == TruncationKind::kBool || rep2 == TruncationKind::kAny;
     case TruncationKind::kWord32:
       return rep2 == TruncationKind::kWord32 ||
-             rep2 == TruncationKind::kWord64 ||
              rep2 == TruncationKind::kOddballAndBigIntToNumber ||
              rep2 == TruncationKind::kAny;
     case TruncationKind::kWord64:
       return rep2 == TruncationKind::kWord64 ||
-             rep2 == TruncationKind::kOddballAndBigIntToNumber ||
              rep2 == TruncationKind::kAny;
     case TruncationKind::kOddballAndBigIntToNumber:
       return rep2 == TruncationKind::kOddballAndBigIntToNumber ||
              rep2 == TruncationKind::kAny;
+    case TruncationKind::kAnyNonOptimizedOut:
+      return rep2 == TruncationKind::kAnyNonOptimizedOut ||
+             rep2 == TruncationKind::kWord64 || rep2 == TruncationKind::kAny;
     case TruncationKind::kAny:
       return rep2 == TruncationKind::kAny;
   }

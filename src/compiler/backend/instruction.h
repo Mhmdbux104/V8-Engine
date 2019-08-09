@@ -1093,7 +1093,8 @@ enum class StateValueKind : uint8_t {
   kPlain,
   kOptimizedOut,
   kNested,
-  kDuplicate
+  kDuplicate,
+  // kInt64TruncatedBigInt,
 };
 
 class StateValueDescriptor {
@@ -1120,6 +1121,12 @@ class StateValueDescriptor {
     return StateValueDescriptor(StateValueKind::kOptimizedOut,
                                 MachineType::AnyTagged());
   }
+  /*
+  static StateValueDescriptor Int64TruncatedBigInt() {
+    return StateValueDescriptor(StateValueKind::kInt64TruncatedBigInt,
+        MachineType::Int64());
+  }
+  */
   static StateValueDescriptor Recursive(size_t id) {
     StateValueDescriptor descr(StateValueKind::kNested,
                                MachineType::AnyTagged());
@@ -1143,6 +1150,8 @@ class StateValueDescriptor {
   bool IsOptimizedOut() const { return kind_ == StateValueKind::kOptimizedOut; }
   bool IsNested() const { return kind_ == StateValueKind::kNested; }
   bool IsDuplicate() const { return kind_ == StateValueKind::kDuplicate; }
+  //  bool IsInt64TruncatedBigInt() const { return kind_ ==
+  //  StateValueKind::kInt64TruncatedBigInt; }
   MachineType type() const { return type_; }
   size_t id() const {
     DCHECK(kind_ == StateValueKind::kDuplicate ||
@@ -1238,6 +1247,10 @@ class StateValueList {
   void PushOptimizedOut() {
     fields_.push_back(StateValueDescriptor::OptimizedOut());
   }
+  /*
+    void PushInt64TruncatedBigInt() {
+      fields_.push_back(StateValueDescriptor::Int64TruncatedBigInt());
+    }*/
 
   iterator begin() { return iterator(fields_.begin(), nested_.begin()); }
   iterator end() { return iterator(fields_.end(), nested_.end()); }

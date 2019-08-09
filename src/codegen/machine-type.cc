@@ -78,6 +78,8 @@ std::ostream& operator<<(std::ostream& os, MachineSemantic type) {
       return os << "kTypeUint64";
     case MachineSemantic::kNumber:
       return os << "kTypeNumber";
+    case MachineSemantic::kInt64TruncatedBigInt:
+      return os << "kTypeInt64TruncatedBigInt";
     case MachineSemantic::kAny:
       return os << "kTypeAny";
   }

@@ -553,6 +553,10 @@ size_t InstructionSelector::AddOperandToStateValueDescriptor(
     values->PushOptimizedOut();
     return 0;
   }
+  /* else if ( //TypeOf(input).Is(Type::BigInt()) &&
+      type.representation() == MachineRepresentation::kWord64) {
+    values->PushInt64TruncatedBigInt();
+  }*/
 
   switch (input->opcode()) {
     case IrOpcode::kArgumentsElementsState: {

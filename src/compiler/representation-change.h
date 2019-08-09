@@ -41,6 +41,10 @@ class Truncation final {
     return Truncation(TruncationKind::kAny, identify_zeros);
   }
 
+  static Truncation AnyNonOptimizedOut() {
+    return Truncation(TruncationKind::kAnyNonOptimizedOut, kIdentifyZeros);
+  }
+
   static Truncation Generalize(Truncation t1, Truncation t2) {
     return Truncation(
         Generalize(t1.kind(), t2.kind()),
@@ -91,6 +95,7 @@ class Truncation final {
     kWord32,
     kWord64,
     kOddballAndBigIntToNumber,
+    kAnyNonOptimizedOut,
     kAny
   };
 
@@ -98,6 +103,7 @@ class Truncation final {
       : kind_(kind), identify_zeros_(identify_zeros) {
     DCHECK(kind == TruncationKind::kAny ||
            kind == TruncationKind::kOddballAndBigIntToNumber ||
+           kind == TruncationKind::kAnyNonOptimizedOut ||
            identify_zeros == kIdentifyZeros);
   }
   TruncationKind kind() const { return kind_; }
@@ -279,6 +285,10 @@ class UseInfo {
   // Undetermined representation.
   static UseInfo Any() {
     return UseInfo(MachineRepresentation::kNone, Truncation::Any());
+  }
+  static UseInfo AnyNonOptimizedOut() {
+    return UseInfo(MachineRepresentation::kNone,
+                   Truncation::AnyNonOptimizedOut());
   }
   static UseInfo AnyTruncatingToBool() {
     return UseInfo(MachineRepresentation::kNone, Truncation::Bool());

@@ -50,6 +50,7 @@ enum class MachineSemantic : uint8_t {
   kInt64,
   kUint64,
   kNumber,
+  kInt64TruncatedBigInt,
   kAny
 };
 
@@ -99,6 +100,10 @@ class MachineType {
   }
   constexpr bool IsTaggedSigned() const {
     return representation() == MachineRepresentation::kTaggedSigned;
+  }
+  constexpr bool IsInt64TruncatedBigInt() const {
+    return representation() == MachineRepresentation::kWord64 &&
+           semantic() == MachineSemantic::kInt64TruncatedBigInt;
   }
   constexpr bool IsTaggedPointer() const {
     return representation() == MachineRepresentation::kTaggedPointer;
@@ -176,6 +181,10 @@ class MachineType {
   constexpr static MachineType AnyTagged() {
     return MachineType(MachineRepresentation::kTagged, MachineSemantic::kAny);
   }
+  constexpr static MachineType Int64TruncatedBigInt() {
+    return MachineType(MachineRepresentation::kWord64,
+                       MachineSemantic::kInt64TruncatedBigInt);
+  }
   constexpr static MachineType CompressedSigned() {
     return MachineType(MachineRepresentation::kCompressedSigned,
                        MachineSemantic::kInt32);
@@ -198,6 +207,7 @@ class MachineType {
     return MachineType(MachineRepresentation::kCompressed,
                        MachineSemantic::kBool);
   }
+
   constexpr static MachineType None() {
     return MachineType(MachineRepresentation::kNone, MachineSemantic::kNone);
   }
