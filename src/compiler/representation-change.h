@@ -14,6 +14,7 @@ namespace compiler {
 
 // Foward declarations.
 class TypeCache;
+class RepresentationGraph;
 
 enum IdentifyZeros { kIdentifyZeros, kDistinguishZeros };
 
@@ -312,6 +313,7 @@ class UseInfo {
 class V8_EXPORT_PRIVATE RepresentationChanger final {
  public:
   RepresentationChanger(JSGraph* jsgraph, JSHeapBroker* broker);
+  ~RepresentationChanger();
 
   // Changes representation from {output_type} to {use_rep}. The {truncation}
   // parameter is only used for sanity checking - if the changer cannot figure
@@ -342,6 +344,7 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
   TypeCache const* cache_;
   JSGraph* jsgraph_;
   JSHeapBroker* broker_;
+  std::unique_ptr<RepresentationGraph> representation_graph_;
 
   friend class RepresentationChangerTester;  // accesses the below fields.
 

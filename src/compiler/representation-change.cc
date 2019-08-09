@@ -5,18 +5,497 @@
 #include "src/compiler/representation-change.h"
 
 #include <sstream>
+// TEMP:
+#include <fstream>
 
 #include "src/base/bits.h"
 #include "src/codegen/code-factory.h"
+#include "src/codegen/machine-type.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/machine-operator.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/type-cache.h"
 #include "src/heap/factory-inl.h"
 
+#define GRAPH_NO_TRACE
+
 namespace v8 {
 namespace internal {
 namespace compiler {
+
+#define BUILD_ACTION(act)                                                    \
+  [](MachineOperatorBuilder* machine, SimplifiedOperatorBuilder* simplified, \
+     const UseInfo& ui) {                                                    \
+    const auto feedback = ui.feedback();                                     \
+    ((void)feedback);                                                        \
+    const auto minus_zero_check = ui.minus_zero_check();                     \
+    ((void)minus_zero_check);                                                \
+    ((void)machine);                                                         \
+    ((void)simplified);                                                      \
+    return act;                                                              \
+  }
+
+#define MACHINE_ACTION(op) \
+  RepresentationGraph::Action(#op, BUILD_ACTION(machine->op))
+#define SIMPLIFIED_ACTION(op) \
+  RepresentationGraph::Action(#op, BUILD_ACTION(simplified->op))
+#define EPSILON_ACTION() RepresentationGraph::Action("null", nullptr)
+
+#define ACTION_SEQUENCE(...) \
+  RepresentationGraph::MergeActionSequence({__VA_ARGS__})
+
+class RepresentationGraph {
+ public:
+  struct Action {
+    using fn_t = std::function<const Operator*(
+        MachineOperatorBuilder*, SimplifiedOperatorBuilder*, const UseInfo&)>;
+    std::string description;
+    std::vector<fn_t> ops;
+
+    Action(std::string description, fn_t op)
+        : description(std::move(description)) {
+      if (op) {
+        ops.push_back(op);
+      }
+    }
+    Action(std::string description, std::vector<fn_t> ops)
+        : description(std::move(description)), ops(std::move(ops)) {}
+  };
+
+  static Action MergeActionSequence(
+      const std::initializer_list<Action>& actions) {
+    DCHECK_GT(actions.size(), 0);
+
+    auto it = actions.begin();
+    std::string desc = it->description;
+    std::vector<Action::fn_t> ops = it->ops;
+    for (++it; it != actions.end(); ++it) {
+      desc += ", ";
+      desc += it->description;
+      ops.insert(ops.end(), it->ops.begin(), it->ops.end());
+    }
+    return Action(std::move(desc), std::move(ops));
+  }
+  struct Edge {
+    MachineRepresentation source_;
+    MachineRepresentation destination_;
+    Truncation required_truncation_;
+    Type required_type_;
+    Type output_type_;
+    Action action_;
+
+    Edge(MachineRepresentation source, Type required_type,
+         Truncation required_truncation, Type output_type,
+         MachineRepresentation destination, Action action)
+        : source_(source),
+          destination_(destination),
+          required_truncation_(required_truncation),
+          required_type_(required_type),
+          output_type_(output_type),
+          action_(action) {
+      DCHECK(output_type_.Is(required_type_));
+    }
+  };
+
+ public:
+  explicit RepresentationGraph(JSGraph* jsgraph) : jsgraph_(jsgraph) {}
+
+  void AddEdge(MachineRepresentation source, Type required_type,
+               Truncation required_truncation, Type output_type,
+               MachineRepresentation destination, Action action) {
+    edges_.emplace_back(source, required_type, required_truncation, output_type,
+                        destination, action);
+  }
+
+  bool GetTransitionsImpl(MachineRepresentation rep, Type type,
+                          Truncation truncation,
+                          MachineRepresentation target_rep, Type target_type,
+                          std::vector<Action>* p_current,
+                          std::vector<std::vector<Action>>* out_transitions,
+                          std::vector<std::size_t>* p_visited) {
+    auto& current = *p_current;
+    auto& visited = *p_visited;
+    if (rep != target_rep) {
+#ifndef GRAPH_NO_TRACE
+      std::cout << "Wrong representation\n";
+#endif
+    } else if (!(type == target_type ||
+                 (target_type.IsRange() && target_type.Is(type)) ||
+                 (target_type.IsHeapConstant() && target_type.Is(type)))) {
+#ifndef GRAPH_NO_TRACE
+      std::cout << "Wrong type\n";
+#endif
+    } else {
+      out_transitions->push_back(current);
+#ifndef GRAPH_NO_TRACE
+      std::cout << "accepted!\n";
+#endif
+      return true;
+    }
+
+#ifndef GRAPH_NO_TRACE
+    std::string indent(current.size() * 2 + 2, ' ');
+#endif
+
+    for (std::size_t i = 0; i < edges_.size(); ++i) {
+      const auto& e = edges_[i];
+      if (std::find(visited.begin(), visited.end(), i) != visited.end())
+        continue;
+
+      if (e.source_ == rep) {
+#ifndef GRAPH_NO_TRACE
+        std::cout << indent << "[" << i << "]" << MachineReprToString(e.source_)
+                  << " (" << e.required_type_ << ") -> "
+                  << MachineReprToString(e.destination_) << " ("
+                  << e.output_type_ << ") ["
+                  << e.required_truncation_.description() << "]: ";
+#endif
+
+        // check conditions
+        if (!type.Is(e.required_type_)) {
+#ifndef GRAPH_NO_TRACE
+          std::cout << "Wrong type\n";
+#endif
+          continue;
+        }
+
+        if (truncation.IsLessGeneralThan(e.required_truncation_)) {
+        } else {
+#ifndef GRAPH_NO_TRACE
+          std::cout << "Wrong truncation\n";
+#endif
+          continue;
+        }
+
+        const auto newRep = e.destination_;
+        const auto newType = Type::Intersect(e.output_type_, type, zone());
+        current.push_back(e.action_);
+        visited.push_back(i);
+        GetTransitionsImpl(newRep, newType, truncation, target_rep, target_type,
+                           current, out_transitions, visited);
+        CHECK(visited.size() == current.size());
+        CHECK(visited.back() == i);
+        visited.pop_back();
+        current.pop_back();
+      }
+    }
+
+    return true;
+  }
+
+  bool GetTransition(MachineRepresentation rep, Type type,
+
+                     const UseInfo& use_info, MachineRepresentation target_rep,
+                     Type target_type,
+                     std::vector<const Operator*>* out_transition) {
+    const auto truncation = use_info.truncation();
+
+#ifndef GRAPH_NO_TRACE
+    std::cout << "RepresentationGraph:\n  Searching "
+              << MachineReprToString(rep) << " (" << type << ") -> "
+              << MachineReprToString(target_rep) << " (" << target_type << ") ["
+              << truncation.description() << "]" << std::endl;
+#endif
+
+    std::vector<Action> current;
+    std::vector<std::vector<Action>> transitions;
+    std::vector<std::size_t> visited;
+
+    GetTransitionsImpl(rep, type, truncation, target_rep, target_type, current,
+                       &transitions, visited);
+    std::size_t shortest_length = std::numeric_limits<std::size_t>::max();
+    std::size_t shortest_transition = 0;
+    for (std::size_t i = 0; i < transitions.size(); ++i) {
+#ifndef GRAPH_NO_TRACE
+      std::cout << "  FOUND[" << i << "]:";
+      for (const auto& a : transitions[i]) {
+        std::cout << "\n    " << a.description;
+      }
+      std::cout << std::endl;
+#endif
+      transitions[i].erase(
+          std::remove_if(transitions[i].begin(), transitions[i].end(),
+                         [](const auto& action) { return action.ops.empty(); }),
+          transitions[i].end());
+      if (transitions[i].size() < shortest_length) {
+        shortest_length = transitions[i].size();
+        shortest_transition = i;
+      }
+    }
+
+    if (transitions.empty()) {
+#ifndef GRAPH_NO_TRACE
+      std::cout << "  NO TRANSITION FOUND" << std::endl;
+#endif
+      return false;
+    } else {
+#ifndef GRAPH_NO_TRACE
+      std::cout << "  CHOSE TRANSTITION: " << shortest_transition << std::endl;
+#endif
+      if (out_transition) {
+        for (const auto& a : transitions[shortest_transition]) {
+          std::transform(a.ops.begin(), a.ops.end(),
+                         std::back_inserter(*out_transition),
+                         [&](const auto& fn) {
+                           return fn(jsgraph()->machine(),
+                                     jsgraph()->simplified(), use_info);
+                         });
+          /*
+        out_transition->insert(out_transition->end(), a.ops.begin(),
+                               a.ops.end());
+                               */
+        }
+      }
+      return true;
+    }
+  }
+
+  bool PrintDot(const std::string& filename) const {
+    std::ofstream stream;
+    stream.open(filename, std::ios::out | std::ios::trunc);
+    if (!stream.is_open()) return false;
+
+    stream << "digraph RepresentationGraph {\n";
+    for (const auto& e : edges_) {
+      stream << "\t" << MachineReprToString(e.source_) << " -> "
+             << MachineReprToString(e.destination_) << "[label=\"";
+      if (!Type::Any().Is(e.required_type_)) {
+        e.required_type_.PrintTo(stream);
+        stream << "?\\l";
+      } else {
+        stream << "-\\l";
+      }
+      if (e.required_truncation_ != Truncation::Any()) {
+        stream << e.required_truncation_.description() << "?\\l";
+      } else {
+        stream << "-\\l";
+      }
+      if (!Type::Any().Is(e.output_type_)) {
+        e.output_type_.PrintTo(stream);
+      } else {
+        stream << "-";
+      }
+      stream << "\\l" << e.action_.description << "\"];\n";
+    }
+
+    stream << "}\n";
+
+    return true;
+  }
+
+  Zone* zone() { return jsgraph_->zone(); }
+  JSGraph* jsgraph() { return jsgraph_; }
+
+ private:
+  JSGraph* jsgraph_;
+  std::vector<Edge> edges_;
+};  // namespace compiler
+
+#define TYPED_EDGE(type, source_rep, target_rep, action)                       \
+  g->AddEdge(MachineRepresentation::source_rep, type, Truncation::Any(), type, \
+             MachineRepresentation::target_rep, action);
+#define EDGE(source_rep, target_rep, action) \
+  TYPED_EDGE(Type::Any(), source_rep, target_rep, action)
+
+#define CHECKED_EDGE(source_rep, target_rep, type, action)               \
+  g->AddEdge(MachineRepresentation::source_rep, Type::Any(),             \
+             Truncation::Any(), type, MachineRepresentation::target_rep, \
+             action);
+
+void InitializeGraph(RepresentationGraph* g) {
+  EDGE(kCompressed, kTagged, MACHINE_ACTION(ChangeCompressedToTagged()));
+  EDGE(kCompressedSigned, kTaggedSigned,
+       MACHINE_ACTION(ChangeCompressedSignedToTaggedSigned()));
+  EDGE(kCompressedPointer, kTaggedPointer,
+       MACHINE_ACTION(ChangeCompressedPointerToTaggedPointer()));
+  EDGE(kCompressedPointer, kCompressed, EPSILON_ACTION());
+  EDGE(kTagged, kTaggedPointer,
+       SIMPLIFIED_ACTION(CheckedTaggedToTaggedPointer(feedback)));
+  EDGE(kTaggedPointer, kTagged, EPSILON_ACTION());
+  EDGE(kTaggedPointer, kCompressedPointer,
+       MACHINE_ACTION(ChangeTaggedPointerToCompressedPointer()));
+
+  TYPED_EDGE(Type::BigInt(), kTagged, kTaggedPointer, EPSILON_ACTION());
+  TYPED_EDGE(Type::BigInt(), kWord64, kTaggedPointer,
+             SIMPLIFIED_ACTION(ChangeUint64ToBigInt()));
+  TYPED_EDGE(TypeCache::Get()->kInt64, kTagged, kWord64,
+             SIMPLIFIED_ACTION(ChangeTaggedToInt64()));
+  TYPED_EDGE(TypeCache::Get()->kInt64, kFloat64, kWord64,
+             MACHINE_ACTION(ChangeFloat64ToInt64()));
+  TYPED_EDGE(TypeCache::Get()->kUint64, kFloat64, kWord64,
+             MACHINE_ACTION(ChangeFloat64ToUint64()));
+  TYPED_EDGE(Type::SignedSmall(), kTaggedSigned, kWord64,
+             SIMPLIFIED_ACTION(ChangeTaggedSignedToInt64()));
+
+  TYPED_EDGE(TypeCache::Get()->kInt64, kFloat32, kWord64,
+             ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                             MACHINE_ACTION(ChangeFloat64ToUint64())));
+
+  TYPED_EDGE(TypeCache::Get()->kUint64, kFloat32, kWord64,
+             ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                             MACHINE_ACTION(ChangeFloat64ToUint64())));
+
+  TYPED_EDGE(Type::Signed32(), kFloat64, kWord32,
+             MACHINE_ACTION(ChangeFloat64ToInt32()));
+  TYPED_EDGE(Type::Unsigned32(), kFloat64, kWord32,
+             MACHINE_ACTION(ChangeFloat64ToUint32()));
+
+  TYPED_EDGE(Type::Signed32(), kFloat32, kWord32,
+             ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                             MACHINE_ACTION(ChangeFloat64ToInt32())));
+  TYPED_EDGE(Type::Unsigned32(), kFloat32, kWord32,
+             ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                             MACHINE_ACTION(ChangeFloat64ToUint32())));
+
+  TYPED_EDGE(Type::SignedSmall(), kTaggedSigned, kWord32,
+             SIMPLIFIED_ACTION(ChangeTaggedSignedToInt32()));
+  TYPED_EDGE(Type::Signed32(), kTagged, kWord32,
+             SIMPLIFIED_ACTION(ChangeTaggedToInt32()));
+
+  CHECKED_EDGE(kTagged, kWord32, Type::SignedSmall(),
+               SIMPLIFIED_ACTION(CheckedTaggedSignedToInt32(feedback)));
+  CHECKED_EDGE(
+      kTagged, kWord32, Type::Signed32(),
+      SIMPLIFIED_ACTION(CheckedTaggedToInt32(minus_zero_check, feedback)));
+  TYPED_EDGE(Type::Unsigned32(), kTagged, kWord32,
+             SIMPLIFIED_ACTION(ChangeTaggedToUint32()));
+
+  g->AddEdge(MachineRepresentation::kTagged, Type::NumberOrOddball(),
+             Truncation::Word32(), Type::NumberOrOddball(),
+             MachineRepresentation::kWord32,
+             SIMPLIFIED_ACTION(TruncateTaggedToWord32()));
+
+  g->AddEdge(MachineRepresentation::kTagged, Type::Any(), Truncation::Word32(),
+             Type::Number(), MachineRepresentation::kWord32,
+             SIMPLIFIED_ACTION(CheckedTruncateTaggedToWord32(
+                 CheckTaggedInputMode::kNumber, feedback)));
+
+  g->AddEdge(MachineRepresentation::kTagged, Type::Any(), Truncation::Word32(),
+             Type::NumberOrOddball(), MachineRepresentation::kWord32,
+             SIMPLIFIED_ACTION(CheckedTruncateTaggedToWord32(
+                 CheckTaggedInputMode::kNumberOrOddball, feedback)));
+
+  g->AddEdge(MachineRepresentation::kFloat64, Type::Any(), Truncation::Word32(),
+             Type::Any(), MachineRepresentation::kWord32,
+             MACHINE_ACTION(TruncateFloat64ToWord32()));
+
+  g->AddEdge(MachineRepresentation::kFloat32, Type::Any(), Truncation::Word32(),
+             Type::Any(), MachineRepresentation::kWord32,
+             ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                             MACHINE_ACTION(TruncateFloat64ToWord32())));
+
+  for (auto w : {MachineRepresentation::kWord8, MachineRepresentation::kWord16,
+                 MachineRepresentation::kWord32}) {
+    g->AddEdge(w, Type::Unsigned32OrMinusZero(), Truncation::Any(),
+               Type::Unsigned32(), MachineRepresentation::kWord64,
+               MACHINE_ACTION(ChangeUint32ToUint64()));
+    g->AddEdge(w, Type::Signed32OrMinusZero(), Truncation::Any(),
+               Type::Signed32(), MachineRepresentation::kWord64,
+               MACHINE_ACTION(ChangeInt32ToInt64()));
+  }
+
+  g->AddEdge(MachineRepresentation::kTagged, Type::Any(), Truncation::Any(),
+             Type::BigInt(), MachineRepresentation::kTaggedPointer,
+             SIMPLIFIED_ACTION(CheckBigInt(feedback)));
+
+  g->AddEdge(MachineRepresentation::kTaggedPointer, Type::BigInt(),
+             Truncation::Word64(), Type::BigInt(),
+             MachineRepresentation::kWord64,
+             SIMPLIFIED_ACTION(TruncateBigIntToUint64()));
+
+  // RECHECK
+  CHECKED_EDGE(
+      kFloat64, kWord32, Type::Signed32(),
+      SIMPLIFIED_ACTION(CheckedFloat64ToInt32(minus_zero_check, feedback)));
+
+  CHECKED_EDGE(
+      kFloat64, kWord32, Type::SignedSmall(),
+      SIMPLIFIED_ACTION(CheckedFloat64ToInt32(minus_zero_check, feedback)));
+
+  CHECKED_EDGE(kFloat32, kWord32, Type::SignedSmall(),
+               ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                               SIMPLIFIED_ACTION(CheckedFloat64ToInt32(
+                                   minus_zero_check, feedback))));
+
+  CHECKED_EDGE(kFloat32, kWord32, Type::Signed32(),
+               ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                               SIMPLIFIED_ACTION(CheckedFloat64ToInt32(
+                                   minus_zero_check, feedback))));
+
+  CHECKED_EDGE(
+      kFloat32, kWord64, TypeCache::Get()->kInt64,
+      ACTION_SEQUENCE(MACHINE_ACTION(ChangeFloat32ToFloat64()),
+                      SIMPLIFIED_ACTION(CheckedFloat64ToInt64(
+                          CheckForMinusZeroMode::
+                              kDontCheckForMinusZero /*minus_zero_check()*/,
+                          feedback))));
+  CHECKED_EDGE(kFloat64, kWord64, TypeCache::Get()->kInt64,
+               SIMPLIFIED_ACTION(CheckedFloat64ToInt64(
+                   minus_zero_check /*minus_zero_check()*/, feedback)));
+
+  CHECKED_EDGE(kTagged, kWord64, TypeCache::Get()->kInt64,
+               SIMPLIFIED_ACTION(CheckedTaggedToInt64(
+                   minus_zero_check /*minus_zero_check()*/, feedback)));
+
+  CHECK(g->PrintDot("representation-graph.dot"));
+}
+
+#undef GRAPH_NO_TRACE
+#undef BUILD_ACTION
+#undef MACHINE_ACTION
+#undef SIMPLIFIED_ACTION
+#undef EPSILON_ACTION
+#undef ACTION_SEQUENCE
+#undef TYPED_EDGE
+#undef EDGE
+#undef CHECKED_EDGE
+
+Type ComputeTargetType(Type output_type, UseInfo use_info, JSGraph* jsgraph) {
+  Type target_type = Type::Any();
+  switch (use_info.type_check()) {
+    case TypeCheckKind::kBigInt:
+      target_type = Type::BigInt();
+      break;
+    case TypeCheckKind::kNone:
+      if (output_type.Is(Type::Unsigned32OrMinusZero())) {
+        CHECK_IMPLIES(output_type.Maybe(Type::MinusZero()),
+                      use_info.truncation().IdentifiesZeroAndMinusZero());
+        target_type = use_info.truncation().IdentifiesZeroAndMinusZero()
+                          ? Type::Unsigned32()
+                          : Type::Unsigned32OrMinusZero();
+      } else if (output_type.Is(Type::Signed32OrMinusZero())) {
+        CHECK_IMPLIES(output_type.Maybe(Type::MinusZero()),
+                      use_info.truncation().IdentifiesZeroAndMinusZero());
+        target_type = use_info.truncation().IdentifiesZeroAndMinusZero()
+                          ? Type::Signed32()
+                          : Type::Signed32OrMinusZero();
+      } else {
+        target_type = Type::Any();
+      }
+      break;
+    case TypeCheckKind::kSignedSmall:
+      target_type = Type::SignedSmall();
+      break;
+    case TypeCheckKind::kSigned32:
+      target_type = Type::Signed32();
+      break;
+    case TypeCheckKind::kSigned64:
+      target_type = TypeCache::Get()->kInt64;
+      break;
+    case TypeCheckKind::kNumber:
+      //      target_type = Type::Number();
+      //      break;
+    case TypeCheckKind::kNumberOrOddball:
+      target_type = Type::NumberOrOddball();
+      break;
+    default:
+      break;
+      //      UNREACHABLE();
+  }
+  //  DCHECK(target_type.Is(output_type));
+  target_type = Type::Intersect(target_type, output_type, jsgraph->zone());
+  return target_type;
+}
 
 const char* Truncation::description() const {
   switch (kind()) {
@@ -143,8 +622,11 @@ RepresentationChanger::RepresentationChanger(JSGraph* jsgraph,
     : cache_(TypeCache::Get()),
       jsgraph_(jsgraph),
       broker_(broker),
+      representation_graph_(std::make_unique<RepresentationGraph>(jsgraph)),
       testing_type_errors_(false),
-      type_error_(false) {}
+      type_error_(false) {
+  InitializeGraph(representation_graph_.get());
+}
 
 // Changes representation from {output_rep} to {use_rep}. The {truncation}
 // parameter is only used for sanity checking - if the changer cannot figure
@@ -788,6 +1270,7 @@ Node* RepresentationChanger::GetFloat32RepresentationFor(
     default:
       break;
   }
+
   // Select the correct X -> Float32 operator.
   const Operator* op = nullptr;
   if (output_type.Is(Type::None())) {
@@ -876,6 +1359,7 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
         break;
     }
   }
+
   // Select the correct X -> Float64 operator.
   const Operator* op = nullptr;
   if (output_type.Is(Type::None())) {
@@ -912,7 +1396,6 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
     if (output_type.Is(Type::Undefined())) {
       return jsgraph()->Float64Constant(
           std::numeric_limits<double>::quiet_NaN());
-
     } else if (output_rep == MachineRepresentation::kTaggedSigned) {
       node = InsertChangeTaggedSignedToInt32(node);
       op = machine()->ChangeInt32ToFloat64();
@@ -1016,6 +1499,9 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
       break;
   }
 
+  std::vector<const Operator*> transition;
+  Type target_type = ComputeTargetType(output_type, use_info, jsgraph());
+
   // Select the correct X -> Word32 operator.
   const Operator* op = nullptr;
   if (output_type.Is(Type::None())) {
@@ -1037,100 +1523,6 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
           jsgraph()->common()->DeadValue(MachineRepresentation::kWord32),
           unreachable);
     }
-  } else if (output_rep == MachineRepresentation::kFloat64) {
-    if (output_type.Is(Type::Signed32())) {
-      op = machine()->ChangeFloat64ToInt32();
-    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
-               use_info.type_check() == TypeCheckKind::kSigned32) {
-      op = simplified()->CheckedFloat64ToInt32(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else if (output_type.Is(Type::Unsigned32())) {
-      op = machine()->ChangeFloat64ToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
-      op = machine()->TruncateFloat64ToWord32();
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord32);
-    }
-  } else if (output_rep == MachineRepresentation::kFloat32) {
-    node = InsertChangeFloat32ToFloat64(node);  // float32 -> float64 -> int32
-    if (output_type.Is(Type::Signed32())) {
-      op = machine()->ChangeFloat64ToInt32();
-    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
-               use_info.type_check() == TypeCheckKind::kSigned32) {
-      op = simplified()->CheckedFloat64ToInt32(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else if (output_type.Is(Type::Unsigned32())) {
-      op = machine()->ChangeFloat64ToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
-      op = machine()->TruncateFloat64ToWord32();
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord32);
-    }
-  } else if (IsAnyTagged(output_rep)) {
-    if (output_rep == MachineRepresentation::kTaggedSigned &&
-        output_type.Is(Type::SignedSmall())) {
-      op = simplified()->ChangeTaggedSignedToInt32();
-    } else if (output_type.Is(Type::Signed32())) {
-      op = simplified()->ChangeTaggedToInt32();
-    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall) {
-      op = simplified()->CheckedTaggedSignedToInt32(use_info.feedback());
-    } else if (use_info.type_check() == TypeCheckKind::kSigned32) {
-      op = simplified()->CheckedTaggedToInt32(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else if (output_type.Is(Type::Unsigned32())) {
-      op = simplified()->ChangeTaggedToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
-      if (output_type.Is(Type::NumberOrOddball())) {
-        op = simplified()->TruncateTaggedToWord32();
-      } else if (use_info.type_check() == TypeCheckKind::kNumber) {
-        op = simplified()->CheckedTruncateTaggedToWord32(
-            CheckTaggedInputMode::kNumber, use_info.feedback());
-      } else if (use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
-        op = simplified()->CheckedTruncateTaggedToWord32(
-            CheckTaggedInputMode::kNumberOrOddball, use_info.feedback());
-      } else {
-        return TypeError(node, output_rep, output_type,
-                         MachineRepresentation::kWord32);
-      }
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord32);
-    }
-  } else if (output_rep == MachineRepresentation::kCompressed) {
-    // TODO(v8:8977): Specialise here
-    op = machine()->ChangeCompressedToTagged();
-    node = jsgraph()->graph()->NewNode(op, node);
-    return GetWord32RepresentationFor(node, MachineRepresentation::kTagged,
-                                      output_type, use_node, use_info);
-  } else if (output_rep == MachineRepresentation::kCompressedSigned) {
-    // TODO(v8:8977): Specialise here
-    if (output_type.Is(Type::SignedSmall())) {
-      op = simplified()->ChangeCompressedSignedToInt32();
-    } else {
-      op = machine()->ChangeCompressedSignedToTaggedSigned();
-      node = jsgraph()->graph()->NewNode(op, node);
-      return GetWord32RepresentationFor(node,
-                                        MachineRepresentation::kTaggedSigned,
-                                        output_type, use_node, use_info);
-    }
-  } else if (output_rep == MachineRepresentation::kCompressedPointer) {
-    // TODO(v8:8977): Specialise here
-    op = machine()->ChangeCompressedPointerToTaggedPointer();
-    node = jsgraph()->graph()->NewNode(op, node);
-    return GetWord32RepresentationFor(node,
-                                      MachineRepresentation::kTaggedPointer,
-                                      output_type, use_node, use_info);
   } else if (output_rep == MachineRepresentation::kWord32) {
     // Only the checked case should get here, the non-checked case is
     // handled in GetRepresentationFor.
@@ -1179,9 +1571,24 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kWord32);
     }
+  } else if (representation_graph_->GetTransition(
+                 output_rep, output_type, use_info,
+                 MachineRepresentation::kWord32, target_type, &transition)) {
+    for (auto op : transition) {
+      node = InsertConversion(node, op, use_node);
+    }
+    return node;
   }
 
   if (op == nullptr) {
+    std::cout << "NO REPRESENTATION FOUND: truncation="
+              << use_info.truncation().description() << std::endl;
+    std::cout << "  Requied target type is: " << target_type << std::endl;
+    std::cout << "   IsNumber: "
+              << (target_type.Is(Type::Number()) ? "yes" : "no")
+              << "   IsNumberOrOddball: "
+              << (target_type.Is(Type::NumberOrOddball()) ? "yes" : "no")
+              << std::endl;
     return TypeError(node, output_rep, output_type,
                      MachineRepresentation::kWord32);
   }
@@ -1321,8 +1728,11 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
       break;
   }
 
+  std::vector<const Operator*> transition;
+  Type target_type = ComputeTargetType(output_type, use_info, jsgraph());
+
   // Select the correct X -> Word64 operator.
-  const Operator* op;
+  //  const Operator* op;
   if (output_type.Is(Type::None())) {
     // This is an impossible value; it should not be used at runtime.
     return jsgraph()->graph()->NewNode(
@@ -1336,109 +1746,19 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
     return jsgraph()->graph()->NewNode(
         jsgraph()->common()->DeadValue(MachineRepresentation::kWord64),
         unreachable);
-  } else if (IsWord(output_rep)) {
-    if (output_type.Is(Type::Unsigned32OrMinusZero())) {
-      // uint32 -> uint64
-      CHECK_IMPLIES(output_type.Maybe(Type::MinusZero()),
-                    use_info.truncation().IdentifiesZeroAndMinusZero());
-      op = machine()->ChangeUint32ToUint64();
-    } else if (output_type.Is(Type::Signed32OrMinusZero())) {
-      // int32 -> int64
-      CHECK_IMPLIES(output_type.Maybe(Type::MinusZero()),
-                    use_info.truncation().IdentifiesZeroAndMinusZero());
-      op = machine()->ChangeInt32ToInt64();
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord64);
+  } else if (representation_graph_->GetTransition(
+                 output_rep, output_type, use_info,
+                 MachineRepresentation::kWord64, target_type, &transition)) {
+    for (auto op : transition) {
+      node = InsertConversion(node, op, use_node);
     }
-  } else if (output_rep == MachineRepresentation::kFloat32) {
-    if (output_type.Is(cache_->kInt64)) {
-      // float32 -> float64 -> int64
-      node = InsertChangeFloat32ToFloat64(node);
-      op = machine()->ChangeFloat64ToInt64();
-    } else if (output_type.Is(cache_->kUint64)) {
-      // float32 -> float64 -> uint64
-      node = InsertChangeFloat32ToFloat64(node);
-      op = machine()->ChangeFloat64ToUint64();
-    } else if (use_info.type_check() == TypeCheckKind::kSigned64) {
-      // float32 -> float64 -> int64
-      node = InsertChangeFloat32ToFloat64(node);
-      op = simplified()->CheckedFloat64ToInt64(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord64);
-    }
-  } else if (output_rep == MachineRepresentation::kFloat64) {
-    if (output_type.Is(cache_->kInt64)) {
-      op = machine()->ChangeFloat64ToInt64();
-    } else if (output_type.Is(cache_->kUint64)) {
-      op = machine()->ChangeFloat64ToUint64();
-    } else if (use_info.type_check() == TypeCheckKind::kSigned64) {
-      op = simplified()->CheckedFloat64ToInt64(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord64);
-    }
-  } else if (output_rep == MachineRepresentation::kTaggedSigned) {
-    if (output_type.Is(Type::SignedSmall())) {
-      op = simplified()->ChangeTaggedSignedToInt64();
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord64);
-    }
-  } else if (IsAnyTagged(output_rep) &&
-             use_info.truncation().IsUsedAsWord64() &&
-             (use_info.type_check() == TypeCheckKind::kBigInt ||
-              output_type.Is(Type::BigInt()))) {
-    node = GetTaggedPointerRepresentationFor(node, output_rep, output_type,
-                                             use_node, use_info);
-    op = simplified()->TruncateBigIntToUint64();
-  } else if (CanBeTaggedPointer(output_rep)) {
-    if (output_type.Is(cache_->kInt64)) {
-      op = simplified()->ChangeTaggedToInt64();
-    } else if (use_info.type_check() == TypeCheckKind::kSigned64) {
-      op = simplified()->CheckedTaggedToInt64(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord64);
-    }
-  } else if (output_rep == MachineRepresentation::kCompressed) {
-    // TODO(v8:8977): Specialise here
-    op = machine()->ChangeCompressedToTagged();
-    node = jsgraph()->graph()->NewNode(op, node);
-    return GetWord64RepresentationFor(node, MachineRepresentation::kTagged,
-                                      output_type, use_node, use_info);
-  } else if (output_rep == MachineRepresentation::kCompressedSigned) {
-    // TODO(v8:8977): Specialise here
-    op = machine()->ChangeCompressedSignedToTaggedSigned();
-    node = jsgraph()->graph()->NewNode(op, node);
-    return GetWord64RepresentationFor(node,
-                                      MachineRepresentation::kTaggedSigned,
-                                      output_type, use_node, use_info);
-  } else if (output_rep == MachineRepresentation::kCompressedPointer) {
-    // TODO(v8:8977): Specialise here
-    op = machine()->ChangeCompressedPointerToTaggedPointer();
-    node = jsgraph()->graph()->NewNode(op, node);
-    return GetWord64RepresentationFor(node,
-                                      MachineRepresentation::kTaggedPointer,
-                                      output_type, use_node, use_info);
+    return node;
   } else {
     return TypeError(node, output_rep, output_type,
                      MachineRepresentation::kWord64);
   }
-  return InsertConversion(node, op, use_node);
+  UNREACHABLE();
+  //  return InsertConversion(node, op, use_node);
 }
 
 const Operator* RepresentationChanger::Int32OperatorFor(
@@ -1740,6 +2060,8 @@ Node* RepresentationChanger::InsertChangeCompressedToTagged(Node* node) {
 }
 
 Isolate* RepresentationChanger::isolate() const { return broker_->isolate(); }
+
+RepresentationChanger::~RepresentationChanger() = default;
 
 }  // namespace compiler
 }  // namespace internal
