@@ -75,6 +75,8 @@ enum class OddballType : uint8_t {
   /* Subtypes of HeapObject */     \
   V(AccessorInfo)                  \
   V(AllocationSite)                \
+  V(ArrayBoilerplateDescription)   \
+  V(ObjectBoilerplateDescription)  \
   V(BigInt)                        \
   V(CallHandlerInfo)               \
   V(Cell)                          \
@@ -612,6 +614,22 @@ class FixedArrayBaseRef : public HeapObjectRef {
   Handle<FixedArrayBase> object() const;
 
   int length() const;
+};
+
+class ArrayBoilerplateDescriptionRef : public HeapObjectRef {
+ public:
+  using HeapObjectRef::HeapObjectRef;
+  Handle<ArrayBoilerplateDescription> object() const;
+
+  int length() const;
+};
+
+class ObjectBoilerplateDescriptionRef : public HeapObjectRef {
+ public:
+  using HeapObjectRef::HeapObjectRef;
+  Handle<ObjectBoilerplateDescription> object() const;
+
+  int size() const;
 };
 
 class FixedArrayRef : public FixedArrayBaseRef {
