@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8efedf2f_a8c4f709",
+        "filename": "third_party/wasm-api/example/serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-09T13:59:22Z",
+      "side": 1,
+      "message": "This looks surprising. Is this really correct now?",
+      "revId": "4fed2b4fd5a1312b3a84efd42667c2b733cbd3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
