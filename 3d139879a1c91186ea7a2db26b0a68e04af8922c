@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d131d804_40bd1a76",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-09T13:24:24Z",
+      "side": 1,
+      "message": "Can we just not use std::string at all? That way, we won\u0027t have to work around the life cycle restrictions imposed by std::string and are forced to call CopyBytes later on.",
+      "range": {
+        "startLine": 127,
+        "startChar": 44,
+        "endLine": 127,
+        "endChar": 56
+      },
+      "revId": "3d139879a1c91186ea7a2db26b0a68e04af8922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2acc6e7_a5ab0525",
+        "filename": "src/third_party/zlib/compression_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-09T13:24:24Z",
+      "side": 1,
+      "message": "See: here the compressed data buffer is not owned by the std::string yet. If you just passed that out as a SnapshotData that owns the data, it would be fine.",
+      "range": {
+        "startLine": 135,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "3d139879a1c91186ea7a2db26b0a68e04af8922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
