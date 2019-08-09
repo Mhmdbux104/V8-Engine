@@ -220,6 +220,24 @@
     },
     {
       "key": {
+        "uuid": "9ae3bfa4_09b58455",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-09T09:58:02Z",
+      "side": 1,
+      "message": "Apparently the problem was simply that it\u0027s an array of size 40000000. Reducing it to 4000 makes it deopt :)",
+      "parentUuid": "a9e624f0_6956bf11",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1617c069_d0a964db",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
