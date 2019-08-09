@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b23c0f0_f2054215",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-09T05:47:08Z",
+      "side": 1,
+      "message": "The CSA version used {LoadTargetFromFrame} instead of {Parameter(Descriptor::kJSTarget)}, to reduce register pressure on the rest of the code above, and put this code into a deferred block.\n\n@tebbi, what code will torque generate here? I am assuming the string constructor is used rather prominently, so this could potentially regress performance.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 79
+      },
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
