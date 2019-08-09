@@ -124,6 +124,7 @@ class Module : public HeapObject {
   // To set status to kErrored, RecordError should be used.
   void SetStatus(Status status);
   void RecordError(Isolate* isolate);
+  void RecordError(Handle<Object> error);
 
 #ifdef DEBUG
   // For --trace-module-status.
