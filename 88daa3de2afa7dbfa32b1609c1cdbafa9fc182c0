@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f03bc59c_26f1486c",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-09T13:34:36Z",
+      "side": 0,
+      "message": "This seems like a bugfix, as discussed offline, it probably makes sense to pull it out and test independently.",
+      "revId": "88daa3de2afa7dbfa32b1609c1cdbafa9fc182c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

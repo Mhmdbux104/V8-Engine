@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3454950_5a88c12f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-09T13:34:36Z",
+      "side": 1,
+      "message": "Add comment that this is due to an outdated double-representation-load-ic for a field that already went tagged but has a smi value, rather than and old smi that wasn\u0027t converted yet (we still deprecate smi-\u003edouble).",
+      "revId": "92059a88969c397b8a527e4022985dd6fcbaca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
