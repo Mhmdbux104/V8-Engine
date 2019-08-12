@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75bafaa3_4f9ae3e2",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-08-12T13:09:56Z",
+      "side": 1,
+      "message": "We use isolate record in mutator, which is initialized in Isolate::Isolate",
+      "revId": "2834a047a7a446862e3e0735bd7339cc3b287751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e47cda7_51a408dd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-08-12T13:09:56Z",
+      "side": 1,
+      "message": "A fully implemented gc_init for V8 is currently yet completed. Hence we take use of gc_init in openjdk. nullptr indicates an inapplicable parameter.",
+      "range": {
+        "startLine": 2931,
+        "startChar": 2,
+        "endLine": 2931,
+        "endChar": 17
+      },
+      "revId": "2834a047a7a446862e3e0735bd7339cc3b287751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0367d3_60781938",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2932,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-08-12T13:09:56Z",
+      "side": 1,
+      "message": "bind_mutator will assign isolate to tls, the rest of 3 fields​ are initialized in Rust. So it works only when there is one isolate (presumably one writable heap in it)",
+      "range": {
+        "startLine": 2932,
+        "startChar": 2,
+        "endLine": 2932,
+        "endChar": 15
+      },
+      "revId": "2834a047a7a446862e3e0735bd7339cc3b287751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f76d472_358a055d",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-08-12T13:09:56Z",
+      "side": 1,
+      "message": "Since V8_ENABLE_SINGLE_GENERATION works fine, we assume that new_space_ now is free for emptying.So we test on allocating it into Rust-MMTK",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "2834a047a7a446862e3e0735bd7339cc3b287751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60625f44_f1339d63",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-08-12T13:09:56Z",
+      "side": 1,
+      "message": "Need this to avoid​ calling heap_internals::MemoryChunk* FromHeapObject",
+      "range": {
+        "startLine": 146,
+        "startChar": 6,
+        "endLine": 146,
+        "endChar": 27
+      },
+      "revId": "2834a047a7a446862e3e0735bd7339cc3b287751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b046f3_8e563d9f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6365,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-08-12T13:09:56Z",
+      "side": 1,
+      "message": "Need this to avoid call MemoryChunk::FromHeapObject.\n\nThis function(as well as similar other functions) is quite tricky now since Rust-MMTK returns statically determined the address and do not align with the page structure of V8. So we\u0027d have to bypass address arithmetic like this",
+      "revId": "2834a047a7a446862e3e0735bd7339cc3b287751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7b4215_5e28d9db",
+        "filename": "src/rust-mmtk/rust-mmtk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-08-12T13:09:56Z",
+      "side": 1,
+      "message": "Essentially No_GC space in Rust is a bump-allocator that requires 4 fields (due to the historical reason of JikesRVM design pattern), in which the first one was originally for tls, but is un-used in No_GC plan. Hence we use it to record the isolate.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "2834a047a7a446862e3e0735bd7339cc3b287751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
