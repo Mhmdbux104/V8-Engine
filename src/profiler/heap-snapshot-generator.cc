@@ -1996,21 +1996,6 @@ HeapSnapshotGenerator::HeapSnapshotGenerator(
       heap_(heap) {
 }
 
-namespace {
-class NullContextScope {
- public:
-  explicit NullContextScope(Isolate* isolate)
-      : isolate_(isolate), prev_(isolate->context()) {
-    isolate_->set_context(Context());
-  }
-  ~NullContextScope() { isolate_->set_context(prev_); }
-
- private:
-  Isolate* isolate_;
-  Context prev_;
-};
-}  //  namespace
-
 bool HeapSnapshotGenerator::GenerateSnapshot() {
   v8_heap_explorer_.TagGlobalObjects();
 
