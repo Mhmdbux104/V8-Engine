@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2d5cd55_00576b00",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-08-12T09:05:23Z",
+      "side": 0,
+      "message": "This flag was enabled by default in V8 v7.2, so we can remove this block.",
+      "revId": "46a2b441e843a1547502a33416de85e47796ee4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69536c1_7b8b942d",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-08-12T09:05:23Z",
+      "side": 0,
+      "message": "The upstream issue has been addressed since March.",
+      "revId": "46a2b441e843a1547502a33416de85e47796ee4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
