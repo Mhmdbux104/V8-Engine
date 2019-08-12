@@ -1051,6 +1051,7 @@ class ParserBase {
   ExpressionT ParseYieldExpression();
   V8_INLINE ExpressionT ParseConditionalExpression();
   ExpressionT ParseConditionalContinuation(ExpressionT expression, int pos);
+  ExpressionT ParseCoalesceExpression(ExpressionT expression);
   ExpressionT ParseBinaryContinuation(ExpressionT x, int prec, int prec1);
   V8_INLINE ExpressionT ParseBinaryExpression(int prec);
   ExpressionT ParseUnaryOrPrefixExpression();
@@ -2792,15 +2793,54 @@ template <typename Impl>
 typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseConditionalExpression() {
   // ConditionalExpression ::
-  //   LogicalOrExpression
-  //   LogicalOrExpression '?' AssignmentExpression ':' AssignmentExpression
+  //   LogicalExpression
+  //   LogicalExpression '?' AssignmentExpression ':' AssignmentExpression
+  //
+  //   LogicalExpression ::
+  //     LogicalORExpression
+  //     CoalesceExpression
 
   int pos = peek_position();
-  // We start using the binary expression parser for prec >= 4 only!
-  ExpressionT expression = ParseBinaryExpression(4);
+  // Parse for binary expressions >= 6 (BitwiseOR);
+  ExpressionT expression = ParseBinaryExpression(6);
+  if (peek() == Token::AND || peek() == Token::OR) {
+    // LogicalExpression, continue parsing at prec > 4.
+    expression = ParseBinaryContinuation(expression, 4, 6);
+  } else if (peek() == Token::NULLISH) {
+    expression = ParseCoalesceExpression(expression);
+  }
   return peek() == Token::CONDITIONAL
              ? ParseConditionalContinuation(expression, pos)
              : expression;
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseCoalesceExpression(ExpressionT expression) {
+  // Binary expression for the first nullish.
+  {
+    SourceRange right_range;
+    SourceRangeScope right_range_scope(scanner(), &right_range);
+    Consume(Token::NULLISH);
+    int pos = peek_position();
+
+    ExpressionT y = ParseBinaryExpression(6);
+    expression =
+        factory()->NewBinaryOperation(Token::NULLISH, expression, y, pos);
+    impl()->RecordBinaryOperationSourceRange(expression, right_range);
+  }
+
+  // Parse any additional nullishes with BitwiseORs.
+  while (peek() == Token::NULLISH) {
+    SourceRange right_range;
+    SourceRangeScope right_range_scope(scanner(), &right_range);
+    Consume(Token::NULLISH);
+    int pos = peek_position();
+    ExpressionT y = ParseBinaryExpression(6);
+    impl()->CollapseNaryExpression(&expression, y, Token::NULLISH, pos,
+                                   right_range);
+  }
+  return expression;
 }
 
 template <typename Impl>
