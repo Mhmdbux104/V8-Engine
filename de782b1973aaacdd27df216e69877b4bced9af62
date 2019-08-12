@@ -94,6 +94,30 @@
       "revId": "de782b1973aaacdd27df216e69877b4bced9af62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777699d8_141170d2",
+        "filename": "src/numbers/conversions-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-12T18:26:56Z",
+      "side": 1,
+      "message": "I still don\u0027t think this is the right fix. V8 assumes no floating point exceptions, and this fix is not going to catch all the places that could cause floating point exceptions.",
+      "parentUuid": "abfb9c5a_ba1299f9",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "de782b1973aaacdd27df216e69877b4bced9af62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
