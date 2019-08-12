@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1a391ad_e32265ba",
+        "filename": "src/parsing/parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-12T13:43:22Z",
+      "side": 1,
+      "message": "would it be worth adding a DCHECK that mode \u003d\u003d Yes implies native context available?",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 52
+      },
+      "revId": "f8aba1fd02aaa36f6e829832846a664b8f65ec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
