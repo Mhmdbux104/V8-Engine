@@ -12,5 +12,8 @@ namespace regexp {
   macro IsFastRegExpStrict(implicit context: Context)(o: HeapObject): bool {
     BranchIfFastRegExp_Strict(o) otherwise return true, return false;
   }
-
+  extern macro
+  RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResultFast(
+      implicit context: Context)(JSReceiver, String):
+      RegExpMatchInfo labels IfDidNotMatch;
 }
