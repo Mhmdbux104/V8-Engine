@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f2ad4b15_eebe3898",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-12T14:23:06Z",
+      "side": 1,
+      "message": "That would still inline ToString twice, no? How about this, it\u0027s also closer to the Spec:\n\n  let s: String;\n  // 1. If no arguments were passed to this function invocation, let s be \"\".\n  if (length \u003d\u003d 0) {\n    s \u003d EmptyStringConstant();\n  } else {\n    // 2. Else,\n    // 2. a. If NewTarget is undefined and Type(value) is Symbol, return\n    // SymbolDescriptiveString(value).\n    if (newTarget \u003d\u003d Undefined) {\n      typeswitch (arguments[0]) {\n        case(value: Symbol): {\n          return SymbolDescriptiveString(value);\n        }\n        case(Object): {}\n      }\n    }\n    // 2. b. Let s be ? ToString(value).\n    s \u003d ToString_Inline(context, arguments[0]);\n  }",
+      "parentUuid": "68d39c13_bbe96547",
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b23c0f0_f2054215",
         "filename": "src/builtins/string.tq",
         "patchSetId": 1
@@ -47,6 +65,30 @@
       "writtenOn": "2019-08-09T05:47:08Z",
       "side": 1,
       "message": "The CSA version used {LoadTargetFromFrame} instead of {Parameter(Descriptor::kJSTarget)}, to reduce register pressure on the rest of the code above, and put this code into a deferred block.\n\n@tebbi, what code will torque generate here? I am assuming the string constructor is used rather prominently, so this could potentially regress performance.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 79
+      },
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac6a2f8_a6eecdc6",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-12T14:23:06Z",
+      "side": 1,
+      "message": "I checked the generated code, target stays allocated in the register it was put in when calling the builtin. Not sure if we should do something about it here though, unless we see a regression.",
+      "parentUuid": "5b23c0f0_f2054215",
       "range": {
         "startLine": 174,
         "startChar": 0,
