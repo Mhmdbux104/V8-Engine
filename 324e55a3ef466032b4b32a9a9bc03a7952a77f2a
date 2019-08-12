@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9bf7eea_3b408082",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-08-12T20:38:20Z",
+      "side": 1,
+      "message": "You probably want a CPU feature scope to prevent AVX from:\n\nhttps://cs.chromium.org/chromium/src/v8/src/codegen/x64/macro-assembler-x64.cc?rcl\u003def7732146b63286bb6c3ae36e91a52cc76f1f54a\u0026l\u003d859",
+      "range": {
+        "startLine": 2282,
+        "startChar": 0,
+        "endLine": 2282,
+        "endChar": 50
+      },
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
