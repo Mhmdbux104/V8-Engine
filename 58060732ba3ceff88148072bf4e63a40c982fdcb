@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "67164ef5_a3e94ea7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-12T13:17:51Z",
+      "side": 1,
+      "message": "I did this and the total IC count increased by a bit (3.15 %) compared to the current case indicating that we are blowing the cache a lot and going to the runtime to update it.\n\nFor reference, the total IC count decreased by a fair bit (25%) compared to the current case showing that we are using the cache a fair bit.\n\nAdditionally, we\u0027re probably allocating more handlers by updating the stub cache for all objects losing the benefits of lazy feedback allocation.\n\nIn any case, this patch is a clear improvement over the status quo.",
+      "parentUuid": "63c6c3b0_8f94ceba",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9948c00_5900f875",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
