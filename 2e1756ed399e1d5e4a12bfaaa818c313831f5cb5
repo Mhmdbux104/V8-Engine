@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5601a77a_ad3f474e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-12T13:48:18Z",
+      "side": 1,
+      "message": "The cast shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 2057,
+        "startChar": 20,
+        "endLine": 2057,
+        "endChar": 38
+      },
+      "revId": "2e1756ed399e1d5e4a12bfaaa818c313831f5cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ca88de_ece74fe1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-12T13:48:18Z",
+      "side": 1,
+      "message": "same here and below.",
+      "range": {
+        "startLine": 2428,
+        "startChar": 29,
+        "endLine": 2428,
+        "endChar": 33
+      },
+      "revId": "2e1756ed399e1d5e4a12bfaaa818c313831f5cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
