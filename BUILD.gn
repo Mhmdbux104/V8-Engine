@@ -191,6 +191,9 @@ declare_args() {
   # Enables lazy source positions by default.
   v8_enable_lazy_source_positions = true
 
+  # Enable Rust_MMTK library
+  v8_enable_rust_mmtk = false
+
   # Disable write barriers when GCs are non-incremental and
   # heap has single generation.
   v8_disable_write_barriers = false
@@ -442,6 +445,9 @@ config("features") {
   }
   if (v8_disable_write_barriers) {
     defines += [ "V8_DISABLE_WRITE_BARRIERS" ]
+  }
+  if (v8_enable_rust_mmtk) {
+    defines += [ "V8_ENABLE_RUST_MMTK" ]
   }
   if (v8_use_external_startup_data) {
     defines += [ "V8_USE_EXTERNAL_STARTUP_DATA" ]
@@ -2788,6 +2794,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/runtime/runtime-wasm.cc",
     "src/runtime/runtime.cc",
     "src/runtime/runtime.h",
+    "src/rust-mmtk/rust-mmtk.cc",
+    "src/rust-mmtk/rust-mmtk.h",
     "src/sanitizer/asan.h",
     "src/sanitizer/lsan-page-allocator.cc",
     "src/sanitizer/lsan-page-allocator.h",

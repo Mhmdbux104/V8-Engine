@@ -79,6 +79,10 @@
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
+#ifdef V8_ENABLE_RUST_MMTK
+#include "src/rust-mmtk/rust-mmtk.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -3828,6 +3832,9 @@ const char* Heap::GarbageCollectionReasonToString(
 }
 
 bool Heap::Contains(HeapObject value) {
+  if (FLAG_enable_rust_mmtk) {
+    return true;
+  }
   if (ReadOnlyHeap::Contains(value)) {
     return false;
   }
@@ -6354,6 +6361,9 @@ void Heap::MarkingBarrierForDescriptorArraySlow(Heap* heap, HeapObject host,
 }
 
 bool Heap::PageFlagsAreConsistent(HeapObject object) {
+  if (FLAG_enable_rust_mmtk) {
+    return true;
+  }
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   heap_internals::MemoryChunk* slim_chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);

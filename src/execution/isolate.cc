@@ -90,6 +90,11 @@
 #include "src/diagnostics/unwinding-info-win64.h"
 #endif  // V8_OS_WIN64
 
+#ifdef V8_ENABLE_RUST_MMTK
+#include "mmtk.h"
+#include "src/rust-mmtk/rust-mmtk.h"
+#endif
+
 extern "C" const uint8_t* v8_Default_embedded_blob_;
 extern "C" uint32_t v8_Default_embedded_blob_size_;
 
@@ -2920,6 +2925,12 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator)
   InitializeDefaultEmbeddedBlob();
 
   MicrotaskQueue::SetUpDefaultMicrotaskQueue(this);
+
+#ifdef V8_ENABLE_RUST_MMTK
+  // MMTK current default maximum heap size is 1GB.
+  openjdk_gc_init(nullptr, GB);
+  mmtk_mutator_ = reinterpret_cast<BumpAllocator*>(bind_mutator(this));
+#endif
 }
 
 void Isolate::CheckIsolateLayout() {

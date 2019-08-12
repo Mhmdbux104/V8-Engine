@@ -10,6 +10,9 @@
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#ifdef V8_ENABLE_RUST_MMTK
+#include "src/rust-mmtk/rust-mmtk.h"
+#endif
 
 namespace v8 {
 namespace internal {
@@ -23,6 +26,9 @@ inline Isolate* GetIsolateForPtrCompr(HeapObject object) {
 }
 
 V8_INLINE Heap* GetHeapFromWritableObject(HeapObject object) {
+#ifdef V8_ENABLE_RUST_MMTK
+  return GetIsolateFromWritableObject(object)->heap();
+#endif
 #ifdef V8_COMPRESS_POINTERS
   return GetIsolateFromWritableObject(object)->heap();
 #else
@@ -33,6 +39,9 @@ V8_INLINE Heap* GetHeapFromWritableObject(HeapObject object) {
 }
 
 V8_INLINE Isolate* GetIsolateFromWritableObject(HeapObject object) {
+#ifdef V8_ENABLE_RUST_MMTK
+  return mmtk_mutator_->isolate;
+#endif
 #ifdef V8_COMPRESS_POINTERS
   Isolate* isolate = Isolate::FromRoot(GetIsolateRoot(object.ptr()));
   DCHECK_NOT_NULL(isolate);
