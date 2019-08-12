@@ -76,6 +76,10 @@ Node* MachineOperatorReducer::Word32Sar(Node* lhs, uint32_t rhs) {
   return graph()->NewNode(machine()->Word32Sar(), lhs, Uint32Constant(rhs));
 }
 
+Node* MachineOperatorReducer::Word32Shl(Node* lhs, uint32_t rhs) {
+  if (rhs == 0) return lhs;
+  return graph()->NewNode(machine()->Word32Shl(), lhs, Uint32Constant(rhs));
+}
 
 Node* MachineOperatorReducer::Word32Shr(Node* lhs, uint32_t rhs) {
   if (rhs == 0) return lhs;
@@ -664,6 +668,19 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
       if (m.HasValue()) return ReplaceInt64(static_cast<uint64_t>(m.Value()));
       break;
     }
+    case IrOpcode::kChangeTaggedToCompressed: {
+      Int64Matcher m(node->InputAt(0));
+      if (m.IsBitcastWordToTaggedSigned()) {
+        Int64Matcher n(m.node()->InputAt(0));
+        if (n.IsChangeInt32ToInt64()) {
+          DCHECK(machine()->Is64() && SmiValuesAre31Bits());
+          return Replace(
+              Word32Shl(n.node()->InputAt(0),
+                        static_cast<int32_t>((kSmiShiftSize + kSmiTagSize))));
+        }
+      }
+      break;
+    }
     case IrOpcode::kTruncateFloat64ToWord32: {
       Float64Matcher m(node->InputAt(0));
       if (m.HasValue()) return ReplaceInt32(DoubleToInt32(m.Value()));
@@ -674,6 +691,15 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
       Int64Matcher m(node->InputAt(0));
       if (m.HasValue()) return ReplaceInt32(static_cast<int32_t>(m.Value()));
       if (m.IsChangeInt32ToInt64()) return Replace(m.node()->InputAt(0));
+      if (m.IsBitcastTaggedSignedToWord()) {
+        Int64Matcher n(m.node()->InputAt(0));
+        if (n.IsChangeCompressedToTagged()) {
+          DCHECK(machine()->Is64() && SmiValuesAre31Bits());
+          return Replace(
+              Word32Sar(n.node()->InputAt(0),
+                        static_cast<int32_t>((kSmiShiftSize + kSmiTagSize))));
+        }
+      }
       break;
     }
     case IrOpcode::kTruncateFloat64ToFloat32: {
