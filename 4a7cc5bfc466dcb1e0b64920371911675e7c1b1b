@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97573c3a_9c922b44",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-12T05:55:36Z",
+      "side": 1,
+      "message": "We could pass in an initialized version but then we\u0027d have to fully copy-initialize the separate instance inside IsolateData. Unfortunately, std::move magic is not available to us here (there\u0027s no expensive backing store construction that can be made cheaper by moving the backing store instead of copying it).\n\nThe isolate is forward-declared in both isolate-data.h and stack-guard.h, so I think it\u0027s okay for now as-is, as you say there is no real dependency. Wdyt?",
+      "parentUuid": "924f474b_2306178c",
+      "range": {
+        "startLine": 2888,
+        "startChar": 20,
+        "endLine": 2888,
+        "endChar": 24
+      },
+      "revId": "4a7cc5bfc466dcb1e0b64920371911675e7c1b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86d9d1bb_7f63737e",
         "filename": "src/execution/stack-guard.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "4a7cc5bfc466dcb1e0b64920371911675e7c1b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d79917_b0f9e1ee",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-12T05:55:36Z",
+      "side": 1,
+      "message": "Good point. After some thought I\u0027ll add more explicit casts. I\u0027d actually prefer to stick with int (vs. intptr) but I worry that could cause issues due to class size alignment to pointer-size.\n\nThis ended up propagating to interrupts-scope.{h,cc} as well.",
+      "parentUuid": "86d9d1bb_7f63737e",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "4a7cc5bfc466dcb1e0b64920371911675e7c1b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
