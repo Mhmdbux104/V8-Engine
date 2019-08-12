@@ -61,7 +61,9 @@ FEATURE_FLAGS = {
 }
 
 SKIPPED_FEATURES = set(['class-methods-private',
-                        'class-static-methods-private'])
+                        'class-static-methods-private',
+                        'top-level-await',
+                        'optional-chaining'])
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
