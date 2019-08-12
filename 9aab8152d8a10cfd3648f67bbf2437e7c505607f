@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "1b0d43d2_66499aca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-12T06:14:59Z",
+      "side": 1,
+      "message": "Nit: [builtins] Port the String constructor to Torque",
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d39c13_bbe96547",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-12T06:14:59Z",
+      "side": 1,
+      "message": "Suggestion: ToString_Inline (which has a fast path for String args). Wdyt about inlining the uses of ToString_Inline to avoid the try/label and goto?",
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b23c0f0_f2054215",
         "filename": "src/builtins/string.tq",
         "patchSetId": 1
