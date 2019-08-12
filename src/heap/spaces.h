@@ -445,6 +445,9 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
 
   virtual void StartNextInlineAllocationStep() {}
 
+  virtual void DecreaseAvailableBytes(size_t bytes) {}
+  virtual void IncreaseAvailableBytes(size_t bytes) {}
+
   void AllocationStep(int bytes_since_last, Address soon_object, int size);
 
   // Return the total amount committed memory for this space, i.e., allocatable
@@ -1717,6 +1720,7 @@ class AllocationStats {
   void Clear() {
     capacity_ = 0;
     max_capacity_ = 0;
+    available_ = 0;
     ClearSize();
   }
 
@@ -1731,6 +1735,7 @@ class AllocationStats {
   size_t Capacity() { return capacity_; }
   size_t MaxCapacity() { return max_capacity_; }
   size_t Size() { return size_; }
+  size_t Available() { return available_; }
 #ifdef DEBUG
   size_t AllocatedOnPage(Page* page) { return allocated_on_page_[page]; }
 #endif
@@ -1766,6 +1771,10 @@ class AllocationStats {
     }
   }
 
+  void IncreaseAvailableBytes(size_t bytes) { available_ += bytes; }
+
+  void DecreaseAvailableBytes(size_t bytes) { available_ -= bytes; }
+
  private:
   // |capacity_|: The number of object-area bytes (i.e., not including page
   // bookkeeping structures) currently in the space.
@@ -1778,6 +1787,9 @@ class AllocationStats {
 
   // |size_|: The number of allocated bytes.
   size_t size_;
+
+  // |available_|: The number of bytes in the freelists.
+  size_t available_;
 
 #ifdef DEBUG
   std::unordered_map<Page*, size_t, Page::Hasher> allocated_on_page_;
@@ -2208,7 +2220,10 @@ class V8_EXPORT_PRIVATE PagedSpace
   // The bytes in the linear allocation area are not included in this total
   // because updating the stats would slow down allocation.  New pages are
   // immediately added to the free list so they show up here.
-  size_t Available() override { return free_list_->Available(); }
+  size_t Available() override {
+    DCHECK(accounting_stats_.Available() == free_list_->Available());
+    return accounting_stats_.Available();
+  }
 
   // Allocated bytes in this space.  Garbage bytes that were not found due to
   // concurrent sweeping are counted as being allocated!  The bytes in the
@@ -2290,6 +2305,12 @@ class V8_EXPORT_PRIVATE PagedSpace
   }
   void IncreaseCapacity(size_t bytes) {
     accounting_stats_.IncreaseCapacity(bytes);
+  }
+  void DecreaseAvailableBytes(size_t bytes) override {
+    accounting_stats_.DecreaseAvailableBytes(bytes);
+  }
+  void IncreaseAvailableBytes(size_t bytes) override {
+    accounting_stats_.IncreaseAvailableBytes(bytes);
   }
 
   void RefineAllocatedBytesAfterSweeping(Page* page);

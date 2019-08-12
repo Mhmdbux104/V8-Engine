@@ -2028,7 +2028,6 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(size_t size_in_bytes) {
   size_t new_node_size = 0;
   FreeSpace new_node = free_list_->Allocate(size_in_bytes, &new_node_size);
   if (new_node.is_null()) return false;
-
   DCHECK_GE(new_node_size, size_in_bytes);
 
   // The old-space-step might have finished sweeping and restarted marking.
@@ -2040,6 +2039,8 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(size_t size_in_bytes) {
   // a little of this again immediately - see below.
   Page* page = Page::FromHeapObject(new_node);
   IncreaseAllocatedBytes(new_node_size, page);
+
+  page->owner()->DecreaseAvailableBytes(new_node_size);
 
   Address start = new_node.address();
   Address end = new_node.address() + new_node_size;
@@ -2946,6 +2947,9 @@ size_t NewSpace::CommittedPhysicalMemory() {
 
 
 void FreeListCategory::Reset() {
+  if (is_linked() && !top().is_null()) {
+    Page::FromHeapObject(top())->owner()->DecreaseAvailableBytes(available_);
+  }
   set_top(FreeSpace());
   set_prev(nullptr);
   set_next(nullptr);
@@ -3008,6 +3012,8 @@ void FreeListCategory::Free(Address start, size_t size_in_bytes,
   length_++;
   if ((mode == kLinkCategory) && !is_linked()) {
     owner()->AddCategory(this);
+  } else if (mode == kLinkCategory) {
+    Page::FromAddress(start)->owner()->IncreaseAvailableBytes(size_in_bytes);
   }
 }
 
@@ -3355,6 +3361,8 @@ bool FreeList::AddCategory(FreeListCategory* category) {
   }
   category->set_next(top);
   categories_[type] = category;
+
+  category->page()->owner()->IncreaseAvailableBytes(category->available());
   return true;
 }
 
@@ -3362,6 +3370,10 @@ void FreeList::RemoveCategory(FreeListCategory* category) {
   FreeListCategoryType type = category->type_;
   DCHECK_LT(type, number_of_categories_);
   FreeListCategory* top = categories_[type];
+
+  if (category->is_linked()) {
+    category->page()->owner()->DecreaseAvailableBytes(category->available());
+  }
 
   // Common double-linked list removal.
   if (top == category) {
