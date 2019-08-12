@@ -314,6 +314,7 @@ class String : public Name {
   // Conversion.
   inline bool AsArrayIndex(uint32_t* index);
   uint32_t inline ToValidIndex(Object number);
+  static Address AsArrayIndex_NoAllocation(Address key);
 
   // Trimming.
   enum TrimMode { kTrim, kTrimStart, kTrimEnd };

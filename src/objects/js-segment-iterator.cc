@@ -205,6 +205,7 @@ Maybe<bool> JSSegmentIterator::Following(
         isolate, index,
         Object::ToIndex(isolate, from_obj, MessageTemplate::kInvalidIndex),
         Nothing<bool>());
+    DCHECK(index->IsSmi() || index->IsHeapNumber(isolate));
     if (!index->ToArrayIndex(&from)) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate,
@@ -257,7 +258,7 @@ Maybe<bool> JSSegmentIterator::Preceding(
         isolate, index,
         Object::ToIndex(isolate, from_obj, MessageTemplate::kInvalidIndex),
         Nothing<bool>());
-
+    DCHECK(index->IsSmi() || index->IsHeapNumber(isolate));
     if (!index->ToArrayIndex(&from)) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate,

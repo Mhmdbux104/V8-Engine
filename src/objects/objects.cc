@@ -3121,8 +3121,8 @@ Maybe<PropertyAttributes> JSProxy::GetPropertyAttributes(LookupIterator* it) {
 // accessors.cc.
 bool PropertyKeyToArrayLength(Handle<Object> value, uint32_t* length) {
   DCHECK(value->IsNumber() || value->IsName());
-  if (value->ToArrayLength(length)) return true;
   if (value->IsString()) return String::cast(*value).AsArrayIndex(length);
+  if (value->ToArrayLength(length)) return true;
   return false;
 }
 
@@ -3201,11 +3201,12 @@ bool JSArray::AnythingToArrayLength(Isolate* isolate,
                                     uint32_t* output) {
   // Fast path: check numbers and strings that can be converted directly
   // and unobservably.
-  if (length_object->ToArrayLength(output)) return true;
-  if (length_object->IsString() &&
-      Handle<String>::cast(length_object)->AsArrayIndex(output)) {
+  if (length_object->IsString()) {
+    if (Handle<String>::cast(length_object)->AsArrayIndex(output)) return true;
+  } else if (length_object->ToArrayLength(output)) {
     return true;
   }
+
   // Slow path: follow steps in ES6 9.4.2.4 "ArraySetLength".
   // 3. Let newLen be ToUint32(Desc.[[Value]]).
   Handle<Object> uint32_v;
