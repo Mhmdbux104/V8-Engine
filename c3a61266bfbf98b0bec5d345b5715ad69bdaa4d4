@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f4b7587b_3017d8f2",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-12T13:52:32Z",
+      "side": 1,
+      "message": "I think it is the same since it is on the Cached Global List https://cs.chromium.org/chromium/src/v8/src/compiler/js-graph.h?l\u003d92",
+      "parentUuid": "e6b6f633_91c7d67f",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc4c52f4_7b7811c8",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 3
@@ -63,6 +81,30 @@
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2cd1252_7869b452",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-12T13:52:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef04ad39_686076d1",
+      "range": {
+        "startLine": 2217,
+        "startChar": 29,
+        "endLine": 2217,
+        "endChar": 68
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -113,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "c6b1b65c_d3c4ac4b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-12T13:52:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fad0b86c_27a93b37",
+      "range": {
+        "startLine": 2376,
+        "startChar": 38,
+        "endLine": 2376,
+        "endChar": 77
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1eab931_24038b3b",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 3
@@ -124,6 +190,24 @@
       "writtenOn": "2019-08-12T13:30:09Z",
       "side": 1,
       "message": "This is not a pointer in case of the native context.",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed78c4c4_c6a3835f",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-12T13:52:32Z",
+      "side": 1,
+      "message": "What do you mean by this? That the native context is a Smi?",
+      "parentUuid": "f1eab931_24038b3b",
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -174,6 +258,30 @@
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f9bfc6_78a31775",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-12T13:52:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9a14dc7_900ef49b",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 66
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
