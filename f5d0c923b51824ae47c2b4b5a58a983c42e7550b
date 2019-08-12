@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d40bc0d_206f93aa",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-08-12T17:28:02Z",
+      "side": 1,
+      "message": "Oh, Agree, I will fix it.",
+      "parentUuid": "4930be5c_7f6b2f2e",
+      "range": {
+        "startLine": 556,
+        "startChar": 5,
+        "endLine": 556,
+        "endChar": 19
+      },
+      "revId": "f5d0c923b51824ae47c2b4b5a58a983c42e7550b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5176fa4a_e02ea9e5",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2019-08-12T11:15:59Z",
       "side": 1,
       "message": "There is no need to match the second diamond, the optimization is valid in any case. And it will reduce register pressure in the first diamon, so it might be helpful even if it doesn\u0027t trigger the control-flow rewrite.",
+      "revId": "f5d0c923b51824ae47c2b4b5a58a983c42e7550b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a201a0d3_dad45942",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-08-12T17:28:02Z",
+      "side": 1,
+      "message": "Agree. The second branch doesn\u0027t need to be a diamond.",
+      "parentUuid": "5176fa4a_e02ea9e5",
       "revId": "f5d0c923b51824ae47c2b4b5a58a983c42e7550b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d98b3035_2c6b5d5e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-08-12T17:28:02Z",
+      "side": 1,
+      "message": "Thanks. I will update it too.",
+      "parentUuid": "8d4299f8_dd139e2a",
+      "range": {
+        "startLine": 624,
+        "startChar": 2,
+        "endLine": 624,
+        "endChar": 58
+      },
+      "revId": "f5d0c923b51824ae47c2b4b5a58a983c42e7550b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d80d508b_78fa1089",
         "filename": "test/unittests/compiler/effect-control-linearizer-unittest.cc",
         "patchSetId": 5
@@ -76,6 +142,24 @@
       "writtenOn": "2019-08-12T11:15:59Z",
       "side": 1,
       "message": "Instead or in addition to a unittest, I think it would be better to use mjsunit to ensure the code can be triggered in a realistic scenario. We have a new intrinsic %TurbofanStaticAssert() that can be used to test if Turbofan optimizations work. I\u0027m thinking of something like:\n\nfunction foo(b) {\n  var x \u003d b ? 1 : 2;\n  if (b) {\n    %TurbofanStaticAssert(x \u003d\u003d 1);\n  } else {\n    %TurbofanStaticAssert(x \u003d\u003d 2);\n  }\n}\n\n%PrepareFunctionForOptimization(foo);\nfoo(true); foo(false); foo(true); foo(false);\n%OptimizeFunctionOnNextCall(foo); foo(true);",
+      "revId": "f5d0c923b51824ae47c2b4b5a58a983c42e7550b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde6a06d_fcf3bd04",
+        "filename": "test/unittests/compiler/effect-control-linearizer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-08-12T17:28:02Z",
+      "side": 1,
+      "message": "Thanks for letting me know this. Will fix it too.",
+      "parentUuid": "d80d508b_78fa1089",
       "revId": "f5d0c923b51824ae47c2b4b5a58a983c42e7550b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
