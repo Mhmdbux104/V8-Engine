@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c4d7e3d9_6f398b3d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-08-12T14:20:31Z",
+      "side": 1,
+      "message": "Available is useful, let\u0027s keep it.",
+      "parentUuid": "c7bd99f9_e4885b1a",
+      "range": {
+        "startLine": 1738,
+        "startChar": 30,
+        "endLine": 1738,
+        "endChar": 40
+      },
+      "revId": "a06e63334ee13b1f6a27af010fc5bce0800bf9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef68b268_49c705d6",
         "filename": "src/heap/spaces.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-09T16:10:04Z",
       "side": 1,
       "message": "This DCHECK doesn\u0027t hold. It would probably be a good thing to understand why, but I don\u0027t see it. If you know why it doesn\u0027t hold, please either advise on how to fix, or let me know if I can remove it ;)",
+      "range": {
+        "startLine": 2224,
+        "startChar": 4,
+        "endLine": 2224,
+        "endChar": 69
+      },
+      "revId": "a06e63334ee13b1f6a27af010fc5bce0800bf9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e111a4f3_b8719de9",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-08-12T14:20:31Z",
+      "side": 1,
+      "message": "Hmm, can you figure out when it is diverging?",
+      "parentUuid": "ef68b268_49c705d6",
       "range": {
         "startLine": 2224,
         "startChar": 4,
