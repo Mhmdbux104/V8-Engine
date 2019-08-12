@@ -2547,10 +2547,9 @@ Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
   return result;
 }
 
-Handle<ScopeInfo> Factory::NewScopeInfo(int length, AllocationType type) {
-  DCHECK(type == AllocationType::kOld || type == AllocationType::kReadOnly);
+Handle<ScopeInfo> Factory::NewScopeInfo(int length) {
   return NewFixedArrayWithMap<ScopeInfo>(RootIndex::kScopeInfoMap, length,
-                                         type);
+                                         AllocationType::kOld);
 }
 
 Handle<SourceTextModuleInfo> Factory::NewSourceTextModuleInfo() {
