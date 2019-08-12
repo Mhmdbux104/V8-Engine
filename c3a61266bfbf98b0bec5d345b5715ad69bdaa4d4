@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e6b6f633_91c7d67f",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-12T13:30:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we need to do this when we statically know the value.",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc4c52f4_7b7811c8",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 3
@@ -13,6 +30,30 @@
       "writtenOn": "2019-08-07T16:31:19Z",
       "side": 1,
       "message": "Is this safe?",
+      "range": {
+        "startLine": 2217,
+        "startChar": 29,
+        "endLine": 2217,
+        "endChar": 68
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef04ad39_686076d1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-12T13:30:09Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "bc4c52f4_7b7811c8",
       "range": {
         "startLine": 2217,
         "startChar": 29,
@@ -48,6 +89,47 @@
     },
     {
       "key": {
+        "uuid": "fad0b86c_27a93b37",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-12T13:30:09Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "02a9f7e4_3624b6bd",
+      "range": {
+        "startLine": 2376,
+        "startChar": 38,
+        "endLine": 2376,
+        "endChar": 77
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1eab931_24038b3b",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-12T13:30:09Z",
+      "side": 1,
+      "message": "This is not a pointer in case of the native context.",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f01c9750_a1515097",
         "filename": "src/compiler/property-access-builder.cc",
         "patchSetId": 3
@@ -59,6 +141,30 @@
       "writtenOn": "2019-08-07T16:31:19Z",
       "side": 1,
       "message": "Is this safe?",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 66
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9a14dc7_900ef49b",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-12T13:30:09Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "f01c9750_a1515097",
       "range": {
         "startLine": 203,
         "startChar": 27,
