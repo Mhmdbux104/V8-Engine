@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3fd6515f_2fdeac14",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-12T16:34:14Z",
+      "side": 1,
+      "message": "thanks Jakob and Tobias for your suggestions :)",
+      "parentUuid": "68ce95e2_2f87f7c1",
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b23c0f0_f2054215",
         "filename": "src/builtins/string.tq",
         "patchSetId": 1
@@ -116,6 +134,30 @@
       "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3844fb6c_fa2ff19d",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-12T16:34:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aac6a2f8_a6eecdc6",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 79
+      },
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
