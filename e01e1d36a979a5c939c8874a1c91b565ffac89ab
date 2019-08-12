@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "40eb1e40_e321a14a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-12T19:42:33Z",
+      "side": 1,
+      "message": "Right on. I just tried it out on the tree, and it worked (with a handle dereference scope). I\u0027ll make a seperate CL with that tomorrow -- great idea.",
+      "parentUuid": "b72b9b38_c9f1bdb9",
+      "revId": "e01e1d36a979a5c939c8874a1c91b565ffac89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b028703c_65850af6",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e905fc43_2062c4e7",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-12T19:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b028703c_65850af6",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "e01e1d36a979a5c939c8874a1c91b565ffac89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c4a257e_c53832e9",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "e01e1d36a979a5c939c8874a1c91b565ffac89ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc41f93_d0d5c04e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-12T19:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c4a257e_c53832e9",
+      "revId": "e01e1d36a979a5c939c8874a1c91b565ffac89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
