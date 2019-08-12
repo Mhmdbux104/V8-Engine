@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "68ce95e2_2f87f7c1",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-12T14:41:42Z",
+      "side": 1,
+      "message": "\u003e That would still inline ToString twice, no?\n\nIt would inline \u0027ToString_Inline\u0027 twice, but that is exactly the version intended to be inlined. It has an inline fast path + a builtin call for the slow path. Yes the name can be confusing.",
+      "parentUuid": "f2ad4b15_eebe3898",
+      "revId": "9aab8152d8a10cfd3648f67bbf2437e7c505607f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b23c0f0_f2054215",
         "filename": "src/builtins/string.tq",
         "patchSetId": 1
