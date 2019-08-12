@@ -337,6 +337,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenericPropertyLoad(Node* receiver, Node* receiver_map,
                            SloppyTNode<Int32T> instance_type,
                            const LoadICParameters* p, Label* slow,
+                           Label* if_stub_cache_miss,
                            UseStubCache use_stub_cache = kUseStubCache);
 
   // Low-level helpers.
