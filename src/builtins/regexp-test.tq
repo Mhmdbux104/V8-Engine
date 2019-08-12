@@ -1,0 +1,38 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/builtins/builtins-regexp-gen.h'
+
+namespace regexp_test {
+
+  extern macro RegExpBuiltinsAssembler::BranchIfFastRegExp_Permissive(
+      implicit context: Context)(HeapObject): never labels IsFast,
+      IsSlow;
+
+  extern macro RegExpBuiltinsAssembler::RegExpExec(Context, Object, Object):
+      Object;
+
+  // ES#sec-regexp.prototype.test
+  // RegExp.prototype.test ( S )
+  transitioning javascript builtin RegExpPrototypeTest(
+      js-implicit context: Context, receiver: Object)(string: Object): Object {
+    const methodName: constexpr string = 'RegExp.prototype.test';
+    const rx = Cast<JSReceiver>(receiver)
+        otherwise ThrowTypeError(kIncompatibleMethodReceiver, methodName);
+    const str: String = ToString_Inline(context, string);
+    try {
+      BranchIfFastRegExp_Permissive(rx) otherwise FastPath, SlowPath;
+    }
+    label FastPath {
+      regexp::RegExpPrototypeExecBodyWithoutResultFast(rx, str)
+          otherwise return False;
+      return True;
+    }
+    label SlowPath {
+      const matchIndices = RegExpExec(context, rx, str);
+      return SelectBooleanConstant(matchIndices != Null);
+    }
+  }
+
+}
