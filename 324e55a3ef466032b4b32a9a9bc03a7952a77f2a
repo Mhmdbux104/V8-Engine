@@ -22,6 +22,30 @@
       "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdbd5648_46f3caae",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-08-12T23:39:24Z",
+      "side": 1,
+      "message": "What CpuFeatureScope should I use?\nCvttsd2siq checks for CpuFeatures::IsSupported(AVX) then opens an AVX CpuFeatureScope.\nIf AVX is not supported Assembler::cvttsd2siq has a DCHECK(!IsEnabled(AVX)), so that should cover the check for AVX?\nI guess what I want here is to say \"don\u0027t enable AVX because the other instructions in this list are\"?",
+      "parentUuid": "d9bf7eea_3b408082",
+      "range": {
+        "startLine": 2282,
+        "startChar": 0,
+        "endLine": 2282,
+        "endChar": 50
+      },
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
