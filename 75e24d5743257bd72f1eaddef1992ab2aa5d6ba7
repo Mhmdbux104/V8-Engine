@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "263d1822_e1394ec3",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-13T11:53:06Z",
+      "side": 1,
+      "message": "nit: Please keep this list alpha-sorted.",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 20
+      },
+      "revId": "75e24d5743257bd72f1eaddef1992ab2aa5d6ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb55127_25f86b3a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-13T11:53:06Z",
+      "side": 1,
+      "message": "nit: This is called twice with {heap_number_map} as an argument. I think we can just drop the second occurrence.",
+      "range": {
+        "startLine": 2353,
+        "startChar": 2,
+        "endLine": 2353,
+        "endChar": 40
+      },
+      "revId": "75e24d5743257bd72f1eaddef1992ab2aa5d6ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86744e10_4cd4f857",
+        "filename": "src/objects/heap-number.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-13T11:53:06Z",
+      "side": 1,
+      "message": "nit: Comment no longer applies I think, there are no more subclasses. Also, is this method still needed at all?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "75e24d5743257bd72f1eaddef1992ab2aa5d6ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a90d5c7_7812288c",
+        "filename": "src/objects/value-serializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-13T11:53:06Z",
+      "side": 1,
+      "message": "nit: Forward declaration appears twice now, I think once oughta do it. :)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "75e24d5743257bd72f1eaddef1992ab2aa5d6ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d43a2d_7ef7f2a8",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-13T11:53:06Z",
+      "side": 1,
+      "message": "nit: Looks like a stray edit, pleas undo.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "75e24d5743257bd72f1eaddef1992ab2aa5d6ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3379255_04ae70e6",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-13T11:53:06Z",
+      "side": 1,
+      "message": "nit: Please use a release build. I am surprised that the heap layout is the same by now for release and non-release builds. I remember them being different at some point. Still, we should stick with release builds for grokdump.",
+      "range": {
+        "startLine": 452,
+        "startChar": 44,
+        "endLine": 452,
+        "endChar": 56
+      },
+      "revId": "75e24d5743257bd72f1eaddef1992ab2aa5d6ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
