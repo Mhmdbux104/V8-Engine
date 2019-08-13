@@ -40,6 +40,10 @@
 #include "src/strings/string-hasher.h"
 #include "src/zone/zone-list-inl.h"
 
+#ifdef V8_ENABLE_RUST_MMTK
+#include "src/rust-mmtk/rust-mmtk.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -180,10 +184,11 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
   HeapObject object;
   AllocationResult allocation;
 
-  if (FLAG_single_generation && type == AllocationType::kYoung)
+  if (FLAG_single_generation && type == AllocationType::kYoung &&
+      !FLAG_enable_rust_mmtk)
     type = AllocationType::kOld;
 
-  if (AllocationType::kYoung == type) {
+  if (AllocationType::kYoung == type && !FLAG_enable_rust_mmtk) {
     if (large_object) {
       if (FLAG_young_generation_large_objects) {
         allocation = new_lo_space_->AllocateRaw(size_in_bytes);
@@ -220,6 +225,8 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
     DCHECK_EQ(AllocationOrigin::kRuntime, origin);
     allocation =
         read_only_space_->AllocateRaw(size_in_bytes, alignment, origin);
+  } else if (FLAG_enable_rust_mmtk) {
+    allocation = mmtk_alloc(size_in_bytes);
   } else {
     UNREACHABLE();
   }
@@ -327,6 +334,7 @@ bool Heap::InYoungGeneration(MaybeObject object) {
 
 // static
 bool Heap::InYoungGeneration(HeapObject heap_object) {
+  if (FLAG_enable_rust_mmtk) return false;
   bool result = MemoryChunk::FromHeapObject(heap_object)->InYoungGeneration();
 #ifdef DEBUG
   // If in the young generation, then check we're either not in the middle of
@@ -379,6 +387,9 @@ bool Heap::InOldSpace(Object object) { return old_space_->Contains(object); }
 
 // static
 Heap* Heap::FromWritableHeapObject(HeapObject obj) {
+  if (FLAG_enable_rust_mmtk) {
+    return mmtk_mutator_->isolate->heap();
+  }
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(obj);
   // RO_SPACE can be shared between heaps, so we can't use RO_SPACE objects to
   // find a heap. The exception is when the ReadOnlySpace is writeable, during

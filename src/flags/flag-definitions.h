@@ -312,6 +312,15 @@ DEFINE_IMPLICATION(lite_mode, jitless)
 DEFINE_IMPLICATION(lite_mode, lazy_feedback_allocation)
 DEFINE_IMPLICATION(lite_mode, optimize_for_size)
 
+#ifdef V8_ENABLE_RUST_MMTK
+#define V8_ENABLE_RUST_MMTK_BOOL true
+#else
+#define V8_ENABLE_RUST_MMTK_BOOL false
+#endif
+
+DEFINE_BOOL_READONLY(enable_rust_mmtk, V8_ENABLE_RUST_MMTK_BOOL,
+                     "Use Rust-MMTK for memory management tool")
+
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define V8_DISABLE_WRITE_BARRIERS_BOOL true
 #else
