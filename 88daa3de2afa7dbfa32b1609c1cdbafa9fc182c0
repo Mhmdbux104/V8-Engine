@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "389c7d3f_77e08aee",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6524,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-13T11:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3157d339_00c414d4",
+      "revId": "88daa3de2afa7dbfa32b1609c1cdbafa9fc182c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c015570_e8b176ad",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a46eeb8b_16190eb6",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2735,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-13T11:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c015570_e8b176ad",
+      "revId": "88daa3de2afa7dbfa32b1609c1cdbafa9fc182c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99b325be_c6e3c80f",
         "filename": "src/objects/objects-inl.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "88daa3de2afa7dbfa32b1609c1cdbafa9fc182c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223c1f82_c7c0c37d",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-13T11:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b325be_c6e3c80f",
+      "revId": "88daa3de2afa7dbfa32b1609c1cdbafa9fc182c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
