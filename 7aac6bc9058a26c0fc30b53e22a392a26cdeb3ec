@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "847a12b9_af3cdbd6",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-08-13T17:59:31Z",
+      "side": 1,
+      "message": "| binds tighter than ?:, so `foo ? bar : 0 | baz` binds like `foo ? bar : (0 | baz)`. Since `0 | baz` is nonsensical, this is likely not what you want.\n\nclang-format does operator-precedence-respecting indenting, so without the clang-format off maybe this could have been more clear.\n\n(I\u0027d argue that you needed a clang-format off comment here suggests that you\u0027re doing too much per line anyways.)\n\nFound by a new compiler warning: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d992863#c5 (note that this is different from the warning being suppressed in https://chromium-review.googlesource.com/c/v8/v8/+/1738850)",
+      "revId": "7aac6bc9058a26c0fc30b53e22a392a26cdeb3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
