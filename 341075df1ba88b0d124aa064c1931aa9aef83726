@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "398076ce_cd25244f",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae92b63_9c51ecc0",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfa4db30_25431e95",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb781ae_34d595a1",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cfa4db30_25431e95",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc65e65b_23f94b08",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "thanks, I would prefer single regexp namespace too :)",
+      "parentUuid": "5bf5ae5f_ac06b6d4",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "88439344_362df659",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "I will defer the optimization of FastRegExp to later CL :)",
+      "parentUuid": "c80bdd52_1ffef767",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdab02f5_cde9c290",
         "filename": "src/builtins/regexp-test.tq",
         "patchSetId": 3
@@ -129,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "e0f7f04e_1280c219",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdab02f5_cde9c290",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf150bc9_ebe8e8de",
         "filename": "src/builtins/regexp-test.tq",
         "patchSetId": 3
@@ -143,6 +239,24 @@
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b8b505_f5408c1e",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf150bc9_ebe8e8de",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -199,6 +313,24 @@
     },
     {
       "key": {
+        "uuid": "2cd88013_82d17d6a",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "great!",
+      "parentUuid": "68b4c755_7cc3d2f7",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccb8a79c_9cd58b9f",
         "filename": "src/builtins/regexp-test.tq",
         "patchSetId": 3
@@ -219,6 +351,30 @@
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89fe884f_f5e066a8",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "ccb8a79c_9cd58b9f",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +413,30 @@
       "side": 1,
       "message": "+1 for the fast case it\u0027s guaranteed to be a JSRegExp.",
       "parentUuid": "97c7d668_dd657167",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a91984e_5fa0c3bf",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-13T17:59:44Z",
+      "side": 1,
+      "message": "Based on CSA code, it only checks for JSReceiver and Throw otherwise.",
+      "parentUuid": "2edfcfc1_a2ab7b6e",
       "range": {
         "startLine": 17,
         "startChar": 33,
