@@ -242,6 +242,30 @@
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2edfcfc1_a2ab7b6e",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T09:55:26Z",
+      "side": 1,
+      "message": "+1 for the fast case it\u0027s guaranteed to be a JSRegExp.",
+      "parentUuid": "97c7d668_dd657167",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
