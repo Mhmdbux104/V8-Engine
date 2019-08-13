@@ -374,9 +374,13 @@ void InstructionSelector::VisitStore(Node* node) {
         g.GetEffectiveAddressMemoryOperand(node, inputs, &input_count);
     InstructionCode code =
         opcode | AddressingModeField::encode(addressing_mode);
-    if ((ElementSizeLog2Of(store_rep.representation()) <
-         kSystemPointerSizeLog2) &&
-        (value->opcode() == IrOpcode::kTruncateInt64ToInt32) &&
+
+    // If the value to insert is in the lower bits, and we are going to truncate
+    // or compress, don't do it since it is not necessary.
+    if (ElementSizeLog2Of(store_rep.representation()) <
+            kSystemPointerSizeLog2 &&
+        (value->opcode() == IrOpcode::kTruncateInt64ToInt32 ||
+         IrOpcode::IsCompressOpcode(value->opcode())) &&
         CanCover(node, value)) {
       value = value->InputAt(0);
     }
