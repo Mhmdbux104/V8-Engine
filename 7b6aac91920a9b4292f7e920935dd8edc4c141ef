@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e58c21c5_042df8d4",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T13:36:20Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d93d2907_e484ac2a",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bef9096f_a7a5a4f2",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-13T11:52:19Z",
       "side": 0,
       "message": "How is returning Unvisited() instead of unobservables_visited_empty_ any faster? I think we should return unobservables_visited_empty_ here and blutr the meaning of Unvisited().",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 9
+      },
+      "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f843cd_e41cf516",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T13:36:20Z",
+      "side": 0,
+      "message": "It\u0027s faster because unobservables_visited_empty_ it\u0027s a member of RedundantStoreFinder, and initialized when that class gets initalized. Since this method it\u0027s a UnobservablesSet method, we would need to create a new empty set to return. Therefore, returning the null set it\u0027s faster.\nThere is no current way of returning unobservables_visited_empty_ without a bigger refactor.\n\nWe can create a new empty set as in use VisitedEmpty, but it may be reverting whatever performance gain returning the nullptr set has. WDYT?",
+      "parentUuid": "bef9096f_a7a5a4f2",
       "range": {
         "startLine": 447,
         "startChar": 2,

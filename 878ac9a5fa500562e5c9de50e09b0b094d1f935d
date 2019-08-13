@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66dab9a0_e031c443",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T13:36:20Z",
+      "side": 1,
+      "message": "My gripe is that Unvisited implies the set being null, but the set being null doesn\u0027t imply Unvisited. I don\u0027t feel happy with IsNull either. Reverted to IsUnvisited.",
+      "parentUuid": "6d05f01c_a50cfe31",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "878ac9a5fa500562e5c9de50e09b0b094d1f935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c4c00ba_ab6902b4",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "44eae154_4cc01e82",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T13:36:20Z",
+      "side": 1,
+      "message": "See the other comment.",
+      "parentUuid": "7c4c00ba_ab6902b4",
+      "range": {
+        "startLine": 423,
+        "startChar": 3,
+        "endLine": 428,
+        "endChar": 5
+      },
+      "revId": "878ac9a5fa500562e5c9de50e09b0b094d1f935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11128207_3cda2635",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "878ac9a5fa500562e5c9de50e09b0b094d1f935d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd3c81db_2e60314e",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T13:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11128207_3cda2635",
+      "revId": "878ac9a5fa500562e5c9de50e09b0b094d1f935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
