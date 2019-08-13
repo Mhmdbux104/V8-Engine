@@ -46,6 +46,30 @@
       "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1552b618_68757074",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-08-13T01:33:42Z",
+      "side": 1,
+      "message": "Perhaps I still don\u0027t understand features. It looks like an AVX instruction can be emitted by the macro assembler, while the other instructions here are SSE.",
+      "parentUuid": "fdbd5648_46f3caae",
+      "range": {
+        "startLine": 2282,
+        "startChar": 0,
+        "endLine": 2282,
+        "endChar": 50
+      },
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
