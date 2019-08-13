@@ -94,6 +94,24 @@
     },
     {
       "key": {
+        "uuid": "c80bdd52_1ffef767",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T09:34:37Z",
+      "side": 1,
+      "message": "All good questions.. My current thoughts on this are that initially a straight port to Torque makes sense, preserving fast-path logic from CSA. Afterwards we could think about redesigning regexp fast path checks. Mixing the two (port + redesign) seems a bit much at once.\n\nBack then I did try to go into the direction of a fast regexp type. I don\u0027t remember exactly what happened back then except that I ended up unsatisfied with the result.\n\nRegarding IsFastRegExp_Permissive: I\u0027m all for that, assuming we optimize away the overhead of https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-regexp-gen.cc?l\u003d1060\u0026rcl\u003d4bd4f70055d034d9d76df53287e4e1b61a387bb2.",
+      "parentUuid": "f4ea3804_952bc62f",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdab02f5_cde9c290",
         "filename": "src/builtins/regexp-test.tq",
         "patchSetId": 3
@@ -157,6 +175,24 @@
       "side": 1,
       "message": "This is totally possible :)\nconst receiver \u003d Cast\u003cJSReceiver\u003e(receiver) otherwise ...;",
       "parentUuid": "35912ef1_747bb002",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b4c755_7cc3d2f7",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T09:34:37Z",
+      "side": 1,
+      "message": "Ah awesome, 👍",
+      "parentUuid": "4da5d657_ad1e009f",
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
