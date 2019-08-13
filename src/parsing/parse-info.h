@@ -112,6 +112,9 @@ class V8_EXPORT_PRIVATE ParseInfo {
   FLAG_ACCESSOR(kIsOneshotIIFE, is_oneshot_iife, set_is_oneshot_iife)
   FLAG_ACCESSOR(kCollectSourcePositions, collect_source_positions,
                 set_collect_source_positions)
+  FLAG_ACCESSOR(kAllowHarmonyNullish, allow_harmony_nullish,
+                set_allow_harmony_nullish)
+
 #undef FLAG_ACCESSOR
 
   void set_parse_restriction(ParseRestriction restriction) {
@@ -311,11 +314,13 @@ class V8_EXPORT_PRIVATE ParseInfo {
     kAllowHarmonyPrivateMethods = 1 << 29,
     kIsOneshotIIFE = 1 << 30,
     kCollectSourcePositions = 1 << 31,
+    kAllowHarmonyNullish = 1ULL << 32,
+    // kAllowHarmonyNullish = static_cast<uint64_t>(1) << 32,
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------
   std::unique_ptr<Zone> zone_;
-  unsigned flags_;
+  uint64_t flags_;
   v8::Extension* extension_;
   DeclarationScope* script_scope_;
   uintptr_t stack_limit_;
