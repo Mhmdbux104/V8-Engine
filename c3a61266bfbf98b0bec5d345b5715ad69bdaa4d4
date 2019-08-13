@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ca9f4b85_ac6c7850",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T14:09:09Z",
+      "side": 1,
+      "message": "What did you mean by \"I don\u0027t understand why we need to do this when we statically know the value.\"? Were you talking about the Access? We do need an access for each Store.",
+      "parentUuid": "231efcca_efbfa216",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbaa8df2_a7a8c429",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 3
@@ -69,6 +87,24 @@
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6374b6a9_ea9c547d",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T14:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbaa8df2_a7a8c429",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -309,6 +345,24 @@
       "side": 1,
       "message": "No, the [previous] slot holds Smi 0 on the native context.",
       "parentUuid": "ed78c4c4_c6a3835f",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a08b53_02cd3367",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T14:09:09Z",
+      "side": 1,
+      "message": "This is loading the context, that it is finally going to be used to load the field. I don\u0027t see how the context wouldn\u0027t be a pointer.",
+      "parentUuid": "7bd0b24e_437a5279",
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
