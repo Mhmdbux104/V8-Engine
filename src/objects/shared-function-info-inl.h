@@ -142,6 +142,11 @@ UINT16_ACCESSORS(SharedFunctionInfo, raw_function_token_offset,
                  kFunctionTokenOffsetOffset)
 RELAXED_INT32_ACCESSORS(SharedFunctionInfo, flags, kFlagsOffset)
 
+uint16_t SharedFunctionInfo::InternalFormalParameterCountWithReceiver() const {
+  static constexpr int kTheReceiver = 1;
+  return internal_formal_parameter_count() + kTheReceiver;
+}
+
 bool SharedFunctionInfo::HasSharedName() const {
   Object value = name_or_scope_info();
   if (value.IsScopeInfo()) {

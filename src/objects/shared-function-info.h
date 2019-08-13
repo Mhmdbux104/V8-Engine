@@ -306,6 +306,8 @@ class SharedFunctionInfo : public HeapObject {
   // The size of function's frame is internal_formal_parameter_count + 1.
   DECL_UINT16_ACCESSORS(internal_formal_parameter_count)
 
+  inline uint16_t InternalFormalParameterCountWithReceiver() const;
+
   // Set the formal parameter count so the function code will be
   // called without using argument adaptor frames.
   inline void DontAdaptArguments();
