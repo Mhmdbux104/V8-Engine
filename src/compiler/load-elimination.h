@@ -110,6 +110,7 @@ class V8_EXPORT_PRIVATE LoadElimination final
       return value == other.value && name.address() == other.name.address() &&
              representation == other.representation;
     }
+    bool operator!=(const FieldInfo& other) const { return !(*this == other); }
 
     Node* value = nullptr;
     MaybeHandle<Name> name;
@@ -186,6 +187,24 @@ class V8_EXPORT_PRIVATE LoadElimination final
     ZoneMap<Node*, ZoneHandleSet<Map>> info_for_node_;
   };
 
+  struct IndexRange {
+    int begin_;
+    int end_;
+    static IndexRange Invalid() { return {-1, -1}; }
+    bool operator==(const IndexRange& other) {
+      return begin_ == other.begin_ && end_ == other.end_;
+    }
+    bool operator!=(const IndexRange& other) { return !(*this == other); }
+    struct DereferencableIntWrapper {
+      int i;
+      int operator*() { return i; }
+      void operator++() { ++i; }
+      bool operator!=(DereferencableIntWrapper other) { return i != other.i; }
+    };
+    DereferencableIntWrapper begin() { return {begin_}; }
+    DereferencableIntWrapper end() { return {end_}; }
+  };
+
   class AbstractState final : public ZoneObject {
    public:
     AbstractState() {}
@@ -200,18 +219,18 @@ class V8_EXPORT_PRIVATE LoadElimination final
                                   Zone* zone) const;
     bool LookupMaps(Node* object, ZoneHandleSet<Map>* object_maps) const;
 
-    AbstractState const* AddField(Node* object, size_t index, FieldInfo info,
-                                  PropertyConstness constness,
+    AbstractState const* AddField(Node* object, IndexRange index,
+                                  FieldInfo info, PropertyConstness constness,
                                   Zone* zone) const;
     AbstractState const* KillField(const AliasStateInfo& alias_info,
-                                   size_t index, MaybeHandle<Name> name,
+                                   IndexRange index, MaybeHandle<Name> name,
                                    Zone* zone) const;
-    AbstractState const* KillField(Node* object, size_t index,
+    AbstractState const* KillField(Node* object, IndexRange index,
                                    MaybeHandle<Name> name, Zone* zone) const;
     AbstractState const* KillFields(Node* object, MaybeHandle<Name> name,
                                     Zone* zone) const;
     AbstractState const* KillAll(Zone* zone) const;
-    FieldInfo const* LookupField(Node* object, size_t index,
+    FieldInfo const* LookupField(Node* object, IndexRange index,
                                  PropertyConstness constness) const;
 
     AbstractState const* AddElement(Node* object, Node* index, Node* value,
@@ -280,8 +299,8 @@ class V8_EXPORT_PRIVATE LoadElimination final
   AbstractState const* UpdateStateForPhi(AbstractState const* state,
                                          Node* effect_phi, Node* phi);
 
-  static int FieldIndexOf(int offset);
-  static int FieldIndexOf(FieldAccess const& access);
+  static IndexRange FieldIndexOf(int offset, int representation_size);
+  static IndexRange FieldIndexOf(FieldAccess const& access);
 
   static AbstractState const* empty_state() {
     return AbstractState::empty_state();
