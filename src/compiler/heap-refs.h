@@ -203,9 +203,19 @@ class HeapObjectType {
   Flags const flags_;
 };
 
+#define REF_CONSTRUCTOR_DECLARATION(name, base)                            \
+  name##Ref(JSHeapBroker* broker, Handle<Object> object)                   \
+      : base(broker, object) {                                             \
+    CHECK(Is##name());                                                     \
+  }                                                                        \
+  name##Ref(JSHeapBroker* broker, ObjectData* data) : base(broker, data) { \
+    CHECK(Is##name());                                                     \
+  }
+
 class HeapObjectRef : public ObjectRef {
  public:
-  using ObjectRef::ObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(HeapObject, ObjectRef)
+
   Handle<HeapObject> object() const;
 
   MapRef map() const;
@@ -216,7 +226,8 @@ class HeapObjectRef : public ObjectRef {
 
 class PropertyCellRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(PropertyCell, HeapObjectRef)
+
   Handle<PropertyCell> object() const;
 
   PropertyDetails property_details() const;
@@ -227,13 +238,15 @@ class PropertyCellRef : public HeapObjectRef {
 
 class JSReceiverRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSReceiver, HeapObjectRef)
+
   Handle<JSReceiver> object() const;
 };
 
 class JSObjectRef : public JSReceiverRef {
  public:
-  using JSReceiverRef::JSReceiverRef;
+  REF_CONSTRUCTOR_DECLARATION(JSObject, JSReceiverRef)
+
   Handle<JSObject> object() const;
 
   uint64_t RawFastDoublePropertyAsBitsAt(FieldIndex index) const;
@@ -256,7 +269,8 @@ class JSObjectRef : public JSReceiverRef {
 
 class JSDataViewRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSDataView, JSObjectRef)
+
   Handle<JSDataView> object() const;
 
   size_t byte_length() const;
@@ -265,7 +279,8 @@ class JSDataViewRef : public JSObjectRef {
 
 class JSBoundFunctionRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSBoundFunction, JSObjectRef)
+
   Handle<JSBoundFunction> object() const;
 
   void Serialize();
@@ -279,7 +294,8 @@ class JSBoundFunctionRef : public JSObjectRef {
 
 class V8_EXPORT_PRIVATE JSFunctionRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSFunction, JSObjectRef)
+
   Handle<JSFunction> object() const;
 
   bool has_feedback_vector() const;
@@ -304,7 +320,8 @@ class V8_EXPORT_PRIVATE JSFunctionRef : public JSObjectRef {
 
 class JSRegExpRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSRegExp, JSObjectRef)
+
   Handle<JSRegExp> object() const;
 
   ObjectRef raw_properties_or_hash() const;
@@ -316,7 +333,8 @@ class JSRegExpRef : public JSObjectRef {
 
 class HeapNumberRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(HeapNumber, HeapObjectRef)
+
   Handle<HeapNumber> object() const;
 
   double value() const;
@@ -324,7 +342,8 @@ class HeapNumberRef : public HeapObjectRef {
 
 class MutableHeapNumberRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(MutableHeapNumber, HeapObjectRef)
+
   Handle<MutableHeapNumber> object() const;
 
   double value() const;
@@ -332,7 +351,8 @@ class MutableHeapNumberRef : public HeapObjectRef {
 
 class ContextRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(Context, HeapObjectRef)
+
   Handle<Context> object() const;
 
   // {previous} decrements {depth} by 1 for each previous link successfully
@@ -400,7 +420,8 @@ class ContextRef : public HeapObjectRef {
 
 class NativeContextRef : public ContextRef {
  public:
-  using ContextRef::ContextRef;
+  REF_CONSTRUCTOR_DECLARATION(NativeContext, ContextRef)
+
   Handle<NativeContext> object() const;
 
   void Serialize();
@@ -417,7 +438,8 @@ class NativeContextRef : public ContextRef {
 
 class NameRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(Name, HeapObjectRef)
+
   Handle<Name> object() const;
 
   bool IsUniqueName() const;
@@ -425,7 +447,8 @@ class NameRef : public HeapObjectRef {
 
 class ScriptContextTableRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(ScriptContextTable, HeapObjectRef)
+
   Handle<ScriptContextTable> object() const;
 
   struct LookupResult {
@@ -439,12 +462,15 @@ class ScriptContextTableRef : public HeapObjectRef {
 
 class DescriptorArrayRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(DescriptorArray, HeapObjectRef)
+
   Handle<DescriptorArray> object() const;
 };
 
 class FeedbackCellRef : public HeapObjectRef {
  public:
+  REF_CONSTRUCTOR_DECLARATION(FeedbackCell, HeapObjectRef)
+
   using HeapObjectRef::HeapObjectRef;
   Handle<FeedbackCell> object() const;
 
@@ -453,7 +479,8 @@ class FeedbackCellRef : public HeapObjectRef {
 
 class FeedbackVectorRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(FeedbackVector, HeapObjectRef)
+
   Handle<FeedbackVector> object() const;
 
   ObjectRef get(FeedbackSlot slot) const;
@@ -463,7 +490,8 @@ class FeedbackVectorRef : public HeapObjectRef {
 
 class CallHandlerInfoRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(CallHandlerInfo, HeapObjectRef)
+
   Handle<CallHandlerInfo> object() const;
 
   Address callback() const;
@@ -474,13 +502,15 @@ class CallHandlerInfoRef : public HeapObjectRef {
 
 class AccessorInfoRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(AccessorInfo, HeapObjectRef)
+
   Handle<AccessorInfo> object() const;
 };
 
 class AllocationSiteRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(AllocationSite, HeapObjectRef)
+
   Handle<AllocationSite> object() const;
 
   bool PointsToLiteral() const;
@@ -502,7 +532,8 @@ class AllocationSiteRef : public HeapObjectRef {
 
 class BigIntRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(BigInt, HeapObjectRef)
+
   Handle<BigInt> object() const;
 
   uint64_t AsUint64() const;
@@ -510,7 +541,8 @@ class BigIntRef : public HeapObjectRef {
 
 class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(Map, HeapObjectRef)
+
   Handle<Map> object() const;
 
   int instance_size() const;
@@ -591,7 +623,8 @@ struct HolderLookupResult {
 
 class FunctionTemplateInfoRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(FunctionTemplateInfo, HeapObjectRef)
+
   Handle<FunctionTemplateInfo> object() const;
 
   bool is_signature_undefined() const;
@@ -608,7 +641,8 @@ class FunctionTemplateInfoRef : public HeapObjectRef {
 
 class FixedArrayBaseRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(FixedArrayBase, HeapObjectRef)
+
   Handle<FixedArrayBase> object() const;
 
   int length() const;
@@ -616,7 +650,8 @@ class FixedArrayBaseRef : public HeapObjectRef {
 
 class FixedArrayRef : public FixedArrayBaseRef {
  public:
-  using FixedArrayBaseRef::FixedArrayBaseRef;
+  REF_CONSTRUCTOR_DECLARATION(FixedArray, FixedArrayBaseRef)
+
   Handle<FixedArray> object() const;
 
   ObjectRef get(int i) const;
@@ -624,7 +659,8 @@ class FixedArrayRef : public FixedArrayBaseRef {
 
 class FixedDoubleArrayRef : public FixedArrayBaseRef {
  public:
-  using FixedArrayBaseRef::FixedArrayBaseRef;
+  REF_CONSTRUCTOR_DECLARATION(FixedDoubleArray, FixedArrayBaseRef)
+
   Handle<FixedDoubleArray> object() const;
 
   double get_scalar(int i) const;
@@ -633,7 +669,8 @@ class FixedDoubleArrayRef : public FixedArrayBaseRef {
 
 class BytecodeArrayRef : public FixedArrayBaseRef {
  public:
-  using FixedArrayBaseRef::FixedArrayBaseRef;
+  REF_CONSTRUCTOR_DECLARATION(BytecodeArray, FixedArrayBaseRef)
+
   Handle<BytecodeArray> object() const;
 
   int register_count() const;
@@ -663,7 +700,8 @@ class BytecodeArrayRef : public FixedArrayBaseRef {
 
 class JSArrayRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSArray, JSObjectRef)
+
   Handle<JSArray> object() const;
 
   ObjectRef length() const;
@@ -676,7 +714,8 @@ class JSArrayRef : public JSObjectRef {
 
 class ScopeInfoRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(ScopeInfo, HeapObjectRef)
+
   Handle<ScopeInfo> object() const;
 
   int ContextLength() const;
@@ -700,7 +739,8 @@ class ScopeInfoRef : public HeapObjectRef {
 
 class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(SharedFunctionInfo, HeapObjectRef)
+
   Handle<SharedFunctionInfo> object() const;
 
   int builtin_id() const;
@@ -725,7 +765,8 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 
 class StringRef : public NameRef {
  public:
-  using NameRef::NameRef;
+  REF_CONSTRUCTOR_DECLARATION(String, NameRef)
+
   Handle<String> object() const;
 
   int length() const;
@@ -737,13 +778,15 @@ class StringRef : public NameRef {
 
 class SymbolRef : public NameRef {
  public:
-  using NameRef::NameRef;
+  REF_CONSTRUCTOR_DECLARATION(Symbol, NameRef)
+
   Handle<Symbol> object() const;
 };
 
 class JSTypedArrayRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSTypedArray, JSObjectRef)
+
   Handle<JSTypedArray> object() const;
 
   bool is_on_heap() const;
@@ -758,7 +801,8 @@ class JSTypedArrayRef : public JSObjectRef {
 
 class SourceTextModuleRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(SourceTextModule, HeapObjectRef)
+
   Handle<SourceTextModule> object() const;
 
   void Serialize();
@@ -768,7 +812,8 @@ class SourceTextModuleRef : public HeapObjectRef {
 
 class CellRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(Cell, HeapObjectRef)
+
   Handle<Cell> object() const;
 
   ObjectRef value() const;
@@ -776,7 +821,8 @@ class CellRef : public HeapObjectRef {
 
 class JSGlobalProxyRef : public JSObjectRef {
  public:
-  using JSObjectRef::JSObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(JSGlobalProxy, JSObjectRef)
+
   Handle<JSGlobalProxy> object() const;
 
   // If {serialize} is false:
@@ -792,15 +838,19 @@ class JSGlobalProxyRef : public JSObjectRef {
 
 class CodeRef : public HeapObjectRef {
  public:
-  using HeapObjectRef::HeapObjectRef;
+  REF_CONSTRUCTOR_DECLARATION(Code, HeapObjectRef)
+
   Handle<Code> object() const;
 };
 
 class InternalizedStringRef : public StringRef {
  public:
-  using StringRef::StringRef;
+  REF_CONSTRUCTOR_DECLARATION(InternalizedString, StringRef)
+
   Handle<InternalizedString> object() const;
 };
+
+#undef REF_CONSTRUCTOR_DECLARATION
 
 class ElementAccessFeedback;
 class NamedAccessFeedback;
