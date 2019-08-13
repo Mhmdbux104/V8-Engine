@@ -141,6 +141,30 @@
       "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb5b330a_c9db96bc",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T15:17:10Z",
+      "side": 0,
+      "message": "It\u0027s immutable, no? So passing by reference should be fine. But even more,  the copy-constructor is zero-cost and the object just contains a single pointer, so \"copying\" will actually just pass the set_ pointer.",
+      "parentUuid": "c7cad80a_26ba7145",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 9
+      },
+      "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
