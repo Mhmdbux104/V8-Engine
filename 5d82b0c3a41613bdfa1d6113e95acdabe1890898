@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e8c46fb_52c86731",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6099,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-13T12:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e9bc2e_43d99f96",
+      "revId": "5d82b0c3a41613bdfa1d6113e95acdabe1890898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82c5a5b1_60f9539e",
         "filename": "test/mjsunit/harmony/nullish.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "5d82b0c3a41613bdfa1d6113e95acdabe1890898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28687061_c18c7702",
+        "filename": "test/mjsunit/harmony/nullish.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-13T12:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c5a5b1_60f9539e",
+      "revId": "5d82b0c3a41613bdfa1d6113e95acdabe1890898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
