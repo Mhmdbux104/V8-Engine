@@ -213,14 +213,18 @@ MemoryChunk* MemoryChunk::FromAnyPointerAddress(Address addr) {
 
 void MemoryChunk::IncrementExternalBackingStoreBytes(
     ExternalBackingStoreType type, size_t amount) {
+#ifndef V8_ENABLE_RUST_MMTK
   base::CheckedIncrement(&external_backing_store_bytes_[type], amount);
-  owner()->IncrementExternalBackingStoreBytes(type, amount);
+  else owner()->IncrementExternalBackingStoreBytes(type, amount);
+#endif
 }
 
 void MemoryChunk::DecrementExternalBackingStoreBytes(
     ExternalBackingStoreType type, size_t amount) {
+#ifndef V8_ENABLE_RUST_MMTK
   base::CheckedDecrement(&external_backing_store_bytes_[type], amount);
   owner()->DecrementExternalBackingStoreBytes(type, amount);
+#endif
 }
 
 void MemoryChunk::MoveExternalBackingStoreBytes(ExternalBackingStoreType type,
