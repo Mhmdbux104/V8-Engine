@@ -3581,6 +3581,18 @@ Handle<Object> ObjectRef::object() const { return data_->object(); }
 HEAP_BROKER_OBJECT_LIST(DEF_OBJECT_GETTER)
 #undef DEF_OBJECT_GETTER
 
+#define REF_CONSTRUCTOR_DEFINITION(T)                         \
+  T##Ref::T##Ref(JSHeapBroker* broker, Handle<Object> object) \
+      : super(broker, object) {                               \
+    CHECK(Is##T());                                           \
+  }                                                           \
+  T##Ref::T##Ref(JSHeapBroker* broker, ObjectData* data)      \
+      : super(broker, data) {                                 \
+    CHECK(Is##T());                                           \
+  }
+HEAP_BROKER_OBJECT_LIST(REF_CONSTRUCTOR_DEFINITION)
+#undef REF_CONSTRUCTOR_DEFINITION
+
 JSHeapBroker* ObjectRef::broker() const { return broker_; }
 
 ObjectData* ObjectRef::data() const {
