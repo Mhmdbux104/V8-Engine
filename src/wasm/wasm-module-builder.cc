@@ -233,6 +233,7 @@ WasmModuleBuilder::WasmModuleBuilder(Zone* zone)
       global_imports_(zone),
       exports_(zone),
       functions_(zone),
+      tables_(zone),
       data_segments_(zone),
       indirect_functions_(zone),
       globals_(zone),
@@ -269,6 +270,7 @@ uint32_t WasmModuleBuilder::AddSignature(FunctionSig* sig) {
 }
 
 uint32_t WasmModuleBuilder::AllocateIndirectFunctions(uint32_t count) {
+  DCHECK(allocating_indirect_functions_allowed_);
   uint32_t index = static_cast<uint32_t>(indirect_functions_.size());
   DCHECK_GE(FLAG_wasm_max_table_size, index);
   if (count > FLAG_wasm_max_table_size - index) {
@@ -290,6 +292,16 @@ void WasmModuleBuilder::SetMaxTableSize(uint32_t max) {
   DCHECK_GE(FLAG_wasm_max_table_size, max);
   DCHECK_GE(max, indirect_functions_.size());
   max_table_size_ = max;
+}
+
+uint32_t WasmModuleBuilder::AddTable(ValueType type, uint32_t min_size,
+                                     uint32_t max_size) {
+#if DEBUG
+  allocating_indirect_functions_allowed_ = false;
+#endif
+  int index_offset = (indirect_functions_.size() > 0 ? 1 : 0);
+  tables_.push_back({type, min_size, max_size});
+  return static_cast<uint32_t>(tables_.size() - 1 + index_offset);
 }
 
 uint32_t WasmModuleBuilder::AddImport(Vector<const char> name,
@@ -408,17 +420,31 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
     FixupSection(buffer, start);
   }
 
-  // == emit function table ====================================================
-  if (indirect_functions_.size() > 0) {
+  // == emit tables ============================================================
+  uint32_t num_tables = static_cast<uint32_t>(tables_.size()) +
+                        (indirect_functions_.size() > 0 ? 1 : 0);
+  if (num_tables > 0) {
     size_t start = EmitSection(kTableSectionCode, buffer);
-    buffer->write_u8(1);  // table count
-    buffer->write_u8(kLocalFuncRef);
-    buffer->write_u8(kHasMaximumFlag);
-    buffer->write_size(indirect_functions_.size());
-    size_t max =
-        max_table_size_ > 0 ? max_table_size_ : indirect_functions_.size();
-    DCHECK_GE(max, indirect_functions_.size());
-    buffer->write_size(max);
+    buffer->write_size(num_tables);
+    // Function table, if we need one.
+    if (indirect_functions_.size() > 0) {
+      buffer->write_u8(kLocalFuncRef);
+      buffer->write_u8(kHasMaximumFlag);
+      buffer->write_size(indirect_functions_.size());
+      size_t max =
+          max_table_size_ > 0 ? max_table_size_ : indirect_functions_.size();
+      DCHECK_GE(max, indirect_functions_.size());
+      buffer->write_size(max);
+    }
+    // Additional tables.
+    for (size_t i = 0; i < tables_.size(); i++) {
+      const WasmTable& table = tables_[i];
+      buffer->write_u8(ValueTypes::ValueTypeCodeFor(table.type));
+      bool has_max = table.max_size != 0;
+      buffer->write_u8(has_max ? kHasMaximumFlag : kNoMaximumFlag);
+      buffer->write_size(table.min_size);
+      if (has_max) buffer->write_size(table.max_size);
+    }
     FixupSection(buffer, start);
   }
 
@@ -473,7 +499,13 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
           buffer->write_u8(kExprGetGlobal);
           buffer->write_u32v(global.init.val.global_index);
           break;
-        default: {
+        case WasmInitExpr::kRefNullConst:
+          buffer->write_u8(kExprRefNull);
+          break;
+        case WasmInitExpr::kRefFuncConst:
+          UNIMPLEMENTED();
+          break;
+        case WasmInitExpr::kNone: {
           // No initializer, emit a default value.
           switch (global.type) {
             case kWasmI32:
