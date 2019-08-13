@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "5bf5ae5f_ac06b6d4",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T09:18:41Z",
+      "side": 1,
+      "message": "Just a remark: There is no technical reason anymore to have a namespace per file. Namespaces are purely about naming now. I could imagine that a single regexp namespace would make sense.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91066f4e_7a03510b",
         "filename": "src/builtins/regexp-test.tq",
         "patchSetId": 3
@@ -47,6 +70,24 @@
       "writtenOn": "2019-08-13T05:29:32Z",
       "side": 1,
       "message": "This will definitely also be needed by other regexp builtins, let\u0027s put it in regexp.tq right away to reduce churn.",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ea3804_952bc62f",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T09:18:41Z",
+      "side": 1,
+      "message": "How about using IsFastRegExp_Permissive? Thanks to new optimizations, there should be no performance penalty.\n\nCan we turn FastRegExp into a type and this into a Cast\u003c\u003e()?\n\n@jgruber: Does it make sense that the FastRegExp type corresponds to BranchIfFastRegExp_Permissive and if we need BranchIfFastRegExp_Strict, we do the additional checks on the prototype? Having two FastRegExp types might be confusing...",
+      "parentUuid": "91066f4e_7a03510b",
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +139,70 @@
       "writtenOn": "2019-08-13T05:29:32Z",
       "side": 1,
       "message": "I wish it was also possible for receiver, guess not though :( What about jsReceiver instead of `rx`?",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da5d657_ad1e009f",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T09:18:41Z",
+      "side": 1,
+      "message": "This is totally possible :)\nconst receiver \u003d Cast\u003cJSReceiver\u003e(receiver) otherwise ...;",
+      "parentUuid": "35912ef1_747bb002",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb8a79c_9cd58b9f",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T09:18:41Z",
+      "side": 1,
+      "message": "Given the recent optimizations, using boolean predicates and if-else control flow has no performance cost anymore and is thus usually preferrable.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c7d668_dd657167",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T09:18:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be RegExp? Or even a new FastRegExp?",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 43
+      },
       "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
