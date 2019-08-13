@@ -35,6 +35,7 @@ bool operator==(FieldAccess const& lhs, FieldAccess const& rhs) {
   // On purpose we don't include the write barrier kind here, as this method is
   // really only relevant for eliminating loads and they don't care about the
   // write barrier mode.
+  // TODO(gsps): Also check equality of const_field_owner_map?
   return lhs.base_is_tagged == rhs.base_is_tagged && lhs.offset == rhs.offset &&
          lhs.map.address() == rhs.map.address() &&
          lhs.machine_type == rhs.machine_type;
@@ -78,7 +79,13 @@ std::ostream& operator<<(std::ostream& os, FieldAccess const& access) {
   }
 #endif
   os << access.type << ", " << access.machine_type << ", "
-     << access.write_barrier_kind << ", " << access.constness;
+     << access.write_barrier_kind << ", ";
+  if (access.const_field_owner_map.is_null()) {
+    os << "mutable";
+  } else {
+    os << "const (field owner: " << access.const_field_owner_map.address()
+       << ")";
+  }
   if (FLAG_untrusted_code_mitigations) {
     os << ", " << access.load_sensitivity;
   }

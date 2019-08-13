@@ -100,20 +100,23 @@ class V8_EXPORT_PRIVATE LoadElimination final
 
   struct FieldInfo {
     FieldInfo() = default;
-    FieldInfo(Node* value, MachineRepresentation representation)
-        : value(value), name(), representation(representation) {}
-    FieldInfo(Node* value, MaybeHandle<Name> name,
-              MachineRepresentation representation)
-        : value(value), name(name), representation(representation) {}
+    FieldInfo(Node* value, MachineRepresentation representation,
+              MaybeHandle<Name> name = {}, MaybeHandle<Map> owner_map = {})
+        : value(value),
+          representation(representation),
+          name(name),
+          owner_map(owner_map) {}
 
     bool operator==(const FieldInfo& other) const {
-      return value == other.value && name.address() == other.name.address() &&
-             representation == other.representation;
+      return value == other.value && representation == other.representation &&
+             name.address() == other.name.address() &&
+             owner_map.address() == other.owner_map.address();
     }
 
     Node* value = nullptr;
-    MaybeHandle<Name> name;
     MachineRepresentation representation = MachineRepresentation::kNone;
+    MaybeHandle<Name> name;
+    MaybeHandle<Map> owner_map;
   };
 
   // Abstract state to approximate the current state of a certain field along
@@ -201,7 +204,6 @@ class V8_EXPORT_PRIVATE LoadElimination final
     bool LookupMaps(Node* object, ZoneHandleSet<Map>* object_maps) const;
 
     AbstractState const* AddField(Node* object, size_t index, FieldInfo info,
-                                  PropertyConstness constness,
                                   Zone* zone) const;
     AbstractState const* KillField(const AliasStateInfo& alias_info,
                                    size_t index, MaybeHandle<Name> name,
@@ -212,7 +214,7 @@ class V8_EXPORT_PRIVATE LoadElimination final
                                     Zone* zone) const;
     AbstractState const* KillAll(Zone* zone) const;
     FieldInfo const* LookupField(Node* object, size_t index,
-                                 PropertyConstness constness) const;
+                                 MaybeHandle<Map> const_field_owner_map) const;
 
     AbstractState const* AddElement(Node* object, Node* index, Node* value,
                                     MachineRepresentation representation,
