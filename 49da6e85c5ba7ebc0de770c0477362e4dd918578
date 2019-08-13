@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13ccf281_c258b6cc",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-13T13:18:15Z",
+      "side": 1,
+      "message": "There\u0027s a helper MarkAsWord32 that we should either use or remove.",
+      "revId": "49da6e85c5ba7ebc0de770c0477362e4dd918578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
