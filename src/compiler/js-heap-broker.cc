@@ -588,18 +588,6 @@ class HeapNumberData : public HeapObjectData {
   double const value_;
 };
 
-class MutableHeapNumberData : public HeapObjectData {
- public:
-  MutableHeapNumberData(JSHeapBroker* broker, ObjectData** storage,
-                        Handle<MutableHeapNumber> object)
-      : HeapObjectData(broker, storage, object), value_(object->value()) {}
-
-  double value() const { return value_; }
-
- private:
-  double const value_;
-};
-
 class ContextData : public HeapObjectData {
  public:
   ContextData(JSHeapBroker* broker, ObjectData** storage,
@@ -2362,7 +2350,7 @@ void JSHeapBroker::SerializeStandardObjects() {
   GetOrCreateData(f->length_string());
   GetOrCreateData(f->many_closures_cell_map());
   GetOrCreateData(f->minus_zero_value());
-  GetOrCreateData(f->mutable_heap_number_map());
+  GetOrCreateData(f->heap_number_map());
   GetOrCreateData(f->name_dictionary_map());
   GetOrCreateData(f->NaN_string());
   GetOrCreateData(f->null_map());
@@ -3441,11 +3429,6 @@ base::Optional<ObjectRef> JSArrayRef::GetOwnCowElement(uint32_t index,
 double HeapNumberRef::value() const {
   IF_BROKER_DISABLED_ACCESS_HANDLE_C(HeapNumber, value);
   return data()->AsHeapNumber()->value();
-}
-
-double MutableHeapNumberRef::value() const {
-  IF_BROKER_DISABLED_ACCESS_HANDLE_C(MutableHeapNumber, value);
-  return data()->AsMutableHeapNumber()->value();
 }
 
 uint64_t BigIntRef::AsUint64() const {

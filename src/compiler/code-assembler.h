@@ -323,7 +323,7 @@ class JSContextExtensionObject;
 class JSError;
 class JSSloppyArgumentsObject;
 class MapCache;
-class MutableHeapNumber;
+class HeapNumber;
 class NativeContext;
 class NumberWrapper;
 class ScriptWrapper;

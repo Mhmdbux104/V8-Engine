@@ -88,7 +88,6 @@ enum class OddballType : uint8_t {
   V(HeapNumber)                    \
   V(JSReceiver)                    \
   V(Map)                           \
-  V(MutableHeapNumber)             \
   V(Name)                          \
   V(ObjectBoilerplateDescription)  \
   V(PropertyCell)                  \
@@ -320,14 +319,6 @@ class HeapNumberRef : public HeapObjectRef {
  public:
   using HeapObjectRef::HeapObjectRef;
   Handle<HeapNumber> object() const;
-
-  double value() const;
-};
-
-class MutableHeapNumberRef : public HeapObjectRef {
- public:
-  using HeapObjectRef::HeapObjectRef;
-  Handle<MutableHeapNumber> object() const;
 
   double value() const;
 };
