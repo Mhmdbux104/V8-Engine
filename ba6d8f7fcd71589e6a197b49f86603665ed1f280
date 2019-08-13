@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c901f3f3_25c85aa8",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-08-13T09:14:49Z",
+      "side": 1,
+      "message": "Can we keep the space accounting at least on the FreeList level to decrease the coupling of components?",
+      "range": {
+        "startLine": 2950,
+        "startChar": 4,
+        "endLine": 2950,
+        "endChar": 5
+      },
+      "revId": "ba6d8f7fcd71589e6a197b49f86603665ed1f280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265dc606_a16e1771",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-08-13T09:14:49Z",
+      "side": 1,
+      "message": "Same as above. ?",
+      "range": {
+        "startLine": 3015,
+        "startChar": 9,
+        "endLine": 3015,
+        "endChar": 11
+      },
+      "revId": "ba6d8f7fcd71589e6a197b49f86603665ed1f280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
