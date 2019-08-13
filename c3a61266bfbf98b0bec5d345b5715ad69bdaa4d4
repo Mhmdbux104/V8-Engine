@@ -37,6 +37,41 @@
     },
     {
       "key": {
+        "uuid": "231efcca_efbfa216",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-13T13:50:24Z",
+      "side": 1,
+      "message": "It is the same as what? Do you mean that it doesn\u0027t make a difference which of the two FieldAccess we use? In that case, please keep it as it was (also for the other changes in this file). I don\u0027t know how the Cached Global List is related.",
+      "parentUuid": "f4b7587b_3017d8f2",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbaa8df2_a7a8c429",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-13T13:50:24Z",
+      "side": 1,
+      "message": "Here and in other places, if you keep these changes please inline the properties variable so that it\u0027s immediately clear why the more specific type is justified.",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc4c52f4_7b7811c8",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 3
@@ -96,6 +131,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "ef04ad39_686076d1",
+      "range": {
+        "startLine": 2217,
+        "startChar": 29,
+        "endLine": 2217,
+        "endChar": 68
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3c45243_8ab626ab",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-13T13:50:24Z",
+      "side": 1,
+      "message": "On second thought, I guess it\u0027s safe.",
+      "parentUuid": "f2cd1252_7869b452",
       "range": {
         "startLine": 2217,
         "startChar": 29,
@@ -179,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "75b460e8_afc40dcd",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-13T13:50:24Z",
+      "side": 1,
+      "message": "Dito",
+      "parentUuid": "c6b1b65c_d3c4ac4b",
+      "range": {
+        "startLine": 2376,
+        "startChar": 38,
+        "endLine": 2376,
+        "endChar": 77
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1eab931_24038b3b",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 3
@@ -208,6 +291,24 @@
       "side": 1,
       "message": "What do you mean by this? That the native context is a Smi?",
       "parentUuid": "f1eab931_24038b3b",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd0b24e_437a5279",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-13T13:50:24Z",
+      "side": 1,
+      "message": "No, the [previous] slot holds Smi 0 on the native context.",
+      "parentUuid": "ed78c4c4_c6a3835f",
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -273,6 +374,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "f9a14dc7_900ef49b",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 66
+      },
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf32ff8a_6e21344c",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-13T13:50:24Z",
+      "side": 1,
+      "message": "Dito",
+      "parentUuid": "99f9bfc6_78a31775",
       "range": {
         "startLine": 203,
         "startChar": 27,
