@@ -128,6 +128,24 @@
       "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094eabb1_54223927",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-08-13T20:18:59Z",
+      "side": 1,
+      "message": "Yes that\u0027s the same codegen. The Set/movq/pshufd repetition here is to load the right constants into the registers. In the godbolt output they use \"xmmword ptr [rip + .LABEL]\", compared to here we manually set the constants. I\u0027m not sure how to do a similar load from label instruction here.",
+      "parentUuid": "6cf99ab6_a1cac9cc",
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
