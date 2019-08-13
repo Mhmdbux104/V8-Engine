@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ae92b63_9c51ecc0",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T05:29:32Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa4db30_25431e95",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T05:29:32Z",
+      "side": 1,
+      "message": "This utility builtin could also go into the same file (doesn\u0027t have to be in this CL).",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91066f4e_7a03510b",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T05:29:32Z",
+      "side": 1,
+      "message": "This will definitely also be needed by other regexp builtins, let\u0027s put it in regexp.tq right away to reduce churn.",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdab02f5_cde9c290",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T05:29:32Z",
+      "side": 1,
+      "message": "This too.",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf150bc9_ebe8e8de",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T05:29:32Z",
+      "side": 1,
+      "message": "Nit: please stick with maybeString / string for the `string` param at least.",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35912ef1_747bb002",
+        "filename": "src/builtins/regexp-test.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-13T05:29:32Z",
+      "side": 1,
+      "message": "I wish it was also possible for receiver, guess not though :( What about jsReceiver instead of `rx`?",
+      "revId": "341075df1ba88b0d124aa064c1931aa9aef83726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
