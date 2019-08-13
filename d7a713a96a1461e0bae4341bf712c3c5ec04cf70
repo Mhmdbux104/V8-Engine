@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d1073b2_bc396b27",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-13T14:43:20Z",
+      "side": 1,
+      "message": "The existing omission of write barrier kinds is already somewhat murky; should we change this altogether?",
+      "revId": "d7a713a96a1461e0bae4341bf712c3c5ec04cf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
