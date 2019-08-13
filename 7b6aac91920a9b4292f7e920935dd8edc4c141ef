@@ -117,6 +117,30 @@
       "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cad80a_26ba7145",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T14:27:20Z",
+      "side": 0,
+      "message": "Passing it as a parameter would imply copying it every time intersect is called (even if both sets aren\u0027t empty). We can\u0027t pass it by reference, because otherwise it might be modified down the line.\n\nWe can\u0027t make it part of RedundantStoreFinder as UnobservablesSet(intersection) would be private there. Also, I don\u0027t know if it truly belongs in the RedundantStoreFinder class",
+      "parentUuid": "9e06f2a8_34fbe2e4",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 9
+      },
+      "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
