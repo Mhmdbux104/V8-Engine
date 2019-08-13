@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "57129d6f_7a42b18f",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-08-13T20:45:41Z",
+      "side": 1,
+      "message": "Or, I can not use the Macro, and call out to cvtqsi2sd to make sure we are SSE only. That\u0027s seems simpler.",
+      "parentUuid": "93d36e72_d7968b23",
+      "range": {
+        "startLine": 2282,
+        "startChar": 0,
+        "endLine": 2282,
+        "endChar": 50
+      },
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa6e8400_b5f699e1",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 6
@@ -108,6 +132,24 @@
       "writtenOn": "2019-08-13T19:19:03Z",
       "side": 1,
       "message": "I\u0027m wondering what you think of something like this instead?\n\n__ movq(tmp1, dst);\n__ cvtqsi2sd(dst, tmp1);\n__ pextrq(tmp2, src, 1)\n__ movlhps(dst, dst);\n__ cvtqsi2sd(dst, tmp2);\n\nWhere tmp1, tmp2 are both non-XMM registers. Not sure if it\u0027s really more optimal, but I find it easier to parse through.",
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3fb6be2_8492cc03",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-08-13T20:45:41Z",
+      "side": 1,
+      "message": "This is clearly, O\u0027m tracing this codegen and I think the resulting qwords are swapped (high\u003c-\u003elow).\nGiven src \u003d dst \u003d [high, low]\n1. movq(tmp1, dst), tmp1 \u003d low\n2. cvtqsi2sd(dst, tmp1), dst \u003d [high ,low_f]\n3. pextrq(tmp2, src, 1), tmp2 \u003d high\n4. movlhps(dst, dst), dst \u003d [low_f, low_f]\n5. cvtqsi2sd(dst, tmp2), dst \u003d [low_f, high_f]\nWe want dst \u003d [high_f, low_f].\n\nSo I think we need 1 more pshufd(dst, dst, 0x4e) at the end.\n\nOr we can save the high and low words first then do the conversions:\n\nGiven src \u003d dst \u003d [high, low]\n1. movq(tmp1, dst), tmp1 \u003d low\n2. pextrq(tmp2, dst, 1), tmp2 \u003d high\n3. cvtqsi2sd(dst, tmp2), dst \u003d [high ,high_f]\n4. movlhps(dst, dst), dst \u003d [high_f, high_f]\n5. cvtqsi2sd(dst, tmp1), dst \u003d [high_f,low_f]",
+      "parentUuid": "aa6e8400_b5f699e1",
       "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
