@@ -93,6 +93,30 @@
       "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e06f2a8_34fbe2e4",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T13:51:32Z",
+      "side": 0,
+      "message": "Oh, true, I missed that. But I don\u0027t think it\u0027s a big refactor. Either Intersect() could become a part of RedundantStoreFinder, or we could add unobservables_visited_empty_ as a parameter to Intersect().",
+      "parentUuid": "29f843cd_e41cf516",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 9
+      },
+      "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

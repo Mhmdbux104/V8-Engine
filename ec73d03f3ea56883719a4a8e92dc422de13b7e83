@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6724b84_405fc628",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T13:51:32Z",
+      "side": 1,
+      "message": "Could we do set() \u003d\u003d other.set() here? That is, distinguish Unvisited() from empty?",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "ec73d03f3ea56883719a4a8e92dc422de13b7e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e45310fb_7b90ac0f",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T13:51:32Z",
+      "side": 1,
+      "message": "This is out-of-date now.",
+      "range": {
+        "startLine": 446,
+        "startChar": 66,
+        "endLine": 447,
+        "endChar": 27
+      },
+      "revId": "ec73d03f3ea56883719a4a8e92dc422de13b7e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
