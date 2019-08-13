@@ -70,6 +70,40 @@
       "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6e8400_b5f699e1",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-08-13T19:19:03Z",
+      "side": 1,
+      "message": "I\u0027m wondering what you think of something like this instead?\n\n__ movq(tmp1, dst);\n__ cvtqsi2sd(dst, tmp1);\n__ pextrq(tmp2, src, 1)\n__ movlhps(dst, dst);\n__ cvtqsi2sd(dst, tmp2);\n\nWhere tmp1, tmp2 are both non-XMM registers. Not sure if it\u0027s really more optimal, but I find it easier to parse through.",
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf99ab6_a1cac9cc",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-08-13T19:19:03Z",
+      "side": 1,
+      "message": "Could you add some comments to the codegen so it\u0027s more clear? Not sure if we are looking at the same version of codegen - https://godbolt.org/z/6mokCA, but it may be possible to not use as many pshufds here.",
+      "revId": "324e55a3ef466032b4b32a9a9bc03a7952a77f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
