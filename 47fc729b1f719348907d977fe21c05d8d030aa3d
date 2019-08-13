@@ -238,6 +238,24 @@
     },
     {
       "key": {
+        "uuid": "0a8dc9de_13d6c646",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-13T13:11:58Z",
+      "side": 1,
+      "message": "Ah, thanks for the explanation! I\u0027ve updated the IC to handle this and verified that we no longer go megamorphic. \n\nI\u0027ll update turbofan to also do this in a follow up CL.",
+      "parentUuid": "9ae3bfa4_09b58455",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1617c069_d0a964db",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -321,6 +339,30 @@
       "side": 1,
       "message": "Actually using the found_index case you are saying here that you *don\u0027t* expect this to go megamorphic. If you expect it to go megamorphic you shouldn\u0027t go through the hassle of supporting it in ConvertKeyToIndex causing an additional cycle of IC miss. You should just return false from ConvertKeyToIndex, causing if (vector_needs_update()) afterwards to make it megamorphic immediately.",
       "parentUuid": "50f6f2b5_c4e08868",
+      "range": {
+        "startLine": 1253,
+        "startChar": 7,
+        "endLine": 1253,
+        "endChar": 10
+      },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30c62604_d14a131c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-13T13:11:58Z",
+      "side": 1,
+      "message": "I was totally mistaken, I thought they keyed load ic was keyed on both the map and the property key, but it\u0027s actually just the map. So going megamorphic is indeed incorrect. Thanks!",
+      "parentUuid": "ba08a764_e68532c1",
       "range": {
         "startLine": 1253,
         "startChar": 7,
