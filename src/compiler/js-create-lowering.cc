@@ -1616,6 +1616,8 @@ Node* JSCreateLowering::AllocateFastLiteral(Node* effect, Node* control,
     DCHECK_EQ(kData, property_details.kind());
     NameRef property_name = boilerplate_map.GetPropertyKey(i);
     FieldIndex index = boilerplate_map.GetFieldIndexFor(i);
+    MaybeHandle<Map> const_field_owner_map =
+        MaybeHandle<Map>(boilerplate_map.object());
     FieldAccess access = {kTaggedBase,
                           index.offset(),
                           property_name.object(),
@@ -1624,7 +1626,7 @@ Node* JSCreateLowering::AllocateFastLiteral(Node* effect, Node* control,
                           MachineType::TypeCompressedTagged(),
                           kFullWriteBarrier,
                           LoadSensitivity::kUnsafe,
-                          property_details.constness()};
+                          const_field_owner_map};
     Node* value;
     if (boilerplate_map.IsUnboxedDoubleField(i)) {
       access.machine_type = MachineType::Float64();
@@ -1637,7 +1639,7 @@ Node* JSCreateLowering::AllocateFastLiteral(Node* effect, Node* control,
         // the field. The hole NaN should therefore be unobservable.
         // Load elimination expects there to be at most one const store to any
         // given field, so we always mark the unobservable ones as mutable.
-        access.constness = PropertyConstness::kMutable;
+        access.const_field_owner_map = MaybeHandle<Map>();
       }
       value = jsgraph()->Constant(bit_cast<double>(value_bits));
     } else {
@@ -1647,7 +1649,7 @@ Node* JSCreateLowering::AllocateFastLiteral(Node* effect, Node* control,
           boilerplate_value.AsHeapObject().map().oddball_type() ==
               OddballType::kUninitialized;
       if (is_uninitialized) {
-        access.constness = PropertyConstness::kMutable;
+        access.const_field_owner_map = MaybeHandle<Map>();
       }
       if (boilerplate_value.IsJSObject()) {
         JSObjectRef boilerplate_object = boilerplate_value.AsJSObject();

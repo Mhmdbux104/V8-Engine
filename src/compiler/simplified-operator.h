@@ -56,7 +56,10 @@ struct FieldAccess {
   MachineType machine_type;       // machine type of the field.
   WriteBarrierKind write_barrier_kind;  // write barrier hint.
   LoadSensitivity load_sensitivity;     // load safety for poisoning.
-  PropertyConstness constness;  // whether the field is assigned only once
+  MaybeHandle<Map>
+      const_field_owner_map;  // the map that introduced the const field, if
+                              // any. An access is considered mutable iff the
+                              // handle is null.
 
   FieldAccess()
       : base_is_tagged(kTaggedBase),
@@ -65,13 +68,13 @@ struct FieldAccess {
         machine_type(MachineType::None()),
         write_barrier_kind(kFullWriteBarrier),
         load_sensitivity(LoadSensitivity::kUnsafe),
-        constness(PropertyConstness::kMutable) {}
+        const_field_owner_map(MaybeHandle<Map>()) {}
 
   FieldAccess(BaseTaggedness base_is_tagged, int offset, MaybeHandle<Name> name,
               MaybeHandle<Map> map, Type type, MachineType machine_type,
               WriteBarrierKind write_barrier_kind,
               LoadSensitivity load_sensitivity = LoadSensitivity::kUnsafe,
-              PropertyConstness constness = PropertyConstness::kMutable)
+              MaybeHandle<Map> const_field_owner_map = MaybeHandle<Map>())
       : base_is_tagged(base_is_tagged),
         offset(offset),
         name(name),
@@ -80,7 +83,7 @@ struct FieldAccess {
         machine_type(machine_type),
         write_barrier_kind(write_barrier_kind),
         load_sensitivity(load_sensitivity),
-        constness(constness) {}
+        const_field_owner_map(const_field_owner_map) {}
 
   int tag() const { return base_is_tagged == kTaggedBase ? kHeapObjectTag : 0; }
 };
