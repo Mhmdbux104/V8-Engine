@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d05f01c_a50cfe31",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T11:52:19Z",
+      "side": 1,
+      "message": "It\u0027s very unclear what IsNull() means semantically. Was IsUnvisited() inaccurate in that it was true for visited nodes (except for the usage in Intersect(), which we can fix I think). Otherwise, I\u0027d propose to keep the old name.",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "878ac9a5fa500562e5c9de50e09b0b094d1f935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c4c00ba_ab6902b4",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T11:52:19Z",
+      "side": 1,
+      "message": "With the change proposed below, this should become:\nif (cur_set.IsEmpty()) break;",
+      "range": {
+        "startLine": 423,
+        "startChar": 3,
+        "endLine": 428,
+        "endChar": 5
+      },
+      "revId": "878ac9a5fa500562e5c9de50e09b0b094d1f935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11128207_3cda2635",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T11:52:19Z",
+      "side": 1,
+      "message": "How about a DCHECK here that cur_set is not Unvisited()?",
+      "revId": "878ac9a5fa500562e5c9de50e09b0b094d1f935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

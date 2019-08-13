@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d93d2907_e484ac2a",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T11:52:19Z",
+      "side": 0,
+      "message": "Isn\u0027t this more readable than the default constructor? How about making the default constructor private and using it from the static one?",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef9096f_a7a5a4f2",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-13T11:52:19Z",
+      "side": 0,
+      "message": "How is returning Unvisited() instead of unobservables_visited_empty_ any faster? I think we should return unobservables_visited_empty_ here and blutr the meaning of Unvisited().",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 9
+      },
+      "revId": "7b6aac91920a9b4292f7e920935dd8edc4c141ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
