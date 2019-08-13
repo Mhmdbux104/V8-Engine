@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a588e381_2481152c",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-13T16:11:20Z",
+      "side": 1,
+      "message": "const ZoneSet\u003cUnobservableStore\u003e* set_;\nThat\u0027s why those operators are required.\n\nIn any case, I updated it so that they are equal only if both are unvisited.",
+      "parentUuid": "aa7cf33e_3617c870",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "ec73d03f3ea56883719a4a8e92dc422de13b7e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e45310fb_7b90ac0f",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
