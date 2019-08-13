@@ -1193,6 +1193,19 @@ bool Scope::HasThisReference() const {
   return false;
 }
 
+void Scope::RecordInnerScopeEvalCall() {
+  inner_scope_calls_eval_ = true;
+  for (Scope* scope = outer_scope(); scope != nullptr;
+       scope = scope->outer_scope()) {
+    if (scope->inner_scope_calls_eval_) return;
+    scope->inner_scope_calls_eval_ = true;
+  }
+  // The reciever might have been deserialized in an outer scope. We need to set
+  // it to be maybe assigned now instead since it won't done during variable
+  // allocation.
+  GetReceiverScope()->receiver()->SetMaybeAssigned();
+}
+
 bool Scope::AllowsLazyParsingWithoutUnresolvedVariables(
     const Scope* outer) const {
   // If none of the outer scopes need to decide whether to context allocate
