@@ -1373,7 +1373,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   }
 
   void StoreJSArrayLength(TNode<JSArray> array, TNode<Smi> length);
-  void StoreElements(TNode<Object> object, TNode<FixedArrayBase> elements);
 
   void StoreFixedArrayOrPropertyArrayElement(
       Node* array, Node* index, Node* value,

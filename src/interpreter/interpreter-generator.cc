@@ -2667,6 +2667,7 @@ IGNITION_HANDLER(CreateClosure, InterpreterAssembler) {
   Label if_undefined(this);
   TNode<FixedArray> feedback_cell_array =
       LoadClosureFeedbackArray(LoadRegister(Register::function_closure()));
+  // TODO(solanes): can we avoid  the cast here?
   TNode<FeedbackCell> feedback_cell =
       CAST(LoadFixedArrayElement(feedback_cell_array, slot));
 
