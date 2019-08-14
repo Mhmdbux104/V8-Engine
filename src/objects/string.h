@@ -61,6 +61,11 @@ class StringShape {
   inline void invalidate() {}
 #endif
 
+  // Run different behavior for each concrete string class type, as defined by
+  // the dispatcher.
+  template <typename TDispatcher, typename TResult, typename... TArgs>
+  inline TResult DispatchToSpecificType(TArgs&&... args);
+
  private:
   uint32_t type_;
 #ifdef DEBUG
