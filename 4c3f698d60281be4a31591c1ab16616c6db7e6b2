@@ -69,6 +69,24 @@
       "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54b11a6_53ce77c3",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-14T09:51:49Z",
+      "side": 1,
+      "message": "Yeah, good point. We are closing in though. :)",
+      "parentUuid": "b8431921_9a72f713",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
