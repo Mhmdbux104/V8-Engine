@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3d905434_4b63e1cb",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-14T09:40:22Z",
+      "side": 1,
+      "message": "Done in the follow-up :)",
+      "parentUuid": "ec00ca39_708a456a",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0db1cdc6_8bc4d15d",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-14T09:25:57Z",
       "side": 1,
       "message": "For the frame kinds with the word \"continuation\" in them, I think it\u0027s the return or \"result\" value. For the kConstructStub I don\u0027t know.",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8431921_9a72f713",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-14T09:40:22Z",
+      "side": 1,
+      "message": "I was trying to figure this out through frame-constants.h [0]; for continuation frames I suspect argc, for construct frames I suspect either length or constructor, for adaptor frames I suspect length. \n\nBut I\u0027m not sure enough to say this with confidence, and saying the wrong thing here is likely more confusing than not saying anything at all. Very happy to update this if we are sure.\n\n[0] https://cs.chromium.org/chromium/src/v8/src/execution/frame-constants.h?l\u003d276\u0026rcl\u003d4b08436ce71ecb074e9fb7493567cfbb04ccafb0",
+      "parentUuid": "0db1cdc6_8bc4d15d",
       "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
