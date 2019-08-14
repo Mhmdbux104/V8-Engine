@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a03fbd19_8bb6408d",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "This is not very readable. Could it be replaced by something like:\naccess.MarkAsMutable();",
+      "range": {
+        "startLine": 1642,
+        "startChar": 15,
+        "endLine": 1642,
+        "endChar": 58
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff38756d_e716f486",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "Also here, this could be\n  info.IsConst()\nor something similar.",
+      "range": {
+        "startLine": 534,
+        "startChar": 6,
+        "endLine": 534,
+        "endChar": 30
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6fbd790_aaef0884",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "Perhaps only do this check in the const case?",
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92143311_fb5c298d",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "If we wrapped it in a struct, all of these .is_null() checks would get more readable. This\u0027d makes the previous comments about additional getters/setters irrelevant.",
+      "range": {
+        "startLine": 862,
+        "startChar": 57,
+        "endLine": 862,
+        "endChar": 67
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a864c8d_e35e46df",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "drive-by comment: couldn\u0027t this code live inside of LookupField?",
+      "range": {
+        "startLine": 865,
+        "startChar": 8,
+        "endLine": 866,
+        "endChar": 72
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8558d95f_a9fc48ff",
+        "filename": "src/compiler/load-elimination.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be const_field_owner_map, since it\u0027s used to determine if it\u0027s a const field in AddField().",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db950c46_0a144e3d",
+        "filename": "test/mjsunit/regress/regress-crbug-980183.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this one also contain some kind of assert?",
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4114005b_b1bdab70",
+        "filename": "test/mjsunit/regress/regress-crbug-980183.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-14T09:51:56Z",
+      "side": 1,
+      "message": "Is it possible to change the test-case to even use the same name for both fields? To prevent someone in the future from using the name to distinguish the const fields.",
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
