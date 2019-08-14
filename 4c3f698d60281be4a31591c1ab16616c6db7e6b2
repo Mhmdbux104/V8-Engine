@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "2d20fda3_6b648e9f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-14T12:57:14Z",
+      "side": 1,
+      "message": "We don\u0027t need them, but I repeat them in relevant spots to make it extra-clear that we have an interpreted frame. It\u0027s easy to miss the single DCHECK somewhere above and lose the connection between \u0027interpreted frame \u003c-\u003e special accumulator handling\u0027. I can remove them if you prefer.",
+      "parentUuid": "4d94c3c7_a2f1cc15",
+      "range": {
+        "startLine": 2293,
+        "startChar": 2,
+        "endLine": 2293,
+        "endChar": 69
+      },
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f78cdc14_5373c0b8",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
