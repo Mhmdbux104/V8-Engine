@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b59147c0_57739688",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7186,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-14T15:06:48Z",
+      "side": 1,
+      "message": "What about TNodeifying this function instead?",
+      "range": {
+        "startLine": 7186,
+        "startChar": 14,
+        "endLine": 7186,
+        "endChar": 50
+      },
+      "revId": "8696d2abb70daa34886b5eaf94c367c1326cbcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f1a6fa_845f04ed",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7316,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-14T15:06:48Z",
+      "side": 1,
+      "message": "Same here and below",
+      "range": {
+        "startLine": 7316,
+        "startChar": 24,
+        "endLine": 7316,
+        "endChar": 54
+      },
+      "revId": "8696d2abb70daa34886b5eaf94c367c1326cbcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
