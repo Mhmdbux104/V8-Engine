@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "085df4ea_936d75ff",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-14T07:46:48Z",
+      "side": 1,
+      "message": "I was talking about the change. What\u0027s the point of the change if there\u0027s no difference in the generated code?",
+      "parentUuid": "ca9f4b85_ac6c7850",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbaa8df2_a7a8c429",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 3
@@ -363,6 +381,24 @@
       "side": 1,
       "message": "This is loading the context, that it is finally going to be used to load the field. I don\u0027t see how the context wouldn\u0027t be a pointer.",
       "parentUuid": "7bd0b24e_437a5279",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68783948_041e3d90",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-14T07:46:48Z",
+      "side": 1,
+      "message": "You\u0027re right, we hopefully never try to go beyond the native context here.",
+      "parentUuid": "89a08b53_02cd3367",
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
