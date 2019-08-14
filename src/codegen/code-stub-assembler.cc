@@ -1464,8 +1464,7 @@ TNode<Map> CodeStubAssembler::GetStructMap(InstanceType instance_type) {
 }
 
 TNode<Map> CodeStubAssembler::LoadMap(SloppyTNode<HeapObject> object) {
-  return UncheckedCast<Map>(LoadObjectField(object, HeapObject::kMapOffset,
-                                            MachineType::TaggedPointer()));
+  return LoadObjectField<Map>(object, HeapObject::kMapOffset);
 }
 
 TNode<Uint16T> CodeStubAssembler::LoadInstanceType(
@@ -1638,12 +1637,12 @@ TNode<Int32T> CodeStubAssembler::LoadElementsKind(
 TNode<DescriptorArray> CodeStubAssembler::LoadMapDescriptors(
     SloppyTNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
-  return CAST(LoadObjectField(map, Map::kInstanceDescriptorsOffset));
+  return LoadObjectField<DescriptorArray>(map, Map::kInstanceDescriptorsOffset);
 }
 
 TNode<HeapObject> CodeStubAssembler::LoadMapPrototype(SloppyTNode<Map> map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
-  return CAST(LoadObjectField(map, Map::kPrototypeOffset));
+  return LoadObjectField<HeapObject>(map, Map::kPrototypeOffset);
 }
 
 TNode<PrototypeInfo> CodeStubAssembler::LoadMapPrototypeInfo(
@@ -2655,7 +2654,8 @@ TNode<Map> CodeStubAssembler::LoadJSArrayElementsMap(
 TNode<BoolT> CodeStubAssembler::IsGeneratorFunction(
     TNode<JSFunction> function) {
   TNode<SharedFunctionInfo> const shared_function_info =
-      CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
+      LoadObjectField<SharedFunctionInfo>(
+          function, JSFunction::kSharedFunctionInfoOffset);
 
   TNode<Uint32T> const function_kind =
       DecodeWord32<SharedFunctionInfo::FunctionKindBits>(LoadObjectField(
@@ -2703,7 +2703,8 @@ Node* CodeStubAssembler::LoadJSFunctionPrototype(Node* function,
   CSA_ASSERT(this, IsClearWord32<Map::HasNonInstancePrototypeBit>(
                        LoadMapBitField(LoadMap(function))));
   Node* proto_or_map =
-      LoadObjectField(function, JSFunction::kPrototypeOrInitialMapOffset);
+      LoadObjectField(function, JSFunction::kPrototypeOrInitialMapOffset,
+                      MachineType::TaggedPointer());
   GotoIf(IsTheHole(proto_or_map), if_bailout);
 
   VARIABLE(var_result, MachineRepresentation::kTagged, proto_or_map);
@@ -2823,16 +2824,6 @@ void CodeStubAssembler::StoreObjectFieldRoot(Node* object, int offset,
   } else {
     return StoreObjectField(object, offset, LoadRoot(root_index));
   }
-}
-
-void CodeStubAssembler::StoreJSArrayLength(TNode<JSArray> array,
-                                           TNode<Smi> length) {
-  StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
-}
-
-void CodeStubAssembler::StoreElements(TNode<Object> object,
-                                      TNode<FixedArrayBase> elements) {
-  StoreObjectField(object, JSObject::kElementsOffset, elements);
 }
 
 void CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement(
@@ -7226,10 +7217,12 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   BIND(&if_iscons);
   {
     Node* const string = var_string_.value();
-    GotoIfNot(IsEmptyString(LoadObjectField(string, ConsString::kSecondOffset)),
+    GotoIfNot(IsEmptyString(LoadObjectField(string, ConsString::kSecondOffset,
+                                            MachineType::TaggedPointer())),
               if_bailout);
 
-    Node* const lhs = LoadObjectField(string, ConsString::kFirstOffset);
+    Node* const lhs = LoadObjectField(string, ConsString::kFirstOffset,
+                                      MachineType::TaggedPointer());
     var_string_.Bind(lhs);
     var_instance_type_.Bind(LoadInstanceType(lhs));
 
@@ -7247,7 +7240,8 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
           LoadAndUntagObjectField(string, SlicedString::kOffsetOffset);
       var_offset_.Bind(IntPtrAdd(var_offset_.value(), sliced_offset));
 
-      Node* const parent = LoadObjectField(string, SlicedString::kParentOffset);
+      Node* const parent = LoadObjectField(string, SlicedString::kParentOffset,
+                                           MachineType::TaggedPointer());
       var_string_.Bind(parent);
       var_instance_type_.Bind(LoadInstanceType(parent));
 
@@ -7259,8 +7253,8 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   BIND(&if_isthin);
   {
     Node* const string = var_string_.value();
-    Node* const actual_string =
-        LoadObjectField(string, ThinString::kActualOffset);
+    Node* const actual_string = LoadObjectField(
+        string, ThinString::kActualOffset, MachineType::TaggedPointer());
     Node* const actual_instance_type = LoadInstanceType(actual_string);
 
     var_string_.Bind(actual_string);
@@ -7330,7 +7324,8 @@ void CodeStubAssembler::BranchIfCanDerefIndirectString(Node* string,
   GotoIf(Word32NotEqual(representation, Int32Constant(kConsStringTag)),
          cannot_deref);
   // Cons string.
-  Node* rhs = LoadObjectField(string, ConsString::kSecondOffset);
+  Node* rhs = LoadObjectField(string, ConsString::kSecondOffset,
+                              MachineType::TaggedPointer());
   GotoIf(IsEmptyString(rhs), can_deref);
   Goto(cannot_deref);
 }
@@ -7343,7 +7338,8 @@ Node* CodeStubAssembler::DerefIndirectString(TNode<String> string,
   BIND(&deref);
   STATIC_ASSERT(static_cast<int>(ThinString::kActualOffset) ==
                 static_cast<int>(ConsString::kFirstOffset));
-  return LoadObjectField(string, ThinString::kActualOffset);
+  return LoadObjectField(string, ThinString::kActualOffset,
+                         MachineType::TaggedPointer());
 }
 
 void CodeStubAssembler::DerefIndirectString(Variable* var_string,
@@ -7360,8 +7356,9 @@ void CodeStubAssembler::DerefIndirectString(Variable* var_string,
 
   STATIC_ASSERT(static_cast<int>(ThinString::kActualOffset) ==
                 static_cast<int>(ConsString::kFirstOffset));
-  var_string->Bind(
-      LoadObjectField(var_string->value(), ThinString::kActualOffset));
+  var_string->Bind(LoadObjectField(var_string->value(),
+                                   ThinString::kActualOffset,
+                                   MachineType::TaggedPointer()));
 }
 
 void CodeStubAssembler::MaybeDerefIndirectString(Variable* var_string,
@@ -8356,7 +8353,8 @@ void CodeStubAssembler::TryToName(Node* key, Label* if_keyisindex,
   Goto(if_keyisunique);
 
   BIND(&if_thinstring);
-  var_unique->Bind(LoadObjectField(key, ThinString::kActualOffset));
+  var_unique->Bind(LoadObjectField(key, ThinString::kActualOffset,
+                                   MachineType::TaggedPointer()));
   Goto(if_keyisunique);
 
   BIND(&if_hascachedindex);
@@ -10071,16 +10069,18 @@ Node* CodeStubAssembler::OrdinaryHasInstance(Node* context, Node* callable,
 
   // Get the "prototype" (or initial map) of the {callable}.
   Node* callable_prototype =
-      LoadObjectField(callable, JSFunction::kPrototypeOrInitialMapOffset);
+      LoadObjectField(callable, JSFunction::kPrototypeOrInitialMapOffset,
+                      MachineType::TaggedPointer());
   {
     Label no_initial_map(this), walk_prototype_chain(this);
-    VARIABLE(var_callable_prototype, MachineRepresentation::kTagged,
+    VARIABLE(var_callable_prototype, MachineRepresentation::kTaggedPointer,
              callable_prototype);
 
     // Resolve the "prototype" if the {callable} has an initial map.
     GotoIfNot(IsMap(callable_prototype), &no_initial_map);
-    var_callable_prototype.Bind(
-        LoadObjectField(callable_prototype, Map::kPrototypeOffset));
+    var_callable_prototype.Bind(LoadObjectField(callable_prototype,
+                                                Map::kPrototypeOffset,
+                                                MachineType::TaggedPointer()));
     Goto(&walk_prototype_chain);
 
     BIND(&no_initial_map);
@@ -10158,8 +10158,8 @@ TNode<BoolT> CodeStubAssembler::IsOffsetInBounds(SloppyTNode<IntPtrT> offset,
 TNode<HeapObject> CodeStubAssembler::LoadFeedbackCellValue(
     SloppyTNode<JSFunction> closure) {
   TNode<FeedbackCell> feedback_cell =
-      CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
-  return CAST(LoadObjectField(feedback_cell, FeedbackCell::kValueOffset));
+      LoadObjectField<FeedbackCell>(closure, JSFunction::kFeedbackCellOffset);
+  return LoadObjectField<HeapObject>(feedback_cell, FeedbackCell::kValueOffset);
 }
 
 TNode<HeapObject> CodeStubAssembler::LoadFeedbackVector(
