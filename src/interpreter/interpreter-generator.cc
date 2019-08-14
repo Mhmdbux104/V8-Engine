@@ -736,7 +736,8 @@ IGNITION_HANDLER(LdaModuleVariable, InterpreterAssembler) {
   BIND(&if_export);
   {
     TNode<FixedArray> regular_exports =
-        CAST(LoadObjectField(module, SourceTextModule::kRegularExportsOffset));
+        CAST(LoadObjectField(module, SourceTextModule::kRegularExportsOffset,
+                             MachineType::TaggedPointer()));
     // The actual array index is (cell_index - 1).
     Node* export_index = IntPtrSub(cell_index, IntPtrConstant(1));
     Node* cell = LoadFixedArrayElement(regular_exports, export_index);
@@ -747,7 +748,8 @@ IGNITION_HANDLER(LdaModuleVariable, InterpreterAssembler) {
   BIND(&if_import);
   {
     TNode<FixedArray> regular_imports =
-        CAST(LoadObjectField(module, SourceTextModule::kRegularImportsOffset));
+        CAST(LoadObjectField(module, SourceTextModule::kRegularImportsOffset,
+                             MachineType::TaggedPointer()));
     // The actual array index is (-cell_index - 1).
     Node* import_index = IntPtrSub(IntPtrConstant(-1), cell_index);
     Node* cell = LoadFixedArrayElement(regular_imports, import_index);
@@ -778,7 +780,8 @@ IGNITION_HANDLER(StaModuleVariable, InterpreterAssembler) {
   BIND(&if_export);
   {
     TNode<FixedArray> regular_exports =
-        CAST(LoadObjectField(module, SourceTextModule::kRegularExportsOffset));
+        CAST(LoadObjectField(module, SourceTextModule::kRegularExportsOffset,
+                             MachineType::TaggedPointer()));
     // The actual array index is (cell_index - 1).
     Node* export_index = IntPtrSub(cell_index, IntPtrConstant(1));
     Node* cell = LoadFixedArrayElement(regular_exports, export_index);
@@ -2638,7 +2641,8 @@ IGNITION_HANDLER(GetTemplateObject, InterpreterAssembler) {
     Node* slot_smi = SmiTag(slot);
     Node* closure = LoadRegister(Register::function_closure());
     Node* shared_info =
-        LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset);
+        LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset,
+                        MachineType::TaggedPointer());
     Node* context = GetContext();
     Node* result = CallRuntime(Runtime::kGetTemplateObject, context,
                                description, shared_info, slot_smi);
@@ -2784,7 +2788,8 @@ IGNITION_HANDLER(CreateMappedArguments, InterpreterAssembler) {
   // TODO(rmcilroy): Remove this check when FastNewSloppyArgumentsStub supports
   // duplicate parameters.
   Node* shared_info =
-      LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset);
+      LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset,
+                      MachineType::TaggedPointer());
   Node* flags = LoadObjectField(shared_info, SharedFunctionInfo::kFlagsOffset,
                                 MachineType::Uint32());
   Node* has_duplicate_parameters =
@@ -3059,11 +3064,14 @@ IGNITION_HANDLER(ForInPrepare, InterpreterAssembler) {
                                   IntPtrConstant(kInvalidEnumCacheSentinel)));
     Node* descriptors = LoadMapDescriptors(enumerator);
     Node* enum_cache =
-        LoadObjectField(descriptors, DescriptorArray::kEnumCacheOffset);
-    Node* enum_keys = LoadObjectField(enum_cache, EnumCache::kKeysOffset);
+        LoadObjectField(descriptors, DescriptorArray::kEnumCacheOffset,
+                        MachineType::TaggedPointer());
+    Node* enum_keys = LoadObjectField(enum_cache, EnumCache::kKeysOffset,
+                                      MachineType::TaggedPointer());
 
     // Check if we have enum indices available.
-    Node* enum_indices = LoadObjectField(enum_cache, EnumCache::kIndicesOffset);
+    Node* enum_indices = LoadObjectField(enum_cache, EnumCache::kIndicesOffset,
+                                         MachineType::TaggedPointer());
     Node* enum_indices_length = LoadAndUntagFixedArrayBaseLength(enum_indices);
     Node* feedback = SelectSmiConstant(
         IntPtrLessThanOrEqual(enum_length, enum_indices_length),
@@ -3229,8 +3237,8 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   RegListNodePair registers = GetRegisterListAtOperandIndex(1);
   Node* suspend_id = BytecodeOperandUImmSmi(3);
 
-  Node* shared =
-      LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset);
+  Node* shared = LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset,
+                                 MachineType::TaggedPointer());
   TNode<Int32T> formal_parameter_count = UncheckedCast<Int32T>(
       LoadObjectField(shared, SharedFunctionInfo::kFormalParameterCountOffset,
                       MachineType::Uint16()));
@@ -3269,7 +3277,8 @@ IGNITION_HANDLER(SwitchOnGeneratorState, InterpreterAssembler) {
   StoreObjectField(generator, JSGeneratorObject::kContinuationOffset,
                    new_state);
 
-  Node* context = LoadObjectField(generator, JSGeneratorObject::kContextOffset);
+  Node* context = LoadObjectField(generator, JSGeneratorObject::kContextOffset,
+                                  MachineType::TaggedPointer());
   SetContext(context);
 
   Node* table_start = BytecodeOperandIdx(1);
@@ -3303,8 +3312,8 @@ IGNITION_HANDLER(ResumeGenerator, InterpreterAssembler) {
   Node* closure = LoadRegister(Register::function_closure());
   RegListNodePair registers = GetRegisterListAtOperandIndex(1);
 
-  Node* shared =
-      LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset);
+  Node* shared = LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset,
+                                 MachineType::TaggedPointer());
   TNode<Int32T> formal_parameter_count = UncheckedCast<Int32T>(
       LoadObjectField(shared, SharedFunctionInfo::kFormalParameterCountOffset,
                       MachineType::Uint16()));
