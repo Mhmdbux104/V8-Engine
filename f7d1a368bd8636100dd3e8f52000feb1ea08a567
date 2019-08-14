@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92420a1b_a3077c44",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-14T15:09:15Z",
+      "side": 1,
+      "message": "Please mention that the holder field may contain cached constant value which could also be a smi.",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6d6677_b29ab40f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-14T15:09:15Z",
+      "side": 1,
+      "message": "I think we may shortcut here:\n  if (smi_handler \u003d\u003d kConstant) {\n    if (TaggedIsSmi(maybe_holder)) {\n      exit_point-\u003eReturn(maybe_holder);\n    } else {\n      CSA_ASSERT(this, IsWeakOrCleared(maybe_holder));\n      Node* constant \u003d GetHeapObjectAssumeWeak(maybe_holder, miss);\n      exit_point-\u003eReturn(constant);\n    }\n  } else {\n    ... old code\n  }\n\nand remove kConstant case from HandleLoadICSmiHandlerLoadNamedCase.",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a11c324d_bb456670",
+        "filename": "src/ic/handler-configuration-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-14T15:09:15Z",
+      "side": 1,
+      "message": "Probably ::LoadPrototypeConstant() and kPrototypeConstant will be better names because we will not be able to use this handler for constants in receivers.",
+      "range": {
+        "startLine": 55,
+        "startChar": 32,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b259694_7c7a4230",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-14T15:09:15Z",
+      "side": 1,
+      "message": "... for loading a cached constant from prototype object.",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8069b8b6_228d037a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-14T15:09:15Z",
+      "side": 1,
+      "message": "Just in case\n  DCHECK(!lookup-\u003eis_dictionary_holder());\nin order to not miss an overwrite of a constant property value in a dictionary prototype. Currently we don\u0027t support constant tracking for dictionary objects.",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c931b36d_75e16833",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-14T15:09:15Z",
+      "side": 1,
+      "message": "Prototype maps are never added to transition trees, so you can move this code out of the loop to line 683.",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
