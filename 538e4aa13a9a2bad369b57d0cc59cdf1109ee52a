@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc75bcf0_714127af",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-14T14:04:19Z",
+      "side": 1,
+      "message": "We should add a comment here or elsewhere pointing out that BigInt64 corresponds to the range {-2**63 + 1, ..., 2**63 - 1}, i.e., that it does not include -2**63.",
+      "revId": "538e4aa13a9a2bad369b57d0cc59cdf1109ee52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0725f82_b9fa736e",
+        "filename": "src/builtins/builtins-bigint-gen.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-14T14:04:19Z",
+      "side": 1,
+      "message": "Let\u0027s call this just digit since it\u0027s the only one.",
+      "range": {
+        "startLine": 89,
+        "startChar": 20,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "538e4aa13a9a2bad369b57d0cc59cdf1109ee52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
