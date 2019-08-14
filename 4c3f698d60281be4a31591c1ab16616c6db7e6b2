@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec00ca39_708a456a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-14T09:25:57Z",
+      "side": 1,
+      "message": "How about making {parameter_count} and {height} const?",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0db1cdc6_8bc4d15d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-14T09:25:57Z",
+      "side": 1,
+      "message": "For the frame kinds with the word \"continuation\" in them, I think it\u0027s the return or \"result\" value. For the kConstructStub I don\u0027t know.",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
