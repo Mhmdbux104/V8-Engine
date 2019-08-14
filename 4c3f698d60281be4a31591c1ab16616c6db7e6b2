@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "de1d53e3_4b76e935",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-14T12:33:01Z",
+      "side": 1,
+      "message": "Add comments: This includes the receiver.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 13,
+        "endLine": 1026,
+        "endChar": 31
+      },
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec00ca39_708a456a",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -34,6 +57,52 @@
       "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d94c3c7_a2f1cc15",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-14T12:33:01Z",
+      "side": 1,
+      "message": "Do we need several of the DCHECK_EQ here? AFAICS frame_it is not modified in this function (can it be const do document this, or won\u0027t the getters work then?) I would be more comfortable with one CHECK_EQ in the beginning of the function.",
+      "range": {
+        "startLine": 2293,
+        "startChar": 2,
+        "endLine": 2293,
+        "endChar": 69
+      },
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78cdc14_5373c0b8",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2736,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-14T12:33:01Z",
+      "side": 1,
+      "message": "This is kTheFunction, the receiver is already included in height (see +1 in  JSInliner::CreateArtificialFrameState, the loop in that function (see call to InputAt) reveals that the receiver is added to the inputs).\n\nPlease update accordingly.",
+      "range": {
+        "startLine": 2736,
+        "startChar": 13,
+        "endLine": 2736,
+        "endChar": 14
+      },
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -87,6 +156,24 @@
       "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5428f88e_468ebb6a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-14T12:33:01Z",
+      "side": 1,
+      "message": "The +1 for result and exception values are already added early on (see call sites for frame-state.cc:DeoptimizerParameterCountFor). The continuation also adds the values for argument registers (JSFunction, new_target, argc) early on, see CreateJavaScriptBuiltinContinuationFrameState.\n\nThis means that height \u003d param_count + DeoptimizerParameterCountFor + register arguments (3)\n\nThe 1 + in the beginning is the kFunction, that is added to ALL translations as first value, see instruction-selector.cc:AddInputsToFrameStateDescriptor (line 665).\n\nLooking at this again, please also add comments in frame-states.cc:202-204 into which registers these will be going (kJavaScriptCallTargetRegister, kJavaScriptCallNewTargetRegister, kJavaScriptCallArgCountRegister).",
+      "parentUuid": "d54b11a6_53ce77c3",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
