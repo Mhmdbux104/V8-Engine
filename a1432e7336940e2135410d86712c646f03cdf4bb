@@ -16,6 +16,24 @@
       "revId": "a1432e7336940e2135410d86712c646f03cdf4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebaf7d6_0d437815",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-08-14T21:33:04Z",
+      "side": 1,
+      "message": "Yea good point, sorry the diffs turned out quite confusing. I\u0027ll do that for subsequent patches.",
+      "parentUuid": "ef1921d8_643c0261",
+      "revId": "a1432e7336940e2135410d86712c646f03cdf4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
