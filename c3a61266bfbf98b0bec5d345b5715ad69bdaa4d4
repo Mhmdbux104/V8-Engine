@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "8a429184_8c3ad3b8",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-14T09:47:55Z",
+      "side": 1,
+      "message": "They were having a conservative machine type and write barrier. They were definitely Pointers but using Any.",
+      "parentUuid": "085df4ea_936d75ff",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbaa8df2_a7a8c429",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 3
@@ -402,6 +420,24 @@
       "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e939d403_e4e19da1",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-14T09:47:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68783948_041e3d90",
+      "revId": "c3a61266bfbf98b0bec5d345b5715ad69bdaa4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
