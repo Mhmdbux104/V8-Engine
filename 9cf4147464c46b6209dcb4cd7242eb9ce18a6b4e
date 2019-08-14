@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c4fac36_26b45cf9",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-14T08:39:27Z",
+      "side": 0,
+      "message": "Just an unrelated drive-by cleanup I had sitting around and trying to sneak in unnoticed. :)",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "9cf4147464c46b6209dcb4cd7242eb9ce18a6b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
