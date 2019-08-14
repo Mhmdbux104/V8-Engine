@@ -207,10 +207,37 @@ class JSRegExpResult : public JSArray {
   static const int kIndexIndex = 0;
   static const int kInputIndex = 1;
   static const int kGroupsIndex = 2;
-  static const int kInObjectPropertyCount = 3;
+  static const int kIndicesIndex = 3;
+  static const int kIndicesCacheIndex = 4;
+  static const int kMatchInfoIndex = 5;
+  static const int kNamesIndex = 6;
+  static const int kInObjectPropertyCount = 7;
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSRegExpResult);
+};
+
+// JSRegExpResultIndices is just a JSArray with a specific initial map.
+// This initial map adds in-object properties for "group"
+// properties, as assigned by RegExp.prototype.exec, which allows
+// faster creation of RegExp exec results.
+// This class just holds constants used when creating the result.
+// After creation the result must be treated as a JSArray in all regards.
+class JSRegExpResultIndices : public JSArray {
+ public:
+  // Layout description.
+  DEFINE_FIELD_OFFSET_CONSTANTS(
+      JSArray::kSize, TORQUE_GENERATED_JSREG_EXP_RESULT_INDICES_FIELDS)
+
+  static Handle<JSArray> BuildIndicesFromResult(Isolate* isolate,
+                                                Handle<JSArray> regexp_result);
+
+  // Indices of in-object properties.
+  static const int kGroupsIndex = 0;
+  static const int kInObjectPropertyCount = 1;
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(JSRegExpResultIndices);
 };
 
 }  // namespace internal
