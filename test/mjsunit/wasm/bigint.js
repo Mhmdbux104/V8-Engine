@@ -86,7 +86,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   builder
     .addFunction("f", kSig_l_l) // i64 -> i64
     .addBody([
-      kExprGetLocal, 0x0,
+      kExprGetLocal, 0,
     ])
     .exportFunc();
 
@@ -101,6 +101,29 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertEquals(f("5"), 5n);
 
   assertThrows(() => f(5), TypeError);
+})();
+
+(function TestJSBigIntToWasmI64Projection() {
+  var builder = new WasmModuleBuilder();
+
+  builder
+    .addFunction("f", kSig_l_ll) // i64 -> i64
+    .addBody([
+      kExprGetLocal, 1,
+    ])
+    .exportFunc();
+
+  var module = builder.instantiate();
+  var f = module.exports.f;
+
+  assertEquals(f(1n, 0n), 0n);
+  assertEquals(f(1n, -0n), -0n);
+  assertEquals(f(1n, 123n), 123n);
+  assertEquals(f(1n, -123n), -123n);
+
+  assertEquals(f(1n, "5"), 5n);
+
+  assertThrows(() => f(1n, 5), TypeError);
 })();
 
 (function TestI64Global() {
