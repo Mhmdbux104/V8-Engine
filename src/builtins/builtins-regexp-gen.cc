@@ -32,10 +32,10 @@ TNode<IntPtrT> RegExpBuiltinsAssembler::IntPtrZero() {
 
 // -----------------------------------------------------------------------------
 // ES6 section 21.2 RegExp Objects
-
 TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
     TNode<Context> context, TNode<Smi> length, TNode<Smi> index,
-    TNode<String> input, TNode<FixedArray>* elements_out) {
+    TNode<String> input, TNode<RegExpMatchInfo> match_info,
+    TNode<FixedArray>* elements_out) {
   CSA_ASSERT(this, SmiLessThanOrEqual(
                        length, SmiConstant(JSArray::kMaxFastArrayLength)));
   CSA_ASSERT(this, SmiGreaterThan(length, SmiConstant(0)));
@@ -67,6 +67,12 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
   StoreObjectField(result, JSRegExpResult::kInputOffset, input);
   StoreObjectFieldNoWriteBarrier(result, JSRegExpResult::kGroupsOffset,
                                  UndefinedConstant());
+
+  StoreObjectField(result, JSRegExpResult::kIndicesOffset, UndefinedConstant());
+  StoreObjectField(result, JSRegExpResult::kMatchInfoOffset, match_info);
+  StoreObjectField(result, JSRegExpResult::kIndicesCacheOffset,
+                   UndefinedConstant());
+  StoreObjectField(result, JSRegExpResult::kRegExpOffset, UndefinedConstant());
 
   // Finish elements initialization.
 
@@ -167,10 +173,13 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
       CAST(CallBuiltin(Builtins::kSubString, context, string, start, end));
 
   TNode<FixedArray> result_elements;
-  TNode<JSRegExpResult> result = AllocateRegExpResult(
-      context, num_results, start, string, &result_elements);
+  TNode<JSRegExpResult> result;
+  result = AllocateRegExpResult(context, num_results, start, string, match_info,
+                                &result_elements);
 
   UnsafeStoreFixedArrayElement(result_elements, 0, first);
+
+  TNode<Context> const native_context = LoadNativeContext(context);
 
   // If no captures exist we can skip named capture handling as well.
   GotoIf(SmiEqual(num_results, SmiConstant(1)), &out);
@@ -182,13 +191,16 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
   TVARIABLE(IntPtrT, var_from_cursor,
             IntPtrConstant(RegExpMatchInfo::kFirstCaptureIndex + 2));
   TVARIABLE(IntPtrT, var_to_cursor, IntPtrConstant(1));
+  TVARIABLE(IntPtrT, var_index, IntPtrConstant(1));
 
-  Variable* vars[] = {&var_from_cursor, &var_to_cursor};
-  Label loop(this, 2, vars);
+  Variable* vars[] = {&var_from_cursor, &var_to_cursor, &var_index};
+  const int vars_count = sizeof(vars) / sizeof(vars[0]);
+  Label loop(this, vars_count, vars);
 
   Goto(&loop);
   BIND(&loop);
   {
+    TNode<IntPtrT> index = var_index.value();
     TNode<IntPtrT> from_cursor = var_from_cursor.value();
     TNode<IntPtrT> to_cursor = var_to_cursor.value();
     TNode<Smi> start =
@@ -205,11 +217,13 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     TNode<String> capture =
         CAST(CallBuiltin(Builtins::kSubString, context, string, start, end));
     UnsafeStoreFixedArrayElement(result_elements, to_cursor, capture);
+
     Goto(&next_iter);
 
     BIND(&next_iter);
     var_from_cursor = IntPtrAdd(from_cursor, IntPtrConstant(2));
     var_to_cursor = IntPtrAdd(to_cursor, IntPtrConstant(1));
+    var_index = IntPtrAdd(index, IntPtrConstant(1));
     Branch(UintPtrLessThan(var_from_cursor.value(), limit), &loop,
            &named_captures);
   }
@@ -244,12 +258,14 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     TNode<IntPtrT> names_length = LoadAndUntagFixedArrayBaseLength(names);
     CSA_ASSERT(this, IntPtrGreaterThan(names_length, IntPtrZero()));
 
+    // Stash names in case we need them for indices.
+    StoreObjectField(result, JSRegExpResult::kRegExpOffset, names);
+
     // Allocate a new object to store the named capture properties.
     // TODO(jgruber): Could be optimized by adding the object map to the heap
     // root list.
 
     TNode<IntPtrT> num_properties = WordSar(names_length, 1);
-    TNode<Context> native_context = LoadNativeContext(context);
     TNode<Map> map = CAST(LoadContextElement(
         native_context, Context::SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP));
     TNode<NameDictionary> properties =

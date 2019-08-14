@@ -840,5 +840,39 @@ Handle<AccessorInfo> Accessors::MakeErrorStackInfo(Isolate* isolate) {
                       &ErrorStackGetter, &ErrorStackSetter);
 }
 
+//
+// Accessors::RegExpResultIndices
+//
+
+void Accessors::RegExpResultIndicesGetter(
+    v8::Local<v8::Name> key, const v8::PropertyCallbackInfo<v8::Value>& info) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  HandleScope scope(isolate);
+  Handle<JSArray> regexp_result =
+      Handle<JSArray>::cast(Utils::OpenHandle(*info.Holder()));
+  CHECK(!regexp_result->IsNullOrUndefined());
+
+  // Check for cached property.
+  Handle<JSArray> indices;
+  int property_index = JSRegExpResult::kIndicesCacheIndex;
+  FieldIndex index =
+      FieldIndex::ForPropertyIndex(regexp_result->map(), property_index);
+  Object maybe_cached_indices = regexp_result->RawFastPropertyAt(index);
+  if (maybe_cached_indices.IsNullOrUndefined(isolate)) {
+    // Build and cache indices for next lookup.
+    indices =
+        JSRegExpIndicesResult::BuildIndicesFromResult(isolate, regexp_result);
+    regexp_result->RawFastPropertyAtPut(index, *indices);
+  } else {
+    indices = Handle<JSArray>::cast(handle(maybe_cached_indices, isolate));
+  }
+  info.GetReturnValue().Set(Utils::ToLocal(indices));
+}
+
+Handle<AccessorInfo> Accessors::MakeRegExpResultIndicesInfo(Isolate* isolate) {
+  return MakeAccessor(isolate, isolate->factory()->indices_string(),
+                      &RegExpResultIndicesGetter, nullptr);
+}
+
 }  // namespace internal
 }  // namespace v8
