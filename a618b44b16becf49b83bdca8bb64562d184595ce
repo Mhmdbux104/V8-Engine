@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36d1ac70_671881ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-15T15:28:18Z",
+      "side": 1,
+      "message": "some CSA methods related to prototype and property lookup",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "a618b44b16becf49b83bdca8bb64562d184595ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5308106_6dc132ff",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-15T15:28:18Z",
+      "side": 1,
+      "message": "TNode\u003cHeapObject\u003e",
+      "range": {
+        "startLine": 2301,
+        "startChar": 6,
+        "endLine": 2301,
+        "endChar": 11
+      },
+      "revId": "a618b44b16becf49b83bdca8bb64562d184595ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
