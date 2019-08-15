@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "099cb4b5_7529ceb8",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "I think this can just be IsUndefined, since the only things stored here are undefined or an array.",
+      "range": {
+        "startLine": 857,
+        "startChar": 15,
+        "endLine": 857,
+        "endChar": 32
+      },
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e41909_c6f3787d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "I\u0027m new to Torque object definitions, but it looks from above like you might be able to tighten these types a bit with `|`?",
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a917303e_b060844f",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4959,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "I think we\u0027ll want to move this to be flag-guarded, so that the indices property simply doesn\u0027t exist if the flag is off.\n\nAdding a HARMONY flag for this will allow you to create a bootstrapper helper method (see, e.g., Genesis::InitializeGlobal_harmony_weak_refs()) where you can do additional initialization.",
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5905e0_497877bf",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4992,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "Bad copy paste here, this is just \"groups\" right?",
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578d3de9_94a736e7",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "For convenience, Isolate already makes handles for all these available via more macro magic. So you can just grab this directly via `isolate-\u003eregexp_indices_map()`.",
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9569c992_f67f5086",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "Under what circumstance would this happen? If it should never happen (and can\u0027t be tested), you might be better off with a CHECK than explicit code to handle the impossible case.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 68
+      },
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1b3dac_69a4e25f",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "You can skip the handle creation/dereference here by using:\n\nReadOnlyRoots(isolate).undefined_value()",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 66
+      },
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f267307a_c1da3793",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "Here and elsewhere, no need to use the handle() helper if you\u0027re already constructing a new handle. This can just be:\n\nHandle\u003cObject\u003e maybe_names(regexp_result-\u003enames(), isolate));\n\nhandle() is useful only when you don\u0027t already have a local variable.",
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1377509c_3d3d627c",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "Can this just be IsUndefined()?",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35a1f7d_10374da1",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "ReadOnlyRoots() can be used here too.",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db3016a_b3c70f95",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "IsUndefined?",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f5379a_9720c046",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-08-15T18:30:27Z",
+      "side": 1,
+      "message": "Maybe add a comment here explaining that these are used to create the Indices object lazily?",
+      "revId": "c0e2dab70953b8a64c852b3bb0458c72a8baa204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
