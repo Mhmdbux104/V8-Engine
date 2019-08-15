@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981829ea_5f3495e0",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-15T17:02:41Z",
+      "side": 1,
+      "message": "How can it be zero? That sounds like a bug.",
+      "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09ffdab3_490a2af9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7343,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-15T17:02:41Z",
+      "side": 1,
+      "message": "I\u0027d prefer to use Bind here like before.",
+      "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
