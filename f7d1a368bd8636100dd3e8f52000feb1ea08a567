@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b692bd6_90cf04cd",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-15T13:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92420a1b_a3077c44",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a6d6677_b29ab40f",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-14T15:09:15Z",
       "side": 1,
       "message": "I think we may shortcut here:\n  if (smi_handler \u003d\u003d kConstant) {\n    if (TaggedIsSmi(maybe_holder)) {\n      exit_point-\u003eReturn(maybe_holder);\n    } else {\n      CSA_ASSERT(this, IsWeakOrCleared(maybe_holder));\n      Node* constant \u003d GetHeapObjectAssumeWeak(maybe_holder, miss);\n      exit_point-\u003eReturn(constant);\n    }\n  } else {\n    ... old code\n  }\n\nand remove kConstant case from HandleLoadICSmiHandlerLoadNamedCase.",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5dbd95_e71dc022",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-15T13:43:11Z",
+      "side": 1,
+      "message": "Slightly restructured your suggestion to prevent duplicating some code. Let me know hwat you think.. To be honest, not sure if this short circuiting is worth it, given that we have to duplicate the handler decoding or thread it through several levels.",
+      "parentUuid": "9a6d6677_b29ab40f",
       "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "f9ff2f49_88f902e4",
+        "filename": "src/ic/handler-configuration-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-15T13:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a11c324d_bb456670",
+      "range": {
+        "startLine": 55,
+        "startChar": 32,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b259694_7c7a4230",
         "filename": "src/ic/handler-configuration.h",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6015b2f0_e8d8268f",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-15T13:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b259694_7c7a4230",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "05c7ccfd_5f7c916c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-15T13:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8069b8b6_228d037a",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c931b36d_75e16833",
         "filename": "src/objects/map.cc",
         "patchSetId": 4
@@ -107,6 +203,24 @@
       "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aee913c_98321598",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-15T13:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c931b36d_75e16833",
+      "revId": "f7d1a368bd8636100dd3e8f52000feb1ea08a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
