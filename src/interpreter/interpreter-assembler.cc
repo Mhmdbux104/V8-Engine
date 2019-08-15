@@ -147,11 +147,11 @@ void InterpreterAssembler::SetAccumulator(Node* value) {
   accumulator_.Bind(value);
 }
 
-Node* InterpreterAssembler::GetContext() {
-  return LoadRegister(Register::current_context());
+TNode<Context> InterpreterAssembler::GetContext() {
+  return CAST(LoadRegister(Register::current_context()));
 }
 
-void InterpreterAssembler::SetContext(Node* value) {
+void InterpreterAssembler::SetContext(TNode<Context> value) {
   StoreRegister(value, Register::current_context());
 }
 
@@ -1716,7 +1716,7 @@ int InterpreterAssembler::CurrentBytecodeSize() const {
 
 void InterpreterAssembler::ToNumberOrNumeric(Object::Conversion mode) {
   Node* object = GetAccumulator();
-  Node* context = GetContext();
+  TNode<Context> context = GetContext();
 
   Variable var_type_feedback(this, MachineRepresentation::kTaggedSigned);
   Variable var_result(this, MachineRepresentation::kTagged);

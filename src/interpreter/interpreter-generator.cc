@@ -168,7 +168,7 @@ class InterpreterLoadGlobalAssembler : public InterpreterAssembler {
       Dispatch();
     });
 
-    LazyNode<Context> lazy_context = [=] { return CAST(GetContext()); };
+    LazyNode<Context> lazy_context = [=] { return GetContext(); };
 
     LazyNode<Name> lazy_name = [=] {
       Node* name = LoadConstantPoolEntryAtOperandIndex(name_operand_index);
@@ -516,7 +516,7 @@ IGNITION_HANDLER(LdaNamedProperty, InterpreterAssembler) {
   LazyNode<Name> name = [=] {
     return CAST(LoadConstantPoolEntryAtOperandIndex(1));
   };
-  LazyNode<Context> context = [=] { return CAST(GetContext()); };
+  LazyNode<Context> context = [=] { return GetContext(); };
 
   Label done(this);
   Variable var_result(this, MachineRepresentation::kTagged);
@@ -804,8 +804,8 @@ IGNITION_HANDLER(StaModuleVariable, InterpreterAssembler) {
 // Saves the current context in <context>, and pushes the accumulator as the
 // new current context.
 IGNITION_HANDLER(PushContext, InterpreterAssembler) {
-  Node* new_context = GetAccumulator();
-  Node* old_context = GetContext();
+  TNode<Context> new_context = CAST(GetAccumulator());
+  TNode<Context> old_context = GetContext();
   StoreRegisterAtOperandIndex(old_context, 0);
   SetContext(new_context);
   Dispatch();
@@ -815,7 +815,7 @@ IGNITION_HANDLER(PushContext, InterpreterAssembler) {
 //
 // Pops the current context and sets <context> as the new context.
 IGNITION_HANDLER(PopContext, InterpreterAssembler) {
-  Node* context = LoadRegisterAtOperandIndex(0);
+  TNode<Context> context = CAST(LoadRegisterAtOperandIndex(0));
   SetContext(context);
   Dispatch();
 }
@@ -2842,7 +2842,7 @@ IGNITION_HANDLER(CreateRestParameter, InterpreterAssembler) {
 //
 // Performs a stack guard check.
 IGNITION_HANDLER(StackCheck, InterpreterAssembler) {
-  TNode<Context> context = CAST(GetContext());
+  TNode<Context> context = GetContext();
   PerformStackCheck(context);
   Dispatch();
 }
@@ -3226,11 +3226,11 @@ IGNITION_HANDLER(Illegal, InterpreterAssembler) {
 // (for debugging purposes) into the generator. Then, returns the value
 // in the accumulator.
 IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
-  Node* generator = LoadRegisterAtOperandIndex(0);
+  TNode<HeapObject> generator = CAST(LoadRegisterAtOperandIndex(0));
   TNode<FixedArray> array = LoadObjectField<FixedArray>(
-      CAST(generator), JSGeneratorObject::kParametersAndRegistersOffset);
+      generator, JSGeneratorObject::kParametersAndRegistersOffset);
   TNode<HeapObject> closure = CAST(LoadRegister(Register::function_closure()));
-  Node* context = GetContext();
+  TNode<Context> context = GetContext();
   RegListNodePair registers = GetRegisterListAtOperandIndex(1);
   Node* suspend_id = BytecodeOperandUImmSmi(3);
 
@@ -3241,7 +3241,8 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
           shared, SharedFunctionInfo::kFormalParameterCountOffset));
 
   ExportParametersAndRegisterFile(array, registers, formal_parameter_count);
-  StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
+  StoreObjectFieldPointerWriteBarrier(
+      generator, JSGeneratorObject::kContextOffset, context);
   StoreObjectField(generator, JSGeneratorObject::kContinuationOffset,
                    suspend_id);
 

@@ -71,8 +71,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   void SetAccumulator(compiler::Node* value);
 
   // Context.
-  compiler::Node* GetContext();
-  void SetContext(compiler::Node* value);
+  TNode<Context> GetContext();
+  void SetContext(compiler::TNode<Context> value);
 
   // Context at |depth| in the context chain starting at |context|.
   compiler::Node* GetContextAtDepth(compiler::Node* context,
