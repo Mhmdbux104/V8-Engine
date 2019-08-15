@@ -688,10 +688,8 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
 }
 
 void StringBuiltinsAssembler::StringIndexOf(
-    Node* const subject_string, Node* const search_string, Node* const position,
-    const std::function<void(Node*)>& f_return) {
-  CSA_ASSERT(this, IsString(subject_string));
-  CSA_ASSERT(this, IsString(search_string));
+    TNode<String> const subject_string, TNode<String> const search_string,
+    Node* const position, const std::function<void(Node*)>& f_return) {
   CSA_ASSERT(this, TaggedIsSmi(position));
 
   TNode<IntPtrT> const int_zero = IntPtrConstant(0);
@@ -861,8 +859,8 @@ void StringBuiltinsAssembler::StringIndexOf(
 // #sec-string.prototype.indexof
 // Unchecked helper for builtins lowering.
 TF_BUILTIN(StringIndexOf, StringBuiltinsAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* search_string = Parameter(Descriptor::kSearchString);
+  TNode<String> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TNode<String> search_string = CAST(Parameter(Descriptor::kSearchString));
   Node* position = Parameter(Descriptor::kPosition);
   StringIndexOf(receiver, search_string, position,
                 [this](Node* result) { this->Return(result); });
@@ -932,7 +930,7 @@ void StringIncludesIndexOfAssembler::Generate(SearchVariant variant,
     GotoIfNot(IsString(receiver), &call_runtime);
     GotoIfNot(IsString(search), &call_runtime);
 
-    StringIndexOf(receiver, search, position, [&](Node* result) {
+    StringIndexOf(CAST(receiver), CAST(search), position, [&](Node* result) {
       CSA_ASSERT(this, TaggedIsSmi(result));
       arguments.PopAndReturn((variant == kIndexOf)
                                  ? result
