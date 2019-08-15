@@ -65,8 +65,8 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   using StringAtAccessor = std::function<TNode<Object>(
       TNode<String> receiver, TNode<IntPtrT> length, TNode<IntPtrT> index)>;
 
-  void StringIndexOf(Node* const subject_string, Node* const search_string,
-                     Node* const position,
+  void StringIndexOf(TNode<String> const subject_string,
+                     TNode<String> const search_string, Node* const position,
                      const std::function<void(Node*)>& f_return);
 
   TNode<Smi> IndexOfDollarChar(Node* const context, Node* const string);
