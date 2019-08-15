@@ -956,8 +956,8 @@ TF_BUILTIN(GetProperty, CodeStubAssembler) {
 
   CodeStubAssembler::LookupInHolder lookup_property_in_holder =
       [=](Node* receiver, Node* holder, Node* holder_map,
-          Node* holder_instance_type, Node* unique_name, Label* next_holder,
-          Label* if_bailout) {
+          TNode<Int32T> holder_instance_type, Node* unique_name,
+          Label* next_holder, Label* if_bailout) {
         VARIABLE(var_value, MachineRepresentation::kTagged);
         Label if_found(this);
         TryGetOwnProperty(context, receiver, holder, holder_map,
@@ -1011,8 +1011,8 @@ TF_BUILTIN(GetPropertyWithReceiver, CodeStubAssembler) {
 
   CodeStubAssembler::LookupInHolder lookup_property_in_holder =
       [=](Node* receiver, Node* holder, Node* holder_map,
-          Node* holder_instance_type, Node* unique_name, Label* next_holder,
-          Label* if_bailout) {
+          TNode<Int32T> holder_instance_type, Node* unique_name,
+          Label* next_holder, Label* if_bailout) {
         VARIABLE(var_value, MachineRepresentation::kTagged);
         Label if_found(this);
         TryGetOwnProperty(context, receiver, holder, holder_map,
