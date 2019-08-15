@@ -16,6 +16,24 @@
       "revId": "52f51346fb39af66f12ace042ba3cb120edca5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaa4b863_ba00a320",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-15T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f1abd1_53796185",
+      "revId": "52f51346fb39af66f12ace042ba3cb120edca5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
