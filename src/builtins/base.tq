@@ -1539,10 +1539,12 @@ extern macro IsNullOrUndefined(Object): bool;
 extern macro IsTheHole(Object): bool;
 extern macro IsString(HeapObject): bool;
 transitioning builtin ToString(context: Context, o: Object): String {
-  return ToStringImpl(context, o);
+  return ToStringImpl(context, o, False);
 }
 extern transitioning runtime ToStringRT(Context, Object): String;
 extern transitioning builtin NonPrimitiveToPrimitive_String(
+    Context, Object): Object;
+extern transitioning builtin NonPrimitiveToPrimitive_Default(
     Context, Object): Object;
 
 extern transitioning runtime NormalizeElements(Context, JSObject);
@@ -3114,8 +3116,14 @@ transitioning builtin FastCreateDataProperty(implicit context: Context)(
 }
 
 @export
-transitioning macro ToStringImpl(context: Context, o: Object): String {
+transitioning macro ToStringImpl(context: Context, o: Object, convert: Boolean):
+    String {
   let result: Object = o;
+  if (convert == True) {
+    if (Is<JSReceiver>(result)) {
+      result = NonPrimitiveToPrimitive_Default(context, result);
+    }
+  }
   while (true) {
     typeswitch (result) {
       case (num: Number): {
