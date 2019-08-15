@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a0e316_e4dfd8cd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-15T21:00:28Z",
+      "side": 1,
+      "message": "How about just updating OptimizedStoreField to decide on WriteBarrierKind::kPointerWriteBarrier or WriteBarrierKind::kFullWriteBarrier based on the MachineRepresentation passed to it rather than having to add a new function?",
+      "revId": "08ae249595d563dd6659ccd25caf5b5d2180c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
