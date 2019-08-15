@@ -4956,7 +4956,69 @@ bool Genesis::InstallNatives() {
       initial_map->AppendDescriptor(isolate(), &d);
     }
 
+    // indices accessor.
+    {
+      Descriptor d = Descriptor::AccessorConstant(
+          factory()->indices_string(),
+          factory()->regexp_result_indices_accessor(), NONE);
+      initial_map->AppendDescriptor(isolate(), &d);
+    }
+
     native_context()->set_regexp_result_map(*initial_map);
+  }
+
+  // Create a constructor for JSRegExpResultIndices (a variant of Array that
+  // predefines the groups property).
+  {
+    // JSRegExpResultIndices initial map.
+
+    // Find global.Array.prototype to inherit from.
+    Handle<JSFunction> array_constructor(native_context()->array_function(),
+                                         isolate());
+    Handle<JSObject> array_prototype(
+        JSObject::cast(array_constructor->instance_prototype()), isolate());
+
+    // Add initial map.
+    Handle<Map> initial_map =
+        factory()->NewMap(JS_ARRAY_TYPE, JSRegExpResultIndices::kSize,
+                          TERMINAL_FAST_ELEMENTS_KIND,
+                          JSRegExpResultIndices::kInObjectPropertyCount);
+    initial_map->SetConstructor(*array_constructor);
+
+    // Set prototype on map.
+    initial_map->set_has_non_instance_prototype(false);
+    Map::SetPrototype(isolate(), initial_map, array_prototype);
+
+    // Update map with length accessor from Array and add "index", "input" and
+    // "groups".
+    Map::EnsureDescriptorSlack(
+        isolate(), initial_map,
+        JSRegExpResultIndices::kInObjectPropertyCount + 1);
+
+    // length descriptor.
+    {
+      JSFunction array_function = native_context()->array_function();
+      Handle<DescriptorArray> array_descriptors(
+          array_function.initial_map().instance_descriptors(), isolate());
+      Handle<String> length = factory()->length_string();
+      int old = array_descriptors->SearchWithCache(
+          isolate(), *length, array_function.initial_map());
+      DCHECK_NE(old, DescriptorArray::kNotFound);
+      Descriptor d = Descriptor::AccessorConstant(
+          length, handle(array_descriptors->GetStrongValue(old), isolate()),
+          array_descriptors->GetDetails(old).attributes());
+      initial_map->AppendDescriptor(isolate(), &d);
+    }
+
+    // groups descriptor.
+    {
+      Descriptor d = Descriptor::DataField(
+          isolate(), factory()->groups_string(),
+          JSRegExpResultIndices::kGroupsIndex, NONE, Representation::Tagged());
+      initial_map->AppendDescriptor(isolate(), &d);
+    }
+
+    native_context()->set_regexp_result_indices_map(*initial_map);
   }
 
   // Add @@iterator method to the arguments object maps.
