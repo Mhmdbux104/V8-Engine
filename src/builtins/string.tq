@@ -179,4 +179,14 @@ namespace string {
     obj.value = s;
     return obj;
   }
+
+  transitioning builtin StringAddConvertLeft(implicit context: Context)(
+      left: Object, right: String): String {
+    return ToStringImpl(context, left, True) + right;
+  }
+
+  transitioning builtin StringAddConvertRight(implicit context: Context)(
+      left: String, right: Object): String {
+    return left + ToStringImpl(context, right, True);
+  }
 }
