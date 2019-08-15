@@ -5,6 +5,7 @@
 #include "src/compiler/branch-elimination.h"
 
 #include "src/compiler/js-graph.h"
+#include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/simplified-operator.h"
 
@@ -13,16 +14,16 @@ namespace internal {
 namespace compiler {
 
 BranchElimination::BranchElimination(Editor* editor, JSGraph* js_graph,
-                                     Zone* zone)
+                                     Zone* zone, bool early_phase)
     : AdvancedReducer(editor),
       jsgraph_(js_graph),
       node_conditions_(js_graph->graph()->NodeCount(), zone),
       reduced_(js_graph->graph()->NodeCount(), zone),
       zone_(zone),
-      dead_(js_graph->Dead()) {}
+      dead_(js_graph->Dead()),
+      is_early_phase_(early_phase) {}
 
 BranchElimination::~BranchElimination() = default;
-
 
 Reduction BranchElimination::Reduce(Node* node) {
   switch (node->opcode()) {
@@ -52,6 +53,69 @@ Reduction BranchElimination::Reduce(Node* node) {
   return NoChange();
 }
 
+void BranchElimination::SimplifyBranchCondition(Node* second_branch) {
+  // As shown in the below graph, for a diamond pattern followed by a branch, if
+  // two branches (first_branch and second_branch) are for the same comparison,
+  // create a new phi with constant inputs and let the second branch use the phi
+  // as its branch condition. From this transformation, more branch folding
+  // opportunities would be exposed to later passes through branch cloning in
+  // effect-control-linearizer.
+  //
+  // condition                             condition
+  //    |   \                                   |
+  //    |  first_branch                        first_branch
+  //    |   /          \                       /          \
+  //    |  /            \                     /            \
+  //    |first_true  first_false           first_true  first_false
+  //    |  \           /                      \           /
+  //    |   \         /                        \         /
+  //    |  first_merge           ==>          first_merge
+  //    |       |                                   |
+  //   second_branch                    1    0      |
+  //    /          \                     \  /       |
+  //   /            \                     phi       |
+  // second_true  second_false              \       |
+  //                                      second_branch
+  //                                      /          \
+  //                                     /            \
+  //                                   second_true  second_false
+  //
+  DCHECK_EQ(IrOpcode::kBranch, second_branch->opcode());
+  Node* first_merge = NodeProperties::GetControlInput(second_branch);
+
+  // Try to find the first diamond.
+  DiamondMatcher first_diamond(first_merge);
+  if (!first_diamond.Matched()) return;
+
+  // Check if two branches are the same.
+  if (first_diamond.Branch()->InputAt(0) != second_branch->InputAt(0)) return;
+
+  unsigned TrueIndex = 0;
+  unsigned FalseIndex = 1;
+  unsigned ControlIndex = 2;
+  if (first_diamond.Merge()->InputAt(0) != first_diamond.IfTrue()) {
+    TrueIndex = 1;
+    FalseIndex = 0;
+  }
+  Graph* graph = jsgraph()->graph();
+
+  // Create a phi node for the branch condition.
+  Node* inputs[3];
+  if (is_early_phase_) {
+    inputs[TrueIndex] = jsgraph()->TrueConstant();
+    inputs[FalseIndex] = jsgraph()->FalseConstant();
+  } else {
+    inputs[TrueIndex] = graph->NewNode(jsgraph()->common()->Int32Constant(1));
+    inputs[FalseIndex] = graph->NewNode(jsgraph()->common()->Int32Constant(0));
+  }
+  inputs[ControlIndex] = first_diamond.Merge();
+
+  Node* new_phi =
+      graph->NewNode(common()->Phi(MachineRepresentation::kBit, 2), 3, inputs);
+
+  // Replace the branch condition with the new phi.
+  NodeProperties::ReplaceValueInput(second_branch, new_phi, 0);
+}
 
 Reduction BranchElimination::ReduceBranch(Node* node) {
   Node* condition = node->InputAt(0);
@@ -87,6 +151,8 @@ Reduction BranchElimination::ReduceBranch(Node* node) {
     }
     return Replace(dead());
   }
+
+  SimplifyBranchCondition(node);
   return TakeConditionsFromFirstControl(node);
 }
 
@@ -151,14 +217,12 @@ Reduction BranchElimination::ReduceIf(Node* node, bool is_true_branch) {
   return UpdateConditions(node, from_branch, condition, branch, is_true_branch);
 }
 
-
 Reduction BranchElimination::ReduceLoop(Node* node) {
   // Here we rely on having only reducible loops:
   // The loop entry edge always dominates the header, so we can just use
   // the information from the loop entry edge.
   return TakeConditionsFromFirstControl(node);
 }
-
 
 Reduction BranchElimination::ReduceMerge(Node* node) {
   // Shortcut for the case when we do not know anything about some
@@ -188,17 +252,14 @@ Reduction BranchElimination::ReduceMerge(Node* node) {
   return UpdateConditions(node, conditions);
 }
 
-
 Reduction BranchElimination::ReduceStart(Node* node) {
   return UpdateConditions(node, {});
 }
-
 
 Reduction BranchElimination::ReduceOtherControl(Node* node) {
   DCHECK_EQ(1, node->op()->ControlInputCount());
   return TakeConditionsFromFirstControl(node);
 }
-
 
 Reduction BranchElimination::TakeConditionsFromFirstControl(Node* node) {
   // We just propagate the information from the control input (ideally,
