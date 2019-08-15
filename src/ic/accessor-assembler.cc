@@ -428,9 +428,6 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
       api_getter(this, Label::kDeferred);
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)), &field);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
-         &constant);
-
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
          &nonexistent);
 
@@ -471,16 +468,6 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   } else {
     DCHECK_EQ(OnNonExistent::kReturnUndefined, on_nonexistent);
     exit_point->Return(UndefinedConstant());
-  }
-
-  BIND(&constant);
-  {
-    Comment("constant_load");
-    TNode<IntPtrT> descriptor =
-        Signed(DecodeWord<LoadHandler::DescriptorBits>(handler_word));
-    Node* value = LoadDescriptorValue(LoadMap(holder), descriptor);
-
-    exit_point->Return(value);
   }
 
   BIND(&normal);
@@ -622,7 +609,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerHasNamedCase(
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)),
          &return_true);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
+  GotoIf(WordEqual(handler_kind,
+                   IntPtrConstant(LoadHandler::kConstantFromPrototype)),
          &return_true);
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
@@ -841,20 +829,41 @@ void AccessorAssembler::HandleLoadICProtoHandler(
 
   BIND(&load_from_cached_holder);
   {
-    // For regular holders, having passed the receiver map check and the
-    // validity cell check implies that |holder| is alive. However, for global
-    // object receivers, |maybe_holder| may be cleared.
-    CSA_ASSERT(this, IsWeakOrCleared(maybe_holder));
-    Node* holder = GetHeapObjectAssumeWeak(maybe_holder, miss);
+    // For regular holders, having passed the receiver map check and
+    // the validity cell check implies that |holder| is
+    // alive. However, for global object receivers, |maybe_holder| may
+    // be cleared. The holder field may also contain cached constant
+    // values which could be a Smi.
+    Label is_smi(this), is_heap_object(this);
+    Branch(TaggedIsSmi(maybe_holder), &is_smi, &is_heap_object);
 
-    var_holder->Bind(holder);
-    Goto(&done);
+    BIND(&is_smi);
+    {
+      var_holder->Bind(maybe_holder);
+      Goto(&done);
+    }
+
+    BIND(&is_heap_object);
+    {
+      CSA_ASSERT(this, IsWeakOrCleared(maybe_holder));
+      Node* holder = GetHeapObjectAssumeWeak(maybe_holder, miss);
+      var_holder->Bind(holder);
+      Goto(&done);
+    }
   }
 
   BIND(&done);
   {
     var_smi_handler->Bind(smi_handler);
-    Goto(if_smi_handler);
+    TNode<WordT> handler_word = SmiUntag(smi_handler);
+    TNode<IntPtrT> handler_kind =
+        Signed(DecodeWord<LoadHandler::KindBits>(handler_word));
+    GotoIfNot(WordEqual(handler_kind,
+                        IntPtrConstant(LoadHandler::kConstantFromPrototype)),
+              if_smi_handler);
+
+    Comment("constant_load");
+    exit_point->Return(var_holder->value());
   }
 }
 
