@@ -2797,6 +2797,12 @@ void CodeStubAssembler::StoreObjectFieldNoWriteBarrier(
                       IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)), value);
 }
 
+void CodeStubAssembler::StoreObjectFieldPointerWriteBarrier(
+    TNode<HeapObject> object, int offset, TNode<HeapObject> value) {
+  OptimizedStoreFieldUnsafePointerWriteBarrier(
+      MachineRepresentation::kTaggedPointer, object, offset, value);
+}
+
 void CodeStubAssembler::StoreMap(Node* object, Node* map) {
   OptimizedStoreMap(UncheckedCast<HeapObject>(object), CAST(map));
 }
