@@ -2127,7 +2127,8 @@ Node* WasmGraphBuilder::BuildCcallConvertFloat(Node* input,
   return tl_d.Phi(int_ty.representation(), nan_val, load);
 }
 
-Node* WasmGraphBuilder::MemoryGrow(Node* input) {
+Node* WasmGraphBuilder::MemoryGrow(Node* input,
+                                   wasm::WasmCodePosition position) {
   needs_stack_check_ = true;
 
   WasmMemoryGrowDescriptor interface_descriptor;
@@ -2142,9 +2143,13 @@ Node* WasmGraphBuilder::MemoryGrow(Node* input) {
   // Just encode the stub index. This will be patched at relocation.
   Node* call_target = mcgraph()->RelocatableIntPtrConstant(
       wasm::WasmCode::kWasmMemoryGrow, RelocInfo::WASM_STUB_CALL);
-  return SetEffect(
+  Node* grow = SetEffect(
       SetControl(graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
                                   call_target, input, Effect(), Control())));
+  if (FLAG_trace_wasm_memory) {
+    TraceMemoryAllocation(input, position);
+  }
+  return grow;
 }
 
 Node* WasmGraphBuilder::Throw(uint32_t exception_index,
@@ -3738,6 +3743,28 @@ Node* WasmGraphBuilder::TraceMemoryOperation(bool is_store,
         mcgraph()->Int32Constant(static_cast<int>(rep)));
 
   Node* call = BuildCallToRuntime(Runtime::kWasmTraceMemory, &info, 1);
+  SetSourcePosition(call, position);
+  return call;
+}
+
+Node* WasmGraphBuilder::TraceMemoryAllocation(Node* size_node,
+                                              wasm::WasmCodePosition position) {
+  int kAlign = 4;  // Ensure that the LSB is 0, such that this looks like a Smi.
+  Node* info = graph()->NewNode(mcgraph()->machine()->StackSlot(
+      sizeof(wasm::MemoryTracingAllocationInfo), kAlign));
+
+  auto store = [&](int offset, MachineRepresentation rep, Node* data) {
+    SetEffect(graph()->NewNode(
+        mcgraph()->machine()->Store(StoreRepresentation(rep, kNoWriteBarrier)),
+        info, mcgraph()->Int32Constant(offset), data, Effect(), Control()));
+  };
+
+  // Store address, is_store, and mem_rep.
+  store(offsetof(wasm::MemoryTracingAllocationInfo, size),
+        MachineRepresentation::kWord32, size_node);
+
+  Node* call =
+      BuildCallToRuntime(Runtime::kWasmTraceMemoryAllocation, &info, 1);
   SetSourcePosition(call, position);
   return call;
 }

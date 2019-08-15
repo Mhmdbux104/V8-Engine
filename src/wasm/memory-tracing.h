@@ -28,10 +28,22 @@ struct MemoryTracingInfo {
       : address(addr), is_store(is_store), mem_rep(static_cast<uint8_t>(rep)) {}
 };
 
+// This struct is create in generated code, hence use low-level types.
+struct MemoryTracingAllocationInfo {
+  int32_t size;
+  explicit MemoryTracingAllocationInfo(int32_t size) : size(size) {}
+};
+
 // Callback for tracing a memory operation for debugging.
 // Triggered by --wasm-trace-memory.
 void TraceMemoryOperation(ExecutionTier, const MemoryTracingInfo* info,
                           int func_index, int position, uint8_t* mem_start);
+
+// Callback for tracing a memory operation for debugging.
+// Triggered by --wasm-trace-memory.
+void TraceMemoryAllocation(ExecutionTier,
+                           const MemoryTracingAllocationInfo* info,
+                           int func_index, int position);
 
 }  // namespace wasm
 }  // namespace internal

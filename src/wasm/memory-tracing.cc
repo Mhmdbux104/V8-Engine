@@ -38,9 +38,17 @@ void TraceMemoryOperation(ExecutionTier tier, const MemoryTracingInfo* info,
       SNPrintF(value, "???");
   }
   const char* eng = ExecutionTierToString(tier);
-  printf("%-11s func:%6d+0x%-6x%s %08x val: %s\n", eng, func_index, position,
-         info->is_store ? " store to" : "load from", info->address,
+  printf("Operation %-11s func:%6d+0x%-6x%s %08x val: %s\n", eng, func_index,
+         position, info->is_store ? " store to" : "load from", info->address,
          value.begin());
+}
+
+void TraceMemoryAllocation(ExecutionTier tier,
+                           const MemoryTracingAllocationInfo* info,
+                           int func_index, int position) {
+  const char* eng = ExecutionTierToString(tier);
+  printf("Allocation %-11s func:%6d+0x%-6x size: %d pages\n", eng, func_index,
+         position, info->size);
 }
 
 }  // namespace wasm
