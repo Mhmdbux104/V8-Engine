@@ -1327,6 +1327,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                    MachineRepresentationOf<T>::value);
   }
 
+  void StoreObjectFieldPointerWriteBarrier(TNode<HeapObject> object, int offset,
+                                           TNode<HeapObject> value);
+
   // Store the Map of an HeapObject.
   void StoreMap(Node* object, Node* map);
   void StoreMapNoWriteBarrier(Node* object, RootIndex map_root_index);
