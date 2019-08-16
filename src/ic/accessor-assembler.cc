@@ -301,6 +301,11 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   TNode<WordT> handler_word = SmiUntag(smi_handler);
   TNode<IntPtrT> handler_kind =
       Signed(DecodeWord<LoadHandler::KindBits>(handler_word));
+
+  CSA_ASSERT(this,
+             WordNotEqual(handler_kind,
+                          IntPtrConstant(LoadHandler::kConstantFromPrototype)));
+
   if (support_elements == kSupportElements) {
     Label if_element(this), if_indexed_string(this), if_property(this);
     GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kElement)),
@@ -426,10 +431,11 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
       module_export(this, Label::kDeferred), proxy(this, Label::kDeferred),
       native_data_property(this, Label::kDeferred),
       api_getter(this, Label::kDeferred);
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)), &field);
+  CSA_ASSERT(this,
+             WordNotEqual(handler_kind,
+                          IntPtrConstant(LoadHandler::kConstantFromPrototype)));
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
-         &constant);
+  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)), &field);
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
          &nonexistent);
@@ -471,16 +477,6 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   } else {
     DCHECK_EQ(OnNonExistent::kReturnUndefined, on_nonexistent);
     exit_point->Return(UndefinedConstant());
-  }
-
-  BIND(&constant);
-  {
-    Comment("constant_load");
-    TNode<IntPtrT> descriptor =
-        Signed(DecodeWord<LoadHandler::DescriptorBits>(handler_word));
-    Node* value = LoadDescriptorValue(LoadMap(holder), descriptor);
-
-    exit_point->Return(value);
   }
 
   BIND(&normal);
@@ -618,11 +614,10 @@ void AccessorAssembler::HandleLoadICSmiHandlerHasNamedCase(
     Label* miss, ExitPoint* exit_point) {
   Label return_true(this), return_false(this), return_lookup(this),
       normal(this), global(this);
-
+  CSA_ASSERT(this,
+             WordNotEqual(handler_kind,
+                          IntPtrConstant(LoadHandler::kConstantFromPrototype)));
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)),
-         &return_true);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
          &return_true);
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
@@ -832,21 +827,44 @@ void AccessorAssembler::HandleLoadICProtoHandler(
       },
       miss, ic_mode);
 
-  TNode<MaybeObject> maybe_holder = LoadHandlerDataField(handler, 1);
+  TNode<MaybeObject> maybe_holder_or_constant =
+      LoadHandlerDataField(handler, 1);
 
-  Label load_from_cached_holder(this), done(this);
+  Label load_constant(this), load_from_cached_holder(this), done(this);
 
-  Branch(IsStrongReferenceTo(maybe_holder, NullConstant()), &done,
+  TNode<WordT> handler_word = SmiUntag(smi_handler);
+  TNode<IntPtrT> handler_kind =
+      Signed(DecodeWord<LoadHandler::KindBits>(handler_word));
+  GotoIf(WordEqual(handler_kind,
+                   IntPtrConstant(LoadHandler::kConstantFromPrototype)),
+         &load_constant);
+  Branch(IsStrongReferenceTo(maybe_holder_or_constant, NullConstant()), &done,
          &load_from_cached_holder);
+
+  BIND(&load_constant);
+  {
+    Label is_smi(this), is_heap_object(this);
+    Branch(TaggedIsSmi(maybe_holder_or_constant), &is_smi, &is_heap_object);
+
+    BIND(&is_smi);
+    exit_point->Return(maybe_holder_or_constant);
+
+    BIND(&is_heap_object);
+    {
+      CSA_ASSERT(this, IsWeakOrCleared(maybe_holder_or_constant));
+      Node* constant = GetHeapObjectAssumeWeak(maybe_holder_or_constant, miss);
+      exit_point->Return(constant);
+    }
+  }
 
   BIND(&load_from_cached_holder);
   {
-    // For regular holders, having passed the receiver map check and the
-    // validity cell check implies that |holder| is alive. However, for global
-    // object receivers, |maybe_holder| may be cleared.
-    CSA_ASSERT(this, IsWeakOrCleared(maybe_holder));
-    Node* holder = GetHeapObjectAssumeWeak(maybe_holder, miss);
-
+    // For regular holders, having passed the receiver map check and
+    // the validity cell check implies that |holder| is
+    // alive. However, for global object receivers, |maybe_holder| may
+    // be cleared.
+    CSA_ASSERT(this, IsWeakOrCleared(maybe_holder_or_constant));
+    Node* holder = GetHeapObjectAssumeWeak(maybe_holder_or_constant, miss);
     var_holder->Bind(holder);
     Goto(&done);
   }
