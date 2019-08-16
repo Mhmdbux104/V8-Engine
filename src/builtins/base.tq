@@ -70,6 +70,16 @@ type NameDictionary extends FixedArray;
 type RawPtr generates 'TNode<RawPtrT>' constexpr 'void*';
 type Code extends HeapObject generates 'TNode<Code>';
 type BuiltinPtr extends Smi generates 'TNode<BuiltinPtr>';
+
+@instanceTypeName(AWAIT_CONTEXT)
+@instanceTypeName(BLOCK_CONTEXT)
+@instanceTypeName(CATCH_CONTEXT)
+@instanceTypeName(DEBUG_EVALUATE_CONTEXT)
+@instanceTypeName(EVAL_CONTEXT)
+@instanceTypeName(FUNCTION_CONTEXT)
+@instanceTypeName(MODULE_CONTEXT)
+@instanceTypeName(SCRIPT_CONTEXT)
+@instanceTypeName(WITH_CONTEXT)
 extern class Context extends HeapObject {
   length: Smi;
   scope_info: ScopeInfo;
@@ -80,7 +90,13 @@ extern class Context extends HeapObject {
 type NativeContext extends Context;
 
 @generateCppClass
-extern class Oddball extends HeapObject {
+@abstract
+extern class Primitive extends HeapObject {
+}
+
+@generateCppClass
+@instanceTypeValue(0x43)
+extern class Oddball extends Primitive {
   to_number_raw: float64;
   to_string: String;
   to_number: Number;
@@ -88,13 +104,13 @@ extern class Oddball extends HeapObject {
   kind: Smi;
 }
 
-extern class HeapNumber extends HeapObject { value: float64; }
+extern class HeapNumber extends Primitive { value: float64; }
 type Number = Smi | HeapNumber;
 type Numeric = Number | BigInt;
 
 @abstract
 @generateCppClass
-extern class Name extends HeapObject {
+extern class Name extends Primitive {
   hash_field: uint32;
 }
 
@@ -106,6 +122,7 @@ extern class Symbol extends Name {
 
 @abstract
 @generateCppClass
+@instanceTypeFlags(6)
 extern class String extends Name {
   length: int32;
 }
@@ -153,7 +170,7 @@ extern class ThinString extends String {
 }
 
 // The HeapNumber value NaN
-type NaN extends HeapNumber;
+@hasSameInstanceTypeAsParent type NaN extends HeapNumber;
 
 @abstract
 @generatePrint
@@ -305,6 +322,7 @@ type Constructor extends JSReceiver;
 @abstract
 @dirtyInstantiatedAbstractClass
 @generateCppClass
+@instanceTypeValue(0x421)
 extern class JSObject extends JSReceiver {
   // [elements]: The elements (properties with names that are integers).
   //
@@ -363,6 +381,7 @@ macro AllocateFastOrSlowJSObjectFromMap(implicit context: Context)(map: Map):
       map, properties, kEmptyFixedArray, kNone, kWithSlackTracking);
 }
 
+@highestInstanceType
 extern class JSFunction extends JSObject {
   shared_function_info: SharedFunctionInfo;
   context: Context;
@@ -635,13 +654,13 @@ extern class JSBoundFunction extends JSObject {
 // actual C++ classes, but have Is... methods that check additional constraints.
 
 // A Foreign object whose raw pointer is not allowed to be null.
-type NonNullForeign extends Foreign;
+@hasSameInstanceTypeAsParent type NonNullForeign extends Foreign;
 
 // A function built with InstantiateFunction for the public API.
-type CallableApiObject extends HeapObject;
+@hasSameInstanceTypeAsParent type CallableApiObject extends HeapObject;
 
 // A JSProxy with the callable bit set.
-type CallableJSProxy extends JSProxy;
+@hasSameInstanceTypeAsParent type CallableJSProxy extends JSProxy;
 
 type Callable =
     JSFunction | JSBoundFunction | CallableJSProxy | CallableApiObject;
@@ -832,7 +851,10 @@ const UTF16:
 const UTF32:
     constexpr UnicodeEncoding generates 'UnicodeEncoding::UTF32';
 
-extern class Foreign extends HeapObject { foreign_address: RawPtr; }
+@instanceTypeValue(0x47)
+extern class Foreign extends HeapObject {
+  foreign_address: RawPtr;
+}
 
 extern class InterceptorInfo extends Struct {
   getter: NonNullForeign | Zero | Undefined;
@@ -1161,11 +1183,11 @@ const kExternalPointerForOnHeapArray: constexpr RawPtr
 const kNameDictionaryInitialCapacity:
     constexpr int32 generates 'NameDictionary::kInitialCapacity';
 
-type TheHole extends Oddball;
-type Null extends Oddball;
-type Undefined extends Oddball;
-type True extends Oddball;
-type False extends Oddball;
+@hasSameInstanceTypeAsParent type TheHole extends Oddball;
+@hasSameInstanceTypeAsParent type Null extends Oddball;
+@hasSameInstanceTypeAsParent type Undefined extends Oddball;
+@hasSameInstanceTypeAsParent type True extends Oddball;
+@hasSameInstanceTypeAsParent type False extends Oddball;
 type EmptyString extends String;
 type Boolean = True | False;
 

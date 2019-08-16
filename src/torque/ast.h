@@ -794,16 +794,17 @@ struct TypeDeclaration : Declaration {
 
 struct AbstractTypeDeclaration : TypeDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(AbstractTypeDeclaration)
-  AbstractTypeDeclaration(SourcePosition pos, Identifier* name, bool transient,
+  AbstractTypeDeclaration(SourcePosition pos, Identifier* name,
                           base::Optional<Identifier*> extends,
-                          base::Optional<std::string> generates)
+                          base::Optional<std::string> generates,
+                          AbstractTypeFlags flags)
       : TypeDeclaration(kKind, pos, name),
         is_constexpr(IsConstexprName(name->value)),
-        transient(transient),
+        flags(flags),
         extends(extends),
         generates(std::move(generates)) {}
   bool is_constexpr;
-  bool transient;
+  AbstractTypeFlags flags;
   base::Optional<Identifier*> extends;
   base::Optional<std::string> generates;
 };
@@ -1069,24 +1070,40 @@ struct StructDeclaration : TypeDeclaration {
   bool IsGeneric() const { return !generic_parameters.empty(); }
 };
 
+enum class InstanceTypeConstraintKind {
+  kValue,
+  kFlags,
+};
+
+struct InstanceTypeConstraint {
+  InstanceTypeConstraintKind kind;
+  int value;
+};
+
 struct ClassDeclaration : TypeDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ClassDeclaration)
-  ClassDeclaration(SourcePosition pos, Identifier* name, ClassFlags flags,
-                   base::Optional<TypeExpression*> super,
-                   base::Optional<std::string> generates,
-                   std::vector<Declaration*> methods,
-                   std::vector<ClassFieldExpression> fields)
+  ClassDeclaration(
+      SourcePosition pos, Identifier* name, ClassFlags flags,
+      base::Optional<TypeExpression*> super,
+      base::Optional<std::string> generates, std::vector<Declaration*> methods,
+      std::vector<ClassFieldExpression> fields,
+      std::vector<InstanceTypeConstraint> instance_type_constraints,
+      std::vector<std::string> instance_type_names)
       : TypeDeclaration(kKind, pos, name),
         flags(flags),
         super(super),
         generates(std::move(generates)),
         methods(std::move(methods)),
-        fields(std::move(fields)) {}
+        fields(std::move(fields)),
+        instance_type_constraints(std::move(instance_type_constraints)),
+        instance_type_names(std::move(instance_type_names)) {}
   ClassFlags flags;
   base::Optional<TypeExpression*> super;
   base::Optional<std::string> generates;
   std::vector<Declaration*> methods;
   std::vector<ClassFieldExpression> fields;
+  std::vector<InstanceTypeConstraint> instance_type_constraints;
+  std::vector<std::string> instance_type_names;
 };
 
 struct CppIncludeDeclaration : Declaration {

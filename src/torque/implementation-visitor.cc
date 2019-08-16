@@ -2842,6 +2842,259 @@ class MacroFieldOffsetsGenerator : public FieldOffsetsGenerator {
  private:
   std::ostream& out_;
 };
+
+struct InstanceTypeTree {
+  explicit InstanceTypeTree(const Type* type, const std::string& name)
+      : type(type),
+        name(name),
+        parent(nullptr),
+        start(INT_MAX),
+        end(INT_MIN),
+        value(-1),
+        num_values(0),
+        num_own_values(0),
+        highest(false) {}
+  const Type* type;
+  const std::string& name;
+  InstanceTypeTree* parent;
+  std::vector<std::unique_ptr<InstanceTypeTree>> children;
+  int start;  // Start of range for this and subclasses, or INT_MAX.
+  int end;    // End of range for this and subclasses, or INT_MIN.
+  int value;  // Assigned value for this class itself, or -1 when unassigned.
+  int num_values;      // Number of values assigned for this and subclasses.
+  int num_own_values;  // How many values this needs (not including subclasses).
+  bool highest;  // Whether this class must be the top end of the type enum.
+};
+
+// Assembles all class types into a tree, but doesn't yet attempt to assign
+// instance types for them.
+std::unique_ptr<InstanceTypeTree> BuildInstanceTypeTree() {
+  std::unordered_map<std::string, InstanceTypeTree*> map_by_name;
+  std::vector<std::unique_ptr<InstanceTypeTree>> unparented_types;
+  for (auto& p : GlobalContext::AllDeclarables()) {
+    if (const TypeAlias* alias = TypeAlias::DynamicCast(p.get())) {
+      const Type* type = alias->type();
+      const ClassType* class_type = ClassType::DynamicCast(type);
+      const AbstractType* abstract_type = AbstractType::DynamicCast(type);
+      if (class_type == nullptr && abstract_type == nullptr) {
+        continue;
+      }
+      if (abstract_type != nullptr &&
+          !abstract_type->ClassSupertype().has_value()) {
+        // Abstract types that don't descend from classes are uninteresting.
+        continue;
+      }
+      const std::string& name =
+          class_type ? class_type->name() : abstract_type->name();
+      auto& map_slot = map_by_name[name];
+      if (map_slot != nullptr) {
+        continue;  // We already encountered this type.
+      }
+      std::unique_ptr<InstanceTypeTree> type_tree =
+          std::make_unique<InstanceTypeTree>(type, name);
+      map_slot = type_tree.get();
+      unparented_types.push_back(std::move(type_tree));
+    }
+  }
+  std::unique_ptr<InstanceTypeTree> root;
+  for (auto& type_tree : unparented_types) {
+    const Type* parent = type_tree->type->parent();
+    const ClassType* parent_class = ClassType::DynamicCast(parent);
+    if (parent_class == nullptr && type_tree->type->IsClassType()) {
+      if (root != nullptr)
+        Error("Expected only one root class type. Found: ", root->name, " and ",
+              type_tree->name);
+      root = std::move(type_tree);
+    } else {
+      const std::string& parent_name =
+          parent_class ? parent_class->name()
+                       : AbstractType::DynamicCast(parent)->name();
+      map_by_name[parent_name]->children.push_back(std::move(type_tree));
+    }
+  }
+  return root;
+}
+
+// Propagates constraints about instance types from children to their parents.
+void PropagateInstanceTypeConstraints(InstanceTypeTree* root) {
+  for (auto& child : root->children) {
+    PropagateInstanceTypeConstraints(child.get());
+    if (child->highest) root->highest = true;
+    if (child->start < root->start) root->start = child->start;
+    if (child->end > root->end) root->end = child->end;
+    root->num_values += child->num_values;
+  }
+  const ClassType* class_type = ClassType::DynamicCast(root->type);
+  if (class_type == nullptr) {
+    // Currently most of the interesting annotations are only available on
+    // classes.
+    if (root->children.empty() &&
+        !AbstractType::DynamicCast(root->type)->HasSameInstanceTypeAsParent()) {
+      root->num_values += 1;
+      root->num_own_values = 1;
+    }
+    return;
+  }
+  if (!class_type->GetInstanceTypeNames().empty()) {
+    root->num_own_values =
+        static_cast<int>(class_type->GetInstanceTypeNames().size());
+  } else if ((class_type->IsInstantiatedAbstractClass() ||
+              !class_type->IsAbstract()) &&
+             !class_type->HasSameInstanceTypeAsParent()) {
+    root->num_own_values = 1;
+  }
+  root->num_values += root->num_own_values;
+  if (class_type->IsHighestInstanceType()) {
+    root->highest = true;
+  }
+  for (const InstanceTypeConstraint& constraint :
+       class_type->GetInstanceTypeConstraints()) {
+    switch (constraint.kind) {
+      case InstanceTypeConstraintKind::kFlags:
+        // Children won't get any types assigned; must be done manually in C++.
+        root->children.clear();
+        root->num_values = 1 << constraint.value;
+        root->num_own_values = root->num_values;
+        root->start = 0;
+        root->end = root->num_values - 1;
+        break;
+      case InstanceTypeConstraintKind::kValue:
+        if (root->num_own_values != 1) {
+          Error("Instance type value requested for abstract class ",
+                root->name);
+        }
+        root->value = constraint.value;
+        if (constraint.value < root->start) root->start = constraint.value;
+        if (constraint.value > root->end) root->end = constraint.value;
+        break;
+    }
+  }
+}
+
+// Assigns concrete values for every instance type range, and sorts the children
+// at each layer of the tree into increasing order. Returns the first unassigned
+// value after those that have been used.
+int SolveInstanceTypeConstraints(InstanceTypeTree* root, int start_value) {
+  if (root->start < start_value) {
+    Error("Failed to assign instance type ", root->start, " to ", root->name);
+  }
+
+  // First, select the instance types for this instance if it needs any.
+  if (root->num_own_values > 0) {
+    if (root->value != -1) {
+      if (root->value != root->start) {
+        Error("Instance type ", root->value, " for class ", root->name,
+              "is expected to be the first in the range for its subclasses, "
+              "but lower value ",
+              root->start, " is present");
+      }
+    } else {
+      root->value = start_value;
+    }
+    // Children will start at the following value.
+    start_value = root->value + root->num_own_values;
+  }
+
+  // Second, separate the children into three groups: those with specific value
+  // requirements, those without, and the one child that must go last (to allow
+  // one-sided instance type checks).
+  std::multimap<int, std::unique_ptr<InstanceTypeTree>>
+      constrained_children_by_start;
+  std::unique_ptr<InstanceTypeTree> highest_child;
+  std::multimap<int, std::unique_ptr<InstanceTypeTree>, std::greater<int>>
+      unconstrained_children_by_size;
+  for (auto& child : root->children) {
+    if (child->highest) {
+      if (highest_child) {
+        Error("Two classes requested to be the highest instance type: ",
+              highest_child->name, " and ", child->name,
+              " within range for parent class ",
+              child->type->parent()->ToString());
+      }
+      highest_child = std::move(child);
+    } else if (child->start > child->end) {
+      unconstrained_children_by_size.insert(
+          {child->num_values, std::move(child)});
+    } else {
+      constrained_children_by_start.insert({child->start, std::move(child)});
+    }
+  }
+  root->children.clear();
+
+  // Third, iterate and place the children in ascending order.
+  for (auto& constrained_child_pair : constrained_children_by_start) {
+    std::unique_ptr<InstanceTypeTree> constrained_child =
+        std::move(constrained_child_pair.second);
+    // Try to find any unconstrained children that fit before the constrained
+    // one. This simple greedy algorithm just puts the biggest unconstrained
+    // children in first, which might not fill the space as efficiently as
+    // possible but is good enough for our needs.
+    for (auto it = unconstrained_children_by_size.begin();
+         it != unconstrained_children_by_size.end();) {
+      if (it->first + start_value <= constrained_child->start) {
+        start_value =
+            SolveInstanceTypeConstraints(it->second.get(), start_value);
+        root->children.push_back(std::move(it->second));
+        it = unconstrained_children_by_size.erase(it);
+      } else {
+        ++it;
+      }
+    }
+    start_value =
+        SolveInstanceTypeConstraints(constrained_child.get(), start_value);
+    root->children.push_back(std::move(constrained_child));
+  }
+  for (auto& child_pair : unconstrained_children_by_size) {
+    std::unique_ptr<InstanceTypeTree> child = std::move(child_pair.second);
+    start_value = SolveInstanceTypeConstraints(child.get(), start_value);
+    root->children.push_back(std::move(child));
+  }
+  if (highest_child != nullptr) {
+    start_value =
+        SolveInstanceTypeConstraints(highest_child.get(), start_value);
+    root->children.push_back(std::move(highest_child));
+  }
+
+  // Finally, set the range for this class to include all placed subclasses.
+  root->end = start_value - 1;
+  root->start = root->value == -1
+                    ? (root->children.empty() ? start_value
+                                              : root->children.front()->start)
+                    : root->value;
+  root->num_values = root->end - root->start + 1;
+  std::cout << "Assigned " << root->start << " to " << root->end << " for "
+            << root->name << "\n";
+  return start_value;
+}
+
+std::unique_ptr<InstanceTypeTree> AssignInstanceTypes() {
+  std::unique_ptr<InstanceTypeTree> root = BuildInstanceTypeTree();
+  PropagateInstanceTypeConstraints(root.get());
+  SolveInstanceTypeConstraints(root.get(), 0);
+  return root;
+}
+
+void PrintInstanceTypes(InstanceTypeTree* root, std::ostream& out) {
+  std::string type_name = CapifyStringWithUnderscores(root->name) + "_TYPE";
+  if (root->num_values > 1) {
+    out << "  V(FIRST_" << type_name << ", " << root->start << ") \\\n";
+  }
+  const ClassType* class_type = ClassType::DynamicCast(root->type);
+  if (class_type && !class_type->GetInstanceTypeNames().empty()) {
+    for (size_t i = 0; i < class_type->GetInstanceTypeNames().size(); ++i) {
+      out << "  V(" << class_type->GetInstanceTypeNames()[i] << "_TYPE, "
+          << root->value + i << ") \\\n";
+    }
+  } else if (root->num_own_values == 1) {
+    out << "  V(" << type_name << ", " << root->value << ") \\\n";
+  }
+  for (auto& child : root->children) {
+    PrintInstanceTypes(child.get(), out);
+  }
+  if (root->num_values > 1) {
+    out << "  V(LAST_" << type_name << ", " << root->end << ") \\\n";
+  }
+}
 }  // namespace
 
 void ImplementationVisitor::GenerateInstanceTypes(
@@ -2852,13 +3105,8 @@ void ImplementationVisitor::GenerateInstanceTypes(
     IncludeGuardScope(header, file_name);
 
     header << "#define TORQUE_DEFINED_INSTANCE_TYPES(V) \\\n";
-    for (const TypeAlias* alias : GlobalContext::GetClasses()) {
-      const ClassType* type = ClassType::DynamicCast(alias->type());
-      if (type->IsExtern()) continue;
-      std::string type_name =
-          CapifyStringWithUnderscores(type->name()) + "_TYPE";
-      header << "  V(" << type_name << ") \\\n";
-    }
+    std::unique_ptr<InstanceTypeTree> instance_types = AssignInstanceTypes();
+    PrintInstanceTypes(instance_types.get(), header);
     header << "\n\n";
 
     header << "#define TORQUE_STRUCT_LIST_GENERATOR(V, _) \\\n";
