@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "bed866b0_2e16af7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-16T09:30:10Z",
+      "side": 1,
+      "message": "track? tagged?",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a57ffc_433cdcbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-16T09:30:10Z",
+      "side": 1,
+      "message": "representations",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acec3357_ecf772e1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -19,6 +65,63 @@
         "endLine": 18,
         "endChar": 66
       },
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb3013b_88d19883",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-16T09:30:10Z",
+      "side": 1,
+      "message": "Please use has_value for clarity.",
+      "range": {
+        "startLine": 619,
+        "startChar": 8,
+        "endLine": 619,
+        "endChar": 15
+      },
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648bcd1d_33f3edae",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-16T09:30:10Z",
+      "side": 1,
+      "message": "Maybe this should be done by the IndexRange constructor?",
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c86a45_f7db3169",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-16T09:30:10Z",
+      "side": 1,
+      "message": "Aren\u0027t those UNREACHABLE now?",
       "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
