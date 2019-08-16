@@ -121,9 +121,11 @@ class Module : public HeapObject {
   static void Reset(Isolate* isolate, Handle<Module> module);
   static void ResetGraph(Isolate* isolate, Handle<Module> module);
 
-  // To set status to kErrored, RecordError should be used.
+  // To set status to kErrored, RecordError or RecordErrorUsingPendingException
+  // should be used.
   void SetStatus(Status status);
-  void RecordError(Isolate* isolate);
+  void RecordErrorUsingPendingException(Isolate* isolate);
+  void RecordError(Isolate* isolate, Handle<Object> error);
 
 #ifdef DEBUG
   // For --trace-module-status.
