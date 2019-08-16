@@ -70,7 +70,7 @@ const AbstractType* TypeVisitor::ComputeType(AbstractTypeDeclaration* decl) {
     generates = parent_type->GetGeneratedTNodeTypeName();
   }
 
-  if (decl->is_constexpr && decl->transient) {
+  if (decl->is_constexpr && (decl->flags & AbstractTypeFlag::kTransient)) {
     ReportError("cannot declare a transient type that is also constexpr");
   }
 
@@ -83,9 +83,9 @@ const AbstractType* TypeVisitor::ComputeType(AbstractTypeDeclaration* decl) {
     DCHECK_NOT_NULL(non_constexpr_version);
   }
 
-  return TypeOracle::GetAbstractType(parent_type, decl->name->value,
-                                     decl->transient, generates,
-                                     non_constexpr_version);
+  return TypeOracle::GetAbstractType(
+      parent_type, decl->name->value, generates, non_constexpr_version,
+      decl->flags, decl->instance_type_constraints, decl->instance_type_names);
 }
 
 void DeclareMethods(AggregateType* container_type,

@@ -77,9 +77,18 @@ enum class ClassFlag {
   kInstantiatedAbstractClass = 1 << 5,
   kHasSameInstanceTypeAsParent = 1 << 6,
   kGenerateCppClassDefinitions = 1 << 7,
-  kHasIndexedField = 1 << 8
+  kHasIndexedField = 1 << 8,
+  kHighestInstanceType = 1 << 9,
 };
 using ClassFlags = base::Flags<ClassFlag>;
+
+enum class AbstractTypeFlag {
+  kNone = 0,
+  kTransient = 1 << 1,
+  kHasSameInstanceTypeAsParent = 1 << 2,
+  kInstantiatedAbstractClass = 1 << 3,
+};
+using AbstractTypeFlags = base::Flags<AbstractTypeFlag>;
 
 }  // namespace torque
 }  // namespace internal

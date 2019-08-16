@@ -7,10 +7,11 @@
 // TODO(nicohartmann): Discuss whether types used by multiple builtins should be
 // in global namespace
 @noVerifier
-extern class BigIntBase extends HeapObject generates 'TNode<BigInt>' {
+@instanceTypeName(BIGINT)
+extern class BigIntBase extends Primitive generates 'TNode<BigInt>' {
 }
 
-type BigInt extends BigIntBase;
+@hasSameInstanceTypeAsParent type BigInt extends BigIntBase;
 
 @noVerifier
 @hasSameInstanceTypeAsParent

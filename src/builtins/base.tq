@@ -65,11 +65,29 @@ type bool generates 'TNode<BoolT>' constexpr 'bool';
 type bint generates 'TNode<BInt>' constexpr 'BInt';
 type string constexpr 'const char*';
 
-type NameDictionary extends FixedArray;
+@dirtyInstantiatedAbstractClass type HashTable extends FixedArray;
+type OrderedHashMap extends HashTable;
+type OrderedHashSet extends HashTable;
+type OrderedNameDictionary extends HashTable;
+type NameDictionary extends HashTable;
+type GlobalDictionary extends HashTable;
+type SimpleNumberDictionary extends HashTable;
+type StringTable extends HashTable;
+type EphemeronHashTable extends HashTable;
 
 type RawPtr generates 'TNode<RawPtrT>' constexpr 'void*';
 type Code extends HeapObject generates 'TNode<Code>';
 type BuiltinPtr extends Smi generates 'TNode<BuiltinPtr>';
+
+@instanceTypeName(AWAIT_CONTEXT)
+@instanceTypeName(BLOCK_CONTEXT)
+@instanceTypeName(CATCH_CONTEXT)
+@instanceTypeName(DEBUG_EVALUATE_CONTEXT)
+@instanceTypeName(EVAL_CONTEXT)
+@instanceTypeName(FUNCTION_CONTEXT)
+@instanceTypeName(MODULE_CONTEXT)
+@instanceTypeName(SCRIPT_CONTEXT)
+@instanceTypeName(WITH_CONTEXT)
 extern class Context extends HeapObject {
   length: Smi;
   scope_info: ScopeInfo;
@@ -80,7 +98,13 @@ extern class Context extends HeapObject {
 type NativeContext extends Context;
 
 @generateCppClass
-extern class Oddball extends HeapObject {
+@abstract
+extern class Primitive extends HeapObject {
+}
+
+@generateCppClass
+@instanceTypeValue(0x43)
+extern class Oddball extends Primitive {
   to_number_raw: float64;
   to_string: String;
   to_number: Number;
@@ -88,13 +112,14 @@ extern class Oddball extends HeapObject {
   kind: Smi;
 }
 
-extern class HeapNumber extends HeapObject { value: float64; }
+extern class HeapNumber extends Primitive { value: float64; }
+type MutableHeapNumber extends HeapObject;  // Not a Primitive.
 type Number = Smi | HeapNumber;
 type Numeric = Number | BigInt;
 
 @abstract
 @generateCppClass
-extern class Name extends HeapObject {
+extern class Name extends Primitive {
   hash_field: uint32;
 }
 
@@ -106,6 +131,7 @@ extern class Symbol extends Name {
 
 @abstract
 @generateCppClass
+@instanceTypeFlags(6)
 extern class String extends Name {
   length: int32;
 }
@@ -153,7 +179,7 @@ extern class ThinString extends String {
 }
 
 // The HeapNumber value NaN
-type NaN extends HeapNumber;
+@hasSameInstanceTypeAsParent type NaN extends HeapNumber;
 
 @abstract
 @generatePrint
@@ -200,6 +226,11 @@ extern class WeakFixedArray extends HeapObject { length: Smi; }
 
 extern class ByteArray extends FixedArrayBase {}
 
+type ObjectBoilerplateDescription extends FixedArray;
+type ClosureFeedbackCellArray extends FixedArray;
+type ScriptContextTableType extends FixedArray;
+
+@hasSameInstanceTypeAsParent
 type LayoutDescriptor extends ByteArray
     generates 'TNode<LayoutDescriptor>';
 type TransitionArray extends WeakFixedArray
@@ -250,6 +281,7 @@ extern class SourcePositionTableWithFrameCache extends Struct {
 // We make this class abstract because it is missing the variable-sized part,
 // which is still impossible to express in Torque.
 @abstract
+@instanceTypeName(DESCRIPTOR_ARRAY)
 extern class DescriptorArray extends HeapObject {
   number_of_all_descriptors: uint16;
   number_of_descriptors: uint16;
@@ -300,11 +332,12 @@ extern class JSReceiver extends HeapObject {
   properties_or_hash: FixedArrayBase | PropertyArray | Smi;
 }
 
-type Constructor extends JSReceiver;
+@hasSameInstanceTypeAsParent type Constructor extends JSReceiver;
 
 @abstract
 @dirtyInstantiatedAbstractClass
 @generateCppClass
+@instanceTypeValue(0x421)
 extern class JSObject extends JSReceiver {
   // [elements]: The elements (properties with names that are integers).
   //
@@ -363,7 +396,8 @@ macro AllocateFastOrSlowJSObjectFromMap(implicit context: Context)(map: Map):
       map, properties, kEmptyFixedArray, kNone, kWithSlackTracking);
 }
 
-extern class JSFunction extends JSObject {
+@highestInstanceType
+extern class JSFunction extends Function {
   shared_function_info: SharedFunctionInfo;
   context: Context;
   feedback_cell: FeedbackCell;
@@ -374,6 +408,7 @@ extern class JSFunction extends JSObject {
 }
 
 @generateCppClass
+@instanceTypeValue(0x400)
 extern class JSProxy extends JSReceiver {
   target: JSReceiver | Null;
   handler: JSReceiver | Null;
@@ -381,6 +416,7 @@ extern class JSProxy extends JSReceiver {
 
 // Just a starting shape for JSObject; properties can move after initialization.
 @noVerifier
+@hasSameInstanceTypeAsParent
 extern class JSProxyRevocableResult extends JSObject {
   proxy: Object;
   revoke: Object;
@@ -398,6 +434,7 @@ macro NewJSProxyRevocableResult(implicit context: Context)(
 }
 
 @generateCppClass
+@instanceTypeValue(0x402)
 extern class JSGlobalProxy extends JSObject {
   // [native_context]: the owner native context of this global proxy object.
   // It is null value if this object is not used by any context.
@@ -405,11 +442,14 @@ extern class JSGlobalProxy extends JSObject {
 }
 
 @generateCppClass
+@instanceTypeValue(0x411)
 extern class JSPrimitiveWrapper extends JSObject {
   value: Object;
 }
 
-extern class JSArgumentsObject extends JSObject {}
+@instanceTypeName(JS_ARGUMENTS)
+extern class JSArgumentsObject extends JSObject {
+}
 
 // Just a starting shape for JSObject; properties can move after initialization.
 @noVerifier
@@ -491,7 +531,7 @@ extern class CallHandlerInfo extends Struct {
   data: Object;
 }
 
-type ObjectHashTable extends FixedArray;
+@hasSameInstanceTypeAsParent type ObjectHashTable extends HashTable;
 
 @abstract
 extern class Module extends HeapObject {
@@ -502,7 +542,7 @@ extern class Module extends HeapObject {
   exception: Object;
 }
 
-type SourceTextModuleInfo extends FixedArray;
+@hasSameInstanceTypeAsParent type SourceTextModuleInfo extends FixedArray;
 
 extern class SourceTextModule extends Module {
   code: SharedFunctionInfo | JSFunction |
@@ -523,6 +563,8 @@ extern class SyntheticModule extends Module {
 }
 
 @abstract
+@instanceTypeName(JS_MODULE_NAMESPACE)
+@instanceTypeValue(0x403)
 extern class JSModuleNamespace extends JSObject {
   module: Module;
 }
@@ -539,10 +581,20 @@ extern class JSWeakCollection extends JSObject {
 extern class JSWeakSet extends JSWeakCollection {}
 extern class JSWeakMap extends JSWeakCollection {}
 
+@abstract
 extern class JSCollectionIterator extends JSObject {
   table: Object;
   index: Object;
 }
+
+@instanceTypeName(JS_MAP_KEY_ITERATOR)
+@instanceTypeName(JS_MAP_KEY_VALUE_ITERATOR)
+@instanceTypeName(JS_MAP_VALUE_ITERATOR)
+type JSMapIterator extends JSCollectionIterator;
+
+@instanceTypeName(JS_SET_KEY_VALUE_ITERATOR)
+@instanceTypeName(JS_SET_VALUE_ITERATOR)
+type JSSetIterator extends JSCollectionIterator;
 
 extern class JSMessageObject extends JSObject {
   // Tagged fields.
@@ -597,7 +649,7 @@ extern class Script extends Struct {
 
 extern class EmbedderDataArray extends HeapObject { length: Smi; }
 
-type ScopeInfo extends HeapObject generates 'TNode<ScopeInfo>';
+type ScopeInfo extends FixedArray generates 'TNode<ScopeInfo>';
 
 extern class PreparseData extends HeapObject {
   // TODO(v8:8983): Add declaration for variable-sized region.
@@ -625,7 +677,12 @@ extern class SharedFunctionInfo extends HeapObject {
   @if(V8_SFI_HAS_UNIQUE_ID) unique_id: int32;
 }
 
-extern class JSBoundFunction extends JSObject {
+@abstract
+@generateCppClass
+extern class Function extends JSObject {
+}
+
+extern class JSBoundFunction extends Function {
   bound_target_function: Callable;
   bound_this: Object;
   bound_arguments: FixedArray;
@@ -635,13 +692,13 @@ extern class JSBoundFunction extends JSObject {
 // actual C++ classes, but have Is... methods that check additional constraints.
 
 // A Foreign object whose raw pointer is not allowed to be null.
-type NonNullForeign extends Foreign;
+@hasSameInstanceTypeAsParent type NonNullForeign extends Foreign;
 
 // A function built with InstantiateFunction for the public API.
-type CallableApiObject extends HeapObject;
+@hasSameInstanceTypeAsParent type CallableApiObject extends HeapObject;
 
 // A JSProxy with the callable bit set.
-type CallableJSProxy extends JSProxy;
+@hasSameInstanceTypeAsParent type CallableJSProxy extends JSProxy;
 
 type Callable =
     JSFunction | JSBoundFunction | CallableJSProxy | CallableApiObject;
@@ -649,8 +706,8 @@ type Callable =
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(
     FixedArrayBase): intptr;
 
-type SloppyArgumentsElements extends FixedArray;
-type NumberDictionary extends HeapObject
+@hasSameInstanceTypeAsParent type SloppyArgumentsElements extends FixedArray;
+type NumberDictionary extends HashTable
     generates 'TNode<NumberDictionary>';
 
 extern class FreeSpace extends HeapObject {
@@ -741,6 +798,7 @@ extern class JSDate extends JSObject {
   cache_stamp: Undefined | Smi | NaN;
 }
 
+@instanceTypeValue(0x401)
 extern class JSGlobalObject extends JSObject {
   native_context: NativeContext;
   global_proxy: JSGlobalProxy;
@@ -800,7 +858,7 @@ extern class ObjectTemplateInfo extends TemplateInfo {
 
 extern class PropertyArray extends HeapObject { length_and_hash: Smi; }
 
-type DependentCode extends WeakFixedArray;
+@hasSameInstanceTypeAsParent type DependentCode extends WeakFixedArray;
 
 extern class PropertyCell extends HeapObject {
   name: Name;
@@ -832,7 +890,10 @@ const UTF16:
 const UTF32:
     constexpr UnicodeEncoding generates 'UnicodeEncoding::UTF32';
 
-extern class Foreign extends HeapObject { foreign_address: RawPtr; }
+@instanceTypeValue(0x47)
+extern class Foreign extends HeapObject {
+  foreign_address: RawPtr;
+}
 
 extern class InterceptorInfo extends Struct {
   getter: NonNullForeign | Zero | Undefined;
@@ -862,6 +923,7 @@ extern class AliasedArgumentsEntry extends Struct { aliased_context_slot: Smi; }
 
 extern class Cell extends HeapObject { value: Object; }
 
+@abstract
 extern class DataHandler extends Struct {
   smi_handler: Smi | Code;
   validity_cell: Smi | Cell;
@@ -872,6 +934,9 @@ extern class DataHandler extends Struct {
   @noVerifier weak data_2: Object;
   @noVerifier weak data_3: Object;
 }
+
+type LoadHandler extends DataHandler;
+type StoreHandler extends DataHandler;
 
 @abstract
 @dirtyInstantiatedAbstractClass
@@ -929,7 +994,7 @@ extern class StackFrameInfo extends Struct {
   flag: Smi;
 }
 
-type FrameArray extends FixedArray;
+@hasSameInstanceTypeAsParent type FrameArray extends FixedArray;
 
 extern class StackTraceFrame extends Struct {
   frame_array: FrameArray | Undefined;
@@ -943,7 +1008,7 @@ extern class ClassPositions extends Struct {
   end: Smi;
 }
 
-type WasmInstanceObject extends JSObject;
+@instanceTypeName(WASM_INSTANCE) type WasmInstanceObject extends JSObject;
 
 extern class WasmExportedFunctionData extends Struct {
   wrapper_code: Code;
@@ -1161,11 +1226,11 @@ const kExternalPointerForOnHeapArray: constexpr RawPtr
 const kNameDictionaryInitialCapacity:
     constexpr int32 generates 'NameDictionary::kInitialCapacity';
 
-type TheHole extends Oddball;
-type Null extends Oddball;
-type Undefined extends Oddball;
-type True extends Oddball;
-type False extends Oddball;
+@hasSameInstanceTypeAsParent type TheHole extends Oddball;
+@hasSameInstanceTypeAsParent type Null extends Oddball;
+@hasSameInstanceTypeAsParent type Undefined extends Oddball;
+@hasSameInstanceTypeAsParent type True extends Oddball;
+@hasSameInstanceTypeAsParent type False extends Oddball;
 type EmptyString extends String;
 type Boolean = True | False;
 
@@ -1330,9 +1395,13 @@ extern class AccessorPair extends Struct {
   setter: Object;
 }
 
-extern class BreakPoint extends Tuple2 {}
-extern class BreakPointInfo extends Tuple2 {}
-type CoverageInfo extends FixedArray;
+@hasSameInstanceTypeAsParent
+extern class BreakPoint extends Tuple2 {
+}
+@hasSameInstanceTypeAsParent
+extern class BreakPointInfo extends Tuple2 {
+}
+@hasSameInstanceTypeAsParent type CoverageInfo extends FixedArray;
 
 extern class DebugInfo extends Struct {
   shared_function_info: SharedFunctionInfo;
@@ -1364,11 +1433,14 @@ extern class FeedbackCell extends Struct {
   interrupt_budget: int32;
 }
 
+type FeedbackMetadata extends HeapObject;
+
 type AllocationSite extends Struct;
 extern class AllocationMemento extends Struct {
   allocation_site: AllocationSite;
 }
 
+@instanceTypeName(WASM_MODULE)
 extern class WasmModuleObject extends JSObject {
   native_module: Foreign;
   export_wrappers: FixedArray;
@@ -1378,6 +1450,7 @@ extern class WasmModuleObject extends JSObject {
   break_point_infos: FixedArray | Undefined;
 }
 
+@instanceTypeName(WASM_TABLE)
 extern class WasmTableObject extends JSObject {
   entries: FixedArray;
   maximum_length: Smi | HeapNumber | Undefined;
@@ -1385,12 +1458,14 @@ extern class WasmTableObject extends JSObject {
   raw_type: Smi;
 }
 
+@instanceTypeName(WASM_MEMORY)
 extern class WasmMemoryObject extends JSObject {
   array_buffer: JSArrayBuffer;
   maximum_pages: Smi;
   instances: WeakArrayList | Undefined;
 }
 
+@instanceTypeName(WASM_GLOBAL)
 extern class WasmGlobalObject extends JSObject {
   untagged_buffer: JSArrayBuffer | Undefined;
   tagged_buffer: FixedArray | Undefined;
@@ -1398,12 +1473,13 @@ extern class WasmGlobalObject extends JSObject {
   flags: Smi;
 }
 
+@instanceTypeName(WASM_EXCEPTION)
 extern class WasmExceptionObject extends JSObject {
   serialized_signature: ByteArray;  // PodArray<wasm::ValueType>
   exception_tag: HeapObject;
 }
 
-type WasmExportedFunction extends JSFunction;
+@hasSameInstanceTypeAsParent type WasmExportedFunction extends JSFunction;
 
 extern class AsmWasmData extends Struct {
   managed_native_module: Foreign;  // Managed<wasm::NativeModule>
@@ -1451,6 +1527,23 @@ extern class BytecodeArray extends FixedArrayBase {
   osr_nesting_level: int8;
   bytecode_age: int8;
 }
+
+type Filler extends HeapObject;
+type CodeDataContainer extends HeapObject;
+type SmallOrderedHashTable extends HeapObject;
+type SmallOrderedHashMap extends SmallOrderedHashTable;
+type SmallOrderedHashSet extends SmallOrderedHashTable;
+type SmallOrderedNameDictionary extends SmallOrderedHashTable;
+type UncompiledData extends HeapObject;
+type UncompiledDataWithoutPreparseData extends UncompiledData;
+type UncompiledDataWithPreparseData extends UncompiledData;
+
+// Various logical subclasses of JSObject, which have their own instance types
+// but not their own class definitions.
+@instanceTypeValue(0x410) type JSSpecialApiObject extends JSObject;
+@instanceTypeValue(0x420) type JSApiObject extends JSObject;
+type JSContextExtensionObject extends JSObject;
+type JSError extends JSObject;
 
 extern macro Is64(): constexpr bool;
 
