@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62a22bd7_ac506c85",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-16T08:45:10Z",
+      "side": 1,
+      "message": "With Conext, it was failing like this: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8905055768648074992/+/steps/Check/0/logs/add-binding/0\n\nSince context was only used in AllocateSeqOneByteString and that function asserts \"CSA_SLOW_ASSERT(this, IsZeroOrContext(context));\", I thought it would be fine to have the Context as 0. Is this not the case?",
+      "parentUuid": "981829ea_5f3495e0",
+      "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09ffdab3_490a2af9",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 18
@@ -33,6 +51,24 @@
       "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5851887_e56597f6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7343,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-16T08:45:10Z",
+      "side": 1,
+      "message": "Since var_string is a TVariable now, Bind is private (https://cs.chromium.org/chromium/src/v8/src/compiler/code-assembler.h?l\u003d1631).\nAlso note that it is a TVariable pointer, and that\u0027s why the * is needed.",
+      "parentUuid": "09ffdab3_490a2af9",
+      "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
