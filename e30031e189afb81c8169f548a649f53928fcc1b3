@@ -16,6 +16,24 @@
       "revId": "e30031e189afb81c8169f548a649f53928fcc1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee27708e_432e17f9",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T14:30:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47493bfd_c78b4e41",
+      "revId": "e30031e189afb81c8169f548a649f53928fcc1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
