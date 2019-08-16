@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae2a249d_7e064f53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-16T12:28:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed866b0_2e16af7c",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7a57ffc_433cdcbb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -88,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "8244a212_9c986e20",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-16T12:28:23Z",
+      "side": 1,
+      "message": "I missed the return, thanks for spotting it! I intended to kill all the offsets.",
+      "parentUuid": "47ddb0b3_8c16cbb8",
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5fb3013b_88d19883",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 5
@@ -128,6 +170,24 @@
     },
     {
       "key": {
+        "uuid": "f3c464ed_b380da96",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-16T12:28:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648bcd1d_33f3edae",
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6c86a45_f7db3169",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 5
@@ -139,6 +199,24 @@
       "writtenOn": "2019-08-16T09:30:10Z",
       "side": 1,
       "message": "Aren\u0027t those UNREACHABLE now?",
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e803bac_52a2ac08",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-16T12:28:23Z",
+      "side": 1,
+      "message": "Actually yes, but it\u0027s still different from the list of representations above. Perhaps I could move the generic check below the switch to make the distinction.",
+      "parentUuid": "e6c86a45_f7db3169",
       "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
