@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32f17dc3_7d11f535",
+        "filename": "test/js-perf-test/IC/loadconstantfromprototype.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-16T09:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc521a54_fa9c0df5",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "b38a8d7677f447dcdc18fa75e02c7821372db0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37926bb7_ca43d17b",
         "filename": "test/js-perf-test/IC/loadconstantfromprototype.js",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "b38a8d7677f447dcdc18fa75e02c7821372db0e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf061be6_15d6189b",
+        "filename": "test/js-perf-test/IC/loadconstantfromprototype.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-16T09:12:40Z",
+      "side": 1,
+      "message": "I pass --no-opt as flags so this won\u0027t be optimized anyway",
+      "parentUuid": "37926bb7_ca43d17b",
+      "revId": "b38a8d7677f447dcdc18fa75e02c7821372db0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
