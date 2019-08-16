@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "106c48e5_a88b08ef",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-16T10:12:21Z",
+      "side": 1,
+      "message": "This will fail with exception handling enabled because the compiler will try to insert control projection. I think the easiest fix is to just move the tracing to before the call of the runtime function. Here is how to reproduce ...\n\nmstarzinger@hopkinson:~/Development/v8/v8$ cat foo.js \nload(\"test/mjsunit/wasm/wasm-module-builder.js\");\nvar builder \u003d new WasmModuleBuilder();\nbuilder.addFunction(\"grow_memory\", kSig_i_i)\n   .addBody([\n     kExprTry, kWasmI32,\n       kExprGetLocal, 0,\n       kExprMemoryGrow, kMemoryZero,\n     kExprCatch,\n       kExprDrop,\n       kExprI32Const, 0,\n     kExprEnd,\n   ]).exportFunc();\nbuilder.addMemory(1, undefined, false);\nvar module \u003d builder.instantiate();\nmodule.exports.grow_memory(1024);\n\nmstarzinger@hopkinson:~/Development/v8/v8$ ./out/x64.debug/d8 foo.js --experimental-wasm-eh --trace-wasm-memory\n#\n# Fatal error in ../../src/compiler/verifier.cc, line 207\n# #8:Call if followed by IfSuccess/IfException, there should be no direct control uses, but direct use #11:Store was found\n#",
+      "range": {
+        "startLine": 2146,
+        "startChar": 0,
+        "endLine": 2152,
+        "endChar": 14
+      },
+      "revId": "1f500ef6a49b7a54321da1de952be9b20c599aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce06fc6f_c826d131",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
