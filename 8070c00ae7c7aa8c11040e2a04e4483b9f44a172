@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70c6d973_0bcc4a83",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03fbd19_8bb6408d",
+      "range": {
+        "startLine": 1642,
+        "startChar": 15,
+        "endLine": 1642,
+        "endChar": 58
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff38756d_e716f486",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6e4acdf7_b298783a",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff38756d_e716f486",
+      "range": {
+        "startLine": 534,
+        "startChar": 6,
+        "endLine": 534,
+        "endChar": 30
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6fbd790_aaef0884",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d69e18_a920d95f",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "Yes; will duplicate the code for both cases to make it clearer.",
+      "parentUuid": "c6fbd790_aaef0884",
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "da932500_d0a92b8c",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92143311_fb5c298d",
+      "range": {
+        "startLine": 862,
+        "startChar": 57,
+        "endLine": 862,
+        "endChar": 67
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a864c8d_e35e46df",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e051d4af_65f2d4e4",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "As things are, no, since the lookups for LoadField and for StoreField (see below) work differently: In the Load case we \"fall through\" from const to mutable information, whereas in the Store case we don\u0027t.",
+      "parentUuid": "9a864c8d_e35e46df",
+      "range": {
+        "startLine": 865,
+        "startChar": 8,
+        "endLine": 866,
+        "endChar": 72
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "4443cfaf_d43b9cdf",
+        "filename": "src/compiler/load-elimination.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8558d95f_a9fc48ff",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db950c46_0a144e3d",
         "filename": "test/mjsunit/regress/regress-crbug-980183.js",
         "patchSetId": 2
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "8432e2cc_d48abbbd",
+        "filename": "test/mjsunit/regress/regress-crbug-980183.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "This one simply violates the double const store invariant in the load elimination phase. Prior to the CL it would thus simply lead to a crash.\n\nThe second function tested below uses the same underlying issue to produce an observably incorrect value. Given that we discovered the issue only through the invariant violated in the former, but we never actually got bug reports about the latter, I think it\u0027s valuable to leave both in.",
+      "parentUuid": "db950c46_0a144e3d",
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4114005b_b1bdab70",
         "filename": "test/mjsunit/regress/regress-crbug-980183.js",
         "patchSetId": 2
@@ -165,6 +321,24 @@
       "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a940c5a_d400b976",
+        "filename": "test/mjsunit/regress/regress-crbug-980183.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "No, since the runtime *does* in fact invalidate constness of \u0027a\u0027 on the dictionary-elements transition tree. Thus a second store with the same field name (\u0027o.a \u003d 2\u0027) would actually be marked mutable, and therefore not trigger the issue.",
+      "parentUuid": "4114005b_b1bdab70",
+      "revId": "8070c00ae7c7aa8c11040e2a04e4483b9f44a172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

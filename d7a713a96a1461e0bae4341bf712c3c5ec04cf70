@@ -34,6 +34,24 @@
       "revId": "d7a713a96a1461e0bae4341bf712c3c5ec04cf70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be54e22c_83c5279b",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T12:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837e2f9a_94c84f88",
+      "revId": "d7a713a96a1461e0bae4341bf712c3c5ec04cf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
