@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d031539_ae5b1fdb",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-16T09:20:50Z",
+      "side": 1,
+      "message": "My idea was that you have deal with smi \"holders\" only for kConstantFromPrototype case which you can check and handle right here (actually we have to handle kConstantFromPrototype before the line 827). For the actual \"holder\" case we can\u0027t have a smi holder.",
+      "revId": "eab88111e03c410edfc130ba1259e64e3dd7f9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
