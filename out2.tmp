@@ -1,0 +1,2227 @@
+Concurrent recompilation has been disabled for tracing.
+[generalizing]a:s{Any;const}->s{Any;mutable} (field type generalization) [~f+36 at G/clusterfuzz/manual-6274911668928512.js:7]
+---------------------------------------------------
+Begin compiling method f using TurboFan
+-- Graph after V8.TFBytecodeGraphBuilder -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #21:Parameter[%closure#-1](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #16:NumberConstant[10000]()
+     #19:StateValues[dense](#5:OsrValue)
+     #37:NumberConstant[0]()
+     Goto -> B1
+  + Block B1 (pred: B0 B2, loop until B3)
+     . #11:Loop(#0:Start, #58:JSStoreNamed)
+     . #15:Terminate(#12:EffectPhi, #11:Loop)
+     . #12:EffectPhi(#0:Start, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #14:Phi[kRepTagged](#6:OsrValue, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #13:Phi[kRepTagged](#4:OsrValue, #13:Phi, #11:Loop)
+     . #20:StateValues[sparse:^...](#14:Phi)
+     . #22:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #16:NumberConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #18:Checkpoint(#22:FrameState, #12:EffectPhi, #11:Loop)
+     . #23:SpeculativeNumberLessThan[SignedSmall](#14:Phi, #16:NumberConstant, #18:Checkpoint, #11:Loop)
+     . #24:Branch[None|NoSafetyCheck](#23:SpeculativeNumberLessThan, #11:Loop) -> B2, B3
+  + Block B2 (pred: B1, in loop B1)
+     . #30:IfTrue(#24:Branch)
+     . #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()
+     . #35:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #34:HeapConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     . #33:JSStackCheck(#32:HeapConstant, #35:FrameState, #23:SpeculativeNumberLessThan, #30:IfTrue)
+     . #36:JSCreateEmptyLiteralObject(#21:Parameter, #32:HeapConstant, #33:JSStackCheck, #33:JSStackCheck)
+     . #39:StateValues[sparse:^^..](#14:Phi, #36:JSCreateEmptyLiteralObject)
+     . #40:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #37:NumberConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #43:NumberConstant[1024]()
+     . #38:Checkpoint(#40:FrameState, #36:JSCreateEmptyLiteralObject, #36:JSCreateEmptyLiteralObject)
+     . #42:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #44:NumberConstant[1]()
+     . #46:StateValues[sparse:^^.^](#14:Phi, #36:JSCreateEmptyLiteralObject, #43:NumberConstant)
+     . #41:JSStoreNamed[0x1bbb983fb9c9 <String[#1]: a>, sloppy](#36:JSCreateEmptyLiteralObject, #37:NumberConstant, #13:Phi, #42:FrameState, #38:Checkpoint, #36:JSCreateEmptyLiteralObject)
+     . #47:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #46:StateValues, #44:NumberConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #45:Checkpoint(#47:FrameState, #41:JSStoreNamed, #41:JSStoreNamed)
+     . #49:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     . #48:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#36:JSCreateEmptyLiteralObject, #43:NumberConstant, #44:NumberConstant, #13:Phi, #49:FrameState, #45:Checkpoint, #41:JSStoreNamed)
+     . #52:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #50:HeapConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #51:Checkpoint(#52:FrameState, #48:JSStoreProperty, #48:JSStoreProperty)
+     . #54:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #55:NumberConstant[2]()
+     . #53:JSDeleteProperty(#36:JSCreateEmptyLiteralObject, #50:HeapConstant, #37:NumberConstant, #13:Phi, #54:FrameState, #51:Checkpoint, #48:JSStoreProperty)
+     . #57:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #55:NumberConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #56:Checkpoint(#57:FrameState, #53:JSDeleteProperty, #53:JSDeleteProperty)
+     . #59:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #34:HeapConstant, #13:Phi, #21:Parameter, #0:Start)
+     . #61:StateValues[sparse:....]()
+     . #58:JSStoreNamed[0x1bbb983fbcb1 <String[#1]: b>, sloppy](#36:JSCreateEmptyLiteralObject, #55:NumberConstant, #13:Phi, #59:FrameState, #56:Checkpoint, #53:JSDeleteProperty)
+     . #62:FrameState[INTERPRETED_FRAME, 46, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #61:StateValues, #14:Phi, #13:Phi, #21:Parameter, #0:Start)
+     . #60:Checkpoint(#62:FrameState, #58:JSStoreNamed, #58:JSStoreNamed)
+     . #63:SpeculativeSafeIntegerAdd[SignedSmall](#14:Phi, #44:NumberConstant, #60:Checkpoint, #58:JSStoreNamed)
+     . Goto -> B1
+  + Block B3 (pred: B1)
+     #25:IfFalse(#24:Branch)
+     #27:LoopExit(#25:IfFalse, #11:Loop)
+     Goto -> B4
+  + Block B4 (pred: B3)
+     #29:Merge(#27:LoopExit)
+     #28:LoopExitEffect(#23:SpeculativeNumberLessThan, #27:LoopExit)
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #28:LoopExitEffect, #29:Merge) -> B5
+  + Block B5 (pred: B4)
+     #65:End(#15:Terminate, #64:Return)
+-- Graph after V8.TFInlining -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #16:NumberConstant[10000]()
+     #19:StateValues[dense](#5:OsrValue)
+     #37:NumberConstant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     Goto -> B1
+  + Block B1 (pred: B0 B2, loop until B3)
+     . #11:Loop(#0:Start, #53:JSDeleteProperty)
+     . #15:Terminate(#12:EffectPhi, #11:Loop)
+     . #12:EffectPhi(#0:Start, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #14:Phi[kRepTagged](#6:OsrValue, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #20:StateValues[sparse:^...](#14:Phi)
+     . #22:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #18:Checkpoint(#22:FrameState, #12:EffectPhi, #11:Loop)
+     . #23:SpeculativeNumberLessThan[SignedSmall](#14:Phi, #16:NumberConstant, #18:Checkpoint, #11:Loop)
+     . #24:Branch[None|NoSafetyCheck](#23:SpeculativeNumberLessThan, #11:Loop) -> B2, B3
+  + Block B2 (pred: B1, in loop B1)
+     . #30:IfTrue(#24:Branch)
+     . #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()
+     . #35:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     . #33:JSStackCheck(#32:HeapConstant, #35:FrameState, #23:SpeculativeNumberLessThan, #30:IfTrue)
+     . #36:JSCreateEmptyLiteralObject(#68:HeapConstant, #32:HeapConstant, #33:JSStackCheck, #33:JSStackCheck)
+     . #39:StateValues[sparse:^^..](#14:Phi, #36:JSCreateEmptyLiteralObject)
+     . #40:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #38:Checkpoint(#40:FrameState, #36:JSCreateEmptyLiteralObject, #36:JSCreateEmptyLiteralObject)
+     . #69:CheckMaps[None0x1227d5200431 <Map(HOLEY_ELEMENTS)>](#36:JSCreateEmptyLiteralObject, #38:Checkpoint, #36:JSCreateEmptyLiteralObject)
+     . #43:NumberConstant[1024]()
+     . #70:CheckSmi[VectorSlotPair(INVALID)](#37:NumberConstant, #69:CheckMaps, #36:JSCreateEmptyLiteralObject)
+     . #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     . #44:NumberConstant[1]()
+     . #46:StateValues[sparse:^^.^](#14:Phi, #36:JSCreateEmptyLiteralObject, #43:NumberConstant)
+     . #71:BeginRegion[observable](#70:CheckSmi)
+     . #73:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:JSCreateEmptyLiteralObject, #72:HeapConstant, #71:BeginRegion, #36:JSCreateEmptyLiteralObject)
+     . #74:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:JSCreateEmptyLiteralObject, #70:CheckSmi, #73:StoreField, #36:JSCreateEmptyLiteralObject)
+     . #75:FinishRegion(#2:HeapConstant, #74:StoreField)
+     . #47:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #46:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #45:Checkpoint(#47:FrameState, #75:FinishRegion, #36:JSCreateEmptyLiteralObject)
+     . #49:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     . #48:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#36:JSCreateEmptyLiteralObject, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #49:FrameState, #45:Checkpoint, #36:JSCreateEmptyLiteralObject)
+     . #52:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #51:Checkpoint(#52:FrameState, #48:JSStoreProperty, #48:JSStoreProperty)
+     . #54:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #55:NumberConstant[2]()
+     . #53:JSDeleteProperty(#36:JSCreateEmptyLiteralObject, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #54:FrameState, #51:Checkpoint, #48:JSStoreProperty)
+     . #57:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #56:Checkpoint(#57:FrameState, #53:JSDeleteProperty, #53:JSDeleteProperty)
+     . #76:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#36:JSCreateEmptyLiteralObject, #56:Checkpoint, #53:JSDeleteProperty)
+     . #77:CheckSmi[VectorSlotPair(INVALID)](#55:NumberConstant, #76:CheckMaps, #53:JSDeleteProperty)
+     . #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     . #61:StateValues[sparse:....]()
+     . #78:BeginRegion[observable](#77:CheckSmi)
+     . #80:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:JSCreateEmptyLiteralObject, #79:HeapConstant, #78:BeginRegion, #53:JSDeleteProperty)
+     . #81:StoreField[tagged base, 24, #b, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:JSCreateEmptyLiteralObject, #77:CheckSmi, #80:StoreField, #53:JSDeleteProperty)
+     . #82:FinishRegion(#2:HeapConstant, #81:StoreField)
+     . #62:FrameState[INTERPRETED_FRAME, 46, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #61:StateValues, #14:Phi, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #60:Checkpoint(#62:FrameState, #82:FinishRegion, #53:JSDeleteProperty)
+     . #63:SpeculativeSafeIntegerAdd[SignedSmall](#14:Phi, #44:NumberConstant, #60:Checkpoint, #53:JSDeleteProperty)
+     . Goto -> B1
+  + Block B3 (pred: B1)
+     #25:IfFalse(#24:Branch)
+     #27:LoopExit(#25:IfFalse, #11:Loop)
+     #28:LoopExitEffect(#23:SpeculativeNumberLessThan, #27:LoopExit)
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #28:LoopExitEffect, #27:LoopExit) -> B4
+  + Block B4 (pred: B3)
+     #65:End(#15:Terminate, #64:Return)
+-- Graph after V8.TFEarlyTrimming -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #16:NumberConstant[10000]()
+     #19:StateValues[dense](#5:OsrValue)
+     #37:NumberConstant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     Goto -> B1
+  + Block B1 (pred: B0 B2, loop until B3)
+     . #11:Loop(#0:Start, #53:JSDeleteProperty)
+     . #15:Terminate(#12:EffectPhi, #11:Loop)
+     . #12:EffectPhi(#0:Start, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #14:Phi[kRepTagged](#6:OsrValue, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #20:StateValues[sparse:^...](#14:Phi)
+     . #22:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #18:Checkpoint(#22:FrameState, #12:EffectPhi, #11:Loop)
+     . #23:SpeculativeNumberLessThan[SignedSmall](#14:Phi, #16:NumberConstant, #18:Checkpoint, #11:Loop)
+     . #24:Branch[None|NoSafetyCheck](#23:SpeculativeNumberLessThan, #11:Loop) -> B2, B3
+  + Block B2 (pred: B1, in loop B1)
+     . #30:IfTrue(#24:Branch)
+     . #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()
+     . #35:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     . #33:JSStackCheck(#32:HeapConstant, #35:FrameState, #23:SpeculativeNumberLessThan, #30:IfTrue)
+     . #36:JSCreateEmptyLiteralObject(#68:HeapConstant, #32:HeapConstant, #33:JSStackCheck, #33:JSStackCheck)
+     . #39:StateValues[sparse:^^..](#14:Phi, #36:JSCreateEmptyLiteralObject)
+     . #40:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #38:Checkpoint(#40:FrameState, #36:JSCreateEmptyLiteralObject, #36:JSCreateEmptyLiteralObject)
+     . #69:CheckMaps[None0x1227d5200431 <Map(HOLEY_ELEMENTS)>](#36:JSCreateEmptyLiteralObject, #38:Checkpoint, #36:JSCreateEmptyLiteralObject)
+     . #43:NumberConstant[1024]()
+     . #70:CheckSmi[VectorSlotPair(INVALID)](#37:NumberConstant, #69:CheckMaps, #36:JSCreateEmptyLiteralObject)
+     . #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     . #44:NumberConstant[1]()
+     . #46:StateValues[sparse:^^.^](#14:Phi, #36:JSCreateEmptyLiteralObject, #43:NumberConstant)
+     . #71:BeginRegion[observable](#70:CheckSmi)
+     . #73:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:JSCreateEmptyLiteralObject, #72:HeapConstant, #71:BeginRegion, #36:JSCreateEmptyLiteralObject)
+     . #74:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:JSCreateEmptyLiteralObject, #70:CheckSmi, #73:StoreField, #36:JSCreateEmptyLiteralObject)
+     . #75:FinishRegion(#2:HeapConstant, #74:StoreField)
+     . #47:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #46:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #45:Checkpoint(#47:FrameState, #75:FinishRegion, #36:JSCreateEmptyLiteralObject)
+     . #49:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     . #48:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#36:JSCreateEmptyLiteralObject, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #49:FrameState, #45:Checkpoint, #36:JSCreateEmptyLiteralObject)
+     . #52:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #51:Checkpoint(#52:FrameState, #48:JSStoreProperty, #48:JSStoreProperty)
+     . #54:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #55:NumberConstant[2]()
+     . #53:JSDeleteProperty(#36:JSCreateEmptyLiteralObject, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #54:FrameState, #51:Checkpoint, #48:JSStoreProperty)
+     . #57:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #56:Checkpoint(#57:FrameState, #53:JSDeleteProperty, #53:JSDeleteProperty)
+     . #76:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#36:JSCreateEmptyLiteralObject, #56:Checkpoint, #53:JSDeleteProperty)
+     . #77:CheckSmi[VectorSlotPair(INVALID)](#55:NumberConstant, #76:CheckMaps, #53:JSDeleteProperty)
+     . #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     . #61:StateValues[sparse:....]()
+     . #78:BeginRegion[observable](#77:CheckSmi)
+     . #80:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:JSCreateEmptyLiteralObject, #79:HeapConstant, #78:BeginRegion, #53:JSDeleteProperty)
+     . #81:StoreField[tagged base, 24, #b, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:JSCreateEmptyLiteralObject, #77:CheckSmi, #80:StoreField, #53:JSDeleteProperty)
+     . #82:FinishRegion(#2:HeapConstant, #81:StoreField)
+     . #62:FrameState[INTERPRETED_FRAME, 46, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #61:StateValues, #14:Phi, #4:OsrValue, #68:HeapConstant, #0:Start)
+     . #60:Checkpoint(#62:FrameState, #82:FinishRegion, #53:JSDeleteProperty)
+     . #63:SpeculativeSafeIntegerAdd[SignedSmall](#14:Phi, #44:NumberConstant, #60:Checkpoint, #53:JSDeleteProperty)
+     . Goto -> B1
+  + Block B3 (pred: B1)
+     #25:IfFalse(#24:Branch)
+     #27:LoopExit(#25:IfFalse, #11:Loop)
+     #28:LoopExitEffect(#23:SpeculativeNumberLessThan, #27:LoopExit)
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #28:LoopExitEffect, #27:LoopExit) -> B4
+  + Block B4 (pred: B3)
+     #65:End(#15:Terminate, #64:Return)
+-- Graph after V8.TFTyper -- 
+  + Block B0 (pred:)
+     #0:Start()  [Type: Internal]
+     #6:OsrValue[3](#0:Start)  [Type: Any]
+     #5:OsrValue[0](#0:Start)  [Type: Any]
+     #4:OsrValue[-1](#0:Start)  [Type: Any]
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()  [Type: HeapConstant(0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>)]
+     #16:NumberConstant[10000]()  [Type: Range(10000, 10000)]
+     #19:StateValues[dense](#5:OsrValue)  [Type: Internal]
+     #37:NumberConstant[0]()  [Type: Range(0, 0)]
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     Goto -> B1
+  + Block B1 (pred: B0 B2, loop until B3)
+     . #11:Loop(#0:Start, #53:JSDeleteProperty)
+     . #15:Terminate(#12:EffectPhi, #11:Loop)
+     . #12:EffectPhi(#0:Start, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #14:Phi[kRepTagged](#6:OsrValue, #63:SpeculativeSafeIntegerAdd, #11:Loop)  [Type: Any]
+     . #20:StateValues[sparse:^...](#14:Phi)  [Type: Internal]
+     . #22:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #18:Checkpoint(#22:FrameState, #12:EffectPhi, #11:Loop)
+     . #23:SpeculativeNumberLessThan[SignedSmall](#14:Phi, #16:NumberConstant, #18:Checkpoint, #11:Loop)  [Type: Boolean]
+     . #24:Branch[None|NoSafetyCheck](#23:SpeculativeNumberLessThan, #11:Loop) -> B2, B3
+  + Block B2 (pred: B1, in loop B1)
+     . #30:IfTrue(#24:Branch)
+     . #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()  [Type: HeapConstant(0x1bbb983c0df1 <Odd Oddball: optimized_out>)]
+     . #35:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()  [Type: HeapConstant(0x093fea341829 <NativeContext[244]>)]
+     . #33:JSStackCheck(#32:HeapConstant, #35:FrameState, #23:SpeculativeNumberLessThan, #30:IfTrue)
+     . #36:JSCreateEmptyLiteralObject(#68:HeapConstant, #32:HeapConstant, #33:JSStackCheck, #33:JSStackCheck)  [Type: OtherObject]
+     . #39:StateValues[sparse:^^..](#14:Phi, #36:JSCreateEmptyLiteralObject)  [Type: Internal]
+     . #40:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #38:Checkpoint(#40:FrameState, #36:JSCreateEmptyLiteralObject, #36:JSCreateEmptyLiteralObject)
+     . #69:CheckMaps[None0x1227d5200431 <Map(HOLEY_ELEMENTS)>](#36:JSCreateEmptyLiteralObject, #38:Checkpoint, #36:JSCreateEmptyLiteralObject)
+     . #43:NumberConstant[1024]()  [Type: Range(1024, 1024)]
+     . #70:CheckSmi[VectorSlotPair(INVALID)](#37:NumberConstant, #69:CheckMaps, #36:JSCreateEmptyLiteralObject)  [Type: Range(0, 0)]
+     . #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a521 <Map(HOLEY_ELEMENTS)>)]
+     . #44:NumberConstant[1]()  [Type: Range(1, 1)]
+     . #46:StateValues[sparse:^^.^](#14:Phi, #36:JSCreateEmptyLiteralObject, #43:NumberConstant)  [Type: Internal]
+     . #71:BeginRegion[observable](#70:CheckSmi)
+     . #73:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:JSCreateEmptyLiteralObject, #72:HeapConstant, #71:BeginRegion, #36:JSCreateEmptyLiteralObject)
+     . #74:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:JSCreateEmptyLiteralObject, #70:CheckSmi, #73:StoreField, #36:JSCreateEmptyLiteralObject)
+     . #75:FinishRegion(#2:HeapConstant, #74:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     . #47:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #46:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #45:Checkpoint(#47:FrameState, #75:FinishRegion, #36:JSCreateEmptyLiteralObject)
+     . #49:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()  [Type: HeapConstant(0x1bbb983fb9c9 <String[#1]: a>)]
+     . #48:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#36:JSCreateEmptyLiteralObject, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #49:FrameState, #45:Checkpoint, #36:JSCreateEmptyLiteralObject)
+     . #52:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #51:Checkpoint(#52:FrameState, #48:JSStoreProperty, #48:JSStoreProperty)
+     . #54:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #55:NumberConstant[2]()  [Type: Range(2, 2)]
+     . #53:JSDeleteProperty(#36:JSCreateEmptyLiteralObject, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #54:FrameState, #51:Checkpoint, #48:JSStoreProperty)  [Type: Boolean]
+     . #57:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #56:Checkpoint(#57:FrameState, #53:JSDeleteProperty, #53:JSDeleteProperty)
+     . #76:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#36:JSCreateEmptyLiteralObject, #56:Checkpoint, #53:JSDeleteProperty)
+     . #77:CheckSmi[VectorSlotPair(INVALID)](#55:NumberConstant, #76:CheckMaps, #53:JSDeleteProperty)  [Type: Range(2, 2)]
+     . #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>)]
+     . #61:StateValues[sparse:....]()  [Type: Internal]
+     . #78:BeginRegion[observable](#77:CheckSmi)
+     . #80:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:JSCreateEmptyLiteralObject, #79:HeapConstant, #78:BeginRegion, #53:JSDeleteProperty)
+     . #81:StoreField[tagged base, 24, #b, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:JSCreateEmptyLiteralObject, #77:CheckSmi, #80:StoreField, #53:JSDeleteProperty)
+     . #82:FinishRegion(#2:HeapConstant, #81:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     . #62:FrameState[INTERPRETED_FRAME, 46, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #61:StateValues, #14:Phi, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #60:Checkpoint(#62:FrameState, #82:FinishRegion, #53:JSDeleteProperty)
+     . #63:SpeculativeSafeIntegerAdd[SignedSmall](#14:Phi, #44:NumberConstant, #60:Checkpoint, #53:JSDeleteProperty)  [Type: Range(-9007199254740991, 9007199254740991)]
+     . Goto -> B1
+  + Block B3 (pred: B1)
+     #25:IfFalse(#24:Branch)
+     #27:LoopExit(#25:IfFalse, #11:Loop)
+     #28:LoopExitEffect(#23:SpeculativeNumberLessThan, #27:LoopExit)
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #28:LoopExitEffect, #27:LoopExit) -> B4
+  + Block B4 (pred: B3)
+     #65:End(#15:Terminate, #64:Return)
+-- Graph after V8.TFTypedLowering -- 
+  + Block B0 (pred:)
+     #0:Start()  [Type: Internal]
+     #6:OsrValue[3](#0:Start)  [Type: Any]
+     #5:OsrValue[0](#0:Start)  [Type: Any]
+     #4:OsrValue[-1](#0:Start)  [Type: Any]
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()  [Type: HeapConstant(0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>)]
+     #16:NumberConstant[10000]()  [Type: Range(10000, 10000)]
+     #19:StateValues[dense](#5:OsrValue)  [Type: Internal]
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #37:NumberConstant[0]()  [Type: Range(0, 0)]
+     Goto -> B1
+  + Block B1 (pred: B0 B2, loop until B3)
+     . #11:Loop(#0:Start, #53:JSDeleteProperty)
+     . #15:Terminate(#12:EffectPhi, #11:Loop)
+     . #12:EffectPhi(#0:Start, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #14:Phi[kRepTagged](#6:OsrValue, #63:SpeculativeSafeIntegerAdd, #11:Loop)  [Type: Any]
+     . #20:StateValues[sparse:^...](#14:Phi)  [Type: Internal]
+     . #22:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #18:Checkpoint(#22:FrameState, #12:EffectPhi, #11:Loop)
+     . #23:SpeculativeNumberLessThan[SignedSmall](#14:Phi, #16:NumberConstant, #18:Checkpoint, #11:Loop)  [Type: Boolean]
+     . #24:Branch[None|NoSafetyCheck](#23:SpeculativeNumberLessThan, #11:Loop) -> B2, B3
+  + Block B2 (pred: B1, in loop B1)
+     . #30:IfTrue(#24:Branch)
+     . #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()  [Type: HeapConstant(0x1bbb983c0df1 <Odd Oddball: optimized_out>)]
+     . #35:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()  [Type: HeapConstant(0x093fea341829 <NativeContext[244]>)]
+     . #33:JSStackCheck(#32:HeapConstant, #35:FrameState, #23:SpeculativeNumberLessThan, #30:IfTrue)
+     . #88:NumberConstant[56]()  [Type: Range(56, 56)]
+     . #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d5200431 <Map(HOLEY_ELEMENTS)>)]
+     . #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()  [Type: HeapConstant(0x1bbb983c0bf9 <FixedArray[0]>)]
+     . #87:BeginRegion[not-observable](#33:JSStackCheck)
+     . #89:Allocate[Any, Young](#88:NumberConstant, #87:BeginRegion, #33:JSStackCheck)  [Type: OtherObject]
+     . #90:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#89:Allocate, #85:HeapConstant, #89:Allocate, #33:JSStackCheck)
+     . #91:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, PointerWriteBarrier, mutable](#89:Allocate, #86:HeapConstant, #90:StoreField, #33:JSStackCheck)
+     . #92:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, PointerWriteBarrier, mutable](#89:Allocate, #86:HeapConstant, #91:StoreField, #33:JSStackCheck)
+     . #93:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #92:StoreField, #33:JSStackCheck)
+     . #94:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #93:StoreField, #33:JSStackCheck)
+     . #95:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #94:StoreField, #33:JSStackCheck)
+     . #96:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #95:StoreField, #33:JSStackCheck)
+     . #36:FinishRegion(#89:Allocate, #96:StoreField)  [Type: OtherObject]
+     . #39:StateValues[sparse:^^..](#14:Phi, #36:FinishRegion)  [Type: Internal]
+     . #40:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #38:Checkpoint(#40:FrameState, #36:FinishRegion, #33:JSStackCheck)
+     . #43:NumberConstant[1024]()  [Type: Range(1024, 1024)]
+     . #69:CheckMaps[None0x1227d5200431 <Map(HOLEY_ELEMENTS)>](#36:FinishRegion, #38:Checkpoint, #33:JSStackCheck)
+     . #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a521 <Map(HOLEY_ELEMENTS)>)]
+     . #44:NumberConstant[1]()  [Type: Range(1, 1)]
+     . #46:StateValues[sparse:^^.^](#14:Phi, #36:FinishRegion, #43:NumberConstant)  [Type: Internal]
+     . #71:BeginRegion[observable](#69:CheckMaps)
+     . #73:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:FinishRegion, #72:HeapConstant, #71:BeginRegion, #33:JSStackCheck)
+     . #74:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:FinishRegion, #37:NumberConstant, #73:StoreField, #33:JSStackCheck)
+     . #75:FinishRegion(#2:HeapConstant, #74:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     . #47:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #46:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #45:Checkpoint(#47:FrameState, #75:FinishRegion, #33:JSStackCheck)
+     . #49:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()  [Type: HeapConstant(0x1bbb983fb9c9 <String[#1]: a>)]
+     . #48:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#36:FinishRegion, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #49:FrameState, #45:Checkpoint, #33:JSStackCheck)
+     . #52:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #51:Checkpoint(#52:FrameState, #48:JSStoreProperty, #48:JSStoreProperty)
+     . #54:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #55:NumberConstant[2]()  [Type: Range(2, 2)]
+     . #53:JSDeleteProperty(#36:FinishRegion, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #54:FrameState, #51:Checkpoint, #48:JSStoreProperty)  [Type: Boolean]
+     . #57:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #56:Checkpoint(#57:FrameState, #53:JSDeleteProperty, #53:JSDeleteProperty)
+     . #76:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#36:FinishRegion, #56:Checkpoint, #53:JSDeleteProperty)
+     . #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>)]
+     . #61:StateValues[sparse:....]()  [Type: Internal]
+     . #78:BeginRegion[observable](#76:CheckMaps)
+     . #80:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:FinishRegion, #79:HeapConstant, #78:BeginRegion, #53:JSDeleteProperty)
+     . #81:StoreField[tagged base, 24, #b, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:FinishRegion, #55:NumberConstant, #80:StoreField, #53:JSDeleteProperty)
+     . #82:FinishRegion(#2:HeapConstant, #81:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     . #62:FrameState[INTERPRETED_FRAME, 46, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #61:StateValues, #14:Phi, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #60:Checkpoint(#62:FrameState, #82:FinishRegion, #53:JSDeleteProperty)
+     . #63:SpeculativeSafeIntegerAdd[SignedSmall](#14:Phi, #44:NumberConstant, #60:Checkpoint, #53:JSDeleteProperty)  [Type: Range(-9007199254740991, 9007199254740991)]
+     . Goto -> B1
+  + Block B3 (pred: B1)
+     #25:IfFalse(#24:Branch)
+     #27:LoopExit(#25:IfFalse, #11:Loop)
+     #28:LoopExitEffect(#23:SpeculativeNumberLessThan, #27:LoopExit)
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #28:LoopExitEffect, #27:LoopExit) -> B4
+  + Block B4 (pred: B3)
+     #65:End(#15:Terminate, #64:Return)
+-- Graph after V8.TFLoopPeeling -- 
+  + Block B0 (pred:)
+     #0:Start()  [Type: Internal]
+     #6:OsrValue[3](#0:Start)  [Type: Any]
+     #5:OsrValue[0](#0:Start)  [Type: Any]
+     #4:OsrValue[-1](#0:Start)  [Type: Any]
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()  [Type: HeapConstant(0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>)]
+     #16:NumberConstant[10000]()  [Type: Range(10000, 10000)]
+     #19:StateValues[dense](#5:OsrValue)  [Type: Internal]
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #37:NumberConstant[0]()  [Type: Range(0, 0)]
+     #142:StateValues[sparse:^...](#6:OsrValue)  [Type: Internal]
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #142:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #143:Checkpoint(#141:FrameState, #0:Start, #0:Start)
+     #140:SpeculativeNumberLessThan[SignedSmall](#6:OsrValue, #16:NumberConstant, #143:Checkpoint, #0:Start)  [Type: Boolean]
+     #139:Branch[None|NoSafetyCheck](#140:SpeculativeNumberLessThan, #0:Start) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     Goto -> B6
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()  [Type: HeapConstant(0x1bbb983c0df1 <Odd Oddball: optimized_out>)]
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()  [Type: HeapConstant(0x093fea341829 <NativeContext[244]>)]
+     #88:NumberConstant[56]()  [Type: Range(56, 56)]
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d5200431 <Map(HOLEY_ELEMENTS)>)]
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()  [Type: HeapConstant(0x1bbb983c0bf9 <FixedArray[0]>)]
+     #43:NumberConstant[1024]()  [Type: Range(1024, 1024)]
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a521 <Map(HOLEY_ELEMENTS)>)]
+     #44:NumberConstant[1]()  [Type: Range(1, 1)]
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()  [Type: HeapConstant(0x1bbb983fb9c9 <String[#1]: a>)]
+     #55:NumberConstant[2]()  [Type: Range(2, 2)]
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>)]
+     #61:StateValues[sparse:....]()  [Type: Internal]
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #142:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #136:JSStackCheck(#32:HeapConstant, #135:FrameState, #140:SpeculativeNumberLessThan, #137:IfTrue)
+     #106:BeginRegion[not-observable](#136:JSStackCheck)
+     #105:Allocate[Any, Young](#88:NumberConstant, #106:BeginRegion, #136:JSStackCheck)  [Type: OtherObject]
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#105:Allocate, #85:HeapConstant, #105:Allocate, #136:JSStackCheck)
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, PointerWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #104:StoreField, #136:JSStackCheck)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, PointerWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #103:StoreField, #136:JSStackCheck)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #102:StoreField, #136:JSStackCheck)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #101:StoreField, #136:JSStackCheck)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #100:StoreField, #136:JSStackCheck)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #99:StoreField, #136:JSStackCheck)
+     #134:FinishRegion(#105:Allocate, #98:StoreField)  [Type: OtherObject]
+     #132:StateValues[sparse:^^..](#6:OsrValue, #134:FinishRegion)  [Type: Internal]
+     #131:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #133:Checkpoint(#131:FrameState, #134:FinishRegion, #136:JSStackCheck)
+     #116:CheckMaps[None0x1227d5200431 <Map(HOLEY_ELEMENTS)>](#134:FinishRegion, #133:Checkpoint, #136:JSStackCheck)
+     #129:StateValues[sparse:^^.^](#6:OsrValue, #134:FinishRegion, #43:NumberConstant)  [Type: Internal]
+     #115:BeginRegion[observable](#116:CheckMaps)
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #72:HeapConstant, #115:BeginRegion, #136:JSStackCheck)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #37:NumberConstant, #114:StoreField, #136:JSStackCheck)
+     #112:FinishRegion(#2:HeapConstant, #113:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #128:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #129:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #130:Checkpoint(#128:FrameState, #112:FinishRegion, #136:JSStackCheck)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #127:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#134:FinishRegion, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #126:FrameState, #130:Checkpoint, #136:JSStackCheck)
+     #124:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #125:Checkpoint(#124:FrameState, #127:JSStoreProperty, #127:JSStoreProperty)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #123:JSDeleteProperty(#134:FinishRegion, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #122:FrameState, #125:Checkpoint, #127:JSStoreProperty)  [Type: Boolean]
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #121:Checkpoint(#120:FrameState, #123:JSDeleteProperty, #123:JSDeleteProperty)
+     #111:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#134:FinishRegion, #121:Checkpoint, #123:JSDeleteProperty)
+     #110:BeginRegion[observable](#111:CheckMaps)
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #79:HeapConstant, #110:BeginRegion, #123:JSDeleteProperty)
+     #108:StoreField[tagged base, 24, #b, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #55:NumberConstant, #109:StoreField, #123:JSDeleteProperty)
+     #107:FinishRegion(#2:HeapConstant, #108:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #118:FrameState[INTERPRETED_FRAME, 46, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #61:StateValues, #6:OsrValue, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #119:Checkpoint(#118:FrameState, #107:FinishRegion, #123:JSDeleteProperty)
+     #117:SpeculativeSafeIntegerAdd[SignedSmall](#6:OsrValue, #44:NumberConstant, #119:Checkpoint, #123:JSDeleteProperty)  [Type: Range(-9007199254740991, 9007199254740991)]
+     Goto -> B3
+  + Block B3 (pred: B2 B4, loop until B5)
+     . #11:Loop(#123:JSDeleteProperty, #53:JSDeleteProperty)
+     . #15:Terminate(#12:EffectPhi, #11:Loop)
+     . #12:EffectPhi(#117:SpeculativeSafeIntegerAdd, #63:SpeculativeSafeIntegerAdd, #11:Loop)
+     . #14:Phi[kRepTagged](#117:SpeculativeSafeIntegerAdd, #63:SpeculativeSafeIntegerAdd, #11:Loop)  [Type: Any]
+     . #20:StateValues[sparse:^...](#14:Phi)  [Type: Internal]
+     . #22:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #18:Checkpoint(#22:FrameState, #12:EffectPhi, #11:Loop)
+     . #23:SpeculativeNumberLessThan[SignedSmall](#14:Phi, #16:NumberConstant, #18:Checkpoint, #11:Loop)  [Type: Boolean]
+     . #24:Branch[None|NoSafetyCheck](#23:SpeculativeNumberLessThan, #11:Loop) -> B4, B5
+  + Block B4 (pred: B3, in loop B3)
+     . #30:IfTrue(#24:Branch)
+     . #35:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #20:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #33:JSStackCheck(#32:HeapConstant, #35:FrameState, #23:SpeculativeNumberLessThan, #30:IfTrue)
+     . #87:BeginRegion[not-observable](#33:JSStackCheck)
+     . #89:Allocate[Any, Young](#88:NumberConstant, #87:BeginRegion, #33:JSStackCheck)  [Type: OtherObject]
+     . #90:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#89:Allocate, #85:HeapConstant, #89:Allocate, #33:JSStackCheck)
+     . #91:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, PointerWriteBarrier, mutable](#89:Allocate, #86:HeapConstant, #90:StoreField, #33:JSStackCheck)
+     . #92:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, PointerWriteBarrier, mutable](#89:Allocate, #86:HeapConstant, #91:StoreField, #33:JSStackCheck)
+     . #93:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #92:StoreField, #33:JSStackCheck)
+     . #94:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #93:StoreField, #33:JSStackCheck)
+     . #95:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #94:StoreField, #33:JSStackCheck)
+     . #96:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#89:Allocate, #2:HeapConstant, #95:StoreField, #33:JSStackCheck)
+     . #36:FinishRegion(#89:Allocate, #96:StoreField)  [Type: OtherObject]
+     . #39:StateValues[sparse:^^..](#14:Phi, #36:FinishRegion)  [Type: Internal]
+     . #40:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #38:Checkpoint(#40:FrameState, #36:FinishRegion, #33:JSStackCheck)
+     . #69:CheckMaps[None0x1227d5200431 <Map(HOLEY_ELEMENTS)>](#36:FinishRegion, #38:Checkpoint, #33:JSStackCheck)
+     . #46:StateValues[sparse:^^.^](#14:Phi, #36:FinishRegion, #43:NumberConstant)  [Type: Internal]
+     . #71:BeginRegion[observable](#69:CheckMaps)
+     . #73:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:FinishRegion, #72:HeapConstant, #71:BeginRegion, #33:JSStackCheck)
+     . #74:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:FinishRegion, #37:NumberConstant, #73:StoreField, #33:JSStackCheck)
+     . #75:FinishRegion(#2:HeapConstant, #74:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     . #47:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #46:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #45:Checkpoint(#47:FrameState, #75:FinishRegion, #33:JSStackCheck)
+     . #49:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #48:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#36:FinishRegion, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #49:FrameState, #45:Checkpoint, #33:JSStackCheck)
+     . #52:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #51:Checkpoint(#52:FrameState, #48:JSStoreProperty, #48:JSStoreProperty)
+     . #54:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #53:JSDeleteProperty(#36:FinishRegion, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #54:FrameState, #51:Checkpoint, #48:JSStoreProperty)  [Type: Boolean]
+     . #57:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #39:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #56:Checkpoint(#57:FrameState, #53:JSDeleteProperty, #53:JSDeleteProperty)
+     . #76:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#36:FinishRegion, #56:Checkpoint, #53:JSDeleteProperty)
+     . #78:BeginRegion[observable](#76:CheckMaps)
+     . #80:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#36:FinishRegion, #79:HeapConstant, #78:BeginRegion, #53:JSDeleteProperty)
+     . #81:StoreField[tagged base, 24, #b, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#36:FinishRegion, #55:NumberConstant, #80:StoreField, #53:JSDeleteProperty)
+     . #82:FinishRegion(#2:HeapConstant, #81:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     . #62:FrameState[INTERPRETED_FRAME, 46, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #61:StateValues, #14:Phi, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     . #60:Checkpoint(#62:FrameState, #82:FinishRegion, #53:JSDeleteProperty)
+     . #63:SpeculativeSafeIntegerAdd[SignedSmall](#14:Phi, #44:NumberConstant, #60:Checkpoint, #53:JSDeleteProperty)  [Type: Range(-9007199254740991, 9007199254740991)]
+     . Goto -> B3
+  + Block B5 (pred: B3)
+     #25:IfFalse(#24:Branch)
+     Goto -> B6
+  + Block B6 (pred: B5 B1)
+     #27:Merge(#25:IfFalse, #138:IfFalse)
+     #28:EffectPhi(#23:SpeculativeNumberLessThan, #140:SpeculativeNumberLessThan, #27:Merge)
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #28:EffectPhi, #27:Merge) -> B7
+  + Block B7 (pred: B6)
+     #65:End(#15:Terminate, #64:Return)
+-- Graph after V8.TFLoadElimination -- 
+  + Block B0 (pred:)
+     #0:Start()  [Type: Internal]
+     #6:OsrValue[3](#0:Start)  [Type: Any]
+     #5:OsrValue[0](#0:Start)  [Type: Any]
+     #4:OsrValue[-1](#0:Start)  [Type: Any]
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()  [Type: HeapConstant(0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>)]
+     #16:NumberConstant[10000]()  [Type: Range(10000, 10000)]
+     #142:StateValues[sparse:^...](#6:OsrValue)  [Type: Internal]
+     #19:StateValues[dense](#5:OsrValue)  [Type: Internal]
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #142:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #143:Checkpoint(#141:FrameState, #0:Start, #0:Start)
+     #140:SpeculativeNumberLessThan[SignedSmall](#6:OsrValue, #16:NumberConstant, #143:Checkpoint, #0:Start)  [Type: Boolean]
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #37:NumberConstant[0]()  [Type: Range(0, 0)]
+     #139:Branch[None|NoSafetyCheck](#140:SpeculativeNumberLessThan, #0:Start) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #140:SpeculativeNumberLessThan, #138:IfFalse) -> B3
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()  [Type: HeapConstant(0x1bbb983c0df1 <Odd Oddball: optimized_out>)]
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #142:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()  [Type: HeapConstant(0x093fea341829 <NativeContext[244]>)]
+     #136:JSStackCheck(#32:HeapConstant, #135:FrameState, #140:SpeculativeNumberLessThan, #137:IfTrue)
+     #88:NumberConstant[56]()  [Type: Range(56, 56)]
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d5200431 <Map(HOLEY_ELEMENTS)>)]
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()  [Type: HeapConstant(0x1bbb983c0bf9 <FixedArray[0]>)]
+     #106:BeginRegion[not-observable](#136:JSStackCheck)
+     #105:Allocate[Any, Young](#88:NumberConstant, #106:BeginRegion, #136:JSStackCheck)  [Type: OtherObject]
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#105:Allocate, #85:HeapConstant, #105:Allocate, #136:JSStackCheck)
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, PointerWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #104:StoreField, #136:JSStackCheck)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, PointerWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #103:StoreField, #136:JSStackCheck)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #102:StoreField, #136:JSStackCheck)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #101:StoreField, #136:JSStackCheck)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #100:StoreField, #136:JSStackCheck)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #99:StoreField, #136:JSStackCheck)
+     #134:FinishRegion(#105:Allocate, #98:StoreField)  [Type: OtherObject]
+     #132:StateValues[sparse:^^..](#6:OsrValue, #134:FinishRegion)  [Type: Internal]
+     #131:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #43:NumberConstant[1024]()  [Type: Range(1024, 1024)]
+     #133:Checkpoint(#131:FrameState, #134:FinishRegion, #136:JSStackCheck)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a521 <Map(HOLEY_ELEMENTS)>)]
+     #44:NumberConstant[1]()  [Type: Range(1, 1)]
+     #129:StateValues[sparse:^^.^](#6:OsrValue, #134:FinishRegion, #43:NumberConstant)  [Type: Internal]
+     #115:BeginRegion[observable](#133:Checkpoint)
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #72:HeapConstant, #115:BeginRegion, #136:JSStackCheck)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #37:NumberConstant, #114:StoreField, #136:JSStackCheck)
+     #112:FinishRegion(#2:HeapConstant, #113:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #128:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #129:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #130:Checkpoint(#128:FrameState, #112:FinishRegion, #136:JSStackCheck)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()  [Type: HeapConstant(0x1bbb983fb9c9 <String[#1]: a>)]
+     #127:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#134:FinishRegion, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #126:FrameState, #130:Checkpoint, #136:JSStackCheck)
+     #124:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #125:Checkpoint(#124:FrameState, #127:JSStoreProperty, #127:JSStoreProperty)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #55:NumberConstant[2]()  [Type: Range(2, 2)]
+     #123:JSDeleteProperty(#134:FinishRegion, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #122:FrameState, #125:Checkpoint, #127:JSStoreProperty)  [Type: Boolean]
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #121:Checkpoint(#120:FrameState, #123:JSDeleteProperty, #123:JSDeleteProperty)
+     #111:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#134:FinishRegion, #121:Checkpoint, #123:JSDeleteProperty)
+     #110:BeginRegion[observable](#111:CheckMaps)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>)]
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #79:HeapConstant, #110:BeginRegion, #123:JSDeleteProperty)
+     #146:Unreachable(#109:StoreField, #123:JSDeleteProperty)  [Type: None]
+     #151:Throw(#146:Unreachable, #123:JSDeleteProperty) -> B3
+  + Block B3 (pred: B1 B2)
+     #65:End(#64:Return, #151:Throw)
+-- Graph after V8.TFEscapeAnalysis -- 
+  + Block B0 (pred:)
+     #0:Start()  [Type: Internal]
+     #6:OsrValue[3](#0:Start)  [Type: Any]
+     #5:OsrValue[0](#0:Start)  [Type: Any]
+     #4:OsrValue[-1](#0:Start)  [Type: Any]
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()  [Type: HeapConstant(0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>)]
+     #16:NumberConstant[10000]()  [Type: Range(10000, 10000)]
+     #142:StateValues[sparse:^...](#6:OsrValue)  [Type: Internal]
+     #19:StateValues[dense](#5:OsrValue)  [Type: Internal]
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #142:StateValues, #16:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #143:Checkpoint(#141:FrameState, #0:Start, #0:Start)
+     #140:SpeculativeNumberLessThan[SignedSmall](#6:OsrValue, #16:NumberConstant, #143:Checkpoint, #0:Start)  [Type: Boolean]
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #37:NumberConstant[0]()  [Type: Range(0, 0)]
+     #139:Branch[None|NoSafetyCheck](#140:SpeculativeNumberLessThan, #0:Start) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#37:NumberConstant, #2:HeapConstant, #140:SpeculativeNumberLessThan, #138:IfFalse) -> B3
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #34:HeapConstant[0x1bbb983c0df1 <Odd Oddball: optimized_out>]()  [Type: HeapConstant(0x1bbb983c0df1 <Odd Oddball: optimized_out>)]
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #142:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()  [Type: HeapConstant(0x093fea341829 <NativeContext[244]>)]
+     #136:JSStackCheck(#32:HeapConstant, #135:FrameState, #140:SpeculativeNumberLessThan, #137:IfTrue)
+     #88:NumberConstant[56]()  [Type: Range(56, 56)]
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d5200431 <Map(HOLEY_ELEMENTS)>)]
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()  [Type: HeapConstant(0x1bbb983c0bf9 <FixedArray[0]>)]
+     #106:BeginRegion[not-observable](#136:JSStackCheck)
+     #105:Allocate[Any, Young](#88:NumberConstant, #106:BeginRegion, #136:JSStackCheck)  [Type: OtherObject]
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#105:Allocate, #85:HeapConstant, #105:Allocate, #136:JSStackCheck)
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, PointerWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #104:StoreField, #136:JSStackCheck)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, PointerWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #103:StoreField, #136:JSStackCheck)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #102:StoreField, #136:JSStackCheck)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #101:StoreField, #136:JSStackCheck)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #100:StoreField, #136:JSStackCheck)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, FullWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #99:StoreField, #136:JSStackCheck)
+     #134:FinishRegion(#105:Allocate, #98:StoreField)  [Type: OtherObject]
+     #132:StateValues[sparse:^^..](#6:OsrValue, #134:FinishRegion)  [Type: Internal]
+     #131:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #37:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #43:NumberConstant[1024]()  [Type: Range(1024, 1024)]
+     #133:Checkpoint(#131:FrameState, #134:FinishRegion, #136:JSStackCheck)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a521 <Map(HOLEY_ELEMENTS)>)]
+     #44:NumberConstant[1]()  [Type: Range(1, 1)]
+     #129:StateValues[sparse:^^.^](#6:OsrValue, #134:FinishRegion, #43:NumberConstant)  [Type: Internal]
+     #115:BeginRegion[observable](#133:Checkpoint)
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #72:HeapConstant, #115:BeginRegion, #136:JSStackCheck)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #37:NumberConstant, #114:StoreField, #136:JSStackCheck)
+     #112:FinishRegion(#2:HeapConstant, #113:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #128:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #129:StateValues, #44:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #130:Checkpoint(#128:FrameState, #112:FinishRegion, #136:JSStackCheck)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()  [Type: HeapConstant(0x1bbb983fb9c9 <String[#1]: a>)]
+     #127:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#134:FinishRegion, #43:NumberConstant, #44:NumberConstant, #4:OsrValue, #126:FrameState, #130:Checkpoint, #136:JSStackCheck)
+     #124:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #50:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #125:Checkpoint(#124:FrameState, #127:JSStoreProperty, #127:JSStoreProperty)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #34:HeapConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #55:NumberConstant[2]()  [Type: Range(2, 2)]
+     #123:JSDeleteProperty(#134:FinishRegion, #50:HeapConstant, #37:NumberConstant, #4:OsrValue, #122:FrameState, #125:Checkpoint, #127:JSStoreProperty)  [Type: Boolean]
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:StateValues, #132:StateValues, #55:NumberConstant, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #121:Checkpoint(#120:FrameState, #123:JSDeleteProperty, #123:JSDeleteProperty)
+     #111:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#134:FinishRegion, #121:Checkpoint, #123:JSDeleteProperty)
+     #110:BeginRegion[observable](#111:CheckMaps)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>)]
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #79:HeapConstant, #110:BeginRegion, #123:JSDeleteProperty)
+     #146:Unreachable(#109:StoreField, #123:JSDeleteProperty)  [Type: None]
+     #151:Throw(#146:Unreachable, #123:JSDeleteProperty) -> B3
+  + Block B3 (pred: B1 B2)
+     #65:End(#64:Return, #151:Throw)
+-- Graph after V8.TFSimplifiedLowering -- 
+  + Block B0 (pred:)
+     #0:Start()  [Type: Internal]
+     #6:OsrValue[3](#0:Start)  [Type: Any]
+     #5:OsrValue[0](#0:Start)  [Type: Any]
+     #4:OsrValue[-1](#0:Start)  [Type: Any]
+     #162:Int64Constant[42949672960000]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()  [Type: HeapConstant(0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>)]
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)  [Type: Internal]
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)  [Type: Internal]
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #143:Checkpoint(#141:FrameState, #0:Start, #0:Start)
+     #161:CheckedTaggedToTaggedSigned[VectorSlotPair(INVALID)](#6:OsrValue, #143:Checkpoint, #0:Start)
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #140:Int64LessThan(#161:CheckedTaggedToTaggedSigned, #162:Int64Constant)  [Type: Boolean]
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #0:Start) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #159:Int32Constant[0]()
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #161:CheckedTaggedToTaggedSigned, #138:IfFalse) -> B3
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #163:TypedStateValues[|sparse:.]()
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()  [Type: HeapConstant(0x093fea341829 <NativeContext[244]>)]
+     #136:JSStackCheck(#32:HeapConstant, #135:FrameState, #161:CheckedTaggedToTaggedSigned, #137:IfTrue)
+     #165:Int64Constant[56]()
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d5200431 <Map(HOLEY_ELEMENTS)>)]
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()  [Type: HeapConstant(0x1bbb983c0bf9 <FixedArray[0]>)]
+     #160:Int64Constant[0]()
+     #106:BeginRegion[not-observable](#136:JSStackCheck)
+     #105:Allocate[Any, Young](#165:Int64Constant, #106:BeginRegion, #136:JSStackCheck)  [Type: OtherObject]
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#105:Allocate, #85:HeapConstant, #105:Allocate, #136:JSStackCheck)
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #104:StoreField, #136:JSStackCheck)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #103:StoreField, #136:JSStackCheck)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #102:StoreField, #136:JSStackCheck)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #101:StoreField, #136:JSStackCheck)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #100:StoreField, #136:JSStackCheck)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #99:StoreField, #136:JSStackCheck)
+     #134:FinishRegion(#105:Allocate, #98:StoreField)  [Type: OtherObject]
+     #173:TypedStateValues[kRepTagged|kTypeAny|dense](#160:Int64Constant)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #134:FinishRegion)  [Type: Internal]
+     #131:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #173:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #133:Checkpoint(#131:FrameState, #134:FinishRegion, #136:JSStackCheck)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a521 <Map(HOLEY_ELEMENTS)>)]
+     #170:TypedStateValues[kRepTagged|kTypeAny|dense](#168:Int64Constant)
+     #129:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^.^](#6:OsrValue, #134:FinishRegion, #167:Int64Constant)  [Type: Internal]
+     #115:BeginRegion[observable](#133:Checkpoint)
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #72:HeapConstant, #115:BeginRegion, #136:JSStackCheck)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #160:Int64Constant, #114:StoreField, #136:JSStackCheck)
+     #112:FinishRegion(#2:HeapConstant, #113:StoreField)  [Type: HeapConstant(0x1bbb983c04a9 <undefined>)]
+     #128:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #129:TypedStateValues, #170:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()  [Type: HeapConstant(0x1bbb983fb9c9 <String[#1]: a>)]
+     #130:Checkpoint(#128:FrameState, #112:FinishRegion, #136:JSStackCheck)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #166:TypedStateValues[kRepTagged|kTypeAny|dense](#50:HeapConstant)
+     #127:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#134:FinishRegion, #167:Int64Constant, #168:Int64Constant, #4:OsrValue, #126:FrameState, #130:Checkpoint, #136:JSStackCheck)
+     #124:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #166:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #172:Int64Constant[8589934592]()
+     #125:Checkpoint(#124:FrameState, #127:JSStoreProperty, #127:JSStoreProperty)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #123:JSDeleteProperty(#134:FinishRegion, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #125:Checkpoint, #127:JSStoreProperty)  [Type: Boolean]
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)  [Type: Internal]
+     #121:Checkpoint(#120:FrameState, #123:JSDeleteProperty, #123:JSDeleteProperty)
+     #111:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#134:FinishRegion, #121:Checkpoint, #123:JSDeleteProperty)
+     #110:BeginRegion[observable](#111:CheckMaps)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()  [Type: HeapConstant(0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>)]
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #79:HeapConstant, #110:BeginRegion, #123:JSDeleteProperty)
+     #146:Unreachable(#109:StoreField, #123:JSDeleteProperty)  [Type: None]
+     #151:Throw(#146:Unreachable, #123:JSDeleteProperty) -> B3
+  + Block B3 (pred: B1 B2)
+     #65:End(#64:Return, #151:Throw)
+-- Graph after V8.TFUntyper -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #162:Int64Constant[42949672960000]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #143:Checkpoint(#141:FrameState, #0:Start, #0:Start)
+     #161:CheckedTaggedToTaggedSigned[VectorSlotPair(INVALID)](#6:OsrValue, #143:Checkpoint, #0:Start)
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#161:CheckedTaggedToTaggedSigned, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #0:Start) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #159:Int32Constant[0]()
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #161:CheckedTaggedToTaggedSigned, #138:IfFalse) -> B3
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #163:TypedStateValues[|sparse:.]()
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #136:JSStackCheck(#32:HeapConstant, #135:FrameState, #161:CheckedTaggedToTaggedSigned, #137:IfTrue)
+     #165:Int64Constant[56]()
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #160:Int64Constant[0]()
+     #106:BeginRegion[not-observable](#136:JSStackCheck)
+     #105:Allocate[Any, Young](#165:Int64Constant, #106:BeginRegion, #136:JSStackCheck)
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#105:Allocate, #85:HeapConstant, #105:Allocate, #136:JSStackCheck)
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #104:StoreField, #136:JSStackCheck)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #103:StoreField, #136:JSStackCheck)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #102:StoreField, #136:JSStackCheck)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #101:StoreField, #136:JSStackCheck)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #100:StoreField, #136:JSStackCheck)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #99:StoreField, #136:JSStackCheck)
+     #134:FinishRegion(#105:Allocate, #98:StoreField)
+     #173:TypedStateValues[kRepTagged|kTypeAny|dense](#160:Int64Constant)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #134:FinishRegion)
+     #131:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #173:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #133:Checkpoint(#131:FrameState, #134:FinishRegion, #136:JSStackCheck)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #170:TypedStateValues[kRepTagged|kTypeAny|dense](#168:Int64Constant)
+     #129:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^.^](#6:OsrValue, #134:FinishRegion, #167:Int64Constant)
+     #115:BeginRegion[observable](#133:Checkpoint)
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #72:HeapConstant, #115:BeginRegion, #136:JSStackCheck)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #160:Int64Constant, #114:StoreField, #136:JSStackCheck)
+     #112:FinishRegion(#2:HeapConstant, #113:StoreField)
+     #128:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #129:TypedStateValues, #170:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #130:Checkpoint(#128:FrameState, #112:FinishRegion, #136:JSStackCheck)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #166:TypedStateValues[kRepTagged|kTypeAny|dense](#50:HeapConstant)
+     #127:JSStoreProperty[sloppy, VectorSlotPair(#3, MEGAMORPHIC)](#134:FinishRegion, #167:Int64Constant, #168:Int64Constant, #4:OsrValue, #126:FrameState, #130:Checkpoint, #136:JSStackCheck)
+     #124:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #166:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #172:Int64Constant[8589934592]()
+     #125:Checkpoint(#124:FrameState, #127:JSStoreProperty, #127:JSStoreProperty)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #123:JSDeleteProperty(#134:FinishRegion, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #125:Checkpoint, #127:JSStoreProperty)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #121:Checkpoint(#120:FrameState, #123:JSDeleteProperty, #123:JSDeleteProperty)
+     #111:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#134:FinishRegion, #121:Checkpoint, #123:JSDeleteProperty)
+     #110:BeginRegion[observable](#111:CheckMaps)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #79:HeapConstant, #110:BeginRegion, #123:JSDeleteProperty)
+     #146:Unreachable(#109:StoreField, #123:JSDeleteProperty)
+     #151:Throw(#146:Unreachable, #123:JSDeleteProperty) -> B3
+  + Block B3 (pred: B1 B2)
+     #65:End(#64:Return, #151:Throw)
+-- Graph after V8.TFGenericLowering -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #162:Int64Constant[42949672960000]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #143:Checkpoint(#141:FrameState, #0:Start, #0:Start)
+     #161:CheckedTaggedToTaggedSigned[VectorSlotPair(INVALID)](#6:OsrValue, #143:Checkpoint, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#161:CheckedTaggedToTaggedSigned, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #0:Start) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #161:CheckedTaggedToTaggedSigned, #138:IfFalse) -> B6
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #160:Int64Constant[0]()
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #161:CheckedTaggedToTaggedSigned, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #165:Int64Constant[56]()
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #106:BeginRegion[not-observable](#182:EffectPhi)
+     #105:Allocate[Any, Young](#165:Int64Constant, #106:BeginRegion, #181:Merge)
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#105:Allocate, #85:HeapConstant, #105:Allocate, #181:Merge)
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #104:StoreField, #181:Merge)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #103:StoreField, #181:Merge)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #102:StoreField, #181:Merge)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #101:StoreField, #181:Merge)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #100:StoreField, #181:Merge)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #99:StoreField, #181:Merge)
+     #134:FinishRegion(#105:Allocate, #98:StoreField)
+     #173:TypedStateValues[kRepTagged|kTypeAny|dense](#160:Int64Constant)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #134:FinishRegion)
+     #131:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #173:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #133:Checkpoint(#131:FrameState, #134:FinishRegion, #181:Merge)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #170:TypedStateValues[kRepTagged|kTypeAny|dense](#168:Int64Constant)
+     #129:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^.^](#6:OsrValue, #134:FinishRegion, #167:Int64Constant)
+     #115:BeginRegion[observable](#133:Checkpoint)
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #72:HeapConstant, #115:BeginRegion, #181:Merge)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #160:Int64Constant, #114:StoreField, #181:Merge)
+     #112:FinishRegion(#2:HeapConstant, #113:StoreField)
+     #128:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #129:TypedStateValues, #170:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #130:Checkpoint(#128:FrameState, #112:FinishRegion, #181:Merge)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #166:TypedStateValues[kRepTagged|kTypeAny|dense](#50:HeapConstant)
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #134:FinishRegion, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #130:Checkpoint, #181:Merge)
+     #124:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #166:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #172:Int64Constant[8589934592]()
+     #125:Checkpoint(#124:FrameState, #127:Call, #127:Call)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #134:FinishRegion, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #125:Checkpoint, #127:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #121:Checkpoint(#120:FrameState, #123:Call, #123:Call)
+     #111:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#134:FinishRegion, #121:Checkpoint, #123:Call)
+     #110:BeginRegion[observable](#111:CheckMaps)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #79:HeapConstant, #110:BeginRegion, #123:Call)
+     #146:Unreachable(#109:StoreField, #123:Call)
+     #151:Throw(#146:Unreachable, #123:Call) -> B6
+  + Block B6 (pred: B1 B5)
+     #65:End(#64:Return, #151:Throw)
+-- Graph after V8.TFEarlyOptimization -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #162:Int64Constant[42949672960000]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #143:Checkpoint(#141:FrameState, #0:Start, #0:Start)
+     #161:CheckedTaggedToTaggedSigned[VectorSlotPair(INVALID)](#6:OsrValue, #143:Checkpoint, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#161:CheckedTaggedToTaggedSigned, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #0:Start) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #161:CheckedTaggedToTaggedSigned, #138:IfFalse) -> B6
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #160:Int64Constant[0]()
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #161:CheckedTaggedToTaggedSigned, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #165:Int64Constant[56]()
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #106:BeginRegion[not-observable](#182:EffectPhi)
+     #105:Allocate[Any, Young](#165:Int64Constant, #106:BeginRegion, #181:Merge)
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#105:Allocate, #85:HeapConstant, #105:Allocate, #181:Merge)
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #104:StoreField, #181:Merge)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #86:HeapConstant, #103:StoreField, #181:Merge)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #102:StoreField, #181:Merge)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #101:StoreField, #181:Merge)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #100:StoreField, #181:Merge)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#105:Allocate, #2:HeapConstant, #99:StoreField, #181:Merge)
+     #134:FinishRegion(#105:Allocate, #98:StoreField)
+     #173:TypedStateValues[kRepTagged|kTypeAny|dense](#160:Int64Constant)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #134:FinishRegion)
+     #131:FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #173:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #133:Checkpoint(#131:FrameState, #134:FinishRegion, #181:Merge)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #170:TypedStateValues[kRepTagged|kTypeAny|dense](#168:Int64Constant)
+     #129:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^.^](#6:OsrValue, #134:FinishRegion, #167:Int64Constant)
+     #115:BeginRegion[observable](#133:Checkpoint)
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #72:HeapConstant, #115:BeginRegion, #181:Merge)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#134:FinishRegion, #160:Int64Constant, #114:StoreField, #181:Merge)
+     #112:FinishRegion(#2:HeapConstant, #113:StoreField)
+     #128:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #129:TypedStateValues, #170:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #130:Checkpoint(#128:FrameState, #112:FinishRegion, #181:Merge)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #166:TypedStateValues[kRepTagged|kTypeAny|dense](#50:HeapConstant)
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #134:FinishRegion, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #130:Checkpoint, #181:Merge)
+     #124:FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #166:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #172:Int64Constant[8589934592]()
+     #125:Checkpoint(#124:FrameState, #127:Call, #127:Call)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #134:FinishRegion, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #125:Checkpoint, #127:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #121:Checkpoint(#120:FrameState, #123:Call, #123:Call)
+     #111:CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](#134:FinishRegion, #121:Checkpoint, #123:Call)
+     #110:BeginRegion[observable](#111:CheckMaps)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#134:FinishRegion, #79:HeapConstant, #110:BeginRegion, #123:Call)
+     #146:Unreachable(#109:StoreField, #123:Call)
+     #151:Throw(#146:Unreachable, #123:Call) -> B6
+  + Block B6 (pred: B1 B5)
+     #65:End(#64:Return, #151:Throw)
+-- Schedule --------------------------------------
+--- BLOCK B0 ---
+  0: Start
+  6: OsrValue[3](0)
+  5: OsrValue[0](0)
+  4: OsrValue[-1](0)
+  162: Int64Constant[42949672960000]
+  68: HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]
+  164: TypedStateValues[kRepTagged|kTypeAny|dense](162)
+  142: TypedStateValues[kRepTagged|kTypeAny|sparse:^...](6)
+  19: TypedStateValues[kRepTagged|kTypeAny|dense](5)
+  141: FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 142, 164, 4, 68, 0)
+  143: Checkpoint(141, 0, 0)
+  161: CheckedTaggedToTaggedSigned[VectorSlotPair(INVALID)](6, 143, 0)
+  159: Int32Constant[0]
+  2: HeapConstant[0x1bbb983c04a9 <undefined>]
+  140: Int64LessThan(161, 162)
+  139: Branch[None|NoSafetyCheck](140, 0) -> B2, B1
+--- BLOCK B1 <- B0 ---
+  138: IfFalse(139)
+  64: Return(159, 2, 161, 138) -> B6
+--- BLOCK B2 <- B0 ---
+  137: IfTrue(139)
+  160: Int64Constant[0]
+  174: ExternalConstant[0x560630b6abd8]
+  176: LoadStackPointer
+  175: Load[kRepWord64](174, 160, 161, 137)
+  177: Uint64LessThan(175, 176)
+  163: TypedStateValues[|sparse:.]
+  178: Branch[True|SafetyCheck](177, 137) -> B4, B3
+--- BLOCK B3 (deferred) <- B2 ---
+  180: IfFalse(178)
+  135: FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 142, 163, 4, 68, 0)
+  32: HeapConstant[0x093fea341829 <NativeContext[244]>]
+  183: ExternalConstant[0x7fbf02397f40<StackGuard.entry>]
+  184: HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]
+  136: Call[Code:StackGuard:r1s0i4f1](184, 183, 159, 32, 135, 175, 180)
+  Goto -> B5
+--- BLOCK B4 <- B2 ---
+  179: IfTrue(178)
+  Goto -> B5
+--- BLOCK B5 <- B4, B3 ---
+  181: Merge(179, 136)
+  182: EffectPhi(175, 136, 181)
+  165: Int64Constant[56]
+  85: HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]
+  86: HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]
+  106: BeginRegion[not-observable](182)
+  105: Allocate[Any, Young](165, 106, 181)
+  104: StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](105, 85, 105, 181)
+  103: StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](105, 86, 104, 181)
+  102: StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](105, 86, 103, 181)
+  101: StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](105, 2, 102, 181)
+  100: StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](105, 2, 101, 181)
+  99: StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](105, 2, 100, 181)
+  98: StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](105, 2, 99, 181)
+  134: FinishRegion(105, 98)
+  173: TypedStateValues[kRepTagged|kTypeAny|dense](160)
+  132: TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](6, 134)
+  131: FrameState[INTERPRETED_FRAME, 18, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 173, 4, 68, 0)
+  168: Int64Constant[4294967296]
+  167: Int64Constant[4398046511104]
+  133: Checkpoint(131, 134, 181)
+  72: HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]
+  170: TypedStateValues[kRepTagged|kTypeAny|dense](168)
+  129: TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^.^](6, 134, 167)
+  115: BeginRegion[observable](133)
+  114: StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](134, 72, 115, 181)
+  113: StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](134, 160, 114, 181)
+  112: FinishRegion(2, 113)
+  128: FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 129, 170, 4, 68, 0)
+  50: HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]
+  130: Checkpoint(128, 112, 181)
+  126: FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 163, 4, 68, 0)
+  185: NumberConstant[3]
+  186: HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]
+  166: TypedStateValues[kRepTagged|kTypeAny|dense](50)
+  127: Call[Code:Store Descriptor:r1s0i6f1](186, 134, 167, 168, 185, 4, 126, 130, 181)
+  124: FrameState[INTERPRETED_FRAME, 36, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 166, 4, 68, 0)
+  172: Int64Constant[8589934592]
+  125: Checkpoint(124, 127, 127)
+  122: FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 163, 4, 68, 0)
+  187: HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]
+  171: TypedStateValues[kRepTagged|kTypeAny|dense](172)
+  123: Call[Code:DeleteProperty Descriptor:r1s0i5f1](187, 134, 50, 160, 4, 122, 125, 127)
+  120: FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 171, 4, 68, 0)
+  121: Checkpoint(120, 123, 123)
+  111: CheckMaps[None0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>](134, 121, 123)
+  110: BeginRegion[observable](111)
+  79: HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]
+  109: StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](134, 79, 110, 123)
+  146: Unreachable(109, 123)
+  151: Throw(146, 123) -> B6
+--- BLOCK B6 <- B1, B5 ---
+  65: End(64, 151)
+-- Graph after V8.TFEffectLinearization -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #162:Int64Constant[42949672960000]()
+     #190:Int64Constant[1]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #160:Int64Constant[0]()
+     #191:Word64And(#6:OsrValue, #190:Int64Constant)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #192:Word64Equal(#191:Word64And, #160:Int64Constant)
+     #193:DeoptimizeUnless[Eager:NotASmi:SafetyCheck](#192:Word64Equal, #141:FrameState, #0:Start, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#6:OsrValue, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #193:DeoptimizeUnless) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #193:DeoptimizeUnless, #138:IfFalse) -> B6
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #193:DeoptimizeUnless, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #165:Int64Constant[56]()
+     #194:AllocateRaw[Any, Young](#165:Int64Constant, #182:EffectPhi, #181:Merge)
+     #85:HeapConstant[0x1227d5200431 <Map(HOLEY_ELEMENTS)>]()
+     #104:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #85:HeapConstant, #194:AllocateRaw, #194:AllocateRaw)
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #104:StoreField, #194:AllocateRaw)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #103:StoreField, #194:AllocateRaw)
+     #101:StoreField[tagged base, 24, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #102:StoreField, #194:AllocateRaw)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #101:StoreField, #194:AllocateRaw)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #100:StoreField, #194:AllocateRaw)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #99:StoreField, #194:AllocateRaw)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #72:HeapConstant, #98:StoreField, #194:AllocateRaw)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #194:AllocateRaw)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#194:AllocateRaw, #160:Int64Constant, #114:StoreField, #194:AllocateRaw)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #194:AllocateRaw, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #113:StoreField, #194:AllocateRaw)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #172:Int64Constant[8589934592]()
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #194:AllocateRaw, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #127:Call, #127:Call)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #196:HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]()
+     #195:LoadField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #123:Call, #123:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #197:Word64Equal(#195:LoadField, #196:HeapConstant)
+     #198:DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](#197:Word64Equal, #120:FrameState, #195:LoadField, #123:Call)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #79:HeapConstant, #198:DeoptimizeUnless, #198:DeoptimizeUnless)
+     #146:Unreachable(#109:StoreField, #198:DeoptimizeUnless)
+     #199:Throw(#146:Unreachable, #198:DeoptimizeUnless) -> B6
+  + Block B6 (pred: B1 B5)
+     #65:End(#64:Return, #199:Throw)
+-- Graph after V8.TFStoreStoreElimination -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #162:Int64Constant[42949672960000]()
+     #190:Int64Constant[1]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #160:Int64Constant[0]()
+     #191:Word64And(#6:OsrValue, #190:Int64Constant)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #192:Word64Equal(#191:Word64And, #160:Int64Constant)
+     #193:DeoptimizeUnless[Eager:NotASmi:SafetyCheck](#192:Word64Equal, #141:FrameState, #0:Start, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#6:OsrValue, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #193:DeoptimizeUnless) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #193:DeoptimizeUnless, #138:IfFalse) -> B6
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #193:DeoptimizeUnless, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #165:Int64Constant[56]()
+     #194:AllocateRaw[Any, Young](#165:Int64Constant, #182:EffectPhi, #181:Merge)
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #194:AllocateRaw, #194:AllocateRaw)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #103:StoreField, #194:AllocateRaw)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #102:StoreField, #194:AllocateRaw)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #100:StoreField, #194:AllocateRaw)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #99:StoreField, #194:AllocateRaw)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #72:HeapConstant, #98:StoreField, #194:AllocateRaw)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #194:AllocateRaw)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#194:AllocateRaw, #160:Int64Constant, #114:StoreField, #194:AllocateRaw)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #194:AllocateRaw, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #113:StoreField, #194:AllocateRaw)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #172:Int64Constant[8589934592]()
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #194:AllocateRaw, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #127:Call, #127:Call)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #196:HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]()
+     #195:LoadField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #123:Call, #123:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #197:Word64Equal(#195:LoadField, #196:HeapConstant)
+     #198:DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](#197:Word64Equal, #120:FrameState, #195:LoadField, #123:Call)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #79:HeapConstant, #198:DeoptimizeUnless, #198:DeoptimizeUnless)
+     #146:Unreachable(#109:StoreField, #198:DeoptimizeUnless)
+     #199:Throw(#146:Unreachable, #198:DeoptimizeUnless) -> B6
+  + Block B6 (pred: B1 B5)
+     #65:End(#64:Return, #199:Throw)
+-- Graph after V8.TFControlFlowOptimization -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #162:Int64Constant[42949672960000]()
+     #190:Int64Constant[1]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #160:Int64Constant[0]()
+     #191:Word64And(#6:OsrValue, #190:Int64Constant)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #192:Word64Equal(#191:Word64And, #160:Int64Constant)
+     #193:DeoptimizeUnless[Eager:NotASmi:SafetyCheck](#192:Word64Equal, #141:FrameState, #0:Start, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#6:OsrValue, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #193:DeoptimizeUnless) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #193:DeoptimizeUnless, #138:IfFalse) -> B6
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #193:DeoptimizeUnless, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #165:Int64Constant[56]()
+     #194:AllocateRaw[Any, Young](#165:Int64Constant, #182:EffectPhi, #181:Merge)
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #194:AllocateRaw, #194:AllocateRaw)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #103:StoreField, #194:AllocateRaw)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #102:StoreField, #194:AllocateRaw)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #100:StoreField, #194:AllocateRaw)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #99:StoreField, #194:AllocateRaw)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #72:HeapConstant, #98:StoreField, #194:AllocateRaw)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #194:AllocateRaw)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#194:AllocateRaw, #160:Int64Constant, #114:StoreField, #194:AllocateRaw)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #194:AllocateRaw, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #113:StoreField, #194:AllocateRaw)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #172:Int64Constant[8589934592]()
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #194:AllocateRaw, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #127:Call, #127:Call)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #196:HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]()
+     #195:LoadField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #123:Call, #123:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #197:Word64Equal(#195:LoadField, #196:HeapConstant)
+     #198:DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](#197:Word64Equal, #120:FrameState, #195:LoadField, #123:Call)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #79:HeapConstant, #198:DeoptimizeUnless, #198:DeoptimizeUnless)
+     #146:Unreachable(#109:StoreField, #198:DeoptimizeUnless)
+     #199:Throw(#146:Unreachable, #198:DeoptimizeUnless) -> B6
+  + Block B6 (pred: B1 B5)
+     #65:End(#64:Return, #199:Throw)
+-- Graph after V8.TFLateOptimization -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #162:Int64Constant[42949672960000]()
+     #190:Int64Constant[1]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #160:Int64Constant[0]()
+     #191:Word64And(#6:OsrValue, #190:Int64Constant)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #192:Word64Equal(#191:Word64And, #160:Int64Constant)
+     #193:DeoptimizeUnless[Eager:NotASmi:SafetyCheck](#192:Word64Equal, #141:FrameState, #0:Start, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#6:OsrValue, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #193:DeoptimizeUnless) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #193:DeoptimizeUnless, #138:IfFalse) -> B6
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #193:DeoptimizeUnless, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #165:Int64Constant[56]()
+     #194:AllocateRaw[Any, Young](#165:Int64Constant, #182:EffectPhi, #181:Merge)
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #103:StoreField[tagged base, 8, Any, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #194:AllocateRaw, #194:AllocateRaw)
+     #102:StoreField[tagged base, 16, Internal, kRepTaggedPointer|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #86:HeapConstant, #103:StoreField, #194:AllocateRaw)
+     #100:StoreField[tagged base, 32, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #102:StoreField, #194:AllocateRaw)
+     #99:StoreField[tagged base, 40, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #100:StoreField, #194:AllocateRaw)
+     #98:StoreField[tagged base, 48, NonInternal, kRepTagged|kTypeAny, NoWriteBarrier, mutable](#194:AllocateRaw, #2:HeapConstant, #99:StoreField, #194:AllocateRaw)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #114:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #72:HeapConstant, #98:StoreField, #194:AllocateRaw)
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #194:AllocateRaw)
+     #113:StoreField[tagged base, 24, #a, Signed32, kRepTaggedSigned|kTypeInt32, NoWriteBarrier, const](#194:AllocateRaw, #160:Int64Constant, #114:StoreField, #194:AllocateRaw)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #194:AllocateRaw, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #113:StoreField, #194:AllocateRaw)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #172:Int64Constant[8589934592]()
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #194:AllocateRaw, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #127:Call, #127:Call)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #196:HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]()
+     #195:LoadField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #123:Call, #123:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #197:Word64Equal(#195:LoadField, #196:HeapConstant)
+     #198:DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](#197:Word64Equal, #120:FrameState, #195:LoadField, #123:Call)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:StoreField[tagged base, 0, OtherInternal, kRepTaggedPointer|kTypeAny, MapWriteBarrier, mutable](#194:AllocateRaw, #79:HeapConstant, #198:DeoptimizeUnless, #198:DeoptimizeUnless)
+     #146:Unreachable(#109:StoreField, #198:DeoptimizeUnless)
+     #199:Throw(#146:Unreachable, #198:DeoptimizeUnless) -> B6
+  + Block B6 (pred: B1 B5)
+     #65:End(#64:Return, #199:Throw)
+-- Graph after V8.TFMemoryOptimization -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #160:Int64Constant[0]()
+     #162:Int64Constant[42949672960000]()
+     #190:Int64Constant[1]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #191:Word64And(#6:OsrValue, #190:Int64Constant)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #192:Word64Equal(#191:Word64And, #160:Int64Constant)
+     #193:DeoptimizeUnless[Eager:NotASmi:SafetyCheck](#192:Word64Equal, #141:FrameState, #0:Start, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#6:OsrValue, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #193:DeoptimizeUnless) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #193:DeoptimizeUnless, #138:IfFalse) -> B9
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #193:DeoptimizeUnless, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #205:ExternalConstant[0x560630bdb8c8]()
+     #208:Load[kRepWord64](#205:ExternalConstant, #160:Int64Constant, #182:EffectPhi, #181:Merge)
+     #206:ExternalConstant[0x560630bdb8d0]()
+     #207:Int64Constant[56]()
+     #209:Load[kRepWord64](#206:ExternalConstant, #160:Int64Constant, #208:Load, #181:Merge)
+     #210:Int64Add(#208:Load, #207:Int64Constant)
+     #211:Uint64LessThan(#210:Int64Add, #209:Load)
+     #212:Branch[True|SafetyCheck](#211:Uint64LessThan, #181:Merge) -> B7, B6
+  + Block B6 (pred: B5)
+     #213:IfFalse(#212:Branch)
+     #204:HeapConstant[0x12518a1c4ca1 <Code BUILTIN AllocateRegularInYoungGeneration>]()
+     #215:Call[Code:Allocate Descriptor:r1s0i2f0](#204:HeapConstant, #207:Int64Constant, #209:Load, #213:IfFalse)
+     #216:BitcastTaggedToWord(#215:Call, #215:Call, #213:IfFalse)
+     #217:Int64Sub(#216:BitcastTaggedToWord, #190:Int64Constant)
+     Goto -> B8
+  + Block B7 (pred: B5)
+     #214:IfTrue(#212:Branch)
+     Goto -> B8
+  + Block B8 (pred: B7 B6)
+     #218:Merge(#214:IfTrue, #213:IfFalse)
+     #220:Phi[kRepWord64](#208:Load, #217:Int64Sub, #218:Merge)
+     #219:EffectPhi(#209:Load, #216:BitcastTaggedToWord, #218:Merge)
+     #165:Int64Constant[56]()
+     #221:Int64Add(#220:Phi, #165:Int64Constant)
+     #222:Store[(kRepWord64 : NoWriteBarrier)](#205:ExternalConstant, #160:Int64Constant, #221:Int64Add, #219:EffectPhi, #218:Merge)
+     #223:Int64Add(#220:Phi, #190:Int64Constant)
+     #224:BitcastWordToTagged(#223:Int64Add, #222:Store, #218:Merge)
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #225:Int64Constant[7]()
+     #103:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #225:Int64Constant, #86:HeapConstant, #224:BitcastWordToTagged, #218:Merge)
+     #226:Int64Constant[15]()
+     #102:Store[(kRepTaggedPointer : NoWriteBarrier)](#224:BitcastWordToTagged, #226:Int64Constant, #86:HeapConstant, #103:Store, #218:Merge)
+     #227:Int64Constant[31]()
+     #100:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #227:Int64Constant, #2:HeapConstant, #102:Store, #218:Merge)
+     #228:Int64Constant[39]()
+     #99:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #228:Int64Constant, #2:HeapConstant, #100:Store, #218:Merge)
+     #229:Int64Constant[47]()
+     #98:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #229:Int64Constant, #2:HeapConstant, #99:Store, #218:Merge)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #230:Int64Constant[-1]()
+     #114:Store[(kRepTaggedPointer : NoWriteBarrier)](#224:BitcastWordToTagged, #230:Int64Constant, #72:HeapConstant, #98:Store, #218:Merge)
+     #231:Int64Constant[23]()
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #224:BitcastWordToTagged)
+     #113:Store[(kRepTaggedSigned : NoWriteBarrier)](#224:BitcastWordToTagged, #231:Int64Constant, #160:Int64Constant, #114:Store, #218:Merge)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #224:BitcastWordToTagged, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #113:Store, #218:Merge)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #172:Int64Constant[8589934592]()
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #224:BitcastWordToTagged, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #127:Call, #127:Call)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #196:HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]()
+     #195:Load[kRepTaggedPointer|kTypeAny](#224:BitcastWordToTagged, #230:Int64Constant, #123:Call, #123:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #197:Word64Equal(#195:Load, #196:HeapConstant)
+     #198:DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](#197:Word64Equal, #120:FrameState, #195:Load, #123:Call)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:Store[(kRepTaggedPointer : MapWriteBarrier)](#224:BitcastWordToTagged, #230:Int64Constant, #79:HeapConstant, #198:DeoptimizeUnless, #198:DeoptimizeUnless)
+     #146:Unreachable(#109:Store, #198:DeoptimizeUnless)
+     #199:Throw(#146:Unreachable, #198:DeoptimizeUnless) -> B9
+  + Block B9 (pred: B1 B8)
+     #65:End(#64:Return, #199:Throw)
+-- Graph after V8.TFMachineOperatorOptimization -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #160:Int64Constant[0]()
+     #162:Int64Constant[42949672960000]()
+     #190:Int64Constant[1]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #191:Word64And(#6:OsrValue, #190:Int64Constant)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #192:Word64Equal(#191:Word64And, #160:Int64Constant)
+     #193:DeoptimizeUnless[Eager:NotASmi:SafetyCheck](#192:Word64Equal, #141:FrameState, #0:Start, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#6:OsrValue, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #193:DeoptimizeUnless) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #193:DeoptimizeUnless, #138:IfFalse) -> B9
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #193:DeoptimizeUnless, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #205:ExternalConstant[0x560630bdb8c8]()
+     #208:Load[kRepWord64](#205:ExternalConstant, #160:Int64Constant, #182:EffectPhi, #181:Merge)
+     #206:ExternalConstant[0x560630bdb8d0]()
+     #207:Int64Constant[56]()
+     #209:Load[kRepWord64](#206:ExternalConstant, #160:Int64Constant, #208:Load, #181:Merge)
+     #210:Int64Add(#208:Load, #207:Int64Constant)
+     #211:Uint64LessThan(#210:Int64Add, #209:Load)
+     #232:Int64Constant[-1]()
+     #212:Branch[True|SafetyCheck](#211:Uint64LessThan, #181:Merge) -> B7, B6
+  + Block B6 (pred: B5)
+     #213:IfFalse(#212:Branch)
+     #204:HeapConstant[0x12518a1c4ca1 <Code BUILTIN AllocateRegularInYoungGeneration>]()
+     #215:Call[Code:Allocate Descriptor:r1s0i2f0](#204:HeapConstant, #207:Int64Constant, #209:Load, #213:IfFalse)
+     #216:BitcastTaggedToWord(#215:Call, #215:Call, #213:IfFalse)
+     #217:Int64Add(#216:BitcastTaggedToWord, #232:Int64Constant)
+     Goto -> B8
+  + Block B7 (pred: B5)
+     #214:IfTrue(#212:Branch)
+     Goto -> B8
+  + Block B8 (pred: B7 B6)
+     #218:Merge(#214:IfTrue, #213:IfFalse)
+     #220:Phi[kRepWord64](#208:Load, #217:Int64Add, #218:Merge)
+     #219:EffectPhi(#209:Load, #216:BitcastTaggedToWord, #218:Merge)
+     #221:Int64Add(#220:Phi, #207:Int64Constant)
+     #222:Store[(kRepWord64 : NoWriteBarrier)](#205:ExternalConstant, #160:Int64Constant, #221:Int64Add, #219:EffectPhi, #218:Merge)
+     #223:Int64Add(#220:Phi, #190:Int64Constant)
+     #224:BitcastWordToTagged(#223:Int64Add, #222:Store, #218:Merge)
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #225:Int64Constant[7]()
+     #103:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #225:Int64Constant, #86:HeapConstant, #224:BitcastWordToTagged, #218:Merge)
+     #226:Int64Constant[15]()
+     #102:Store[(kRepTaggedPointer : NoWriteBarrier)](#224:BitcastWordToTagged, #226:Int64Constant, #86:HeapConstant, #103:Store, #218:Merge)
+     #227:Int64Constant[31]()
+     #100:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #227:Int64Constant, #2:HeapConstant, #102:Store, #218:Merge)
+     #228:Int64Constant[39]()
+     #99:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #228:Int64Constant, #2:HeapConstant, #100:Store, #218:Merge)
+     #229:Int64Constant[47]()
+     #98:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #229:Int64Constant, #2:HeapConstant, #99:Store, #218:Merge)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #114:Store[(kRepTaggedPointer : NoWriteBarrier)](#224:BitcastWordToTagged, #232:Int64Constant, #72:HeapConstant, #98:Store, #218:Merge)
+     #231:Int64Constant[23]()
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #224:BitcastWordToTagged)
+     #113:Store[(kRepTaggedSigned : NoWriteBarrier)](#224:BitcastWordToTagged, #231:Int64Constant, #160:Int64Constant, #114:Store, #218:Merge)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #224:BitcastWordToTagged, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #113:Store, #218:Merge)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #172:Int64Constant[8589934592]()
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #224:BitcastWordToTagged, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #127:Call, #127:Call)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #196:HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]()
+     #195:Load[kRepTaggedPointer|kTypeAny](#224:BitcastWordToTagged, #232:Int64Constant, #123:Call, #123:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #197:Word64Equal(#195:Load, #196:HeapConstant)
+     #198:DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](#197:Word64Equal, #120:FrameState, #195:Load, #123:Call)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:Store[(kRepTaggedPointer : MapWriteBarrier)](#224:BitcastWordToTagged, #232:Int64Constant, #79:HeapConstant, #198:DeoptimizeUnless, #198:DeoptimizeUnless)
+     #146:Unreachable(#109:Store, #198:DeoptimizeUnless)
+     #199:Throw(#146:Unreachable, #198:DeoptimizeUnless) -> B9
+  + Block B9 (pred: B1 B8)
+     #65:End(#64:Return, #199:Throw)
+-- Graph after V8.TFLateGraphTrimming -- 
+  + Block B0 (pred:)
+     #0:Start()
+     #6:OsrValue[3](#0:Start)
+     #5:OsrValue[0](#0:Start)
+     #4:OsrValue[-1](#0:Start)
+     #160:Int64Constant[0]()
+     #162:Int64Constant[42949672960000]()
+     #190:Int64Constant[1]()
+     #68:HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]()
+     #164:TypedStateValues[kRepTagged|kTypeAny|dense](#162:Int64Constant)
+     #142:TypedStateValues[kRepTagged|kTypeAny|sparse:^...](#6:OsrValue)
+     #19:TypedStateValues[kRepTagged|kTypeAny|dense](#5:OsrValue)
+     #191:Word64And(#6:OsrValue, #190:Int64Constant)
+     #141:FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #164:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #192:Word64Equal(#191:Word64And, #160:Int64Constant)
+     #193:DeoptimizeUnless[Eager:NotASmi:SafetyCheck](#192:Word64Equal, #141:FrameState, #0:Start, #0:Start)
+     #159:Int32Constant[0]()
+     #2:HeapConstant[0x1bbb983c04a9 <undefined>]()
+     #140:Int64LessThan(#6:OsrValue, #162:Int64Constant)
+     #139:Branch[None|NoSafetyCheck](#140:Int64LessThan, #193:DeoptimizeUnless) -> B2, B1
+  + Block B1 (pred: B0)
+     #138:IfFalse(#139:Branch)
+     #64:Return(#159:Int32Constant, #2:HeapConstant, #193:DeoptimizeUnless, #138:IfFalse) -> B9
+  + Block B2 (pred: B0)
+     #137:IfTrue(#139:Branch)
+     #174:ExternalConstant[0x560630b6abd8]()
+     #176:LoadStackPointer()
+     #175:Load[kRepWord64](#174:ExternalConstant, #160:Int64Constant, #193:DeoptimizeUnless, #137:IfTrue)
+     #177:Uint64LessThan(#175:Load, #176:LoadStackPointer)
+     #163:TypedStateValues[|sparse:.]()
+     #178:Branch[True|SafetyCheck](#177:Uint64LessThan, #137:IfTrue) -> B4, B3
+  + Block B3 (pred: B2)
+     #180:IfFalse(#178:Branch)
+     #135:FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #142:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #32:HeapConstant[0x093fea341829 <NativeContext[244]>]()
+     #183:ExternalConstant[0x7fbf02397f40<StackGuard.entry>]()
+     #184:HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]()
+     #136:Call[Code:StackGuard:r1s0i4f1](#184:HeapConstant, #183:ExternalConstant, #159:Int32Constant, #32:HeapConstant, #135:FrameState, #175:Load, #180:IfFalse)
+     Goto -> B5
+  + Block B4 (pred: B2)
+     #179:IfTrue(#178:Branch)
+     Goto -> B5
+  + Block B5 (pred: B4 B3)
+     #181:Merge(#179:IfTrue, #136:Call)
+     #182:EffectPhi(#175:Load, #136:Call, #181:Merge)
+     #205:ExternalConstant[0x560630bdb8c8]()
+     #208:Load[kRepWord64](#205:ExternalConstant, #160:Int64Constant, #182:EffectPhi, #181:Merge)
+     #206:ExternalConstant[0x560630bdb8d0]()
+     #207:Int64Constant[56]()
+     #209:Load[kRepWord64](#206:ExternalConstant, #160:Int64Constant, #208:Load, #181:Merge)
+     #210:Int64Add(#208:Load, #207:Int64Constant)
+     #211:Uint64LessThan(#210:Int64Add, #209:Load)
+     #232:Int64Constant[-1]()
+     #212:Branch[True|SafetyCheck](#211:Uint64LessThan, #181:Merge) -> B7, B6
+  + Block B6 (pred: B5)
+     #213:IfFalse(#212:Branch)
+     #204:HeapConstant[0x12518a1c4ca1 <Code BUILTIN AllocateRegularInYoungGeneration>]()
+     #215:Call[Code:Allocate Descriptor:r1s0i2f0](#204:HeapConstant, #207:Int64Constant, #209:Load, #213:IfFalse)
+     #216:BitcastTaggedToWord(#215:Call, #215:Call, #213:IfFalse)
+     #217:Int64Add(#216:BitcastTaggedToWord, #232:Int64Constant)
+     Goto -> B8
+  + Block B7 (pred: B5)
+     #214:IfTrue(#212:Branch)
+     Goto -> B8
+  + Block B8 (pred: B7 B6)
+     #218:Merge(#214:IfTrue, #213:IfFalse)
+     #220:Phi[kRepWord64](#208:Load, #217:Int64Add, #218:Merge)
+     #219:EffectPhi(#209:Load, #216:BitcastTaggedToWord, #218:Merge)
+     #221:Int64Add(#220:Phi, #207:Int64Constant)
+     #222:Store[(kRepWord64 : NoWriteBarrier)](#205:ExternalConstant, #160:Int64Constant, #221:Int64Add, #219:EffectPhi, #218:Merge)
+     #223:Int64Add(#220:Phi, #190:Int64Constant)
+     #224:BitcastWordToTagged(#223:Int64Add, #222:Store, #218:Merge)
+     #86:HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]()
+     #225:Int64Constant[7]()
+     #103:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #225:Int64Constant, #86:HeapConstant, #224:BitcastWordToTagged, #218:Merge)
+     #226:Int64Constant[15]()
+     #102:Store[(kRepTaggedPointer : NoWriteBarrier)](#224:BitcastWordToTagged, #226:Int64Constant, #86:HeapConstant, #103:Store, #218:Merge)
+     #227:Int64Constant[31]()
+     #100:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #227:Int64Constant, #2:HeapConstant, #102:Store, #218:Merge)
+     #228:Int64Constant[39]()
+     #99:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #228:Int64Constant, #2:HeapConstant, #100:Store, #218:Merge)
+     #229:Int64Constant[47]()
+     #98:Store[(kRepTagged : NoWriteBarrier)](#224:BitcastWordToTagged, #229:Int64Constant, #2:HeapConstant, #99:Store, #218:Merge)
+     #72:HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]()
+     #114:Store[(kRepTaggedPointer : NoWriteBarrier)](#224:BitcastWordToTagged, #232:Int64Constant, #72:HeapConstant, #98:Store, #218:Merge)
+     #231:Int64Constant[23]()
+     #132:TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](#6:OsrValue, #224:BitcastWordToTagged)
+     #113:Store[(kRepTaggedSigned : NoWriteBarrier)](#224:BitcastWordToTagged, #231:Int64Constant, #160:Int64Constant, #114:Store, #218:Merge)
+     #126:FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #185:NumberConstant[3]()
+     #168:Int64Constant[4294967296]()
+     #167:Int64Constant[4398046511104]()
+     #186:HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]()
+     #127:Call[Code:Store Descriptor:r1s0i6f1](#186:HeapConstant, #224:BitcastWordToTagged, #167:Int64Constant, #168:Int64Constant, #185:NumberConstant, #4:OsrValue, #126:FrameState, #113:Store, #218:Merge)
+     #122:FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #163:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #50:HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]()
+     #187:HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]()
+     #172:Int64Constant[8589934592]()
+     #123:Call[Code:DeleteProperty Descriptor:r1s0i5f1](#187:HeapConstant, #224:BitcastWordToTagged, #50:HeapConstant, #160:Int64Constant, #4:OsrValue, #122:FrameState, #127:Call, #127:Call)
+     #171:TypedStateValues[kRepTagged|kTypeAny|dense](#172:Int64Constant)
+     #196:HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]()
+     #195:Load[kRepTaggedPointer|kTypeAny](#224:BitcastWordToTagged, #232:Int64Constant, #123:Call, #123:Call)
+     #120:FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](#19:TypedStateValues, #132:TypedStateValues, #171:TypedStateValues, #4:OsrValue, #68:HeapConstant, #0:Start)
+     #197:Word64Equal(#195:Load, #196:HeapConstant)
+     #198:DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](#197:Word64Equal, #120:FrameState, #195:Load, #123:Call)
+     #79:HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]()
+     #109:Store[(kRepTaggedPointer : MapWriteBarrier)](#224:BitcastWordToTagged, #232:Int64Constant, #79:HeapConstant, #198:DeoptimizeUnless, #198:DeoptimizeUnless)
+     #146:Unreachable(#109:Store, #198:DeoptimizeUnless)
+     #199:Throw(#146:Unreachable, #198:DeoptimizeUnless) -> B9
+  + Block B9 (pred: B1 B8)
+     #65:End(#64:Return, #199:Throw)
+-- Schedule --------------------------------------
+--- BLOCK B0 ---
+  0: Start
+  6: OsrValue[3](0)
+  5: OsrValue[0](0)
+  4: OsrValue[-1](0)
+  160: Int64Constant[0]
+  162: Int64Constant[42949672960000]
+  190: Int64Constant[1]
+  68: HeapConstant[0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>]
+  164: TypedStateValues[kRepTagged|kTypeAny|dense](162)
+  142: TypedStateValues[kRepTagged|kTypeAny|sparse:^...](6)
+  19: TypedStateValues[kRepTagged|kTypeAny|dense](5)
+  191: Word64And(6, 190)
+  141: FrameState[INTERPRETED_FRAME, 8, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 142, 164, 4, 68, 0)
+  192: Word64Equal(191, 160)
+  193: DeoptimizeUnless[Eager:NotASmi:SafetyCheck](192, 141, 0, 0)
+  2: HeapConstant[0x1bbb983c04a9 <undefined>]
+  140: Int64LessThan(6, 162)
+  139: Branch[None|NoSafetyCheck](140, 193) -> B2, B1
+--- BLOCK B1 <- B0 ---
+  138: IfFalse(139)
+  233: Int32Constant[0]
+  64: Return(233, 2, 193, 138) -> B9
+--- BLOCK B2 <- B0 ---
+  137: IfTrue(139)
+  174: ExternalConstant[0x560630b6abd8]
+  176: LoadStackPointer
+  175: Load[kRepWord64](174, 160, 193, 137)
+  177: Uint64LessThan(175, 176)
+  163: TypedStateValues[|sparse:.]
+  178: Branch[True|SafetyCheck](177, 137) -> B4, B3
+--- BLOCK B3 (deferred) <- B2 ---
+  180: IfFalse(178)
+  135: FrameState[INTERPRETED_FRAME, 13, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 142, 163, 4, 68, 0)
+  32: HeapConstant[0x093fea341829 <NativeContext[244]>]
+  159: Int32Constant[0]
+  183: ExternalConstant[0x7fbf02397f40<StackGuard.entry>]
+  184: HeapConstant[0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>]
+  136: Call[Code:StackGuard:r1s0i4f1](184, 183, 159, 32, 135, 175, 180)
+  Goto -> B5
+--- BLOCK B4 <- B2 ---
+  179: IfTrue(178)
+  Goto -> B5
+--- BLOCK B5 <- B4, B3 ---
+  181: Merge(179, 136)
+  182: EffectPhi(175, 136, 181)
+  205: ExternalConstant[0x560630bdb8c8]
+  208: Load[kRepWord64](205, 160, 182, 181)
+  206: ExternalConstant[0x560630bdb8d0]
+  207: Int64Constant[56]
+  209: Load[kRepWord64](206, 160, 208, 181)
+  210: Int64Add(208, 207)
+  211: Uint64LessThan(210, 209)
+  232: Int64Constant[-1]
+  212: Branch[True|SafetyCheck](211, 181) -> B7, B6
+--- BLOCK B6 (deferred) <- B5 ---
+  213: IfFalse(212)
+  204: HeapConstant[0x12518a1c4ca1 <Code BUILTIN AllocateRegularInYoungGeneration>]
+  215: Call[Code:Allocate Descriptor:r1s0i2f0](204, 207, 209, 213)
+  216: BitcastTaggedToWord(215, 215, 213)
+  217: Int64Add(216, 232)
+  Goto -> B8
+--- BLOCK B7 <- B5 ---
+  214: IfTrue(212)
+  Goto -> B8
+--- BLOCK B8 <- B7, B6 ---
+  218: Merge(214, 213)
+  220: Phi[kRepWord64](208, 217, 218)
+  219: EffectPhi(209, 216, 218)
+  221: Int64Add(220, 207)
+  222: Store[(kRepWord64 : NoWriteBarrier)](205, 160, 221, 219, 218)
+  223: Int64Add(220, 190)
+  224: BitcastWordToTagged(223, 222, 218)
+  86: HeapConstant[0x1bbb983c0bf9 <FixedArray[0]>]
+  225: Int64Constant[7]
+  103: Store[(kRepTagged : NoWriteBarrier)](224, 225, 86, 224, 218)
+  226: Int64Constant[15]
+  102: Store[(kRepTaggedPointer : NoWriteBarrier)](224, 226, 86, 103, 218)
+  227: Int64Constant[31]
+  100: Store[(kRepTagged : NoWriteBarrier)](224, 227, 2, 102, 218)
+  228: Int64Constant[39]
+  99: Store[(kRepTagged : NoWriteBarrier)](224, 228, 2, 100, 218)
+  229: Int64Constant[47]
+  98: Store[(kRepTagged : NoWriteBarrier)](224, 229, 2, 99, 218)
+  72: HeapConstant[0x1227d520a521 <Map(HOLEY_ELEMENTS)>]
+  114: Store[(kRepTaggedPointer : NoWriteBarrier)](224, 232, 72, 98, 218)
+  231: Int64Constant[23]
+  132: TypedStateValues[kRepTagged|kTypeAny, kRepTagged|kTypeAny|sparse:^^..](6, 224)
+  113: Store[(kRepTaggedSigned : NoWriteBarrier)](224, 231, 160, 114, 218)
+  126: FrameState[INTERPRETED_FRAME, 30, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 163, 4, 68, 0)
+  185: NumberConstant[3]
+  168: Int64Constant[4294967296]
+  167: Int64Constant[4398046511104]
+  186: HeapConstant[0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>]
+  127: Call[Code:Store Descriptor:r1s0i6f1](186, 224, 167, 168, 185, 4, 126, 113, 218)
+  122: FrameState[INTERPRETED_FRAME, 36, PokeAt(0), 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 163, 4, 68, 0)
+  50: HeapConstant[0x1bbb983fb9c9 <String[#1]: a>]
+  187: HeapConstant[0x12518a1c6981 <Code BUILTIN DeleteProperty>]
+  172: Int64Constant[8589934592]
+  123: Call[Code:DeleteProperty Descriptor:r1s0i5f1](187, 224, 50, 160, 4, 122, 127, 127)
+  171: TypedStateValues[kRepTagged|kTypeAny|dense](172)
+  196: HeapConstant[0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>]
+  195: Load[kRepTaggedPointer|kTypeAny](224, 232, 123, 123)
+  120: FrameState[INTERPRETED_FRAME, 40, Ignore, 0x093fea35f821 <SharedFunctionInfo f>](19, 132, 171, 4, 68, 0)
+  197: Word64Equal(195, 196)
+  198: DeoptimizeUnless[Eager:WrongMap:CriticalSafetyCheck](197, 120, 195, 123)
+  79: HeapConstant[0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>]
+  109: Store[(kRepTaggedPointer : MapWriteBarrier)](224, 232, 79, 198, 198)
+  146: Unreachable(109, 198)
+  199: Throw(146, 198) -> B9
+--- BLOCK B9 <- B1, B8 ---
+  65: End(64, 199)
+----- Instruction sequence before register allocation -----
+IMM#0: -1l
+IMM#1: -1l
+IMM#2: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#3: 8589934592l
+IMM#4: 0x12518a1c6981 <Code BUILTIN DeleteProperty>
+IMM#5: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#6: 0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>
+IMM#7: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#8: 23l
+IMM#9: 0l
+IMM#10: -1l
+IMM#11: 47l
+IMM#12: 39l
+IMM#13: 31l
+IMM#14: 15l
+IMM#15: 7l
+IMM#16: 1l
+IMM#17: 56l
+IMM#18: RPO8
+IMM#19: RPO8
+IMM#20: -1l
+IMM#21: 0x12518a1c4ca1 <Code BUILTIN AllocateRegularInYoungGeneration>
+IMM#22: RPO7
+IMM#23: RPO6
+IMM#24: 56l
+IMM#25: RPO5
+IMM#26: RPO5
+IMM#27: 0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>
+IMM#28: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#29: RPO4
+IMM#30: RPO3
+IMM#31: RPO2
+IMM#32: RPO1
+IMM#33: 1l
+IMM#34: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#35: 42949672960000l
+CST#0: v1 = 0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>
+CST#1: v4 = 0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>
+CST#2: v9 = 0x1bbb983fb9c9 <String[#1]: a>
+CST#3: v10 = 0l
+CST#4: v12 = 4398046511104l
+CST#5: v13 = 4294967296l
+CST#6: v14 = 3
+CST#7: v15 = 0x1227d520a521 <Map(HOLEY_ELEMENTS)>
+CST#8: v16 = 0x1bbb983c04a9 <undefined>
+CST#9: v17 = 0x1bbb983c0bf9 <FixedArray[0]>
+CST#10: v25 = 56l
+CST#11: v28 = 140458352803648
+CST#12: v29 = 0
+CST#13: v30 = 0x093fea341829 <NativeContext[244]>
+CST#14: v31 = 42949672960000l
+B0: AO#0  instructions: [0, 8)
+ predecessors:
+       0: gap () () 
+          [stack:6|t] = ArchNop
+       1: gap (v7(-) = [stack:6|t];) () 
+          [stack:-1|t] = ArchNop
+       2: gap (v5(-) = [stack:-1|t];) () 
+          [rsi|R|t] = ArchNop
+       3: gap (v6(-) = [rsi|R|t];) () 
+          [constant:10] = ArchNop
+       4: gap () () 
+          [constant:31] = ArchNop
+       5: gap () () 
+          X64Test && deoptimize if not equal v7 [immediate:33] #4 [immediate:34] v5(-) v6(S) v7(-) [immediate:35]
+       6: gap () () 
+          [constant:16] = ArchNop
+       7: gap () () 
+          X64Cmp && branch if signed less than v7(R) v31 [immediate:31] [immediate:32]
+ successors: B2 B1
+B1: AO#1 (no frame)  instructions: [8, 9)
+ predecessors: B0
+       8: gap () ([rax|R|t] = v16(-);) 
+          ArchRet #0 [rax|R|t]
+ successors: B9
+B2: AO#2 (no frame)  instructions: [9, 10)
+ predecessors: B0
+       9: gap () () 
+          X64StackCheck && branch if unsigned greater than [immediate:29] [immediate:30]
+ successors: B4 B3
+B3: AO#8 (deferred) (no frame)  instructions: [10, 15)
+ predecessors: B2
+      10: gap () () 
+          [constant:30] = ArchNop
+      11: gap () () 
+          [constant:29] = ArchNop
+      12: gap () () 
+          [constant:28] = ArchNop
+      13: gap () ([rbx|R|w64] = v28(-); [rax|R|w64] = v29(-); [rsi|R|t] = v30(-);) 
+          [rax|R|t] = ArchCallCodeObject [immediate:27] #-1 #3 [immediate:28] v5(S) v6(S) v7(S) [rbx|R|w64] [rax|R|w64] [rsi|R|t]
+      14: gap () () 
+          ArchJmp [immediate:26]
+ successors: B5
+B4: AO#3 (no frame)  instructions: [15, 16)
+ predecessors: B2
+      15: gap () () 
+          ArchJmp [immediate:25]
+ successors: B5
+B5: AO#4 (no frame)  instructions: [16, 20)
+ predecessors: B4 B3
+      16: gap () () 
+          v21(R) = X64Movq : Root #502536
+      17: gap () () 
+          [constant:25] = ArchNop
+      18: gap () () 
+          v26(R) = X64Lea : MRI v21(R) [immediate:24]
+      19: gap () () 
+          X64Cmp : Root && branch if unsigned greater than #502544 v26(R) [immediate:22] [immediate:23]
+ successors: B7 B6
+B6: AO#9 (deferred) (no frame)  instructions: [20, 23)
+ predecessors: B5
+      20: gap () ([rdx|R|w64] = v25(-);) 
+          [rax|R|tp] = ArchCallCodeObject [immediate:21] #-1 [rdx|R|w64]
+      21: gap (v24(-) = [rax|R|tp];) () 
+          v22(R) = X64Lea : MRI v24(R) [immediate:20]
+      22: gap () (v19 = v22(-);) 
+          ArchJmp [immediate:19]
+ successors: B8
+B7: AO#5 (no frame)  instructions: [23, 24)
+ predecessors: B5
+      23: gap () (v19 = v21(-);) 
+          ArchJmp [immediate:18]
+ successors: B8
+B8: AO#6 (no frame)  instructions: [24, 49)
+ predecessors: B7 B6
+     phi: v19 = v21 v22
+      24: gap () () 
+          v20(R) = X64Lea : MRI v19(R) [immediate:17]
+      25: gap () () 
+          X64Movq : Root #502536 v20(R)
+      26: gap () () 
+          v18(R) = X64Lea : MRI v19(R) [immediate:16]
+      27: gap () (v0 = v18(-);) 
+          v0(1) = ArchNop v0
+      28: gap () () 
+          [constant:17] = ArchNop
+      29: gap () () 
+          X64Movq : MRI v0(R) [immediate:15] v17(R)
+      30: gap () () 
+          X64Movq : MRI v0(R) [immediate:14] v17(R)
+      31: gap () () 
+          X64Movq : MRI v0(R) [immediate:13] v16(R)
+      32: gap () () 
+          X64Movq : MRI v0(R) [immediate:12] v16(R)
+      33: gap () () 
+          X64Movq : MRI v0(R) [immediate:11] v16(R)
+      34: gap () () 
+          [constant:15] = ArchNop
+      35: gap () () 
+          X64Movq : MRI v0(R) [immediate:10] v15(R)
+      36: gap () () 
+          X64Movq : MRI v0(R) [immediate:8] [immediate:9]
+      37: gap () () 
+          [constant:14] = ArchNop
+      38: gap () () 
+          [constant:13] = ArchNop
+      39: gap () () 
+          [constant:12] = ArchNop
+      40: gap () ([rdx|R|t] = v0(-); [rcx|R|w64] = v12(-); [rax|R|w64] = v13(-); [rdi|R|w64] = v14(-); [rsi|R|t] = v6(-);) 
+          [rax|R|t] = ArchCallCodeObject [immediate:6] #-1 #2 [immediate:7] v5(S) v6(S) v7(S) v0(S) [rdx|R|t] [rcx|R|w64] [rax|R|w64] [rdi|R|w64] [rsi|R|t]
+      41: gap () () 
+          [constant:9] = ArchNop
+      42: gap () ([rax|R|t] = v0(-); [rbx|R|t] = v9(-); [rcx|R|w64] = v10(-); [rsi|R|t] = v6(-);) 
+          [rax|R|t] = ArchCallCodeObject [immediate:4] #-1 #1 [immediate:5] v5(S) v6(S) v7(S) v0(S) [rax|R|t] [rbx|R|t] [rcx|R|w64] [rsi|R|t]
+      43: gap () () 
+          [constant:4] = ArchNop
+      44: gap () () 
+          X64Cmp : MRI && deoptimize if not equal v0(R) [immediate:1] v4(R) #0 [immediate:2] v5(-) v6(S) v7(-) v0(-) [immediate:3]
+      45: gap () () 
+          [constant:1] = ArchNop
+      46: gap () () 
+          ArchStoreWithWriteBarrier : MRI v0(R) [immediate:0] v1(R)
+      47: gap () () 
+          ArchDebugBreak
+      48: gap () () 
+          ArchThrowTerminator
+ successors: B9
+B9: AO#7 (no frame)  instructions: [49, 50)
+ predecessors: B1 B8
+      49: gap () () 
+          ArchNop
+ successors:
+----- Instruction sequence after register allocation -----
+IMM#0: -1l
+IMM#1: -1l
+IMM#2: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#3: 8589934592l
+IMM#4: 0x12518a1c6981 <Code BUILTIN DeleteProperty>
+IMM#5: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#6: 0x12518a1cbcc1 <Code BUILTIN KeyedStoreICTrampoline>
+IMM#7: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#8: 23l
+IMM#9: 0l
+IMM#10: -1l
+IMM#11: 47l
+IMM#12: 39l
+IMM#13: 31l
+IMM#14: 15l
+IMM#15: 7l
+IMM#16: 1l
+IMM#17: 56l
+IMM#18: RPO8
+IMM#19: RPO8
+IMM#20: -1l
+IMM#21: 0x12518a1c4ca1 <Code BUILTIN AllocateRegularInYoungGeneration>
+IMM#22: RPO7
+IMM#23: RPO6
+IMM#24: 56l
+IMM#25: RPO5
+IMM#26: RPO5
+IMM#27: 0x12518a1d3761 <Code BUILTIN CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit>
+IMM#28: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#29: RPO4
+IMM#30: RPO3
+IMM#31: RPO2
+IMM#32: RPO1
+IMM#33: 1l
+IMM#34: 0x093fea35f9e1 <JSFunction f (sfi = 0x93fea35f821)>
+IMM#35: 42949672960000l
+CST#0: v1 = 0x1227d520a611 <Map(DICTIONARY_ELEMENTS)>
+CST#1: v4 = 0x1227d520a571 <Map(DICTIONARY_ELEMENTS)>
+CST#2: v9 = 0x1bbb983fb9c9 <String[#1]: a>
+CST#3: v10 = 0l
+CST#4: v12 = 4398046511104l
+CST#5: v13 = 4294967296l
+CST#6: v14 = 3
+CST#7: v15 = 0x1227d520a521 <Map(HOLEY_ELEMENTS)>
+CST#8: v16 = 0x1bbb983c04a9 <undefined>
+CST#9: v17 = 0x1bbb983c0bf9 <FixedArray[0]>
+CST#10: v25 = 56l
+CST#11: v28 = 140458352803648
+CST#12: v29 = 0
+CST#13: v30 = 0x093fea341829 <NativeContext[244]>
+CST#14: v31 = 42949672960000l
+B0: AO#0  instructions: [0, 8)
+ predecessors:
+       0: gap () () 
+          [stack:6|t] = ArchNop
+       1: gap () () 
+          [stack:-1|t] = ArchNop
+       2: gap () () 
+          [rsi|R|t] = ArchNop
+       3: gap () () 
+          [constant:10] = ArchNop
+       4: gap () () 
+          [constant:31] = ArchNop
+       5: gap ([stack:11|t] = [rsi|R|t]; [r8|R|t] = [stack:6|t];) () 
+          X64Test && deoptimize if not equal [r8|R|t] [immediate:33] #4 [immediate:34] [stack:-1|t] [stack:11|t] [r8|R|t] [immediate:35]
+       6: gap () () 
+          [constant:16] = ArchNop
+       7: gap ([r9|R|w64] = [constant:31];) () 
+          X64Cmp && branch if signed less than [r8|R|t] [r9|R|w64] [immediate:31] [immediate:32]
+ successors: B2 B1
+B1: AO#1 (no frame)  instructions: [8, 9)
+ predecessors: B0
+       8: gap ([rax|R|t] = [constant:16];) () 
+          ArchRet #0 [rax|R|t]
+ successors: B9
+B2: AO#2 (no frame)  instructions: [9, 10)
+ predecessors: B0
+       9: gap ([rax|R|t] = [constant:16];) () 
+          X64StackCheck && branch if unsigned greater than [immediate:29] [immediate:30]
+ successors: B4 B3
+B3: AO#8 (deferred) (no frame)  instructions: [10, 15)
+ predecessors: B2
+      10: gap () () 
+          [constant:30] = ArchNop
+      11: gap () () 
+          [constant:29] = ArchNop
+      12: gap () () 
+          [constant:28] = ArchNop
+      13: gap ([rbx|R|w64] = [constant:28]; [rax|R|w64] = [constant:29]; [rsi|R|t] = [constant:30];) () 
+          [rax|R|t] = ArchCallCodeObject [immediate:27] #-1 #3 [immediate:28] [stack:-1|t] [stack:11|t] [stack:6|t] [rbx|R|w64] [rax|R|w64] [rsi|R|t]
+      14: gap ([r8|R|t] = [stack:6|t]; [rax|R|t] = [constant:16];) () 
+          ArchJmp [immediate:26]
+ successors: B5
+B4: AO#3 (no frame)  instructions: [15, 16)
+ predecessors: B2
+      15: gap () () 
+          ArchJmp [immediate:25]
+ successors: B5
+B5: AO#4 (no frame)  instructions: [16, 20)
+ predecessors: B4 B3
+      16: gap () () 
+          [r9|R|w64] = X64Movq : Root #502536
+      17: gap () () 
+          [constant:25] = ArchNop
+      18: gap () () 
+          [r11|R|w64] = X64Lea : MRI [r9|R|w64] [immediate:24]
+      19: gap () () 
+          X64Cmp : Root && branch if unsigned greater than #502544 [r11|R|w64] [immediate:22] [immediate:23]
+ successors: B7 B6
+B6: AO#9 (deferred) (no frame)  instructions: [20, 23)
+ predecessors: B5
+      20: gap ([rdx|R|w64] = [constant:25];) () 
+          [rax|R|tp] = ArchCallCodeObject [immediate:21] #-1 [rdx|R|w64]
+      21: gap () () 
+          [r9|R|w64] = X64Lea : MRI [rax|R|tp] [immediate:20]
+      22: gap ([r8|R|t] = [stack:6|t]; [rax|R|t] = [constant:16];) () 
+          ArchJmp [immediate:19]
+ successors: B8
+B7: AO#5 (no frame)  instructions: [23, 24)
+ predecessors: B5
+      23: gap () () 
+          ArchJmp [immediate:18]
+ successors: B8
+B8: AO#6  instructions: [24, 49)
+ predecessors: B7 B6
+     phi: [r9|R|w64] = v21 v22
+      24: gap () () 
+          [r11|R|w64] = X64Lea : MRI [r9|R|w64] [immediate:17]
+      25: gap () () 
+          X64Movq : Root #502536 [r11|R|w64]
+      26: gap () () 
+          [r9|R|w64] = X64Lea : MRI [r9|R|w64] [immediate:16]
+      27: gap () () 
+          [r9|R|t] = ArchNop [r9|R|t]
+      28: gap () () 
+          [constant:17] = ArchNop
+      29: gap ([r11|R|t] = [constant:17];) () 
+          X64Movq : MRI [r9|R|t] [immediate:15] [r11|R|t]
+      30: gap () () 
+          X64Movq : MRI [r9|R|t] [immediate:14] [r11|R|t]
+      31: gap () () 
+          X64Movq : MRI [r9|R|t] [immediate:13] [rax|R|t]
+      32: gap () () 
+          X64Movq : MRI [r9|R|t] [immediate:12] [rax|R|t]
+      33: gap () () 
+          X64Movq : MRI [r9|R|t] [immediate:11] [rax|R|t]
+      34: gap () () 
+          [constant:15] = ArchNop
+      35: gap ([r11|R|t] = [constant:15];) () 
+          X64Movq : MRI [r9|R|t] [immediate:10] [r11|R|t]
+      36: gap () () 
+          X64Movq : MRI [r9|R|t] [immediate:8] [immediate:9]
+      37: gap () () 
+          [constant:14] = ArchNop
+      38: gap () () 
+          [constant:13] = ArchNop
+      39: gap () () 
+          [constant:12] = ArchNop
+      40: gap ([stack:10|t] = [r9|R|t]; [rcx|R|w64] = [constant:12]; [rax|R|w64] = [constant:13]; [rdi|R|w64] = [constant:14]; [rdx|R|t] = [r9|R|t]; [rsi|R|t] = [stack:11|t];) () 
+          [rax|R|t] = ArchCallCodeObject [immediate:6] #-1 #2 [immediate:7] [stack:-1|t] [stack:11|t] [stack:6|t] [stack:10|t] [rdx|R|t] [rcx|R|w64] [rax|R|w64] [rdi|R|w64] [rsi|R|t]
+      41: gap () () 
+          [constant:9] = ArchNop
+      42: gap ([rbx|R|t] = [constant:9]; [rcx|R|w64] = [constant:10]; [rax|R|t] = [stack:10|t]; [rsi|R|t] = [stack:11|t];) () 
+          [rax|R|t] = ArchCallCodeObject [immediate:4] #-1 #1 [immediate:5] [stack:-1|t] [stack:11|t] [stack:6|t] [stack:10|t] [rax|R|t] [rbx|R|t] [rcx|R|w64] [rsi|R|t]
+      43: gap () () 
+          [constant:4] = ArchNop
+      44: gap ([r8|R|t] = [constant:4]; [r9|R|t] = [stack:10|t];) () 
+          X64Cmp : MRI && deoptimize if not equal [r9|R|t] [immediate:1] [r8|R|t] #0 [immediate:2] [stack:-1|t] [stack:11|t] [stack:6|t] [r9|R|t] [immediate:3]
+      45: gap () () 
+          [constant:1] = ArchNop
+      46: gap ([r8|R|t] = [constant:1];) () 
+          ArchStoreWithWriteBarrier : MRI [r9|R|t] [immediate:0] [r8|R|t]
+      47: gap () () 
+          ArchDebugBreak
+      48: gap () () 
+          ArchThrowTerminator
+ successors: B9
+B9: AO#7 (no frame)  instructions: [49, 50)
+ predecessors: B1 B8
+      49: gap () () 
+          ArchNop
+ successors:
+---------------------------------------------------
+Finished compiling method f using TurboFan
