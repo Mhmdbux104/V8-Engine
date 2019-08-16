@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7936047c_e46bd940",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3914,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-16T14:03:46Z",
+      "side": 1,
+      "message": "I think this method deserves a good-sized comment with the example(s) you drew in our discussion (maps a, b, c, with transitions a1, b1, b2, etc.).",
+      "revId": "c504bc4b3fbe615df833c46bbea8b2d5be002864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3b974f_cf111148",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4118,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-08-16T14:03:46Z",
+      "side": 1,
+      "message": "Wow, this is a great way of unifying the code for the concurrent and non-concurrent cases.",
+      "range": {
+        "startLine": 4116,
+        "startChar": 6,
+        "endLine": 4118,
+        "endChar": 75
+      },
+      "revId": "c504bc4b3fbe615df833c46bbea8b2d5be002864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
