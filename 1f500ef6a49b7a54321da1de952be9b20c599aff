@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce06fc6f_c826d131",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-16T09:48:43Z",
+      "side": 1,
+      "message": "suggestion: Could we pass the values individually instead of as a struct into the runtime function? I feel this would simplify things. There is a tight coupling between this call-site and the runtime function anyways, so the advantage of having a struct instead of individual arguments seems negligible. The runtime function can then assemble them into a struct to have a nice interface in the memory tracing API, no issues with that, my comment is only about the call of the runtime function itself.",
+      "range": {
+        "startLine": 3767,
+        "startChar": 62,
+        "endLine": 3767,
+        "endChar": 67
+      },
+      "revId": "1f500ef6a49b7a54321da1de952be9b20c599aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
