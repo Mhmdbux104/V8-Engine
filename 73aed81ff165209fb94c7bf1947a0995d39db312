@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "47ddb0b3_8c16cbb8",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-16T11:59:58Z",
+      "side": 1,
+      "message": "I noticed that we will simply kill the field at the first index in the range that contains something for this object and name, and then return (without checking or killing fields at the remaining field indices).\n\nI think this works, but should be expressed more explicitly. First, the correctness of this depends on a) 64-bit stores not overlapping (e.g. two consecutive 64-bit stores to offsets +8 and +12 would be impossible), and b) different representations not mixing (i.e. we don\u0027t load the higher 32-bits from a 64-bit store). In the absence of those assumptions, we should kill fields at all the indices. Given those assumptions, however, we can do the above, and exit early, since LookupField for a \"partially killed\" field will never succeed.\n\nSince all of this is not so obvious, I think it warrants a comment. Moreover, the code itself could acknowledge this by being explicit about only killing the first index; how about avoiding the loop and simply setting \u0027int index \u003d index_range.begin().i\u0027?",
+      "revId": "73aed81ff165209fb94c7bf1947a0995d39db312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5fb3013b_88d19883",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 5
