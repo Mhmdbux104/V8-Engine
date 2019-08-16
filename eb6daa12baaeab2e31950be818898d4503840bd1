@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb3d7f6_c45a801c",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-16T08:23:29Z",
+      "side": 1,
+      "message": "suggestion: The naming is somewhat inconsistent I feel, because the {CodeAssembler} could be used for more than just builtins. Could we call this either \"NewHeapNumberReadOnly\" or alternatively \"NewHeapNumberForCodeAssembler\" instead?",
+      "range": {
+        "startLine": 592,
+        "startChar": 21,
+        "endLine": 592,
+        "endChar": 44
+      },
+      "revId": "eb6daa12baaeab2e31950be818898d4503840bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
