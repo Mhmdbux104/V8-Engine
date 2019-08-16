@@ -1278,8 +1278,17 @@ RegExpBuiltinsAssembler::FastStoreLastIndex(FastJSRegExp, Smi): void;
 
 @hasSameInstanceTypeAsParent
 extern class JSRegExpResult extends JSArray {
+  cached_indices: JSRegExpResultIndices | Undefined;
+  match_info: RegExpMatchInfo | Undefined;
+  names: FixedArray | Undefined;
   index: Object;
   input: Object;
+  groups: Object;
+  indices: Object;
+}
+
+@hasSameInstanceTypeAsParent
+extern class JSRegExpResultIndices extends JSArray {
   groups: Object;
 }
 
