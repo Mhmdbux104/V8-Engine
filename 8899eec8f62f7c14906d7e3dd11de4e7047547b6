@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2b7db36_0db43a9f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-19T18:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa070b0_0f96879b",
+      "range": {
+        "startLine": 1988,
+        "startChar": 25,
+        "endLine": 1988,
+        "endChar": 44
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dace2970_1bd6f347",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc47af36_cf963c23",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-19T18:51:17Z",
+      "side": 1,
+      "message": "The private accessors can\u0027t be redefined - duplicates result in a SyntaxError. I added DCHECKs when looping through the properties to make sure that when adding a component to an accessor, it must be a assigning to a nullptr.",
+      "parentUuid": "dace2970_1bd6f347",
+      "range": {
+        "startLine": 2057,
+        "startChar": 6,
+        "endLine": 2061,
+        "endChar": 7
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8e5ba162_95b507d4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2069,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-19T18:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a31374_4910c671",
+      "range": {
+        "startLine": 2065,
+        "startChar": 6,
+        "endLine": 2069,
+        "endChar": 7
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9268552_6a739bfd",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee599590_a8b88ec7",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-19T18:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9268552_6a739bfd",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 27
+      },
+      "revId": "8899eec8f62f7c14906d7e3dd11de4e7047547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
