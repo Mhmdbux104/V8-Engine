@@ -2085,15 +2085,16 @@ void JSObjectData::SerializeRecursiveAsBoilerplate(JSHeapBroker* broker,
     } else {
       Handle<Object> value(boilerplate->RawFastPropertyAt(field_index),
                            isolate);
-      // In case of unboxed double fields we use a sentinel NaN value to mark
+      // In case of double fields we use a sentinel NaN value to mark
       // uninitialized fields. A boilerplate value with such a field may migrate
-      // from its unboxed double to a tagged representation. In the process the
-      // raw double is converted to a heap number. The sentinel value carries no
-      // special meaning when it occurs in a heap number, so we would like to
-      // recover the uninitialized value.
-      // We check for the sentinel here, specifically, since migrations might
-      // have been triggered as part of boilerplate serialization.
-      if (value->IsHeapNumber() &&
+      // from its double to a tagged representation. If the double is unboxed,
+      // the raw double is converted to a heap number, otherwise the (boxed)
+      // double ceases to be mutable, and becomes a normal heap number. The
+      // sentinel value carries no special meaning when it occurs in a heap
+      // number, so we would like to recover the uninitialized value. We check
+      // for the sentinel here, specifically, since migrations might have been
+      // triggered as part of boilerplate serialization.
+      if (!details.representation().IsDouble() && value->IsHeapNumber() &&
           HeapNumber::cast(*value).value_as_bits() == kHoleNanInt64) {
         value = isolate->factory()->uninitialized_value();
       }
