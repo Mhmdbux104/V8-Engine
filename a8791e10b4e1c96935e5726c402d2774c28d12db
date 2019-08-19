@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8288c885_82da4f4b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5563,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T11:22:52Z",
+      "side": 1,
+      "message": "could this (and the below) be simply VisitForTest, since we don\u0027t distinguish between null/undefined and false? If yes, then VisitForNullish could even be inlined into VisitNullishTestSubExpression.\n\nI\u0027m even wondering if we could re-use VisitLogicalTestSubExpression, adding a case for the NULLISH token.",
+      "range": {
+        "startLine": 5563,
+        "startChar": 2,
+        "endLine": 5563,
+        "endChar": 17
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002f50fe_724d04b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6178,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T11:22:52Z",
+      "side": 1,
+      "message": "Does it make a difference what order JumpIfTrue/JumpIfFalse/JumpIfUndefinedOrNull are declared here, in terms of ToBoolean side-effects?",
+      "range": {
+        "startLine": 6178,
+        "startChar": 13,
+        "endLine": 6178,
+        "endChar": 23
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a87e8dee_1f937ef8",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 15
@@ -42,6 +88,53 @@
         "startChar": 35,
         "endLine": 6179,
         "endChar": 51
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27519381_526b1bc4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T11:22:52Z",
+      "side": 1,
+      "message": "Ah, I see, because ?? introduces a tri-state \"true/false/unknown\" state for the test result. That\u0027s tricky, initially I was thinking of ?? as being kind of equivalent to || with IsNullOrUndefined rather than ToBoolean, but I see now that this was flawed reasoning.",
+      "parentUuid": "462690c3_f0f3cb2e",
+      "range": {
+        "startLine": 6179,
+        "startChar": 35,
+        "endLine": 6179,
+        "endChar": 51
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f421774f_5c5730dc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T11:22:52Z",
+      "side": 1,
+      "message": "Should this be an unconditional jump to avoid calling ToBoolean again?",
+      "range": {
+        "startLine": 6180,
+        "startChar": 13,
+        "endLine": 6180,
+        "endChar": 24
       },
       "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
