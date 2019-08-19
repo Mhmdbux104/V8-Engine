@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a0be976_da78530c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-08-19T19:46:19Z",
+      "side": 1,
+      "message": "Another way that might work would be to subtract to get a mask and then blend. First, the two operands would have to be adjusted to be unsigned (add 1 to high bits), then subtract and psraq by 63 to get mask, then blendvpd of the original arguments.",
+      "range": {
+        "startLine": 2677,
+        "startChar": 0,
+        "endLine": 2677,
+        "endChar": 32
+      },
+      "revId": "63d1746b467c93119d72a057ae3f7f452e227f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
