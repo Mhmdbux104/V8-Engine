@@ -16,6 +16,24 @@
       "revId": "7aac6bc9058a26c0fc30b53e22a392a26cdeb3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743f7a2d_7d69fb3e",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T10:45:51Z",
+      "side": 1,
+      "message": "The per-line business is due to constexpr needing to be a single statement on some compilers (msvc?)",
+      "parentUuid": "847a12b9_af3cdbd6",
+      "revId": "7aac6bc9058a26c0fc30b53e22a392a26cdeb3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
