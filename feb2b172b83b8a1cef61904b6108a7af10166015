@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f6bab74_8262705c",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Also here, no handle() needed.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c4419f8_0216045e",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "I have an idea in mind here, but I think it needs more work before it becomes possible. Instead of explicitly caching the indices JSArray on the regexp_result, we could, after creating the indices JSArray, call ReconfigureToDataProperty on `indices`, setting its value to the newly-created indices JSArray.\n\nWe used to do something similar for Error.stack (see `git show c8206043e1a^:src/accessors.cc`, search for ReplaceAccessorWithDataProperty). But the problem was that this would create a new map for each such call. If we could ensure ReplaceAccessorWithDataProperty does not create a new map each time, this would IMO be the best solution.\n\nLet\u0027s perhaps leave a TODO?",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6f9899b_ec32c479",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Torque unfortunately does not distinguish in-object fields from normal (internal, non-exposed) object fields. Please leave a comment to clarify where non-exposed fields end and in-object fields start.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139fd0f5_310773c3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "If I understood correctly we don\u0027t need this field, do we? `indices` is an accessor and does not use the `indices` in-object field.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fddcd0ac_194a06e3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Also here, point out this is an in-object field.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d98e52_a43b0c92",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Nit: Could be StoreObjectFieldRoot for the undefined stores. Or alternatively, LoadRoot once and then StoreObjectFieldNoWriteBarrier (not sure if CSA can eliminate the repeated root loads, probably not).",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0700d2b_7daa5d37",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4981,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Fyi, also available via native_context()-\u003einitial_array_prototype()",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ccb5163_9d2879be",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4996,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Suggestion: static constexpr int kTheLengthAccessor \u003d 1; to be extra-explicit.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3325b5cb_b165ca97",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Wdyt of extracting this to a helper now that this is used twice?",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e0319a_f4dda9c0",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Suggestion: DCHECK that cached_indices is undefined.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9f900a_c26d49fe",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Suggestion, let\u0027s cast to JSArray immediately and skip the unused JSObject local.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59aef93_b588ee4b",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Could be PACKED_SMI_ELEMENTS / NewJSArrayWithElements.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1224c26_d079beed",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "All of the JSArray stores could be observable through JSArray prototype setters, no? If so, we need to follow the initialization order from the spec, and use SetProperty (or similar) instead of directly writing into the fixed array.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13b925d_efd9b373",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "I think we could define the index as a constant and verify it matches expectations in the bootstrapper. See e.g. JSRegExp::kSymbolMatchFunctionDescriptorIndex.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4026f70a_be17022e",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "What if the array prototype has a `groups` setter? Not sure RawFastPropertyAtPut is valid in that case.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "072d0811_d0ce1efb",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Let\u0027s clear out the match_info and names field here (set them to Undefined), no need to keep them alive. Also above in L58.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3653b9f_705c099f",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Please extend object printers and verifiers for the new fields (objects-debug.cc, objects-printer.cc).",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7ec107_9e271059",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "In theory, could we merge the match_info and cached_indices fields?",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733b3cff_7ff53058",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Is this used? If not, let\u0027s remove it.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37dfac66_df379dcb",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T08:45:33Z",
+      "side": 1,
+      "message": "Suggestions: \n\n- Overwrite the indices property and verify the value afterwards.\n- Unnamed captures (the `groups` property should exist but have no properties).\n- Maybe mess with the Array prototype (add getters\u0026setters for elements, getters\u0026setters for `groups`, set an element on the Array prototype, check if we still behave correctly).",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
