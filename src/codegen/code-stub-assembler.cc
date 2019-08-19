@@ -2754,12 +2754,11 @@ void CodeStubAssembler::StoreMutableHeapNumberValue(
                                  MachineRepresentation::kFloat64);
 }
 
-void CodeStubAssembler::StoreObjectField(Node* object, int offset,
-                                         Node* value) {
+void CodeStubAssembler::StoreObjectField(Node* object, int offset, Node* value,
+                                         MachineRepresentation rep) {
   DCHECK_NE(HeapObject::kMapOffset, offset);  // Use StoreMap instead.
 
-  OptimizedStoreField(MachineRepresentation::kTagged,
-                      UncheckedCast<HeapObject>(object), offset, value);
+  OptimizedStoreField(rep, UncheckedCast<HeapObject>(object), offset, value);
 }
 
 void CodeStubAssembler::StoreObjectField(Node* object, Node* offset,
