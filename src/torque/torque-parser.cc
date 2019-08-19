@@ -217,6 +217,43 @@ V8_EXPORT_PRIVATE const ParseResultTypeId
 
 namespace {
 
+class AnnotationSet {
+ public:
+  AnnotationSet(ParseResultIterator* iter,
+                const std::set<std::string>& allowed_without_param,
+                const std::set<std::string>& allowed_with_param) {
+    auto list = iter->NextAs<std::vector<Annotation>>();
+    for (const Annotation& a : list) {
+      if (a.param.has_value()) {
+        if (allowed_with_param.find(a.name->value) ==
+            allowed_with_param.end()) {
+          Lint("Annotation ", a.name->value, " is not allowed here")
+              .Position(a.name->pos);
+        }
+        map_[a.name->value].push_back(*a.param);
+      } else {
+        if (allowed_without_param.find(a.name->value) ==
+            allowed_without_param.end()) {
+          Lint("Annotation ", a.name->value, " is not allowed here")
+              .Position(a.name->pos);
+        }
+        if (!set_.insert(a.name->value).second) {
+          Lint("Duplicate annotation ", a.name->value).Position(a.name->pos);
+        }
+      }
+    }
+  }
+
+  bool Contains(const std::string& s) { return set_.find(s) != set_.end(); }
+  const std::vector<std::string>& GetParams(const std::string& s) {
+    return map_[s];
+  }
+
+ private:
+  std::set<std::string> set_;
+  std::map<std::string, std::vector<std::string>> map_;
+};
+
 base::Optional<ParseResult> AddGlobalDeclarations(
     ParseResultIterator* child_results) {
   auto declarations = child_results->NextAs<std::vector<Declaration*>>();
@@ -603,7 +640,26 @@ base::Optional<ParseResult> MakeTypeAliasDeclaration(
 
 base::Optional<ParseResult> MakeAbstractTypeDeclaration(
     ParseResultIterator* child_results) {
-  auto transient = child_results->NextAs<bool>();
+  AnnotationSet annotations(
+      child_results,
+      {"@hasSameInstanceTypeAsParent", "@dirtyInstantiatedAbstractClass"},
+      {"@instanceTypeValue", "@instanceTypeName"});
+  AbstractTypeFlags flags = AbstractTypeFlag::kNone;
+  if (annotations.Contains("@hasSameInstanceTypeAsParent")) {
+    flags |= AbstractTypeFlag::kHasSameInstanceTypeAsParent;
+  }
+  if (annotations.Contains("@dirtyInstantiatedAbstractClass")) {
+    flags |= AbstractTypeFlag::kInstantiatedAbstractClass;
+  }
+  std::vector<InstanceTypeConstraint> instance_type_constraints;
+  for (const std::string& param : annotations.GetParams("@instanceTypeValue")) {
+    instance_type_constraints.push_back({InstanceTypeConstraintKind::kValue,
+                                         strtol(param.c_str(), nullptr, 0)});
+  }
+
+  if (child_results->NextAs<bool>()) {
+    flags |= AbstractTypeFlag::kTransient;
+  }
   auto name = child_results->NextAs<Identifier*>();
   if (!IsValidTypeName(name->value)) {
     NamingConventionError("Type", name, "UpperCamelCase");
@@ -611,7 +667,9 @@ base::Optional<ParseResult> MakeAbstractTypeDeclaration(
   auto extends = child_results->NextAs<base::Optional<Identifier*>>();
   auto generates = child_results->NextAs<base::Optional<std::string>>();
   Declaration* decl = MakeNode<AbstractTypeDeclaration>(
-      name, transient, extends, std::move(generates));
+      name, extends, std::move(generates), flags,
+      std::move(instance_type_constraints),
+      std::move(annotations.GetParams("@instanceTypeName")));
 
   auto constexpr_generates =
       child_results->NextAs<base::Optional<std::string>>();
@@ -630,7 +688,8 @@ base::Optional<ParseResult> MakeAbstractTypeDeclaration(
       (*constexpr_extends)->pos = name->pos;
     }
     AbstractTypeDeclaration* constexpr_decl = MakeNode<AbstractTypeDeclaration>(
-        constexpr_name, transient, constexpr_extends, constexpr_generates);
+        constexpr_name, constexpr_extends, constexpr_generates, flags,
+        std::vector<InstanceTypeConstraint>(), std::vector<std::string>());
     constexpr_decl->pos = name->pos;
     result.push_back(constexpr_decl);
   }
@@ -657,51 +716,14 @@ base::Optional<ParseResult> MakeMethodDeclaration(
   return ParseResult{result};
 }
 
-class AnnotationSet {
- public:
-  AnnotationSet(ParseResultIterator* iter,
-                const std::set<std::string>& allowed_without_param,
-                const std::set<std::string>& allowed_with_param) {
-    auto list = iter->NextAs<std::vector<Annotation>>();
-    for (const Annotation& a : list) {
-      if (a.param.has_value()) {
-        if (allowed_with_param.find(a.name->value) ==
-            allowed_with_param.end()) {
-          Lint("Annotation ", a.name->value, " is not allowed here")
-              .Position(a.name->pos);
-        }
-        map_[a.name->value].push_back(*a.param);
-      } else {
-        if (allowed_without_param.find(a.name->value) ==
-            allowed_without_param.end()) {
-          Lint("Annotation ", a.name->value, " is not allowed here")
-              .Position(a.name->pos);
-        }
-        if (!set_.insert(a.name->value).second) {
-          Lint("Duplicate annotation ", a.name->value).Position(a.name->pos);
-        }
-      }
-    }
-  }
-
-  bool Contains(const std::string& s) { return set_.find(s) != set_.end(); }
-  const std::vector<std::string>& GetParams(const std::string& s) {
-    return map_[s];
-  }
-
- private:
-  std::set<std::string> set_;
-  std::map<std::string, std::vector<std::string>> map_;
-};
-
 base::Optional<ParseResult> MakeClassDeclaration(
     ParseResultIterator* child_results) {
   AnnotationSet annotations(
       child_results,
       {"@generatePrint", "@noVerifier", "@abstract",
        "@dirtyInstantiatedAbstractClass", "@hasSameInstanceTypeAsParent",
-       "@generateCppClass"},
-      {});
+       "@generateCppClass", "@highestInstanceType"},
+      {"@instanceTypeFlags", "@instanceTypeValue", "@instanceTypeName"});
   ClassFlags flags = ClassFlag::kNone;
   bool generate_print = annotations.Contains("@generatePrint");
   if (generate_print) flags |= ClassFlag::kGeneratePrint;
@@ -718,6 +740,9 @@ base::Optional<ParseResult> MakeClassDeclaration(
   }
   if (annotations.Contains("@generateCppClass")) {
     flags |= ClassFlag::kGenerateCppClassDefinitions;
+  }
+  if (annotations.Contains("@highestInstanceType")) {
+    flags |= ClassFlag::kHighestInstanceType;
   }
   auto is_extern = child_results->NextAs<bool>();
   if (is_extern) flags |= ClassFlag::kExtern;
@@ -750,9 +775,20 @@ base::Optional<ParseResult> MakeClassDeclaration(
         return true;
       });
 
+  std::vector<InstanceTypeConstraint> instance_type_constraints;
+  for (const std::string& param : annotations.GetParams("@instanceTypeFlags")) {
+    instance_type_constraints.push_back({InstanceTypeConstraintKind::kFlags,
+                                         strtol(param.c_str(), nullptr, 0)});
+  }
+  for (const std::string& param : annotations.GetParams("@instanceTypeValue")) {
+    instance_type_constraints.push_back({InstanceTypeConstraintKind::kValue,
+                                         strtol(param.c_str(), nullptr, 0)});
+  }
+
   Declaration* result = MakeNode<ClassDeclaration>(
       name, flags, std::move(extends), std::move(generates), std::move(methods),
-      fields);
+      fields, std::move(instance_type_constraints),
+      std::move(annotations.GetParams("@instanceTypeName")));
   return ParseResult{result};
 }
 
@@ -1904,7 +1940,7 @@ struct TorqueGrammar : Grammar {
             List<Declaration*>(&method),
             List<StructFieldExpression>(&structField), Token("}")},
            AsSingletonVector<Declaration*, MakeStructDeclaration>()),
-      Rule({CheckIf(Token("transient")), Token("type"), &name,
+      Rule({annotations, CheckIf(Token("transient")), Token("type"), &name,
             Optional<Identifier*>(Sequence({Token("extends"), &name})),
             Optional<std::string>(
                 Sequence({Token("generates"), &externalString})),

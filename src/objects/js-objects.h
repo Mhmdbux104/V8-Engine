@@ -892,8 +892,17 @@ class JSIteratorResult : public JSObject {
   OBJECT_CONSTRUCTORS(JSIteratorResult, JSObject);
 };
 
+// An abstract superclass for classes representing JavaScript function values.
+// It doesn't carry much functionality but allows function classes to be
+// identified in the type system.
+class AnyJSFunction
+    : public TorqueGeneratedAnyJSFunction<AnyJSFunction, JSObject> {
+ public:
+  TQ_OBJECT_CONSTRUCTORS(AnyJSFunction)
+};
+
 // JSBoundFunction describes a bound function exotic object.
-class JSBoundFunction : public JSObject {
+class JSBoundFunction : public AnyJSFunction {
  public:
   // [bound_target_function]: The wrapped function object.
   DECL_ACCESSORS(bound_target_function, JSReceiver)
@@ -924,14 +933,14 @@ class JSBoundFunction : public JSObject {
   static Handle<String> ToString(Handle<JSBoundFunction> function);
 
   // Layout description.
-  DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
+  DEFINE_FIELD_OFFSET_CONSTANTS(AnyJSFunction::kHeaderSize,
                                 TORQUE_GENERATED_JSBOUND_FUNCTION_FIELDS)
 
-  OBJECT_CONSTRUCTORS(JSBoundFunction, JSObject);
+  OBJECT_CONSTRUCTORS(JSBoundFunction, AnyJSFunction);
 };
 
 // JSFunction describes JavaScript functions.
-class JSFunction : public JSObject {
+class JSFunction : public AnyJSFunction {
  public:
   // [prototype_or_initial_map]:
   DECL_ACCESSORS(prototype_or_initial_map, HeapObject)
@@ -1134,13 +1143,13 @@ class JSFunction : public JSObject {
   // ES6 section 19.2.3.5 Function.prototype.toString ( ).
   static Handle<String> ToString(Handle<JSFunction> function);
 
-  DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
+  DEFINE_FIELD_OFFSET_CONSTANTS(AnyJSFunction::kHeaderSize,
                                 TORQUE_GENERATED_JSFUNCTION_FIELDS)
 
   static constexpr int kSizeWithoutPrototype = kPrototypeOrInitialMapOffset;
   static constexpr int kSizeWithPrototype = kSize;
 
-  OBJECT_CONSTRUCTORS(JSFunction, JSObject);
+  OBJECT_CONSTRUCTORS(JSFunction, AnyJSFunction);
 };
 
 // JSGlobalProxy's prototype must be a JSGlobalObject or null,
