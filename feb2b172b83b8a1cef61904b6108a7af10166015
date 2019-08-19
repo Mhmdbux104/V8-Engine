@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "6fd9bb99_3cca61b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T10:54:32Z",
+      "side": 1,
+      "message": "Nit: \u0027Implement the match indices proposal\u0027",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b21573_37d5514e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T10:54:32Z",
+      "side": 1,
+      "message": "Nit: Please capitalize and end with a period to match our usual commit message style. Might also be worth mentioning that the proposal is currently in stage 3 and that the implementation is behind the --harmony-regexp-match-indices flag. And perhaps add a short summary of what match indices are.",
+      "revId": "feb2b172b83b8a1cef61904b6108a7af10166015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f6bab74_8262705c",
         "filename": "src/builtins/accessors.cc",
         "patchSetId": 12
