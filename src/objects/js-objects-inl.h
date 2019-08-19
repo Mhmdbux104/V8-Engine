@@ -774,7 +774,8 @@ DEF_GETTER(JSObject, GetElementsKind, ElementsKind) {
       DCHECK(fixed_array.IsFixedArray(isolate));
       DCHECK(fixed_array.IsNumberDictionary(isolate));
     } else {
-      DCHECK(kind > DICTIONARY_ELEMENTS || IsFrozenOrSealedElementsKind(kind));
+      DCHECK(kind > DICTIONARY_ELEMENTS ||
+             IsFrozenOrSealedOrNonextensibleElementsKind(kind));
     }
     DCHECK(
         !IsSloppyArgumentsElementsKind(kind) ||
@@ -825,11 +826,15 @@ DEF_GETTER(JSObject, HasPackedElements, bool) {
 }
 
 DEF_GETTER(JSObject, HasFrozenOrSealedElements, bool) {
-  return IsFrozenOrSealedElementsKind(GetElementsKind(isolate));
+  return IsFrozenOrSealedOrNonextensibleElementsKind(GetElementsKind(isolate));
 }
 
 DEF_GETTER(JSObject, HasSealedElements, bool) {
   return IsSealedElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasNonextensibleElements, bool) {
+  return IsNonextensibleElementsKind(GetElementsKind(isolate));
 }
 
 DEF_GETTER(JSObject, HasFastArgumentsElements, bool) {
