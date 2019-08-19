@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b4a6a320_b8a6fc56",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2736,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T10:50:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78cdc14_5373c0b8",
+      "range": {
+        "startLine": 2736,
+        "startChar": 13,
+        "endLine": 2736,
+        "endChar": 14
+      },
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0db1cdc6_8bc4d15d",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -225,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "42bedbda_c1f618fa",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T10:50:28Z",
+      "side": 1,
+      "message": "Done. Thanks for checking!",
+      "parentUuid": "5428f88e_468ebb6a",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f59f47e_4afebfa2",
         "filename": "src/deoptimizer/deoptimizer.h",
         "patchSetId": 3
@@ -236,6 +278,24 @@
       "writtenOn": "2019-08-16T09:37:28Z",
       "side": 1,
       "message": "What\u0027s the TODO? If it\u0027s just changing the name, you could do that right away.",
+      "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e0fc21_1d61eae3",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T10:50:28Z",
+      "side": 1,
+      "message": "The TODO is to simplify/clarify the semantics of this field. I\u0027d be equally okay with removing the \u0027TODO\u0027 and leaving the remaining comment if you prefer.",
+      "parentUuid": "6f59f47e_4afebfa2",
       "revId": "4c3f698d60281be4a31591c1ab16616c6db7e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
