@@ -8308,30 +8308,23 @@ void CodeStubAssembler::TryToName(Node* key, Label* if_keyisindex,
   DCHECK_EQ(MachineRepresentation::kTagged, var_unique->rep());
   Comment("TryToName");
 
-  Label if_hascachedindex(this), if_keyisnotindex(this), if_thinstring(this),
+  Label if_keyisnotindex(this), if_thinstring(this),
       if_keyisother(this, Label::kDeferred);
-  // Handle Smi and HeapNumber keys.
   var_index->Bind(TryToIntptr(key, &if_keyisnotindex));
   Goto(if_keyisindex);
 
   BIND(&if_keyisnotindex);
   Node* key_map = LoadMap(key);
   var_unique->Bind(key);
+
   // Symbols are unique.
   GotoIf(IsSymbolMap(key_map), if_keyisunique);
   Node* key_instance_type = LoadMapInstanceType(key_map);
+
   // Miss if |key| is not a String.
   STATIC_ASSERT(FIRST_NAME_TYPE == FIRST_TYPE);
   GotoIfNot(IsStringInstanceType(key_instance_type), &if_keyisother);
 
-  // |key| is a String. Check if it has a cached array index.
-  Node* hash = LoadNameHashField(key);
-  GotoIf(IsClearWord32(hash, Name::kDoesNotContainCachedArrayIndexMask),
-         &if_hascachedindex);
-  // No cached array index. If the string knows that it contains an index,
-  // then it must be an uncacheable index. Handle this case in the runtime.
-  GotoIf(IsClearWord32(hash, Name::kIsNotArrayIndexMask), if_bailout);
-  // Check if we have a ThinString.
   GotoIf(InstanceTypeEqual(key_instance_type, THIN_STRING_TYPE),
          &if_thinstring);
   GotoIf(InstanceTypeEqual(key_instance_type, THIN_ONE_BYTE_STRING_TYPE),
@@ -8345,10 +8338,6 @@ void CodeStubAssembler::TryToName(Node* key, Label* if_keyisindex,
   BIND(&if_thinstring);
   var_unique->Bind(LoadObjectField(key, ThinString::kActualOffset));
   Goto(if_keyisunique);
-
-  BIND(&if_hascachedindex);
-  var_index->Bind(DecodeWordFromWord32<Name::ArrayIndexValueBits>(hash));
-  Goto(if_keyisindex);
 
   BIND(&if_keyisother);
   GotoIfNot(InstanceTypeEqual(key_instance_type, ODDBALL_TYPE), if_bailout);
@@ -10278,10 +10267,37 @@ TNode<Map> CodeStubAssembler::LoadReceiverMap(SloppyTNode<Object> receiver) {
 
 TNode<IntPtrT> CodeStubAssembler::TryToIntptr(Node* key, Label* miss) {
   TVARIABLE(IntPtrT, var_intptr_key);
-  Label done(this, &var_intptr_key), key_is_smi(this);
+  Label done(this, &var_intptr_key), key_is_smi(this), key_is_heapnumber(this);
   GotoIf(TaggedIsSmi(key), &key_is_smi);
-  // Try to convert a heap number to a Smi.
-  GotoIfNot(IsHeapNumber(key), miss);
+
+  Node* map = LoadMap(key);
+  Node* instance_type = LoadMapInstanceType(map);
+  GotoIf(IsHeapNumberInstanceType(instance_type), &key_is_heapnumber);
+  GotoIfNot(IsStringInstanceType(instance_type), miss);
+
+  Label calculate_index(this);
+  TNode<Uint32T> hash = LoadNameHashField(key);
+
+  GotoIfNot(IsClearWord32(hash, Name::kDoesNotContainCachedArrayIndexMask),
+            &calculate_index);
+
+  var_intptr_key =
+      Signed(DecodeWordFromWord32<String::ArrayIndexValueBits>(hash));
+  Goto(&done);
+
+  BIND(&calculate_index);
+  {
+    Node* function =
+        ExternalConstant(ExternalReference::string_as_array_index_function());
+    TNode<IntPtrT> result = UncheckedCast<IntPtrT>(
+        CallCFunction(function, MachineType::Pointer(),
+                      std::make_pair(MachineType::AnyTagged(), key)));
+    GotoIf(IntPtrEqual(IntPtrConstant(kMaxUInt32), result), miss);
+    var_intptr_key = result;
+    Goto(&done);
+  }
+
+  BIND(&key_is_heapnumber);
   {
     TNode<Float64T> value = LoadHeapNumberValue(key);
     TNode<Int32T> int_value = RoundFloat64ToInt32(value);
