@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23d442ef_0e3a7ef0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-19T07:24:59Z",
+      "side": 1,
+      "message": "Why add conversion logic in here instead of the relevant call sites? IMO it\u0027s a better fit there. \n\nAnd a remark about the current code, \u0027convert\u0027 should be constexpr bool.",
+      "revId": "5f6e548a57c08faaea809317c53c622136587950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
