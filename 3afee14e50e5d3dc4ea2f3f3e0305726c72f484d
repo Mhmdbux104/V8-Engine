@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "39f070d7_f7eba70a",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-19T12:26:01Z",
+      "side": 1,
+      "message": "By \"Done\" I mean it is done in another CL (https://chromium-review.googlesource.com/c/v8/v8/+/1758321) and I will rebase this one when the other one lands.",
+      "parentUuid": "4fbb02d6_6f5041ed",
+      "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f246257e_0f3934d8",
         "filename": "src/builtins/builtins-string-gen.h",
         "patchSetId": 18
