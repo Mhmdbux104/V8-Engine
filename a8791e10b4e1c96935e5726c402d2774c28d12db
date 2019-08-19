@@ -186,6 +186,30 @@
       "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e703b31b_406e4250",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T11:49:17Z",
+      "side": 1,
+      "message": "Hm, interesting, tricky. It\u0027s a syntax error to have a || b ?? c, right? Sounds like in that case it has prec between 5 and 6 (between AND and BINARY_OR), and for its LHS/RHS we should be post-hoc checking if AND/OR implies that the expression is parenthesized, throwing if yes.",
+      "parentUuid": "0f846341_11d15ad0",
+      "range": {
+        "startLine": 2826,
+        "startChar": 17,
+        "endLine": 2826,
+        "endChar": 40
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
