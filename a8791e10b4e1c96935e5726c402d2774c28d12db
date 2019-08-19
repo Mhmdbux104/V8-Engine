@@ -142,6 +142,29 @@
     },
     {
       "key": {
+        "uuid": "9a8e851f_dd9b36cf",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T12:21:52Z",
+      "side": 1,
+      "message": "should this be Token::Precedence(peek(), accept_IN_)? Looks like this might currently interpret `A \u0026\u0026 B || C` as `A \u0026\u0026 (B || C)`",
+      "range": {
+        "startLine": 2824,
+        "startChar": 53,
+        "endLine": 2824,
+        "endChar": 55
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36615dfc_a593196f",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 15
@@ -230,6 +253,76 @@
         "startChar": 17,
         "endLine": 2826,
         "endChar": 40
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c154871_855f1b9a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T12:21:52Z",
+      "side": 1,
+      "message": "Fair enough, you could flip the contains check and do it for AND/OR containing non-parenthesised NULLISH instead. It could make error reporting easier (be explicit about what the issue is), but it does add a slow-ish check to an otherwise quite fast path. I\u0027m coming around to your way of thinking here.",
+      "parentUuid": "bad0fca3_dd76c2df",
+      "range": {
+        "startLine": 2826,
+        "startChar": 17,
+        "endLine": 2826,
+        "endChar": 40
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3253c7c9_63771879",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2827,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T12:21:52Z",
+      "side": 1,
+      "message": "Could you extract this into something like ParseLogicalExpression?",
+      "range": {
+        "startLine": 2821,
+        "startChar": 2,
+        "endLine": 2827,
+        "endChar": 3
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d3d5276_e07234e1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2835,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T12:21:52Z",
+      "side": 1,
+      "message": "Can you please annotate this with the grammar definition of CoalesceExpression?",
+      "range": {
+        "startLine": 2835,
+        "startChar": 18,
+        "endLine": 2835,
+        "endChar": 41
       },
       "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
