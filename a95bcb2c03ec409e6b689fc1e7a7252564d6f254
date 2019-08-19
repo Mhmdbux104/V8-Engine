@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63357b00_6a730eb6",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-19T12:37:36Z",
+      "side": 1,
+      "message": "Maybe we should set allocating_indirect_functions_allowed_ to false here. It\u0027s unclear how AllocateIndirectFunctions should behave after that anyways, and AllocateIndirectFunctions would also overwrite the value if it is called after SetMaxTableSize again.",
+      "revId": "a95bcb2c03ec409e6b689fc1e7a7252564d6f254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
