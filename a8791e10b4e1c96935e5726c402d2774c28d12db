@@ -210,6 +210,30 @@
       "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad0fca3_dd76c2df",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-19T11:56:28Z",
+      "side": 1,
+      "message": "Err, I should have mentioned its supposed to also have lower precedence than ||, full parsing rules:\n\n1) The right argument of ?? is evaluated only if needed (\"short circuiting\").\n2) ?? has lower precedence than ||.\n3) ?? cannot immediately contain, or be contained within, an \u0026\u0026 or || operation.\n4) The right argument is selected if the left argument is null or undefined.\n\nHowever, perhaps we can get away with this in our case with the contains check? I supposed this could be problematic if there are other new operators added later.",
+      "parentUuid": "e703b31b_406e4250",
+      "range": {
+        "startLine": 2826,
+        "startChar": 17,
+        "endLine": 2826,
+        "endChar": 40
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
