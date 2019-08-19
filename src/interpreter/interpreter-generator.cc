@@ -3226,11 +3226,11 @@ IGNITION_HANDLER(Illegal, InterpreterAssembler) {
 // (for debugging purposes) into the generator. Then, returns the value
 // in the accumulator.
 IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
-  Node* generator = LoadRegisterAtOperandIndex(0);
+  TNode<HeapObject> generator = CAST(LoadRegisterAtOperandIndex(0));
   TNode<FixedArray> array = LoadObjectField<FixedArray>(
-      CAST(generator), JSGeneratorObject::kParametersAndRegistersOffset);
+      generator, JSGeneratorObject::kParametersAndRegistersOffset);
   TNode<HeapObject> closure = CAST(LoadRegister(Register::function_closure()));
-  Node* context = GetContext();
+  TNode<Context> context = CAST(GetContext());
   RegListNodePair registers = GetRegisterListAtOperandIndex(1);
   Node* suspend_id = BytecodeOperandUImmSmi(3);
 
@@ -3241,7 +3241,8 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
           shared, SharedFunctionInfo::kFormalParameterCountOffset));
 
   ExportParametersAndRegisterFile(array, registers, formal_parameter_count);
-  StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
+  StoreObjectField(generator, JSGeneratorObject::kContextOffset, context,
+                   MachineRepresentation::kTaggedPointer);
   StoreObjectField(generator, JSGeneratorObject::kContinuationOffset,
                    suspend_id);
 
