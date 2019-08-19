@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b246787_eff8f55c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-19T16:33:00Z",
+      "side": 1,
+      "message": "This is required here do prevent temps registers from interfering with input registers (see code generator, where tmp is written before that input was read).",
+      "range": {
+        "startLine": 1374,
+        "startChar": 59,
+        "endLine": 1374,
+        "endChar": 68
+      },
+      "revId": "a60657a857e940e99be821afd4b53c50a3098161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
