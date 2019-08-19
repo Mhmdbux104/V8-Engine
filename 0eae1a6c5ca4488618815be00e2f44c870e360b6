@@ -22,6 +22,30 @@
       "revId": "0eae1a6c5ca4488618815be00e2f44c870e360b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89937a6_13f301ea",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3244,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-19T16:39:24Z",
+      "side": 0,
+      "message": "Maybe. It does seem to be a big refactor.\n\nAlso, after taking a second look I saw that there aren\u0027t many places in which a pointer barrier fits. In most places where we would place a pointer barrier we actually have no barrier at all. This is because of manual write barrier elimination: stores don\u0027t need a write barrier if they are go into to the most recently allocated object.",
+      "parentUuid": "61af635f_1fc2d3c8",
+      "range": {
+        "startLine": 3244,
+        "startChar": 2,
+        "endLine": 3244,
+        "endChar": 18
+      },
+      "revId": "0eae1a6c5ca4488618815be00e2f44c870e360b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
