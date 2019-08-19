@@ -16,6 +16,24 @@
       "revId": "a95bcb2c03ec409e6b689fc1e7a7252564d6f254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92ba72f_2966ad9b",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-19T12:42:30Z",
+      "side": 1,
+      "message": "As discussed offline, this is not a problem.",
+      "parentUuid": "63357b00_6a730eb6",
+      "revId": "a95bcb2c03ec409e6b689fc1e7a7252564d6f254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
