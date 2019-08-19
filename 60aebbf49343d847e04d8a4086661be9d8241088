@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecef24cb_560e460f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-19T13:00:52Z",
+      "side": 1,
+      "message": "Bug: v8:9454 ?",
+      "revId": "60aebbf49343d847e04d8a4086661be9d8241088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
