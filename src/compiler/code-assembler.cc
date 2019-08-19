@@ -1028,8 +1028,11 @@ void CodeAssembler::StoreToObject(MachineRepresentation rep,
 void CodeAssembler::OptimizedStoreField(MachineRepresentation rep,
                                         TNode<HeapObject> object, int offset,
                                         Node* value) {
-  raw_assembler()->OptimizedStoreField(rep, object, offset, value,
-                                       WriteBarrierKind::kFullWriteBarrier);
+  raw_assembler()->OptimizedStoreField(
+      rep, object, offset, value,
+      rep == MachineRepresentation::kTaggedPointer
+          ? WriteBarrierKind::kPointerWriteBarrier
+          : WriteBarrierKind::kFullWriteBarrier);
 }
 
 void CodeAssembler::OptimizedStoreFieldAssertNoWriteBarrier(
