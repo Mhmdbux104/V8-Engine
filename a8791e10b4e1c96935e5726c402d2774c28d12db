@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "462690c3_f0f3cb2e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6179,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-19T10:53:32Z",
+      "side": 1,
+      "message": "I may be confused, but nullish tests next on undefined or null, and fails on false. I assumed jumping to \u0027else\u0027 here was incorrect if we wanted to test the next nullish?",
+      "parentUuid": "a87e8dee_1f937ef8",
+      "range": {
+        "startLine": 6179,
+        "startChar": 35,
+        "endLine": 6179,
+        "endChar": 51
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36615dfc_a593196f",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-19T10:44:47Z",
       "side": 1,
       "message": "Why is this a separate branch, rather than going through the ParseBinaryExpression mechanism?",
+      "range": {
+        "startLine": 2826,
+        "startChar": 17,
+        "endLine": 2826,
+        "endChar": 40
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f846341_11d15ad0",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-19T10:53:32Z",
+      "side": 1,
+      "message": "There might be some way to \u0027make it fit\u0027 but it may also have different semantics, I am not exactly sure.\n\nThe two issues I cannot seem to reconcile are:\n1) Nullish may not be contained in \u0026\u0026 or ||\n2) Nullish continues parsing with BitwiseOr(prec\u003d\u003d6)\n\nIs there some way to make this all work with ParseBinaryExpression and precedence?",
+      "parentUuid": "36615dfc_a593196f",
       "range": {
         "startLine": 2826,
         "startChar": 17,
