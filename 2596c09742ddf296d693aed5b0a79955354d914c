@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db508de0_8de8780f",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-19T08:57:29Z",
+      "side": 1,
+      "message": "Why is it guaranteed that this is a JSReceiver here? Could it not be any JS value, including a Smi?",
+      "revId": "2596c09742ddf296d693aed5b0a79955354d914c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1dad894_541c9fc8",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-19T08:57:29Z",
+      "side": 1,
+      "message": "You could add a new table here the first time AllocateIndirectFunctions is called, and resize that table for every other call. Wdyt?\n\nWith that you would not have special cases in AddTable and in WriteTo.",
+      "revId": "2596c09742ddf296d693aed5b0a79955354d914c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92688a58_a74d8b58",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-19T08:57:29Z",
+      "side": 1,
+      "message": "I think in principle \u00270\u0027 is a valid value for \u0027maximum\u0027 in a wasm module. I would prefer to just have a \u0027has_maximum\u0027 flag, as it says clearly what it does, and I think the costs are negligible.",
+      "revId": "2596c09742ddf296d693aed5b0a79955354d914c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84941e8d_c6a80a9d",
+        "filename": "test/wasm-api-tests/hostref.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-19T08:57:29Z",
+      "side": 1,
+      "message": "Can you call this function \"IdentityCallback\"?",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "2596c09742ddf296d693aed5b0a79955354d914c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
