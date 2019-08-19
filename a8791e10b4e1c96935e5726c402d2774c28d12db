@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a87e8dee_1f937ef8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T10:44:47Z",
+      "side": 1,
+      "message": "why isn\u0027t this always else_labels?",
+      "range": {
+        "startLine": 6179,
+        "startChar": 35,
+        "endLine": 6179,
+        "endChar": 51
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36615dfc_a593196f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-19T10:44:47Z",
+      "side": 1,
+      "message": "Why is this a separate branch, rather than going through the ParseBinaryExpression mechanism?",
+      "range": {
+        "startLine": 2826,
+        "startChar": 17,
+        "endLine": 2826,
+        "endChar": 40
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
