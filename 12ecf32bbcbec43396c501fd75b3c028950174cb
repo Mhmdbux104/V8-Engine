@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b06c92_0f94e42a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-08-19T16:29:42Z",
+      "side": 1,
+      "message": "Just to confirm your previous comment of getting rid of Code Case for slow_stubs()\n\nSince, I have added a new smi_handler for the slow case, should I go ahead and replace all the slow_stub() calls to now go through this smi_handler rather than calling a Builtin_Code?",
+      "range": {
+        "startLine": 1463,
+        "startChar": 4,
+        "endLine": 1463,
+        "endChar": 45
+      },
+      "revId": "12ecf32bbcbec43396c501fd75b3c028950174cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
