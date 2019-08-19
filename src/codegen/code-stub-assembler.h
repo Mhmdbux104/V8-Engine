@@ -1303,7 +1303,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void StoreMutableHeapNumberValue(SloppyTNode<MutableHeapNumber> object,
                                    SloppyTNode<Float64T> value);
   // Store a field to an object on the heap.
-  void StoreObjectField(Node* object, int offset, Node* value);
+  void StoreObjectField(
+      Node* object, int offset, Node* value,
+      MachineRepresentation rep = MachineRepresentation::kTagged);
   void StoreObjectField(Node* object, Node* offset, Node* value);
   void StoreObjectFieldNoWriteBarrier(
       Node* object, int offset, Node* value,
