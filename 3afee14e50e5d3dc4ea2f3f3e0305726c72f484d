@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4fbb02d6_6f5041ed",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-19T12:23:21Z",
+      "side": 1,
+      "message": "Done. Thanks!\nIt will be dealt with in a separate CL.",
+      "parentUuid": "83a6294c_6bb70621",
+      "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f246257e_0f3934d8",
         "filename": "src/builtins/builtins-string-gen.h",
         "patchSetId": 18
@@ -75,6 +93,30 @@
       "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944786a5_7369ae57",
+        "filename": "src/builtins/builtins-string-gen.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-19T12:23:21Z",
+      "side": 1,
+      "message": "It will be dealt with in a separate CL. It\u0027s similar to the other comment.",
+      "parentUuid": "f246257e_0f3934d8",
+      "range": {
+        "startLine": 61,
+        "startChar": 27,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "3afee14e50e5d3dc4ea2f3f3e0305726c72f484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
