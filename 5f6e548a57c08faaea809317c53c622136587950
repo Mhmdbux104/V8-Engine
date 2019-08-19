@@ -16,6 +16,24 @@
       "revId": "5f6e548a57c08faaea809317c53c622136587950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d61e95_1bf95020",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3122,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-19T16:31:29Z",
+      "side": 1,
+      "message": "Make sense. thanks Jakob!",
+      "parentUuid": "23d442ef_0e3a7ef0",
+      "revId": "5f6e548a57c08faaea809317c53c622136587950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
