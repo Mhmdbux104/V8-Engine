@@ -369,7 +369,7 @@ TEST(ToString) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
   m.Return(m.ToStringImpl(m.CAST(m.Parameter(kNumParams + 2)),
-                          m.CAST(m.Parameter(0))));
+                          m.CAST(m.Parameter(0)), m.BooleanConstant(false)));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
