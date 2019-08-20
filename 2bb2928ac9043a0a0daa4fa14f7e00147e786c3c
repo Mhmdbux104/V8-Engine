@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97558c41_db0c671c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T14:41:05Z",
+      "side": 1,
+      "message": "Looks like we can\u0027t, because we need Accessors to instantiate the TemplateHashMap template when declaring AccessorTable.",
+      "parentUuid": "7eaf99d0_c8209e9c",
+      "revId": "2bb2928ac9043a0a0daa4fa14f7e00147e786c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f00bcfdc_bee31b3f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ca279543_45d109ef",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T14:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f00bcfdc_bee31b3f",
+      "range": {
+        "startLine": 2098,
+        "startChar": 10,
+        "endLine": 2110,
+        "endChar": 11
+      },
+      "revId": "2bb2928ac9043a0a0daa4fa14f7e00147e786c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51010049_c83d571e",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 5
@@ -62,6 +104,30 @@
       "revId": "2bb2928ac9043a0a0daa4fa14f7e00147e786c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6a7348_77dd79ec",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T14:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51010049_c83d571e",
+      "range": {
+        "startLine": 5825,
+        "startChar": 0,
+        "endLine": 5825,
+        "endChar": 29
+      },
+      "revId": "2bb2928ac9043a0a0daa4fa14f7e00147e786c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
