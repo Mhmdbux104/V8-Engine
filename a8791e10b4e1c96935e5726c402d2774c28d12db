@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d66c0f96_94bd689c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5563,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "Unfortunately, the tri-state makes it sort of difficult to share these code paths. I would have to thread through test_next into VisitForTest, and I might have to also change TestScope.\n\nHowever, do you want me to try and share them, or is nullish different enough from the logical operators that it makes sense to keep the code paths distinct?",
+      "parentUuid": "8288c885_82da4f4b",
+      "range": {
+        "startLine": 5563,
+        "startChar": 2,
+        "endLine": 5563,
+        "endChar": 17
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "002f50fe_724d04b1",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-19T11:22:52Z",
       "side": 1,
       "message": "Does it make a difference what order JumpIfTrue/JumpIfFalse/JumpIfUndefinedOrNull are declared here, in terms of ToBoolean side-effects?",
+      "range": {
+        "startLine": 6178,
+        "startChar": 13,
+        "endLine": 6178,
+        "endChar": 23
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84412bb9_48c83ef1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6178,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "Does this still matter with the unconditional jump for the else? I think possibly it could have mattered before, but I am not exactly sure. In any case, I think as long as we do the undefined/null test before trying to coerce to false we should be okay????",
+      "parentUuid": "002f50fe_724d04b1",
       "range": {
         "startLine": 6178,
         "startChar": 13,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "8ec2efc1_461f1285",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6179,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "Yea, I thought the exact same thing at first.",
+      "parentUuid": "27519381_526b1bc4",
+      "range": {
+        "startLine": 6179,
+        "startChar": 35,
+        "endLine": 6179,
+        "endChar": 51
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f421774f_5c5730dc",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 15
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "4db00f37_4825f323",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6180,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f421774f_5c5730dc",
+      "range": {
+        "startLine": 6180,
+        "startChar": 13,
+        "endLine": 6180,
+        "endChar": 24
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8e851f_dd9b36cf",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 15
@@ -153,6 +249,30 @@
       "writtenOn": "2019-08-19T12:21:52Z",
       "side": 1,
       "message": "should this be Token::Precedence(peek(), accept_IN_)? Looks like this might currently interpret `A \u0026\u0026 B || C` as `A \u0026\u0026 (B || C)`",
+      "range": {
+        "startLine": 2824,
+        "startChar": 53,
+        "endLine": 2824,
+        "endChar": 55
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e37372_48c3d5af",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "hmm, I was not able to create a repo of this issue. In addition, if I do ParseBinaryContinuation(expression, Token::Precedence(...), 6), it does not parse correctly. However, ParseBinaryContinuation(expression, 4, Token::Precedence(...)) does parse correctly. Is that what you meant?",
+      "parentUuid": "9a8e851f_dd9b36cf",
       "range": {
         "startLine": 2824,
         "startChar": 53,
@@ -284,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "0944da52_6dc509b2",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "I defer to you on this. I have no strong feelings. On the one hand, better error messages are always appreciated. On the other hand, slowing down the far more common case of parsing binary expressions seems not ideal especially if mixed nullish / logical operators is uncommon. Thoughts?",
+      "parentUuid": "7c154871_855f1b9a",
+      "range": {
+        "startLine": 2826,
+        "startChar": 17,
+        "endLine": 2826,
+        "endChar": 40
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3253c7c9_63771879",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 15
@@ -307,6 +451,30 @@
     },
     {
       "key": {
+        "uuid": "ddfd888d_70728619",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2827,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3253c7c9_63771879",
+      "range": {
+        "startLine": 2821,
+        "startChar": 2,
+        "endLine": 2827,
+        "endChar": 3
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d3d5276_e07234e1",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 15
@@ -327,6 +495,30 @@
       "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a781e3_c56692f3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2835,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T06:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3d5276_e07234e1",
+      "range": {
+        "startLine": 2835,
+        "startChar": 18,
+        "endLine": 2835,
+        "endChar": 41
+      },
+      "revId": "a8791e10b4e1c96935e5726c402d2774c28d12db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
