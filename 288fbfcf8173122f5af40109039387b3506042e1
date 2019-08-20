@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92e90536_caa4f70e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T15:21:59Z",
+      "side": 1,
+      "message": "SourceTextModule",
+      "range": {
+        "startLine": 730,
+        "startChar": 8,
+        "endLine": 730,
+        "endChar": 18
+      },
+      "revId": "288fbfcf8173122f5af40109039387b3506042e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01443db3_f4405b86",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T15:21:59Z",
+      "side": 1,
+      "message": "SourceTextModule",
+      "range": {
+        "startLine": 773,
+        "startChar": 8,
+        "endLine": 773,
+        "endChar": 18
+      },
+      "revId": "288fbfcf8173122f5af40109039387b3506042e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f65d28fc_7e047cf3",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T15:21:59Z",
+      "side": 1,
+      "message": "JSFunction",
+      "range": {
+        "startLine": 2641,
+        "startChar": 10,
+        "endLine": 2641,
+        "endChar": 20
+      },
+      "revId": "288fbfcf8173122f5af40109039387b3506042e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21dbc153_f7991cfa",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T15:21:59Z",
+      "side": 1,
+      "message": "JSFunction",
+      "range": {
+        "startLine": 2780,
+        "startChar": 8,
+        "endLine": 2780,
+        "endChar": 18
+      },
+      "revId": "288fbfcf8173122f5af40109039387b3506042e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
