@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0989238_4b18b2ea",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2830,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-20T09:23:18Z",
+      "side": 1,
+      "message": "Add a small comment that LogicalORExpression and CoalesceExpression can both start with a BitwiseORExpression",
+      "range": {
+        "startLine": 2830,
+        "startChar": 5,
+        "endLine": 2830,
+        "endChar": 51
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634e0ce5_e0da38c3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2833,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-20T09:23:18Z",
+      "side": 1,
+      "message": "LogicalORExpression",
+      "range": {
+        "startLine": 2833,
+        "startChar": 7,
+        "endLine": 2833,
+        "endChar": 24
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7c68fc_0c936064",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-20T09:23:18Z",
+      "side": 1,
+      "message": "maybe V8_UNLIKELY?",
+      "range": {
+        "startLine": 2836,
+        "startChar": 13,
+        "endLine": 2836,
+        "endChar": 37
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02909107_d73af80c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-20T09:23:18Z",
+      "side": 1,
+      "message": "you could inline the relevant parts of CollapseNaryExpression here, you would be able to skip a lot of the checks and just call AddSubsequent directly (you\u0027ll likely need to check both first and second iteration, create BinOp on the first, NaryOp on the second, AddSubsequent on 3+). Might be easier to hoist those out of the loop? Dunno.\n\nThis might not be worth it anyway so consider it optional :)",
+      "range": {
+        "startLine": 2869,
+        "startChar": 14,
+        "endLine": 2869,
+        "endChar": 36
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
