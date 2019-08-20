@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fde02e62_d10d9077",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-20T14:43:14Z",
+      "side": 1,
+      "message": "This error message might be confusing, since the annotation might be allowed, just without a parameter.",
+      "range": {
+        "startLine": 670,
+        "startChar": 15,
+        "endLine": 670,
+        "endChar": 67
+      },
+      "revId": "61f5168d4c71a0e6612495eedf60835f7b954260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
