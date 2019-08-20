@@ -43,6 +43,10 @@ enum ElementsKind : uint8_t {
   PACKED_DOUBLE_ELEMENTS,
   HOLEY_DOUBLE_ELEMENTS,
 
+  // The nonextensible kind for elements.
+  PACKED_NONEXTENSIBLE_ELEMENTS,
+  HOLEY_NONEXTENSIBLE_ELEMENTS,
+
   // The sealed kind for elements.
   PACKED_SEALED_ELEMENTS,
   HOLEY_SEALED_ELEMENTS,
@@ -156,14 +160,22 @@ inline bool IsDoubleOrFloatElementsKind(ElementsKind kind) {
 }
 
 // This predicate is used for disabling respective functionality in builtins.
-inline bool IsFrozenOrSealedElementsKindUnchecked(ElementsKind kind) {
-  return IsInRange(kind, PACKED_SEALED_ELEMENTS, HOLEY_FROZEN_ELEMENTS);
+inline bool IsAnyNonextensibleElementsKindUnchecked(ElementsKind kind) {
+  return IsInRange(kind, PACKED_NONEXTENSIBLE_ELEMENTS, HOLEY_FROZEN_ELEMENTS);
 }
 
-inline bool IsFrozenOrSealedElementsKind(ElementsKind kind) {
-  DCHECK_IMPLIES(IsFrozenOrSealedElementsKindUnchecked(kind),
+inline bool IsAnyNonextensibleElementsKind(ElementsKind kind) {
+  DCHECK_IMPLIES(IsAnyNonextensibleElementsKindUnchecked(kind),
                  FLAG_enable_sealed_frozen_elements_kind);
-  return IsFrozenOrSealedElementsKindUnchecked(kind);
+  return IsAnyNonextensibleElementsKindUnchecked(kind);
+}
+
+inline bool IsNonextensibleElementsKind(ElementsKind kind) {
+  DCHECK_IMPLIES(IsInRange(kind, PACKED_NONEXTENSIBLE_ELEMENTS,
+                           HOLEY_NONEXTENSIBLE_ELEMENTS),
+                 FLAG_enable_sealed_frozen_elements_kind);
+  return IsInRange(kind, PACKED_NONEXTENSIBLE_ELEMENTS,
+                   HOLEY_NONEXTENSIBLE_ELEMENTS);
 }
 
 inline bool IsSealedElementsKind(ElementsKind kind) {
@@ -194,10 +206,13 @@ inline bool IsObjectElementsKind(ElementsKind kind) {
   return IsInRange(kind, PACKED_ELEMENTS, HOLEY_ELEMENTS);
 }
 
-inline bool IsHoleyFrozenOrSealedElementsKind(ElementsKind kind) {
-  DCHECK_IMPLIES(kind == HOLEY_SEALED_ELEMENTS || kind == HOLEY_FROZEN_ELEMENTS,
+inline bool IsAnyHoleyNonextensibleElementsKind(ElementsKind kind) {
+  DCHECK_IMPLIES(kind == HOLEY_NONEXTENSIBLE_ELEMENTS ||
+                     kind == HOLEY_SEALED_ELEMENTS ||
+                     kind == HOLEY_FROZEN_ELEMENTS,
                  FLAG_enable_sealed_frozen_elements_kind);
-  return kind == HOLEY_SEALED_ELEMENTS || kind == HOLEY_FROZEN_ELEMENTS;
+  return kind == HOLEY_NONEXTENSIBLE_ELEMENTS ||
+         kind == HOLEY_SEALED_ELEMENTS || kind == HOLEY_FROZEN_ELEMENTS;
 }
 
 inline bool IsHoleyElementsKind(ElementsKind kind) {
@@ -238,6 +253,9 @@ inline ElementsKind GetHoleyElementsKind(ElementsKind packed_kind) {
   }
   if (packed_kind == PACKED_ELEMENTS) {
     return HOLEY_ELEMENTS;
+  }
+  if (packed_kind == PACKED_NONEXTENSIBLE_ELEMENTS) {
+    return HOLEY_NONEXTENSIBLE_ELEMENTS;
   }
   return packed_kind;
 }
