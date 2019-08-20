@@ -25,7 +25,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 23 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 24 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -56,6 +56,19 @@ class ThreadLocalTop {
         v8::TryCatch::JSStackComparableAddress(try_catch_handler_));
   }
 
+  // Call depth represents nested v8 api calls.
+  void IncrementCallDepth(void* current_stack_height,
+                          Address* previous_stack_height) {
+    *previous_stack_height = last_api_entry_;
+    last_api_entry_ = reinterpret_cast<i::Address>(current_stack_height);
+  }
+
+  void DecrementCallDepth(Address previous_stack_height) {
+    last_api_entry_ = previous_stack_height;
+  }
+
+  bool CallDepthIsZero() const { return last_api_entry_ == kNullAddress; }
+
   void Free();
 
   Isolate* isolate_ = nullptr;
@@ -76,6 +89,8 @@ class ThreadLocalTop {
   Address pending_handler_constant_pool_ = kNullAddress;
   Address pending_handler_fp_ = kNullAddress;
   Address pending_handler_sp_ = kNullAddress;
+
+  Address last_api_entry_ = kNullAddress;
 
   // Communication channel between Isolate::Throw and message consumers.
   Object pending_message_obj_;
