@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6e889e9_2c058b13",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T11:21:44Z",
+      "side": 1,
+      "message": "Ah, right, it should be reverted now that we use VisitLiteralAccessor to assign the home object.",
+      "parentUuid": "4a54e10c_dcbd4597",
+      "range": {
+        "startLine": 2451,
+        "startChar": 33,
+        "endLine": 2451,
+        "endChar": 41
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66876451_a3db2671",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7ce71a8a_21080147",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T11:21:44Z",
+      "side": 1,
+      "message": "Is AstRawString::Compare() enough for this?",
+      "parentUuid": "66876451_a3db2671",
+      "range": {
+        "startLine": 951,
+        "startChar": 9,
+        "endLine": 951,
+        "endChar": 31
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c22c4fb5_29820a5a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-20T11:09:00Z",
       "side": 1,
       "message": "Can you not use \"property-\u003ekey()-\u003eAsLiteral()\" here, that should also match on getter/setter matches shouldn\u0027t it? That way you don\u0027t need to template on Key for the accessor table, both can use Literal as the key type.",
+      "range": {
+        "startLine": 2106,
+        "startChar": 12,
+        "endLine": 2107,
+        "endChar": 58
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303be6b4_9eb10c79",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T11:21:44Z",
+      "side": 1,
+      "message": "The keys here are currently VariableProxy\u0027s, since unlike public properties, references to the private names are statically checked for early errors.",
+      "parentUuid": "c22c4fb5_29820a5a",
       "range": {
         "startLine": 2106,
         "startChar": 12,
