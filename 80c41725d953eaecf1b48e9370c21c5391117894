@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ce441be3_f238ef01",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c43cfd_61dfafa7",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf782c9c_43efc266",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb61054_399e72fb",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "refactored to remove the intermediate handle, I can revert if desired.",
+      "parentUuid": "bf782c9c_43efc266",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a8fa0bc5_79699b03",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d17eb817_5c3e8d17",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73b77eec_15f59790",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 17
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "11932969_83c435c6",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b77eec_15f59790",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95796d25_40877b5a",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 17
@@ -81,6 +153,24 @@
       "writtenOn": "2019-08-20T07:15:00Z",
       "side": 1,
       "message": "The backing store should be expanded automatically by SetPropertyOrElement, I think we can skip the manual allocation.",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d644e672_7b8dd7e4",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "Hmm, when I get rid of the backing store this assert fires:\n# Fatal error in ../../src/objects/elements.cc, line 746\n# Debug check failed: JSArray::cast(receiver).length().IsSmi().\n\nDid I miss something?",
+      "parentUuid": "95796d25_40877b5a",
       "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "0434f2f8_125c2a4a",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82be2ea4_1cf2262f",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29e7b0d6_05d99d9e",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 17
@@ -118,6 +226,24 @@
       "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e00e5c7_720423fd",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e7b0d6_05d99d9e",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "8928f237_0de4aa4d",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "We spoke offline and do not think this should be observable(phew).",
+      "parentUuid": "be522981_1e0962e4",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8ba264_eafcb4c3",
         "filename": "test/mjsunit/harmony/regexp-match-indices.js",
         "patchSetId": 17
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "bfdcf692_7a0aa8e5",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8ba264_eafcb4c3",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c92aa45_cc627867",
         "filename": "test/mjsunit/harmony/regexp-match-indices.js",
         "patchSetId": 17
@@ -166,6 +328,24 @@
       "writtenOn": "2019-08-20T07:15:00Z",
       "side": 1,
       "message": "Hm, why is this unreachable? I would\u0027ve expected it to trigger for the write to m.indices[0] and m.indices.groups.Z[0]. Likewise for `groups` above.",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5b8be9_0ae566be",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T09:00:19Z",
+      "side": 1,
+      "message": "So this is indeed a mystery. I think SetElements should go through the setter right?. However, per spec I do not think setting these values is actually observable as CreateDataProperty is called explicitly and not Set. Is it possible that our JSRegExpResultIndices has its own prototype even though it is a subclass of JSArray with the same instance type? Should I continue to investigate?",
+      "parentUuid": "7c92aa45_cc627867",
       "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
