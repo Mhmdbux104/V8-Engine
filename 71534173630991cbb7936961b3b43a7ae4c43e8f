@@ -56,6 +56,30 @@
       "revId": "71534173630991cbb7936961b3b43a7ae4c43e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ce8edb_dca8725d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-20T12:44:42Z",
+      "side": 1,
+      "message": "There are no cases where a pointer barrier was missing on either interpreter and interpreter-assembler. I will abandon the CL and might revisit in the future.",
+      "parentUuid": "4b012723_4d893e07",
+      "range": {
+        "startLine": 3228,
+        "startChar": 17,
+        "endLine": 3228,
+        "endChar": 33
+      },
+      "revId": "71534173630991cbb7936961b3b43a7ae4c43e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
