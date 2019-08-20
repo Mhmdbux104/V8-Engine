@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f5ce850_dd92caa7",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-20T11:25:33Z",
+      "side": 1,
+      "message": "Just for my own information: why is Uint32 used and not Int32?",
+      "range": {
+        "startLine": 1225,
+        "startChar": 38,
+        "endLine": 1225,
+        "endChar": 44
+      },
+      "revId": "de07bc762a81db8c7fe6e84d32d08226bf2d5b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50589e70_333d8ba5",
+        "filename": "src/compiler/int64-lowering.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-20T11:25:33Z",
+      "side": 1,
+      "message": "Nit: this part of the name is not really descriptive, nor is the variable name. Can we use something more specific instead of \"SpecialCase\"? Case of what is that? E.g. could it be Int64LoweringFromToBigInt?",
+      "range": {
+        "startLine": 24,
+        "startChar": 38,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "de07bc762a81db8c7fe6e84d32d08226bf2d5b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0529d93a_06b4d0b2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5437,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-20T11:25:33Z",
+      "side": 1,
+      "message": "Nit - you could add the following to the else clause:\n  DCHECK(mcgraph()-\u003emachine()-\u003eIs32());",
+      "range": {
+        "startLine": 5437,
+        "startChar": 6,
+        "endLine": 5437,
+        "endChar": 10
+      },
+      "revId": "de07bc762a81db8c7fe6e84d32d08226bf2d5b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
