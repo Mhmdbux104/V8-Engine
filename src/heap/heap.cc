@@ -219,13 +219,14 @@ size_t Heap::YoungGenerationSizeFromOldGenerationSize(size_t old_generation) {
 }
 
 size_t Heap::HeapSizeFromPhysicalMemory(uint64_t physical_memory) {
+  size_t kMinHeapSize = 128u * Heap::kPointerMultiplier * MB;
   // Compute the old generation size and cap it.
   uint64_t old_generation = physical_memory /
                             kPhysicalMemoryToOldGenerationRatio *
                             kPointerMultiplier;
   old_generation =
       Min<uint64_t>(old_generation, MaxOldGenerationSize(physical_memory));
-  old_generation = Max<uint64_t>(old_generation, V8HeapTrait::kMinSize);
+  old_generation = Max<uint64_t>(old_generation, kMinHeapSize);
   old_generation = RoundUp(old_generation, Page::kPageSize);
 
   size_t young_generation = YoungGenerationSizeFromOldGenerationSize(
@@ -268,7 +269,8 @@ size_t Heap::MinOldGenerationSize() {
 }
 
 size_t Heap::MaxOldGenerationSize(uint64_t physical_memory) {
-  size_t max_size = V8HeapTrait::kMaxSize;
+  size_t kMaxHeapSize = 1024u * Heap::kPointerMultiplier * MB;
+  size_t max_size = kMaxHeapSize;
   // Finch experiment: Increase the heap size from 2GB to 4GB for 64-bit
   // systems with physical memory bigger than 16GB. The physical memory
   // is rounded up to GB.
@@ -2083,30 +2085,18 @@ void Heap::RecomputeLimits(GarbageCollector collector) {
     return;
   }
 
-  double v8_gc_speed =
-      tracer()->CombinedMarkCompactSpeedInBytesPerMillisecond();
-  double v8_mutator_speed =
-      tracer()->CurrentOldGenerationAllocationThroughputInBytesPerMillisecond();
-  double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
-      this, max_old_generation_size_, v8_gc_speed, v8_mutator_speed);
-  double global_growing_factor = 0;
-  if (UseGlobalMemoryScheduling()) {
-    DCHECK_NOT_NULL(local_embedder_heap_tracer());
-    double embedder_gc_speed = tracer()->EmbedderSpeedInBytesPerMillisecond();
-    double embedder_speed =
-        tracer()->CurrentEmbedderAllocationThroughputInBytesPerMillisecond();
-    double embedder_growing_factor =
-        (embedder_gc_speed > 0 && embedder_speed > 0)
-            ? MemoryController<GlobalMemoryTrait>::GrowingFactor(
-                  this, max_global_memory_size_, embedder_gc_speed,
-                  embedder_speed)
-            : 0;
-    global_growing_factor = Max(v8_growing_factor, embedder_growing_factor);
-  }
+  MemoryController v8_controller(
+      MemoryController::ComputeParameters<V8HeapTrait>(this), "HeapController",
+      this);
+  MemoryController global_controller(
+      MemoryController::ComputeParameters<GlobalMemoryTrait>(this),
+      "GlobalMemoryController", this);
 
-  size_t old_gen_size = OldGenerationSizeOfObjects();
-  size_t new_space_capacity = new_space()->Capacity();
-  HeapGrowingMode mode = CurrentHeapGrowingMode();
+  double v8_growing_factor = v8_controller.GrowingFactor();
+  double global_growing_factor =
+      UseGlobalMemoryScheduling()
+          ? Max(v8_growing_factor, global_controller.GrowingFactor())
+          : 0;
 
   if (collector == MARK_COMPACTOR) {
     // Register the amount of external allocated memory.
@@ -2117,37 +2107,26 @@ void Heap::RecomputeLimits(GarbageCollector collector) {
         kExternalAllocationSoftLimit;
 
     old_generation_allocation_limit_ =
-        MemoryController<V8HeapTrait>::CalculateAllocationLimit(
-            this, old_gen_size, min_old_generation_size_,
-            max_old_generation_size_, new_space_capacity, v8_growing_factor,
-            mode);
+        v8_controller.AllocationLimit(v8_growing_factor);
     if (UseGlobalMemoryScheduling()) {
       DCHECK_GT(global_growing_factor, 0);
       global_allocation_limit_ =
-          MemoryController<GlobalMemoryTrait>::CalculateAllocationLimit(
-              this, GlobalSizeOfObjects(), min_global_memory_size_,
-              max_global_memory_size_, new_space_capacity,
-              global_growing_factor, mode);
+          global_controller.AllocationLimit(global_growing_factor);
     }
     CheckIneffectiveMarkCompact(
-        old_gen_size, tracer()->AverageMarkCompactMutatorUtilization());
+        OldGenerationSizeOfObjects(),
+        tracer()->AverageMarkCompactMutatorUtilization());
   } else if (HasLowYoungGenerationAllocationRate() &&
              old_generation_size_configured_) {
     size_t new_old_generation_limit =
-        MemoryController<V8HeapTrait>::CalculateAllocationLimit(
-            this, old_gen_size, min_old_generation_size_,
-            max_old_generation_size_, new_space_capacity, v8_growing_factor,
-            mode);
+        v8_controller.AllocationLimit(v8_growing_factor);
     if (new_old_generation_limit < old_generation_allocation_limit_) {
       old_generation_allocation_limit_ = new_old_generation_limit;
     }
     if (UseGlobalMemoryScheduling()) {
       DCHECK_GT(global_growing_factor, 0);
       size_t new_global_limit =
-          MemoryController<GlobalMemoryTrait>::CalculateAllocationLimit(
-              this, GlobalSizeOfObjects(), min_global_memory_size_,
-              max_global_memory_size_, new_space_capacity,
-              global_growing_factor, mode);
+          global_controller.AllocationLimit(global_growing_factor);
       if (new_global_limit < global_allocation_limit_) {
         global_allocation_limit_ = new_global_limit;
       }

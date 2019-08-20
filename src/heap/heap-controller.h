@@ -13,44 +13,56 @@
 namespace v8 {
 namespace internal {
 
-struct BaseControllerTrait {
-  static constexpr size_t kMinSize = 128u * Heap::kPointerMultiplier * MB;
-  static constexpr size_t kMaxSize = 1024u * Heap::kPointerMultiplier * MB;
-
-  static constexpr double kMinGrowingFactor = 1.1;
-  static constexpr double kMaxGrowingFactor = 4.0;
-  static constexpr double kConservativeGrowingFactor = 1.3;
-  static constexpr double kTargetMutatorUtilization = 0.97;
+struct V8HeapTrait {
+  static double DefaultGrowingFactor();
+  static double GCSpeed(const GCTracer* tracer);
+  static double MutatorSpeed(const GCTracer* tracer);
+  static size_t HeapSize(const Heap* heap);
+  static size_t MinHeapSize(const Heap* heap);
+  static size_t MaxHeapSize(const Heap* heap);
 };
 
-struct V8HeapTrait : public BaseControllerTrait {
-  static const char* kName;
+struct GlobalMemoryTrait {
+  static double DefaultGrowingFactor();
+  static double GCSpeed(const GCTracer* tracer);
+  static double MutatorSpeed(const GCTracer* tracer);
+  static size_t HeapSize(const Heap* heap);
+  static size_t MinHeapSize(const Heap* heap);
+  static size_t MaxHeapSize(const Heap* heap);
 };
 
-struct GlobalMemoryTrait : public BaseControllerTrait {
-  static const char* kName;
-};
-
-template <typename Trait>
-class V8_EXPORT_PRIVATE MemoryController : public AllStatic {
+class V8_EXPORT_PRIVATE MemoryController {
  public:
-  // Computes the growing step when the limit increases.
-  static size_t MinimumAllocationLimitGrowingStep(
-      Heap::HeapGrowingMode growing_mode);
+  // Parameters that influence the allocation limit.
+  struct Parameters {
+    double min_growing_factor;
+    double max_growing_factor;
+    double default_growing_factor;
+    double target_mutator_utilization;
+    double gc_speed;
+    double mutator_speed;
+    size_t heap_size;
+    size_t min_heap_size;
+    size_t max_heap_size;
+    size_t growing_step;
+  };
 
-  static double GrowingFactor(Heap* heap, size_t max_heap_size, double gc_speed,
-                              double mutator_speed);
+  template <typename Traits>
+  static Parameters ComputeParameters(Heap* heap);
 
-  static size_t CalculateAllocationLimit(Heap* heap, size_t current_size,
-                                         size_t min_size, size_t max_size,
-                                         size_t new_space_capacity,
-                                         double factor,
-                                         Heap::HeapGrowingMode growing_mode);
+  MemoryController(const Parameters& params, const char* name, Heap* heap);
+
+  size_t AllocationLimit(double growing_factor);
+  double GrowingFactor();
 
  private:
-  static double MaxGrowingFactor(size_t max_heap_size);
-  static double DynamicGrowingFactor(double gc_speed, double mutator_speed,
-                                     double max_factor);
+  double ComputeGrowingFactor();
+
+  const Parameters params_;
+
+  // These are used only for logging with --trace-gc-verbose.
+  const char* name_;
+  Heap* heap_;
 
   FRIEND_TEST(MemoryControllerTest, HeapGrowingFactor);
   FRIEND_TEST(MemoryControllerTest, MaxHeapGrowingFactor);

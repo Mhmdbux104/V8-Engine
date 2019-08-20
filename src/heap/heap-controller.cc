@@ -10,47 +10,25 @@
 namespace v8 {
 namespace internal {
 
-template <typename Trait>
-double MemoryController<Trait>::GrowingFactor(Heap* heap, size_t max_heap_size,
-                                              double gc_speed,
-                                              double mutator_speed) {
-  const double max_factor = MaxGrowingFactor(max_heap_size);
-  const double factor =
-      DynamicGrowingFactor(gc_speed, mutator_speed, max_factor);
+size_t MemoryController::AllocationLimit(double growing_factor) {
+  const uint64_t limit =
+      Max(static_cast<uint64_t>(params_.heap_size * growing_factor),
+          static_cast<uint64_t>(params_.heap_size) + params_.growing_step);
+  const uint64_t halfway_to_the_max =
+      (static_cast<uint64_t>(params_.heap_size) + params_.max_heap_size) / 2;
+  const size_t result = static_cast<size_t>(
+      Max(Min(limit, halfway_to_the_max), params_.min_heap_size));
+
   if (FLAG_trace_gc_verbose) {
-    Isolate::FromHeap(heap)->PrintWithTimestamp(
-        "[%s] factor %.1f based on mu=%.3f, speed_ratio=%.f "
-        "(gc=%.f, mutator=%.f)\n",
-        Trait::kName, factor, Trait::kTargetMutatorUtilization,
-        gc_speed / mutator_speed, gc_speed, mutator_speed);
+    double effective_factor = result * 1.0 / params_.heap_size;
+    Isolate::FromHeap(heap_)->PrintWithTimestamp(
+        "[%s] limit_kb=%zu size_kb=%zu effective_factor=%.2f (factor=%.2f) "
+        "step_kb=%zu min_size_kb=%zu max_size_kb=%zu\n",
+        name_, result / KB, params_.heap_size / KB, effective_factor,
+        growing_factor, params_.growing_step / KB, params_.min_heap_size / KB,
+        params_.max_heap_size / KB);
   }
-  return factor;
-}
-
-template <typename Trait>
-double MemoryController<Trait>::MaxGrowingFactor(size_t max_heap_size) {
-  constexpr double kMinSmallFactor = 1.3;
-  constexpr double kMaxSmallFactor = 2.0;
-  constexpr double kHighFactor = 4.0;
-
-  size_t max_size = max_heap_size;
-  max_size = Max(max_size, Trait::kMinSize);
-
-  // If we are on a device with lots of memory, we allow a high heap
-  // growing factor.
-  if (max_size >= Trait::kMaxSize) {
-    return kHighFactor;
-  }
-
-  DCHECK_GE(max_size, Trait::kMinSize);
-  DCHECK_LT(max_size, Trait::kMaxSize);
-
-  // On smaller devices we linearly scale the factor: (X-A)/(B-A)*(D-C)+C
-  double factor = (max_size - Trait::kMinSize) *
-                      (kMaxSmallFactor - kMinSmallFactor) /
-                      (Trait::kMaxSize - Trait::kMinSize) +
-                  kMinSmallFactor;
-  return factor;
+  return result;
 }
 
 // Given GC speed in bytes per ms, the allocation throughput in bytes per ms
@@ -92,30 +70,93 @@ double MemoryController<Trait>::MaxGrowingFactor(size_t max_heap_size) {
 //   F * (1 - MU / (R * (1 - MU))) = 1
 //   F * (R * (1 - MU) - MU) / (R * (1 - MU)) = 1
 //   F = R * (1 - MU) / (R * (1 - MU) - MU)
-template <typename Trait>
-double MemoryController<Trait>::DynamicGrowingFactor(double gc_speed,
-                                                     double mutator_speed,
-                                                     double max_factor) {
-  DCHECK_LE(Trait::kMinGrowingFactor, max_factor);
-  DCHECK_GE(Trait::kMaxGrowingFactor, max_factor);
-  if (gc_speed == 0 || mutator_speed == 0) return max_factor;
+double MemoryController::ComputeGrowingFactor() {
+  if (params_.gc_speed == 0 || params_.mutator_speed == 0)
+    return params_.default_growing_factor;
 
-  const double speed_ratio = gc_speed / mutator_speed;
+  const double speed_ratio = params_.gc_speed / params_.mutator_speed;
 
-  const double a = speed_ratio * (1 - Trait::kTargetMutatorUtilization);
-  const double b = speed_ratio * (1 - Trait::kTargetMutatorUtilization) -
-                   Trait::kTargetMutatorUtilization;
+  const double a = speed_ratio * (1 - params_.target_mutator_utilization);
+  const double b = speed_ratio * (1 - params_.target_mutator_utilization) -
+                   params_.target_mutator_utilization;
 
   // The factor is a / b, but we need to check for small b first.
-  double factor = (a < b * max_factor) ? a / b : max_factor;
-  factor = Min(factor, max_factor);
-  factor = Max(factor, Trait::kMinGrowingFactor);
+  return (a < b * params_.max_growing_factor) ? a / b
+                                              : params_.max_growing_factor;
+}
+
+double MemoryController::GrowingFactor() {
+  const double computed_factor = ComputeGrowingFactor();
+  const double factor = Max(Min(computed_factor, params_.max_growing_factor),
+                            params_.max_growing_factor);
+  if (FLAG_trace_gc_verbose) {
+    Isolate::FromHeap(heap_)->PrintWithTimestamp(
+        "[%s] factor=%.2f (min=%.2f, computed=%.2f, max=%.2f) "
+        "target_mu=%.3f speed_ratio=%.f (gc_kbs=%.f / mutator_kbs=%.f) ",
+        name_, factor, params_.min_growing_factor, computed_factor,
+        params_.max_growing_factor, params_.target_mutator_utilization,
+        params_.gc_speed / params_.mutator_speed, params_.gc_speed / KB,
+        params_.mutator_speed / KB);
+  }
   return factor;
 }
 
-template <typename Trait>
-size_t MemoryController<Trait>::MinimumAllocationLimitGrowingStep(
-    Heap::HeapGrowingMode growing_mode) {
+namespace {
+double MinGrowingFactor() {
+  const double kMinGrowingFactor = 1.1;
+  double factor = kMinGrowingFactor;
+  if (FLAG_heap_growing_percent) {
+    factor = 1.0 + FLAG_heap_growing_percent / 100.0;
+  }
+  return factor;
+}
+
+double MaxGrowingFactor(size_t max_heap_size) {
+  const double kMinSmallFactor = 1.3;
+  const double kMaxSmallFactor = 2.0;
+  const double kHighFactor = 4.0;
+  const size_t kLowMaxSize = 128u * Heap::kPointerMultiplier * MB;
+  const size_t kHighMaxSize = 1024u * Heap::kPointerMultiplier * MB;
+
+  // If we are on a device with lots of memory, we allow a high heap growing
+  // factor.
+  if (max_heap_size >= kLowMaxSize) {
+    return kHighFactor;
+  }
+
+  size_t max_size = Max(max_heap_size, kLowMaxSize);
+
+  DCHECK_GE(max_size, kLowMaxSize);
+  DCHECK_LT(max_size, kHighMaxSize);
+
+  // On smaller devices we linearly scale the factor: (X-A)/(B-A)*(D-C)+C
+  return (max_size - kLowMaxSize) * (kMaxSmallFactor - kMinSmallFactor) /
+             (kHighMaxSize - kLowMaxSize) +
+         kMinSmallFactor;
+}
+
+double MaxGrowingFactor(size_t max_heap_size,
+                        Heap::HeapGrowingMode growing_mode) {
+  const double kConservativeGrowingFactor = 1.3;
+  double factor = MaxGrowingFactor(max_heap_size);
+  switch (growing_mode) {
+    case Heap::HeapGrowingMode::kConservative:
+    case Heap::HeapGrowingMode::kSlow:
+      factor = Min(factor, kConservativeGrowingFactor);
+      break;
+    case Heap::HeapGrowingMode::kMinimal:
+      factor = MinGrowingFactor();
+      break;
+    case Heap::HeapGrowingMode::kDefault:
+      break;
+  }
+  if (FLAG_heap_growing_percent) {
+    factor = 1.0 + FLAG_heap_growing_percent / 100.0;
+  }
+  return factor;
+}
+
+size_t GrowingStep(Heap::HeapGrowingMode growing_mode) {
   const size_t kRegularAllocationLimitGrowingStep = 8;
   const size_t kLowMemoryAllocationLimitGrowingStep = 2;
   size_t limit = (Page::kPageSize > MB ? Page::kPageSize : MB);
@@ -123,57 +164,78 @@ size_t MemoryController<Trait>::MinimumAllocationLimitGrowingStep(
                       ? kLowMemoryAllocationLimitGrowingStep
                       : kRegularAllocationLimitGrowingStep);
 }
+}  // anonymous namespace
 
 template <typename Trait>
-size_t MemoryController<Trait>::CalculateAllocationLimit(
-    Heap* heap, size_t current_size, size_t min_size, size_t max_size,
-    size_t new_space_capacity, double factor,
-    Heap::HeapGrowingMode growing_mode) {
-  switch (growing_mode) {
-    case Heap::HeapGrowingMode::kConservative:
-    case Heap::HeapGrowingMode::kSlow:
-      factor = Min(factor, Trait::kConservativeGrowingFactor);
-      break;
-    case Heap::HeapGrowingMode::kMinimal:
-      factor = Trait::kMinGrowingFactor;
-      break;
-    case Heap::HeapGrowingMode::kDefault:
-      break;
-  }
-
-  if (FLAG_heap_growing_percent > 0) {
-    factor = 1.0 + FLAG_heap_growing_percent / 100.0;
-  }
-
-  if (FLAG_heap_growing_percent > 0) {
-    factor = 1.0 + FLAG_heap_growing_percent / 100.0;
-  }
-
-  CHECK_LT(1.0, factor);
-  CHECK_LT(0, current_size);
-  const uint64_t limit =
-      Max(static_cast<uint64_t>(current_size * factor),
-          static_cast<uint64_t>(current_size) +
-              MinimumAllocationLimitGrowingStep(growing_mode)) +
-      new_space_capacity;
-  const uint64_t limit_above_min_size = Max<uint64_t>(limit, min_size);
-  const uint64_t halfway_to_the_max =
-      (static_cast<uint64_t>(current_size) + max_size) / 2;
-  const size_t result =
-      static_cast<size_t>(Min(limit_above_min_size, halfway_to_the_max));
-  if (FLAG_trace_gc_verbose) {
-    Isolate::FromHeap(heap)->PrintWithTimestamp(
-        "[%s] Limit: old size: %zu KB, new limit: %zu KB (%.1f)\n",
-        Trait::kName, current_size / KB, result / KB, factor);
-  }
-  return result;
+MemoryController::Parameters MemoryController::ComputeParameters(Heap* heap) {
+  Heap::HeapGrowingMode growing_mode = heap->CurrentHeapGrowingMode();
+  Parameters params;
+  params.min_growing_factor = MinGrowingFactor();
+  params.max_growing_factor =
+      MaxGrowingFactor(Trait::MaxHeapSize(), growing_mode);
+  params.default_growing_factor = Trait::DefaultGrowingFactor();
+  params.target_mutator_utilization = 0.97;
+  params.gc_speed = Trait::GCSpeed(heap->tracer());
+  params.mutator_speed = Trait::MutatorSpeed(heap->tracer());
+  params.heap_size = Trait::HeapSize(heap);
+  params.min_heap_size = Trait::MinHeapSize(heap);
+  params.max_heap_size = Trait::MaxHeapSize(heap);
+  params.growing_step =
+      heap->new_space()->Capacity() + GrowingStep(growing_mode);
+  return params;
 }
 
-template class V8_EXPORT_PRIVATE MemoryController<V8HeapTrait>;
-template class V8_EXPORT_PRIVATE MemoryController<GlobalMemoryTrait>;
+template MemoryController::Parameters
+MemoryController::ComputeParameters<V8HeapTrait>(Heap* heap);
+template MemoryController::Parameters
+MemoryController::ComputeParameters<GlobalMemoryTrait>(Heap* heap);
 
-const char* V8HeapTrait::kName = "HeapController";
-const char* GlobalMemoryTrait::kName = "GlobalMemoryController";
+double V8HeapTrait::DefaultGrowingFactor() {
+  return MaxGrowingFactor(MaxHeapSize());
+}
+
+double V8HeapTrait::GCSpeed(GCTracer* tracer) {
+  return tracer->CombinedMarkCompactSpeedInBytesPerMillisecond();
+}
+
+double V8HeapTrait::MutatorSpeed(GCTracer* tracer) {
+  return tracer
+      ->CurrentOldGenerationAllocationThroughputInBytesPerMillisecond();
+}
+
+double V8HeapTrait::HeapSize(Heap* heap) {
+  return heap->OldGenerationSizeOfObjects();
+}
+
+double V8HeapTrait::MinHeapSize(Heap* heap) {
+  return heap->min_old_generation_size_;
+}
+
+double V8HeapTrait::MaxHeapSize(Heap* heap) {
+  return heap->max_old_generation_size_;
+}
+
+double GlobalMemoryTrait::DefaultGrowingFactor() { return MinGrowingFactor(); }
+
+double GlobalMemoryTrait::GCSpeed(GCTracer* tracer) {
+  return tracer->EmbedderSpeedInBytesPerMillisecond()();
+}
+
+double GlobalMemoryTrait::MutatorSpeed(GCTracer* tracer) {
+  return tracer->CurrentEmbedderAllocationThroughputInBytesPerMillisecond();
+}
+
+double GlobalMemoryTrait::HeapSize(Heap* heap) {
+  return heap->GlobalSizeOfObjects()();
+}
+
+double V8HeapTrait::MinHeapSize(Heap* heap) {
+  return heap->min_global_memory_size_;
+}
+
+double V8HeapTrait::MaxHeapSize(Heap* heap) {
+  return heap->max_global_memory_size_;
+}
 
 }  // namespace internal
 }  // namespace v8
