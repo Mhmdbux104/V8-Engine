@@ -16,6 +16,24 @@
       "revId": "b464b62f2c4c107e0bd5d1fd1c36bb62e3f66fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d0446a9_2df73020",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8333,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-20T15:53:18Z",
+      "side": 0,
+      "message": "1) The new CallCFunction actually adds supports for this, as previously, an uncacheable index would bailout to runtime, but now with this patch the String::AsArrayIndex calculates the index without going to the runtime.\n\n2) This check was unncessary -- the above IsClearWord32(hash, Name::kDoesNotContainCachedArrayIndexMask) does the check for Name::kIsNotArrayIndexMask as well.\n\n  static const unsigned int kDoesNotContainCachedArrayIndexMask \u003d\n      (~static_cast\u003cunsigned\u003e(kMaxCachedArrayIndexLength)\n       \u003c\u003c ArrayIndexLengthBits::kShift) |\n      kIsNotArrayIndexMask;",
+      "parentUuid": "29af9289_ecc68359",
+      "revId": "b464b62f2c4c107e0bd5d1fd1c36bb62e3f66fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

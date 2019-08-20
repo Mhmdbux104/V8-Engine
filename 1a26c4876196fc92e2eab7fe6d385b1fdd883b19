@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "55a63898_ec74156c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 10285,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-20T15:53:18Z",
+      "side": 1,
+      "message": "I thought about this but this would mean an extra jump for the fast path right? it won\u0027t be straightline code",
+      "parentUuid": "e169346e_296d70a4",
+      "revId": "1a26c4876196fc92e2eab7fe6d385b1fdd883b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34d33a73_93e2e893",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 12
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2b4f2bc1_4a41d9b1",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-20T15:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d33a73_93e2e893",
+      "revId": "1a26c4876196fc92e2eab7fe6d385b1fdd883b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21cf398f_95e638fa",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 12
@@ -50,6 +86,24 @@
       "revId": "1a26c4876196fc92e2eab7fe6d385b1fdd883b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b01b083_799b6f78",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-20T15:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21cf398f_95e638fa",
+      "revId": "1a26c4876196fc92e2eab7fe6d385b1fdd883b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
