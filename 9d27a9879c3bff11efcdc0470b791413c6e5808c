@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "555421c4_d23721a2",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-20T17:49:14Z",
+      "side": 1,
+      "message": "this !\u003d \u0026rhs should always hold as TracedGlobal is move-only and we are allowed to assume that self move is UB. wdyt?",
+      "range": {
+        "startLine": 10115,
+        "startChar": 6,
+        "endLine": 10115,
+        "endChar": 10
+      },
+      "revId": "9d27a9879c3bff11efcdc0470b791413c6e5808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
