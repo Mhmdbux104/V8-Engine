@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "c29ab930_3b6a2956",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T09:54:26Z",
+      "side": 1,
+      "message": "Indeed, we need to fully initialize `indices` to a valid state after initialization. In this case that\u0027d mean indices-\u003eset_length(Smi::kZero).",
+      "parentUuid": "d644e672_7b8dd7e4",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82be2ea4_1cf2262f",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 17
@@ -346,6 +364,24 @@
       "side": 1,
       "message": "So this is indeed a mystery. I think SetElements should go through the setter right?. However, per spec I do not think setting these values is actually observable as CreateDataProperty is called explicitly and not Set. Is it possible that our JSRegExpResultIndices has its own prototype even though it is a subclass of JSArray with the same instance type? Should I continue to investigate?",
       "parentUuid": "7c92aa45_cc627867",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25fe3a2c_d54f991f",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T09:54:26Z",
+      "side": 1,
+      "message": "No; as you correctly pointed out, the spec uses CreateDataProperty which does not trigger setters. We should make sure to use the correct function in our our impl (not SetProperty).\n\nThe assertUnreachable() in this test look correct. Sorry for misleading you :)",
+      "parentUuid": "0a5b8be9_0ae566be",
       "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
