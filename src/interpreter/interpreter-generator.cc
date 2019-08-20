@@ -3227,18 +3227,18 @@ IGNITION_HANDLER(Illegal, InterpreterAssembler) {
 // in the accumulator.
 IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   Node* generator = LoadRegisterAtOperandIndex(0);
-  TNode<FixedArray> array = CAST(LoadObjectField(
-      generator, JSGeneratorObject::kParametersAndRegistersOffset));
-  Node* closure = LoadRegister(Register::function_closure());
+  TNode<FixedArray> array = LoadObjectField<FixedArray>(
+      CAST(generator), JSGeneratorObject::kParametersAndRegistersOffset);
+  TNode<HeapObject> closure = CAST(LoadRegister(Register::function_closure()));
   Node* context = GetContext();
   RegListNodePair registers = GetRegisterListAtOperandIndex(1);
   Node* suspend_id = BytecodeOperandUImmSmi(3);
 
-  Node* shared =
-      LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset);
-  TNode<Int32T> formal_parameter_count = UncheckedCast<Int32T>(
-      LoadObjectField(shared, SharedFunctionInfo::kFormalParameterCountOffset,
-                      MachineType::Uint16()));
+  TNode<SharedFunctionInfo> shared = LoadObjectField<SharedFunctionInfo>(
+      closure, JSFunction::kSharedFunctionInfoOffset);
+  TNode<Int32T> formal_parameter_count =
+      UncheckedCast<Int32T>(LoadObjectField<Int16T>(
+          shared, SharedFunctionInfo::kFormalParameterCountOffset));
 
   ExportParametersAndRegisterFile(array, registers, formal_parameter_count);
   StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
@@ -3274,7 +3274,8 @@ IGNITION_HANDLER(SwitchOnGeneratorState, InterpreterAssembler) {
   StoreObjectField(generator, JSGeneratorObject::kContinuationOffset,
                    new_state);
 
-  Node* context = LoadObjectField(generator, JSGeneratorObject::kContextOffset);
+  TNode<Context> context = LoadObjectField<Context>(
+      CAST(generator), JSGeneratorObject::kContextOffset);
   SetContext(context);
 
   Node* table_start = BytecodeOperandIdx(1);
