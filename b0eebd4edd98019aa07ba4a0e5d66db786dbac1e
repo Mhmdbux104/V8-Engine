@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1b16671_35722464",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T13:08:13Z",
+      "side": 1,
+      "message": "Only if \"isolate-\u003eNeedsSourcePositionsForProfiling()\"",
+      "revId": "b0eebd4edd98019aa07ba4a0e5d66db786dbac1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
