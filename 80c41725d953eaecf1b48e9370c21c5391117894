@@ -231,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "665556f3_bf865f26",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T11:29:24Z",
+      "side": 1,
+      "message": "Done. So much to learn :(",
+      "parentUuid": "5ac80547_1e46a344",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82be2ea4_1cf2262f",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 17
