@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b80333af_8788c9a7",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T09:03:34Z",
+      "side": 1,
+      "message": "Please DCHECK MachineRepresentation is one of:\n  kTaggedSigned,\n  kTaggedPointer,\n  kTagged,",
+      "revId": "71534173630991cbb7936961b3b43a7ae4c43e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cafc58e9_bc036b6a",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T09:03:34Z",
+      "side": 1,
+      "message": "We could also special case kTaggedSigned to kNoWriteBarrier",
+      "revId": "71534173630991cbb7936961b3b43a7ae4c43e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b012723_4d893e07",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T09:03:34Z",
+      "side": 1,
+      "message": "Again this is just generators. Could you do this throughout the interpreter and interpreter-assembler instead?",
+      "range": {
+        "startLine": 3228,
+        "startChar": 17,
+        "endLine": 3228,
+        "endChar": 33
+      },
+      "revId": "71534173630991cbb7936961b3b43a7ae4c43e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
