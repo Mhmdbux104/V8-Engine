@@ -379,10 +379,10 @@ struct FunctionIndexImmediate {
 template <Decoder::ValidateFlag validate>
 struct MemoryIndexImmediate {
   uint32_t index = 0;
-  uint32_t length = 1;
+  uint32_t length;
   inline MemoryIndexImmediate() = default;
   inline MemoryIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u8<validate>(pc + 1, "memory index");
+    index = decoder->read_u32v<validate>(pc + 1, &length, "memory index");
     if (!VALIDATE(index == 0)) {
       decoder->errorf(pc + 1, "expected memory index 0, found %u", index);
     }

@@ -3162,6 +3162,22 @@ TEST_F(FunctionBodyDecoderTest, MemoryFill) {
                   {WASM_MEMORY_FILL(WASM_ZERO, WASM_ZERO, WASM_ZERO)});
 }
 
+TEST_F(FunctionBodyDecoderTest, MemoryFillBiggerMemoryIndexEncoding) {
+  WASM_FEATURE_SCOPE(bulk_memory);
+  TestModuleBuilder builder;
+  builder.InitializeMemory();
+  module = builder.module();
+
+  ExpectValidates(sigs.v_v(),
+                  {
+                      kExprI32Const, 0,  // destination
+                      kExprI32Const, 0,  // value
+                      kExprI32Const, 0,  // size
+                      kNumericPrefix, static_cast<uint8_t>(kExprMemoryFill),
+                      U32V_2(0)  // memory index with 2 bytes
+                  });
+}
+
 TEST_F(FunctionBodyDecoderTest, BulkMemoryOpsWithoutMemory) {
   WASM_FEATURE_SCOPE(bulk_memory);
   ExpectFailure(sigs.v_v(),
