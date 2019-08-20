@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "5ac80547_1e46a344",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T11:25:46Z",
+      "side": 1,
+      "message": "One last nit here, please do initialize length after NewJSObjectFromMap, otherwise we have a partially-initialized object when GC may be triggered by NewFixedArray.",
+      "parentUuid": "83e88b3c_98a64f65",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82be2ea4_1cf2262f",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 17
