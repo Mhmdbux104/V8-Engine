@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1a971d8_60e7cad7",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-20T12:05:36Z",
+      "side": 1,
+      "message": "Done. Pretty sure the answer is yes, but I\u0027d like to do that in a separate CL to not conflate the two things. Left a TODO in this regard.",
+      "parentUuid": "3e6f2e80_506411e4",
+      "revId": "e16e6e887e0076e7d3df2a0989693b8223cad180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4ab3a6a_b15fa2c2",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "61d12ae9_c26a33d9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-20T12:05:36Z",
+      "side": 1,
+      "message": "Done. You are right, I was also hesitant exactly because of that same point. Thanks for raising this. I\u0027ll just drop the TODO for now, if we ever find a better place (other than wasm-module.cc and wasm-js.cc) to put these, we can still do it later. No need for a TODO for now.",
+      "parentUuid": "f4ab3a6a_b15fa2c2",
+      "revId": "e16e6e887e0076e7d3df2a0989693b8223cad180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15dcce_c9810fed",
         "filename": "test/mjsunit/wasm/type-reflection.js",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "e16e6e887e0076e7d3df2a0989693b8223cad180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f93c236_97a3ff83",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-20T12:05:36Z",
+      "side": 1,
+      "message": "Done. Yep, forgot to remove it before uploading.",
+      "parentUuid": "ba15dcce_c9810fed",
+      "revId": "e16e6e887e0076e7d3df2a0989693b8223cad180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
