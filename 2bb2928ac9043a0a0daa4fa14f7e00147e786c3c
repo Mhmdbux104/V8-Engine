@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eaf99d0_c8209e9c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T14:08:31Z",
+      "side": 1,
+      "message": "Can we make this an inner class of AccessorTable",
+      "revId": "2bb2928ac9043a0a0daa4fa14f7e00147e786c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00bcfdc_bee31b3f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T14:08:31Z",
+      "side": 1,
+      "message": "Let\u0027s structure this to avoid the extra if/else given they are already checked as case statements:\n\n          case ClassLiteral::Property::GETTER: {\n             Literal* key \u003d property-\u003ekey()-\u003eAsLiteral();\n             DCHECK_NULL(private_accessors.LookupOrInsert(key)-\u003egetter);\n             private_accessors.LookupOrInsert(key)-\u003egetter \u003d property;\n             break;\n          }\n          case ClassLiteral::Property::SETTER: {\n             Literal* key \u003d property-\u003ekey()-\u003eAsLiteral();\n             DCHECK_NULL(private_accessors.LookupOrInsert(key)-\u003esetter);\n             private_accessors.LookupOrInsert(key)-\u003esetter \u003d property;\n             break;\n          }",
+      "range": {
+        "startLine": 2098,
+        "startChar": 10,
+        "endLine": 2110,
+        "endChar": 11
+      },
+      "revId": "2bb2928ac9043a0a0daa4fa14f7e00147e786c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51010049_c83d571e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T14:08:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to template this, we can just use LiteralProperty* property since both ObjectLiteralProperty and ClassLiteralProperty are subclasses of that.",
+      "range": {
+        "startLine": 5825,
+        "startChar": 0,
+        "endLine": 5825,
+        "endChar": 29
+      },
+      "revId": "2bb2928ac9043a0a0daa4fa14f7e00147e786c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
