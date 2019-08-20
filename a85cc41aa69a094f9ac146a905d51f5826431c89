@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ccbe9610_6c8347fd",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T13:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e889e9_2c058b13",
+      "range": {
+        "startLine": 2451,
+        "startChar": 33,
+        "endLine": 2451,
+        "endChar": 41
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66876451_a3db2671",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9504714_867015b8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T13:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce71a8a_21080147",
+      "range": {
+        "startLine": 951,
+        "startChar": 9,
+        "endLine": 951,
+        "endChar": 31
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "41caa664_cc17e268",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T13:19:02Z",
+      "side": 1,
+      "message": "Indeed, thanks, I think I mistook ClassLiteral::Property (whose key is a Literal) for Property (whose key is a VariableProxy) earlier.",
+      "parentUuid": "16d7b227_046755ef",
+      "range": {
+        "startLine": 2106,
+        "startChar": 12,
+        "endLine": 2107,
+        "endChar": 58
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f10baea_369d402a",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 4
@@ -187,6 +259,30 @@
       "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b316028c_a3173c58",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-08-20T13:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f10baea_369d402a",
+      "range": {
+        "startLine": 315,
+        "startChar": 48,
+        "endLine": 322,
+        "endChar": 3
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
