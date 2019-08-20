@@ -8,6 +8,7 @@
 #include "src/compiler/common-operator.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/heap/factory.h"
 #include "src/objects/objects-inl.h"
 
@@ -526,42 +527,38 @@ LoadElimination::AbstractState::KillElement(Node* object, Node* index,
 }
 
 LoadElimination::AbstractState const* LoadElimination::AbstractState::AddField(
-    Node* object, IndexRange index_range, LoadElimination::FieldInfo info,
-    Zone* zone) const {
+    Node* object, size_t index, LoadElimination::FieldInfo info,
+    PropertyConstness constness, Zone* zone) const {
   AbstractState* that = new (zone) AbstractState(*this);
-  AbstractFields& fields =
-      info.const_field_info.IsConst() ? that->const_fields_ : that->fields_;
-  for (int index : index_range) {
-    if (fields[index]) {
-      fields[index] = fields[index]->Extend(object, info, zone);
-    } else {
-      fields[index] = new (zone) AbstractField(object, info, zone);
-    }
+  AbstractFields& fields = constness == PropertyConstness::kConst
+                               ? that->const_fields_
+                               : that->fields_;
+  if (fields[index]) {
+    fields[index] = fields[index]->Extend(object, info, zone);
+  } else {
+    fields[index] = new (zone) AbstractField(object, info, zone);
   }
   return that;
 }
 
 LoadElimination::AbstractState const* LoadElimination::AbstractState::KillField(
-    Node* object, IndexRange index_range, MaybeHandle<Name> name,
-    Zone* zone) const {
+    Node* object, size_t index, MaybeHandle<Name> name, Zone* zone) const {
   AliasStateInfo alias_info(this, object);
-  return KillField(alias_info, index_range, name, zone);
+  return KillField(alias_info, index, name, zone);
 }
 
 LoadElimination::AbstractState const* LoadElimination::AbstractState::KillField(
-    const AliasStateInfo& alias_info, IndexRange index_range,
-    MaybeHandle<Name> name, Zone* zone) const {
-  AbstractState* that = nullptr;
-  for (int index : index_range) {
-    if (AbstractField const* this_field = this->fields_[index]) {
-      this_field = this_field->Kill(alias_info, name, zone);
-      if (this->fields_[index] != this_field) {
-        if (!that) that = new (zone) AbstractState(*this);
-        that->fields_[index] = this_field;
-      }
+    const AliasStateInfo& alias_info, size_t index, MaybeHandle<Name> name,
+    Zone* zone) const {
+  if (AbstractField const* this_field = this->fields_[index]) {
+    this_field = this_field->Kill(alias_info, name, zone);
+    if (this->fields_[index] != this_field) {
+      AbstractState* that = new (zone) AbstractState(*this);
+      that->fields_[index] = this_field;
+      return that;
     }
   }
-  return that ? that : this;
+  return this;
 }
 
 LoadElimination::AbstractState const*
@@ -601,40 +598,13 @@ LoadElimination::AbstractState const* LoadElimination::AbstractState::KillAll(
 }
 
 LoadElimination::FieldInfo const* LoadElimination::AbstractState::LookupField(
-    Node* object, IndexRange index_range,
-    ConstFieldInfo const_field_info) const {
-  // Check if all the indices in {index_range} contain identical information.
-  // If not, a partially overlapping access has invalidated part of the value.
-  base::Optional<LoadElimination::FieldInfo const*> result;
-  for (int index : index_range) {
-    LoadElimination::FieldInfo const* info = nullptr;
-    if (const_field_info.IsConst()) {
-      if (AbstractField const* this_field = const_fields_[index]) {
-        info = this_field->Lookup(object);
-      }
-      if (!(info && info->const_field_info == const_field_info)) return nullptr;
-    } else {
-      if (AbstractField const* this_field = fields_[index]) {
-        info = this_field->Lookup(object);
-      }
-      if (!info) return nullptr;
-    }
-    if (!result.has_value()) {
-      result = info;
-    } else {
-      if (**result != *info) {
-        // We detected a partially overlapping access here.
-        // We currently don't seem to have such accesses, so this code path is
-        // unreachable, but if we eventually have them, it is safe to return
-        // nullptr and continue the analysis. But store-store elimination is
-        // currently unsafe for such overlapping accesses, so when we remove
-        // this UNREACHABLE(), we should double-check that store-store
-        // elimination can handle it too.
-        UNREACHABLE();
-      }
-    }
+    Node* object, size_t index, PropertyConstness constness) const {
+  AbstractFields const& fields =
+      constness == PropertyConstness::kConst ? const_fields_ : fields_;
+  if (AbstractField const* this_field = fields[index]) {
+    return this_field->Lookup(object);
   }
-  return *result;
+  return nullptr;
 }
 
 bool LoadElimination::AliasStateInfo::MayAlias(Node* other) const {
@@ -763,13 +733,12 @@ Reduction LoadElimination::ReduceEnsureWritableFastElements(Node* node) {
   // We know that the resulting elements have the fixed array map.
   state = state->SetMaps(node, fixed_array_maps, zone());
   // Kill the previous elements on {object}.
-  state = state->KillField(object,
-                           FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
+  state = state->KillField(object, FieldIndexOf(JSObject::kElementsOffset),
                            MaybeHandle<Name>(), zone());
   // Add the new elements on {object}.
-  state = state->AddField(
-      object, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
-      {node, MachineType::RepCompressedTaggedPointer()}, zone());
+  state = state->AddField(object, FieldIndexOf(JSObject::kElementsOffset),
+                          {node, MachineType::RepCompressedTaggedPointer()},
+                          PropertyConstness::kMutable, zone());
   return UpdateState(node, state);
 }
 
@@ -791,13 +760,12 @@ Reduction LoadElimination::ReduceMaybeGrowFastElements(Node* node) {
     state = state->SetMaps(node, fixed_array_maps, zone());
   }
   // Kill the previous elements on {object}.
-  state = state->KillField(object,
-                           FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
+  state = state->KillField(object, FieldIndexOf(JSObject::kElementsOffset),
                            MaybeHandle<Name>(), zone());
   // Add the new elements on {object}.
-  state = state->AddField(
-      object, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
-      {node, MachineType::RepCompressedTaggedPointer()}, zone());
+  state = state->AddField(object, FieldIndexOf(JSObject::kElementsOffset),
+                          {node, MachineType::RepCompressedTaggedPointer()},
+                          PropertyConstness::kMutable, zone());
   return UpdateState(node, state);
 }
 
@@ -815,9 +783,9 @@ Reduction LoadElimination::ReduceTransitionElementsKind(Node* node) {
     case ElementsTransition::kSlowTransition:
       // Kill the elements as well.
       AliasStateInfo alias_info(state, object, source_map);
-      state = state->KillField(
-          alias_info, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
-          MaybeHandle<Name>(), zone());
+      state =
+          state->KillField(alias_info, FieldIndexOf(JSObject::kElementsOffset),
+                           MaybeHandle<Name>(), zone());
       break;
   }
   ZoneHandleSet<Map> object_maps;
@@ -860,8 +828,7 @@ Reduction LoadElimination::ReduceTransitionAndStoreElement(Node* node) {
     state = state->SetMaps(object, object_maps, zone());
   }
   // Kill the elements as well.
-  state = state->KillField(object,
-                           FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
+  state = state->KillField(object, FieldIndexOf(JSObject::kElementsOffset),
                            MaybeHandle<Name>(), zone());
   return UpdateState(node, state);
 }
@@ -884,17 +851,16 @@ Reduction LoadElimination::ReduceLoadField(Node* node,
       return Replace(value);
     }
   } else {
-    IndexRange field_index = FieldIndexOf(access);
-    if (field_index != IndexRange::Invalid()) {
+    int field_index = FieldIndexOf(access);
+    if (field_index >= 0) {
+      PropertyConstness constness = access.constness;
       MachineRepresentation representation =
           access.machine_type.representation();
       FieldInfo const* lookup_result =
-          state->LookupField(object, field_index, access.const_field_info);
-      if (!lookup_result && access.const_field_info.IsConst()) {
-        // If the access is const and we didn't find anything, also try to look
-        // up information from mutable stores
-        lookup_result =
-            state->LookupField(object, field_index, ConstFieldInfo::None());
+          state->LookupField(object, field_index, constness);
+      if (!lookup_result && constness == PropertyConstness::kConst) {
+        lookup_result = state->LookupField(object, field_index,
+                                           PropertyConstness::kMutable);
       }
       if (lookup_result) {
         // Make sure we don't reuse values that were recorded with a different
@@ -918,9 +884,8 @@ Reduction LoadElimination::ReduceLoadField(Node* node,
           return Replace(replacement);
         }
       }
-      FieldInfo info(node, representation, access.name,
-                     access.const_field_info);
-      state = state->AddField(object, field_index, info, zone());
+      FieldInfo info(node, access.name, representation);
+      state = state->AddField(object, field_index, info, constness, zone());
     }
   }
   Handle<Map> field_map;
@@ -951,16 +916,16 @@ Reduction LoadElimination::ReduceStoreField(Node* node,
       state = state->SetMaps(object, object_maps, zone());
     }
   } else {
-    IndexRange field_index = FieldIndexOf(access);
-    if (field_index != IndexRange::Invalid()) {
-      bool is_const_store = access.const_field_info.IsConst();
+    int field_index = FieldIndexOf(access);
+    if (field_index >= 0) {
+      PropertyConstness constness = access.constness;
       MachineRepresentation representation =
           access.machine_type.representation();
       FieldInfo const* lookup_result =
-          state->LookupField(object, field_index, access.const_field_info);
+          state->LookupField(object, field_index, constness);
 
-      if (lookup_result &&
-          (!is_const_store || V8_ENABLE_DOUBLE_CONST_STORE_CHECK_BOOL)) {
+      if (lookup_result && (constness == PropertyConstness::kMutable ||
+                            V8_ENABLE_DOUBLE_CONST_STORE_CHECK_BOOL)) {
         // At runtime, we should never encounter
         // - any store replacing existing info with a different, incompatible
         //   representation, nor
@@ -974,7 +939,8 @@ Reduction LoadElimination::ReduceStoreField(Node* node,
         bool incompatible_representation =
             !lookup_result->name.is_null() &&
             !IsCompatible(representation, lookup_result->representation);
-        if (incompatible_representation || is_const_store) {
+        if (incompatible_representation ||
+            constness == PropertyConstness::kConst) {
           Node* control = NodeProperties::GetControlInput(node);
           Node* unreachable =
               graph()->NewNode(common()->Unreachable(), effect, control);
@@ -987,16 +953,16 @@ Reduction LoadElimination::ReduceStoreField(Node* node,
       }
 
       // Kill all potentially aliasing fields and record the new value.
-      FieldInfo new_info(new_value, representation, access.name,
-                         access.const_field_info);
+      FieldInfo new_info(new_value, access.name, representation);
       state = state->KillField(object, field_index, access.name, zone());
-      state = state->AddField(object, field_index, new_info, zone());
-      if (is_const_store) {
+      state = state->AddField(object, field_index, new_info,
+                              PropertyConstness::kMutable, zone());
+      if (constness == PropertyConstness::kConst) {
         // For const stores, we track information in both the const and the
         // mutable world to guard against field accesses that should have
         // been marked const, but were not.
-        new_info.const_field_info = ConstFieldInfo::None();
-        state = state->AddField(object, field_index, new_info, zone());
+        state =
+            state->AddField(object, field_index, new_info, constness, zone());
       }
     } else {
       // Unsupported StoreField operator.
@@ -1214,8 +1180,8 @@ LoadElimination::ComputeLoopStateForStoreField(
     // Invalidate what we know about the {object}s map.
     state = state->KillMaps(object, zone());
   } else {
-    IndexRange field_index = FieldIndexOf(access);
-    if (field_index == IndexRange::Invalid()) {
+    int field_index = FieldIndexOf(access);
+    if (field_index < 0) {
       state = state->KillFields(object, access.name, zone());
     } else {
       state = state->KillField(object, field_index, access.name, zone());
@@ -1250,16 +1216,16 @@ LoadElimination::AbstractState const* LoadElimination::ComputeLoopState(
         switch (current->opcode()) {
           case IrOpcode::kEnsureWritableFastElements: {
             Node* const object = NodeProperties::GetValueInput(current, 0);
-            state = state->KillField(
-                object, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
-                MaybeHandle<Name>(), zone());
+            state = state->KillField(object,
+                                     FieldIndexOf(JSObject::kElementsOffset),
+                                     MaybeHandle<Name>(), zone());
             break;
           }
           case IrOpcode::kMaybeGrowFastElements: {
             Node* const object = NodeProperties::GetValueInput(current, 0);
-            state = state->KillField(
-                object, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
-                MaybeHandle<Name>(), zone());
+            state = state->KillField(object,
+                                     FieldIndexOf(JSObject::kElementsOffset),
+                                     MaybeHandle<Name>(), zone());
             break;
           }
           case IrOpcode::kTransitionElementsKind: {
@@ -1278,9 +1244,9 @@ LoadElimination::AbstractState const* LoadElimination::ComputeLoopState(
             // Invalidate what we know about the {object}s map.
             state = state->KillMaps(object, zone());
             // Kill the elements as well.
-            state = state->KillField(
-                object, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
-                MaybeHandle<Name>(), zone());
+            state = state->KillField(object,
+                                     FieldIndexOf(JSObject::kElementsOffset),
+                                     MaybeHandle<Name>(), zone());
             break;
           }
           case IrOpcode::kStoreField: {
@@ -1342,9 +1308,9 @@ LoadElimination::AbstractState const* LoadElimination::ComputeLoopState(
         break;
       case ElementsTransition::kSlowTransition: {
         AliasStateInfo alias_info(state, t.object, t.transition.source());
-        state = state->KillField(
-            alias_info, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
-            MaybeHandle<Name>(), zone());
+        state = state->KillField(alias_info,
+                                 FieldIndexOf(JSObject::kElementsOffset),
+                                 MaybeHandle<Name>(), zone());
         break;
       }
     }
@@ -1353,49 +1319,55 @@ LoadElimination::AbstractState const* LoadElimination::ComputeLoopState(
 }
 
 // static
-LoadElimination::IndexRange LoadElimination::FieldIndexOf(
-    int offset, int representation_size) {
+int LoadElimination::FieldIndexOf(int offset) {
   DCHECK(IsAligned(offset, kTaggedSize));
-  int field_index = offset / kTaggedSize - 1;
-  DCHECK_EQ(0, representation_size % kTaggedSize);
-  return IndexRange(field_index, representation_size / kTaggedSize);
+  int field_index = offset / kTaggedSize;
+  if (field_index >= static_cast<int>(kMaxTrackedFields)) return -1;
+  DCHECK_LT(0, field_index);
+  return field_index - 1;
 }
 
 // static
-LoadElimination::IndexRange LoadElimination::FieldIndexOf(
-    FieldAccess const& access) {
+int LoadElimination::FieldIndexOf(FieldAccess const& access) {
   MachineRepresentation rep = access.machine_type.representation();
   switch (rep) {
     case MachineRepresentation::kNone:
     case MachineRepresentation::kBit:
     case MachineRepresentation::kSimd128:
       UNREACHABLE();
+    case MachineRepresentation::kWord32:
+      if (kInt32Size != kTaggedSize) {
+        return -1;  // We currently only track tagged pointer size fields.
+      }
+      break;
+    case MachineRepresentation::kWord64:
+      if (kInt64Size != kTaggedSize) {
+        return -1;  // We currently only track tagged pointer size fields.
+      }
+      break;
     case MachineRepresentation::kWord8:
     case MachineRepresentation::kWord16:
     case MachineRepresentation::kFloat32:
-      // Currently untracked.
-      return IndexRange::Invalid();
+      return -1;  // Currently untracked.
     case MachineRepresentation::kFloat64:
-    case MachineRepresentation::kWord32:
-    case MachineRepresentation::kWord64:
+      if (kDoubleSize != kTaggedSize) {
+        return -1;  // We currently only track tagged pointer size fields.
+      }
+      break;
     case MachineRepresentation::kTaggedSigned:
     case MachineRepresentation::kTaggedPointer:
     case MachineRepresentation::kTagged:
     case MachineRepresentation::kCompressedSigned:
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kCompressed:
+      // TODO(bmeurer): Check that we never do overlapping load/stores of
+      // individual parts of Float64 values.
       break;
   }
-  int representation_size = ElementSizeInBytes(rep);
-  // We currently only track fields that are at least tagged pointer sized.
-  if (representation_size < kTaggedSize) return IndexRange::Invalid();
-  DCHECK_EQ(0, representation_size % kTaggedSize);
-
   if (access.base_is_tagged != kTaggedBase) {
-    // We currently only track tagged objects.
-    return IndexRange::Invalid();
+    return -1;  // We currently only track tagged objects.
   }
-  return FieldIndexOf(access.offset, representation_size);
+  return FieldIndexOf(access.offset);
 }
 
 CommonOperatorBuilder* LoadElimination::common() const {

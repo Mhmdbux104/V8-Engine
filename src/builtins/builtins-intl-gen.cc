@@ -34,6 +34,8 @@ class IntlBuiltinsAssembler : public CodeStubAssembler {
 
 TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
   TNode<String> const string = CAST(Parameter(Descriptor::kString));
+  // It's Object and not Context since it can be zero.
+  TNode<Object> const context = CAST(Parameter(Descriptor::kContext));
 
   Label call_c(this), return_string(this), runtime(this, Label::kDeferred);
 
@@ -54,7 +56,7 @@ TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
 
   // For short strings, do the conversion in CSA through the lookup table.
 
-  Node* const dst = AllocateSeqOneByteString(length);
+  Node* const dst = AllocateSeqOneByteString(context, length);
 
   const int kMaxShortStringLength = 24;  // Determined empirically.
   GotoIf(Uint32GreaterThan(length, Uint32Constant(kMaxShortStringLength)),

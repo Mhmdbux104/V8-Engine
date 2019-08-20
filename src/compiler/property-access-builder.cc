@@ -199,10 +199,12 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
   Node* storage = ResolveHolder(access_info, receiver);
   if (!field_index.is_inobject()) {
     storage = *effect = graph()->NewNode(
-        simplified()->LoadField(
-            AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer()),
+        simplified()->LoadField(AccessBuilder::ForJSObjectPropertiesOrHash()),
         storage, *effect, *control);
   }
+  PropertyConstness constness = access_info.IsDataConstant()
+                                    ? PropertyConstness::kConst
+                                    : PropertyConstness::kMutable;
   FieldAccess field_access = {
       kTaggedBase,
       field_index.offset(),
@@ -212,7 +214,7 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
       MachineType::TypeForRepresentation(field_representation),
       kFullWriteBarrier,
       LoadSensitivity::kCritical,
-      access_info.GetConstFieldInfo()};
+      constness};
   if (field_representation == MachineRepresentation::kFloat64) {
     if (!field_index.is_inobject() || !FLAG_unbox_double_fields) {
       FieldAccess const storage_access = {
@@ -224,7 +226,7 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
           MachineType::TypeCompressedTaggedPointer(),
           kPointerWriteBarrier,
           LoadSensitivity::kCritical,
-          access_info.GetConstFieldInfo()};
+          constness};
       storage = *effect = graph()->NewNode(
           simplified()->LoadField(storage_access), storage, *effect, *control);
       field_access.offset = HeapNumber::kValueOffset;
