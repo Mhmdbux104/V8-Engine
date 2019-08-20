@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "901a7ce0_96e744d8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2830,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T10:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0989238_4b18b2ea",
+      "range": {
+        "startLine": 2830,
+        "startChar": 5,
+        "endLine": 2830,
+        "endChar": 51
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634e0ce5_e0da38c3",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "074321c1_646bdba7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2833,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T10:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634e0ce5_e0da38c3",
+      "range": {
+        "startLine": 2833,
+        "startChar": 7,
+        "endLine": 2833,
+        "endChar": 24
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ec6a2fc9_ed4da4b2",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T10:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf7c68fc_0c936064",
+      "range": {
+        "startLine": 2836,
+        "startChar": 13,
+        "endLine": 2836,
+        "endChar": 37
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02909107_d73af80c",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 17
@@ -91,6 +163,30 @@
       "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d653d92_258f2311",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-20T10:19:05Z",
+      "side": 1,
+      "message": "Hah, unless you have strong feelings about this, I am going to punt until we see how Nullish is actually used in the wild. Resolving, but feel free to reopen if you want me to do the inline.",
+      "parentUuid": "02909107_d73af80c",
+      "range": {
+        "startLine": 2869,
+        "startChar": 14,
+        "endLine": 2869,
+        "endChar": 36
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
