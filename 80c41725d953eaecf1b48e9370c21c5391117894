@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9c43cfd_61dfafa7",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "Suggestion: Handle\u003cJSArray\u003e GetAndCacheIndices",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf782c9c_43efc266",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "Handle\u003cRegExpMatchInfo\u003e::cast(indices_or_match_info)",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17eb817_5c3e8d17",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "Currently this is equivalent to DCHECK(indices_or_match_info-\u003eIsJSArray()), right? Since we are assigning to an Object handle. Wdyt about assigning to a separate `Handle\u003cJSArray\u003e result`?",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b77eec_15f59790",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "Suggestion: Handle\u003cJSRegExpResultIndices\u003e",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95796d25_40877b5a",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "The backing store should be expanded automatically by SetPropertyOrElement, I think we can skip the manual allocation.",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82be2ea4_1cf2262f",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "We should probably handle failures here (return MaybeHandle\u003cJSRegExpResultIndices\u003e and thread through the exception with RETURN_ON_EXCEPTION \u0026 friends. Also below.",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e7b0d6_05d99d9e",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "fyi there\u0027s also Object::SetElement that could be used here to avoid zero_string/one_string.",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be522981_1e0962e4",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "This still does not match the spec init order:\n\n 13. Set indices.groups.\n 14. The loop:\n 14.b.i. Create indices_sub_jsarray.\n 14.b.ii. Maybe set groups.group_name.\n 14.d. Set indices[i].\n\nIn principle, step 14 should be unobservable (if groups is unexposed), but step 13 together with 14.d could leak groups, I think. \n\nMight be worth a spec change. There\u0027s no benefit to assigning to indices.groups before step 14, is there? Would you like to file a spec bug?",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba8ba264_eafcb4c3",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "q: Do you think a pattern with both named and unnamed captures is worth checking?",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c92aa45_cc627867",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T07:15:00Z",
+      "side": 1,
+      "message": "Hm, why is this unreachable? I would\u0027ve expected it to trigger for the write to m.indices[0] and m.indices.groups.Z[0]. Likewise for `groups` above.",
+      "revId": "80c41725d953eaecf1b48e9370c21c5391117894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
