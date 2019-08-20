@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29af9289_ecc68359",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8333,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-20T15:17:42Z",
+      "side": 0,
+      "message": "Support for this case is lost.",
+      "revId": "b464b62f2c4c107e0bd5d1fd1c36bb62e3f66fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
