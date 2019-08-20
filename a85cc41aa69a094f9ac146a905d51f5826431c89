@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "16d7b227_046755ef",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-20T12:24:57Z",
+      "side": 1,
+      "message": "Right, but the property-\u003ekey() should still be a string literal value which is equivalent to property-\u003eprivate_name_var()-\u003eraw_name() shouldn\u0027t it? From looking at ParseClassPropertyDefinition that seems to be the case to me, and would simplify the code here (note: I\u0027m just talking about using the Literal for the key of the AccessorTable, not anything to do with how you define the accessor later which should still use the variable proxy)",
+      "parentUuid": "303be6b4_9eb10c79",
+      "range": {
+        "startLine": 2106,
+        "startChar": 12,
+        "endLine": 2107,
+        "endChar": 58
+      },
+      "revId": "a85cc41aa69a094f9ac146a905d51f5826431c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f10baea_369d402a",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 4
