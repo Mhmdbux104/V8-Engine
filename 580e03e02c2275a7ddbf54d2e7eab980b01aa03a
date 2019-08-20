@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2855deea_b9855c84",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T14:12:51Z",
+      "side": 1,
+      "message": "As discussed offline, renamed to `translation_height` and then reassigned to `parameters_count` with a comment.",
+      "parentUuid": "cfe6cce2_63f1391f",
+      "range": {
+        "startLine": 1382,
+        "startChar": 44,
+        "endLine": 1382,
+        "endChar": 60
+      },
+      "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d21a411_0359f2f5",
         "filename": "src/execution/frames.h",
         "patchSetId": 2
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5a6964c3_73908034",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T14:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d21a411_0359f2f5",
+      "range": {
+        "startLine": 1406,
+        "startChar": 10,
+        "endLine": 1406,
+        "endChar": 26
+      },
+      "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "483ce2a0_171b9a75",
         "filename": "src/execution/frames.h",
         "patchSetId": 2
@@ -115,6 +163,30 @@
       "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40114fca_278079d9",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-20T14:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "483ce2a0_171b9a75",
+      "range": {
+        "startLine": 1433,
+        "startChar": 10,
+        "endLine": 1433,
+        "endChar": 26
+      },
+      "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
