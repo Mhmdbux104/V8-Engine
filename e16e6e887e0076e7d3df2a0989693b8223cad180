@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e6f2e80_506411e4",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-20T11:50:29Z",
+      "side": 1,
+      "message": "Do we want to support funcref and exnref as well?",
+      "revId": "e16e6e887e0076e7d3df2a0989693b8223cad180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ab3a6a_b15fa2c2",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-20T11:50:29Z",
+      "side": 1,
+      "message": "tldr: I don\u0027t agree with this TODO.\n\nI think you told me once that the purpose of wasm-js.cc is mostly to translate from the external API to the internal API. It should not contain much logic using the internal API, because that would easily mix internal and external API usage. I think we should keep that, or move in that direction.",
+      "revId": "e16e6e887e0076e7d3df2a0989693b8223cad180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba15dcce_c9810fed",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-20T11:50:29Z",
+      "side": 1,
+      "message": "Is this debug code?",
+      "revId": "e16e6e887e0076e7d3df2a0989693b8223cad180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
