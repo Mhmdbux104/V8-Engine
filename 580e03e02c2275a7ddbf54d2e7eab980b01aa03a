@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f3e8e81_fa84f8ca",
+        "filename": "src/codegen/register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-20T11:19:43Z",
+      "side": 1,
+      "message": "Is there a particular reason this went here? (Is it because the wasm-compiler uses it?)",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe6cce2_63f1391f",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-20T11:19:43Z",
+      "side": 1,
+      "message": "This is not really the parameters count, because it comes from the frame state descriptor, which has additional inputs (which are called parameters there, unfortunately) like the receiver and values that go into registers.",
+      "range": {
+        "startLine": 1382,
+        "startChar": 44,
+        "endLine": 1382,
+        "endChar": 60
+      },
+      "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d21a411_0359f2f5",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-20T11:19:43Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1406,
+        "startChar": 10,
+        "endLine": 1406,
+        "endChar": 26
+      },
+      "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483ce2a0_171b9a75",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-20T11:19:43Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1433,
+        "startChar": 10,
+        "endLine": 1433,
+        "endChar": 26
+      },
+      "revId": "580e03e02c2275a7ddbf54d2e7eab980b01aa03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
