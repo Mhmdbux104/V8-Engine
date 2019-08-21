@@ -3951,6 +3951,18 @@ bool CanInlineElementAccess(MapRef const& map) {
   return false;
 }
 
+ProcessedFeedback::ProcessedFeedback(Kind kind, Handle<FeedbackVector> vector,
+                                     Zone* zone)
+    : kind_(kind), feedback_slot_kinds_(zone) {
+  for (int i = 0; i < vector->length(); ++i) {
+    feedback_slot_kinds_.push_back(vector->GetKind(FeedbackSlot(i)));
+  }
+}
+
+ProcessedFeedback::ProcessedFeedback(
+    Kind kind, ZoneVector<FeedbackSlotKind> const& old_slot_kinds)
+    : kind_(kind), feedback_slot_kinds_(old_slot_kinds) {}
+
 KeyedAccessMode ElementAccessFeedback::keyed_mode() const {
   return keyed_mode_;
 }
@@ -3961,9 +3973,10 @@ ElementAccessFeedback::transition_groups() const {
 }
 
 ElementAccessFeedback const& ElementAccessFeedback::Refine(
-    ZoneVector<Handle<Map>> const& inferred_maps, Zone* zone) const {
+    ZoneVector<Handle<Map>> const& inferred_maps, Zone* zone,
+    FeedbackSource const& source) const {
   ElementAccessFeedback& refined_feedback =
-      *new (zone) ElementAccessFeedback(zone, keyed_mode());
+      *new (zone) ElementAccessFeedback(zone, *this);
   if (inferred_maps.empty()) return refined_feedback;
 
   ZoneUnorderedSet<Handle<Map>, Handle<Map>::hash, Handle<Map>::equal_to>
@@ -4000,18 +4013,23 @@ ElementAccessFeedback const& ElementAccessFeedback::Refine(
 InsufficientFeedback::InsufficientFeedback()
     : ProcessedFeedback(kInsufficient) {}
 
-GlobalAccessFeedback::GlobalAccessFeedback(PropertyCellRef cell)
-    : ProcessedFeedback(kGlobalAccess),
+GlobalAccessFeedback::GlobalAccessFeedback(PropertyCellRef cell,
+                                           Handle<FeedbackVector> vector,
+                                           Zone* zone)
+    : ProcessedFeedback(kGlobalAccess, vector, zone),
       cell_or_context_(cell),
       index_and_immutable_(0 /* doesn't matter */) {}
 
-GlobalAccessFeedback::GlobalAccessFeedback()
-    : ProcessedFeedback(kGlobalAccess),
+GlobalAccessFeedback::GlobalAccessFeedback(Handle<FeedbackVector> vector,
+                                           Zone* zone)
+    : ProcessedFeedback(kGlobalAccess, vector, zone),
       index_and_immutable_(0 /* doesn't matter */) {}
 
 GlobalAccessFeedback::GlobalAccessFeedback(ContextRef script_context,
-                                           int slot_index, bool immutable)
-    : ProcessedFeedback(kGlobalAccess),
+                                           int slot_index, bool immutable,
+                                           Handle<FeedbackVector> vector,
+                                           Zone* zone)
+    : ProcessedFeedback(kGlobalAccess, vector, zone),
       cell_or_context_(script_context),
       index_and_immutable_(FeedbackNexus::SlotIndexBits::encode(slot_index) |
                            FeedbackNexus::ImmutabilityBit::encode(immutable)) {
@@ -4113,9 +4131,16 @@ KeyedAccessMode::KeyedAccessMode(AccessMode access_mode,
 }
 
 ElementAccessFeedback::ElementAccessFeedback(Zone* zone,
-                                             KeyedAccessMode const& keyed_mode)
-    : ProcessedFeedback(kElementAccess),
+                                             KeyedAccessMode const& keyed_mode,
+                                             Handle<FeedbackVector> vector)
+    : ProcessedFeedback(kElementAccess, vector, zone),
       keyed_mode_(keyed_mode),
+      transition_groups_(zone) {}
+
+ElementAccessFeedback::ElementAccessFeedback(Zone* zone,
+                                             ElementAccessFeedback const& other)
+    : ProcessedFeedback(kElementAccess, other.feedback_slot_kinds_),
+      keyed_mode_(other.keyed_mode()),
       transition_groups_(zone) {}
 
 bool ElementAccessFeedback::HasOnlyStringMaps(JSHeapBroker* broker) const {
@@ -4128,8 +4153,10 @@ bool ElementAccessFeedback::HasOnlyStringMaps(JSHeapBroker* broker) const {
 }
 
 NamedAccessFeedback::NamedAccessFeedback(NameRef const& name,
-                                         ZoneVector<Handle<Map>> const& maps)
-    : ProcessedFeedback(kNamedAccess), name_(name), maps_(maps) {}
+                                         ZoneVector<Handle<Map>> const& maps,
+                                         Handle<FeedbackVector> vector,
+                                         Zone* zone)
+    : ProcessedFeedback(kNamedAccess, vector, zone), name_(name), maps_(maps) {}
 
 FeedbackSource::FeedbackSource(Handle<FeedbackVector> vector_,
                                FeedbackSlot slot_)
@@ -4202,18 +4229,19 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
       static_name.has_value() ? static_name : GetNameFeedback(nexus);
   if (name.has_value()) {
     return *new (zone()) NamedAccessFeedback(
-        *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()));
+        *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()),
+        source.vector, zone());
   } else if (nexus.GetKeyType() == ELEMENT && !maps.empty()) {
     return ProcessFeedbackMapsForElementAccess(
-        maps, KeyedAccessMode::FromNexus(nexus));
+        maps, KeyedAccessMode::FromNexus(nexus), source);
   } else {
     // No actionable feedback.
     DCHECK(maps.empty());
     // TODO(neis): Investigate if we really want to treat cleared the same as
     // megamorphic (also for global accesses).
     // TODO(neis): Using ElementAccessFeedback here is kind of an abuse.
-    return *new (zone())
-        ElementAccessFeedback(zone(), KeyedAccessMode::FromNexus(nexus));
+    return *new (zone()) ElementAccessFeedback(
+        zone(), KeyedAccessMode::FromNexus(nexus), source.vector);
   }
 }
 
@@ -4226,7 +4254,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
          nexus.kind() == FeedbackSlotKind::kStoreGlobalStrict);
   if (nexus.IsUninitialized()) return *new (zone()) InsufficientFeedback();
   if (nexus.ic_state() != MONOMORPHIC || nexus.GetFeedback()->IsCleared()) {
-    return *new (zone()) GlobalAccessFeedback();
+    return *new (zone()) GlobalAccessFeedback(source.vector, zone());
   }
 
   Handle<Object> feedback_value(nexus.GetFeedback()->GetHeapObjectOrSmi(),
@@ -4254,8 +4282,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
       context_ref.get(context_slot_index,
                       SerializationPolicy::kSerializeIfNeeded);
     }
-    return *new (zone())
-        GlobalAccessFeedback(context_ref, context_slot_index, immutable);
+    return *new (zone()) GlobalAccessFeedback(context_ref, context_slot_index,
+                                              immutable, source.vector, zone());
   }
 
   CHECK(feedback_value->IsPropertyCell());
@@ -4263,7 +4291,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
   // object and the feedback is the cell holding its value.
   PropertyCellRef cell(this, Handle<PropertyCell>::cast(feedback_value));
   cell.Serialize();
-  return *new (zone()) GlobalAccessFeedback(cell);
+  return *new (zone()) GlobalAccessFeedback(cell, source.vector, zone());
 }
 
 BinaryOperationHint JSHeapBroker::ReadFeedbackForBinaryOperation(
@@ -4295,7 +4323,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForInstanceOf(
       optional_constructor = JSObjectRef(this, constructor);
     }
   }
-  return *new (zone()) InstanceOfFeedback(optional_constructor);
+  return *new (zone())
+      InstanceOfFeedback(optional_constructor, source.vector, zone());
 }
 
 ProcessedFeedback const& JSHeapBroker::ReadFeedbackForCall(
@@ -4313,7 +4342,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForCall(
   }
   float frequency = nexus.ComputeCallFrequency();
   SpeculationMode mode = nexus.GetSpeculationMode();
-  return *new (zone()) CallFeedback(target_ref, frequency, mode);
+  return *new (zone())
+      CallFeedback(target_ref, frequency, mode, source.vector, zone());
 }
 
 BinaryOperationHint JSHeapBroker::GetFeedbackForBinaryOperation(
@@ -4374,7 +4404,8 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForBinaryOperation(
   if (hint == BinaryOperationHint::kNone) {
     feedback = new (zone()) InsufficientFeedback();
   } else {
-    feedback = new (zone()) BinaryOperationFeedback(hint);
+    feedback =
+        new (zone()) BinaryOperationFeedback(hint, source.vector, zone());
   }
   SetFeedback(source, feedback);
   return *feedback;
@@ -4388,7 +4419,8 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForCompareOperation(
   if (hint == CompareOperationHint::kNone) {
     feedback = new (zone()) InsufficientFeedback();
   } else {
-    feedback = new (zone()) CompareOperationFeedback(hint);
+    feedback =
+        new (zone()) CompareOperationFeedback(hint, source.vector, zone());
   }
   SetFeedback(source, feedback);
   return *feedback;
@@ -4402,7 +4434,7 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForForIn(
   if (hint == ForInHint::kNone) {
     feedback = new (zone()) InsufficientFeedback();
   } else {
-    feedback = new (zone()) ForInFeedback(hint);
+    feedback = new (zone()) ForInFeedback(hint, source.vector, zone());
   }
   SetFeedback(source, feedback);
   return *feedback;
@@ -4443,7 +4475,8 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForGlobalAccess(
 }
 
 ElementAccessFeedback const& JSHeapBroker::ProcessFeedbackMapsForElementAccess(
-    MapHandles const& maps, KeyedAccessMode const& keyed_mode) {
+    MapHandles const& maps, KeyedAccessMode const& keyed_mode,
+    FeedbackSource const& source) {
   DCHECK(!maps.empty());
 
   // Collect possible transition targets.
@@ -4485,7 +4518,7 @@ ElementAccessFeedback const& JSHeapBroker::ProcessFeedbackMapsForElementAccess(
   }
 
   ElementAccessFeedback* result =
-      new (zone()) ElementAccessFeedback(zone(), keyed_mode);
+      new (zone()) ElementAccessFeedback(zone(), keyed_mode, source.vector);
   for (auto entry : transition_groups) {
     result->AddGroup(std::move(entry.second));
   }
