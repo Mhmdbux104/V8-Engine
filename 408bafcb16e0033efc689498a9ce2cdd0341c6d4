@@ -22,6 +22,30 @@
       "revId": "408bafcb16e0033efc689498a9ce2cdd0341c6d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef695b5_ab2fd43c",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-21T05:51:17Z",
+      "side": 0,
+      "message": "Reverted.",
+      "parentUuid": "9f807bcd_9acaab81",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 33
+      },
+      "revId": "408bafcb16e0033efc689498a9ce2cdd0341c6d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b509655_4c84822e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-21T05:51:17Z",
+      "side": 1,
+      "message": "no longer necessary :)",
+      "parentUuid": "c3fcbdd1_7d5e88d9",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 79
+      },
+      "revId": "c4818664a6d335f2f1f61458b90ab63510563417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d260769_5c43ebdb",
         "filename": "src/execution/thread-local-top.h",
         "patchSetId": 1
@@ -68,6 +92,54 @@
       "revId": "c4818664a6d335f2f1f61458b90ab63510563417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4304dce5_4cfe007f",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-21T05:51:17Z",
+      "side": 1,
+      "message": "Yes. I\u0027m adding some macros to CallDepthScope to make sure it cannot be heap allocated.",
+      "parentUuid": "1d0884b7_beb9e651",
+      "range": {
+        "startLine": 60,
+        "startChar": 32,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "c4818664a6d335f2f1f61458b90ab63510563417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a40554_89bd2e59",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-21T05:51:17Z",
+      "side": 1,
+      "message": "Solving this with templates now :)",
+      "parentUuid": "1d260769_5c43ebdb",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "c4818664a6d335f2f1f61458b90ab63510563417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
