@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3fcbdd1_7d5e88d9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-21T05:11:37Z",
+      "side": 1,
+      "message": "nit: Braces with the body on the next line.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 79
+      },
+      "revId": "c4818664a6d335f2f1f61458b90ab63510563417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d260769_5c43ebdb",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-21T05:11:37Z",
+      "side": 1,
+      "message": "DBC: I found the API a bit unintuitive here. I wonder if it would be clearer to just have a getter and setter for {last_api_entry_} and let the two scopes do the list maintenance. No strong opinion though, just took me a minute to grok.",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "c4818664a6d335f2f1f61458b90ab63510563417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d0884b7_beb9e651",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-08-21T05:11:37Z",
+      "side": 1,
+      "message": "Just for clarification. We use the address of the {CallDepthScope} or {SuppressMicroTaskExecutionScope} requiring them to be stack-allocated - and compare it with the frame pointer of the predecessor frame of the function we want to break on entry?",
+      "range": {
+        "startLine": 60,
+        "startChar": 32,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "c4818664a6d335f2f1f61458b90ab63510563417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
