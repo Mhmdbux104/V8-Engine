@@ -402,6 +402,10 @@ class SerializerForBackgroundCompilation {
                             ElementAccessFeedback const& feedback,
                             AccessMode access_mode);
 
+  void ProcessModuleVariableAccess(
+      interpreter::BytecodeArrayIterator* iterator);
+
+  void ProcessHintsForObjectCreate(Hints const& prototype);
   void ProcessMapHintsForPromises(Hints const& receiver_hints);
   void ProcessHintsForPromiseResolve(Hints const& resolution_hints);
   void ProcessHintsForHasInPrototypeChain(Hints const& instance_hints);
@@ -438,7 +442,7 @@ class SerializerForBackgroundCompilation {
 
   void ProcessContextAccess(Hints const& context_hints, int slot, int depth,
                             ContextProcessingMode mode,
-                            Hints* new_accumulator_hints = nullptr);
+                            Hints* result_hints = nullptr);
   void ProcessImmutableLoad(ContextRef const& context, int slot,
                             ContextProcessingMode mode,
                             Hints* new_accumulator_hints);
@@ -1164,20 +1168,20 @@ void SerializerForBackgroundCompilation::VisitPopContext(
 
 void SerializerForBackgroundCompilation::ProcessImmutableLoad(
     ContextRef const& context_ref, int slot, ContextProcessingMode mode,
-    Hints* new_accumulator_hints) {
+    Hints* result_hints) {
   DCHECK_EQ(mode, kSerializeSlot);
   base::Optional<ObjectRef> slot_value =
       context_ref.get(slot, SerializationPolicy::kSerializeIfNeeded);
 
-  // If requested, record the object as a new hint for the accumulator.
-  if (new_accumulator_hints != nullptr && slot_value.has_value()) {
-    new_accumulator_hints->AddConstant(slot_value.value().object());
+  // If requested, record the object as a hint for the result value.
+  if (result_hints != nullptr && slot_value.has_value()) {
+    result_hints->AddConstant(slot_value.value().object());
   }
 }
 
 void SerializerForBackgroundCompilation::ProcessContextAccess(
     Hints const& context_hints, int slot, int depth, ContextProcessingMode mode,
-    Hints* new_accumulator_hints) {
+    Hints* result_hints) {
   // This function is for JSContextSpecialization::ReduceJSLoadContext and
   // ReduceJSStoreContext. Those reductions attempt to eliminate as many
   // loads as possible by making use of constant Context objects. In the
@@ -1191,7 +1195,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
       if (remaining_depth == 0 && mode != kIgnoreSlot) {
-        ProcessImmutableLoad(context_ref, slot, mode, new_accumulator_hints);
+        ProcessImmutableLoad(context_ref, slot, mode, result_hints);
       }
     }
   }
@@ -1202,7 +1206,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
       if (remaining_depth == 0 && mode != kIgnoreSlot) {
-        ProcessImmutableLoad(context_ref, slot, mode, new_accumulator_hints);
+        ProcessImmutableLoad(context_ref, slot, mode, result_hints);
       }
     }
   }
@@ -1258,20 +1262,29 @@ void SerializerForBackgroundCompilation::VisitLdaImmutableCurrentContextSlot(
   environment()->accumulator_hints().Add(new_accumulator_hints);
 }
 
-void SerializerForBackgroundCompilation::VisitLdaModuleVariable(
+void SerializerForBackgroundCompilation::ProcessModuleVariableAccess(
     BytecodeArrayIterator* iterator) {
   const int slot = Context::EXTENSION_INDEX;
   const int depth = iterator->GetUnsignedImmediateOperand(1);
   Hints const& context_hints = environment()->current_context_hints();
-  ProcessContextAccess(context_hints, slot, depth, kSerializeSlot);
+
+  Hints result_hints(zone());
+  ProcessContextAccess(context_hints, slot, depth, kSerializeSlot,
+                       &result_hints);
+  for (Handle<Object> constant : result_hints.constants()) {
+    ObjectRef object(broker(), constant);
+    if (object.IsSourceTextModule()) object.AsSourceTextModule().Serialize();
+  }
+}
+
+void SerializerForBackgroundCompilation::VisitLdaModuleVariable(
+    BytecodeArrayIterator* iterator) {
+  ProcessModuleVariableAccess(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitStaModuleVariable(
     BytecodeArrayIterator* iterator) {
-  const int slot = Context::EXTENSION_INDEX;
-  const int depth = iterator->GetUnsignedImmediateOperand(1);
-  Hints const& context_hints = environment()->current_context_hints();
-  ProcessContextAccess(context_hints, slot, depth, kSerializeSlot);
+  ProcessModuleVariableAccess(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitStaLookupSlot(
@@ -1774,6 +1787,14 @@ void SerializerForBackgroundCompilation::ProcessReceiverMapForApiCall(
   }
 }
 
+void SerializerForBackgroundCompilation::ProcessHintsForObjectCreate(
+    Hints const& prototype) {
+  for (Handle<Object> constant_handle : prototype.constants()) {
+    ObjectRef constant(broker(), constant_handle);
+    if (constant.IsJSObject()) constant.AsJSObject().SerializeObjectCreateMap();
+  }
+}
+
 void SerializerForBackgroundCompilation::ProcessBuiltinCall(
     Handle<SharedFunctionInfo> target, const HintsVector& arguments,
     SpeculationMode speculation_mode) {
@@ -1782,6 +1803,15 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
   const char* name = Builtins::name(builtin_id);
   TRACE_BROKER(broker(), "Serializing for call to builtin " << name);
   switch (builtin_id) {
+    case Builtins::kObjectCreate: {
+      if (arguments.size() >= 2) {
+        ProcessHintsForObjectCreate(arguments[1]);
+      } else {
+        ProcessHintsForObjectCreate(Hints::SingleConstant(
+            broker()->isolate()->factory()->undefined_value(), zone()));
+      }
+      break;
+    }
     case Builtins::kPromisePrototypeCatch: {
       // For JSCallReducer::ReducePromisePrototypeCatch.
       if (speculation_mode != SpeculationMode::kDisallowSpeculation) {
@@ -2447,8 +2477,9 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
                                        new_accumulator_hints);
     }
     // For JSNativeContextSpecialization::ReduceNamedAccessFromNexus.
-    // TODO(neis): This should be done even if megamorphic.
     if (object.equals(global_proxy)) {
+      // TODO(neis): Record accumulator hint? Also for string.length and maybe
+      // more.
       global_proxy.GetPropertyCell(feedback.name(),
                                    SerializationPolicy::kSerializeIfNeeded);
     }
@@ -2456,7 +2487,11 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
     if (access_mode == AccessMode::kLoad && object.IsJSFunction() &&
         feedback.name().equals(ObjectRef(
             broker(), broker()->isolate()->factory()->prototype_string()))) {
-      object.AsJSFunction().Serialize();
+      JSFunctionRef function = object.AsJSFunction();
+      function.Serialize();
+      if (new_accumulator_hints != nullptr && function.has_prototype()) {
+        new_accumulator_hints->AddConstant(function.prototype().object());
+      }
     }
   }
 }
