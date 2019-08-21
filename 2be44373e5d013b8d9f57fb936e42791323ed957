@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aaa930d_fa0bf1ca",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7431,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-21T15:25:19Z",
+      "side": 1,
+      "message": "I noticed that we assumed that we can easily distinguish on the embedder side. Unfortunately, only class id can tell us which we have to pass over as the embedder is only allowed to deref handle when it knows that the memory is guaranteed to be there.",
+      "range": {
+        "startLine": 7431,
+        "startChar": 46,
+        "endLine": 7431,
+        "endChar": 54
+      },
+      "revId": "2be44373e5d013b8d9f57fb936e42791323ed957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
