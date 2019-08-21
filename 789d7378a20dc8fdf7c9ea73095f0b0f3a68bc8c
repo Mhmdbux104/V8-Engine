@@ -16,6 +16,24 @@
       "revId": "789d7378a20dc8fdf7c9ea73095f0b0f3a68bc8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fca1863_a52b1801",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-21T09:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cebaf343_407dc229",
+      "revId": "789d7378a20dc8fdf7c9ea73095f0b0f3a68bc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

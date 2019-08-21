@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "304dcc3b_148b7628",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7126,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-21T09:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b91de1b_b37d4ed6",
+      "revId": "ab90272c8f8a8e5a3bd19ca4376e9036e4416842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d39e650_6927a756",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "ab90272c8f8a8e5a3bd19ca4376e9036e4416842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e91bbf5_7c157e0f",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-21T09:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d39e650_6927a756",
+      "revId": "ab90272c8f8a8e5a3bd19ca4376e9036e4416842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "033f5dbf_083cd0b9",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-21T09:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b2d4e6_224ec380",
+      "revId": "ab90272c8f8a8e5a3bd19ca4376e9036e4416842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "793fe518_0fc2d8ce",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "ab90272c8f8a8e5a3bd19ca4376e9036e4416842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17616dc6_7de45717",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-21T09:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "793fe518_0fc2d8ce",
+      "revId": "ab90272c8f8a8e5a3bd19ca4376e9036e4416842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
