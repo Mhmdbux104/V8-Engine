@@ -2035,6 +2035,18 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         .LoadConstantPoolEntry(class_boilerplate_entry)
         .StoreAccumulatorInRegister(class_boilerplate);
 
+    // Assign holes to private names for TDZ access checks.
+    VariableMap* private_names = expr->scope()->private_names();
+    if (private_names != nullptr && private_names->occupancy() != 0) {
+      for (auto p = private_names->Start(); p != nullptr;
+           p = private_names->Next(p)) {
+        Variable* var = reinterpret_cast<Variable*>(p->value);
+        DCHECK_EQ(var->location(), VariableLocation::CONTEXT);
+        builder()->LoadTheHole().StoreContextSlot(execution_context()->reg(),
+                                                  var->index(), 0);
+      }
+    }
+
     // Create computed names and method values nodes to store into the literal.
     for (int i = 0; i < expr->properties()->length(); i++) {
       ClassLiteral::Property* property = expr->properties()->at(i);
