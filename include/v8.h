@@ -797,10 +797,13 @@ template <typename T>
 struct TracedGlobalTrait {
   /**
    * Specifies whether |TracedGlobal<T>| should clear its handle on destruction.
-   * The handle is cleared upon garbage collection as well when the object that
-   * it is referring to is considered as unreachable. It is the responsibility
-   * of the embedder to ensure that the memory holding |TracedGlobal<T>| is
-   * still alive at that point in time.
+   *
+   * V8 will *not* clear the embedder-side memory of the handle. The embedder is
+   * expected to report all |TracedGlobal<T>| handles through
+   * |EmbedderHeapTracer| upon garabge collection.
+   *
+   * See |EmbedderHeapTracer::IsRootForNonTracingGC| for handling with
+   * non-tracing GCs in V8.
    */
   static constexpr bool kRequiresExplicitDestruction = true;
 };
@@ -7410,10 +7413,30 @@ class V8_EXPORT EmbedderHeapTracer {
    * the currently running non-tracing garbage collection and false otherwise.
    *
    * Default implementation will keep all TracedGlobal references as roots.
+   *
+   * Note: When using |TracedGlobal<T>| without invoking destructors (by
+   * specifying |TracedGlobalTrait::kRequiresExplicitDestruction|) then V8 will
+   * report all |TracedGlobal| handles that have not been explictly cleared. It
+   * is up to the embedder to ensure that the underlying memory is still alive.
+   * The embedder may use |class_id| to distinguish cases where it knows that
+   * the reference is still valid.
    */
-  virtual bool IsRootForNonTracingGC(
-      const v8::TracedGlobal<v8::Value>& handle) {
+  V8_DEPRECATE_SOON("Use version that passes class id.",
+                    virtual bool IsRootForNonTracingGC(
+                        const v8::TracedGlobal<v8::Value>& handle)) {
     return true;
+  }
+
+  virtual bool IsRootForNonTracingGC(const v8::TracedGlobal<v8::Value>& handle,
+                                     uint16_t class_id) {
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated"
+#endif
+    return IsRootForNonTracingGC(handle);
+#if __clang__
+#pragma clang diagnostic pop
+#endif
   }
 
   /*

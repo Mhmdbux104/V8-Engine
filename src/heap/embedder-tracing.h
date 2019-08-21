@@ -54,8 +54,9 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
   bool Trace(double deadline);
   bool IsRemoteTracingDone();
 
-  bool IsRootForNonTracingGC(const v8::TracedGlobal<v8::Value>& handle) {
-    return !InUse() || remote_tracer_->IsRootForNonTracingGC(handle);
+  bool IsRootForNonTracingGC(const v8::TracedGlobal<v8::Value>& handle,
+                             uint16_t class_id) {
+    return !InUse() || remote_tracer_->IsRootForNonTracingGC(handle, class_id);
   }
 
   void NotifyV8MarkingWorklistWasEmpty() {
