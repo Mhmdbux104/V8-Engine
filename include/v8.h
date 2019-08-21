@@ -797,10 +797,13 @@ template <typename T>
 struct TracedGlobalTrait {
   /**
    * Specifies whether |TracedGlobal<T>| should clear its handle on destruction.
-   * The handle is cleared upon garbage collection as well when the object that
-   * it is referring to is considered as unreachable. It is the responsibility
-   * of the embedder to ensure that the memory holding |TracedGlobal<T>| is
-   * still alive at that point in time.
+   *
+   * V8 will *not* clear the embedder-side memory of the handle. The embedder is
+   * expected to report all |TracedGlobal<T>| handles through
+   * |EmbedderHeapTracer| upon garabge collection.
+   *
+   * See |EmbedderHeapTracer::IsRootForNonTracingGC| for handling with
+   * non-tracing GCs in V8.
    */
   static constexpr bool kRequiresExplicitDestruction = true;
 };
@@ -7410,6 +7413,14 @@ class V8_EXPORT EmbedderHeapTracer {
    * the currently running non-tracing garbage collection and false otherwise.
    *
    * Default implementation will keep all TracedGlobal references as roots.
+   *
+   * Note: When using |TracedGlobal<T>| without invoking destructors (by
+   * specifying |TracedGlobalTrait::kRequiresExplicitDestruction|) V8 will
+   * report handles for all |TracedGlobal<T>| handles that have not been
+   * explictly cleared. It is up to the embedder to ensure that the underlying
+   * memory is still alive. The embedder may use
+   * |TracedGlobal<T>::WrapperClassId()| to distinguish cases where it knows
+   * that the reference is still valid.
    */
   virtual bool IsRootForNonTracingGC(
       const v8::TracedGlobal<v8::Value>& handle) {
