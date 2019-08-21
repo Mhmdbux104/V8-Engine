@@ -688,6 +688,9 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
           return Replace(BitcastCompressedSignedToWord32(n.node()->InputAt(0)));
         }
       }
+      if (m.IsChangeCompressedSignedToTaggedSigned()) {
+        return Replace(BitcastCompressedSignedToWord32(m.node()->InputAt(0)));
+      }
       break;
     }
     case IrOpcode::kTruncateFloat64ToFloat32: {
