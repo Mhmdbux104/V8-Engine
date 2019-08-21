@@ -2,6 +2,24 @@
   "comments": [
     {
       "key": {
+        "uuid": "bd96a2ff_0203e461",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-21T12:35:06Z",
+      "side": 1,
+      "message": "Removed (in fact it turned out to be unnecessary).",
+      "parentUuid": "f03bc59c_26f1486c",
+      "revId": "92059a88969c397b8a527e4022985dd6fcbaca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3454950_5a88c12f",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -16,6 +34,24 @@
       "revId": "92059a88969c397b8a527e4022985dd6fcbaca04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafa95fd_dd7934ca",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-21T12:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3454950_5a88c12f",
+      "revId": "92059a88969c397b8a527e4022985dd6fcbaca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
