@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09deae4f_f1e10975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-21T08:43:51Z",
+      "side": 1,
+      "message": "I\u0027d drop the \"unoptimized\" in this line.",
+      "revId": "2fd744bf4dfee55c25df852cb1537c36aeac71c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a60a184_5c4e23d1",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-21T08:43:51Z",
+      "side": 1,
+      "message": "I think the words \"conservative\" and \"*real*\" don\u0027t add any information here, in fact the \"*real*\" confused me.",
+      "revId": "2fd744bf4dfee55c25df852cb1537c36aeac71c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2cbd627_32092c67",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-21T08:43:51Z",
+      "side": 1,
+      "message": "Would it make more sense to move the is_conservative into the computation of result_slot_count?",
+      "revId": "2fd744bf4dfee55c25df852cb1537c36aeac71c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71be878f_b57b9fb5",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-21T08:43:51Z",
+      "side": 1,
+      "message": "While you\u0027re here could you update this comment?",
+      "revId": "2fd744bf4dfee55c25df852cb1537c36aeac71c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
