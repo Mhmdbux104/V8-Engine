@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2eadf045_74b90007",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-21T15:30:23Z",
+      "side": 1,
+      "message": "This seems unrelated?",
+      "range": {
+        "startLine": 437,
+        "startChar": 2,
+        "endLine": 439,
+        "endChar": 37
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

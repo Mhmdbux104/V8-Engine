@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7e2ecab_47425b90",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-21T15:30:23Z",
+      "side": 0,
+      "message": "nice!",
+      "range": {
+        "startLine": 880,
+        "startChar": 35,
+        "endLine": 880,
+        "endChar": 41
+      },
+      "revId": "0d15cddf37d36eb245b87f1b0424dca18ef3b5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0902c9f9_c5372c7a",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-21T15:30:23Z",
+      "side": 0,
+      "message": "Nice that this went away. We should have done this from the beginning...",
+      "range": {
+        "startLine": 1114,
+        "startChar": 2,
+        "endLine": 1117,
+        "endChar": 61
+      },
+      "revId": "0d15cddf37d36eb245b87f1b0424dca18ef3b5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
