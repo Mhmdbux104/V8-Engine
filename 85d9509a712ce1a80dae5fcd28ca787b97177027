@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f371bf6_2d17df24",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-21T15:13:52Z",
+      "side": 1,
+      "message": "Please update this to account for the situation in question.",
+      "revId": "85d9509a712ce1a80dae5fcd28ca787b97177027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d9a4156_778dc538",
+        "filename": "test/mjsunit/regress/regress-crbug-987205.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-21T15:13:52Z",
+      "side": 1,
+      "message": "Please add some assertions that check the expected value of the \"undefined\" property.",
+      "revId": "85d9509a712ce1a80dae5fcd28ca787b97177027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
