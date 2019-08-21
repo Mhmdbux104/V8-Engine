@@ -54,7 +54,7 @@ Handle<BytecodeArray> BytecodeArrayWriter::ToBytecodeArray(
     Handle<ByteArray> source_position_table =
         source_position_table_builder_.Omit()
             ? ReadOnlyRoots(isolate).empty_byte_array_handle()
-            : source_position_table_builder()->ToSourcePositionTable(isolate);
+            : source_position_table_builder_.ToSourcePositionTable(isolate);
     bytecode_array->set_source_position_table(*source_position_table);
     LOG_CODE_EVENT(isolate, CodeLinePosInfoRecordEvent(
                                 bytecode_array->GetFirstBytecodeAddress(),
@@ -62,6 +62,25 @@ Handle<BytecodeArray> BytecodeArrayWriter::ToBytecodeArray(
   }
   return bytecode_array;
 }
+
+Handle<ByteArray> BytecodeArrayWriter::ToSourcePositionTable(Isolate* isolate) {
+  DCHECK(!source_position_table_builder_.Omit() &&
+         !source_position_table_builder_.Lazy());
+  return Handle<ByteArray>::cast(
+      source_position_table_builder_.ToSourcePositionTable(isolate));
+}
+
+#ifdef DEBUG
+void BytecodeArrayWriter::CheckBytecodeMatches(Handle<BytecodeArray> bytecode) {
+  int bytecode_size = static_cast<int>(bytecodes()->size());
+  const byte* bytecode_ptr = &bytecodes()->front();
+  CHECK_EQ(bytecode_size, bytecode->length());
+
+  for (int i = 0; i < bytecode_size; ++i) {
+    CHECK_EQ(bytecode_ptr[i], bytecode->get(i));
+  }
+}
+#endif
 
 void BytecodeArrayWriter::Write(BytecodeNode* node) {
   DCHECK(!Bytecodes::IsJump(node->bytecode()));
