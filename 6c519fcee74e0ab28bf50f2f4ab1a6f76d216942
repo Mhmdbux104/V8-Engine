@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62768c02_12b58cb7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-21T12:50:44Z",
+      "side": 1,
+      "message": "Ah, the need to do this decoding here is unfortunate. Let\u0027s get back to handling smi \"holders\" in \u0026load_from_cached_holder.",
+      "revId": "6c519fcee74e0ab28bf50f2f4ab1a6f76d216942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42114138_253c7092",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-21T12:50:44Z",
+      "side": 1,
+      "message": "... almost like you wrote before:\n    Branch(TaggedIsSmi(maybe_holder_or_constant), \u0026is_smi, \u0026is_heap_object);\n\n    BIND(\u0026is_smi);\n    {\n      // This must be a kConstantFromPrototype case, handle it here.\n      CSA_ASSERT(DecodeWord\u003cLoadHandler::KindBits\u003e(handler_word) \u003d\u003d kConstantFromPrototype);\n      if (access_mode \u003d\u003d LoadAccessMode::kHas) {\n        exit_point-\u003eReturn(TrueConstant());\n      } else {\n        exit_point-\u003eReturn(maybe_holder_or_constant);\n      }\n    }\n\n    BIND(\u0026is_heap_object);",
+      "revId": "6c519fcee74e0ab28bf50f2f4ab1a6f76d216942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
