@@ -164,9 +164,6 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   TNode<Int32T> FlagGetter(TNode<Context> context, TNode<Object> regexp,
                            JSRegExp::Flag flag, bool is_fastpath);
 
-  void FlagGetter(Node* context, Node* receiver, JSRegExp::Flag flag,
-                  int counter, const char* method_name);
-
   Node* RegExpInitialize(Node* const context, Node* const regexp,
                          Node* const maybe_pattern, Node* const maybe_flags);
 
