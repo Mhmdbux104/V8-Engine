@@ -187,6 +187,30 @@
       "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02b0eca_9a26ce4b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-21T11:45:49Z",
+      "side": 1,
+      "message": "Punting is fine :)",
+      "parentUuid": "7d653d92_258f2311",
+      "range": {
+        "startLine": 2869,
+        "startChar": 14,
+        "endLine": 2869,
+        "endChar": 36
+      },
+      "revId": "235ae0903730d60bd8d53273380f3171bd6b29dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

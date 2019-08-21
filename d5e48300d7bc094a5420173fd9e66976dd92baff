@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2304fe1_376c1428",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 5507,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-21T11:45:49Z",
+      "side": 1,
+      "message": "ah crap, I gave you bad advice. This will end up visiting expr twice, sorry, that\u0027s my mistake :(\n\nI think you may need to re-introduce something like your old VisitForNullish (really, VisitNullishForTest) here, except slightly more similar to VisitForTest with an additional label set for test_next. The part of VisitForTest with the Visit (i.e. before the !result_consumed check) should be the same for both (as it allows shortcutting for known true/false values), so your JumpIfUndefinedOrNull can be around the BuildTest part. This means you may still be able to share most of the code at least.\n\nAlso, please add a test that tests this, e.g. if (a() ?? b) {} where a() checks whether it is called twice.",
+      "range": {
+        "startLine": 5507,
+        "startChar": 4,
+        "endLine": 5507,
+        "endChar": 16
+      },
+      "revId": "d5e48300d7bc094a5420173fd9e66976dd92baff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
