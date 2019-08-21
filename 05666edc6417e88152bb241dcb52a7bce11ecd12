@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8739f1e_9fb4c7fd",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "Nit: maybe UpdateCacheAfterAddition",
+      "range": {
+        "startLine": 2058,
+        "startChar": 7,
+        "endLine": 2058,
+        "endChar": 33
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c96911_139f3480",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "Nit: below",
+      "range": {
+        "startLine": 150,
+        "startChar": 28,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa665f0_7389695d",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "the correct *category*?",
+      "range": {
+        "startLine": 150,
+        "startChar": 57,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b61e531a_677e4e92",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "You could make this self-documenting by adding an actual if statement here:\nif (cat \u003d\u003d 0) {\n  EXPECT_TRUE(size \u003c free_list.categories_min[1]);\n}",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 49
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62cfb45_13c8cd5d",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 76
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63bc0c49_8af4321b",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "Nit: \"Testing every size above 256 would take long time, so test only\"",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 76
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dbd8433_afb66d5d",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "Please turn this into actual statements to simplify the test.",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 47
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e4af3e2_a327cc45",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 40
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c7b09d_455c65e0",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T17:59:19Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 78
+      },
+      "revId": "05666edc6417e88152bb241dcb52a7bce11ecd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
