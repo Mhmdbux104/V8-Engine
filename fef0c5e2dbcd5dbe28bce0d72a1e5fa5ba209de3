@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f75efc02_bbfc9b32",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3294,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "\"\u003c\u003d kNumberOfCategories\" is easier to understand imo",
+      "range": {
+        "startLine": 3294,
+        "startChar": 20,
+        "endLine": 3294,
+        "endChar": 32
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a49f9a_c20fec0a",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Let\u0027s give this a more descriptive name, e.g. next_available_category, next_nonempty_category, or something like that.",
+      "range": {
+        "startLine": 3295,
+        "startChar": 4,
+        "endLine": 3295,
+        "endChar": 9
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb6c9fc_009d1a7c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Can you extract this into a separate function or call Reset from the constructor to avoid code duplication?",
+      "range": {
+        "startLine": 3303,
+        "startChar": 2,
+        "endLine": 3305,
+        "endChar": 3
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2872b1c5_2b0b1e8f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Extract into a function to avoid code duplication",
+      "range": {
+        "startLine": 3323,
+        "startChar": 1,
+        "endLine": 3329,
+        "endChar": 3
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4d77bf_b33aba9a",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "This is the same as code in AddCategory, let\u0027s share the code.",
+      "range": {
+        "startLine": 3376,
+        "startChar": 4,
+        "endLine": 3388,
+        "endChar": 5
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89be667_12b50872",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3431,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Same code as in RemoveCategory",
+      "range": {
+        "startLine": 3417,
+        "startChar": 2,
+        "endLine": 3431,
+        "endChar": 6
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e8f0af_69a603d4",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3503,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Duplicate code",
+      "range": {
+        "startLine": 3488,
+        "startChar": 2,
+        "endLine": 3503,
+        "endChar": 0
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021d1c30_45029a93",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Please introduce a constant for it.",
+      "range": {
+        "startLine": 2011,
+        "startChar": 25,
+        "endLine": 2011,
+        "endChar": 28
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dc1a87_c107adb2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "kMinBlockSize?",
+      "range": {
+        "startLine": 2012,
+        "startChar": 27,
+        "endLine": 2012,
+        "endChar": 29
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b66fc98_af79b92b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "DCHECK that the computed category has the right size?",
+      "range": {
+        "startLine": 2013,
+        "startChar": 13,
+        "endLine": 2013,
+        "endChar": 70
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeb42877_3d1c57d4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "each",
+      "range": {
+        "startLine": 2025,
+        "startChar": 50,
+        "endLine": 2025,
+        "endChar": 53
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844bf3d1_a02ca0f5",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "This not strictly the cache size. I would suggest to just use kNumberOfCategories directly.",
+      "range": {
+        "startLine": 2045,
+        "startChar": 19,
+        "endLine": 2045,
+        "endChar": 29
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4d959b_952119d2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "kNumberOfCategories",
+      "range": {
+        "startLine": 2049,
+        "startChar": 12,
+        "endLine": 2049,
+        "endChar": 22
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0dabfd_dec03b22",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Did you mean FreeListMany?",
+      "range": {
+        "startLine": 2052,
+        "startChar": 11,
+        "endLine": 2052,
+        "endChar": 31
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57534f1_cea1dc20",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "1.85k",
+      "range": {
+        "startLine": 2053,
+        "startChar": 70,
+        "endLine": 2053,
+        "endChar": 74
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d88c90_b958ffb4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "Please make it a constant.",
+      "range": {
+        "startLine": 2086,
+        "startChar": 25,
+        "endLine": 2086,
+        "endChar": 30
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4f7d62_ce706bf1",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T08:52:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to match the comment to the function about 1.85k",
+      "range": {
+        "startLine": 2088,
+        "startChar": 4,
+        "endLine": 2093,
+        "endChar": 5
+      },
+      "revId": "fef0c5e2dbcd5dbe28bce0d72a1e5fa5ba209de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
