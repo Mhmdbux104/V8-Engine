@@ -1795,8 +1795,12 @@ InstructionOperand* ConstraintBuilder::AllocateFixed(
     allocated = AllocatedOperand(AllocatedOperand::REGISTER, rep,
                                  operand->fixed_register_index());
   } else if (operand->HasFixedFPRegisterPolicy()) {
+    // TODO(zhin): How to determine what machine representation to use? It might
+    // be a float, double or simd??
+    rep = MachineRepresentation::kSimd128;
     DCHECK(IsFloatingPoint(rep));
-    DCHECK_NE(InstructionOperand::kInvalidVirtualRegister, virtual_register);
+    /* DCHECK_NE(InstructionOperand::kInvalidVirtualRegister, virtual_register);
+     */
     allocated = AllocatedOperand(AllocatedOperand::REGISTER, rep,
                                  operand->fixed_register_index());
   } else {

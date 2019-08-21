@@ -275,6 +275,12 @@ class OperandGenerator {
                               InstructionOperand::kInvalidVirtualRegister);
   }
 
+  template <typename FPRegType>
+  InstructionOperand TempFpRegister(FPRegType reg) {
+    return UnallocatedOperand(UnallocatedOperand::FIXED_FP_REGISTER, reg.code(),
+                              InstructionOperand::kInvalidVirtualRegister);
+  }
+
   InstructionOperand TempImmediate(int32_t imm) {
     return sequence()->AddImmediate(Constant(imm));
   }
