@@ -71,6 +71,7 @@ class BytecodeGraphBuilder {
   // Helper function for creating a pair containing type feedback vector and
   // a feedback slot.
   VectorSlotPair CreateVectorSlotPair(int slot_id);
+  FeedbackSource CreateFeedbackSource(int slot_id);
 
   void set_environment(Environment* env) { environment_ = env; }
   const Environment* environment() const { return environment_; }
@@ -1016,7 +1017,14 @@ Node* BytecodeGraphBuilder::BuildLoadNativeContextField(int index) {
   return result;
 }
 
+FeedbackSource BytecodeGraphBuilder::CreateFeedbackSource(int slot_id) {
+  AllowHandleDereference allow_handle_deref;
+  FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
+  return FeedbackSource(feedback_vector(), slot);
+}
+
 VectorSlotPair BytecodeGraphBuilder::CreateVectorSlotPair(int slot_id) {
+  AllowHandleDereference allow_handle_deref;
   FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
   // TODO(mvstanton): eliminate this use of a FeedbackNexus.
   FeedbackNexus nexus(feedback_vector().object(), slot);
@@ -1024,6 +1032,7 @@ VectorSlotPair BytecodeGraphBuilder::CreateVectorSlotPair(int slot_id) {
 }
 
 void BytecodeGraphBuilder::CreateGraph() {
+  DisallowHeapAccessIf disallow_heap_access(FLAG_concurrent_inlining);
   SourcePositionTable::Scope pos_scope(source_positions_, start_position_);
 
   // Set up the basic structure of the graph. Outputs for {Start} are the formal
@@ -1394,9 +1403,15 @@ void BytecodeGraphBuilder::VisitMov() {
 Node* BytecodeGraphBuilder::BuildLoadGlobal(NameRef name,
                                             uint32_t feedback_slot_index,
                                             TypeofMode typeof_mode) {
+  AllowHandleDereference allow_handle_deref;
   VectorSlotPair feedback = CreateVectorSlotPair(feedback_slot_index);
-  DCHECK(
-      IsLoadGlobalICKind(feedback_vector().object()->GetKind(feedback.slot())));
+  FeedbackSource source = CreateFeedbackSource(feedback_slot_index);
+  ProcessedFeedback const& global_access_feedback =
+      broker()->GetFeedbackForGlobalAccess(source);
+  if (!global_access_feedback.IsInsufficient()) {
+    DCHECK(IsLoadGlobalICKind(
+        global_access_feedback.feedback_slot_kind(source.slot)));
+  }
   const Operator* op =
       javascript()->LoadGlobal(name.object(), feedback, typeof_mode);
   return NewNode(op);
@@ -1423,6 +1438,7 @@ void BytecodeGraphBuilder::VisitLdaGlobalInsideTypeof() {
 }
 
 void BytecodeGraphBuilder::VisitStaGlobal() {
+  AllowHandleDereference allow_handle_deref;
   PrepareEagerCheckpoint();
   NameRef name(broker(),
                bytecode_iterator().GetConstantForIndexOperand(0, isolate()));
@@ -1430,8 +1446,16 @@ void BytecodeGraphBuilder::VisitStaGlobal() {
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(1));
   Node* value = environment()->LookupAccumulator();
 
-  LanguageMode language_mode =
-      feedback.vector()->GetLanguageMode(feedback.slot());
+  FeedbackSource source =
+      CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
+  ProcessedFeedback const& global_access_feedback =
+      broker()->GetFeedbackForGlobalAccess(source);
+  LanguageMode language_mode = LanguageMode::kSloppy;
+  if (!global_access_feedback.IsInsufficient()) {
+    language_mode = GetLanguageModeFromSlotKind(
+        global_access_feedback.feedback_slot_kind(feedback.slot()));
+  }
+  // TODO(mslekova)
   const Operator* op =
       javascript()->StoreGlobal(language_mode, name.object(), feedback);
   Node* node = NewNode(op, value);
@@ -1760,6 +1784,7 @@ void BytecodeGraphBuilder::VisitLdaNamedProperty() {
                bytecode_iterator().GetConstantForIndexOperand(1, isolate()));
   VectorSlotPair feedback =
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(2));
+  // TODO(mslekova)
   const Operator* op = javascript()->LoadNamed(name.object(), feedback);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -1794,6 +1819,7 @@ void BytecodeGraphBuilder::VisitLdaKeyedProperty() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   VectorSlotPair feedback =
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(1));
+  // TODO(mslekova)
   const Operator* op = javascript()->LoadProperty(feedback);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -1811,6 +1837,7 @@ void BytecodeGraphBuilder::VisitLdaKeyedProperty() {
 }
 
 void BytecodeGraphBuilder::BuildNamedStore(StoreMode store_mode) {
+  AllowHandleDereference allow_handle_deref;
   PrepareEagerCheckpoint();
   Node* value = environment()->LookupAccumulator();
   Node* object =
@@ -1821,14 +1848,26 @@ void BytecodeGraphBuilder::BuildNamedStore(StoreMode store_mode) {
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(2));
 
   const Operator* op;
+  FeedbackSource source =
+      CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  ProcessedFeedback const& named_store_feedback =
+      broker()->GetFeedbackForPropertyAccess(source, AccessMode::kStore,
+                                             base::nullopt);
   if (store_mode == StoreMode::kOwn) {
-    DCHECK_EQ(FeedbackSlotKind::kStoreOwnNamed,
-              feedback.vector()->GetKind(feedback.slot()));
+    if (!named_store_feedback.IsInsufficient()) {
+      DCHECK_EQ(FeedbackSlotKind::kStoreOwnNamed,
+                named_store_feedback.feedback_slot_kind(source.slot));
+    }
+
+    // TODO(mslekova)
     op = javascript()->StoreNamedOwn(name.object(), feedback);
   } else {
     DCHECK_EQ(StoreMode::kNormal, store_mode);
-    LanguageMode language_mode =
-        feedback.vector()->GetLanguageMode(feedback.slot());
+    LanguageMode language_mode = LanguageMode::kSloppy;
+    if (!named_store_feedback.IsInsufficient()) {
+      language_mode = GetLanguageModeFromSlotKind(
+          named_store_feedback.feedback_slot_kind(source.slot));
+    }
     op = javascript()->StoreNamed(language_mode, name.object(), feedback);
   }
 
@@ -1870,6 +1909,7 @@ void BytecodeGraphBuilder::VisitStaNamedOwnProperty() {
 }
 
 void BytecodeGraphBuilder::VisitStaKeyedProperty() {
+  AllowHandleDereference allow_handle_deref;
   PrepareEagerCheckpoint();
   Node* value = environment()->LookupAccumulator();
   Node* object =
@@ -1878,8 +1918,17 @@ void BytecodeGraphBuilder::VisitStaKeyedProperty() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
   VectorSlotPair feedback =
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(2));
-  LanguageMode language_mode =
-      feedback.vector()->GetLanguageMode(feedback.slot());
+  FeedbackSource source =
+      CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  ProcessedFeedback const& named_store_feedback =
+      broker()->GetFeedbackForPropertyAccess(source, AccessMode::kStore,
+                                             base::nullopt);
+  LanguageMode language_mode = LanguageMode::kSloppy;
+  if (!named_store_feedback.IsInsufficient()) {
+    language_mode = GetLanguageModeFromSlotKind(
+        named_store_feedback.feedback_slot_kind(feedback.slot()));
+  }
+  // TODO(mslekova)
   const Operator* op = javascript()->StoreProperty(language_mode, feedback);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -1929,15 +1978,18 @@ void BytecodeGraphBuilder::VisitPopContext() {
 }
 
 void BytecodeGraphBuilder::VisitCreateClosure() {
-  Handle<SharedFunctionInfo> shared_info = Handle<SharedFunctionInfo>::cast(
-      bytecode_iterator().GetConstantForIndexOperand(0, isolate()));
+  SharedFunctionInfoRef shared_info(
+      broker(), bytecode_iterator().GetConstantForIndexOperand(0, isolate()));
   AllocationType allocation =
       interpreter::CreateClosureFlags::PretenuredBit::decode(
           bytecode_iterator().GetFlagOperand(2))
           ? AllocationType::kOld
           : AllocationType::kYoung;
+
+  AllowHandleDereference allow_handle_deref;
+  AllowHandleAllocation allow_handle_alloc;
   const Operator* op = javascript()->CreateClosure(
-      shared_info,
+      shared_info.object(),
       feedback_vector().object()->GetClosureFeedbackCell(
           bytecode_iterator().GetIndexOperand(1)),
       handle(jsgraph()->isolate()->builtins()->builtin(Builtins::kCompileLazy),
@@ -2026,6 +2078,7 @@ void BytecodeGraphBuilder::VisitCreateRegExpLiteral() {
   int const slot_id = bytecode_iterator().GetIndexOperand(1);
   VectorSlotPair pair = CreateVectorSlotPair(slot_id);
   int literal_flags = bytecode_iterator().GetFlagOperand(2);
+  // TODO(mslekova)
   Node* literal = NewNode(javascript()->CreateLiteralRegExp(
       constant_pattern.object(), pair, literal_flags));
   environment()->BindAccumulator(literal, Environment::kAttachFrameState);
@@ -2048,6 +2101,7 @@ void BytecodeGraphBuilder::VisitCreateArrayLiteral() {
   // only an estimate and does not match {ArrayLiteral::values::length}.
   int number_of_elements =
       array_boilerplate_description.constants_elements_length();
+  // TODO(mslekova)
   Node* literal = NewNode(javascript()->CreateLiteralArray(
       array_boilerplate_description.object(), pair, literal_flags,
       number_of_elements));
@@ -2057,6 +2111,7 @@ void BytecodeGraphBuilder::VisitCreateArrayLiteral() {
 void BytecodeGraphBuilder::VisitCreateEmptyArrayLiteral() {
   int const slot_id = bytecode_iterator().GetIndexOperand(0);
   VectorSlotPair pair = CreateVectorSlotPair(slot_id);
+  // TODO(mslekova)
   Node* literal = NewNode(javascript()->CreateEmptyLiteralArray(pair));
   environment()->BindAccumulator(literal);
 }
@@ -2078,6 +2133,7 @@ void BytecodeGraphBuilder::VisitCreateObjectLiteral() {
   // TODO(mstarzinger): Thread through number of properties. The below number is
   // only an estimate and does not match {ObjectLiteral::properties_count}.
   int number_of_properties = constant_properties.size();
+  // TODO(mslekova)
   Node* literal = NewNode(javascript()->CreateLiteralObject(
       constant_properties.object(), pair, literal_flags, number_of_properties));
   environment()->BindAccumulator(literal, Environment::kAttachFrameState);
@@ -2095,6 +2151,7 @@ void BytecodeGraphBuilder::VisitCloneObject() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   int flags = bytecode_iterator().GetFlagOperand(1);
   int slot = bytecode_iterator().GetIndexOperand(2);
+  // TODO(mslekova)
   const Operator* op =
       javascript()->CloneObject(CreateVectorSlotPair(slot), flags);
   Node* value = NewNode(op, source);
@@ -2165,6 +2222,7 @@ void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
   VectorSlotPair feedback = CreateVectorSlotPair(slot_id);
   CallFrequency frequency = ComputeCallFrequency(slot_id);
   SpeculationMode speculation_mode = GetSpeculationMode(slot_id);
+  // TODO(mslekova)
   const Operator* op = javascript()->Call(arg_count, frequency, feedback,
                                           receiver_mode, speculation_mode);
 
@@ -2349,6 +2407,7 @@ void BytecodeGraphBuilder::VisitCallWithSpread() {
   int const slot_id = bytecode_iterator().GetIndexOperand(3);
   VectorSlotPair feedback = CreateVectorSlotPair(slot_id);
   CallFrequency frequency = ComputeCallFrequency(slot_id);
+  // TODO(mslekova)
   const Operator* op = javascript()->CallWithSpread(
       static_cast<int>(reg_count + 1), frequency, feedback);
 
@@ -2465,6 +2524,7 @@ void BytecodeGraphBuilder::VisitConstruct() {
   Node* callee = environment()->LookupRegister(callee_reg);
 
   CallFrequency frequency = ComputeCallFrequency(slot_id);
+  // TODO(mslekova)
   const Operator* op = javascript()->Construct(
       static_cast<uint32_t>(reg_count + 2), frequency, feedback);
   int arg_count = static_cast<int>(reg_count);
@@ -2496,6 +2556,7 @@ void BytecodeGraphBuilder::VisitConstructWithSpread() {
   Node* callee = environment()->LookupRegister(callee_reg);
 
   CallFrequency frequency = ComputeCallFrequency(slot_id);
+  // TODO(mslekova)
   const Operator* op = javascript()->ConstructWithSpread(
       static_cast<uint32_t>(reg_count + 2), frequency, feedback);
   int arg_count = static_cast<int>(reg_count);
@@ -2948,12 +3009,14 @@ void BytecodeGraphBuilder::VisitTestIn() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   VectorSlotPair feedback =
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(1));
+  // TODO(mslekova)
   Node* node = NewNode(javascript()->HasProperty(feedback), object, key);
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::VisitTestInstanceOf() {
   int const slot_index = bytecode_iterator().GetIndexOperand(1);
+  // TODO(mslekova)
   BuildCompareOp(javascript()->InstanceOf(CreateVectorSlotPair(slot_index)));
 }
 
@@ -3317,6 +3380,7 @@ void BytecodeGraphBuilder::VisitGetIterator() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   VectorSlotPair feedback =
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(1));
+  // TODO(mslekova)
   const Operator* op = javascript()->GetIterator(feedback);
 
   JSTypeHintLowering::LoweringResult lowering =

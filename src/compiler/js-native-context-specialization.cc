@@ -1485,7 +1485,8 @@ void JSNativeContextSpecialization::RemoveImpossibleReceiverMaps(
 // Possibly refine the feedback using inferred map information from the graph.
 ElementAccessFeedback const&
 JSNativeContextSpecialization::TryRefineElementAccessFeedback(
-    ElementAccessFeedback const& feedback, Node* receiver, Node* effect) const {
+    ElementAccessFeedback const& feedback, Node* receiver, Node* effect,
+    FeedbackSource const& source) const {
   AccessMode access_mode = feedback.keyed_mode().access_mode();
   bool use_inference =
       access_mode == AccessMode::kLoad || access_mode == AccessMode::kHas;
@@ -1499,12 +1500,12 @@ JSNativeContextSpecialization::TryRefineElementAccessFeedback(
   // impossible maps when a target is kept only because more than one of its
   // sources was inferred. Think of a way to completely rule out impossible
   // maps.
-  return feedback.Refine(inferred_maps, zone());
+  return feedback.Refine(inferred_maps, zone(), source);
 }
 
 Reduction JSNativeContextSpecialization::ReduceElementAccess(
-    Node* node, Node* index, Node* value,
-    ElementAccessFeedback const& feedback) {
+    Node* node, Node* index, Node* value, ElementAccessFeedback const& feedback,
+    FeedbackSource const& source) {
   DCHECK(node->opcode() == IrOpcode::kJSLoadProperty ||
          node->opcode() == IrOpcode::kJSStoreProperty ||
          node->opcode() == IrOpcode::kJSStoreInArrayLiteral ||
@@ -1522,7 +1523,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   if (feedback.transition_groups().empty()) return NoChange();
 
   ElementAccessFeedback const& refined_feedback =
-      TryRefineElementAccessFeedback(feedback, receiver, effect);
+      TryRefineElementAccessFeedback(feedback, receiver, effect, source);
 
   AccessMode access_mode = refined_feedback.keyed_mode().access_mode();
   if ((access_mode == AccessMode::kLoad || access_mode == AccessMode::kHas) &&
@@ -1836,7 +1837,8 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
     case ProcessedFeedback::kElementAccess:
       DCHECK_EQ(feedback.AsElementAccess().keyed_mode().access_mode(),
                 access_mode);
-      return ReduceElementAccess(node, key, value, feedback.AsElementAccess());
+      return ReduceElementAccess(node, key, value, feedback.AsElementAccess(),
+                                 source);
     default:
       UNREACHABLE();
   }
