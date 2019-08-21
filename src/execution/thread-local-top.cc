@@ -26,5 +26,9 @@ void ThreadLocalTop::Free() {
   while (promise_on_stack_) isolate_->PopPromise();
 }
 
+#ifdef USE_SIMULATOR
+Address ThreadLocalTop::GetSimulatorSp() { return simulator_->get_sp(); }
+#endif
+
 }  // namespace internal
 }  // namespace v8

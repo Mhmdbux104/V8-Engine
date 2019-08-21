@@ -25,7 +25,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 23 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 24 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -56,6 +56,29 @@ class ThreadLocalTop {
         v8::TryCatch::JSStackComparableAddress(try_catch_handler_));
   }
 
+  // Call depth represents nested v8 api calls.
+  template <typename Scope>
+  void IncrementCallDepth(Scope* stack_allocated_scope) {
+    stack_allocated_scope->previous_stack_height_ = last_api_entry_;
+#ifdef USE_SIMULATOR
+    // The simulator uses a separate JS stack.
+    last_api_entry_ = GetSimulatorSp();
+#else   // !USE_SIMULATOR
+    last_api_entry_ = reinterpret_cast<i::Address>(stack_allocated_scope);
+#endif  // USE_SIMULATOR
+  }
+
+#ifdef USE_SIMULATOR
+  Address GetSimulatorSp();
+#endif
+
+  template <typename Scope>
+  void DecrementCallDepth(Scope* stack_allocated_scope) {
+    last_api_entry_ = stack_allocated_scope->previous_stack_height_;
+  }
+
+  bool CallDepthIsZero() const { return last_api_entry_ == kNullAddress; }
+
   void Free();
 
   Isolate* isolate_ = nullptr;
@@ -76,6 +99,8 @@ class ThreadLocalTop {
   Address pending_handler_constant_pool_ = kNullAddress;
   Address pending_handler_fp_ = kNullAddress;
   Address pending_handler_sp_ = kNullAddress;
+
+  Address last_api_entry_ = kNullAddress;
 
   // Communication channel between Isolate::Throw and message consumers.
   Object pending_message_obj_;
