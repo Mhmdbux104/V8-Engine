@@ -22,6 +22,30 @@
       "revId": "2be44373e5d013b8d9f57fb936e42791323ed957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcbdd71_097b8a0f",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7431,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-21T15:59:35Z",
+      "side": 1,
+      "message": "If I am reading the code correcly, we are passing a fake v8::TracedGlobal\u003cv8::Value\u003e handle created on the stack here, which is okay to dereference.",
+      "parentUuid": "9aaa930d_fa0bf1ca",
+      "range": {
+        "startLine": 7431,
+        "startChar": 46,
+        "endLine": 7431,
+        "endChar": 54
+      },
+      "revId": "2be44373e5d013b8d9f57fb936e42791323ed957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
