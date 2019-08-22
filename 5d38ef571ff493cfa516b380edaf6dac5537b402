@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f657c570_0dd2749a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-22T08:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2b5f0e_45ab9cc2",
+      "range": {
+        "startLine": 23,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "5d38ef571ff493cfa516b380edaf6dac5537b402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5b5f578_fa6db8ae",
         "filename": "src/compiler/backend/instruction.h",
         "patchSetId": 6
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2f352ae1_f3a975a2",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-22T08:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f5b268d_8fd307cb",
+      "range": {
+        "startLine": 828,
+        "startChar": 36,
+        "endLine": 828,
+        "endChar": 73
+      },
+      "revId": "5d38ef571ff493cfa516b380edaf6dac5537b402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfb1caf9_487b73ba",
         "filename": "src/execution/frames.h",
         "patchSetId": 6
@@ -115,6 +163,30 @@
       "revId": "5d38ef571ff493cfa516b380edaf6dac5537b402",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31636af8_1680c711",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-22T08:21:13Z",
+      "side": 1,
+      "message": "Yep that\u0027s the plan (although IMO the complexity is not too bad, the kConservative enum value is only considered in 4-5 lines).",
+      "parentUuid": "dfb1caf9_487b73ba",
+      "range": {
+        "startLine": 1324,
+        "startChar": 3,
+        "endLine": 1324,
+        "endChar": 75
+      },
+      "revId": "5d38ef571ff493cfa516b380edaf6dac5537b402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
