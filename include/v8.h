@@ -797,10 +797,13 @@ template <typename T>
 struct TracedGlobalTrait {
   /**
    * Specifies whether |TracedGlobal<T>| should clear its handle on destruction.
-   * The handle is cleared upon garbage collection as well when the object that
-   * it is referring to is considered as unreachable. It is the responsibility
-   * of the embedder to ensure that the memory holding |TracedGlobal<T>| is
-   * still alive at that point in time.
+   *
+   * V8 will *not* clear the embedder-side memory of the handle. The embedder is
+   * expected to report all |TracedGlobal<T>| handles through
+   * |EmbedderHeapTracer| upon garabge collection.
+   *
+   * See |EmbedderHeapTracer::IsRootForNonTracingGC| for handling with
+   * non-tracing GCs in V8.
    */
   static constexpr bool kRequiresExplicitDestruction = true;
 };
@@ -7408,8 +7411,18 @@ class V8_EXPORT EmbedderHeapTracer {
   /**
    * Returns true if the TracedGlobal handle should be considered as root for
    * the currently running non-tracing garbage collection and false otherwise.
+   * The default implementation will keep all TracedGlobal references as roots.
    *
-   * Default implementation will keep all TracedGlobal references as roots.
+   * When returning false V8 may decide that a objects that are referred to by
+   * such a handle are reclaimed. In such cases V8 clears the handle in embedder
+   * memory.
+   *
+   * Note: Avoiding destructors (by specifying
+   * |TracedGlobalTrait::kRequiresExplicitDestruction|) and returning false
+   * requires that the memory that is backing the handle is still alive until
+   * garbage collection finishes. The embedder may use
+   * |TracedGlobal<T>::WrapperClassId()| to identify cases where this invariant
+   * holds.
    */
   virtual bool IsRootForNonTracingGC(
       const v8::TracedGlobal<v8::Value>& handle) {
@@ -8975,7 +8988,8 @@ class V8_EXPORT V8 {
                                                internal::Address* handle);
   static internal::Address* GlobalizeTracedReference(internal::Isolate* isolate,
                                                      internal::Address* handle,
-                                                     internal::Address* slot);
+                                                     internal::Address* slot,
+                                                     bool has_destructor);
   static void MoveGlobalReference(internal::Address** from,
                                   internal::Address** to);
   static void MoveTracedGlobalReference(internal::Address** from,
@@ -10074,7 +10088,8 @@ T* TracedGlobal<T>::New(Isolate* isolate, T* that, void* slot) {
   internal::Address* p = reinterpret_cast<internal::Address*>(that);
   return reinterpret_cast<T*>(V8::GlobalizeTracedReference(
       reinterpret_cast<internal::Isolate*>(isolate), p,
-      reinterpret_cast<internal::Address*>(slot)));
+      reinterpret_cast<internal::Address*>(slot),
+      TracedGlobalTrait<TracedGlobal<T>>::kRequiresExplicitDestruction));
 }
 
 template <class T>
