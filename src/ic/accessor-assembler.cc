@@ -2751,7 +2751,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
       try_polymorphic_name(this, Label::kDeferred),
       miss(this, Label::kDeferred), generic(this, Label::kDeferred);
 
-  Node* receiver_map = LoadReceiverMap(p->receiver());
+  TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
 
   GotoIf(IsUndefined(p->vector()), &generic);
@@ -2810,10 +2810,10 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   {
     // We might have a name in feedback, and a weak fixed array in the next
     // slot.
-    Node* name = p->name();
+    TNode<Name> name = CAST(p->name());
     Comment("KeyedLoadIC_try_polymorphic_name");
-    VARIABLE(var_name, MachineRepresentation::kTagged, name);
-    VARIABLE(var_index, MachineType::PointerRepresentation());
+    TVARIABLE(Object, var_name, name);
+    TVARIABLE(WordT, var_index);
     Label if_polymorphic_name(this, &var_name), if_internalized(this),
         if_notinternalized(this, Label::kDeferred);
 
@@ -2834,11 +2834,11 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
     BIND(&if_notinternalized);
     {
       // Try to internalize the {name}.
-      Node* function = ExternalConstant(
+      TNode<ExternalReference> function = ExternalConstant(
           ExternalReference::try_internalize_string_function());
-      Node* const isolate_ptr =
+      TNode<ExternalReference> const isolate_ptr =
           ExternalConstant(ExternalReference::isolate_address(isolate()));
-      var_name.Bind(
+      var_name = CAST(
           CallCFunction(function, MachineType::AnyTagged(),
                         std::make_pair(MachineType::Pointer(), isolate_ptr),
                         std::make_pair(MachineType::AnyTagged(), name)));
@@ -2849,7 +2849,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
     {
       // If the name comparison succeeded, we know we have a weak fixed array
       // with at least one map/handler pair.
-      Node* name = var_name.value();
+      TNode<Name> name = CAST(var_name.value());
       TailCallBuiltin(access_mode == LoadAccessMode::kLoad
                           ? Builtins::kKeyedLoadIC_PolymorphicName
                           : Builtins::kKeyedHasIC_PolymorphicName,
@@ -2951,25 +2951,23 @@ void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p,
   TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), miss(this, Label::kDeferred);
 
-  Node* receiver = p->receiver();
-  Node* receiver_map = LoadReceiverMap(receiver);
-  Node* name = p->name();
-  Node* vector = p->vector();
-  Node* slot = p->slot();
+  TNode<Object> receiver = CAST(p->receiver());
+  TNode<Map> receiver_map = LoadReceiverMap(receiver);
+  TNode<Name> name = CAST(p->name());
+  TNode<FeedbackVector> vector = CAST(p->vector());
+  TNode<Object> slot = CAST(p->slot());
   TNode<Context> context = p->context();
 
   // When we get here, we know that the {name} matches the recorded
   // feedback name in the {vector} and can safely be used for the
   // LoadIC handler logic below.
-  CSA_ASSERT(this, IsName(name));
   CSA_ASSERT(this, Word32BinaryNot(IsDeprecatedMap(receiver_map)));
-  CSA_ASSERT(this, WordEqual(name, CAST(LoadFeedbackVectorSlot(
-                                       vector, slot, 0, SMI_PARAMETERS))));
+  CSA_ASSERT(this, WordEqual(name, LoadFeedbackVectorSlot(vector, slot, 0,
+                                                          SMI_PARAMETERS)));
 
   // Check if we have a matching handler for the {receiver_map}.
-  TNode<MaybeObject> feedback_element =
-      LoadFeedbackVectorSlot(vector, slot, kTaggedSize, SMI_PARAMETERS);
-  TNode<WeakFixedArray> array = CAST(feedback_element);
+  TNode<WeakFixedArray> array =
+      CAST(LoadFeedbackVectorSlot(vector, slot, kTaggedSize, SMI_PARAMETERS));
   HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler, &miss);
 
   BIND(&if_handler);
