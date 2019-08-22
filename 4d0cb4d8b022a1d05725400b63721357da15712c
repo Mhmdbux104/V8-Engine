@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e83eee6e_6a369324",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-22T11:56:18Z",
+      "side": 1,
+      "message": "We can encounter two consecutive const stores at runtime, right?",
+      "revId": "4d0cb4d8b022a1d05725400b63721357da15712c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
