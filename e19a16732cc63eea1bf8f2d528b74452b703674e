@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47deeaf7_bd524cb3",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T14:36:48Z",
+      "side": 1,
+      "message": "nowhere, removed.",
+      "parentUuid": "5851b91d_cb806237",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 0
+      },
+      "revId": "e19a16732cc63eea1bf8f2d528b74452b703674e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50648c1e_d5656885",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "e19a16732cc63eea1bf8f2d528b74452b703674e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81e1052_c3a9a3ad",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T14:36:48Z",
+      "side": 1,
+      "message": "base can\u0027t be, because it\u0027s not known if it\u0027s tagged or rawptr, but offset can.",
+      "parentUuid": "50648c1e_d5656885",
+      "range": {
+        "startLine": 982,
+        "startChar": 19,
+        "endLine": 982,
+        "endChar": 43
+      },
+      "revId": "e19a16732cc63eea1bf8f2d528b74452b703674e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
