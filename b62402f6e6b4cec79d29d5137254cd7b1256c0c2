@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee613c1a_c26c2b88",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-22T11:15:19Z",
+      "side": 1,
+      "message": "How about using enum parameter instead of two functions:\n\nenum class HandleHolder {\n   kLive, kDead\n}\n\nvoid ResetPhantomHandle(HandleHolder handle_holder) {\n  ..\n}\n\nThis justifies the implication from has_destructor to HandleHolder::kLive\nbecause if there is destructor and the holder is dead, then we would be calling ResetPhantomHandle.",
+      "range": {
+        "startLine": 646,
+        "startChar": 7,
+        "endLine": 646,
+        "endChar": 25
+      },
+      "revId": "b62402f6e6b4cec79d29d5137254cd7b1256c0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e90cb21_272268b1",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-22T11:15:19Z",
+      "side": 1,
+      "message": "Here we need a way to ensure/check that the handle holder is alive.\n\nIn other words, we need to justify that IsRootForNonTracingGC(node) \u003d\u003d false implies that the handle holder is alive.\nThe existing comments currently do not require this from the embedder.",
+      "range": {
+        "startLine": 926,
+        "startChar": 9,
+        "endLine": 926,
+        "endChar": 57
+      },
+      "revId": "b62402f6e6b4cec79d29d5137254cd7b1256c0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
