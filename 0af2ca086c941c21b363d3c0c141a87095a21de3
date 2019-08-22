@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82f06cc0_f0897a35",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-22T10:06:32Z",
+      "side": 1,
+      "message": "We should probably reset the character stream regardless of success (i.e., move it just before \"return job;\".",
+      "range": {
+        "startLine": 543,
+        "startChar": 3,
+        "endLine": 543,
+        "endChar": 13
+      },
+      "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44887d3_08d20341",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-22T10:06:32Z",
+      "side": 1,
+      "message": "Since we aren\u0027t dealing with asm-wasm (that might reparse), I think we can reset the character string after parsing::ParseAny (or maybe Compiler::Analyze) - does that work?",
+      "range": {
+        "startLine": 1259,
+        "startChar": 4,
+        "endLine": 1260,
+        "endChar": 38
+      },
+      "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803132cb_9ce9e8b3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-22T10:06:32Z",
+      "side": 1,
+      "message": "Let\u0027s just move this into the same block as if (!job || job-\u003eExecuteJob() ...) - I\u0027d prefer that we fail gracefully rather than a CHECK error since it might be valid to fail for FinalizeJob in the future.",
+      "range": {
+        "startLine": 1265,
+        "startChar": 2,
+        "endLine": 1265,
+        "endChar": 78
+      },
+      "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec39e28f_55b69d17",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-22T10:06:32Z",
+      "side": 1,
+      "message": "How about we make this more uniform, and remove the source position generation logic from ToBytecodeArray and change this code to something like:\n\nHandle\u003cBytecodeArray\u003e bytecodes \u003d compilation_info_.bytecode_array();\nif (bytecodes.is_null()) {\n  bytecodes \u003d generator()-\u003eFinalizeBytecode(isolate, parse_info()-\u003escript());\n  ...\n}\n\nif (compilation_info()-\u003eSourcePositionRecordingMode() \u003d ...) { \n  Handle\u003cByteArray\u003e source_position_table \u003d\t\n      generator()-\u003eFinalizeSourcePositionTable(isolate);\n  bytecodes-\u003eset_source_position_table(*source_position_table);\n}\n\nWDYT?",
+      "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
