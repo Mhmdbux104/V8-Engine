@@ -46,6 +46,30 @@
       "revId": "c8f96ce3b7f6e90c2bf59b90108e34029950c9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c11b074_ba7c15b1",
+        "filename": "src/codegen/pending-optimization-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-22T14:53:41Z",
+      "side": 1,
+      "message": "2) can\u0027t happen - in OptimizeOnNextFunctionCall we mark the function for optimization after calling this function. If the runtime-profiler sees the function, it won\u0027t do anything on it since it is already marked (and in fact the only way it could see it is after the next time the function is called, by which point the marker should already have caused the function to either be synchronously optimized or put in the async queue.",
+      "parentUuid": "b573328d_bd5151ba",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "c8f96ce3b7f6e90c2bf59b90108e34029950c9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
