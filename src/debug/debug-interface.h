@@ -5,16 +5,19 @@
 #ifndef V8_DEBUG_DEBUG_INTERFACE_H_
 #define V8_DEBUG_DEBUG_INTERFACE_H_
 
+#include <numeric>
 #include "include/v8-inspector.h"
 #include "include/v8-util.h"
 #include "include/v8.h"
 
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/debug/interface-types.h"
 
 namespace v8 {
 
 namespace internal {
+class DisableBreak;
 struct CoverageBlock;
 struct CoverageFunction;
 struct CoverageScript;
@@ -89,6 +92,7 @@ enum StepAction {
 
 void PrepareStep(Isolate* isolate, StepAction action);
 void ClearStepping(Isolate* isolate);
+bool HasNoBreakFrameId(Isolate* isolate);
 V8_EXPORT_PRIVATE void BreakRightNow(Isolate* isolate);
 
 bool AllFramesOnStackAreBlackboxed(Isolate* isolate);
@@ -443,6 +447,16 @@ class V8_EXPORT_PRIVATE StackTraceIterator {
 
  private:
   DISALLOW_COPY_AND_ASSIGN(StackTraceIterator);
+};
+
+class V8_EXPORT_PRIVATE DisableBreak {
+ public:
+  explicit DisableBreak(Isolate* isolate, bool disable = true);
+  ~DisableBreak();
+
+ private:
+  std::unique_ptr<i::DisableBreak> disable_break_;
+  DISALLOW_COPY_AND_ASSIGN(DisableBreak);
 };
 
 class QueryObjectPredicate {

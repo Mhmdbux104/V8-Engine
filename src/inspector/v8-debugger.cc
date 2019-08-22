@@ -4,6 +4,7 @@
 
 #include "src/inspector/v8-debugger.h"
 
+#include "src/debug/debug-interface.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Protocol.h"
 #include "src/inspector/string-util.h"
@@ -251,6 +252,8 @@ void V8Debugger::stepOutOfFunction(int targetContextGroupId) {
 bool V8Debugger::asyncStepOutOfFunction(int targetContextGroupId,
                                         bool onlyAtReturn) {
   v8::HandleScope handleScope(m_isolate);
+  // If there is no JavaScript stack don't do anything.
+  if (v8::debug::HasNoBreakFrameId(m_isolate)) return false;
   auto iterator = v8::debug::StackTraceIterator::Create(m_isolate);
   DCHECK(!iterator->Done());
   bool atReturn = !iterator->GetReturnValue().IsEmpty();

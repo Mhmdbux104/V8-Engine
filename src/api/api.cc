@@ -31,6 +31,7 @@
 #include "src/date/date.h"
 #include "src/debug/debug-coverage.h"
 #include "src/debug/debug-evaluate.h"
+#include "src/debug/debug-interface.h"
 #include "src/debug/debug-type-profile.h"
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
@@ -8874,6 +8875,12 @@ void debug::ClearStepping(Isolate* v8_isolate) {
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   // Clear all current stepping setup.
   isolate->debug()->ClearStepping();
+}
+
+bool debug::HasNoBreakFrameId(Isolate* v8_isolate) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  return isolate->debug()->HasNoBreakFrameId();
 }
 
 void debug::BreakRightNow(Isolate* v8_isolate) {

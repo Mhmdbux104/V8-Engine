@@ -289,6 +289,8 @@ void V8RuntimeAgentImpl::evaluate(
                                                    : WrapMode::kNoPreview;
   if (returnByValue.fromMaybe(false)) mode = WrapMode::kForceValue;
   if (!awaitPromise.fromMaybe(false) || scope.tryCatch().HasCaught()) {
+    v8::debug::DisableBreak disable_break(m_inspector->isolate(),
+                                          throwOnSideEffect.fromMaybe(false));
     wrapEvaluateResultAsync(scope.injectedScript(), maybeResultValue,
                             scope.tryCatch(), objectGroup.fromMaybe(""), mode,
                             callback.get());

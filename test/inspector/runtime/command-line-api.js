@@ -98,7 +98,7 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Runtime.evaluate({expression: 'this.undebug(foo)'});
     await Protocol.Runtime.evaluate({expression: 'foo()'});
 
-    // Test builtin.
+    InspectorTest.log('Test builtin');
     await Protocol.Runtime.evaluate({expression: 'function toUpper(x) { return x.toUpperCase() }'});
     await Protocol.Runtime.evaluate({expression: 'debug(String.prototype.toUpperCase)', includeCommandLineAPI: true});
     Protocol.Runtime.evaluate({ expression: 'toUpper("first call")'});
@@ -110,7 +110,20 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Runtime.evaluate({expression: 'undebug(String.prototype.toUpperCase)', includeCommandLineAPI: true});
     await Protocol.Runtime.evaluate({ expression: 'toUpper("second call")'});
 
-    // Test API callback.
+    InspectorTest.log('Test builtin internal call');
+    await Protocol.Runtime.evaluate({expression: 'debug(Function.prototype.toString)', includeCommandLineAPI: true});
+    // |Array.from| implicitly will call |Function.prototype.toString|.
+    Protocol.Runtime.evaluate({expression: 'Array.from'});
+    message = await Protocol.Debugger.oncePaused();
+    session.logCallFrames(message.params.callFrames);
+    InspectorTest.logMessage(message.params.hitBreakpoints);
+    InspectorTest.logMessage(message.params.reason);
+    await Protocol.Debugger.stepInto();
+    await Protocol.Debugger.resume();
+    await Protocol.Runtime.evaluate({expression: 'Array.from', throwOnSideEffect: true});
+    await Protocol.Runtime.evaluate({expression: 'undebug(Function.prototype.toString)', includeCommandLineAPI: true});
+
+    InspectorTest.log('Test API callback');
     await Protocol.Runtime.evaluate({expression: 'function callSetTimeout() { setTimeout(function(){}, 0) }'});
     await Protocol.Runtime.evaluate({expression: 'debug(setTimeout)', includeCommandLineAPI: true});
     Protocol.Runtime.evaluate({ expression: 'callSetTimeout()'});
@@ -123,7 +136,7 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Runtime.evaluate({expression: 'undebug(setTimeout)', includeCommandLineAPI: true});
     await Protocol.Runtime.evaluate({ expression: 'callSetTimeout()'});
 
-    // Test remove break via protocol.
+    InspectorTest.log('Test remove break via protocol');
     await Protocol.Runtime.evaluate({expression: 'function callSetTimeout() { setTimeout(function(){}, 0) }'});
     await Protocol.Runtime.evaluate({expression: 'debug(setTimeout)', includeCommandLineAPI: true});
     Protocol.Runtime.evaluate({ expression: 'callSetTimeout()'});
@@ -135,7 +148,7 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Debugger.removeBreakpoint({breakpointId});
     await Protocol.Runtime.evaluate({ expression: 'callSetTimeout()'});
 
-    // Test condition.
+    InspectorTest.log('Test condition');
     await Protocol.Runtime.evaluate({expression: 'function fromCharCode(...args) { String.fromCharCode(...args) }'});
     await Protocol.Runtime.evaluate({expression: 'debug(String.fromCharCode, "arguments.length == 3")'});
     Protocol.Runtime.evaluate({ expression: 'fromCharCode("1", "2", "3")'});

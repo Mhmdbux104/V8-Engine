@@ -17,6 +17,7 @@
 #include "src/objects/debug-objects.h"
 
 namespace v8 {
+
 namespace internal {
 
 // Forward declarations.
@@ -270,6 +271,8 @@ class V8_EXPORT_PRIVATE Debug {
   bool IsBlackboxed(Handle<SharedFunctionInfo> shared);
 
   bool CanBreakAtEntry(Handle<SharedFunctionInfo> shared);
+
+  bool HasNoBreakFrameId() { return break_frame_id() == StackFrameId::NO_ID; }
 
   void SetDebugDelegate(debug::DebugDelegate* delegate);
 

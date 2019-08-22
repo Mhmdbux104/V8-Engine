@@ -264,28 +264,36 @@ foo (:0:16)
     [0] : 5:1
 ]
 debugCommand
+Test builtin
 toUpper (:0:31)
 (anonymous) (:0:0)
 [
     [0] : 5:2
 ]
 debugCommand
-callSetTimeout (:0:28)
-(anonymous) (:0:0)
 [
     [0] : 5:3
 ]
 debugCommand
+Test API callback
 callSetTimeout (:0:28)
-(anonymous) (:0:0)
-[
-    [0] : 5:3
-]
-debugCommand
-fromCharCode (:0:40)
 (anonymous) (:0:0)
 [
     [0] : 5:4
+]
+debugCommand
+Test remove break via protocol
+callSetTimeout (:0:28)
+(anonymous) (:0:0)
+[
+    [0] : 5:4
+]
+debugCommand
+Test condition
+fromCharCode (:0:40)
+(anonymous) (:0:0)
+[
+    [0] : 5:5
 ]
 debugCommand
 

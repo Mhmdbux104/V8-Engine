@@ -5,6 +5,7 @@
 #include "src/debug/debug.h"
 
 #include <memory>
+#include <numeric>
 #include <unordered_set>
 
 #include "src/api/api-inl.h"
@@ -41,6 +42,13 @@
 #include "src/wasm/wasm-objects-inl.h"
 
 namespace v8 {
+
+debug::DisableBreak::DisableBreak(v8::Isolate* isolate, bool disable)
+    : disable_break_(new internal::DisableBreak(
+          reinterpret_cast<internal::Isolate*>(isolate)->debug(), disable)) {}
+
+debug::DisableBreak::~DisableBreak() = default;
+
 namespace internal {
 
 class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
