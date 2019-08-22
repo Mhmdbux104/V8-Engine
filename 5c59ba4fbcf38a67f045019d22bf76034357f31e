@@ -34,6 +34,24 @@
       "revId": "5c59ba4fbcf38a67f045019d22bf76034357f31e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd3bcd7_0214679d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 10297,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-08-22T11:46:46Z",
+      "side": 1,
+      "message": "Not a problem, do you know if/when a fix will be available?",
+      "parentUuid": "c66ff4c5_330c9140",
+      "revId": "5c59ba4fbcf38a67f045019d22bf76034357f31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
