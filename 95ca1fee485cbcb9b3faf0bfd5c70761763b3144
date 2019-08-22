@@ -22,6 +22,30 @@
       "revId": "95ca1fee485cbcb9b3faf0bfd5c70761763b3144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a34eb9_acba1420",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-08-22T13:43:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f277d9e_e412e4bb",
+      "range": {
+        "startLine": 3110,
+        "startChar": 73,
+        "endLine": 3110,
+        "endChar": 76
+      },
+      "revId": "95ca1fee485cbcb9b3faf0bfd5c70761763b3144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
