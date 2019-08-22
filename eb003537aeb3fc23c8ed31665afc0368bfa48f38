@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba8e6c03_a0a0092a",
+        "filename": "src/torque/global-context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-22T08:37:45Z",
+      "side": 1,
+      "message": "How about TargetArchitecture?",
+      "parentUuid": "88253ee9_2940c325",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 15
+      },
+      "revId": "eb003537aeb3fc23c8ed31665afc0368bfa48f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5ba866a_a0c52d26",
         "filename": "src/torque/types.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-22T07:00:15Z",
       "side": 1,
       "message": "Whats the correct translation for these sizes? I am assuming (u)intptr -\u003e int32_t, but what about double?",
+      "range": {
+        "startLine": 691,
+        "startChar": 0,
+        "endLine": 699,
+        "endChar": 32
+      },
+      "revId": "eb003537aeb3fc23c8ed31665afc0368bfa48f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a87e862_11c4160d",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-22T08:37:45Z",
+      "side": 1,
+      "message": "Double should stay unchanged, it\u0027s Float64 after all. But yeah, the others should use WordSizes::RawPtrSize().",
+      "parentUuid": "a5ba866a_a0c52d26",
       "range": {
         "startLine": 691,
         "startChar": 0,
