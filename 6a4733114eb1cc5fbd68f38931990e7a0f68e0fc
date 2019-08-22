@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8db0b6f_ca84c25e",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-22T17:29:36Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right, I changed it to code-\u003eIsCode() and removed the compilation target argument.",
+      "parentUuid": "d6edca68_5fe73407",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 61
+      },
+      "revId": "6a4733114eb1cc5fbd68f38931990e7a0f68e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e040e25c_096705d0",
         "filename": "test/mjsunit/regress/regress-996234.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-22T15:16:49Z",
       "side": 1,
       "message": "Do you need this turned on for the test? If not then please remove",
+      "range": {
+        "startLine": 5,
+        "startChar": 40,
+        "endLine": 5,
+        "endChar": 64
+      },
+      "revId": "6a4733114eb1cc5fbd68f38931990e7a0f68e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e934ac_8a884e72",
+        "filename": "test/mjsunit/regress/regress-996234.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-22T17:29:36Z",
+      "side": 1,
+      "message": "As discussed offline, I added this flag so that we have this one test that checks the printing of both native code and bytecode. I\u0027ll leave this unresolved for now, so that jgruber@ can also check if this is alright.",
+      "parentUuid": "e040e25c_096705d0",
       "range": {
         "startLine": 5,
         "startChar": 40,
@@ -68,6 +116,30 @@
       "revId": "6a4733114eb1cc5fbd68f38931990e7a0f68e0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5880216_b9455d1b",
+        "filename": "test/mjsunit/regress/regress-996234.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-08-22T17:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795e7845_c170a341",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "6a4733114eb1cc5fbd68f38931990e7a0f68e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
