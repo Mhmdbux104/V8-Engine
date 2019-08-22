@@ -1108,6 +1108,15 @@ void Heap::GarbageCollectionEpilogue() {
   AllowHeapAllocation for_the_rest_of_the_epilogue;
 
 #ifdef DEBUG
+  // Old-to-new slot sets must be empty after each collection.
+  for (SpaceIterator it(this); it.HasNext();) {
+    Space* space = it.Next();
+
+    for (MemoryChunk* chunk = space->first_page(); chunk != space->last_page();
+         chunk = chunk->list_node().next())
+      DCHECK_NULL(chunk->invalidated_slots<OLD_TO_NEW>());
+  }
+
   if (FLAG_print_global_handles) isolate_->global_handles()->Print();
   if (FLAG_print_handles) PrintHandles();
   if (FLAG_gc_verbose) Print();
@@ -2986,7 +2995,7 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   // debug mode which iterates through the heap), but to play safer
   // we still do it.
   HeapObject filler =
-      CreateFillerObjectAt(old_start, bytes_to_trim, ClearRecordedSlots::kNo);
+      CreateFillerObjectAt(old_start, bytes_to_trim, ClearRecordedSlots::kYes);
 
   // Initialize header of the trimmed array. Since left trimming is only
   // performed on pages which are not concurrently swept creating a filler
@@ -2998,13 +3007,18 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   FixedArrayBase new_object =
       FixedArrayBase::cast(HeapObject::FromAddress(new_start));
 
+  // Remove recorded slots for the new map and length offset.
+  ClearRecordedSlot(new_object, new_object.RawField(0));
+  ClearRecordedSlot(new_object,
+                    new_object.RawField(FixedArrayBase::kLengthOffset));
+
   // Handle invalidated old-to-old slots.
   if (incremental_marking()->IsCompacting() &&
       MayContainRecordedSlots(new_object)) {
     // If the array was right-trimmed before, then it is registered in
     // the invalidated_slots.
     MemoryChunk::FromHeapObject(new_object)
-        ->MoveObjectWithInvalidatedSlots(filler, new_object);
+        ->MoveObjectWithInvalidatedSlots<OLD_TO_OLD>(filler, new_object);
     // We have to clear slots in the free space to avoid stale old-to-old slots.
     // Note we cannot use ClearFreedMemoryMode of CreateFillerObjectAt because
     // we need pointer granularity writes to avoid race with the concurrent
@@ -3083,12 +3097,6 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   Address old_end = object.address() + old_size;
   Address new_end = old_end - bytes_to_trim;
 
-  // Remove recorded old-to-new slots in right-trimmed area.
-  if (MayContainRecordedSlots(object)) {
-    int new_size = old_size - bytes_to_trim;
-    RemoveRecordedSlotsAfterObjectShrinking(object, new_size, old_size);
-  }
-
   // Register the array as an object with invalidated old-to-old slots. We
   // cannot use NotifyObjectLayoutChange as it would mark the array black,
   // which is not safe for left-trimming because left-trimming re-pushes
@@ -3098,8 +3106,8 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
     // Ensure that the object survives because the InvalidatedSlotsFilter will
     // compute its size from its map during pointers updating phase.
     incremental_marking()->WhiteToGreyAndPush(object);
-    MemoryChunk::FromHeapObject(object)->RegisterObjectWithInvalidatedSlots(
-        object, old_size);
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    chunk->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, old_size);
   }
 
   // Technically in new space this write might be omitted (except for
@@ -3391,8 +3399,8 @@ void Heap::NotifyObjectLayoutChange(HeapObject object, int size,
     incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(object);
     if (incremental_marking()->IsCompacting() &&
         MayContainRecordedSlots(object)) {
-      MemoryChunk::FromHeapObject(object)->RegisterObjectWithInvalidatedSlots(
-          object, size);
+      MemoryChunk::FromHeapObject(object)
+          ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, size);
     }
   }
 #ifdef VERIFY_HEAP
@@ -4143,18 +4151,6 @@ void Heap::VerifyCountersBeforeConcurrentSweeping() {
   }
 }
 #endif
-
-void Heap::RemoveRecordedSlotsAfterObjectShrinking(HeapObject object,
-                                                   int new_size, int old_size) {
-  DCHECK_LE(new_size, old_size);
-  if (new_size == old_size) return;
-  store_buffer()->MoveAllEntriesToRememberedSet();
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  Address free_start = object.address() + new_size;
-  Address free_end = object.address() + old_size;
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, free_start, free_end,
-                                         SlotSet::KEEP_EMPTY_BUCKETS);
-}
 
 void Heap::ZapFromSpace() {
   if (!new_space_->IsFromSpaceCommitted()) return;
@@ -5554,7 +5550,7 @@ void Heap::VerifyClearedSlot(HeapObject object, ObjectSlot slot) {
   CHECK(!RememberedSet<OLD_TO_NEW>::Contains(page, slot.address()));
   // Old to old slots are filtered with invalidated slots.
   CHECK_IMPLIES(RememberedSet<OLD_TO_OLD>::Contains(page, slot.address()),
-                page->RegisteredObjectWithInvalidatedSlots(object));
+                page->RegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(object));
 }
 #endif
 
