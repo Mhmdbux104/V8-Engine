@@ -2621,8 +2621,7 @@ void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
 
   {
     // Check megamorphic case.
-    GotoIfNot(TaggedEqual(feedback, LoadRoot(RootIndex::kmegamorphic_symbol)),
-              miss);
+    GotoIfNot(TaggedEqual(feedback, MegamorphicSymbolConstant()), miss);
 
     TryProbeStubCache(isolate()->load_stub_cache(), p->receiver(), p->name(),
                       if_handler, var_handler, miss);
@@ -2737,8 +2736,7 @@ void AccessorAssembler::LoadGlobalIC_TryHandlerCase(
   TNode<MaybeObject> feedback_element =
       LoadFeedbackVectorSlot(vector, slot, kTaggedSize, slot_mode);
   TNode<Object> handler = CAST(feedback_element);
-  GotoIf(TaggedEqual(handler, LoadRoot(RootIndex::kuninitialized_symbol)),
-         miss);
+  GotoIf(TaggedEqual(handler, UninitializedSymbolConstant()), miss);
 
   OnNonExistent on_nonexistent = typeof_mode == NOT_INSIDE_TYPEOF
                                      ? OnNonExistent::kThrowReferenceError
@@ -2800,9 +2798,8 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   {
     // Check megamorphic case.
     Comment("KeyedLoadIC_try_megamorphic");
-    Branch(
-        TaggedEqual(strong_feedback, LoadRoot(RootIndex::kmegamorphic_symbol)),
-        &generic, &try_uninitialized);
+    Branch(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()), &generic,
+           &try_uninitialized);
   }
 
   BIND(&generic);
@@ -2819,9 +2816,8 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   {
     // Check uninitialized case.
     Comment("KeyedLoadIC_try_uninitialized");
-    Branch(TaggedEqual(strong_feedback,
-                       LoadRoot(RootIndex::kuninitialized_symbol)),
-           &miss, &try_polymorphic_name);
+    Branch(TaggedEqual(strong_feedback, UninitializedSymbolConstant()), &miss,
+           &try_polymorphic_name);
   }
 
   BIND(&try_polymorphic_name);
@@ -3049,9 +3045,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   BIND(&try_megamorphic);
   {
     // Check megamorphic case.
-    GotoIfNot(
-        TaggedEqual(strong_feedback, LoadRoot(RootIndex::kmegamorphic_symbol)),
-        &miss);
+    GotoIfNot(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()), &miss);
 
     TryProbeStubCache(isolate()->store_stub_cache(), p->receiver(), p->name(),
                       &if_handler, &var_handler, &miss);
@@ -3083,9 +3077,7 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
     // interceptors because the property doesn't exist yet. Using
     // pre-monomorphic state gives it a chance to find more information the
     // second time.
-    GotoIf(TaggedEqual(maybe_weak_ref,
-                       LoadRoot(RootIndex::kpremonomorphic_symbol)),
-           &miss);
+    GotoIf(TaggedEqual(maybe_weak_ref, PremonomorphicSymbolConstant()), &miss);
 
     CSA_ASSERT(this, IsWeakOrCleared(maybe_weak_ref));
     TNode<PropertyCell> property_cell =
@@ -3101,8 +3093,7 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
       TNode<MaybeObject> handler = LoadFeedbackVectorSlot(
           pp->vector(), pp->slot(), kTaggedSize, SMI_PARAMETERS);
 
-      GotoIf(TaggedEqual(handler, LoadRoot(RootIndex::kuninitialized_symbol)),
-             &miss);
+      GotoIf(TaggedEqual(handler, UninitializedSymbolConstant()), &miss);
 
       DCHECK_NULL(pp->receiver());
       Node* native_context = LoadNativeContext(pp->context());
@@ -3243,8 +3234,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     {
       // Check megamorphic case.
       Comment("KeyedStoreIC_try_megamorphic");
-      Branch(TaggedEqual(strong_feedback,
-                         LoadRoot(RootIndex::kmegamorphic_symbol)),
+      Branch(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()),
              &no_feedback, &try_polymorphic_name);
     }
 
@@ -3336,12 +3326,9 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
       Comment("StoreInArrayLiteralIC_try_megamorphic");
       CSA_ASSERT(
           this,
-          Word32Or(TaggedEqual(strong_feedback,
-                               LoadRoot(RootIndex::kuninitialized_symbol)),
-                   TaggedEqual(strong_feedback,
-                               LoadRoot(RootIndex::kmegamorphic_symbol))));
-      GotoIfNot(TaggedEqual(strong_feedback,
-                            LoadRoot(RootIndex::kmegamorphic_symbol)),
+          Word32Or(TaggedEqual(strong_feedback, UninitializedSymbolConstant()),
+                   TaggedEqual(strong_feedback, MegamorphicSymbolConstant())));
+      GotoIfNot(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()),
                 &miss);
       TailCallRuntime(Runtime::kStoreInArrayLiteralIC_Slow, p->context(),
                       p->value(), p->receiver(), p->name());
@@ -3854,14 +3841,11 @@ void AccessorAssembler::GenerateCloneObjectIC() {
   BIND(&try_megamorphic);
   {
     Comment("CloneObjectIC_try_megamorphic");
-    CSA_ASSERT(this,
-               Word32Or(TaggedEqual(strong_feedback,
-                                    LoadRoot(RootIndex::kuninitialized_symbol)),
-                        TaggedEqual(strong_feedback,
-                                    LoadRoot(RootIndex::kmegamorphic_symbol))));
-    GotoIfNot(
-        TaggedEqual(strong_feedback, LoadRoot(RootIndex::kmegamorphic_symbol)),
-        &miss);
+    CSA_ASSERT(
+        this,
+        Word32Or(TaggedEqual(strong_feedback, UninitializedSymbolConstant()),
+                 TaggedEqual(strong_feedback, MegamorphicSymbolConstant())));
+    GotoIfNot(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()), &miss);
     Goto(&slow);
   }
 
