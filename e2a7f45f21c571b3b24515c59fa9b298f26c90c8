@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7284a05b_44ce7471",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-22T10:50:26Z",
+      "side": 1,
+      "message": "Nit: EXPECT_LT here and below (there is also EXPECT_LE for \u003c\u003d)",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "e2a7f45f21c571b3b24515c59fa9b298f26c90c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
