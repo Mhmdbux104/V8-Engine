@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bdb5d1d_d76f9e88",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 7416,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-22T12:58:30Z",
+      "side": 1,
+      "message": "If this returns false, then V8 may decide that the object referred to by such a handle is reclaimed.",
+      "range": {
+        "startLine": 7416,
+        "startChar": 5,
+        "endLine": 7416,
+        "endChar": 54
+      },
+      "revId": "0b488d4ef39d5d8a9c1095bfad17a2ca055afd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
