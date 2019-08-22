@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97411f9e_d1946b49",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-22T13:33:58Z",
+      "side": 1,
+      "message": "Given you updated the return type on CSA side you can use uint32_t here.",
+      "range": {
+        "startLine": 1355,
+        "startChar": 0,
+        "endLine": 1355,
+        "endChar": 7
+      },
+      "revId": "cbb37709faa258b6abda717c7bcc5598d7cd2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
