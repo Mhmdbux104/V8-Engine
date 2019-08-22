@@ -77,6 +77,7 @@ class ZoneForwardList;
   V(AbstractCode)                              \
   V(AccessCheckNeeded)                         \
   V(AllocationSite)                            \
+  V(AnyJSFunction)                             \
   V(ArrayList)                                 \
   V(BigInt)                                    \
   V(BigIntWrapper)                             \
@@ -187,6 +188,7 @@ class ZoneForwardList;
   V(OrderedHashSet)                            \
   V(OrderedNameDictionary)                     \
   V(PreparseData)                              \
+  V(PrimitiveHeapObject)                       \
   V(PromiseReactionJobTask)                    \
   V(PropertyArray)                             \
   V(PropertyCell)                              \

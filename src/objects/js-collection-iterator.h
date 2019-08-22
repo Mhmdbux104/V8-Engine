@@ -30,6 +30,10 @@ class JSCollectionIterator : public JSObject {
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
                                 TORQUE_GENERATED_JSCOLLECTION_ITERATOR_FIELDS)
 
+  // JSCollectionIterator is abstract, but also defines the size for all of its
+  // concrete subclasses.
+  static constexpr int kSize = kHeaderSize;
+
   OBJECT_CONSTRUCTORS(JSCollectionIterator, JSObject);
 };
 
