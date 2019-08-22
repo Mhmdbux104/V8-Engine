@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8a07629b_9d70c516",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-22T11:16:07Z",
+      "side": 1,
+      "message": "Can we add a \nTNode\u003cMap\u003e known_map \u003d CAST(initial_map)\nor similar to avoid the several casts in a row below this?",
+      "range": {
+        "startLine": 198,
+        "startChar": 29,
+        "endLine": 199,
+        "endChar": 2
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1059fc2_5ca87e4b",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-22T11:16:07Z",
+      "side": 1,
+      "message": "Do we need these if we have a SloppyTNode\u003cString\u003e?",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 34
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2eadf045_74b90007",
         "filename": "src/compiler/code-assembler.cc",
         "patchSetId": 1
@@ -18,6 +64,75 @@
         "startChar": 2,
         "endLine": 439,
         "endChar": 37
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31eb3e4c_64ab0fd0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2215,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-22T11:16:07Z",
+      "side": 1,
+      "message": "Similar as with keyed-store-generic.cc thing with p-\u003ename() in this method",
+      "range": {
+        "startLine": 2215,
+        "startChar": 19,
+        "endLine": 2215,
+        "endChar": 34
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f095b4fc_d8067688",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-22T11:16:07Z",
+      "side": 1,
+      "message": "Is p-\u003ename() being modified? If not we can create a TNode\u003cName\u003e name \u003d CAST(p-\u003ename()) to avoid several casts?\nMaybe outside of this BIND so that every part of the method can use it.\n\nSimilarly in GenericPropertyLoad in accessor-assembler.cc",
+      "range": {
+        "startLine": 780,
+        "startChar": 21,
+        "endLine": 780,
+        "endChar": 35
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb429ed3_815b6f1e",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-08-22T11:16:07Z",
+      "side": 1,
+      "message": "Can we use a Load\u003c\u003e here (and below) instead of UncheckedCasts?",
+      "range": {
+        "startLine": 433,
+        "startChar": 11,
+        "endLine": 434,
+        "endChar": 35
       },
       "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
