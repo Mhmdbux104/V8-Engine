@@ -827,8 +827,9 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
     macro_assembler->set_global_mode(mode);
   }
 
-  RegExpCompiler::CompilationResult result = compiler.Assemble(
-      isolate, macro_assembler.get(), node, data->capture_count, pattern);
+  RegExpCompiler::CompilationResult result =
+      compiler.Assemble(isolate, macro_assembler.get(), node,
+                        data->capture_count, pattern, data->compilation_target);
 
   if (FLAG_correctness_fuzzer_suppressions &&
       strncmp(result.error_message, "Stack overflow", 15) == 0) {

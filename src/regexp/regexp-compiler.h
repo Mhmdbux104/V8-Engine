@@ -521,7 +521,8 @@ class RegExpCompiler {
 
   CompilationResult Assemble(Isolate* isolate, RegExpMacroAssembler* assembler,
                              RegExpNode* start, int capture_count,
-                             Handle<String> pattern);
+                             Handle<String> pattern,
+                             RegExpCompilationTarget compilation_target);
 
   // If the regexp matching starts within a surrogate pair, step back to the
   // lead surrogate and start matching from there.
