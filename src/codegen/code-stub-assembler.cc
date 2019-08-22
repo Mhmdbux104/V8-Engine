@@ -10262,11 +10262,11 @@ TNode<IntPtrT> CodeStubAssembler::TryToIntptr(
   {
     Node* function =
         ExternalConstant(ExternalReference::string_as_array_index_function());
-    TNode<IntPtrT> result = UncheckedCast<IntPtrT>(
-        CallCFunction(function, MachineType::Pointer(),
+    TNode<Uint32T> result = UncheckedCast<Uint32T>(
+        CallCFunction(function, MachineType::Uint32(),
                       std::make_pair(MachineType::AnyTagged(), key)));
-    GotoIf(IntPtrEqual(IntPtrConstant(kMaxUInt32), result), miss);
-    var_intptr_key = result;
+    GotoIf(Word32Equal(Uint32Constant(kMaxUInt32), result), miss);
+    var_intptr_key = Signed(ChangeUint32ToWord(result));
     Goto(&done);
   }
 

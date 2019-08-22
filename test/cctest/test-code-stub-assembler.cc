@@ -574,6 +574,13 @@ TEST(TryToName) {
     Handle<Object> index = isolate->factory()->NewNumber(4294967294);
     ft.CheckTrue(key, expect_index, index);
   }
+  {
+    // TryToName(<internalized uncacheable number string > kMaxUint32>) =>
+    // bailout.
+    Handle<String> key =
+        isolate->factory()->NewStringFromAsciiChecked("4294967295");
+    ft.CheckTrue(key, expect_bailout);
+  }
 
   {
     // TryToName(<non-internalized number string>) => if_keyisindex: number.

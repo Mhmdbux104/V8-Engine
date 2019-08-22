@@ -1352,7 +1352,7 @@ uint32_t String::ComputeAndSetHash() {
   return result;
 }
 
-int String::AsArrayIndex_NoAllocation(Address key_addr) {
+Address String::AsArrayIndex_NoAllocation(Address key_addr) {
   DisallowHeapAllocation no_gc;
   String key(key_addr);
   uint32_t index;
