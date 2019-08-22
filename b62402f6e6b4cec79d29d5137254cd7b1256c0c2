@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b3e7a10_6cdc84d4",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-22T11:16:13Z",
+      "side": 1,
+      "message": "Correction: \"then we would _not_ be calling ResetPhantomHandle\"",
+      "parentUuid": "ee613c1a_c26c2b88",
+      "range": {
+        "startLine": 646,
+        "startChar": 7,
+        "endLine": 646,
+        "endChar": 25
+      },
+      "revId": "b62402f6e6b4cec79d29d5137254cd7b1256c0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e90cb21_272268b1",
         "filename": "src/handles/global-handles.cc",
         "patchSetId": 5
