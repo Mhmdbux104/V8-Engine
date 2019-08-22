@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c9a9f465_f0d3f2e1",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-22T08:59:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f371bf6_2d17df24",
+      "revId": "85d9509a712ce1a80dae5fcd28ca787b97177027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d9a4156_778dc538",
         "filename": "test/mjsunit/regress/regress-crbug-987205.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "85d9509a712ce1a80dae5fcd28ca787b97177027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa15cc0a_bce7a6f9",
+        "filename": "test/mjsunit/regress/regress-crbug-987205.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-22T08:59:06Z",
+      "side": 1,
+      "message": "An excellent idea.",
+      "parentUuid": "6d9a4156_778dc538",
+      "revId": "85d9509a712ce1a80dae5fcd28ca787b97177027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
