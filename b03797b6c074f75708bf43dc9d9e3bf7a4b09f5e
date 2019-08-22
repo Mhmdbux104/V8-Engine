@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97478492_f84529bf",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T12:03:37Z",
+      "side": 1,
+      "message": "Nice idea, done.",
+      "parentUuid": "8a07629b_9d70c516",
+      "range": {
+        "startLine": 198,
+        "startChar": 29,
+        "endLine": 199,
+        "endChar": 2
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1059fc2_5ca87e4b",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a65e1a_f41ceb54",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T12:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1059fc2_5ca87e4b",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 34
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,54 @@
     },
     {
       "key": {
+        "uuid": "cda6eef8_82f8f384",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T12:03:37Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "parentUuid": "2eadf045_74b90007",
+      "range": {
+        "startLine": 437,
+        "startChar": 2,
+        "endLine": 439,
+        "endChar": 37
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e0b4415_f48459da",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T12:03:37Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "0902c9f9_c5372c7a",
+      "range": {
+        "startLine": 1114,
+        "startChar": 2,
+        "endLine": 1117,
+        "endChar": 61
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31eb3e4c_64ab0fd0",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -91,6 +187,30 @@
       "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145ba0e8_f1a9ca20",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2215,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T12:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31eb3e4c_64ab0fd0",
+      "range": {
+        "startLine": 2215,
+        "startChar": 19,
+        "endLine": 2215,
+        "endChar": 34
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "0f6a8f00_f6dc5e0a",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T12:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f095b4fc_d8067688",
+      "range": {
+        "startLine": 780,
+        "startChar": 21,
+        "endLine": 780,
+        "endChar": 35
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb429ed3_815b6f1e",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 1
@@ -137,6 +281,30 @@
       "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0a5f5d_6334f2fc",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-22T12:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb429ed3_815b6f1e",
+      "range": {
+        "startLine": 433,
+        "startChar": 11,
+        "endLine": 434,
+        "endChar": 35
+      },
+      "revId": "b03797b6c074f75708bf43dc9d9e3bf7a4b09f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
