@@ -2399,6 +2399,7 @@ void InstructionSelector::VisitWord32AtomicPairCompareExchange(Node* node) {
   V(F32x4AddHoriz, kArmF32x4AddHoriz)           \
   V(F32x4Sub, kArmF32x4Sub)                     \
   V(F32x4Mul, kArmF32x4Mul)                     \
+  V(F32x4Div, kArmF32x4Div)                     \
   V(F32x4Min, kArmF32x4Min)                     \
   V(F32x4Max, kArmF32x4Max)                     \
   V(F32x4Eq, kArmF32x4Eq)                       \

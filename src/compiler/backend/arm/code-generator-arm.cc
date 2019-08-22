@@ -1839,6 +1839,46 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
               i.InputSimd128Register(1));
       break;
     }
+    case kArmF32x4Div: {
+      QwNeonRegister dst = i.OutputSimd128Register();
+      QwNeonRegister src1 = i.InputSimd128Register(0);
+      QwNeonRegister src2 = i.InputSimd128Register(1);
+      UseScratchRegisterScope temps(tasm());
+      SwVfpRegister tmp1 = temps.AcquireS();
+      SwVfpRegister tmp2 = temps.AcquireS();
+
+      // If the registers are Q0-Q7, we can directly access the mapped registers
+      // S0-S31, so we can do lane-wise 32-bit division without movs.
+      uint64_t mask = 0xffffffff;
+      // Check if the registers Q0-Q7.
+      bool access_src1 = src1.ToVfpRegList() & mask;
+      bool access_src2 = src2.ToVfpRegList() & mask;
+      bool access_dst = dst.ToVfpRegList() & mask;
+#define SINGLE_LANE_DIVIDE(lane)                                             \
+  if (!access_src1) {                                                        \
+    __ ExtractLane(tmp1, src1, lane);                                        \
+  }                                                                          \
+  SwVfpRegister reg_src1_##lane =                                            \
+      access_src1 ? SwVfpRegister::from_code(src1.code() * 4 + lane) : tmp1; \
+  if (!access_src2) {                                                        \
+    __ ExtractLane(tmp2, src2, lane);                                        \
+  }                                                                          \
+  SwVfpRegister reg_src2_##lane =                                            \
+      access_src2 ? SwVfpRegister::from_code(src2.code() * 4 + lane) : tmp2; \
+  if (!access_dst) {                                                         \
+    __ vdiv(tmp2, reg_src1_##lane, reg_src2_##lane);                         \
+    __ ReplaceLane(dst, dst, tmp2, lane);                                    \
+  } else {                                                                   \
+    SwVfpRegister c = SwVfpRegister::from_code(dst.code() * 4 + lane);       \
+    __ vdiv(c, reg_src1_##lane, reg_src2_##lane);                            \
+  }
+      SINGLE_LANE_DIVIDE(0);
+      SINGLE_LANE_DIVIDE(1);
+      SINGLE_LANE_DIVIDE(2);
+      SINGLE_LANE_DIVIDE(3);
+#undef SINGLE_LANE_DIVIDE
+      break;
+    }
     case kArmF32x4Min: {
       __ vmin(i.OutputSimd128Register(), i.InputSimd128Register(0),
               i.InputSimd128Register(1));
