@@ -16,6 +16,24 @@
       "revId": "4d0cb4d8b022a1d05725400b63721357da15712c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db200ed_9063f171",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-22T13:16:41Z",
+      "side": 1,
+      "message": "Sorry, lost modified comment that was supposed to go into the previous patch set while stashing something.",
+      "parentUuid": "e83eee6e_6a369324",
+      "revId": "4d0cb4d8b022a1d05725400b63721357da15712c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
