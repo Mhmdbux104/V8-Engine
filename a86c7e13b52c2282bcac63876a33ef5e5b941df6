@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4037d0bf_5fc71f46",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-08-22T22:47:02Z",
+      "side": 1,
+      "message": "Maybe it would be better to use DefineAsFixed in the instruction selector to simplify code generation by guaranteeing we\u0027re in the lower 8 Q-registers?",
+      "range": {
+        "startLine": 1881,
+        "startChar": 0,
+        "endLine": 1881,
+        "endChar": 5
+      },
+      "revId": "a86c7e13b52c2282bcac63876a33ef5e5b941df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
