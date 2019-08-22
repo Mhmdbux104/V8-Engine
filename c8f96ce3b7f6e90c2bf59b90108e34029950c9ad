@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95d7854e_55e74778",
+        "filename": "src/codegen/pending-optimization-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-22T12:48:09Z",
+      "side": 1,
+      "message": "I think here we can just set the status to FunctionStatus::kMarkForOptimize directly (it will be marked immediately so doesn\u0027t need to be heuristically marked for optimization)",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "c8f96ce3b7f6e90c2bf59b90108e34029950c9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
