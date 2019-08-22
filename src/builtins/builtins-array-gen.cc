@@ -326,9 +326,8 @@ TF_BUILTIN(ArrayPrototypePop, CodeStubAssembler) {
 
     // 3) Check that the elements backing store isn't copy-on-write.
     TNode<FixedArrayBase> elements = LoadElements(array_receiver);
-    GotoIf(
-        TaggedEqual(LoadMap(elements), LoadRoot(RootIndex::kFixedCOWArrayMap)),
-        &runtime);
+    GotoIf(TaggedEqual(LoadMap(elements), FixedCOWArrayMapConstant()),
+           &runtime);
 
     TNode<IntPtrT> new_length = IntPtrSub(length, IntPtrConstant(1));
 

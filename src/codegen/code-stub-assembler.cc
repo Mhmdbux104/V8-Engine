@@ -1046,9 +1046,9 @@ void CodeStubAssembler::BranchIfPrototypesHaveNoElements(
   CSA_SLOW_ASSERT(this, IsMap(receiver_map));
   VARIABLE(var_map, MachineRepresentation::kTagged, receiver_map);
   Label loop_body(this, &var_map);
-  TNode<Object> empty_fixed_array = LoadRoot(RootIndex::kEmptyFixedArray);
+  TNode<Object> empty_fixed_array = EmptyFixedArrayConstant();
   TNode<Object> empty_slow_element_dictionary =
-      LoadRoot(RootIndex::kEmptySlowElementDictionary);
+      EmptySlowElementDictionaryConstant();
   Goto(&loop_body);
 
   BIND(&loop_body);
@@ -1223,7 +1223,7 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
 
       // Store a filler and increase the address by 4.
       StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
-                          LoadRoot(RootIndex::kOnePointerFillerMap));
+                          OnePointerFillerMapConstant());
       address = IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(4));
       Goto(&next);
 
@@ -1713,7 +1713,7 @@ TNode<PrototypeInfo> CodeStubAssembler::LoadMapPrototypeInfo(
 
   BIND(&if_strong_heap_object);
   GotoIfNot(TaggedEqual(LoadMap(CAST(prototype_info.value())),
-                        LoadRoot(RootIndex::kPrototypeInfoMap)),
+                        PrototypeInfoMapConstant()),
             if_no_proto_info);
   return CAST(prototype_info.value());
 }
@@ -2668,7 +2668,7 @@ TNode<Context> CodeStubAssembler::LoadNativeContext(
 
 TNode<Context> CodeStubAssembler::LoadModuleContext(
     SloppyTNode<Context> context) {
-  TNode<Object> module_map = LoadRoot(RootIndex::kModuleContextMap);
+  TNode<Object> module_map = ModuleContextMapConstant();
   Variable cur_context(this, MachineRepresentation::kTaggedPointer);
   cur_context.Bind(context);
 
@@ -2989,8 +2989,7 @@ void CodeStubAssembler::EnsureArrayLengthWritable(TNode<Map> map,
 #ifdef DEBUG
   TNode<Name> maybe_length =
       LoadKeyByDescriptorEntry(descriptors, length_index);
-  CSA_ASSERT(this,
-             TaggedEqual(maybe_length, LoadRoot(RootIndex::klength_string)));
+  CSA_ASSERT(this, TaggedEqual(maybe_length, LengthStringConstant()));
 #endif
 
   TNode<Uint32T> details =
@@ -3303,7 +3302,7 @@ TNode<ByteArray> CodeStubAssembler::AllocateByteArray(TNode<UintPtrT> length,
 
   BIND(&if_lengthiszero);
   {
-    var_result.Bind(LoadRoot(RootIndex::kEmptyByteArray));
+    var_result.Bind(EmptyByteArrayConstant());
     Goto(&if_join);
   }
 
@@ -3315,7 +3314,7 @@ TNode<String> CodeStubAssembler::AllocateSeqOneByteString(
     uint32_t length, AllocationFlags flags) {
   Comment("AllocateSeqOneByteString");
   if (length == 0) {
-    return CAST(LoadRoot(RootIndex::kempty_string));
+    return EmptyStringConstant();
   }
   Node* result = Allocate(SeqOneByteString::SizeFor(length), flags);
   DCHECK(RootsTable::IsImmortalImmovable(RootIndex::kOneByteStringMap));
@@ -3380,7 +3379,7 @@ TNode<String> CodeStubAssembler::AllocateSeqOneByteString(
 
   BIND(&if_lengthiszero);
   {
-    var_result.Bind(LoadRoot(RootIndex::kempty_string));
+    var_result.Bind(EmptyStringConstant());
     Goto(&if_join);
   }
 
@@ -3392,7 +3391,7 @@ TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
     uint32_t length, AllocationFlags flags) {
   Comment("AllocateSeqTwoByteString");
   if (length == 0) {
-    return CAST(LoadRoot(RootIndex::kempty_string));
+    return EmptyStringConstant();
   }
   Node* result = Allocate(SeqTwoByteString::SizeFor(length), flags);
   DCHECK(RootsTable::IsImmortalImmovable(RootIndex::kStringMap));
@@ -3451,7 +3450,7 @@ TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
 
   BIND(&if_lengthiszero);
   {
-    var_result.Bind(LoadRoot(RootIndex::kempty_string));
+    var_result.Bind(EmptyStringConstant());
     Goto(&if_join);
   }
 
@@ -3508,8 +3507,8 @@ TNode<String> CodeStubAssembler::AllocateConsString(TNode<Uint32T> length,
       Word32And(left_instance_type, right_instance_type);
   TNode<Map> result_map = CAST(Select<Object>(
       IsSetWord32(combined_instance_type, kStringEncodingMask),
-      [=] { return LoadRoot(RootIndex::kConsOneByteStringMap); },
-      [=] { return LoadRoot(RootIndex::kConsStringMap); }));
+      [=] { return ConsOneByteStringMapConstant(); },
+      [=] { return ConsStringMapConstant(); }));
   Node* result = AllocateInNewSpace(ConsString::kSize);
   StoreMapNoWriteBarrier(result, result_map);
   StoreObjectFieldNoWriteBarrier(result, ConsString::kLengthOffset, length,
@@ -4365,12 +4364,11 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
   // source_map as the target map.
   if (IsDoubleElementsKind(from_kind)) {
     CSA_ASSERT(this, IsFixedDoubleArrayMap(source_map));
-    var_target_map = CAST(LoadRoot(RootIndex::kFixedArrayMap));
+    var_target_map = FixedArrayMapConstant();
     Goto(&new_space_check);
   } else {
     CSA_ASSERT(this, Word32BinaryNot(IsFixedDoubleArrayMap(source_map)));
-    Branch(TaggedEqual(var_target_map.value(),
-                       LoadRoot(RootIndex::kFixedCOWArrayMap)),
+    Branch(TaggedEqual(var_target_map.value(), FixedCOWArrayMapConstant()),
            &is_cow, &new_space_check);
 
     BIND(&is_cow);
@@ -4387,7 +4385,7 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
                  Goto(&done);
                });
       } else {
-        var_target_map = CAST(LoadRoot(RootIndex::kFixedArrayMap));
+        var_target_map = FixedArrayMapConstant();
         Goto(&new_space_check);
       }
     }
@@ -5216,9 +5214,8 @@ TNode<FixedArray> CodeStubAssembler::HeapObjectToFixedArray(
     TNode<HeapObject> base, Label* cast_fail) {
   Label fixed_array(this);
   TNode<Map> map = LoadMap(base);
-  GotoIf(TaggedEqual(map, LoadRoot(RootIndex::kFixedArrayMap)), &fixed_array);
-  GotoIf(TaggedNotEqual(map, LoadRoot(RootIndex::kFixedCOWArrayMap)),
-         cast_fail);
+  GotoIf(TaggedEqual(map, FixedArrayMapConstant()), &fixed_array);
+  GotoIf(TaggedNotEqual(map, FixedCOWArrayMapConstant()), cast_fail);
   Goto(&fixed_array);
   BIND(&fixed_array);
   return UncheckedCast<FixedArray>(base);
@@ -6149,7 +6146,7 @@ TNode<BoolT> CodeStubAssembler::IsUndetectableMap(SloppyTNode<Map> map) {
 
 TNode<BoolT> CodeStubAssembler::IsNoElementsProtectorCellInvalid() {
   TNode<Smi> invalid = SmiConstant(Isolate::kProtectorInvalid);
-  TNode<Object> cell = LoadRoot(RootIndex::kNoElementsProtector);
+  TNode<Object> cell = NoElementsProtectorConstant();
   TNode<Object> cell_value =
       LoadObjectField(CAST(cell), PropertyCell::kValueOffset);
   return TaggedEqual(cell_value, invalid);
@@ -6157,7 +6154,7 @@ TNode<BoolT> CodeStubAssembler::IsNoElementsProtectorCellInvalid() {
 
 TNode<BoolT> CodeStubAssembler::IsArrayIteratorProtectorCellInvalid() {
   TNode<Smi> invalid = SmiConstant(Isolate::kProtectorInvalid);
-  TNode<Object> cell = LoadRoot(RootIndex::kArrayIteratorProtector);
+  TNode<Object> cell = ArrayIteratorProtectorConstant();
   TNode<Object> cell_value =
       LoadObjectField(CAST(cell), PropertyCell::kValueOffset);
   return TaggedEqual(cell_value, invalid);
@@ -6165,14 +6162,14 @@ TNode<BoolT> CodeStubAssembler::IsArrayIteratorProtectorCellInvalid() {
 
 TNode<BoolT> CodeStubAssembler::IsPromiseResolveProtectorCellInvalid() {
   TNode<Smi> invalid = SmiConstant(Isolate::kProtectorInvalid);
-  TNode<Object> cell = LoadRoot(RootIndex::kPromiseResolveProtector);
+  TNode<Object> cell = PromiseResolveProtectorConstant();
   TNode<Object> cell_value = LoadObjectField(CAST(cell), Cell::kValueOffset);
   return TaggedEqual(cell_value, invalid);
 }
 
 TNode<BoolT> CodeStubAssembler::IsPromiseThenProtectorCellInvalid() {
   TNode<Smi> invalid = SmiConstant(Isolate::kProtectorInvalid);
-  TNode<Object> cell = LoadRoot(RootIndex::kPromiseThenProtector);
+  TNode<Object> cell = PromiseThenProtectorConstant();
   TNode<Object> cell_value =
       LoadObjectField(CAST(cell), PropertyCell::kValueOffset);
   return TaggedEqual(cell_value, invalid);
@@ -6180,7 +6177,7 @@ TNode<BoolT> CodeStubAssembler::IsPromiseThenProtectorCellInvalid() {
 
 TNode<BoolT> CodeStubAssembler::IsArraySpeciesProtectorCellInvalid() {
   TNode<Smi> invalid = SmiConstant(Isolate::kProtectorInvalid);
-  TNode<Object> cell = LoadRoot(RootIndex::kArraySpeciesProtector);
+  TNode<Object> cell = ArraySpeciesProtectorConstant();
   TNode<Object> cell_value =
       LoadObjectField(CAST(cell), PropertyCell::kValueOffset);
   return TaggedEqual(cell_value, invalid);
@@ -6188,7 +6185,7 @@ TNode<BoolT> CodeStubAssembler::IsArraySpeciesProtectorCellInvalid() {
 
 TNode<BoolT> CodeStubAssembler::IsTypedArraySpeciesProtectorCellInvalid() {
   TNode<Smi> invalid = SmiConstant(Isolate::kProtectorInvalid);
-  TNode<Object> cell = LoadRoot(RootIndex::kTypedArraySpeciesProtector);
+  TNode<Object> cell = TypedArraySpeciesProtectorConstant();
   TNode<Object> cell_value =
       LoadObjectField(CAST(cell), PropertyCell::kValueOffset);
   return TaggedEqual(cell_value, invalid);
@@ -6206,7 +6203,7 @@ TNode<BoolT> CodeStubAssembler::IsRegExpSpeciesProtectorCellInvalid(
 
 TNode<BoolT> CodeStubAssembler::IsPromiseSpeciesProtectorCellInvalid() {
   TNode<Smi> invalid = SmiConstant(Isolate::kProtectorInvalid);
-  TNode<Object> cell = LoadRoot(RootIndex::kPromiseSpeciesProtector);
+  TNode<Object> cell = PromiseSpeciesProtectorConstant();
   TNode<Object> cell_value =
       LoadObjectField(CAST(cell), PropertyCell::kValueOffset);
   return TaggedEqual(cell_value, invalid);
@@ -6278,7 +6275,7 @@ TNode<BoolT> CodeStubAssembler::IsCallable(SloppyTNode<HeapObject> object) {
 }
 
 TNode<BoolT> CodeStubAssembler::IsCell(SloppyTNode<HeapObject> object) {
-  return TaggedEqual(LoadMap(object), LoadRoot(RootIndex::kCellMap));
+  return TaggedEqual(LoadMap(object), CellMapConstant());
 }
 
 TNode<BoolT> CodeStubAssembler::IsCode(SloppyTNode<HeapObject> object) {
@@ -6689,7 +6686,7 @@ TNode<BoolT> CodeStubAssembler::IsPrivateName(SloppyTNode<Symbol> symbol) {
 
 TNode<BoolT> CodeStubAssembler::IsNativeContext(
     SloppyTNode<HeapObject> object) {
-  return TaggedEqual(LoadMap(object), LoadRoot(RootIndex::kNativeContextMap));
+  return TaggedEqual(LoadMap(object), NativeContextMapConstant());
 }
 
 TNode<BoolT> CodeStubAssembler::IsFixedDoubleArray(
@@ -6975,8 +6972,7 @@ TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
   BIND(&if_codeisonebyte);
   {
     // Load the isolate wide single character string cache.
-    TNode<FixedArray> cache =
-        CAST(LoadRoot(RootIndex::kSingleCharacterStringCache));
+    TNode<FixedArray> cache = SingleCharacterStringCacheConstant();
     TNode<IntPtrT> code_index = Signed(ChangeUint32ToWord(code));
 
     // Check if we have an entry for the {code} in the single character string
@@ -7603,8 +7599,7 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
       done(this, &result);
 
   // Load the number string cache.
-  TNode<FixedArray> number_string_cache =
-      CAST(LoadRoot(RootIndex::kNumberStringCache));
+  TNode<FixedArray> number_string_cache = NumberStringCacheConstant();
 
   // Make the hash mask from the length of the number string cache. It
   // contains two elements (number and string) for each cache entry.
@@ -10289,23 +10284,19 @@ void CodeStubAssembler::CheckForAssociatedProtector(SloppyTNode<Name> name,
                                                     Label* if_protector) {
   // This list must be kept in sync with LookupIterator::UpdateProtector!
   // TODO(jkummerow): Would it be faster to have a bit in Symbol::flags()?
-  GotoIf(TaggedEqual(name, LoadRoot(RootIndex::kconstructor_string)),
-         if_protector);
-  GotoIf(TaggedEqual(name, LoadRoot(RootIndex::kiterator_symbol)),
-         if_protector);
-  GotoIf(TaggedEqual(name, LoadRoot(RootIndex::knext_string)), if_protector);
-  GotoIf(TaggedEqual(name, LoadRoot(RootIndex::kspecies_symbol)), if_protector);
-  GotoIf(TaggedEqual(name, LoadRoot(RootIndex::kis_concat_spreadable_symbol)),
-         if_protector);
-  GotoIf(TaggedEqual(name, LoadRoot(RootIndex::kresolve_string)), if_protector);
-  GotoIf(TaggedEqual(name, LoadRoot(RootIndex::kthen_string)), if_protector);
+  GotoIf(TaggedEqual(name, ConstructorStringConstant()), if_protector);
+  GotoIf(TaggedEqual(name, IteratorSymbolConstant()), if_protector);
+  GotoIf(TaggedEqual(name, NextStringConstant()), if_protector);
+  GotoIf(TaggedEqual(name, SpeciesSymbolConstant()), if_protector);
+  GotoIf(TaggedEqual(name, IsConcatSpreadableSymbolConstant()), if_protector);
+  GotoIf(TaggedEqual(name, ResolveStringConstant()), if_protector);
+  GotoIf(TaggedEqual(name, ThenStringConstant()), if_protector);
   // Fall through if no case matched.
 }
 
 TNode<Map> CodeStubAssembler::LoadReceiverMap(SloppyTNode<Object> receiver) {
   return Select<Map>(
-      TaggedIsSmi(receiver),
-      [=] { return CAST(LoadRoot(RootIndex::kHeapNumberMap)); },
+      TaggedIsSmi(receiver), [=] { return HeapNumberMapConstant(); },
       [=] { return LoadMap(UncheckedCast<HeapObject>(receiver)); });
 }
 
@@ -11083,7 +11074,7 @@ void CodeStubAssembler::TrapAllocationMemento(Node* object,
   BIND(&map_check);
   {
     TNode<Object> memento_map = LoadObjectField(object, kMementoMapOffset);
-    Branch(TaggedEqual(memento_map, LoadRoot(RootIndex::kAllocationMementoMap)),
+    Branch(TaggedEqual(memento_map, AllocationMementoMapConstant()),
            memento_found, &no_memento_found);
   }
   BIND(&no_memento_found);
@@ -14124,9 +14115,10 @@ void PrototypeCheckAssembler::CheckAndBranch(TNode<HeapObject> prototype,
       // Assert that the name is correct. This essentially checks that
       // the descriptor index corresponds to the insertion order in
       // the bootstrapper.
-      CSA_ASSERT(this,
-                 TaggedEqual(LoadKeyByDescriptorEntry(descriptors, descriptor),
-                             LoadRoot(properties_[i].name_root_index)));
+      CSA_ASSERT(
+          this,
+          TaggedEqual(LoadKeyByDescriptorEntry(descriptors, descriptor),
+                      CodeAssembler::LoadRoot(properties_[i].name_root_index)));
 
       TNode<Uint32T> details =
           DescriptorArrayGetDetails(descriptors, Uint32Constant(descriptor));
@@ -14179,7 +14171,7 @@ void PrototypeCheckAssembler::CheckAndBranch(TNode<HeapObject> prototype,
       // the descriptor index corresponds to the insertion order in
       // the bootstrapper.
       GotoIfNot(TaggedEqual(LoadKeyByDescriptorEntry(descriptors, descriptor),
-                            LoadRoot(p.name_root_index)),
+                            CodeAssembler::LoadRoot(p.name_root_index)),
                 if_modified);
 
       // Finally, check whether the actual value equals the expected value.
