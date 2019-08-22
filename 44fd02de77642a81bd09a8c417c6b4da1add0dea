@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a869632_bc9c761f",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-22T16:42:41Z",
+      "side": 1,
+      "message": "if I drop the \u0027\u003d\u003d1\u0027, it would throw `Torque Error: cannot use expression of type int32 as a value of type bool`",
+      "parentUuid": "e7ac77dc_1250dde9",
+      "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f737ebf_811bb928",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-22T05:35:35Z",
       "side": 1,
       "message": "counter should be a constexpr integer.",
+      "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43cbc210_8cb3326d",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-22T16:42:41Z",
+      "side": 1,
+      "message": "Do we gain anything here? it will be used as SmiConstant to IncremenetUseCounter anyway.",
+      "parentUuid": "9f737ebf_811bb928",
       "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
