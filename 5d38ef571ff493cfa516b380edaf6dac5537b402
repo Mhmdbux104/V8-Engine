@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "81a80ca1_1060dfa4",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-08-22T08:05:31Z",
+      "side": 1,
+      "message": "After offline discussion: The whole class refers to unoptimized sizes, hence no additional naming required.",
+      "parentUuid": "c5b5f578_fa6db8ae",
+      "range": {
+        "startLine": 1283,
+        "startChar": 9,
+        "endLine": 1283,
+        "endChar": 47
+      },
+      "revId": "5d38ef571ff493cfa516b380edaf6dac5537b402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f5b268d_8fd307cb",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 6
