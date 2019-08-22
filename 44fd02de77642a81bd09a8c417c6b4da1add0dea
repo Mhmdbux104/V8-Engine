@@ -69,6 +69,24 @@
       "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c222af04_61c3623d",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-22T16:59:35Z",
+      "side": 1,
+      "message": "Anyway, I use constexpr int31 here.",
+      "parentUuid": "43cbc210_8cb3326d",
+      "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
