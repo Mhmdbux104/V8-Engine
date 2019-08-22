@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f277d9e_e412e4bb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-22T12:43:05Z",
+      "side": 1,
+      "message": "TODO for the next CL: this has to be kYes if MayContainRecordedSlots() returns true",
+      "range": {
+        "startLine": 3110,
+        "startChar": 73,
+        "endLine": 3110,
+        "endChar": 76
+      },
+      "revId": "95ca1fee485cbcb9b3faf0bfd5c70761763b3144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
