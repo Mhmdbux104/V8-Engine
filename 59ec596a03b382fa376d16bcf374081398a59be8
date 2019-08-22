@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "75df2bca_2d8d9382",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Thanks for your advice. I\u0027ve added v8::Isolate::SetLoadSourceMapCallback() to the API. And the registration of the callback is now guarded with a new flag, \"--perf_prof_annotate_wasm\".",
+      "parentUuid": "de46881e_322f9281",
+      "range": {
+        "startLine": 1948,
+        "startChar": 2,
+        "endLine": 1948,
+        "endChar": 52
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa0cd198_572c5914",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2019-08-21T14:25:51Z",
       "side": 1,
       "message": "It seems the native module is supposed to take ownership of this object after it is passed into this setter. To express this, the setter should at least take an std::shared_ptr\u003cWasmModuleSourceMap\u003e, but ideally even an std::unique_ptr\u003cWasmModuleSourceMap\u003e to make it clear in the interface that an ownership transfer happens.",
+      "range": {
+        "startLine": 409,
+        "startChar": 24,
+        "endLine": 409,
+        "endChar": 55
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f96556_81e13afc",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Thanks for your suggestion. It is more reasonable to express transfer of ownership by passing the setter a std::unique_ptr. Revised in the latest patch.",
+      "parentUuid": "fa0cd198_572c5914",
       "range": {
         "startLine": 409,
         "startChar": 24,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "a127460a_93ae613d",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Currently,NativeModule is the only owner of it, I agree to use std::unique_ptr instead. Thanks!",
+      "parentUuid": "7f5abc94_8a6f02ce",
+      "range": {
+        "startLine": 577,
+        "startChar": 7,
+        "endLine": 577,
+        "endChar": 17
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3d48a02_06189cd2",
         "filename": "src/wasm/wasm-module-sourcemap.cc",
         "patchSetId": 5
@@ -106,6 +178,30 @@
       "writtenOn": "2019-08-21T14:25:51Z",
       "side": 1,
       "message": "nit: Empty newline between these two for readability.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 20
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e3e5fa_8301af03",
+        "filename": "src/wasm/wasm-module-sourcemap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Thanks, revised accordingly.",
+      "parentUuid": "f3d48a02_06189cd2",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "8975ba64_9ad84f9b",
+        "filename": "src/wasm/wasm-module-sourcemap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Thanks, revised accordingly.",
+      "parentUuid": "e7758660_eba2643f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a9cd1cd_109b6091",
         "filename": "src/wasm/wasm-module-sourcemap.h",
         "patchSetId": 5
@@ -152,6 +272,30 @@
       "writtenOn": "2019-08-21T14:25:51Z",
       "side": 1,
       "message": "nit: Should probably only include \"include/v8.h\" and \"src/base/macros.h\" and not much more.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b39f1a09_f4e4d200",
+        "filename": "src/wasm/wasm-module-sourcemap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Thanks, revised in patch set 7.",
+      "parentUuid": "1a9cd1cd_109b6091",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -187,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "71a4508e_a4f42f8c",
+        "filename": "src/wasm/wasm-module-sourcemap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Thanks for rephrasing this comment, it looks much better now. Revised in patch set 7.",
+      "parentUuid": "98a9ff10_5ac5f28e",
+      "range": {
+        "startLine": 16,
+        "startChar": 66,
+        "endLine": 16,
+        "endChar": 76
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccd0629d_a7b47a7b",
         "filename": "src/wasm/wasm-module-sourcemap.h",
         "patchSetId": 5
@@ -198,6 +366,30 @@
       "writtenOn": "2019-08-21T14:25:51Z",
       "side": 1,
       "message": "nit: Since this constructor is fully implemented using the external API, and the second parameter is also using the external API, I\u0027d vote to switch to {v8::Isolate} here instead for consistency.",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "59ec596a03b382fa376d16bcf374081398a59be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0040cc8a_c7b1ec51",
+        "filename": "src/wasm/wasm-module-sourcemap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-08-22T12:25:20Z",
+      "side": 1,
+      "message": "Thanks, the latest version employs the external API instead.",
+      "parentUuid": "ccd0629d_a7b47a7b",
       "range": {
         "startLine": 31,
         "startChar": 22,
