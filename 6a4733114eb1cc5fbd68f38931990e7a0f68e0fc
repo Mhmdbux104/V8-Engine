@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6edca68_5fe73407",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-22T15:16:49Z",
+      "side": 1,
+      "message": "Could you just check code-\u003eIsCode() here instead? Then you don\u0027t have to thread through the target. Also I think that would be better in general - right now this debug code is coupled to the tier-up logic because it makes an assumption about regexp_interpret_all and the state of the produced Code object. We don\u0027t need to reinforce that relationship here as we have debug checks specifically for that in other places/ will have tests for that too.",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 61
+      },
+      "revId": "6a4733114eb1cc5fbd68f38931990e7a0f68e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e040e25c_096705d0",
+        "filename": "test/mjsunit/regress/regress-996234.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-22T15:16:49Z",
+      "side": 1,
+      "message": "Do you need this turned on for the test? If not then please remove",
+      "range": {
+        "startLine": 5,
+        "startChar": 40,
+        "endLine": 5,
+        "endChar": 64
+      },
+      "revId": "6a4733114eb1cc5fbd68f38931990e7a0f68e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795e7845_c170a341",
+        "filename": "test/mjsunit/regress/regress-996234.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-22T15:16:49Z",
+      "side": 1,
+      "message": "I think we have a guideline for only 2 spaces in JS files - can you just use 2? Not sure why the formatter doesn\u0027t get this",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "6a4733114eb1cc5fbd68f38931990e7a0f68e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
