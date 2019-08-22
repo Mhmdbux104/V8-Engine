@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5851b91d_cb806237",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-22T14:10:55Z",
+      "side": 1,
+      "message": "Where is this used?",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 0
+      },
+      "revId": "e19a16732cc63eea1bf8f2d528b74452b703674e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50648c1e_d5656885",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-22T14:10:55Z",
+      "side": 1,
+      "message": "Why are these not typed? Could they be SloppyTNode?",
+      "range": {
+        "startLine": 982,
+        "startChar": 19,
+        "endLine": 982,
+        "endChar": 43
+      },
+      "revId": "e19a16732cc63eea1bf8f2d528b74452b703674e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
