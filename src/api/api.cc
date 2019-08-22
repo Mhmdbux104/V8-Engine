@@ -8682,8 +8682,10 @@ MicrotasksScope::MicrotasksScope(Isolate* isolate,
 MicrotasksScope::~MicrotasksScope() {
   if (run_) {
     microtask_queue_->DecrementMicrotasksScopeDepth();
-    if (MicrotasksPolicy::kScoped == microtask_queue_->microtasks_policy()) {
-      microtask_queue_->PerformCheckpoint(reinterpret_cast<Isolate*>(isolate_));
+    Isolate* isolate = reinterpret_cast<Isolate*>(isolate_);
+    if (MicrotasksPolicy::kScoped == microtask_queue_->microtasks_policy() &&
+        !isolate->IsExecutionTerminating()) {
+      microtask_queue_->PerformCheckpoint(isolate);
     }
   }
 #ifdef DEBUG
