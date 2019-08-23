@@ -292,7 +292,13 @@ class TypeBase {
 
   enum Kind { kHeapConstant, kOtherNumberConstant, kTuple, kUnion, kRange };
 
-  Kind kind() const { return kind_; }
+  Kind kind() const {
+    unsigned int kind_byte(kind_);
+    if (kind_byte == 0xfdfdfdfd) {
+      printf("Reading freed memory\n");
+    }
+    return kind_;
+  }
   explicit TypeBase(Kind kind) : kind_(kind) {}
 
   static bool IsKind(Type type, Kind kind);
