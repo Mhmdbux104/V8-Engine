@@ -36,6 +36,9 @@ class ProcessedFeedback : public ZoneObject {
   Kind kind() const { return kind_; }
 
   bool IsInsufficient() const { return kind() == kInsufficient; }
+  FeedbackSlotKind feedback_slot_kind(FeedbackSlot slot) const {
+    return feedback_slot_kind_;
+  }
 
   BinaryOperationFeedback const& AsBinaryOperation() const;
   CallFeedback const& AsCall() const;
@@ -47,10 +50,17 @@ class ProcessedFeedback : public ZoneObject {
   NamedAccessFeedback const& AsNamedAccess() const;
 
  protected:
-  explicit ProcessedFeedback(Kind kind) : kind_(kind) {}
+  explicit ProcessedFeedback(Kind kind)
+      : kind_(kind), feedback_slot_kind_(FeedbackSlotKind::kInvalid) {
+    CHECK_EQ(kind, kInsufficient);
+  }
+  ProcessedFeedback(Kind kind, FeedbackSlotKind feedback_slot_kind);
 
  private:
   Kind const kind_;
+
+ protected:
+  FeedbackSlotKind feedback_slot_kind_;
 };
 
 class InsufficientFeedback final : public ProcessedFeedback {
@@ -60,10 +70,12 @@ class InsufficientFeedback final : public ProcessedFeedback {
 
 class GlobalAccessFeedback : public ProcessedFeedback {
  public:
-  explicit GlobalAccessFeedback(PropertyCellRef cell);
+  explicit GlobalAccessFeedback(PropertyCellRef cell,
+                                FeedbackSlotKind feedback_slot_kind);
   GlobalAccessFeedback(ContextRef script_context, int slot_index,
-                       bool immutable);
-  GlobalAccessFeedback();  // Megamorphic
+                       bool immutable, FeedbackSlotKind feedback_slot_kind);
+  explicit GlobalAccessFeedback(
+      FeedbackSlotKind feedback_slot_kind);  // Megamorphic
 
   bool IsMegamorphic() const;
 
@@ -105,9 +117,13 @@ class KeyedAccessMode {
   KeyedAccessMode(AccessMode access_mode, KeyedAccessStoreMode store_mode);
 };
 
+struct FeedbackSource;
+
 class ElementAccessFeedback : public ProcessedFeedback {
  public:
-  ElementAccessFeedback(Zone* zone, KeyedAccessMode const& keyed_mode);
+  ElementAccessFeedback(Zone* zone, KeyedAccessMode const& keyed_mode,
+                        FeedbackSlotKind feedback_slot_kind);
+  ElementAccessFeedback(Zone* zone, ElementAccessFeedback const& other);
 
   KeyedAccessMode keyed_mode() const;
 
@@ -136,7 +152,8 @@ class ElementAccessFeedback : public ProcessedFeedback {
   // [e0, e1]                           [e0, e1]
   //
   ElementAccessFeedback const& Refine(
-      ZoneVector<Handle<Map>> const& inferred_maps, Zone* zone) const;
+      ZoneVector<Handle<Map>> const& inferred_maps, Zone* zone,
+      FeedbackSource const& source) const;
 
  private:
   KeyedAccessMode const keyed_mode_;
@@ -145,7 +162,8 @@ class ElementAccessFeedback : public ProcessedFeedback {
 
 class NamedAccessFeedback : public ProcessedFeedback {
  public:
-  NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps);
+  NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps,
+                      FeedbackSlotKind feedback_slot_kind);
 
   NameRef const& name() const { return name_; }
   ZoneVector<Handle<Map>> const& maps() const { return maps_; }
@@ -158,8 +176,8 @@ class NamedAccessFeedback : public ProcessedFeedback {
 class CallFeedback : public ProcessedFeedback {
  public:
   CallFeedback(base::Optional<HeapObjectRef> target, float frequency,
-               SpeculationMode mode)
-      : ProcessedFeedback(kCall),
+               SpeculationMode mode, FeedbackSlotKind feedback_slot_kind)
+      : ProcessedFeedback(kCall, feedback_slot_kind),
         target_(target),
         frequency_(frequency),
         mode_(mode) {}
@@ -177,7 +195,8 @@ class CallFeedback : public ProcessedFeedback {
 template <class T, ProcessedFeedback::Kind K>
 class SingleValueFeedback : public ProcessedFeedback {
  public:
-  explicit SingleValueFeedback(T value) : ProcessedFeedback(K), value_(value) {}
+  explicit SingleValueFeedback(T value, FeedbackSlotKind feedback_slot_kind)
+      : ProcessedFeedback(K, feedback_slot_kind), value_(value) {}
 
   T value() const { return value_; }
 
