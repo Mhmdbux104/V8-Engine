@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f29c1ba_5a368347",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-23T11:07:37Z",
+      "side": 1,
+      "message": "nit - add back newline before return",
+      "revId": "40f1a11a1232de4d309d2c90d164190b120acaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adac614_ff61df85",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-23T11:07:37Z",
+      "side": 1,
+      "message": "nit - newline above",
+      "revId": "40f1a11a1232de4d309d2c90d164190b120acaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
