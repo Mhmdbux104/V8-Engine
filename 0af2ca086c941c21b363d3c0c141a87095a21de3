@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "03fece26_58bb86db",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-08-23T10:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c44887d3_08d20341",
+      "range": {
+        "startLine": 1259,
+        "startChar": 4,
+        "endLine": 1260,
+        "endChar": 38
+      },
+      "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "803132cb_9ce9e8b3",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3406f2a3_f30e6d19",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-08-23T10:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803132cb_9ce9e8b3",
+      "range": {
+        "startLine": 1265,
+        "startChar": 2,
+        "endLine": 1265,
+        "endChar": 78
+      },
+      "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec39e28f_55b69d17",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 3
@@ -85,6 +133,24 @@
       "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452174fc_2c666108",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-08-23T10:56:00Z",
+      "side": 1,
+      "message": "Done\n\nNote this required changes to the unit tests for BytecodeArrayWriter which assumed that ToBytecodeArray would also set source_position_table.",
+      "parentUuid": "ec39e28f_55b69d17",
+      "revId": "0af2ca086c941c21b363d3c0c141a87095a21de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
