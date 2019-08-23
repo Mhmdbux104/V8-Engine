@@ -3117,6 +3117,7 @@ void InstructionSelector::VisitInt64AbsWithOverflow(Node* node) {
   V(F32x4Le, kArm64F32x4Le)                       \
   V(I64x2Add, kArm64I64x2Add)                     \
   V(I64x2Sub, kArm64I64x2Sub)                     \
+  V(I64x2Mul, kArm64I64x2Mul)                     \
   V(I64x2Eq, kArm64I64x2Eq)                       \
   V(I64x2Ne, kArm64I64x2Ne)                       \
   V(I64x2GtS, kArm64I64x2GtS)                     \

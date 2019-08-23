@@ -1884,6 +1884,25 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
       SIMD_BINOP_CASE(kArm64I64x2Add, Add, 2D);
       SIMD_BINOP_CASE(kArm64I64x2Sub, Sub, 2D);
+    case kArm64I64x2Mul: {
+      UseScratchRegisterScope scope(tasm());
+      VRegister dst = i.OutputSimd128Register();
+      VRegister src1 = i.InputSimd128Register(0);
+      VRegister src2 = i.InputSimd128Register(1);
+      Register tmp1 = scope.AcquireX();
+      Register tmp2 = scope.AcquireX();
+
+      __ Mov(tmp1, src1.V2D(), 0);
+      __ Mov(tmp2, src2.V2D(), 0);
+      __ Mul(tmp1, tmp1, tmp2);
+      __ Mov(dst.V2D(), 0, tmp1);
+
+      __ Mov(tmp1, src1.V2D(), 1);
+      __ Mov(tmp2, src2.V2D(), 1);
+      __ Mul(tmp1, tmp1, tmp2);
+      __ Mov(dst.V2D(), 1, tmp1);
+      break;
+    }
       SIMD_BINOP_CASE(kArm64I64x2Eq, Cmeq, 2D);
     case kArm64I64x2Ne: {
       VRegister dst = i.OutputSimd128Register().V2D();
