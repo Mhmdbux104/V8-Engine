@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e13bf1a_1bfffd79",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-23T09:26:04Z",
+      "side": 1,
+      "message": "Let\u0027s turn this into a DCHECK",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "021ba319e97d072fcba2f6703f41172e1213c7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
