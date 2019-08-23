@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b2e84d4_97db167c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-23T14:15:03Z",
+      "side": 1,
+      "message": "[compiler]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "48162830627de3cba3321c9b976b31343d8cfaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd62c8b_b2180d60",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-23T14:15:03Z",
+      "side": 1,
+      "message": "How about using v8::base::SmallVector here to avoid frequent unnecessary and temporarily leaking zone allocations?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "48162830627de3cba3321c9b976b31343d8cfaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69028e1b_1937efaa",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-23T14:15:03Z",
+      "side": 1,
+      "message": "In early phases, the representation should be MachineRepresentation::kTagged.",
+      "range": {
+        "startLine": 114,
+        "startChar": 35,
+        "endLine": 114,
+        "endChar": 62
+      },
+      "revId": "48162830627de3cba3321c9b976b31343d8cfaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a3c5e8_ce09fc72",
+        "filename": "src/compiler/branch-elimination.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-23T14:15:03Z",
+      "side": 1,
+      "message": "kEarly, kLate",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "48162830627de3cba3321c9b976b31343d8cfaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e9eb73_a51731e8",
+        "filename": "src/compiler/branch-elimination.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-23T14:15:03Z",
+      "side": 1,
+      "message": "Terminal underscores are just for private class members.",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "48162830627de3cba3321c9b976b31343d8cfaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
