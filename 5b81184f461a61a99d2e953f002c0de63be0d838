@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b0a735e_a44a0aff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-23T10:25:42Z",
+      "side": 1,
+      "message": ".. because these fields a tagged.",
+      "revId": "5b81184f461a61a99d2e953f002c0de63be0d838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
