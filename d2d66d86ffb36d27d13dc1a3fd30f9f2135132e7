@@ -16,6 +16,24 @@
       "revId": "d2d66d86ffb36d27d13dc1a3fd30f9f2135132e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d9a646_d6bda16f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8686,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-08-23T07:43:25Z",
+      "side": 1,
+      "message": "It seems like our behavior when exceptions are thrown is not well defined. I took the liberty of adding a couple of tests, including a check here for termination exception.",
+      "parentUuid": "1f0d9ee7_bfeeaacd",
+      "revId": "d2d66d86ffb36d27d13dc1a3fd30f9f2135132e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
