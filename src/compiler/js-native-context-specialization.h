@@ -95,7 +95,8 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   Reduction ReduceJSToObject(Node* node);
 
   Reduction ReduceElementAccess(Node* node, Node* index, Node* value,
-                                ElementAccessFeedback const& processed);
+                                ElementAccessFeedback const& processed,
+                                FeedbackSource const& source);
   // In the case of non-keyed (named) accesses, pass the name as {static_name}
   // and use {nullptr} for {key} (load/store modes are irrelevant).
   Reduction ReducePropertyAccess(Node* node, Node* key,
@@ -217,8 +218,8 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
       Node* receiver, ZoneVector<Handle<Map>>* receiver_maps) const;
 
   ElementAccessFeedback const& TryRefineElementAccessFeedback(
-      ElementAccessFeedback const& feedback, Node* receiver,
-      Node* effect) const;
+      ElementAccessFeedback const& feedback, Node* receiver, Node* effect,
+      FeedbackSource const& source) const;
 
   void FilterMapsAndGetPropertyAccessInfos(
       NamedAccessFeedback const& feedback, AccessMode access_mode,
