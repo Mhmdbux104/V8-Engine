@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f0d9ee7_bfeeaacd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8686,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-08-23T03:22:05Z",
+      "side": 1,
+      "message": "Should we check that the scheduled exception is termination_exception?",
+      "revId": "d2d66d86ffb36d27d13dc1a3fd30f9f2135132e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
