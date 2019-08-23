@@ -22,6 +22,30 @@
       "revId": "08acb0c27e2ccb6b0a6caac381186779c4064536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2b41ca_ba2de1b7",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-08-23T16:45:05Z",
+      "side": 1,
+      "message": "Using kAccessorOrMethod over kAnonymousExpression was a drive-by fix.\n\nCurrently when delazifying a function, and re-computing FunctionLiteral::FunctionType, ComputeFunctionType sets kAccessorOrMethod if the function kind (IsConciseMethod(kind) || IsAccessorFunction(kind)). IsConciseMethod(kClassMemberInitializerFunction) \u003d\u003d true, so during the initial parse, a class member initializer was kAnonymousExpression while on the reparse it ended up as kAccessorOrMethod. kAccessorOrMethod is the correct value, because member initializers behave as if they were methods.",
+      "parentUuid": "c3b57e28_403659ea",
+      "range": {
+        "startLine": 2874,
+        "startChar": 26,
+        "endLine": 2874,
+        "endChar": 43
+      },
+      "revId": "08acb0c27e2ccb6b0a6caac381186779c4064536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
