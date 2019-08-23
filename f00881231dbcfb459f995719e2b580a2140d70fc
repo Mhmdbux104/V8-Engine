@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b131899a_dc8e8419",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 6936,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-23T09:10:29Z",
+      "side": 1,
+      "message": "suggestion: I don\u0027t have a strong opinion on this, but we could prefix this (and the function below) with \"Wasm\" and call it \"WasmLoadSourceMapCallback\" instead, since it seems WebAssembly specific. Yang, any preference on this?",
+      "range": {
+        "startLine": 6936,
+        "startChar": 24,
+        "endLine": 6936,
+        "endChar": 45
+      },
+      "revId": "f00881231dbcfb459f995719e2b580a2140d70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b792be1d_cb267817",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-23T09:10:29Z",
+      "side": 1,
+      "message": "nit: s/internal/i/ for the namespace.",
+      "range": {
+        "startLine": 1947,
+        "startChar": 6,
+        "endLine": 1947,
+        "endChar": 14
+      },
+      "revId": "f00881231dbcfb459f995719e2b580a2140d70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0aff241_724da9d4",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-23T09:10:29Z",
+      "side": 1,
+      "message": "nit: Please add curly braces around the body if condition spans more than one line.",
+      "range": {
+        "startLine": 1947,
+        "startChar": 0,
+        "endLine": 1948,
+        "endChar": 48
+      },
+      "revId": "f00881231dbcfb459f995719e2b580a2140d70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ece77ca_a2064a04",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-23T09:10:29Z",
+      "side": 1,
+      "message": "nit: Using {base::make_unique\u003cWasmModuleSourceMap\u003e(v8_isolate, source_map_str)} here is shorter.",
+      "range": {
+        "startLine": 194,
+        "startChar": 38,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "f00881231dbcfb459f995719e2b580a2140d70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
