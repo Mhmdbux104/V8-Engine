@@ -34,6 +34,24 @@
       "revId": "d2d66d86ffb36d27d13dc1a3fd30f9f2135132e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "677909e2_d3c43fa4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8686,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2019-08-23T16:16:07Z",
+      "side": 1,
+      "message": "I did just what Aleksey suggestes in ps1, but then realized the CHECK()s that fail test for has_scheduled_exceptions(), so it seemed like a good idea to test for that here. It wasn\u0027t obvious to me that we can\u0027t have other exceptions scheduled there (although according to Yang\u0027s added assertion, we can\u0027t).",
+      "parentUuid": "12d9a646_d6bda16f",
+      "revId": "d2d66d86ffb36d27d13dc1a3fd30f9f2135132e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
