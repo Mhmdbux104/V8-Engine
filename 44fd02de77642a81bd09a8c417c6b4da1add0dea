@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "464b79ce_eebbf8dd",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-23T14:29:16Z",
+      "side": 1,
+      "message": "FastFlagGetter should return TNode\u003cBoolT\u003e in CSA and type bool in the Torque extern declaration. On the CSA side, this will require inserting a ReinterpretCast\u003cBoolT\u003e.",
+      "parentUuid": "6a869632_bc9c761f",
+      "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f737ebf_811bb928",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 2
