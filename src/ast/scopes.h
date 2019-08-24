@@ -358,6 +358,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   bool is_class_scope() const { return scope_type_ == CLASS_SCOPE; }
 
   bool inner_scope_calls_eval() const { return inner_scope_calls_eval_; }
+  bool private_name_lookup_skips_outer_class() const {
+    return private_name_lookup_skips_outer_class_;
+  }
   bool IsAsmModule() const;
   // Returns true if this scope or any inner scopes that might be eagerly
   // compiled are asm modules.
@@ -462,9 +465,18 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // sloppy eval call. One if this->calls_sloppy_eval().
   int ContextChainLengthUntilOutermostSloppyEval() const;
 
-  // Find the closest class scope in the current scope and outer scopes. If no
-  // class scope is found, nullptr will be returned.
-  ClassScope* GetClassScope();
+  // Find the closest private name scope. If no outer scope is found, return
+  // nullptr.
+  ClassScope* GetPrivateNameScope();
+
+  // Find the closest outer private name scope. Note that this is not the same
+  // as outer_scope()->GetPrivateNameScope(), because only the current scope
+  // knows if the closest outer class scope should be skipped (i.e. for scopes
+  // in heritage expressions). If outer_class_scope is not nullptr, it is set to
+  // the closest outer class scope. If no outer private name scope is found,
+  // return nullptr.
+  ClassScope* GetOuterPrivateNameScope(
+      ClassScope** outer_class_scope = nullptr);
 
   // Find the first function, script, eval or (declaration) block scope. This is
   // the scope where var declarations will be hoisted to in the implementation.
@@ -717,6 +729,10 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // True if it holds 'var' declarations.
   bool is_declaration_scope_ : 1;
+
+  // True if the closest outer class scope should be skipped when resolving
+  // private names, i.e. if the scope is in a class heritage expression.
+  bool private_name_lookup_skips_outer_class_ : 1;
 
   bool must_use_preparsed_scope_data_ : 1;
 };
@@ -1172,6 +1188,28 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   ClassScope(Zone* zone, AstValueFactory* ast_value_factory,
              Handle<ScopeInfo> scope_info);
 
+  // Mark inner scopes as checking the closest class scope when looking up
+  // private names. Called when allocating ScopeInfos, as the inner scopes'
+  // closest outer class scope on the ScopeInfo chain may be different from that
+  // of the parsing scope chain.
+  void SetInnerScopesPrivateNameLookupCheckOuterClass();
+  V8_INLINE bool MaybeSkippedForPrivateNameLookup() const {
+    return rare_data_ != nullptr
+               ? rare_data_->maybe_skipped_for_private_name_lookup
+               : false;
+  }
+
+  struct HeritageParsingScope {
+    explicit HeritageParsingScope(ClassScope* class_scope)
+        : class_scope_(class_scope) {
+      class_scope_->parsing_heritage = true;
+    }
+    ~HeritageParsingScope() { class_scope_->parsing_heritage = false; }
+
+   private:
+    ClassScope* class_scope_;
+  };
+
   // Declare a private name in the private name map and add it to the
   // local variables of this scope.
   Variable* DeclarePrivateName(const AstRawString* name, VariableMode mode,
@@ -1213,8 +1251,15 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
     return rare_data_ == nullptr ? nullptr : rare_data_->brand;
   }
 
+  // TODO(shu): Make this a pointer+payload on rare_data.
+  bool parsing_heritage = false;
+
  private:
   friend class Scope;
+  // Fix the private name scope at the top of ResolvePrivateNamesPartially,
+  // before any names are resolved.
+  void FixUpPrivateNameScopeChain();
+
   // Find the private name declared in the private name map first,
   // if it cannot be found there, try scope info if there is any.
   // Returns nullptr if it cannot be found.
@@ -1226,7 +1271,10 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   Variable* LookupPrivateNameInScopeInfo(const AstRawString* name);
 
   struct RareData : public ZoneObject {
-    explicit RareData(Zone* zone) : private_name_map(zone) {}
+    explicit RareData(Zone* zone)
+        : maybe_skipped_for_private_name_lookup(false),
+          private_name_map(zone) {}
+    bool maybe_skipped_for_private_name_lookup : 1;
     UnresolvedList unresolved_private_names;
     VariableMap private_name_map;
     Variable* brand = nullptr;
