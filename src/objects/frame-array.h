@@ -54,7 +54,8 @@ class FrameArray : public FixedArray {
     kIsConstructor = 1 << 4,
     kAsmJsAtNumberConversion = 1 << 5,
     kIsAsync = 1 << 6,
-    kIsPromiseAll = 1 << 7
+    kIsPromiseAll = 1 << 7,
+    kIsPromiseAllSettled = 1 << 8
   };
 
   static Handle<FrameArray> AppendJSFrame(Handle<FrameArray> in,
