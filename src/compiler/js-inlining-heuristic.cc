@@ -25,6 +25,13 @@ namespace {
 bool IsSmall(BytecodeArrayRef bytecode) {
   return bytecode.length() <= FLAG_max_inlined_bytecode_size_small;
 }
+// A number between 0 and 1 to scale the call frequency limit based on bytecode
+// size.
+double CallFrequencyLimitMultiplier(BytecodeArrayRef bytecode) {
+  if (IsSmall(bytecode)) return 0;
+  return (bytecode.length() - FLAG_max_inlined_bytecode_size_small) /
+         (FLAG_max_inlined_bytecode_size - FLAG_max_inlined_bytecode_size_small)
+}
 }  // namespace
 
 JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
@@ -108,6 +115,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   }
 
   bool can_inline_candidate = false, candidate_is_small = true;
+  double call_frequency_limit = FLAG_min_inlining_frequency;
   candidate.total_size = 0;
   Node* frame_state = NodeProperties::GetFrameStateInput(node);
   FrameStateInfo const& frame_info = FrameStateInfoOf(frame_state->op());
@@ -159,6 +167,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       candidate.total_size += bytecode.length();
     }
     candidate_is_small = candidate_is_small && IsSmall(bytecode);
+    call_frequency_limit *= CallFrequencyLimitMultiplier(bytecode);
   }
   if (!can_inline_candidate) return NoChange();
 
@@ -183,11 +192,12 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       break;
   }
 
-  // Don't consider a {candidate} whose frequency is below the
-  // threshold, i.e. a call site that is only hit once every N
-  // invocations of the caller.
+  // Don't consider a {candidate} whose call frequency is below the threshold.
+  // The frequency is the estimated call count between two profiler ticks of the
+  // optimized function. The threshold is scaled linearly based on the size of
+  // the {candidate}.
   if (candidate.frequency.IsKnown() &&
-      candidate.frequency.value() < FLAG_min_inlining_frequency) {
+      candidate.frequency.value() < call_frequency_limit) {
     return NoChange();
   }
 
