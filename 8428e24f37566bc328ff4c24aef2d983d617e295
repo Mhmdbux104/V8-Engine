@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e1b6e96_d149c3de",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-26T14:37:34Z",
+      "side": 1,
+      "message": "Extracted without changes from below. I originally had plans for using this in a different way, now it\u0027s just code reorganization as a drive-by.",
+      "revId": "8428e24f37566bc328ff4c24aef2d983d617e295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7e01f39_81aab3c0",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-26T14:37:34Z",
+      "side": 1,
+      "message": "This line is the important bit.",
+      "revId": "8428e24f37566bc328ff4c24aef2d983d617e295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
