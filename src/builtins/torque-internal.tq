@@ -6,13 +6,19 @@ namespace torque_internal {
   // TODO(gsps): Synthesize SizeOf<T> in the compiler
 
   macro SizeOf<T: type>(): constexpr int31;
+  SizeOf<Object>(): constexpr int31 {
+    return kTaggedSize;
+  }
   SizeOf<Smi>(): constexpr int31 {
     return kTaggedSize;
   }
+  SizeOf<float64>(): constexpr int31 {
+    return kDoubleSize;
+  }
 
   // Unsafe is a marker that we require to be passed when calling internal APIs
-  // // that might lead to unsoundness when used incorrectly. Unsafe markers
-  // should therefore not be instantiated anywhere outside of this namespace.
+  // that might lead to unsoundness when used incorrectly. Unsafe markers should
+  // therefore not be instantiated anywhere outside of this namespace.
   struct Unsafe {}
 
   struct Reference<T: type> {
@@ -37,6 +43,20 @@ namespace torque_internal {
       } else {
         goto OutOfBounds;
       }
+    }
+
+    ElementAccess(index: intptr):&T {
+      return this.Access(index) otherwise unreachable;
+    }
+
+    ElementAccess(index: constexpr int31):&T {
+      const i: intptr = Convert<intptr>(index);
+      return this.Access(i) otherwise unreachable;
+    }
+
+    ElementAccess(index: Smi):&T {
+      const i: intptr = Convert<intptr>(index);
+      return this.Access(i) otherwise unreachable;
     }
 
     Iterator(): SliceIterator<T> {
