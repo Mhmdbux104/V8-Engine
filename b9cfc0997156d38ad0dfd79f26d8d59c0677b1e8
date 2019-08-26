@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a728ac63_88cf1d21",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-26T09:55:43Z",
+      "side": 1,
+      "message": "Please add the metric in the description. For the previous value it was obvious, as it was \u003c 1.",
+      "range": {
+        "startLine": 567,
+        "startChar": 37,
+        "endLine": 567,
+        "endChar": 41
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
