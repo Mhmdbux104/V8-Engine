@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "84d729b3_3d07a634",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-26T12:56:55Z",
+      "side": 1,
+      "message": "Unfortunately {void* info} comes straight from the embedder, and we have no way of knowing what it refers to. So {sizeof(ManagedData)} is the best we can do. Added a comment to that effect.",
+      "parentUuid": "c506bbf7_aa6d34a7",
+      "range": {
+        "startLine": 291,
+        "startChar": 19,
+        "endLine": 291,
+        "endChar": 38
+      },
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7f7dee5_974cbf4e",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "570e6a64_edfaa3ac",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-26T12:56:55Z",
+      "side": 1,
+      "message": "Isolate::Current() already contains DCHECK_NOT_NULL(isolate), there\u0027s nothing better we could do here (maybe short of a GCMole-style analyzer, but that seems overkill).",
+      "parentUuid": "b7f7dee5_974cbf4e",
+      "range": {
+        "startLine": 325,
+        "startChar": 40,
+        "endLine": 325,
+        "endChar": 58
+      },
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b551f9e2_3f129410",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 1
@@ -85,6 +133,24 @@
       "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5fd5abc_7eae9970",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-26T12:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b551f9e2_3f129410",
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +174,30 @@
       "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d280a4c_0ecf0ab6",
+        "filename": "test/wasm-api-tests/finalize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-26T12:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c970881_9364ed14",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
