@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a59330_e36d17c7",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-08-26T22:49:30Z",
+      "side": 1,
+      "message": "nit: Seems like browsers are picky about URL capitalization. The link that works for me is #sec-string.prototype.padstart (lowercase S), and likewise #sec-string.prototype.padend .",
+      "revId": "adb77f4ca95dd1fcbe25814fd86f88f0111284ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
