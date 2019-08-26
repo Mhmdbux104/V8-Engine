@@ -83,6 +83,8 @@ void ParseInfo::SetFunctionInfo(T function) {
       function->requires_instance_members_initializer());
   set_toplevel(function->is_toplevel());
   set_is_oneshot_iife(function->is_oneshot_iife());
+  set_private_name_lookup_skips_outer_class(
+      function->private_name_lookup_skips_outer_class());
 }
 
 ParseInfo::ParseInfo(Isolate* isolate, Handle<SharedFunctionInfo> shared)

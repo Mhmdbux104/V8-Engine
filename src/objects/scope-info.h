@@ -166,6 +166,9 @@ class ScopeInfo : public FixedArray {
   // Returns true if this ScopeInfo is linked to a outer ScopeInfo.
   bool HasOuterScopeInfo() const;
 
+  // Return the outer ScopeInfo if present.
+  ScopeInfo OuterScopeInfo() const;
+
   // Returns true if this ScopeInfo was created for a debug-evaluate scope.
   bool IsDebugEvaluateScope() const;
 
@@ -173,8 +176,9 @@ class ScopeInfo : public FixedArray {
   // being a debug-evaluate scope.
   void SetIsDebugEvaluateScope();
 
-  // Return the outer ScopeInfo if present.
-  ScopeInfo OuterScopeInfo() const;
+  // Returns true if this ScopeInfo was created for a scope that skips the
+  // closest outer class when resolving private names.
+  bool PrivateNameLookupSkipsOuterClass() const;
 
 #ifdef DEBUG
   bool Equals(ScopeInfo other) const;
@@ -240,6 +244,8 @@ class ScopeInfo : public FixedArray {
   using HasOuterScopeInfoField = FunctionKindField::Next<bool, 1>;
   using IsDebugEvaluateScopeField = HasOuterScopeInfoField::Next<bool, 1>;
   using ForceContextAllocationField = IsDebugEvaluateScopeField::Next<bool, 1>;
+  using PrivateNameLookupSkipsOuterClassField =
+      ForceContextAllocationField::Next<bool, 1>;
 
   STATIC_ASSERT(kLastFunctionKind <= FunctionKindField::kMax);
 

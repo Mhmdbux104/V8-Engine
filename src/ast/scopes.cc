@@ -102,6 +102,10 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
   DCHECK_NE(SCRIPT_SCOPE, scope_type);
   SetDefaults();
   set_language_mode(outer_scope->language_mode());
+  private_name_lookup_skips_outer_class_ =
+      outer_scope->is_class_scope()
+          ? outer_scope->AsClassScope()->parsing_heritage
+          : outer_scope->private_name_lookup_skips_outer_class();
   outer_scope_->AddInnerScope(this);
 }
 
@@ -172,6 +176,8 @@ Scope::Scope(Zone* zone, ScopeType scope_type, Handle<ScopeInfo> scope_info)
   set_language_mode(scope_info->language_mode());
   num_heap_slots_ = scope_info->ContextLength();
   DCHECK_LE(Context::MIN_CONTEXT_SLOTS, num_heap_slots_);
+  private_name_lookup_skips_outer_class_ =
+      scope_info->PrivateNameLookupSkipsOuterClass();
   // We don't really need to use the preparsed scope data; this is just to
   // shorten the recursion in SetMustUsePreparseData.
   must_use_preparsed_scope_data_ = true;
@@ -219,6 +225,7 @@ void DeclarationScope::SetDefaults() {
   has_this_reference_ = false;
   has_this_declaration_ =
       (is_function_scope() && !is_arrow_scope()) || is_module_scope();
+  needs_private_name_scopeinfo_chain_fixup_ = false;
   has_rest_ = false;
   receiver_ = nullptr;
   new_target_ = nullptr;
@@ -265,6 +272,8 @@ void Scope::SetDefaults() {
   force_context_allocation_for_parameters_ = false;
 
   is_declaration_scope_ = false;
+
+  private_name_lookup_skips_outer_class_ = false;
 
   must_use_preparsed_scope_data_ = false;
 }
@@ -1160,9 +1169,9 @@ bool DeclarationScope::AllocateVariables(ParseInfo* info) {
   // to ensure that UpdateNeedsHoleCheck() can detect import variables.
   if (is_module_scope()) AsModuleScope()->AllocateModuleVariables();
 
-  ClassScope* closest_class_scope = GetClassScope();
-  if (closest_class_scope != nullptr &&
-      !closest_class_scope->ResolvePrivateNames(info)) {
+  ClassScope* closest_private_name_scope = GetPrivateNameScope();
+  if (closest_private_name_scope != nullptr &&
+      !closest_private_name_scope->ResolvePrivateNames(info)) {
     DCHECK(info->pending_error_handler()->has_pending_error());
     return false;
   }
@@ -1249,13 +1258,26 @@ int Scope::ContextChainLengthUntilOutermostSloppyEval() const {
   return result;
 }
 
-ClassScope* Scope::GetClassScope() {
-  Scope* scope = this;
-  while (scope != nullptr && !scope->is_class_scope()) {
+ClassScope* Scope::GetPrivateNameScope() {
+  if (is_class_scope()) return AsClassScope();
+  return GetOuterPrivateNameScope();
+}
+
+ClassScope* Scope::GetOuterPrivateNameScope(ClassScope** outer_class_scope) {
+  if (outer_class_scope) *outer_class_scope = nullptr;
+  Scope* inner = this;
+  Scope* scope = outer_scope();
+  while (scope != nullptr) {
+    if (scope->is_class_scope()) {
+      if (outer_class_scope && !*outer_class_scope) {
+        *outer_class_scope = scope->AsClassScope();
+      }
+      if (!inner->private_name_lookup_skips_outer_class()) {
+        return scope->AsClassScope();
+      }
+    }
+    inner = scope;
     scope = scope->outer_scope();
-  }
-  if (scope != nullptr && scope->is_class_scope()) {
-    return scope->AsClassScope();
   }
   return nullptr;
 }
@@ -1676,11 +1698,17 @@ void Scope::Print(int n) {
   if (is_declaration_scope() && AsDeclarationScope()->NeedsHomeObject()) {
     Indent(n1, "// scope needs home object\n");
   }
+  if (private_name_lookup_skips_outer_class()) {
+    Indent(n1, "// scope skips outer class for #-names\n");
+  }
   if (inner_scope_calls_eval_) Indent(n1, "// inner scope calls 'eval'\n");
   if (is_declaration_scope()) {
     DeclarationScope* scope = AsDeclarationScope();
     if (scope->was_lazily_parsed()) Indent(n1, "// lazily parsed\n");
     if (scope->ShouldEagerCompile()) Indent(n1, "// will be compiled\n");
+    if (scope->needs_private_name_scopeinfo_chain_fixup()) {
+      Indent(n1, "// needs #-name scope info chain fixup");
+    }
   }
   if (num_stack_slots_ > 0) {
     Indent(n1, "// ");
@@ -2295,6 +2323,28 @@ void Scope::AllocateScopeInfosRecursively(Isolate* isolate,
   }
 }
 
+void DeclarationScope::FixupPrivateNameScopeInfoChain() {
+  DCHECK(needs_private_name_scopeinfo_chain_fixup());
+  // When a ClassScope doesn't need a context and isn't on the ScopeInfo chain,
+  // its inner scopes need to inherit the class's own
+  // private_name_lookup_skips_outer_class_ bit.
+  this->Print(0);
+  this->ForEach([](Scope* scope) {
+    Scope* outer = scope->outer_scope();
+    if (!outer) return Iteration::kDescend;
+    if (!outer->is_class_scope() || !outer->NeedsContext()) {
+      scope->private_name_lookup_skips_outer_class_ =
+          outer->private_name_lookup_skips_outer_class();
+    }
+    if (!scope->is_function_scope() ||
+        scope->AsDeclarationScope()->ShouldEagerCompile()) {
+      return Iteration::kDescend;
+    }
+    return Iteration::kContinue;
+  });
+  needs_private_name_scopeinfo_chain_fixup_ = false;
+}
+
 // static
 void DeclarationScope::AllocateScopeInfos(ParseInfo* info, Isolate* isolate) {
   DeclarationScope* scope = info->literal()->scope();
@@ -2305,6 +2355,9 @@ void DeclarationScope::AllocateScopeInfos(ParseInfo* info, Isolate* isolate) {
     outer_scope = scope->outer_scope_->scope_info_;
   }
 
+  if (scope->needs_private_name_scopeinfo_chain_fixup()) {
+    scope->FixupPrivateNameScopeInfoChain();
+  }
   scope->AllocateScopeInfosRecursively(isolate, outer_scope);
 
   // The debugger expects all shared function infos to contain a scope info.
@@ -2459,10 +2512,8 @@ Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
 Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
   DCHECK(!proxy->is_resolved());
 
-  for (Scope* scope = this; !scope->is_script_scope();
-       scope = scope->outer_scope_) {
-    if (!scope->is_class_scope()) continue;  // Only search in class scopes
-    ClassScope* class_scope = scope->AsClassScope();
+  for (ClassScope* class_scope = this; class_scope != nullptr;
+       class_scope = class_scope->GetOuterPrivateNameScope()) {
     // Try finding it in the private name map first, if it can't be found,
     // try the deseralized scope info.
     Variable* var = class_scope->LookupLocalPrivateName(proxy->raw_name());
@@ -2503,21 +2554,55 @@ bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
   return true;
 }
 
+void ClassScope::FixUpPrivateNameScopeChain() {
+  // Check if all scopes on the way to the closest outer class scope should skip
+  // that class scope for private name lookup.
+  bool skips_outer_class = false;
+  for (Scope* scope = outer_scope(); scope != nullptr;
+       scope = scope->outer_scope()) {
+    if (scope->private_name_lookup_skips_outer_class()) {
+      skips_outer_class = true;
+      break;
+    }
+    if (scope->is_class_scope()) {
+      skips_outer_class = scope->AsClassScope()->parsing_heritage;
+      break;
+    }
+  }
+
+  // Fix up the private name scope chain by setting the
+  // private_name_lookup_skips_outer_class_ flag of all scopes on the chain to
+  // the closest outer class scope or the closest scope that is already skipping
+  // the outer class.
+  if (skips_outer_class) {
+    private_name_lookup_skips_outer_class_ = true;
+    for (Scope* scope = outer_scope(); scope != nullptr;
+         scope = scope->outer_scope()) {
+      if (scope->private_name_lookup_skips_outer_class() ||
+          scope->is_class_scope()) {
+        break;
+      }
+      scope->private_name_lookup_skips_outer_class_ = true;
+    }
+  }
+}
+
 VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
   if (rare_data_ == nullptr ||
       rare_data_->unresolved_private_names.is_empty()) {
     return nullptr;
   }
 
-  ClassScope* outer_class_scope =
-      outer_scope_ == nullptr ? nullptr : outer_scope_->GetClassScope();
+  ClassScope* outer_class_scope;
+  ClassScope* outer_private_name_scope =
+      GetOuterPrivateNameScope(&outer_class_scope);
   UnresolvedList& unresolved = rare_data_->unresolved_private_names;
   bool has_private_names = rare_data_->private_name_map.capacity() > 0;
 
   // If the class itself does not have private names, nor does it have
-  // an outer class scope, then we are certain any private name access
+  // an outer private name scope, then we are certain any private name access
   // inside cannot be resolved.
-  if (!has_private_names && outer_class_scope == nullptr &&
+  if (!has_private_names && outer_private_name_scope == nullptr &&
       !unresolved.is_empty()) {
     return unresolved.first();
   }
@@ -2541,15 +2626,29 @@ VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
     // If the current scope does not have declared private names,
     // try looking from the outer class scope later.
     if (var == nullptr) {
-      // There's no outer class scope so we are certain that the variable
+      // There's no outer private name scope so we are certain that the variable
       // cannot be resolved later.
-      if (outer_class_scope == nullptr) {
+      if (outer_private_name_scope == nullptr) {
         return proxy;
       }
 
-      // The private name may be found later in the outer class scope,
-      // so push it to the outer sopce.
-      outer_class_scope->AddUnresolvedPrivateName(proxy);
+      // The private name may be found later in the outer private name scope, so
+      // push it to the outer sopce.
+      outer_private_name_scope->AddUnresolvedPrivateName(proxy);
+
+      // If the private name scope chain differs from the lexical scope chain,
+      // mark all outer closures scopes as needing fixup during
+      // AllocateScopeInfos.
+      if (outer_private_name_scope != outer_class_scope) {
+        for (DeclarationScope* closure_scope = GetClosureScope();
+             closure_scope != nullptr && closure_scope->scope_info_.is_null();
+             closure_scope =
+                 closure_scope->outer_scope() != nullptr
+                     ? closure_scope->outer_scope()->GetClosureScope()
+                     : nullptr) {
+          closure_scope->set_needs_private_name_scopeinfo_chain_fixup();
+        }
+      }
     }
 
     proxy = next;
