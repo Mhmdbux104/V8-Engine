@@ -22,6 +22,30 @@
       "revId": "8f81ce53f26cd99093314e13f09bfb518ed67294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287d8fe5_a5deee1e",
+        "filename": "src/builtins/builtins-arguments-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-26T10:57:38Z",
+      "side": 1,
+      "message": "Honestly, for these consts I would just remove them with grep/sed if we want to. I just didn\u0027t want to change semantics here.",
+      "parentUuid": "ca917303_2a36f406",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "8f81ce53f26cd99093314e13f09bfb518ed67294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
