@@ -141,6 +141,24 @@
       "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4523704c_41f788ef",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-26T18:40:51Z",
+      "side": 1,
+      "message": "Done. Thanks :)",
+      "parentUuid": "bcceb5de_7061892c",
+      "revId": "44fd02de77642a81bd09a8c417c6b4da1add0dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
