@@ -6,6 +6,7 @@
 
 #include "src/ast/ast.h"
 #include "src/codegen/code-factory.h"
+#include "src/codegen/code-stub-assembler.h"
 #include "src/ic/handler-configuration.h"
 #include "src/ic/ic.h"
 #include "src/ic/keyed-store-generic.h"
@@ -16,6 +17,7 @@
 #include "src/objects/heap-number.h"
 #include "src/objects/module.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/property-details.h"
 #include "src/objects/smi.h"
 
 namespace v8 {
@@ -1658,7 +1660,42 @@ Node* AccessorAssembler::PrepareValueForStore(Node* handler_word, Node* holder,
                                               Representation representation,
                                               Node* value, Label* bailout) {
   if (representation.IsDouble()) {
-    value = TryTaggedToFloat64(value, bailout);
+    Label done(this);
+    Label value_is_smi(this);
+
+    TVARIABLE(Float64T, float_value);
+
+    GotoIf(TaggedIsSmi(value), &value_is_smi);
+    GotoIfNot(IsHeapNumber(CAST(value)), bailout);
+
+    // We have to check that the representation is still Double. Checking the
+    // value is nor enough, as we could have transitioned to Tagged but still
+    // be holding a HeapNumber, which would no longer be allowed to be mutable.
+
+    // TODO(leszeks): We could skip the representation check in favor of a
+    // constant value check in StoreNamedField here, but then StoreNamedField
+    // would need an IsHeapNumber check in case both the representation changed
+    // and the value is no longer a HeapNumber.
+    TNode<IntPtrT> descriptor_entry =
+        Signed(DecodeWord<StoreHandler::DescriptorBits>(handler_word));
+    TNode<DescriptorArray> descriptors = LoadMapDescriptors(LoadMap(holder));
+    TNode<Uint32T> details =
+        LoadDetailsByDescriptorEntry(descriptors, descriptor_entry);
+
+    GotoIfNot(IsEqualInWord32<PropertyDetails::RepresentationField>(
+                  details, Representation::kDouble),
+              bailout);
+
+    // Otherwise our field is good, so load the heap number value.
+    float_value = LoadHeapNumberValue(CAST(value));
+    Goto(&done);
+
+    BIND(&value_is_smi);
+    float_value = SmiToFloat64(value);
+    Goto(&done);
+
+    BIND(&done);
+    value = float_value.value();
 
   } else if (representation.IsHeapObject()) {
     GotoIf(TaggedIsSmi(value), bailout);
