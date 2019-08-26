@@ -231,6 +231,10 @@ void RuntimeProfiler::MarkCandidatesForOptimization() {
     if (ticks < Smi::kMaxValue) {
       function.feedback_vector().set_profiler_ticks(ticks + 1);
     }
+    int total_ticks = function.feedback_vector().total_profiler_ticks();
+    if (total_ticks < Smi::kMaxValue) {
+      function.feedback_vector().set_total_profiler_ticks(total_ticks + 1);
+    }
   }
   any_ic_changed_ = false;
 }
