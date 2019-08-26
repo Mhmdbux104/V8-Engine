@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5f0ad77a_ebbda671",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-26T11:21:24Z",
+      "side": 1,
+      "message": "It seems that no feedback vector used to mean megamorphic vs generic? It seems if so that that signal should change, see my comment below.",
+      "parentUuid": "3230bfa6_7741887b",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fb30aad_03c2b8d6",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 6
@@ -122,6 +140,24 @@
       "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37693a6a_dc4b464f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-26T11:21:24Z",
+      "side": 1,
+      "message": "I don\u0027t understand why that would offset the benefit of lazy feedback *vector* allocation, this is entirely orthogonal. Sure, there will be more contention, but also more benefit for the cases where we get hits. It\u0027s not clear to me that simply creating a data handler (often smi) is going to be more expensive than the benefit it brings. Here you have one example indicating that it helps. You still gain the advantage over regular ICs that you don\u0027t need to update the feedback vector but simply the stub cache.\n\nIf IsUndefined(p-\u003evector()) is used to somehow differentiate between \"generic\" and \"megamorphic\", that\u0027s orthogonal to what I was asking I suppose. In that case it seems somewhat accidental that we lose that distinction when we run without feedback vector.",
+      "parentUuid": "67164ef5_a3e94ea7",
+      "revId": "58060732ba3ceff88148072bf4e63a40c982fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
