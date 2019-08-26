@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64a4843e_7edd6b55",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5955,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-26T11:32:52Z",
+      "side": 1,
+      "message": "Compared to the code before, isn\u0027t one indirection missing now?\nUpdate: ah, that one was tricky. You resolve the indirection now in the C++ code.",
+      "range": {
+        "startLine": 5955,
+        "startChar": 10,
+        "endLine": 5955,
+        "endChar": 27
+      },
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c506bbf7_aa6d34a7",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-26T11:32:52Z",
+      "side": 1,
+      "message": "Do you mean {sizeof(ManagedData)}, or should it actually be the size of whatever is behind {info}?\n\nThe idea of this parameter is not to tell the Managed the size of the struct, but the size this Managed is keeping alive. The GC then uses this number for its heuristics.",
+      "range": {
+        "startLine": 291,
+        "startChar": 19,
+        "endLine": 291,
+        "endChar": 38
+      },
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f7dee5_974cbf4e",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-26T11:32:52Z",
+      "side": 1,
+      "message": "Do you think it can happen easily that you use Isolate::Current() by accident? Is it worth adding debug code to check that Isolate::Current is not called?",
+      "range": {
+        "startLine": 325,
+        "startChar": 40,
+        "endLine": 325,
+        "endChar": 58
+      },
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b551f9e2_3f129410",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-26T11:32:52Z",
+      "side": 1,
+      "message": "Can you add a comment on where the Exit() is for this Enter()?",
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c970881_9364ed14",
+        "filename": "test/wasm-api-tests/finalize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-26T11:32:52Z",
+      "side": 1,
+      "message": "Can you either use kModuleMagic, or another constant, depending if these values are related or not?",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "e76a9bf0074dd2594b657a72ccd980a12625416f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
