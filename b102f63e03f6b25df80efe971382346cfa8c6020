@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b673a89_8be7765c",
+        "filename": "src/heap/invalidated-slots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-08-26T14:07:10Z",
+      "side": 1,
+      "message": "slots_in_free_space_are_valid is now passed as argument to the constructor. OldToOld and OldToNew pass different values to this argument.",
+      "revId": "b102f63e03f6b25df80efe971382346cfa8c6020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
