@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59749985_379e5c83",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-27T14:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "881e5dc1_58c0aa87",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 13
+      },
+      "revId": "fe69efc8f78c5f83d46cf8cb04e4b9ace26f044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19d090d3_b7fbf6d5",
         "filename": "test/wasm-js/testcfg.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a4610ea9_6b56ba54",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-27T14:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d090d3_b7fbf6d5",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 68
+      },
+      "revId": "fe69efc8f78c5f83d46cf8cb04e4b9ace26f044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f2680b5_42f6fba9",
         "filename": "test/wasm-spec-tests/testcfg.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "fe69efc8f78c5f83d46cf8cb04e4b9ace26f044d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96fd675_0c5e719d",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-08-27T14:15:05Z",
+      "side": 1,
+      "message": "I have no idea what I am doing I guess ;-). I removed this change again.",
+      "parentUuid": "1f2680b5_42f6fba9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "fe69efc8f78c5f83d46cf8cb04e4b9ace26f044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
