@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "790a5548_9d0bb744",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-27T13:52:36Z",
+      "side": 1,
+      "message": "Drive-by fix to make left-trimming consistent with right-trimming.",
+      "range": {
+        "startLine": 3004,
+        "startChar": 69,
+        "endLine": 3004,
+        "endChar": 72
+      },
+      "revId": "8d70b8d24a4e4413c52f60550201032e472bb5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4791fcf9_f51b07fc",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-27T13:52:36Z",
+      "side": 1,
+      "message": "We can make this kNo later on.",
+      "range": {
+        "startLine": 2819,
+        "startChar": 51,
+        "endLine": 2819,
+        "endChar": 55
+      },
+      "revId": "8d70b8d24a4e4413c52f60550201032e472bb5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd926310_5ea7c55c",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-27T13:52:36Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2905,
+        "startChar": 72,
+        "endLine": 2905,
+        "endChar": 76
+      },
+      "revId": "8d70b8d24a4e4413c52f60550201032e472bb5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
