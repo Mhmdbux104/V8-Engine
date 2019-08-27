@@ -879,7 +879,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpPrototypeExecBody(
   return var_result.value();
 }
 
-Node* RegExpBuiltinsAssembler::ThrowIfNotJSReceiver(
+TNode<Object> RegExpBuiltinsAssembler::ThrowIfNotJSReceiver(
     Node* context, Node* maybe_receiver, MessageTemplate msg_template,
     char const* method_name) {
   Label out(this), throw_exception(this, Label::kDeferred);
@@ -904,7 +904,7 @@ Node* RegExpBuiltinsAssembler::ThrowIfNotJSReceiver(
   }
 
   BIND(&out);
-  return var_value_map.value();
+  return CAST(var_value_map.value());
 }
 
 TNode<BoolT> RegExpBuiltinsAssembler::IsReceiverInitialRegExpPrototype(
@@ -1197,9 +1197,9 @@ TF_BUILTIN(RegExpPrototypeExec, RegExpBuiltinsAssembler) {
                      string));
 }
 
-TNode<String> RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
-                                                   Node* const regexp,
-                                                   bool is_fastpath) {
+TNode<String> RegExpBuiltinsAssembler::FlagsGetter(TNode<Context> context,
+                                                   TNode<Object> regexp,
+                                                   TNode<BoolT> is_fastpath) {
   Isolate* isolate = this->isolate();
 
   TNode<IntPtrT> const int_one = IntPtrConstant(1);
@@ -1209,11 +1209,11 @@ TNode<String> RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
   // First, count the number of characters we will need and check which flags
   // are set.
 
-  if (is_fastpath) {
+  if (is_fastpath == Int32TrueConstant()) {
     // Refer to JSRegExp's flag property on the fast-path.
-    CSA_ASSERT(this, IsJSRegExp(regexp));
+    CSA_ASSERT(this, IsJSRegExp(CAST(regexp)));
     TNode<Smi> const flags_smi =
-        CAST(LoadObjectField(regexp, JSRegExp::kFlagsOffset));
+        CAST(LoadObjectField(CAST(regexp), JSRegExp::kFlagsOffset));
     var_flags = SmiUntag(flags_smi);
 
 #define CASE_FOR_FLAG(FLAG)                                        \
@@ -1233,7 +1233,7 @@ TNode<String> RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
     CASE_FOR_FLAG(JSRegExp::kSticky);
 #undef CASE_FOR_FLAG
   } else {
-    DCHECK(!is_fastpath);
+    DCHECK(is_fastpath != Int32TrueConstant());
 
     // Fall back to GetProperty stub on the slow-path.
     var_flags = IntPtrZero();
@@ -1368,29 +1368,6 @@ Node* RegExpBuiltinsAssembler::RegExpInitialize(Node* const context,
                      pattern, flags);
 }
 
-// ES #sec-get-regexp.prototype.flags
-TF_BUILTIN(RegExpPrototypeFlagsGetter, RegExpBuiltinsAssembler) {
-  TNode<Object> maybe_receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-
-  ThrowIfNotJSReceiver(context, maybe_receiver,
-                       MessageTemplate::kRegExpNonObject,
-                       "RegExp.prototype.flags");
-  TNode<JSReceiver> receiver = CAST(maybe_receiver);
-
-  // The check is strict because the following code relies on individual flag
-  // getters on the regexp prototype (e.g.: global, sticky, ...). We don't
-  // bother to check these individually.
-  Label if_isfastpath(this), if_isslowpath(this, Label::kDeferred);
-  BranchIfFastRegExp_Strict(context, receiver, &if_isfastpath, &if_isslowpath);
-
-  BIND(&if_isfastpath);
-  Return(FlagsGetter(context, receiver, true));
-
-  BIND(&if_isslowpath);
-  Return(FlagsGetter(context, receiver, false));
-}
-
 // ES#sec-regexp-pattern-flags
 // RegExp ( pattern, flags )
 TF_BUILTIN(RegExpConstructor, RegExpBuiltinsAssembler) {
@@ -1448,7 +1425,7 @@ TF_BUILTIN(RegExpConstructor, RegExpBuiltinsAssembler) {
         Label inner_next(this);
         GotoIfNot(IsUndefined(flags), &inner_next);
 
-        var_flags = FlagsGetter(context, pattern, true);
+        var_flags = FlagsGetter(context, pattern, Int32TrueConstant());
         Goto(&inner_next);
 
         BIND(&inner_next);
@@ -1548,7 +1525,8 @@ TF_BUILTIN(RegExpPrototypeCompile, RegExpBuiltinsAssembler) {
       BIND(&next);
     }
 
-    TNode<String> const new_flags = FlagsGetter(context, pattern, true);
+    TNode<String> const new_flags =
+        FlagsGetter(context, CAST(pattern), Int32TrueConstant());
     TNode<Object> const new_pattern =
         LoadObjectField(pattern, JSRegExp::kSourceOffset);
 
@@ -1961,7 +1939,8 @@ void RegExpMatchAllAssembler::Generate(TNode<Context> context,
     // 4. Let C be ? SpeciesConstructor(R, %RegExp%).
     // 5. Let flags be ? ToString(? Get(R, "flags")).
     // 6. Let matcher be ? Construct(C, « R, flags »).
-    TNode<String> flags = FlagsGetter(context, fast_regexp, true);
+    TNode<String> flags =
+        FlagsGetter(context, fast_regexp, Int32TrueConstant());
     var_matcher = RegExpCreate(context, native_context, source, flags);
     CSA_ASSERT(this,
                IsFastRegExpPermissive(context, CAST(var_matcher.value())));

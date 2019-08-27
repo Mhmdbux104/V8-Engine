@@ -82,9 +82,9 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                             TNode<String> string,
                                             const bool is_fastpath);
 
-  Node* ThrowIfNotJSReceiver(Node* context, Node* maybe_receiver,
-                             MessageTemplate msg_template,
-                             char const* method_name);
+  TNode<Object> ThrowIfNotJSReceiver(Node* context, Node* maybe_receiver,
+                                     MessageTemplate msg_template,
+                                     char const* method_name);
 
   TNode<BoolT> IsReceiverInitialRegExpPrototype(SloppyTNode<Context> context,
                                                 SloppyTNode<Object> receiver);
@@ -151,8 +151,8 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   void BranchIfFastRegExpResult(Node* const context, Node* const object,
                                 Label* if_isunmodified, Label* if_ismodified);
 
-  TNode<String> FlagsGetter(Node* const context, Node* const regexp,
-                            bool is_fastpath);
+  TNode<String> FlagsGetter(TNode<Context> context, TNode<Object> regexp,
+                            TNode<BoolT> is_fastpath);
 
   TNode<BoolT> FastFlagGetter(TNode<JSRegExp> regexp, JSRegExp::Flag flag);
   TNode<BoolT> FastFlagGetterGlobal(TNode<JSRegExp> regexp) {
