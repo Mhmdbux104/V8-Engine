@@ -443,6 +443,24 @@
     },
     {
       "key": {
+        "uuid": "54fa95f8_80702d51",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T20:35:10Z",
+      "side": 1,
+      "message": "In the new patchset, it\u0027s all in one place, so I guess it\u0027s ok?",
+      "parentUuid": "ded58729_0926ac2e",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fa515a1_7a2e6f8f",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -513,6 +531,24 @@
     },
     {
       "key": {
+        "uuid": "c67cab58_078bf89e",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T20:35:10Z",
+      "side": 1,
+      "message": "I agree, the Smi-range check doesn\u0027t makes sense.\nI don\u0027t think it overflows in practice, we start optimizing at 2 ticks, so unless we have a deopt-loop...\nI guess it could be unsigned, but it doesn\u0027t really matter, and I plan to do an experiment with exponential back-off for deoptimizations, which needs it to be signed.",
+      "parentUuid": "8c4135a5_c6ad9142",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4558a94f_fc88a656",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 3
@@ -545,6 +581,24 @@
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a75edd_fa4927b1",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T20:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9d56cb_6f3674de",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
