@@ -16,6 +16,24 @@
       "revId": "eeb0df632f31caa80d844789ceade641e638d19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ab6bcb_1becd824",
+        "filename": "src/heap/invalidated-slots-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-27T12:15:48Z",
+      "side": 0,
+      "message": "Yes that should work. Removing this case sounds good.",
+      "parentUuid": "c0b472ec_d5d28a02",
+      "revId": "eeb0df632f31caa80d844789ceade641e638d19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
