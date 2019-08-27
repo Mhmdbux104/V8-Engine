@@ -2027,6 +2027,9 @@ struct SampleInfo {
 };
 
 struct MemoryRange {
+  MemoryRange() = default;
+  MemoryRange(const void* start, size_t length_in_bytes)
+      : start(start), length_in_bytes(length_in_bytes) {}
   const void* start = nullptr;
   size_t length_in_bytes = 0;
 };
