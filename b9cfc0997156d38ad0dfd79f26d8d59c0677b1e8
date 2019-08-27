@@ -2,6 +2,205 @@
   "comments": [
     {
       "key": {
+        "uuid": "c6f8df7a_78eac643",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "Pretty amazing results.",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0608d5b6_4803685b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "Maybe it\u0027s just me but I find it hard to understand this sentence.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bae8f08_7bb83d2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "Could you repeat the new formula below in addition to the textual description here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68532914_da63ef09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "q: Is there a bug for this? Previous discussions etc?",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f297e3f_09741a7d",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "nit: no action needed since this seems to be common practice here, but the overload for \u0027bytecode\u0027 to mean actually mean \u0027bytecode array\u0027 confused me a bit.",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266fb70d_35b15047",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "So a \n\n DCHECK(length \u003e FLAG_max_inlined_bytecode_size_small)\n DCHECK(length \u003c\u003d FLAG_max_inlined_bytecode_size)\n\nwould be valid here (to satisfy the 0 \u003c\u003d result \u003c\u003d 1)?",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a0c2b1_bb7aa3ce",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "Naive question: here, we are looking at a candidate function and deciding whether or not to inline it. \n\nWhy are we considering all contained functions at at this point? Is it not possible to inline some of the contained functions, but not all? Or maybe I\u0027m misunderstanding what the list of `candidate.bytecode` is, is it all contained callees of `candidate`?\n\nWhat is the thought behind making this limit multiplicative? Is it okay that a single small (or large) bytecode array skews the limit? That many bytecode arrays reduce the limit?",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e05b8ac1_99854297",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "I feel like this could use more documentation, especially since half of the calculation happens at another spot when setting the frequency.",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa515a1_7a2e6f8f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "Should CallFrequency now consistently refer to this value `invocation_count / ticks`? If so, please document that next to the class declaration. \n\nIf not, a brief mention of the different ways CallFrequency is used would also be helpful. Note the other use site at BytecodeGraphBuilder::ComputeCallFrequency.",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2aa120e_341423aa",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "q: Why are we checking for Smi::kMaxValue when the underlying field is int32?\n\nAnd orthogonal: do you know how often we max out? If the answer is never or very infrequently, what about \n\n  set_total_profiler_ticks(base::saturated_cast\u003cint32_t\u003e(function.feedback_vector().total_profiler_ticks() + 1)\n\nAnd a final one: should these tick fields be unsigned?",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4558a94f_fc88a656",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "Since you\u0027re here, could you clarify this and line 560 below? The distinction between L555 and L557 is especially confusing to me, they seem to be used very similarly (https://cs.chromium.org/chromium/src/v8/src/compiler/js-inlining-heuristic.cc?l\u003d693\u0026rcl\u003d0faa1ec736a758eac44f1cedf4d93ab7f90c9f1a).",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a728ac63_88cf1d21",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 3
@@ -37,6 +236,30 @@
       "side": 1,
       "message": "s/metric/unit",
       "parentUuid": "a728ac63_88cf1d21",
+      "range": {
+        "startLine": 567,
+        "startChar": 37,
+        "endLine": 567,
+        "endChar": 41
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b0bad49_842d71b1",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T07:16:58Z",
+      "side": 1,
+      "message": "Yes please 👍",
+      "parentUuid": "c061f917_52983fbb",
       "range": {
         "startLine": 567,
         "startChar": 37,
