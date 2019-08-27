@@ -133,7 +133,9 @@ enum class SpaceAccountingMode { kSpaceAccounted, kSpaceUnaccounted };
 enum RememberedSetType {
   OLD_TO_NEW,
   OLD_TO_OLD,
-  NUMBER_OF_REMEMBERED_SET_TYPES = OLD_TO_OLD + 1
+  OLD_TO_NEW_SWEEPING,
+  NUMBER_OF_INVALIDATED_SLOTS_TYPES = OLD_TO_NEW_SWEEPING,
+  NUMBER_OF_REMEMBERED_SET_TYPES = OLD_TO_NEW_SWEEPING + 1
 };
 
 // A free list category maintains a linked list of free memory blocks.
@@ -635,9 +637,9 @@ class MemoryChunk : public BasicMemoryChunk {
       + kIntptrSize                  // intptr_t live_byte_count_
       + kSystemPointerSize * NUMBER_OF_REMEMBERED_SET_TYPES  // SlotSet* array
       + kSystemPointerSize *
-            NUMBER_OF_REMEMBERED_SET_TYPES  // TypedSlotSet* array
+            NUMBER_OF_INVALIDATED_SLOTS_TYPES  // TypedSlotSet* array
       + kSystemPointerSize *
-            NUMBER_OF_REMEMBERED_SET_TYPES  // InvalidatedSlots* array
+            NUMBER_OF_INVALIDATED_SLOTS_TYPES  // InvalidatedSlots* array
       + kSystemPointerSize  // std::atomic<intptr_t> high_water_mark_
       + kSystemPointerSize  // base::Mutex* mutex_
       + kSystemPointerSize  // std::atomic<ConcurrentSweepingState>
@@ -942,8 +944,8 @@ class MemoryChunk : public BasicMemoryChunk {
   // set for large pages. In the latter case the number of entries in the array
   // is ceil(size() / kPageSize).
   SlotSet* slot_set_[NUMBER_OF_REMEMBERED_SET_TYPES];
-  TypedSlotSet* typed_slot_set_[NUMBER_OF_REMEMBERED_SET_TYPES];
-  InvalidatedSlots* invalidated_slots_[NUMBER_OF_REMEMBERED_SET_TYPES];
+  TypedSlotSet* typed_slot_set_[NUMBER_OF_INVALIDATED_SLOTS_TYPES];
+  InvalidatedSlots* invalidated_slots_[NUMBER_OF_INVALIDATED_SLOTS_TYPES];
 
   // Assuming the initial allocation on a page is sequential,
   // count highest number of bytes ever allocated on the page.

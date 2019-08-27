@@ -2853,7 +2853,10 @@ HeapObject Heap::CreateFillerObjectAt(Address addr, int size,
     }
   }
   if (clear_slots_mode == ClearRecordedSlots::kYes) {
-    ClearRecordedSlotRange(addr, addr + size);
+    MemoryChunk* chunk = MemoryChunk::FromAddress(addr);
+    if (!chunk->SweepingDone()) {
+      ClearRecordedSlotRange(addr, addr + size);
+    }
   }
 
   // At this point, we may be deserializing the heap from a snapshot, and
@@ -2994,8 +2997,11 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   // Technically in new space this write might be omitted (except for
   // debug mode which iterates through the heap), but to play safer
   // we still do it.
+  ClearRecordedSlots clear_recorded_slots = MayContainRecordedSlots(object)
+                                                ? ClearRecordedSlots::kYes
+                                                : ClearRecordedSlots::kNo;
   HeapObject filler =
-      CreateFillerObjectAt(old_start, bytes_to_trim, ClearRecordedSlots::kYes);
+      CreateFillerObjectAt(old_start, bytes_to_trim, clear_recorded_slots);
 
   // Initialize header of the trimmed array. Since left trimming is only
   // performed on pages which are not concurrently swept creating a filler
@@ -3124,8 +3130,11 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   // we still do it.
   // We do not create a filler for objects in a large object space.
   if (!IsLargeObject(object)) {
+    ClearRecordedSlots clear_recorded_slots = MayContainRecordedSlots(object)
+                                                  ? ClearRecordedSlots::kYes
+                                                  : ClearRecordedSlots::kNo;
     HeapObject filler =
-        CreateFillerObjectAt(new_end, bytes_to_trim, ClearRecordedSlots::kNo);
+        CreateFillerObjectAt(new_end, bytes_to_trim, clear_recorded_slots);
     DCHECK(!filler.is_null());
     // Clear the mark bits of the black area that belongs now to the filler.
     // This is an optimization. The sweeper will release black fillers anyway.
