@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e9888fc4_fc121967",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-27T10:03:58Z",
+      "side": 1,
+      "message": "+1 great results. Do you have results for v8.browsing_[mobile/desktop]? Could you add them here if so (I think it would be even more interesting to know the reduction in TF compile time for web pages than benchmarks).",
+      "parentUuid": "c6f8df7a_78eac643",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0608d5b6_4803685b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -82,6 +100,29 @@
     },
     {
       "key": {
+        "uuid": "bfda134a_4da999fa",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-27T10:03:58Z",
+      "side": 1,
+      "message": "How about calling this stable_profiler_ticks or similar (since it is reset on feedback updates).",
+      "range": {
+        "startLine": 1361,
+        "startChar": 2,
+        "endLine": 1361,
+        "endChar": 16
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f297e3f_09741a7d",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 3
@@ -133,6 +174,24 @@
     },
     {
       "key": {
+        "uuid": "3ebdc8c0_fb093353",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-27T10:03:58Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong Tobias, but I believe the candidates here are polymorphic inline candidates - i.e., all functions seen for the current call site, not all inlining candidates for the whole function. I think we need to all-or-nothing inlining of polymorphic call sites, hence the multiplicative.",
+      "parentUuid": "80a0c2b1_bb7aa3ce",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e05b8ac1_99854297",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 3
@@ -178,6 +237,24 @@
       "writtenOn": "2019-08-27T07:16:58Z",
       "side": 1,
       "message": "q: Why are we checking for Smi::kMaxValue when the underlying field is int32?\n\nAnd orthogonal: do you know how often we max out? If the answer is never or very infrequently, what about \n\n  set_total_profiler_ticks(base::saturated_cast\u003cint32_t\u003e(function.feedback_vector().total_profiler_ticks() + 1)\n\nAnd a final one: should these tick fields be unsigned?",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4135a5_c6ad9142",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-27T10:03:58Z",
+      "side": 1,
+      "message": "+1 to Jakob\u0027s comments. Could you also do this for profiler_ticks as well.",
+      "parentUuid": "b2aa120e_341423aa",
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
