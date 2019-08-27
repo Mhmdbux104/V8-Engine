@@ -675,6 +675,10 @@ class Isolate final : private HiddenFactory {
     return &thread_local_top()->js_entry_sp_;
   }
 
+  std::vector<MemoryRange>* GetCodePages() const;
+
+  void SetCodePages(std::vector<MemoryRange>* new_code_pages);
+
   // Returns the global object of the current context. It could be
   // a builtin object, or a JS global object.
   inline Handle<JSGlobalObject> global_object();
@@ -1886,6 +1890,8 @@ class Isolate final : private HiddenFactory {
   // know if this is the case, so I'm preserving it for now.
   base::Mutex thread_data_table_mutex_;
   ThreadDataTable thread_data_table_;
+
+  std::atomic<std::vector<MemoryRange>*> code_pages_{nullptr};
 
   // Enables the host application to provide a mechanism for recording a
   // predefined set of data as crash keys to be used in postmortem debugging
