@@ -1188,7 +1188,16 @@ struct GraphBuilderPhase {
     if (data->info()->is_bailout_on_uninitialized()) {
       flags |= BytecodeGraphBuilderFlag::kBailoutOnUninitialized;
     }
-    CallFrequency frequency(1.0f);
+    double invocation_count =
+        data->info()->closure()->feedback_vector().invocation_count();
+    double ticks =
+        data->info()->closure()->feedback_vector().total_profiler_ticks();
+    if (ticks == 0) {
+      // Avoid dividing by 0.
+      ticks = 1;
+    }
+    double executed_bytecode_bytes = ticks * FLAG_interrupt_budget;
+    CallFrequency frequency(invocation_count / (executed_bytecode_bytes / KB));
     BuildGraphFromBytecode(
         data->broker(), temp_zone, data->info()->bytecode_array(),
         data->info()->shared_info(),
