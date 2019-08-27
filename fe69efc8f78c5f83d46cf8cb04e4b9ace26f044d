@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "881e5dc1_58c0aa87",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-08-27T12:07:02Z",
+      "side": 1,
+      "message": "calling it current_dir should be fine. it should also live in the line above since it stays the same throughout iterations",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 13
+      },
+      "revId": "fe69efc8f78c5f83d46cf8cb04e4b9ace26f044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d090d3_b7fbf6d5",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-08-27T12:07:02Z",
+      "side": 1,
+      "message": "should be a private subroutine with a descriptive name since _get_source_flags does the same",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 68
+      },
+      "revId": "fe69efc8f78c5f83d46cf8cb04e4b9ace26f044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2680b5_42f6fba9",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-08-27T12:07:02Z",
+      "side": 1,
+      "message": "This TestLoader inherits {extensions} from JSTestLoader, is it necessary to override https://cs.chromium.org/chromium/src/v8/tools/testrunner/local/testsuite.py?rcl\u003d861de80c1df35894c6a4c8b6873593c76af8042a\u0026l\u003d208\n?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "fe69efc8f78c5f83d46cf8cb04e4b9ace26f044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
