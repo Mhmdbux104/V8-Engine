@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc4015cb_7a7f7d45",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T06:24:11Z",
+      "side": 1,
+      "message": "nit: Let\u0027s move this down to just below the first use, e.g. in L37. Also, no need for the \u0027var\u0027 prefix (we used to add that for CSA Variables to clarify we were not dealing with a Node*).",
+      "revId": "adb77f4ca95dd1fcbe25814fd86f88f0111284ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7061882e_cb9f41a2",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T06:24:11Z",
+      "side": 1,
+      "message": "nit: Reduce nesting by `TaggedIsSmi \u0026\u0026 maxLength \u003c\u003d stringLength`.",
+      "revId": "adb77f4ca95dd1fcbe25814fd86f88f0111284ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c83fc1_5176f6f2",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T06:24:11Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t seem very descriptive to me; could you describe in plain text what\u0027s going on or just remove the comment otherwise? \n\nLikewise in L30, the comment is just repeating the code immediately below (in CSA it made slightly more sense because we couldn\u0027t just write \u0027max_length \u003c\u003d string_length\u0027 back then).",
+      "revId": "adb77f4ca95dd1fcbe25814fd86f88f0111284ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e581b5_7112b7c8",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T06:24:11Z",
+      "side": 1,
+      "message": "nit: Feel free to leave whitespace between \u0027paragraphs\u0027 :)",
+      "revId": "adb77f4ca95dd1fcbe25814fd86f88f0111284ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b70a25d_ab055be9",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T06:24:11Z",
+      "side": 1,
+      "message": "nit: \u0027padding\u0027 instead of \u0027varPad\u0027. Or move closer to the spec and call it \u0027filler\u0027.",
+      "revId": "adb77f4ca95dd1fcbe25814fd86f88f0111284ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3957e5_0c0821ec",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T06:24:11Z",
+      "side": 1,
+      "message": "Multi",
+      "revId": "adb77f4ca95dd1fcbe25814fd86f88f0111284ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41a59330_e36d17c7",
         "filename": "src/builtins/string-pad.tq",
         "patchSetId": 1
