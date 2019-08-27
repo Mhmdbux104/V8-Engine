@@ -1176,7 +1176,9 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   // local variables of this scope.
   Variable* DeclarePrivateName(const AstRawString* name, VariableMode mode,
                                bool* was_added);
-
+  // Declare a private name and make sure it is hole initialized.
+  Variable* DeclarePrivateName(Declaration* decl, const AstRawString* name,
+                               VariableMode mode, bool* was_added);
   void AddUnresolvedPrivateName(VariableProxy* proxy);
 
   // Try resolving all unresolved private names found in the current scope.
@@ -1211,6 +1213,11 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
                                  int class_token_pos);
   Variable* brand() {
     return rare_data_ == nullptr ? nullptr : rare_data_->brand;
+  }
+
+  bool has_private_names() {
+    return rare_data_ != nullptr &&
+           rare_data_->private_name_map.occupancy() > 0;
   }
 
  private:

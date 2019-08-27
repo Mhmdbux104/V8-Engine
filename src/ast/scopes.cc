@@ -2361,6 +2361,18 @@ Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
   return result;
 }
 
+Variable* ClassScope::DeclarePrivateName(Declaration* decl,
+                                         const AstRawString* name,
+                                         VariableMode mode, bool* was_added) {
+  Variable* var = DeclarePrivateName(name, mode, was_added);
+  if (*was_added) {
+    decls_.Add(decl);
+    var->ForceHoleInitialization();
+    decl->set_var(var);
+  }
+  return var;
+}
+
 Variable* ClassScope::LookupLocalPrivateName(const AstRawString* name) {
   if (rare_data_ == nullptr) {
     return nullptr;
