@@ -124,6 +124,36 @@ struct is_same<T> : public std::true_type {};
 template <typename T, typename... Ts>
 struct is_same<T, T, Ts...> : public is_same<T, Ts...> {};
 
+// conjunction<vals...>::value is true iff all vals are true.
+template <bool... vals>
+struct conjunction;
+template <>
+struct conjunction<> : std::true_type {};
+template <bool head, bool... tail>
+struct conjunction<head, tail...>
+    : std::conditional<head, conjunction<tail...>, std::false_type>::type {};
+
+// disjunction<vals...>::value is true iff any val in vals is true.
+template <bool... vals>
+struct disjunction;
+template <>
+struct disjunction<> : std::false_type {};
+template <bool head, bool... tail>
+struct disjunction<head, tail...>
+    : std::conditional<head, std::true_type, disjunction<tail...>>::type {};
+
+// is_convertible_in_list<T, List...>::value is true if T is convertible to any
+// type in List.
+template <typename T, typename... List>
+using is_convertible_in_list =
+    disjunction<std::is_convertible<T, List>::value...>;
+
+// is_convertible_in_list<T, List...>::value is true if any type in List is
+// convertible to T.
+template <typename T, typename... List>
+using is_convertible_from_list =
+    disjunction<std::is_convertible<List, T>::value...>;
+
 }  // namespace base
 }  // namespace v8
 

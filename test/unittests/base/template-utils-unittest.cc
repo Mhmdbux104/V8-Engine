@@ -164,6 +164,40 @@ TEST(TemplateUtilsTest, FoldToTuple) {
   DCHECK_EQ(input, result);
 }
 
+TEST(TemplateUtilsTest, ConjunctionEmptyFalse) {
+  constexpr bool val = base::conjunction<>::value;
+  CHECK_EQ(val, false);
+}
+
+TEST(TemplateUtilsTest, ConjunctionOfTruesIsTrue) {
+  constexpr bool val =
+      base::conjunction<true, true, true, true, true, true>::value;
+  CHECK_EQ(val, true);
+}
+
+TEST(TemplateUtilsTest, ConjunctionOfTruesOneFalseIsFalse) {
+  constexpr bool val =
+      base::conjunction<true, true, true, false, true, true>::value;
+  CHECK_EQ(val, false);
+}
+
+TEST(TemplateUtilsTest, DisjunctionEmptyTrue) {
+  constexpr bool val = base::disjunction<>::value;
+  CHECK_EQ(val, true);
+}
+
+TEST(TemplateUtilsTest, DisjunctionOfFalsesIsFalse) {
+  constexpr bool val =
+      base::disjunction<false, false, false, false, false, false>::value;
+  CHECK_EQ(val, false);
+}
+
+TEST(TemplateUtilsTest, DisjunctionOfTruesOneTrueIsTrue) {
+  constexpr bool val =
+      base::disjunction<false, false, false, true, false, false>::value;
+  CHECK_EQ(val, true);
+}
+
 }  // namespace template_utils_unittest
 }  // namespace base
 }  // namespace v8
