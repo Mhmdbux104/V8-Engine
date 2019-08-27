@@ -3185,7 +3185,7 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
 
       /* Property */
       case Token::PERIOD: {
-        if (is_optional) {
+        if (V8_UNLIKELY(is_optional)) {
           ReportUnexpectedToken(Next());
           return impl()->FailureExpression();
         }
@@ -3250,14 +3250,14 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
 
       default:
         /* Optional Property */
-        if (is_optional) {
+        if (V8_UNLIKELY(is_optional)) {
           DCHECK_EQ(scanner()->current_token(), Token::QUESTION_PERIOD);
           int pos = position();
           ExpressionT key = ParsePropertyOrPrivatePropertyName();
           result = factory()->NewProperty(result, key, pos, is_optional);
           break;
         }
-        if (optional_chaining) {
+        if (V8_UNLIKELY(optional_chaining)) {
           impl()->ReportMessageAt(scanner()->peek_location(),
                                   MessageTemplate::kOptionalChainingNoTemplate);
           return impl()->FailureExpression();
@@ -3268,8 +3268,9 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
         break;
     }
     is_optional = false;
-  } while (is_optional || Token::IsPropertyOrCall(peek()));
-  if (optional_chaining) return factory()->NewOptionalChain(result);
+  } while (Token::IsPropertyOrCall(peek()) || V8_UNLIKELY(is_optional));
+  if (V8_UNLIKELY(optional_chaining))
+    return factory()->NewOptionalChain(result);
   return result;
 }
 
