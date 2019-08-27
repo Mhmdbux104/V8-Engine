@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96cce7bf_23def190",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-27T14:31:08Z",
+      "side": 1,
+      "message": "I\u0027m not keen on this being another implicit part of the logic for ClassLiteral AST nodes - the logic in this AST node is already super complex and doesn\u0027t get captured by the AST. Could we instead make the parser add VariableDeclaration\u0027s for these slots and have them hole initialized by the variable declaration AST nodes?",
+      "range": {
+        "startLine": 2038,
+        "startChar": 0,
+        "endLine": 2047,
+        "endChar": 5
+      },
+      "revId": "ab1547343f8aada571f20bfb1b2548e8866e5ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
