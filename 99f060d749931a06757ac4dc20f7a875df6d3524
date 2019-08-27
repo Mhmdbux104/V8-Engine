@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd3b5318_3b1675c0",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-27T09:33:07Z",
+      "side": 1,
+      "message": "Is it possible to rely on the target already being aligned so as to look like a smi? Then you could just store it in the field without any shifting/masking, right?",
+      "parentUuid": "494e17fc_48799b65",
+      "range": {
+        "startLine": 1350,
+        "startChar": 10,
+        "endLine": 1350,
+        "endChar": 30
+      },
+      "revId": "99f060d749931a06757ac4dc20f7a875df6d3524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c981747_fab80b39",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 1
