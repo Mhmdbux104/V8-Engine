@@ -16,6 +16,24 @@
       "revId": "09d83d67811740cf2d6a87a6f095d9c1181ad695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61cc9e71_31816f31",
+        "filename": "test/mjsunit/compiler/diamond-followedby-branch.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-08-27T21:34:31Z",
+      "side": 1,
+      "message": "Thanks for taking a closer look at this. I updated the test case which now exposed the case where the branch is cloned in EffectControlLinearizer after the branch condition is replaced with a phi in BranchElimination. \n\nAs you mention before, I agree that the current TryCloneBranch is quite limited, but I want to isolate improving TryCloneBranch from this patch. I will be happy to continue improving TryCloneBranch with follow-up patches. Please let me know your thought.",
+      "parentUuid": "0d4a48e5_52455eeb",
+      "revId": "09d83d67811740cf2d6a87a6f095d9c1181ad695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
