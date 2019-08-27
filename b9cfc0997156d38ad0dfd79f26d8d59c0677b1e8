@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "89e95c18_8c20fc13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "I don\u0027t know how to test that without landing. Can you do it with try-perf?",
+      "parentUuid": "e9888fc4_fc121967",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0608d5b6_4803685b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -57,6 +75,30 @@
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98754892_f42a893d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0608d5b6_4803685b",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "3ce75276_fd57fcc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5bae8f08_7bb83d2f",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68532914_da63ef09",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -94,6 +160,24 @@
       "writtenOn": "2019-08-27T07:16:58Z",
       "side": 1,
       "message": "q: Is there a bug for this? Previous discussions etc?",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609a8b53_18a8ec6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "I\u0027m not aware of one.",
+      "parentUuid": "68532914_da63ef09",
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -123,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "4d3d633e_439613ae",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bfda134a_4da999fa",
+      "range": {
+        "startLine": 1361,
+        "startChar": 2,
+        "endLine": 1361,
+        "endChar": 16
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f297e3f_09741a7d",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 3
@@ -134,6 +242,24 @@
       "writtenOn": "2019-08-27T07:16:58Z",
       "side": 1,
       "message": "nit: no action needed since this seems to be common practice here, but the overload for \u0027bytecode\u0027 to mean actually mean \u0027bytecode array\u0027 confused me a bit.",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b28bcb_72742053",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Right, it\u0027s a pity we don\u0027t usually distinguish bytecode instructions from bytecode sequences, which we do for other kinds of code.",
+      "parentUuid": "9f297e3f_09741a7d",
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -154,6 +280,42 @@
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4587588_bc08bb18",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "266fb70d_35b15047",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8d32219_dc0b8606",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "266fb70d_35b15047",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +372,24 @@
     },
     {
       "key": {
+        "uuid": "b3137c7f_302488a3",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, I did indeed misunderstand the code and didn\u0027t think properly about polymorphic inlining. I think it would make sense to do the inlining decision for each polymorphic call individually, I\u0027ll rework this code.",
+      "parentUuid": "0e84aefa_29cc40ce",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e05b8ac1_99854297",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 3
@@ -227,6 +407,24 @@
     },
     {
       "key": {
+        "uuid": "ded58729_0926ac2e",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e05b8ac1_99854297",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fa515a1_7a2e6f8f",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -238,6 +436,24 @@
       "writtenOn": "2019-08-27T07:16:58Z",
       "side": 1,
       "message": "Should CallFrequency now consistently refer to this value `invocation_count / ticks`? If so, please document that next to the class declaration. \n\nIf not, a brief mention of the different ways CallFrequency is used would also be helpful. Note the other use site at BytecodeGraphBuilder::ComputeCallFrequency.",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12674493_e48ad125",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "It now always has this meaning, thanks!",
+      "parentUuid": "0fa515a1_7a2e6f8f",
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -290,6 +506,24 @@
       "writtenOn": "2019-08-27T07:16:58Z",
       "side": 1,
       "message": "Since you\u0027re here, could you clarify this and line 560 below? The distinction between L555 and L557 is especially confusing to me, they seem to be used very similarly (https://cs.chromium.org/chromium/src/v8/src/compiler/js-inlining-heuristic.cc?l\u003d693\u0026rcl\u003d0faa1ec736a758eac44f1cedf4d93ab7f90c9f1a).",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9d56cb_6f3674de",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Small functions can violate max_inlined_bytecode_size_cumulative, but not max_inlined_bytecode_size_absolute. I\u0027ll add it to the description.",
+      "parentUuid": "4558a94f_fc88a656",
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -364,6 +598,30 @@
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb3b1f1c_728a130b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T12:08:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b0bad49_842d71b1",
+      "range": {
+        "startLine": 567,
+        "startChar": 37,
+        "endLine": 567,
+        "endChar": 41
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
