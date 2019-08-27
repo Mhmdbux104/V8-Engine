@@ -34,6 +34,24 @@
       "revId": "09d83d67811740cf2d6a87a6f095d9c1181ad695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "527c1f13_d8ec613b",
+        "filename": "test/mjsunit/compiler/diamond-followedby-branch.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-27T21:57:47Z",
+      "side": 1,
+      "message": "Thanks for updating the test, I think now that it tests what it\u0027s supposed to test, it\u0027s all fine and I agree that improvements to TryCloneBranch belong in a different CL. Thank you for your efforts, I\u0027m looking forward to more improvements!",
+      "parentUuid": "61cc9e71_31816f31",
+      "revId": "09d83d67811740cf2d6a87a6f095d9c1181ad695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
