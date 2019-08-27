@@ -2080,15 +2080,18 @@ static void EmitHat(RegExpCompiler* compiler, RegExpNode* on_success,
   new_trace.InvalidateCurrentCharacter();
 
   Label ok;
-  if (new_trace.cp_offset() == 0) {
+  const bool check_at_start = new_trace.cp_offset() == 0;
+  if (check_at_start) {
     // The start of input counts as a newline in this context, so skip to
     // ok if we are at the start.
     assembler->CheckAtStart(&ok);
   }
-  // We already checked that we are not at the start of input so it must be
-  // OK to load the previous character.
+
+  // If we've already checked that we are not at the start of input, it's okay
+  // to load the previous character without bounds checks.
+  const bool can_skip_bounds_check = !check_at_start;
   assembler->LoadCurrentCharacter(new_trace.cp_offset() - 1,
-                                  new_trace.backtrack(), false);
+                                  new_trace.backtrack(), can_skip_bounds_check);
   if (!assembler->CheckSpecialCharacterClass('n', new_trace.backtrack())) {
     // Newline means \n, \r, 0x2028 or 0x2029.
     if (!compiler->one_byte()) {
@@ -2163,14 +2166,18 @@ void AssertionNode::BacktrackIfPrevious(
   Label* word = backtrack_if_previous == kIsNonWord ? &fall_through
                                                     : new_trace.backtrack();
 
-  if (new_trace.cp_offset() == 0) {
+  const bool check_at_start = new_trace.cp_offset() == 0;
+  if (check_at_start) {
     // The start of input counts as a non-word character, so the question is
     // decided if we are at the start.
     assembler->CheckAtStart(non_word);
   }
-  // We already checked that we are not at the start of input so it must be
-  // OK to load the previous character.
-  assembler->LoadCurrentCharacter(new_trace.cp_offset() - 1, &dummy, false);
+
+  // If we've already checked that we are not at the start of input, it's okay
+  // to load the previous character without bounds checks.
+  const bool can_skip_bounds_check = !check_at_start;
+  assembler->LoadCurrentCharacter(new_trace.cp_offset() - 1, &dummy,
+                                  can_skip_bounds_check);
   EmitWordCheck(assembler, word, non_word, backtrack_if_previous == kIsNonWord);
 
   assembler->Bind(&fall_through);
