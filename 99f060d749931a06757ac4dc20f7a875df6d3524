@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "494e17fc_48799b65",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-27T08:50:34Z",
+      "side": 1,
+      "message": "nit: Having a method that allocates but returns a raw pointer seems dangerous. We could return a handle instead, but then we would need to handlify the Smi for no good reason. Tough choice, up to you, but I slightly prefer returning a Handle\u003cT\u003e I think.",
+      "range": {
+        "startLine": 1350,
+        "startChar": 10,
+        "endLine": 1350,
+        "endChar": 30
+      },
+      "revId": "99f060d749931a06757ac4dc20f7a875df6d3524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c981747_fab80b39",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-08-27T08:50:34Z",
+      "side": 1,
+      "message": "This look GC-unsafe since {CallTargetForCaching} potentially allocates but {function_data} might have been dereferenced already. I think we need to split this into two statements.",
+      "range": {
+        "startLine": 1385,
+        "startChar": 2,
+        "endLine": 1386,
+        "endChar": 50
+      },
+      "revId": "99f060d749931a06757ac4dc20f7a875df6d3524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
