@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828078a0_70ed89c1",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-08-27T08:46:33Z",
+      "side": 1,
+      "message": "While you are here, could you please support IrOpcode::kCompressedHeapConstant in MachineRepresentationInferrer::Run so that you don\u0027t have to special case it here and in other similar methods.",
+      "revId": "452785f644a85e88f5e8141605f93adef1331d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
