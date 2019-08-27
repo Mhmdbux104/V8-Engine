@@ -184,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "65c438bf_49a6eebf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-27T12:34:59Z",
+      "side": 1,
+      "message": "There is a doc and linked tracking bug here:\nhttps://docs.google.com/document/d/11vSziXjXFZbDf4BTwOyN7afJEJ9NrZoe4zg26H0zyi8/edit?ts\u003d597f345e#heading\u003dh.8yjor5f5yai8",
+      "parentUuid": "609a8b53_18a8ec6e",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfda134a_4da999fa",
         "filename": "src/builtins/base.tq",
         "patchSetId": 3
