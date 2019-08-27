@@ -84,6 +84,20 @@ void ScopeIterator::Restart() {
   UnwrapEvaluationContext();
 }
 
+namespace {
+
+// Walks the scope chain upwards until a FUNCTION_SCOPE is found or we hit
+// the upper_bound scope.
+DeclarationScope* FindNextFunctionScope(Scope* scope, Scope* upper_bound) {
+  Scope* current = scope;
+  while (!current->is_function_scope() && current != upper_bound) {
+    current = current->outer_scope();
+  }
+  return current->AsDeclarationScope();
+}
+
+}  // namespace
+
 void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
   // Catch the case when the debugger stops in an internal function.
   Handle<SharedFunctionInfo> shared_info(function_->shared(), isolate_);
@@ -105,56 +119,45 @@ void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
     return;
   }
 
-  DCHECK_NE(IGNORE_NESTED_SCOPES, option);
-  bool ignore_nested_scopes = false;
-  if (shared_info->HasBreakInfo() && frame_inspector_ != nullptr) {
-    // The source position at return is always the end of the function,
-    // which is not consistent with the current scope chain. Therefore all
-    // nested with, catch and block contexts are skipped, and we can only
-    // inspect the function scope.
-    // This can only happen if we set a break point inside right before the
-    // return, which requires a debug info to be available.
-    Handle<DebugInfo> debug_info(shared_info->GetDebugInfo(), isolate_);
-
-    // Find the break point where execution has stopped.
-    BreakLocation location = BreakLocation::FromFrame(debug_info, GetFrame());
-
-    ignore_nested_scopes = location.IsReturn();
-  }
-
   // Reparse the code and analyze the scopes.
-  // Check whether we are in global, eval or function code.
-  if (scope_info->scope_type() == FUNCTION_SCOPE) {
-    // Inner function.
-    info_ = new ParseInfo(isolate_, shared_info);
-  } else {
-    // Global or eval code.
-    Handle<Script> script(Script::cast(shared_info->script()), isolate_);
-    info_ = new ParseInfo(isolate_, script);
-    if (scope_info->scope_type() == EVAL_SCOPE) {
-      info_->set_eval();
-      if (!context_->IsNativeContext()) {
-        info_->set_outer_scope_info(handle(context_->scope_info(), isolate_));
-      }
-      // Language mode may be inherited from the eval caller.
-      // Retrieve it from shared function info.
-      info_->set_language_mode(shared_info->language_mode());
-    } else if (scope_info->scope_type() == MODULE_SCOPE) {
-      DCHECK(info_->is_module());
-    } else {
-      DCHECK_EQ(SCRIPT_SCOPE, scope_info->scope_type());
+  Handle<Script> script(Script::cast(shared_info->script()), isolate_);
+  info_ = new ParseInfo(isolate_, script);
+  info_->set_eager();
+  if (scope_info->scope_type() == EVAL_SCOPE) {
+    info_->set_eval();
+    if (!context_->IsNativeContext()) {
+      info_->set_outer_scope_info(handle(context_->scope_info(), isolate_));
     }
+    // Language mode may be inherited from the eval caller.
+    // Retrieve it from shared function info.
+    info_->set_language_mode(shared_info->language_mode());
+  } else if (scope_info->scope_type() == MODULE_SCOPE) {
+    DCHECK(info_->is_module());
+  } else {
+    DCHECK(scope_info->scope_type() == SCRIPT_SCOPE ||
+           scope_info->scope_type() == FUNCTION_SCOPE);
   }
 
   if (parsing::ParseAny(info_, shared_info, isolate_) &&
       Rewriter::Rewrite(info_)) {
     info_->ast_value_factory()->Internalize(isolate_);
     closure_scope_ = info_->literal()->scope();
+    RetrieveScopeChain(closure_scope_);
+
+    // In case of a FUNCTION_SCOPE, the ScopeIterator expects
+    // {closure_scope_} to be set to the scope of the function.
+    // This will then be used to signal users of the ScopeIterator
+    // whether scopes are children (insode), or parents (outside)
+    // of the function using {InInnerScope}.
+    if (scope_info->scope_type() == FUNCTION_SCOPE) {
+      closure_scope_ = FindNextFunctionScope(current_scope_, closure_scope_);
+    }
 
     if (option == COLLECT_NON_LOCALS) {
       DCHECK(non_locals_.is_null());
-      non_locals_ = info_->literal()->scope()->CollectNonLocals(
-          isolate_, info_, StringSet::New(isolate_));
+
+      non_locals_ = closure_scope_->CollectNonLocals(isolate_, info_,
+                                                     StringSet::New(isolate_));
       if (!closure_scope_->has_this_declaration() &&
           closure_scope_->HasThisReference()) {
         non_locals_ = StringSet::Add(isolate_, non_locals_,
@@ -163,15 +166,6 @@ void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
     }
 
     CHECK(DeclarationScope::Analyze(info_));
-    if (ignore_nested_scopes) {
-      current_scope_ = closure_scope_;
-      start_scope_ = current_scope_;
-      if (closure_scope_->NeedsContext()) {
-        context_ = handle(context_->closure_context(), isolate_);
-      }
-    } else {
-      RetrieveScopeChain(closure_scope_);
-    }
     UnwrapEvaluationContext();
   } else {
     // A failed reparse indicates that the preparser has diverged from the
@@ -520,7 +514,14 @@ int ScopeIterator::GetSourcePosition() {
     DCHECK(!generator_.is_null());
     SharedFunctionInfo::EnsureSourcePositionsAvailable(
         isolate_, handle(generator_->function().shared(), isolate_));
-    return generator_->source_position();
+    // The source position of a generator function is equal to the
+    // start_position() of its scope. This would fail the search
+    // in {RetrieveScopeChain}, which *requires* a
+    // smaller then comparison for correct scopes when hitting break
+    // points at function literals.
+    // To fix this, we nudge the source position of the generator
+    // by 1, so the scope of the generator function is correctly found.
+    return generator_->source_position() + 1;
   }
 }
 
