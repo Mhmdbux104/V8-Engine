@@ -67,6 +67,10 @@ declare_args() {
   # Use Perfetto (https://perfetto.dev) as the default TracingController. Not
   # currently implemented.
   v8_use_perfetto = false
+
+  # Enable pointer compression (sets -dV8_COMPRESS_POINTERS).
+  v8_enable_pointer_compression = true
+  v8_enable_31bit_smis_on_64bit_arch = false
 }
 
 if (v8_use_external_startup_data == "") {
