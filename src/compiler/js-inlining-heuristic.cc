@@ -25,6 +25,15 @@ namespace {
 bool IsSmall(BytecodeArrayRef bytecode) {
   return bytecode.length() <= FLAG_max_inlined_bytecode_size_small;
 }
+// A number between 0 and 1 to scale the call frequency limit based on bytecode
+// size.
+double CallFrequencyLimit(BytecodeArrayRef bytecode) {
+  if (IsSmall(bytecode)) return 0;
+  return FLAG_min_inlining_frequency *
+         (bytecode.length() - FLAG_max_inlined_bytecode_size_small) /
+         (FLAG_max_inlined_bytecode_size -
+          FLAG_max_inlined_bytecode_size_small);
+}
 }  // namespace
 
 JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
@@ -107,6 +116,15 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
+  // Gather feedback on how often this call site has been hit before.
+  if (node->opcode() == IrOpcode::kJSCall) {
+    CallParameters const p = CallParametersOf(node->op());
+    candidate.frequency = p.frequency();
+  } else {
+    ConstructParameters const p = ConstructParametersOf(node->op());
+    candidate.frequency = p.frequency();
+  }
+
   bool can_inline_candidate = false, candidate_is_small = true;
   candidate.total_size = 0;
   Node* frame_state = NodeProperties::GetFrameStateInput(node);
@@ -154,6 +172,14 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     // A function reaching this point should always have its bytecode
     // serialized.
     BytecodeArrayRef bytecode = candidate.bytecode[i].value();
+    // Don't consider a {candidate} whose call frequency is below the threshold.
+    // The frequency is the estimated call count per KB of executed bytecode of
+    // the function we're optimizing. The threshold is scaled linearly based on
+    // the size of the {candidate}.
+    if (candidate.frequency.IsKnown() &&
+        candidate.frequency.value() < CallFrequencyLimit(bytecode)) {
+      candidate.can_inline_function[i] = false;
+    }
     if (candidate.can_inline_function[i]) {
       can_inline_candidate = true;
       candidate.total_size += bytecode.length();
@@ -161,15 +187,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     candidate_is_small = candidate_is_small && IsSmall(bytecode);
   }
   if (!can_inline_candidate) return NoChange();
-
-  // Gather feedback on how often this call site has been hit before.
-  if (node->opcode() == IrOpcode::kJSCall) {
-    CallParameters const p = CallParametersOf(node->op());
-    candidate.frequency = p.frequency();
-  } else {
-    ConstructParameters const p = ConstructParametersOf(node->op());
-    candidate.frequency = p.frequency();
-  }
 
   // Handling of special inlining modes right away:
   //  - For restricted inlining: stop all handling at this point.
@@ -181,14 +198,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       return InlineCandidate(candidate, false);
     case kGeneralInlining:
       break;
-  }
-
-  // Don't consider a {candidate} whose frequency is below the
-  // threshold, i.e. a call site that is only hit once every N
-  // invocations of the caller.
-  if (candidate.frequency.IsKnown() &&
-      candidate.frequency.value() < FLAG_min_inlining_frequency) {
-    return NoChange();
   }
 
   // Forcibly inline small functions here. In the case of polymorphic inlining
