@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0b472ec_d5d28a02",
+        "filename": "src/heap/invalidated-slots-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-08-27T12:07:10Z",
+      "side": 0,
+      "message": "I think we can now also get away without this line. We can handle the case when other objects are allocated in the invalidated range. Shall I try to remove this line as well?",
+      "revId": "eeb0df632f31caa80d844789ceade641e638d19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
