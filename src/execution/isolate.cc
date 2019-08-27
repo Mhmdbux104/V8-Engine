@@ -2307,6 +2307,20 @@ void Isolate::ReportPendingMessagesImpl(bool report_externally) {
   }
 }
 
+void Isolate::SetCodePages(std::vector<MemoryRange>* new_code_pages) {
+  // TODO(petermarshall) memory order.
+  // size_t total = 0;
+  // for (MemoryRange r : *new_code_pages) {
+  //   total += r.length_in_bytes;
+  // }
+  // PrintF("SetCodePages: size: %4zu storage: %3zu + %6zu
+  //total size: %.2f MiB\n",
+  //        new_code_pages->size(), sizeof(std::vector<MemoryRange>),
+  //        new_code_pages->capacity() * sizeof(MemoryRange),
+  //        total / 1024.0 / 1024.0);
+  code_pages_.store(new_code_pages);
+}
+
 void Isolate::ReportPendingMessages() {
   DCHECK(AllowExceptions::IsAllowed(this));
 
@@ -3058,6 +3072,8 @@ void Isolate::Deinit() {
   delete compiler_zone_;
   compiler_zone_ = nullptr;
   compiler_cache_ = nullptr;
+
+  if (code_pages_.load()) delete code_pages_.load();
 
   ClearSerializerData();
 
