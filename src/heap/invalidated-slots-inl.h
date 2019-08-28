@@ -28,9 +28,9 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
     ++iterator_;
     if (iterator_ != iterator_end_) {
       // Invalidated ranges must not overlap.
-      DCHECK_LE(invalidated_end_, iterator_->first.address());
-      invalidated_start_ = iterator_->first.address();
-      invalidated_end_ = invalidated_start_ + iterator_->second;
+      DCHECK_LE(invalidated_end_, iterator_->address());
+      invalidated_start_ = iterator_->address();
+      invalidated_end_ = invalidated_start_ + iterator_->Size();
       invalidated_object_ = HeapObject();
       invalidated_object_size_ = 0;
     } else {
@@ -48,8 +48,7 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
   if (invalidated_object_.is_null()) {
     invalidated_object_ = HeapObject::FromAddress(invalidated_start_);
     DCHECK(!invalidated_object_.IsFiller());
-    invalidated_object_size_ =
-        invalidated_object_.SizeFromMap(invalidated_object_.map());
+    invalidated_object_size_ = invalidated_object_.Size();
   }
   int offset = static_cast<int>(slot - invalidated_start_);
   DCHECK_GT(offset, 0);
@@ -72,35 +71,25 @@ void InvalidatedSlotsCleanup::Free(Address free_start, Address free_end) {
 
   if (iterator_ == iterator_end_) return;
 
-  // Ignore invalidated objects before free region
-  while (free_start >= invalidated_end_) {
+  // Ignore invalidated objects that start before free region
+  while (invalidated_start_ < free_start) {
     ++iterator_;
     NextInvalidatedObject();
   }
 
-  // Loop here: Free region might contain multiple invalidated objects
-  while (free_end > invalidated_start_) {
-    // Case: Free region starts before current invalidated object
-    if (free_start <= invalidated_start_) {
-      iterator_ = invalidated_slots_->erase(iterator_);
-
-    } else {
-      // Case: Free region starts within current invalidated object
-      // (Can happen for right-trimmed objects)
-      iterator_++;
-    }
-
+  // Remove all invalidated objects that start within
+  // free region.
+  while (invalidated_start_ < free_end) {
+    iterator_ = invalidated_slots_->erase(iterator_);
     NextInvalidatedObject();
   }
 }
 
 void InvalidatedSlotsCleanup::NextInvalidatedObject() {
   if (iterator_ != iterator_end_) {
-    invalidated_start_ = iterator_->first.address();
-    invalidated_end_ = invalidated_start_ + iterator_->second;
+    invalidated_start_ = iterator_->address();
   } else {
     invalidated_start_ = sentinel_;
-    invalidated_end_ = sentinel_;
   }
 }
 
