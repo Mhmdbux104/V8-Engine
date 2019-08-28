@@ -468,8 +468,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   intptr_t ConstexprWordNot(intptr_t a) { return ~a; }
   uintptr_t ConstexprWordNot(uintptr_t a) { return ~a; }
 
-  TNode<BoolT> TaggedEqual(TNode<UnionT<Object, MaybeObject>> a,
-                           TNode<UnionT<Object, MaybeObject>> b) {
+  TNode<BoolT> TaggedEqual(TNode<RawTagged<Address>> a,
+                           TNode<RawTagged<Address>> b) {
     // We use very sketchy looking ReinterpretCasts here to avoid adding bit
     // casts (which mess with GVN since they introduce themselves into the
     // effect chain). It happens to be safe here, but don't try this at home!
@@ -483,8 +483,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     }
   }
 
-  TNode<BoolT> TaggedNotEqual(TNode<UnionT<Object, MaybeObject>> a,
-                              TNode<UnionT<Object, MaybeObject>> b) {
+  TNode<BoolT> TaggedNotEqual(TNode<RawTagged<Address>> a,
+                              TNode<RawTagged<Address>> b) {
     // We use very sketchy looking ReinterpretCasts here to avoid adding bit
     // casts (which mess with GVN since they introduce themselves into the
     // effect chain). It happens to be safe here, but don't try this at home!

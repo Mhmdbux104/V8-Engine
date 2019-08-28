@@ -124,6 +124,43 @@ struct is_same<T> : public std::true_type {};
 template <typename T, typename... Ts>
 struct is_same<T, T, Ts...> : public is_same<T, Ts...> {};
 
+// conjunction<Ts...>::value is true iff for all T in Ts, T::value
+// is true.
+template <typename... Ts>
+struct conjunction;
+template <>
+struct conjunction<> : std::true_type {};
+template <typename T>
+struct conjunction<T> : T {};
+template <typename THead, typename... TTail>
+struct conjunction<THead, TTail...>
+    : std::conditional<bool(THead::value), conjunction<TTail...>,
+                       std::false_type>::type {};
+
+// disjunction<Ts...>::value is true iff for any T in Ts, T::value
+// is true.
+template <typename... Ts>
+struct disjunction;
+template <>
+struct disjunction<> : std::false_type {};
+template <typename T>
+struct disjunction<T> : T {};
+template <typename THead, typename... TTail>
+struct disjunction<THead, TTail...>
+    : std::conditional<bool(THead::value), std::true_type,
+                       disjunction<TTail...>>::type {};
+
+// is_convertible_in_list<T, List...>::value is true if T is convertible to any
+// type in List.
+template <typename T, typename... List>
+using is_convertible_in_list =
+    disjunction<typename std::is_convertible<T, List>...>;
+
+// is_convertible_in_list<T, List...>::value is true if any type in List is
+// convertible to T.
+template <typename T, typename... List>
+using is_convertible_from_list = disjunction<std::is_convertible<List, T>...>;
+
 }  // namespace base
 }  // namespace v8
 

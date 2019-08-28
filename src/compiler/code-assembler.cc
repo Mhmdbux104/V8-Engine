@@ -27,8 +27,6 @@
 namespace v8 {
 namespace internal {
 
-constexpr MachineType MachineTypeOf<Smi>::value;
-constexpr MachineType MachineTypeOf<Object>::value;
 
 namespace compiler {
 

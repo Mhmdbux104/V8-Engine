@@ -8,11 +8,14 @@
 #include <initializer_list>
 #include <map>
 #include <memory>
+#include <type_traits>
 
 // Clients of this interface shouldn't depend on lots of compiler internals.
 // Do not include anything from src/compiler here!
 #include "src/base/macros.h"
+#include "src/base/template-utils.h"
 #include "src/base/type-traits.h"
+#include "src/base/union.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/machine-type.h"
@@ -28,6 +31,8 @@
 #include "src/objects/maybe-object.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball.h"
+#include "src/objects/smi.h"
+#include "src/objects/union.h"
 #include "src/runtime/runtime.h"
 #include "src/utils/allocation.h"
 #include "src/zone/zone-containers.h"
@@ -162,6 +167,17 @@ struct BoolT : Word32T {};
 template <class T1, class T2>
 struct PairT {};
 
+// is_subtype<T,U> is true when U is a base of T, or when T is implicitly
+// convertible to U.
+//
+// It is implemented with base::disjunction to avoid instantiating
+// std::is_convertible<T,U> when std::is_base_of<U,T> is already true -- this
+// allows it to be used with forward declarations of T as long as they are a
+// base of U.
+template <class T, class U>
+struct is_subtype : base::disjunction<std::is_base_of<U, T>,
+                                      std::is_convertible<T, U>>::type {};
+
 inline constexpr MachineType CommonMachineType(MachineType type1,
                                                MachineType type2) {
   return (type1 == type2) ? type1
@@ -178,29 +194,27 @@ struct MachineTypeOf {
 template <class Type, class Enable>
 constexpr MachineType MachineTypeOf<Type, Enable>::value;
 
-template <>
-struct MachineTypeOf<Object> {
-  static constexpr MachineType value = MachineType::AnyTagged();
-};
-template <>
-struct MachineTypeOf<MaybeObject> {
-  static constexpr MachineType value = MachineType::AnyTagged();
-};
-template <>
-struct MachineTypeOf<Smi> {
-  static constexpr MachineType value = MachineType::TaggedSigned();
-};
-template <class HeapObjectSubtype>
-struct MachineTypeOf<HeapObjectSubtype,
-                     typename std::enable_if<std::is_base_of<
-                         HeapObject, HeapObjectSubtype>::value>::type> {
-  static constexpr MachineType value = MachineType::TaggedPointer();
+template <class ObjectSubtype>
+struct MachineTypeOf<ObjectSubtype,
+                     typename std::enable_if<is_subtype<
+                         ObjectSubtype, RawTagged<Address>>::value>::type> {
+  static constexpr MachineType value =
+      is_subtype<ObjectSubtype, Smi>::value
+          ? MachineType::TaggedSigned()
+          : is_subtype<ObjectSubtype, HeapObject>::value
+                ? MachineType::TaggedPointer()
+                : MachineType::AnyTagged();
 };
 
-template <class HeapObjectSubtype>
+// Until C++17, we have to explicitly initialize the value in namespace scope.
+template <class ObjectSubtype>
 constexpr MachineType MachineTypeOf<
-    HeapObjectSubtype, typename std::enable_if<std::is_base_of<
-                           HeapObject, HeapObjectSubtype>::value>::type>::value;
+    ObjectSubtype, typename std::enable_if<is_subtype<
+                       ObjectSubtype, RawTagged<Address>>::value>::type>::value;
+
+STATIC_ASSERT(MachineTypeOf<Smi>::value == MachineType::TaggedSigned());
+STATIC_ASSERT(MachineTypeOf<Object>::value == MachineType::AnyTagged());
+STATIC_ASSERT(MachineTypeOf<HeapObject>::value == MachineType::TaggedPointer());
 
 template <class Type, class Enable = void>
 struct MachineRepresentationOf {
@@ -208,25 +222,18 @@ struct MachineRepresentationOf {
 };
 template <class T>
 struct MachineRepresentationOf<
-    T, typename std::enable_if<std::is_base_of<Object, T>::value>::type> {
-  static const MachineRepresentation value =
-      MachineTypeOf<T>::value.representation();
-};
-template <class T>
-struct MachineRepresentationOf<
-    T, typename std::enable_if<std::is_base_of<MaybeObject, T>::value>::type> {
-  static const MachineRepresentation value =
+    T,
+    typename std::enable_if<is_subtype<T, RawTagged<Address>>::value>::type> {
+  static constexpr MachineRepresentation value =
       MachineTypeOf<T>::value.representation();
 };
 
 template <class T>
 struct is_valid_type_tag {
-  static const bool value = std::is_base_of<Object, T>::value ||
-                            std::is_base_of<UntaggedT, T>::value ||
-                            std::is_base_of<MaybeObject, T>::value ||
-                            std::is_same<ExternalReference, T>::value;
-  static const bool is_tagged = std::is_base_of<Object, T>::value ||
-                                std::is_base_of<MaybeObject, T>::value;
+  static const bool value = is_subtype<T, RawTagged<Address>>::value ||
+                            is_subtype<T, UntaggedT>::value ||
+                            std::is_same<T, ExternalReference>::value;
+  static const bool is_tagged = is_subtype<T, RawTagged<Address>>::value;
 };
 
 template <class T1, class T2>
@@ -237,30 +244,7 @@ struct is_valid_type_tag<PairT<T1, T2>> {
 };
 
 template <class T1, class T2>
-struct UnionT;
-
-template <class T1, class T2>
-struct is_valid_type_tag<UnionT<T1, T2>> {
-  static const bool is_tagged =
-      is_valid_type_tag<T1>::is_tagged && is_valid_type_tag<T2>::is_tagged;
-  static const bool value = is_tagged;
-};
-
-template <class T1, class T2>
-struct UnionT {
-  static constexpr MachineType kMachineType =
-      CommonMachineType(MachineTypeOf<T1>::value, MachineTypeOf<T2>::value);
-  static const MachineRepresentation kMachineRepresentation =
-      kMachineType.representation();
-  static_assert(kMachineRepresentation != MachineRepresentation::kNone,
-                "no common representation");
-  static_assert(is_valid_type_tag<T1>::is_tagged &&
-                    is_valid_type_tag<T2>::is_tagged,
-                "union types are only possible for tagged values");
-};
-
-using Number = UnionT<Smi, HeapNumber>;
-using Numeric = UnionT<Number, BigInt>;
+using UnionT = TaggedUnion<T1, T2>;
 
 // A pointer to a builtin function, used by Torque's function pointers.
 using BuiltinPtr = Smi;
@@ -397,29 +381,14 @@ using CodeAssemblerVariableList = ZoneVector<CodeAssemblerVariable*>;
 using CodeAssemblerCallback = std::function<void()>;
 
 template <class T, class U>
-struct is_subtype {
-  static const bool value = std::is_base_of<U, T>::value;
-};
-template <class T1, class T2, class U>
-struct is_subtype<UnionT<T1, T2>, U> {
-  static const bool value =
-      is_subtype<T1, U>::value && is_subtype<T2, U>::value;
-};
-template <class T, class U1, class U2>
-struct is_subtype<T, UnionT<U1, U2>> {
-  static const bool value =
-      is_subtype<T, U1>::value || is_subtype<T, U2>::value;
-};
-template <class T1, class T2, class U1, class U2>
-struct is_subtype<UnionT<T1, T2>, UnionT<U1, U2>> {
-  static const bool value =
-      (is_subtype<T1, U1>::value || is_subtype<T1, U2>::value) &&
-      (is_subtype<T2, U1>::value || is_subtype<T2, U2>::value);
-};
-
-template <class T, class U>
 struct types_have_common_values {
-  static const bool value = is_subtype<T, U>::value || is_subtype<U, T>::value;
+  // Use is_base_of to catch the private inheritance of the UntaggedT tree, and
+  // is_constructible for everything else. Using is_constructible over
+  // is_assignable to catch explicit conversion, e.g. from Union<Smi,HeapNumber>
+  // to HeapObject.
+  static const bool value =
+      std::is_base_of<T, U>::value || std::is_base_of<U, T>::value ||
+      std::is_constructible<T, U>::value || std::is_constructible<U, T>::value;
 };
 template <class U>
 struct types_have_common_values<BoolT, U> {
