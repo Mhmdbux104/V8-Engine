@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "5db42f60_4fda002f",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-28T12:04:41Z",
+      "side": 1,
+      "message": "Done (returning a Handle now).\n\nRe alignment: yeah, can\u0027t rely on that unfortunately.",
+      "parentUuid": "b2ac3d01_68b66f67",
+      "range": {
+        "startLine": 1350,
+        "startChar": 10,
+        "endLine": 1350,
+        "endChar": 30
+      },
+      "revId": "99f060d749931a06757ac4dc20f7a875df6d3524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c981747_fab80b39",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 1
@@ -117,6 +141,30 @@
       "revId": "99f060d749931a06757ac4dc20f7a875df6d3524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "499c2aae_04909670",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-08-28T12:04:41Z",
+      "side": 1,
+      "message": "Done.\n\nYou\u0027re gonna put GCMole out of work if you keep giving such useful review comments :-P\n(By which I mean: thanks, I should have seen this myself!)",
+      "parentUuid": "2c981747_fab80b39",
+      "range": {
+        "startLine": 1385,
+        "startChar": 2,
+        "endLine": 1386,
+        "endChar": 50
+      },
+      "revId": "99f060d749931a06757ac4dc20f7a875df6d3524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
