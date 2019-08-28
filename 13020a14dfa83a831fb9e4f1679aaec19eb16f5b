@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bcb3fde_214de1cf",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-28T11:45:05Z",
+      "side": 1,
+      "message": "Remember that \"missing \" gets printed before, so I\u0027d change this to \n\"initial map on \" \u003c\u003c newtarget\n(The function name gets printed anyways)",
+      "revId": "13020a14dfa83a831fb9e4f1679aaec19eb16f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
