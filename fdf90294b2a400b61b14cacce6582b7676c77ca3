@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea292b3c_110d61a1",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-28T14:42:55Z",
+      "side": 1,
+      "message": "what was wrong with ::update here?",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 65
+      },
+      "revId": "fdf90294b2a400b61b14cacce6582b7676c77ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
