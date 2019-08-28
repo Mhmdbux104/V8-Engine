@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "81272e42_a1d2b180",
+        "filename": "src/compiler/allocation-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-28T12:11:08Z",
+      "side": 1,
+      "message": "You\u0027re right, but one of them is in AllocationBuilder itself, so we need the broker anyway. Should I then remove this helper?",
+      "parentUuid": "2500b857_e1660997",
+      "revId": "5a28215b914817111be05677344fe991ae07d83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5707e462_6ec64888",
         "filename": "src/compiler/allocation-builder.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "5a28215b914817111be05677344fe991ae07d83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "025c4eb5_65f03246",
+        "filename": "src/compiler/allocation-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-28T12:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5707e462_6ec64888",
+      "revId": "5a28215b914817111be05677344fe991ae07d83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
