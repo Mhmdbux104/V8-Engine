@@ -16,6 +16,46 @@
       "revId": "c5734600fcf6000c5cac478812ca967288327e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315ad7b5_07471916",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-28T11:42:58Z",
+      "side": 1,
+      "message": "DCHECK_GT etc",
+      "revId": "c5734600fcf6000c5cac478812ca967288327e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e8932c_16f3e680",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-28T11:42:58Z",
+      "side": 1,
+      "message": "Please call this total_ticks for clarity.",
+      "range": {
+        "startLine": 1193,
+        "startChar": 11,
+        "endLine": 1193,
+        "endChar": 16
+      },
+      "revId": "c5734600fcf6000c5cac478812ca967288327e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
