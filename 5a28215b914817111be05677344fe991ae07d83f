@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2500b857_e1660997",
+        "filename": "src/compiler/allocation-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-28T11:57:19Z",
+      "side": 1,
+      "message": "We have only four uses of this version of Store, maybe we can remove them? Then we don\u0027t even need the broker in AllocationBuilder.",
+      "revId": "5a28215b914817111be05677344fe991ae07d83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5707e462_6ec64888",
+        "filename": "src/compiler/allocation-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-28T11:57:19Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5a28215b914817111be05677344fe991ae07d83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
