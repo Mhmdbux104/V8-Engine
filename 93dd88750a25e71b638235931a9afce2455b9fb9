@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e342ad2e_6319503d",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-28T17:41:19Z",
+      "side": 1,
+      "message": "yes, in fact I can just use FlagsGetter directly.",
+      "parentUuid": "297e7335_f4406cb3",
+      "revId": "93dd88750a25e71b638235931a9afce2455b9fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c100de9_1a85c2a3",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "93dd88750a25e71b638235931a9afce2455b9fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5384c8f0_2aa70ab2",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-08-28T17:41:19Z",
+      "side": 1,
+      "message": "This macro has to call ToString (line 146) which is not in CSA::ThrowIfNotJSReceiver so I need to revise the CSA method.",
+      "parentUuid": "8c100de9_1a85c2a3",
+      "revId": "93dd88750a25e71b638235931a9afce2455b9fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
