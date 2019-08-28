@@ -1447,9 +1447,10 @@ Handle<Context> Factory::NewContext(RootIndex map_root_index, int size,
 }
 
 Handle<NativeContext> Factory::NewNativeContext() {
-  Handle<NativeContext> context = Handle<NativeContext>::cast(
-      NewContext(RootIndex::kNativeContextMap, NativeContext::kSize,
-                 NativeContext::NATIVE_CONTEXT_SLOTS, AllocationType::kOld));
+  Handle<NativeContext> context = Handle<NativeContext>::cast(NewContext(
+      RootIndex::kNativeContextMap,
+      Context::SizeForNativeContext(NativeContext::NATIVE_CONTEXT_SLOTS),
+      NativeContext::NATIVE_CONTEXT_SLOTS, AllocationType::kOld));
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(Context::unchecked_cast(Smi::zero()));
   context->set_extension(*the_hole_value());

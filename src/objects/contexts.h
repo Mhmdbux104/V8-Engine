@@ -254,6 +254,28 @@ enum ContextLookupFlags {
     slow_object_with_object_prototype_map)                                     \
   V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX, SimpleNumberDictionary,          \
     slow_template_instantiations_cache)                                        \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_2, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_2)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_3, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_3)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_4, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_4)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_5, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_5)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_6, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_6)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_7, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_7)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_8, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_8)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_9, SimpleNumberDictionary,        \
+    slow_template_instantiations_cache_9)                                      \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_10, SimpleNumberDictionary,       \
+    slow_template_instantiations_cache_10)                                     \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_11, SimpleNumberDictionary,       \
+    slow_template_instantiations_cache_11)                                     \
+  V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX_12, SimpleNumberDictionary,       \
+    slow_template_instantiations_cache_12)                                     \
   /* All *_FUNCTION_MAP_INDEX definitions used by Context::FunctionMapIndex */ \
   /* must remain together. */                                                  \
   V(SLOPPY_FUNCTION_MAP_INDEX, Map, sloppy_function_map)                       \
@@ -471,6 +493,12 @@ class Context : public HeapObject {
     return kHeaderSize + length * kTaggedSize;
   }
 
+  V8_INLINE static constexpr int SizeForNativeContext(int length) {
+    // TODO(ishell): switch to kTodoHeaderSize based approach once we no longer
+    // reference common Context fields via index
+    return kTodoHeaderSize + length * kTaggedSize;
+  }
+
   // Code Generation support.
   // Offset of the element from the beginning of object.
   V8_INLINE static constexpr int OffsetOfElementAt(int index) {
@@ -685,6 +713,8 @@ class NativeContext : public Context {
                                 NATIVE_CONTEXT_FIELDS_DEF)
 #undef NATIVE_CONTEXT_FIELDS_DEF
 
+  // using BodyDescriptor =
+  // FlexibleBodyDescriptor<kStartOfNativeContextFieldsOffset>;
   class BodyDescriptor;
 
   // The native context stores a list of all optimized code and a list of all
