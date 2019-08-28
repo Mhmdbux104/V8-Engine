@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "297e7335_f4406cb3",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T05:29:57Z",
+      "side": 1,
+      "message": "q: Is it possible to define the Fast/Slow versions in torque and pass constexpr true/false to RegExpBuiltinsAssembler::FlagsGetter?",
+      "revId": "93dd88750a25e71b638235931a9afce2455b9fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c100de9_1a85c2a3",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T05:29:57Z",
+      "side": 1,
+      "message": "This isn\u0027t regexp-specific, could you use CodeStubAssembler::ThrowIfNotJSReceiver instead and remove this method?",
+      "revId": "93dd88750a25e71b638235931a9afce2455b9fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
