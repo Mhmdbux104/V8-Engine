@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acf3a43b_4f682582",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-28T13:24:17Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "21594548c6f687ffd3ce31dfa41d59bdf7ea412a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f445307_6dd30786",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-28T13:24:17Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "21594548c6f687ffd3ce31dfa41d59bdf7ea412a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
