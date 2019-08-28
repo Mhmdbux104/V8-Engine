@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c5a5025_a6cac066",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3414,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-28T12:13:18Z",
+      "side": 0,
+      "message": "Alternative to the revert would be to not use the filter here and clear the invalidated set.",
+      "range": {
+        "startLine": 3414,
+        "startChar": 6,
+        "endLine": 3414,
+        "endChar": 79
+      },
+      "revId": "6abfd167a1ec05db4ce88bdb1e497c17d0ae78db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
