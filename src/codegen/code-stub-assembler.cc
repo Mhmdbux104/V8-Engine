@@ -107,6 +107,7 @@ void CodeStubAssembler::Check(const BranchGenerator& branch,
   branch(&ok, &not_ok);
 
   BIND(&not_ok);
+  DebugBreak();
   FailAssert(message, file, line, extra_nodes);
 
   BIND(&ok);
@@ -589,10 +590,15 @@ Node* CodeStubAssembler::SmiShiftBitsConstant() {
 }
 
 TNode<Smi> CodeStubAssembler::SmiFromInt32(SloppyTNode<Int32T> value) {
-  TNode<IntPtrT> value_intptr = ChangeInt32ToIntPtr(value);
-  TNode<Smi> smi =
-      BitcastWordToTaggedSigned(WordShl(value_intptr, SmiShiftBitsConstant()));
-  return smi;
+  if (COMPRESS_POINTERS_BOOL) {
+    static_assert(!COMPRESS_POINTERS_BOOL || (kSmiShiftSize + kSmiTagSize == 1),
+                  "Use shifting instead of add");
+    return BitcastWordToTaggedSigned(
+        ChangeInt32ToIntPtr(Int32Add(value, value)));
+
+  } else {
+    return SmiTag(ChangeInt32ToIntPtr(value));
+  }
 }
 
 TNode<BoolT> CodeStubAssembler::IsValidPositiveSmi(TNode<IntPtrT> value) {
@@ -612,9 +618,13 @@ TNode<Smi> CodeStubAssembler::SmiTag(SloppyTNode<IntPtrT> value) {
   if (ToInt32Constant(value, &constant_value) && Smi::IsValid(constant_value)) {
     return SmiConstant(constant_value);
   }
-  TNode<Smi> smi =
-      BitcastWordToTaggedSigned(WordShl(value, SmiShiftBitsConstant()));
-  return smi;
+  if (COMPRESS_POINTERS_BOOL) {
+    return SmiFromInt32(TruncateIntPtrToInt32(value));
+  } else {
+    TNode<Smi> smi =
+        BitcastWordToTaggedSigned(WordShl(value, SmiShiftBitsConstant()));
+    return smi;
+  }
 }
 
 TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
@@ -622,13 +632,24 @@ TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
   if (ToIntPtrConstant(value, &constant_value)) {
     return IntPtrConstant(constant_value >> (kSmiShiftSize + kSmiTagSize));
   }
-  return Signed(
-      WordSar(BitcastTaggedSignedToWord(value), SmiShiftBitsConstant()));
+  if (COMPRESS_POINTERS_BOOL) {
+    return ChangeInt32ToIntPtr(SmiToInt32(value));
+  } else {
+    return Signed(
+        WordSar(BitcastTaggedSignedToWord(value), SmiShiftBitsConstant()));
+  }
 }
 
 TNode<Int32T> CodeStubAssembler::SmiToInt32(SloppyTNode<Smi> value) {
-  TNode<IntPtrT> result = SmiUntag(value);
-  return TruncateIntPtrToInt32(result);
+  if (COMPRESS_POINTERS_BOOL) {
+    return Signed(
+        Word32Sar(TruncateIntPtrToInt32(BitcastTaggedSignedToWord(value)),
+                  SmiShiftBitsConstant()));
+
+  } else {
+    TNode<IntPtrT> result = SmiUntag(value);
+    return TruncateIntPtrToInt32(result);
+  }
 }
 
 TNode<Float64T> CodeStubAssembler::SmiToFloat64(SloppyTNode<Smi> value) {

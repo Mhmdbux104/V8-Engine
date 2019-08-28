@@ -10,6 +10,7 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/tagged-value-inl.h"
 #include "src/wasm/wasm-engine.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -146,16 +147,28 @@ void JSTypedArray::set_external_pointer(void* value) {
 
 ACCESSORS(JSTypedArray, base_pointer, Object, kBasePointerOffset)
 
+StrongTaggedValue JSTypedArray::base_pointer_raw() const {
+  return StrongTaggedValue(ReadField<Tagged_t>(kBasePointerOffset));
+}
+
 void* JSTypedArray::DataPtr() {
-  return reinterpret_cast<void*>(
-      base_pointer().ptr() + reinterpret_cast<intptr_t>(external_pointer()));
+  if (COMPRESS_POINTERS_BOOL) {
+    Address base = SafeDecompressTaggedAny(ptr(), base_pointer_raw().ptr());
+    return reinterpret_cast<void*>(
+        base + reinterpret_cast<intptr_t>(external_pointer()));
+
+  } else {
+    return reinterpret_cast<void*>(
+        base_pointer_raw().ptr() +
+        reinterpret_cast<intptr_t>(external_pointer()));
+  }
 }
 
 bool JSTypedArray::is_on_heap() const {
   DisallowHeapAllocation no_gc;
   // Checking that buffer()->backing_store() is not nullptr is not sufficient;
   // it will be nullptr when byte_length is 0 as well.
-  return base_pointer().ptr() == elements().ptr();
+  return base_pointer_raw() == elements();
 }
 
 // static

@@ -112,7 +112,14 @@ double ClobberDoubleRegisters(double x1, double x2, double x3, double x4);
                                                                               \
   static InternalType __RT_impl_##Name(Arguments args, Isolate* isolate)
 
+// #ifdef V8_COMPRESS_POINTERS
+// #define CONVERT_OBJECT(x)                          \
+//   SafeDecompressTaggedAny(isolate->isolate_root(), \
+//                           static_cast<Tagged_t>((x).ptr()))
+// #else
 #define CONVERT_OBJECT(x) (x).ptr()
+//#endif
+
 #define CONVERT_OBJECTPAIR(x) (x)
 
 #define RUNTIME_FUNCTION(Name) \
