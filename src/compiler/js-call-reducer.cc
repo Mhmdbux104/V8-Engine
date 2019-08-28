@@ -1745,7 +1745,7 @@ Reduction JSCallReducer::ReduceArrayFilter(
 
   Node* a;  // Construct the output array.
   {
-    AllocationBuilder ab(jsgraph(), effect, control);
+    AllocationBuilder ab(jsgraph(), effect, control, broker());
     ab.Allocate(initial_map.instance_size(), AllocationType::kYoung,
                 Type::Array());
     ab.Store(AccessBuilder::ForMap(), initial_map);
