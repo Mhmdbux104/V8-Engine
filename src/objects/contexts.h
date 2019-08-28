@@ -471,6 +471,14 @@ class Context : public HeapObject {
     return kHeaderSize + length * kTaggedSize;
   }
 
+  V8_INLINE static int SizeForSizeFromMap(InstanceType type, int length) {
+    if (NATIVE_CONTEXT_TYPE == type) {
+      return kTodoHeaderSize + length * kTaggedSize;
+    } else {
+      return SizeFor(length);
+    }
+  }
+
   // Code Generation support.
   // Offset of the element from the beginning of object.
   V8_INLINE static constexpr int OffsetOfElementAt(int index) {
