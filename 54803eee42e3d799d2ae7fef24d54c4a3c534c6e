@@ -16,6 +16,24 @@
       "revId": "54803eee42e3d799d2ae7fef24d54c4a3c534c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935ab2bb_ac908b9e",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-28T11:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0184491_ffee5335",
+      "revId": "54803eee42e3d799d2ae7fef24d54c4a3c534c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
