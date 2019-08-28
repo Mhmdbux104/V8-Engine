@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "239d4b65_7bc0d9b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T06:41:59Z",
+      "side": 1,
+      "message": "Just to make sure, `call_frequency` here is `invocation_count / (executed_bytecode_bytes/KB)` in pipeline.cc? \n\nTo be honest I\u0027m still not totally clear on how `ticks * interrupt_budget / KB` equals `executed_bytecode_bytes` (in pipeline.cc). Is the unit of `interrupt_budget` bytes per tick and does that guide how often ticks are incremented?",
+      "revId": "c5734600fcf6000c5cac478812ca967288327e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

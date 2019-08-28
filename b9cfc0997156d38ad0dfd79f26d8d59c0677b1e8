@@ -249,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "9b3a25af_ee0002a7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T06:41:59Z",
+      "side": 1,
+      "message": "Hm, as someone not intimately familiar with these mechanisms, I would never arrive at the intended meaning of `stable` when I see `stable_profiler_ticks`. The field itself isn\u0027t stable (in fact it\u0027s rather unstable), rather it\u0027s \u0027profiler ticks for current stable feedback state\u0027, right?\n\nI unfortunately don\u0027t have a much better name though; the best I can think of right now is `current_profiler_ticks`.\n\nNo strong opinion. In any case, IMHO a rename doesn\u0027t have to happen in this CL.",
+      "parentUuid": "4d3d633e_439613ae",
+      "range": {
+        "startLine": 1361,
+        "startChar": 2,
+        "endLine": 1361,
+        "endChar": 16
+      },
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f297e3f_09741a7d",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 3
@@ -281,6 +305,24 @@
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fff7b54_9f1e4839",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T06:41:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82b28bcb_72742053",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -461,6 +503,24 @@
     },
     {
       "key": {
+        "uuid": "d81f9f63_c3285a6a",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T06:41:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54fa95f8_80702d51",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fa515a1_7a2e6f8f",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -493,6 +553,24 @@
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f564b6_bc4717fc",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T06:41:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "12674493_e48ad125",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -549,6 +627,24 @@
     },
     {
       "key": {
+        "uuid": "c4ae3365_be49e5a0",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T06:41:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c67cab58_078bf89e",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4558a94f_fc88a656",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 3
@@ -599,6 +695,24 @@
       "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1789920d_5df745a6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T06:41:59Z",
+      "side": 1,
+      "message": "nit: Sorry, no intention to be extra-picky here, but the description is now extra-confusing to me :p Suggestion:\n\nmax_inlined_bytecode_size_cumulative: \"the soft limit for maximum cumulative size of bytecode considered for inlining (can be exceeded by small functions)\"\n\nmax_inlined_bytecode_size_absolute: \"the hard limit for maximum cumulative size of bytecode considered for inlining\"",
+      "parentUuid": "99a75edd_fa4927b1",
+      "revId": "b9cfc0997156d38ad0dfd79f26d8d59c0677b1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
