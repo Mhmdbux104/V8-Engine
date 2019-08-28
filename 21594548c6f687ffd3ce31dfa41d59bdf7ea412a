@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9d97b03d_48b2c8cf",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-08-28T14:02:55Z",
+      "side": 1,
+      "message": "Can we just add result-\u003eForceHoleInitialization here? Are there private names that don\u0027t need this check?",
+      "revId": "21594548c6f687ffd3ce31dfa41d59bdf7ea412a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf3a43b_4f682582",
         "filename": "src/ast/scopes.h",
         "patchSetId": 4
