@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0184491_ffee5335",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-28T11:09:32Z",
+      "side": 1,
+      "message": "This could crash if we don\u0027t have the initial map, so we should consult new_target.serialized() first (and warn if we don\u0027t have it).",
+      "revId": "54803eee42e3d799d2ae7fef24d54c4a3c534c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
