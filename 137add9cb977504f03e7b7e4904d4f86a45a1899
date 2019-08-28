@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b2c14a_ced0bef6",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2019-08-28T14:20:35Z",
+      "side": 1,
+      "message": "Sad to punish every use with an extra branch here.  It\u0027s only needed if cp_offset is negative.",
+      "range": {
+        "startLine": 2194,
+        "startChar": 10,
+        "endLine": 2194,
+        "endChar": 22
+      },
+      "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44bd4ec_2f7e6167",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2019-08-28T14:20:35Z",
+      "side": 1,
+      "message": "We can always skip the bounds check.  Either we are at the start, in which case we already jumped to non_word, or we are not at the start, in which case the bounds check is not needed.",
+      "range": {
+        "startLine": 2202,
+        "startChar": 13,
+        "endLine": 2202,
+        "endChar": 34
+      },
+      "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
