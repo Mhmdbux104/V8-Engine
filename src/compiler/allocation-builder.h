@@ -18,11 +18,13 @@ namespace compiler {
 // allocated object and also provides helpers for commonly allocated objects.
 class AllocationBuilder final {
  public:
-  AllocationBuilder(JSGraph* jsgraph, Node* effect, Node* control)
+  AllocationBuilder(JSGraph* jsgraph, Node* effect, Node* control,
+                    JSHeapBroker* const broker)
       : jsgraph_(jsgraph),
         allocation_(nullptr),
         effect_(effect),
-        control_(control) {}
+        control_(control),
+        broker_(broker) {}
 
   // Primitive allocation of static size.
   void Allocate(int size, AllocationType allocation = AllocationType::kYoung,
@@ -57,7 +59,7 @@ class AllocationBuilder final {
 
   // Compound store of a constant into a field.
   void Store(const FieldAccess& access, Handle<Object> value) {
-    Store(access, jsgraph()->Constant(value));
+    Store(access, ObjectRef(broker(), value));
   }
   // Compound store of a constant into a field.
   void Store(const FieldAccess& access, const ObjectRef& value) {
@@ -82,12 +84,14 @@ class AllocationBuilder final {
   Graph* graph() { return jsgraph_->graph(); }
   CommonOperatorBuilder* common() { return jsgraph_->common(); }
   SimplifiedOperatorBuilder* simplified() { return jsgraph_->simplified(); }
+  JSHeapBroker* broker() { return broker_; }
 
  private:
   JSGraph* const jsgraph_;
   Node* allocation_;
   Node* effect_;
   Node* control_;
+  JSHeapBroker* const broker_;
 };
 
 }  // namespace compiler
