@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e7bf16d_f582efe0",
+        "filename": "src/builtins/string-pad.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-28T05:21:54Z",
+      "side": 1,
+      "message": "Oh, reading this again, I don\u0027t think `maxLength \u003c\u003d stringLength` has knowledge about the successful Smi check, so the \u003c\u003d is treated as `Number \u003c\u003d Number`. \n\nMeaning you can skip the TaggedIsSmi check (but \u003c\u003d will emit a lot of code), or you could rewrite this into a typeswitch (preferred).",
+      "revId": "71cd09b48dd529c360817bd8da88f88ade5f1361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
