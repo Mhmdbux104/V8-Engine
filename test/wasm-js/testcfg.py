@@ -21,6 +21,10 @@ proposal_flags = [{
                   {
                     'name': 'bulk-memory-operations',
                     'flags': ['--experimental-wasm-bulk-memory']
+                  },
+                  {
+                    'name': 'js-types',
+                    'flags': ['--experimental-wasm-type-reflection']
                   }]
 
 
