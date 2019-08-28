@@ -1267,17 +1267,28 @@ class FeedbackVectorData : public HeapObjectData {
   FeedbackVectorData(JSHeapBroker* broker, ObjectData** storage,
                      Handle<FeedbackVector> object);
 
+  FeedbackCellData* GetClosureFeedbackCell(int index) const;
+
   void SerializeSlots(JSHeapBroker* broker);
 
  private:
   bool serialized_ = false;
   ZoneVector<ObjectData*> feedback_;
+  ZoneVector<ObjectData*> closure_feedback_cell_array_;
 };
 
 FeedbackVectorData::FeedbackVectorData(JSHeapBroker* broker,
                                        ObjectData** storage,
                                        Handle<FeedbackVector> object)
-    : HeapObjectData(broker, storage, object), feedback_(broker->zone()) {}
+    : HeapObjectData(broker, storage, object),
+      feedback_(broker->zone()),
+      closure_feedback_cell_array_(broker->zone()) {}
+
+FeedbackCellData* FeedbackVectorData::GetClosureFeedbackCell(int index) const {
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, closure_feedback_cell_array_.size());
+  return closure_feedback_cell_array_[index]->AsFeedbackCell();
+}
 
 void FeedbackVectorData::SerializeSlots(JSHeapBroker* broker) {
   if (serialized_) return;
@@ -1304,6 +1315,15 @@ void FeedbackVectorData::SerializeSlots(JSHeapBroker* broker) {
   }
   DCHECK_EQ(vector->length(), feedback_.size());
   TRACE(broker, "Copied " << feedback_.size() << " slots");
+
+  DCHECK(closure_feedback_cell_array_.empty());
+  closure_feedback_cell_array_.reserve(
+      vector->closure_feedback_cell_array().length());
+  for (int i = 0; i < vector->closure_feedback_cell_array().length(); ++i) {
+    Handle<FeedbackCell> cell = vector->GetClosureFeedbackCell(i);
+    ObjectData* cell_value = broker->GetOrCreateData(cell);
+    closure_feedback_cell_array_.push_back(cell_value);
+  }
 }
 
 class FixedArrayBaseData : public HeapObjectData {
@@ -2721,6 +2741,18 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
   }
   int i = FeedbackVector::GetIndex(slot);
   return ObjectRef(broker(), data()->AsFeedbackVector()->feedback().at(i));
+}
+
+FeedbackCellRef FeedbackVectorRef::GetClosureFeedbackCell(int index) const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference handle_dereference;
+    Handle<FeedbackCell> cell(object()->GetClosureFeedbackCell(index));
+    return FeedbackCellRef(broker(), cell);
+  }
+
+  return FeedbackCellRef(
+      broker(), data()->AsFeedbackVector()->GetClosureFeedbackCell(index));
 }
 
 double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
