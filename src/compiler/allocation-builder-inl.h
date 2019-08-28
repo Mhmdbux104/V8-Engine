@@ -21,7 +21,7 @@ void AllocationBuilder::AllocateContext(int variadic_part_length,
   DCHECK_NE(NATIVE_CONTEXT_TYPE, map->instance_type());
   int size = Context::SizeFor(variadic_part_length);
   Allocate(size, AllocationType::kYoung, Type::OtherInternal());
-  Store(AccessBuilder::ForMap(), map);
+  Store(AccessBuilder::ForMap(), MapRef(broker(), map));
   STATIC_ASSERT(static_cast<int>(Context::kLengthOffset) ==
                 static_cast<int>(FixedArray::kLengthOffset));
   Store(AccessBuilder::ForFixedArrayLength(),
@@ -37,7 +37,7 @@ void AllocationBuilder::AllocateArray(int length, Handle<Map> map,
                  ? FixedArray::SizeFor(length)
                  : FixedDoubleArray::SizeFor(length);
   Allocate(size, allocation, Type::OtherInternal());
-  Store(AccessBuilder::ForMap(), map);
+  Store(AccessBuilder::ForMap(), MapRef(broker(), map));
   Store(AccessBuilder::ForFixedArrayLength(), jsgraph()->Constant(length));
 }
 
