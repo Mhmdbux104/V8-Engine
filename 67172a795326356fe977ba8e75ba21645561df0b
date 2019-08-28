@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130808b6_f1f6bcd4",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10220,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-28T13:59:30Z",
+      "side": 1,
+      "message": "How about pushing this const_cast down to NodeBlock\u003cTracedNode\u003e::From?\nAll other places seem to work with internal::Address* const*",
+      "range": {
+        "startLine": 10220,
+        "startChar": 15,
+        "endLine": 10220,
+        "endChar": 25
+      },
+      "revId": "67172a795326356fe977ba8e75ba21645561df0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
