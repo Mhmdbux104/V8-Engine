@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "144b5c54_4bd75de3",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-29T13:29:30Z",
+      "side": 1,
+      "message": "Why not put this in a non-generated header?",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 73
+      },
+      "revId": "117a41bca29ce504bde48f9b3b3bb807f080381d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
