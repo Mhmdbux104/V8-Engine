@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bc410b2_b9c3c7ef",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6056,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:36:23Z",
+      "side": 1,
+      "message": "I don\u0027t think the ToString is necessary in regexp code since the form of the TypeError is completely unspecified, and error formatting does a (special form of) ToString anyways. \n\nLet\u0027s please remove the is_to_string arg.\n\nRegarding the fact that so far, the error message template did not take an argument: could you check if it\u0027s okay to unconditionally pass in value, i.e. if `value` is ignored if it is not needed? If not, I\u0027d just create a separate, optional, `arg0` parameter which is passed to ThrowTypeError unconditionally.\n\n`value` (or `arg0`) could be a `Node *` argument with nullptr as default value (ThrowTypeError can handle nullptr args).",
+      "revId": "a0af427feee44acd3ca6f310604988b76adb99a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "224030a9_d9de6e0e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:36:23Z",
+      "side": 1,
+      "message": "nit: with your changes this can now be a TNode\u003cMap\u003e",
+      "revId": "a0af427feee44acd3ca6f310604988b76adb99a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca8ab9ce_3fa7b9e9",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:36:23Z",
+      "side": 1,
+      "message": "nit: Please update.",
+      "revId": "a0af427feee44acd3ca6f310604988b76adb99a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
