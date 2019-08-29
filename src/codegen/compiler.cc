@@ -1635,13 +1635,15 @@ bool ModifyCodeGenerationFromStrings(Isolate* isolate, Handle<Context> context,
       isolate->modify_code_gen_callback();
   RuntimeCallTimerScope timer(
       isolate, RuntimeCallCounterId::kCodeGenerationFromStringsCallbacks);
-  MaybeLocal<v8::String> modified_source =
+  MaybeLocal<v8::String> modified_source;
+  bool allow_codegen = false;
+  std::tie(modified_source, allow_codegen) =
       modify_callback(v8::Utils::ToLocal(context), v8::Utils::ToLocal(*source));
-  if (modified_source.IsEmpty()) return false;
-
-  // Use the new source (which might be the same as the old source) and return.
-  *source = Utils::OpenHandle(*modified_source.ToLocalChecked(), false);
-  return true;
+  if (!modified_source.IsEmpty()) {
+    // Use the new source (which might be the same as the old source).
+    *source = Utils::OpenHandle(*modified_source.ToLocalChecked(), false);
+  }
+  return allow_codegen;
 }
 
 // Run Embedder-mandated checks before generating code from a string.
@@ -1677,7 +1679,7 @@ std::pair<MaybeHandle<String>, bool> Compiler::ValidateDynamicCompilationSource(
   if (isolate->allow_code_gen_callback()) {
     if (source_object->IsString() &&
         CodeGenerationFromStringsAllowed(isolate, context, source)) {
-      return {source, !source_object->IsString()};
+      return {source, false};
     }
   }
 
@@ -1685,9 +1687,14 @@ std::pair<MaybeHandle<String>, bool> Compiler::ValidateDynamicCompilationSource(
   // Double-check that we really have a string now.
   // (Let modify_code_gen_callback decide, if it's been set.)
   if (isolate->modify_code_gen_callback()) {
-    if (ModifyCodeGenerationFromStrings(isolate, context, &source_object) &&
-        source_object->IsString())
+    bool allow_codegen =
+        ModifyCodeGenerationFromStrings(isolate, context, &source_object);
+    if (!allow_codegen) {
+      return {MaybeHandle<String>(), false};
+    }
+    if (source_object->IsString()) {
       return {Handle<String>::cast(source_object), false};
+    }
   }
 
   return {MaybeHandle<String>(), !source_object->IsString()};
