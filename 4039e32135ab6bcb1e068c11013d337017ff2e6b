@@ -16,6 +16,24 @@
       "revId": "4039e32135ab6bcb1e068c11013d337017ff2e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0371f2_2253db59",
+        "filename": "test/mjsunit/harmony/private-name-scopes.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-08-29T19:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e905f05_cb8528e2",
+      "revId": "4039e32135ab6bcb1e068c11013d337017ff2e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
