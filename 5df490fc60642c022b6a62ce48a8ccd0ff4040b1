@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07831e8f_b7acbe54",
+        "filename": "src/execution/protectors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T12:58:28Z",
+      "side": 1,
+      "message": "Quick q: you are planning to move isolate-based protector code into this function as well, right? We should avoid a partial refactor with some protectors in here, others in isolate.h.",
+      "revId": "5df490fc60642c022b6a62ce48a8ccd0ff4040b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
