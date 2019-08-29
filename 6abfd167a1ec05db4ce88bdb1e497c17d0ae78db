@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "359189f5_34b34049",
+        "filename": "src/objects/js-regexp-string-iterator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:39:38Z",
+      "side": 0,
+      "message": "q: shouldn\u0027t torque generate this accessor as well?",
+      "revId": "6abfd167a1ec05db4ce88bdb1e497c17d0ae78db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
