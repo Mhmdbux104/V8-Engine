@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b83ec681_9508fb83",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T15:21:19Z",
+      "side": 1,
+      "message": "I think so far these kind of functions always take the broker as first argument.",
+      "revId": "9745d11f61b5988c3dd16c40eafdf5aded8bf998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f31587_8e5293ab",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T15:21:19Z",
+      "side": 1,
+      "message": "Maybe check serialized_ instead and add a DCHECK_EQ(cell_array_size, 0) for that case. Or vice versa.",
+      "revId": "9745d11f61b5988c3dd16c40eafdf5aded8bf998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6991c03_fd370e32",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T15:21:19Z",
+      "side": 1,
+      "message": "Nit:\nreturn FeedbackCellRef(broker(), object()-\u003eGetClosureFeedbackCell(index));",
+      "revId": "9745d11f61b5988c3dd16c40eafdf5aded8bf998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
