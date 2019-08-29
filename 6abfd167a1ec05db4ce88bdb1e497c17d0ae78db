@@ -16,6 +16,24 @@
       "revId": "6abfd167a1ec05db4ce88bdb1e497c17d0ae78db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7663f1d_53a5dda0",
+        "filename": "src/objects/js-regexp-string-iterator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-29T13:30:24Z",
+      "side": 0,
+      "message": "I think the problem is that Torque generates the Smi version of this accessor.",
+      "parentUuid": "359189f5_34b34049",
+      "revId": "6abfd167a1ec05db4ce88bdb1e497c17d0ae78db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
