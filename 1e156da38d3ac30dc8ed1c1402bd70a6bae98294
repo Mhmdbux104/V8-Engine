@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1e1a8fb3_85746a65",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-08-29T08:53:03Z",
+      "side": 1,
+      "message": "Good point, I didn\u0027t think of that.",
+      "parentUuid": "6c7a68c4_fdee2d35",
+      "revId": "1e156da38d3ac30dc8ed1c1402bd70a6bae98294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bf644e9_655ce378",
         "filename": "src/ast/scopes.h",
         "patchSetId": 4
