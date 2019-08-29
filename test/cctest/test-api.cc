@@ -19203,20 +19203,21 @@ bool CodeGenerationDisallowed(Local<Context> context, Local<String> source) {
   return false;
 }
 
-v8::MaybeLocal<String> ModifyCodeGeneration(Local<Context> context,
-                                            Local<Value> source) {
+std::pair<v8::MaybeLocal<String>, bool> ModifyCodeGeneration(
+    Local<Context> context, Local<Value> source) {
   // For testing purposes, deny all odd-length strings and replace '2' with '3'
   String::Utf8Value utf8(context->GetIsolate(), source);
   DCHECK(utf8.length());
-  if (utf8.length() == 0 || utf8.length() % 2 != 0)
-    return v8::MaybeLocal<String>();
-
+  if (utf8.length() == 0 || utf8.length() % 2 != 0) {
+    return {v8::MaybeLocal<String>(), false};
+  }
   for (char* i = *utf8; *i != '\0'; i++) {
     if (*i == '2') *i = '3';
   }
-  return String::NewFromUtf8(context->GetIsolate(), *utf8,
-                             v8::NewStringType::kNormal)
-      .ToLocalChecked();
+  return {String::NewFromUtf8(context->GetIsolate(), *utf8,
+                              v8::NewStringType::kNormal)
+              .ToLocalChecked(),
+          true};
 }
 
 THREADED_TEST(AllowCodeGenFromStrings) {

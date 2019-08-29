@@ -7011,8 +7011,21 @@ typedef void (*FailedAccessCheckCallback)(Local<Object> target,
  */
 typedef bool (*AllowCodeGenerationFromStringsCallback)(Local<Context> context,
                                                        Local<String> source);
-typedef MaybeLocal<String> (*ModifyCodeGenerationFromStringsCallback)(
-    Local<Context> context, Local<Value> source);
+/**
+ * Callback to check if an object can be converted to a string, and if code
+ * generation is allowed from it. Returns (converted_object, codegen_allowed).
+ *
+ * Possible return values:
+ *  * (String, true): codegen is allowed, use the transformed string.
+ *  * (empty, true): codegen from this object is not supported, but the callback
+ *      will not stop any further processing that may make the input executable.
+ *  * (*, false): codegen from this source object must be blocked.
+ *
+ * Note that (String, false) blocks codegen too: the flag has priority.
+ */
+typedef std::pair<MaybeLocal<String>, bool> (
+    *ModifyCodeGenerationFromStringsCallback)(Local<Context> context,
+                                              Local<Value> source);
 
 // --- WebAssembly compilation callbacks ---
 typedef bool (*ExtensionCallback)(const FunctionCallbackInfo<Value>&);
