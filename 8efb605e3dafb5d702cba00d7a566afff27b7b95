@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "380cbbe1_2315f699",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-29T10:30:02Z",
+      "side": 1,
+      "message": "Is this left-over from another change?",
+      "range": {
+        "startLine": 3086,
+        "startChar": 4,
+        "endLine": 3086,
+        "endChar": 39
+      },
+      "revId": "8efb605e3dafb5d702cba00d7a566afff27b7b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d1410e_0e4964fe",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-29T10:30:02Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 3104,
+        "startChar": 5,
+        "endLine": 3104,
+        "endChar": 41
+      },
+      "revId": "8efb605e3dafb5d702cba00d7a566afff27b7b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed102adf_1a50fb84",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3558,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-29T10:30:02Z",
+      "side": 1,
+      "message": "This predicate is not useful anymore because it effectively checks that the page \u003d\u003d page.\nLet\u0027s remove it.",
+      "range": {
+        "startLine": 3548,
+        "startChar": 0,
+        "endLine": 3558,
+        "endChar": 19
+      },
+      "revId": "8efb605e3dafb5d702cba00d7a566afff27b7b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
