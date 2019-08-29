@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "f2eed47d_bdf43855",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T15:26:07Z",
+      "side": 1,
+      "message": "We already have a shortcut for broker()-\u003etarget_native_context(), namely native_context().",
+      "parentUuid": "e2fc62b0_fa99cd08",
+      "revId": "3b69f1d77ab160202a8492d292a969920e88b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2df319b6_4353efe9",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 6
