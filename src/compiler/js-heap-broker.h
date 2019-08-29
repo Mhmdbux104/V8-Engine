@@ -67,8 +67,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
  public:
   JSHeapBroker(Isolate* isolate, Zone* broker_zone, bool tracing_enabled);
 
-  void SetNativeContextRef();
-  void SerializeStandardObjects();
+  void SetNativeContextRef(Handle<NativeContext> context);
+  void SerializeStandardObjects(Handle<NativeContext> context);
 
   Isolate* isolate() const { return isolate_; }
   Zone* zone() const { return current_zone_; }

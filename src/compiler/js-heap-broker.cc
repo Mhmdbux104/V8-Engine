@@ -2249,8 +2249,8 @@ void JSHeapBroker::Retire() {
 
 bool JSHeapBroker::SerializingAllowed() const { return mode() == kSerializing; }
 
-void JSHeapBroker::SetNativeContextRef() {
-  native_context_ = NativeContextRef(this, isolate()->native_context());
+void JSHeapBroker::SetNativeContextRef(Handle<NativeContext> context) {
+  native_context_ = NativeContextRef(this, context);
 }
 
 bool IsShareable(Handle<Object> object, Isolate* isolate) {
@@ -2375,7 +2375,7 @@ bool JSHeapBroker::IsArrayOrObjectPrototype(const JSObjectRef& object) const {
          array_and_object_prototypes_.end();
 }
 
-void JSHeapBroker::SerializeStandardObjects() {
+void JSHeapBroker::SerializeStandardObjects(Handle<NativeContext> context) {
   if (mode() == kDisabled) return;
   CHECK_EQ(mode(), kSerializing);
 
@@ -2386,7 +2386,7 @@ void JSHeapBroker::SerializeStandardObjects() {
   CollectArrayAndObjectPrototypes();
   SerializeTypedArrayStringTags();
 
-  SetNativeContextRef();
+  SetNativeContextRef(context);
   native_context().Serialize();
 
   Factory* const f = isolate()->factory();

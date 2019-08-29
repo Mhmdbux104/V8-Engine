@@ -1194,8 +1194,8 @@ struct GraphBuilderPhase {
         data->info()->shared_info(),
         handle(data->info()->closure()->feedback_vector(), data->isolate()),
         data->info()->osr_offset(), data->jsgraph(), frequency,
-        data->source_positions(), data->native_context(),
-        SourcePosition::kNotInlined, flags, &data->info()->tick_counter());
+        data->source_positions(), SourcePosition::kNotInlined, flags,
+        &data->info()->tick_counter());
   }
 };
 
@@ -1339,7 +1339,7 @@ struct SerializeStandardObjectsPhase {
   static const char* phase_name() { return "V8.TFSerializeStandardObjects"; }
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    data->broker()->SerializeStandardObjects();
+    data->broker()->SerializeStandardObjects(data->native_context());
   }
 };
 
@@ -2193,7 +2193,7 @@ bool PipelineImpl::CreateGraph() {
     Run<SerializeStandardObjectsPhase>();
     Run<SerializationPhase>();
   } else {
-    data->broker()->SetNativeContextRef();
+    data->broker()->SetNativeContextRef(data->native_context());
   }
 
   Run<GraphBuilderPhase>();
