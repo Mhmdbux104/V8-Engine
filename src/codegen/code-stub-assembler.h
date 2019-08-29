@@ -346,7 +346,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<IntPtrT> BIntToIntPtr(TNode<BInt> source) {
     return SmiToIntPtr(source);
   }
-  TNode<BInt> SmiToBInt(TNode<Smi> source) { return source; }
+  TNode<BInt> SmiToBInt(TNode<Smi> source) { return NormalizeSmiIndex(source); }
   TNode<BInt> IntPtrToBInt(TNode<IntPtrT> source) {
     return SmiFromIntPtr(source);
   }
@@ -358,6 +358,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 #else
 #error Unknown architecture.
 #endif
+
+  TNode<BoolT> IsValidSmiIndex(TNode<Smi> smi);
+  TNode<Smi> NormalizeSmiIndex(TNode<Smi> smi_index);
 
   TNode<Smi> TaggedToSmi(TNode<Object> value, Label* fail) {
     GotoIf(TaggedIsNotSmi(value), fail);

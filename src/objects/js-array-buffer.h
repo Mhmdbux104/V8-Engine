@@ -192,6 +192,7 @@ class JSTypedArray : public JSArrayBufferView {
 
   // [base_pointer]: TODO(v8:4153)
   DECL_ACCESSORS(base_pointer, Object)
+  DECL_PRIMITIVE_ACCESSORS(base_pointer_raw, StrongTaggedValue)
 
   // ES6 9.4.5.3
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnProperty(

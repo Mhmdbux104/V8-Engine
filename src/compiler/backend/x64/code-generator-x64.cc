@@ -4189,6 +4189,8 @@ void CodeGenerator::AssembleConstructFrame() {
     } else if (call_descriptor->IsJSFunctionCall()) {
       __ Prologue();
       if (call_descriptor->PushArgumentCount()) {
+        //        __ movl(kJavaScriptCallArgCountRegister,
+        //        kJavaScriptCallArgCountRegister);
         __ pushq(kJavaScriptCallArgCountRegister);
       }
     } else {

@@ -107,6 +107,7 @@ void CodeStubAssembler::Check(const BranchGenerator& branch,
   branch(&ok, &not_ok);
 
   BIND(&not_ok);
+  DebugBreak();
   FailAssert(message, file, line, extra_nodes);
 
   BIND(&ok);
@@ -584,15 +585,37 @@ TNode<BoolT> CodeStubAssembler::IsValidSmi(TNode<Smi> smi) {
   return Int32TrueConstant();
 }
 
+TNode<BoolT> CodeStubAssembler::IsValidSmiIndex(TNode<Smi> smi) {
+  if (COMPRESS_POINTERS_BOOL) {
+    return WordEqual(BitcastTaggedSignedToWord(smi),
+                     BitcastTaggedSignedToWord(NormalizeSmiIndex(smi)));
+  }
+  return Int32TrueConstant();
+}
+
+TNode<Smi> CodeStubAssembler::NormalizeSmiIndex(TNode<Smi> smi_index) {
+  if (COMPRESS_POINTERS_BOOL) {
+    TNode<Int32T> raw =
+        TruncateWordToInt32(BitcastTaggedSignedToWord(smi_index));
+    smi_index = BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(raw));
+  }
+  return smi_index;
+}
+
 Node* CodeStubAssembler::SmiShiftBitsConstant() {
   return IntPtrConstant(kSmiShiftSize + kSmiTagSize);
 }
 
 TNode<Smi> CodeStubAssembler::SmiFromInt32(SloppyTNode<Int32T> value) {
-  TNode<IntPtrT> value_intptr = ChangeInt32ToIntPtr(value);
-  TNode<Smi> smi =
-      BitcastWordToTaggedSigned(WordShl(value_intptr, SmiShiftBitsConstant()));
-  return smi;
+  if (COMPRESS_POINTERS_BOOL) {
+    static_assert(!COMPRESS_POINTERS_BOOL || (kSmiShiftSize + kSmiTagSize == 1),
+                  "Use shifting instead of add");
+    return BitcastWordToTaggedSigned(
+        ChangeInt32ToIntPtr(Int32Add(value, value)));
+
+  } else {
+    return SmiTag(ChangeInt32ToIntPtr(value));
+  }
 }
 
 TNode<BoolT> CodeStubAssembler::IsValidPositiveSmi(TNode<IntPtrT> value) {
@@ -612,9 +635,13 @@ TNode<Smi> CodeStubAssembler::SmiTag(SloppyTNode<IntPtrT> value) {
   if (ToInt32Constant(value, &constant_value) && Smi::IsValid(constant_value)) {
     return SmiConstant(constant_value);
   }
-  TNode<Smi> smi =
-      BitcastWordToTaggedSigned(WordShl(value, SmiShiftBitsConstant()));
-  return smi;
+  if (COMPRESS_POINTERS_BOOL) {
+    return SmiFromInt32(TruncateIntPtrToInt32(value));
+  } else {
+    TNode<Smi> smi =
+        BitcastWordToTaggedSigned(WordShl(value, SmiShiftBitsConstant()));
+    return smi;
+  }
 }
 
 TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
@@ -622,13 +649,24 @@ TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
   if (ToIntPtrConstant(value, &constant_value)) {
     return IntPtrConstant(constant_value >> (kSmiShiftSize + kSmiTagSize));
   }
-  return Signed(
-      WordSar(BitcastTaggedSignedToWord(value), SmiShiftBitsConstant()));
+  if (COMPRESS_POINTERS_BOOL) {
+    return ChangeInt32ToIntPtr(SmiToInt32(value));
+  } else {
+    return Signed(
+        WordSar(BitcastTaggedSignedToWord(value), SmiShiftBitsConstant()));
+  }
 }
 
 TNode<Int32T> CodeStubAssembler::SmiToInt32(SloppyTNode<Smi> value) {
-  TNode<IntPtrT> result = SmiUntag(value);
-  return TruncateIntPtrToInt32(result);
+  if (COMPRESS_POINTERS_BOOL) {
+    return Signed(
+        Word32Sar(TruncateIntPtrToInt32(BitcastTaggedSignedToWord(value)),
+                  SmiShiftBitsConstant()));
+
+  } else {
+    TNode<IntPtrT> result = SmiUntag(value);
+    return TruncateIntPtrToInt32(result);
+  }
 }
 
 TNode<Float64T> CodeStubAssembler::SmiToFloat64(SloppyTNode<Smi> value) {
@@ -10151,7 +10189,13 @@ TNode<IntPtrT> CodeStubAssembler::ElementOffsetFromIndex(Node* index_node,
     element_size_shift -= kSmiShiftBits;
     Smi smi_index;
     constant_index = ToSmiConstant(index_node, &smi_index);
-    if (constant_index) index = smi_index.value();
+    if (constant_index) {
+      index = smi_index.value();
+    } else {
+      if (COMPRESS_POINTERS_BOOL) {
+        CSA_ASSERT(this, IsValidSmiIndex(UncheckedCast<Smi>(index_node)));
+      }
+    }
     index_node = BitcastTaggedSignedToWord(index_node);
   } else {
     DCHECK(mode == INTPTR_PARAMETERS);
@@ -13450,6 +13494,10 @@ void CodeStubArguments::SetReceiver(TNode<Object> object) const {
 TNode<WordT> CodeStubArguments::AtIndexPtr(
     Node* index, CodeStubAssembler::ParameterMode mode) const {
   using Node = compiler::Node;
+  if (COMPRESS_POINTERS_BOOL && mode == CodeStubAssembler::SMI_PARAMETERS) {
+    CSA_ASSERT(assembler_, assembler_->IsValidSmiIndex(
+                               assembler_->UncheckedCast<Smi>(index)));
+  }
   Node* negated_index = assembler_->IntPtrOrSmiSub(
       assembler_->IntPtrOrSmiConstant(0, mode), index, mode);
   TNode<IntPtrT> offset = assembler_->ElementOffsetFromIndex(
