@@ -31,5 +31,15 @@ namespace internal {
 DECLARED_PROTECTORS(INVALIDATE_PROTECTOR_DEFINITION)
 #undef INVALIDATE_PROTECTOR_DEFINITION
 
+void Protectors::InvalidateArraySpeciesProtector(Isolate* isolate) {
+  DCHECK(isolate->factory()->array_species_protector()->value().IsSmi());
+  DCHECK(IsArraySpeciesLookupChainIntact(isolate));
+  PropertyCell::SetValueWithInvalidation(
+      isolate, "array_species_protector",
+      isolate->factory()->array_species_protector(),
+      handle(Smi::FromInt(kProtectorInvalid), isolate));
+  DCHECK(!IsArraySpeciesLookupChainIntact(isolate));
+}
+
 }  // namespace internal
 }  // namespace v8

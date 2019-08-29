@@ -24,6 +24,12 @@ class Protectors : public AllStatic {
                                Handle<NativeContext> native_context);
   DECLARED_PROTECTORS(DECLARE_PROTECTOR)
 #undef DECLARE_PROTECTOR
+
+  // TODO(v8:9463): The below protectors still live on isolate and need to be
+  // migrated to NativeContext.
+  static inline bool IsArraySpeciesLookupChainIntact(Isolate* isolate);
+
+  static void InvalidateArraySpeciesProtector(Isolate* isolate);
 };
 
 }  // namespace internal
