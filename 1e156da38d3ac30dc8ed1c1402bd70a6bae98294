@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969133a1_8e650c46",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-29T08:37:26Z",
+      "side": 1,
+      "message": "There\u0027s probably not a good reason to drop the flag there either? Won\u0027t it simply be ignored anyway?",
+      "revId": "1e156da38d3ac30dc8ed1c1402bd70a6bae98294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7a68c4_fdee2d35",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-29T08:37:26Z",
+      "side": 1,
+      "message": "This is guaranteed given that we are in a sloppy eval scope. We can only have sloppy eval outside of sloppy eval. (Once you go strict you can\u0027t go sloppy again).",
+      "revId": "1e156da38d3ac30dc8ed1c1402bd70a6bae98294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf644e9_655ce378",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-29T08:37:26Z",
+      "side": 1,
+      "message": "You can\u0027t have a strict eval outside of a sloppy eval? I\u0027m also confused, we should only get here if we hit line 785 in which case it\u0027s sloppy?",
+      "revId": "1e156da38d3ac30dc8ed1c1402bd70a6bae98294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c249143_c7a7f3fe",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-29T08:37:26Z",
+      "side": 1,
+      "message": "This is exactly what GetDeclarationScope does, so there\u0027s no need to inline this path.",
+      "revId": "1e156da38d3ac30dc8ed1c1402bd70a6bae98294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d371cca9_71ca29af",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-08-29T08:37:26Z",
+      "side": 1,
+      "message": "Can this also be moved into RecordEvalCall?",
+      "revId": "1e156da38d3ac30dc8ed1c1402bd70a6bae98294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
