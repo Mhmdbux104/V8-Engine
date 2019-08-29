@@ -96,7 +96,8 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
 
   if (!IrOpcode::IsInlineeOpcode(node->opcode())) return NoChange();
 
-  if (total_inlined_bytecode_size_ >= FLAG_max_inlined_bytecode_size_absolute &&
+  if (total_inlined_bytecode_size_ >=
+          FLAG_max_inlined_bytecode_size_cumulative &&
       mode_ != kStressInlining) {
     return NoChange();
   }
@@ -235,17 +236,6 @@ void JSInliningHeuristic::Finalize() {
 
     // Make sure we don't try to inline dead candidate nodes.
     if (candidate.node->IsDead()) {
-      continue;
-    }
-
-    // Make sure we have some extra budget left, so that any small functions
-    // exposed by this function would be given a chance to inline.
-    double size_of_candidate =
-        candidate.total_size * FLAG_reserve_inline_budget_scale_factor;
-    int total_size =
-        total_inlined_bytecode_size_ + static_cast<int>(size_of_candidate);
-    if (total_size > FLAG_max_inlined_bytecode_size_cumulative) {
-      // Try if any smaller functions are available to inline.
       continue;
     }
 
@@ -703,12 +693,11 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
   ReplaceWithValue(node, value, effect, control);
 
   // Inline the individual, cloned call sites.
-  for (int i = 0; i < num_calls && total_inlined_bytecode_size_ <
-                                       FLAG_max_inlined_bytecode_size_absolute;
+  for (int i = 0;
+       i < num_calls &&
+       total_inlined_bytecode_size_ < FLAG_max_inlined_bytecode_size_cumulative;
        ++i) {
-    if (candidate.can_inline_function[i] &&
-        (small_function || total_inlined_bytecode_size_ <
-                               FLAG_max_inlined_bytecode_size_cumulative)) {
+    if (candidate.can_inline_function[i]) {
       Node* node = calls[i];
       Reduction const reduction = inliner_.ReduceJSCall(node);
       if (reduction.Changed()) {

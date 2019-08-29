@@ -5,6 +5,7 @@
 #ifndef V8_EXECUTION_RUNTIME_PROFILER_H_
 #define V8_EXECUTION_RUNTIME_PROFILER_H_
 
+#include "src/handles/handles.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -24,6 +25,9 @@ class RuntimeProfiler {
 
   void NotifyICChanged() { any_ic_changed_ = true; }
 
+  void NotifyTickOnFeedbackVector(FeedbackVector vector);
+  double RecentFrequencyOfFeedbackVector(FeedbackVector new_vector);
+
   void AttemptOnStackReplacement(InterpretedFrame* frame,
                                  int nesting_levels = 1);
 
@@ -39,6 +43,7 @@ class RuntimeProfiler {
 
   Isolate* isolate_;
   bool any_ic_changed_;
+  Handle<FixedArray> recent_tick_window_;
 };
 
 }  // namespace internal
