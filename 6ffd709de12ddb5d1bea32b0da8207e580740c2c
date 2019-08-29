@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65147030_f439627b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-29T11:42:49Z",
+      "side": 1,
+      "message": "Could you add a short explanation for the motivation behind the change?",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "6ffd709de12ddb5d1bea32b0da8207e580740c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a64add_8c85352c",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-08-29T11:42:49Z",
+      "side": 1,
+      "message": "Is this the bit reading the offset?",
+      "range": {
+        "startLine": 728,
+        "startChar": 21,
+        "endLine": 728,
+        "endChar": 43
+      },
+      "revId": "6ffd709de12ddb5d1bea32b0da8207e580740c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
