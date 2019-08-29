@@ -141,6 +141,30 @@
       "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40a7990_59228b3b",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T13:17:29Z",
+      "side": 1,
+      "message": "Ack. Just to be clear, the \u0027_or_before\u0027 part of \u0027may_be_at_or_before_subject_string_start\u0027 is what you\u0027re objecting to as misleading? Makes sense, I\u0027ll update the wording and the comment and have another look at TextNode::Emit as well. Thanks!",
+      "parentUuid": "7b41fd93_31c43a87",
+      "range": {
+        "startLine": 2202,
+        "startChar": 13,
+        "endLine": 2202,
+        "endChar": 34
+      },
+      "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
