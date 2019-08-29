@@ -466,20 +466,11 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
       flags |= BytecodeGraphBuilderFlag::kBailoutOnUninitialized;
     }
     {
-      // TODO(mslekova): Remove the following once bytecode graph builder
-      // is brokerized. Also, remove the context argument from
-      // BuildGraphFromBytecode and extract it from the broker there.
-      AllowHandleDereference allow_handle_deref;
-      AllowHandleAllocation allow_handle_alloc;
-      AllowHeapAllocation allow_heap_alloc;
-      AllowCodeDependencyChange allow_code_dep_change;
       CallFrequency frequency = call.frequency();
-      Handle<NativeContext> native_context(info_->native_context(), isolate());
-      BuildGraphFromBytecode(broker(), zone(), bytecode_array.object(),
-                             shared_info->object(), feedback_vector.object(),
-                             BailoutId::None(), jsgraph(), frequency,
-                             source_positions_, native_context, inlining_id,
-                             flags, &info_->tick_counter());
+      BuildGraphFromBytecode(
+          broker(), zone(), bytecode_array.object(), shared_info->object(),
+          feedback_vector.object(), BailoutId::None(), jsgraph(), frequency,
+          source_positions_, inlining_id, flags, &info_->tick_counter());
     }
 
     // Extract the inlinee start/end nodes.
