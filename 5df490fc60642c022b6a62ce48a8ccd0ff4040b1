@@ -16,6 +16,24 @@
       "revId": "5df490fc60642c022b6a62ce48a8ccd0ff4040b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906d9b11_c33391fc",
+        "filename": "src/execution/protectors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-08-29T13:30:13Z",
+      "side": 1,
+      "message": "yes I will start preparing a follow ons immediately to get us out of the intermediate state as quickly as possible.",
+      "parentUuid": "07831e8f_b7acbe54",
+      "revId": "5df490fc60642c022b6a62ce48a8ccd0ff4040b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
