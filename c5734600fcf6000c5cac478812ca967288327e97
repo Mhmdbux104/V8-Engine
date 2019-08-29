@@ -109,6 +109,24 @@
       "revId": "c5734600fcf6000c5cac478812ca967288327e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f442852_ea7b4f15",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-08-29T08:46:15Z",
+      "side": 1,
+      "message": "The problem is you add a whole bunch of new candidates when you inline a function, so you could inline a big function (maybe your only candidate) but then not have any inlining budget left on the next pass to inline any of its small functions and end up in the situation above. Choosing small functions first doesn\u0027t help in this case.",
+      "parentUuid": "d939e1a2_73f499aa",
+      "revId": "c5734600fcf6000c5cac478812ca967288327e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
