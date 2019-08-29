@@ -893,7 +893,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpPrototypeExecBody(
   return var_result.value();
 }
 
-Node* RegExpBuiltinsAssembler::ThrowIfNotJSReceiver(
+TNode<Object> RegExpBuiltinsAssembler::ThrowIfNotJSReceiver(
     Node* context, Node* maybe_receiver, MessageTemplate msg_template,
     char const* method_name) {
   Label out(this), throw_exception(this, Label::kDeferred);
@@ -918,7 +918,7 @@ Node* RegExpBuiltinsAssembler::ThrowIfNotJSReceiver(
   }
 
   BIND(&out);
-  return var_value_map.value();
+  return CAST(var_value_map.value());
 }
 
 TNode<BoolT> RegExpBuiltinsAssembler::IsReceiverInitialRegExpPrototype(
@@ -1380,29 +1380,6 @@ Node* RegExpBuiltinsAssembler::RegExpInitialize(Node* const context,
 
   return CallRuntime(Runtime::kRegExpInitializeAndCompile, context, regexp,
                      pattern, flags);
-}
-
-// ES #sec-get-regexp.prototype.flags
-TF_BUILTIN(RegExpPrototypeFlagsGetter, RegExpBuiltinsAssembler) {
-  TNode<Object> maybe_receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-
-  ThrowIfNotJSReceiver(context, maybe_receiver,
-                       MessageTemplate::kRegExpNonObject,
-                       "RegExp.prototype.flags");
-  TNode<JSReceiver> receiver = CAST(maybe_receiver);
-
-  // The check is strict because the following code relies on individual flag
-  // getters on the regexp prototype (e.g.: global, sticky, ...). We don't
-  // bother to check these individually.
-  Label if_isfastpath(this), if_isslowpath(this, Label::kDeferred);
-  BranchIfFastRegExp_Strict(context, receiver, &if_isfastpath, &if_isslowpath);
-
-  BIND(&if_isfastpath);
-  Return(FlagsGetter(context, receiver, true));
-
-  BIND(&if_isslowpath);
-  Return(FlagsGetter(context, receiver, false));
 }
 
 // ES#sec-regexp-pattern-flags
