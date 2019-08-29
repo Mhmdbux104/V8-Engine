@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88a278fe_d14f5e66",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-08-29T21:13:04Z",
+      "side": 1,
+      "message": "nit: int_type or ival_type would be clearer IMO",
+      "range": {
+        "startLine": 2559,
+        "startChar": 53,
+        "endLine": 2559,
+        "endChar": 59
+      },
+      "revId": "816078833c9b9e0502dbf3be43bbbaee237c0de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
