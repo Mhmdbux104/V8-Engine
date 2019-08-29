@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "0790ef72_2bf0ba59",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-29T13:28:09Z",
+      "side": 1,
+      "message": "Good point, adding a check here.",
+      "parentUuid": "912d7b4d_eeac0bd4",
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c090fdb6_8fec9fda",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
