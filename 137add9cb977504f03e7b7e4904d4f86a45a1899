@@ -93,6 +93,30 @@
       "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77357830_28c70e1d",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T09:15:59Z",
+      "side": 1,
+      "message": "\u003e Actually, thinking about this, we can try and catch incorrect omitted checks by adding position DCHECKs in unchecked bytecode handlers like LOAD_CURRENT_CHAR_UNCHECKED.\n\nNever mind, this should already be covered by indexing into the subject Vector.",
+      "parentUuid": "51bd777f_2cf61964",
+      "range": {
+        "startLine": 2202,
+        "startChar": 13,
+        "endLine": 2202,
+        "endChar": 34
+      },
+      "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
