@@ -69,6 +69,24 @@
       "revId": "33bf67c726a89beb490287959d3ef93e13b3072e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d21f43c8_24135e56",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-29T13:14:03Z",
+      "side": 1,
+      "message": "Actually, after we discussed offline, we don\u0027t have the canonical handle in the constructor. So I\u0027ll leave this as it is.",
+      "parentUuid": "198b2441_35ed3f0c",
+      "revId": "33bf67c726a89beb490287959d3ef93e13b3072e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
