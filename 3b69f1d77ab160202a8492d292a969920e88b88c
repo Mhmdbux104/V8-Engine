@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "12881bbe_6ee08471",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T13:30:52Z",
+      "side": 1,
+      "message": "Maybe we should rename this (and the getter using it) to ...of_target_global_proxy",
+      "range": {
+        "startLine": 1157,
+        "startChar": 6,
+        "endLine": 1157,
+        "endChar": 37
+      },
+      "revId": "3b69f1d77ab160202a8492d292a969920e88b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b4f5367_b09b3dea",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 6
@@ -19,6 +42,81 @@
         "endLine": 2393,
         "endChar": 45
       },
+      "revId": "3b69f1d77ab160202a8492d292a969920e88b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e7e3dc_7b21c8ee",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T13:30:52Z",
+      "side": 1,
+      "message": "Do you mean the ref creation or the Serialize call? I have doubts about the comment. Could you check carefully please.",
+      "parentUuid": "9b4f5367_b09b3dea",
+      "range": {
+        "startLine": 2392,
+        "startChar": 0,
+        "endLine": 2393,
+        "endChar": 45
+      },
+      "revId": "3b69f1d77ab160202a8492d292a969920e88b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0725e06b_de883755",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T13:30:52Z",
+      "side": 1,
+      "message": "We can\u0027t access the heap.",
+      "revId": "3b69f1d77ab160202a8492d292a969920e88b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96754184_d50e7844",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T13:30:52Z",
+      "side": 1,
+      "message": "native_context().promise_function()",
+      "revId": "3b69f1d77ab160202a8492d292a969920e88b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df319b6_4353efe9",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T13:30:52Z",
+      "side": 1,
+      "message": "Let\u0027s try to make this nicer.",
       "revId": "3b69f1d77ab160202a8492d292a969920e88b88c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
