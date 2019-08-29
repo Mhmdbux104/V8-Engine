@@ -82,6 +82,7 @@
 #include "src/diagnostics/code-tracer.h"
 #include "src/diagnostics/disassembler.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/runtime-profiler.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/shared-function-info.h"
 #include "src/parsing/parse-info.h"
@@ -1205,13 +1206,21 @@ struct GraphBuilderPhase {
         data->info()->closure()->feedback_vector().invocation_count();
     double total_ticks =
         data->info()->closure()->feedback_vector().total_profiler_ticks();
-    if (total_ticks == 0) {
-      // This can only happen in tests when forcing optimization.
-      // Pick a small number so that inlining still happens.
-      total_ticks = 1.0 / FLAG_interrupt_budget;
-    }
     double executed_bytecode_bytes = total_ticks * FLAG_interrupt_budget;
-    CallFrequency frequency(invocation_count / (executed_bytecode_bytes / KB));
+    double function_frequency =
+        data->isolate()->runtime_profiler()->RecentFrequencyOfFeedbackVector(
+            data->info()->closure()->feedback_vector());
+    double invocations_per_KB;
+    if (executed_bytecode_bytes > 0) {
+      // Estimated function invocations per 1KB of recently executed bytecode.
+      invocations_per_KB = function_frequency * invocation_count /
+                           (executed_bytecode_bytes / KB);
+    } else {
+      // This can only happen in tests when forcing optimization.
+      // Pick a big number so that inlining still happens.
+      invocations_per_KB = 100;
+    }
+    CallFrequency frequency(invocations_per_KB);
     BuildGraphFromBytecode(
         data->broker(), temp_zone, data->info()->bytecode_array(),
         data->info()->shared_info(),
