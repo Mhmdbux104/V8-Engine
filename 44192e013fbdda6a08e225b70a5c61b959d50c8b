@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a298af86_276e6054",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-29T10:48:36Z",
+      "side": 1,
+      "message": "nit: You could move those initialized to the declaration site and just use the compiler generated ctor",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "44192e013fbdda6a08e225b70a5c61b959d50c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9aa110_68163cf8",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-29T10:48:36Z",
+      "side": 1,
+      "message": "Can we change the using declaration to use int32_t or uint32_t instead of int as well?",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "44192e013fbdda6a08e225b70a5c61b959d50c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d6f2b4_6c61a105",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-29T10:48:36Z",
+      "side": 1,
+      "message": "nit: Maybe uint32_t",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 10
+      },
+      "revId": "44192e013fbdda6a08e225b70a5c61b959d50c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
