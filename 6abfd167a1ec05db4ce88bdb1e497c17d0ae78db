@@ -34,6 +34,24 @@
       "revId": "6abfd167a1ec05db4ce88bdb1e497c17d0ae78db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc5faa6_022fffcb",
+        "filename": "src/objects/js-regexp-string-iterator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-08-29T15:10:49Z",
+      "side": 0,
+      "message": "Right. I\u0027m open to adding a special case in the generator to create int accessors for Smi fields, but I think that should be a separate change. This change is following the TQ_SMI_ACCESSORS pattern established by https://chromium-review.googlesource.com/c/v8/v8/+/1692192 , where we hide the accessors inherited from the generated class with new accessors that call the inherited accessors and convert.",
+      "parentUuid": "b7663f1d_53a5dda0",
+      "revId": "6abfd167a1ec05db4ce88bdb1e497c17d0ae78db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
