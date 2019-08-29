@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ceb0b77_b5cb163c",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-29T11:44:49Z",
+      "side": 1,
+      "message": "nit: Maybe const",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "ef6e6735ebe2a2eab18e212907eb670221bd60d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d48b92_b4742129",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-29T11:44:49Z",
+      "side": 1,
+      "message": "mega-nit: \n#endif  // DEBUG",
+      "revId": "ef6e6735ebe2a2eab18e212907eb670221bd60d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
