@@ -117,6 +117,30 @@
       "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b41fd93_31c43a87",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2019-08-29T13:03:27Z",
+      "side": 1,
+      "message": "The invariant is not that \"nothing else can put cp_offset before the start\", but rather \"nothing at all can put cp_offset before the start\".  The issue only arises here because we are subtracting 1 from the cp_offset.\n\nBut I agree this is the safe choice, though the comment is misleading.\n\nBut in case this worries you there is just one place where we update the cp_offset, and that\u0027s in AdvanceCurrentPositionInTrace which is only called from one place, the simple and obviously correct (haha) TextNode::Emit.",
+      "parentUuid": "77357830_28c70e1d",
+      "range": {
+        "startLine": 2202,
+        "startChar": 13,
+        "endLine": 2202,
+        "endChar": 34
+      },
+      "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
