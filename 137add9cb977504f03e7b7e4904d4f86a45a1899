@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "320bd217_df709e94",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T09:09:00Z",
+      "side": 1,
+      "message": "Agreed, this extra branch will disappear when the TODO is addressed.",
+      "parentUuid": "08b2c14a_ced0bef6",
+      "range": {
+        "startLine": 2194,
+        "startChar": 10,
+        "endLine": 2194,
+        "endChar": 22
+      },
+      "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a44bd4ec_2f7e6167",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-28T14:20:35Z",
       "side": 1,
       "message": "We can always skip the bounds check.  Either we are at the start, in which case we already jumped to non_word, or we are not at the start, in which case the bounds check is not needed.",
+      "range": {
+        "startLine": 2202,
+        "startChar": 13,
+        "endLine": 2202,
+        "endChar": 34
+      },
+      "revId": "137add9cb977504f03e7b7e4904d4f86a45a1899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51bd777f_2cf61964",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T09:09:00Z",
+      "side": 1,
+      "message": "Assuming nothing else can put cp_offset into a state that points to before the start, right? I\u0027m not sure I\u0027m comfortable making that call.\n\nI\u0027d rather err on the side of safety (and I wouldn\u0027t expect an extra bounds-check for ^,\\b,\\B to have a significant impact on performance). Note that other spots also check bounds when reading backwards (e.g. TextEmitPass).\n\nStandard (non-backward) cases are unaffected. Wdyt?\n\nActually, thinking about this, we can try and catch incorrect omitted checks by adding position DCHECKs in unchecked bytecode handlers like LOAD_CURRENT_CHAR_UNCHECKED.",
+      "parentUuid": "a44bd4ec_2f7e6167",
       "range": {
         "startLine": 2202,
         "startChar": 13,
