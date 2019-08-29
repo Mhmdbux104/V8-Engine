@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be0f4051_f71cc1c2",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2019-08-29T12:25:19Z",
+      "side": 1,
+      "message": "We can always skip the bounds check, since we already checked if we were at the start.",
+      "revId": "2e0bc516b72544fbdbca7a2d192f0b3719400fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8e9e38d_a577abc7",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2019-08-29T12:25:19Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "2e0bc516b72544fbdbca7a2d192f0b3719400fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
