@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6092a5b0_4bdf612e",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-08-29T15:22:04Z",
+      "side": 1,
+      "message": "Given this is an instruction based offset, we should code it like 9 * kInstrSize instead to make it obvious.  Please also update and move the comment (\"r0\" references and \"12\" are no longer correct) from below up to this location to signify what the offset means.  \n\nA hard coded constant like this is very unpleasant.  Are we not able to Reloc against a label instead?  That would be a more preferred solution.",
+      "revId": "d83252cb3958a9c7237b0b5bf138f2a134f72051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
