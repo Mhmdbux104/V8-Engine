@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9048634_4d0892a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T09:03:36Z",
+      "side": 1,
+      "message": "heap access",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbd26ac_cf27adc7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T09:03:36Z",
+      "side": 1,
+      "message": "Let\u0027s make them CHECKs.\n\nCan we guarantee that we called SerializeSlots before calling this?",
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c090fdb6_8fec9fda",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T09:03:36Z",
+      "side": 1,
+      "message": "Let\u0027s define\nint length \u003d vector-\u003eclosure_feedback_cell_array().length()\nand reuse below.",
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f05c8f_0fb94ff3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T09:03:36Z",
+      "side": 1,
+      "message": "cell_data\n\nI would expect cell_value to be the contents.",
+      "range": {
+        "startLine": 1324,
+        "startChar": 16,
+        "endLine": 1324,
+        "endChar": 26
+      },
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251645d3_200ef7cf",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-29T09:03:36Z",
+      "side": 1,
+      "message": "TRACE(broker, \"Copied \" \u003c\u003c length \u003c\u003c \" feedback cells\");",
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
