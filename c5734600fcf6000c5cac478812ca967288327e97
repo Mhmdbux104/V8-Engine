@@ -56,6 +56,23 @@
       "revId": "c5734600fcf6000c5cac478812ca967288327e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e144fc_9c06034b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T07:51:44Z",
+      "side": 1,
+      "message": "Should we leave a TODO somewhere to investigate removal of treating \u0027small\u0027 functions differently in inlining, now that the new heuristic automatically scales by function size?",
+      "revId": "c5734600fcf6000c5cac478812ca967288327e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
