@@ -153,7 +153,7 @@ bool ShouldUseMegamorphicLoadBuiltin(FeedbackSource const& source,
   if (!FLAG_concurrent_inlining) {
     // TODO(mslekova): This temporary patch might result in a performance
     // issue. Remove it once the flag is no longer relevant.
-    return false;
+    return true;
   }
   ProcessedFeedback const& feedback = broker->GetFeedback(source);
 
