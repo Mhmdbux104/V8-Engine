@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "691b38af_91528c76",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-08-29T14:19:45Z",
+      "side": 1,
+      "message": "This function is inherently unsafe. It would be safer to expose two versions of it, one that takes FastJSRegExp and does the fast-path, and one that takes JSAny and does the slow-path.",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "a0af427feee44acd3ca6f310604988b76adb99a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bc410b2_b9c3c7ef",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
