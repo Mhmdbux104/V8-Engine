@@ -77,6 +77,8 @@ BIT_FIELD_ACCESSORS(Map, bit_field2, new_target_is_base,
                     Map::NewTargetIsBaseBit)
 BIT_FIELD_ACCESSORS(Map, bit_field2, is_immutable_proto,
                     Map::IsImmutablePrototypeBit)
+BIT_FIELD_ACCESSORS(Map, bit_field2, has_enumerable_false_key,
+                    Map::HasEnumerableFalseKeyBit)
 
 // |bit_field3| fields.
 BIT_FIELD_ACCESSORS(Map, bit_field3, owns_descriptors, Map::OwnsDescriptorsBit)

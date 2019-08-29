@@ -165,6 +165,8 @@ class FastKeyAccumulator {
   bool skip_indices_ = false;
   bool is_receiver_simple_enum_ = false;
   bool has_empty_prototype_ = false;
+  bool enum_cache_only_ = true;
+  int prototype_enum_length_ = 0;
 
   DISALLOW_COPY_AND_ASSIGN(FastKeyAccumulator);
 };

@@ -143,7 +143,7 @@ using MapHandles = std::vector<Handle<Map>>;
 //      | Byte     | [bit_field2]                                |
 //      |          |   - new_target_is_base (bit 0)              |
 //      |          |   - is_immutable_proto (bit 1)              |
-//      |          |   - unused bit (bit 2)                      |
+//      |          |   - has_enumerable_false_key (bit 2)        |
 //      |          |   - elements_kind (bits 3..7)               |
 // +----+----------+---------------------------------------------+
 // | Int           | [bit_field3]                                |
@@ -268,10 +268,10 @@ class Map : public HeapObject {
   DECL_PRIMITIVE_ACCESSORS(bit_field2, byte)
 
 // Bit positions for |bit_field2|.
-#define MAP_BIT_FIELD2_FIELDS(V, _)      \
-  V(NewTargetIsBaseBit, bool, 1, _)      \
-  V(IsImmutablePrototypeBit, bool, 1, _) \
-  V(UnusedBit, bool, 1, _)               \
+#define MAP_BIT_FIELD2_FIELDS(V, _)       \
+  V(NewTargetIsBaseBit, bool, 1, _)       \
+  V(IsImmutablePrototypeBit, bool, 1, _)  \
+  V(HasEnumerableFalseKeyBit, bool, 1, _) \
   V(ElementsKindBits, ElementsKind, 5, _)
 
   DEFINE_BIT_FIELDS(MAP_BIT_FIELD2_FIELDS)
@@ -657,6 +657,8 @@ class Map : public HeapObject {
   DECL_BOOLEAN_ACCESSORS(is_migration_target)
 
   DECL_BOOLEAN_ACCESSORS(is_immutable_proto)
+
+  DECL_BOOLEAN_ACCESSORS(has_enumerable_false_key)
 
   // This counter is used for in-object slack tracking.
   // The in-object slack tracking is considered enabled when the counter is

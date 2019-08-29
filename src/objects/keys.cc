@@ -258,6 +258,12 @@ void FastKeyAccumulator::Prepare() {
   is_receiver_simple_enum_ = false;
   has_empty_prototype_ = true;
   JSReceiver last_prototype;
+  Map map = receiver_->map();
+  if (map.is_dictionary_map() ||
+      map.EnumLength() == kInvalidEnumCacheSentinel ||
+      receiver_->map().has_enumerable_false_key()) {
+    enum_cache_only_ = false;
+  }
   for (PrototypeIterator iter(isolate_, *receiver_); !iter.IsAtEnd();
        iter.Advance()) {
     JSReceiver current = iter.GetCurrent<JSReceiver>();
@@ -265,6 +271,17 @@ void FastKeyAccumulator::Prepare() {
     if (has_no_properties) continue;
     last_prototype = current;
     has_empty_prototype_ = false;
+    if (enum_cache_only_) {
+      map = current.map();
+      int length = map.EnumLength();
+      if (length == kInvalidEnumCacheSentinel ||
+          JSObject::cast(current).HasEnumerableElements() ||
+          map.has_enumerable_false_key()) {
+        enum_cache_only_ = false;
+      } else {
+        prototype_enum_length_ += length;
+      }
+    }
   }
   if (has_empty_prototype_) {
     is_receiver_simple_enum_ =
@@ -416,6 +433,43 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
   bool own_only = has_empty_prototype_ || mode_ == KeyCollectionMode::kOwnOnly;
   Map map = receiver_->map();
   if (!own_only || map.IsCustomElementsReceiverMap()) {
+    if (enum_cache_only_ && mode_ != KeyCollectionMode::kOwnOnly) {
+      int own_enum_length = map.EnumLength();
+      if (own_enum_length + prototype_enum_length_ != 0) {
+        Handle<FixedArray> keys = isolate_->factory()->NewFixedArray(
+            own_enum_length + prototype_enum_length_);
+        if (own_enum_length != 0) {
+          map.instance_descriptors().enum_cache().keys().CopyTo(
+              0, *keys, 0, own_enum_length);
+        }
+        int pos = own_enum_length;
+        for (PrototypeIterator iter(isolate_, *receiver_); !iter.IsAtEnd();
+             iter.Advance()) {
+          map = iter.GetCurrent<JSReceiver>().map();
+          int length = map.EnumLength();
+          if (length != 0) {
+            FixedArray prototype_keys =
+                map.instance_descriptors().enum_cache().keys();
+            int num = 0;
+            for (int i = 0, len = prototype_keys.length(); i < len; i++) {
+              Object key = prototype_keys.get(i);
+              int j;
+              for (j = 0; j < pos; j++) {
+                if (key == keys->get(j)) {
+                  break;
+                }
+              }
+              if (j == pos) {
+                keys->set(pos + num++, key);
+              }
+            }
+            pos += num;
+          }
+        }
+        keys->Shrink(isolate_, pos);
+        return keys;
+      }
+    }
     return MaybeHandle<FixedArray>();
   }
 
@@ -674,6 +728,9 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
           if (!details.IsDontEnum()) continue;
           Object key = descs->GetKey(i);
           this->AddShadowingKey(key);
+          if (details.attributes() == (READ_ONLY | DONT_ENUM)) {
+            map.set_has_enumerable_false_key(true);
+          }
         }
       }
     } else if (object->IsJSGlobalObject()) {
