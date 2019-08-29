@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0f58663_ef015b42",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-08-29T11:36:25Z",
+      "side": 1,
+      "message": "DecreaseAvailableBytes update the Freelist\u0027s available_ counter, not the FreeListCategory\u0027s.\nAlso, note that this CL didn\u0027t remove the available_ counter from FreeListCategory. (this is left as \"future work\" :D)",
+      "parentUuid": "380cbbe1_2315f699",
+      "range": {
+        "startLine": 3086,
+        "startChar": 4,
+        "endLine": 3086,
+        "endChar": 39
+      },
+      "revId": "8efb605e3dafb5d702cba00d7a566afff27b7b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97d1410e_0e4964fe",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-29T10:30:02Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 3104,
+        "startChar": 5,
+        "endLine": 3104,
+        "endChar": 41
+      },
+      "revId": "8efb605e3dafb5d702cba00d7a566afff27b7b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ad9a2f_0bc94958",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-08-29T11:36:25Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "97d1410e_0e4964fe",
       "range": {
         "startLine": 3104,
         "startChar": 5,
@@ -68,6 +116,30 @@
       "revId": "8efb605e3dafb5d702cba00d7a566afff27b7b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050ee042_31159e40",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3558,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-08-29T11:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed102adf_1a50fb84",
+      "range": {
+        "startLine": 3548,
+        "startChar": 0,
+        "endLine": 3558,
+        "endChar": 19
+      },
+      "revId": "8efb605e3dafb5d702cba00d7a566afff27b7b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e6194ff_05d018f4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-08-29T11:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a298af86_276e6054",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "44192e013fbdda6a08e225b70a5c61b959d50c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f9aa110_68163cf8",
         "filename": "src/heap/spaces.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9fb7b754_08eb2961",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-08-29T11:36:25Z",
+      "side": 1,
+      "message": "Done. I used int32_t rather than uin32_t because a lot of loops do `for (int i...)` where `i` is actually a FreeListCategory (and is unsigned).",
+      "parentUuid": "9f9aa110_68163cf8",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "44192e013fbdda6a08e225b70a5c61b959d50c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3d6f2b4_6c61a105",
         "filename": "src/heap/spaces.h",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "44192e013fbdda6a08e225b70a5c61b959d50c8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5edd621c_6b95bb66",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-08-29T11:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3d6f2b4_6c61a105",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 10
+      },
+      "revId": "44192e013fbdda6a08e225b70a5c61b959d50c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
