@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e23398dd_42b340eb",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:54:46Z",
+      "side": 1,
+      "message": "Would the non-inline header work here?",
+      "revId": "3b08abe213b81abfe6c9aad6a86da3db76222ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac4b2fa_0fc78e78",
+        "filename": "src/execution/fast-path-protector-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:54:46Z",
+      "side": 1,
+      "message": "You\u0027ve probably noticed not all protectors follow this pattern (yet), see e.g. StringLengthOverflow.",
+      "revId": "3b08abe213b81abfe6c9aad6a86da3db76222ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87e12ab8_754ed3a6",
+        "filename": "src/execution/fast-path-protector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:54:46Z",
+      "side": 1,
+      "message": "#cell :)",
+      "revId": "3b08abe213b81abfe6c9aad6a86da3db76222ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4c329b_f895abd0",
+        "filename": "src/execution/fast-path-protector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:54:46Z",
+      "side": 1,
+      "message": "nit: trailing whitespace please.",
+      "revId": "3b08abe213b81abfe6c9aad6a86da3db76222ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5325cfb3_a09f68ab",
+        "filename": "src/execution/fast-path-protector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:54:46Z",
+      "side": 1,
+      "message": "Bikeshed: I think just \u0027Protectors\u0027 would be clear enough (we don\u0027t have other kinds of \u0027protectors\u0027 in V8 afaik). My mental image is they don\u0027t directly protect the fast path, rather they protect some invariant (e.g. the species lookup chain).\n\nPlease also inherit from AllStatic.",
+      "revId": "3b08abe213b81abfe6c9aad6a86da3db76222ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8272e6a_14c87023",
+        "filename": "src/execution/fast-path-protector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-08-29T05:54:46Z",
+      "side": 1,
+      "message": "Bikeshed2: Since the static class name already contains \u0027Protector\u0027, should we remove it from the method names?",
+      "revId": "3b08abe213b81abfe6c9aad6a86da3db76222ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
