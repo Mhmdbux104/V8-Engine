@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f037eb3_4077e2a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-08-29T07:25:20Z",
+      "side": 1,
+      "message": "Adam, do you know a relevant tracking bug?",
+      "revId": "80f3ce27127f90d46de4c9589ff046de9e4ebcfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
