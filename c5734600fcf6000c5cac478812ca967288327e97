@@ -91,6 +91,24 @@
       "revId": "c5734600fcf6000c5cac478812ca967288327e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d939e1a2_73f499aa",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-29T08:30:53Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong, but the scale by size heuristic is just a linear extension to the binary \"small/big\" decision we used to have. E.g. the {0,1} domain is now [0,1], otherwise we preserve this logic allowing small(er) functions to take precedence over big(ger) ones.",
+      "parentUuid": "507882d3_d3cc61b8",
+      "revId": "c5734600fcf6000c5cac478812ca967288327e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
