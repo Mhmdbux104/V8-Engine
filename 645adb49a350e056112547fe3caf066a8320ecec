@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d7122ec_096e4f59",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-08-29T05:43:49Z",
+      "side": 1,
+      "message": "Thanks for updating the comments Jakob!",
+      "revId": "645adb49a350e056112547fe3caf066a8320ecec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
