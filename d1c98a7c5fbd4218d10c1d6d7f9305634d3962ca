@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b662e662_f05054f8",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-29T15:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa081ac_569771d0",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "d1c98a7c5fbd4218d10c1d6d7f9305634d3962ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5825cf3a_56c21164",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d1c98a7c5fbd4218d10c1d6d7f9305634d3962ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6a02cf_16780a99",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-08-29T15:30:40Z",
+      "side": 1,
+      "message": "Indeed, that\u0027s much nicer.",
+      "parentUuid": "5825cf3a_56c21164",
+      "range": {
+        "startLine": 1876,
+        "startChar": 10,
+        "endLine": 1880,
+        "endChar": 66
+      },
+      "revId": "d1c98a7c5fbd4218d10c1d6d7f9305634d3962ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
