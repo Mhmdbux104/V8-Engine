@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "6aa7ef64_a5f09d59",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-29T09:31:13Z",
+      "side": 1,
+      "message": "Done.\nNo, but the checks implicitly check for this as well. If we didn\u0027t call it, then closure_feedback_cell_array_ would have size \u003d\u003d 0.",
+      "parentUuid": "dfbd26ac_cf27adc7",
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c090fdb6_8fec9fda",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -56,6 +74,24 @@
       "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d425466_d634da85",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-29T09:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c090fdb6_8fec9fda",
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "807e366f_8728ce26",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-29T09:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f05c8f_0fb94ff3",
+      "range": {
+        "startLine": 1324,
+        "startChar": 16,
+        "endLine": 1324,
+        "endChar": 26
+      },
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "251645d3_200ef7cf",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -96,6 +156,24 @@
       "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d297e2a_327855f7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-08-29T09:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "251645d3_200ef7cf",
+      "revId": "e38a746f4b5746d7867a23d230634900c16c853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
