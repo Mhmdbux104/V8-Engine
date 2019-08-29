@@ -55,14 +55,15 @@ bool HasOnlyJSArrayMaps(JSHeapBroker* broker,
 
 JSNativeContextSpecialization::JSNativeContextSpecialization(
     Editor* editor, JSGraph* jsgraph, JSHeapBroker* broker, Flags flags,
-    Handle<Context> native_context, CompilationDependencies* dependencies,
-    Zone* zone, Zone* shared_zone)
+    CompilationDependencies* dependencies, Zone* zone, Zone* shared_zone)
     : AdvancedReducer(editor),
       jsgraph_(jsgraph),
       broker_(broker),
       flags_(flags),
-      global_object_(native_context->global_object(), jsgraph->isolate()),
-      global_proxy_(native_context->global_proxy(), jsgraph->isolate()),
+      global_object_(broker->target_native_context().object()->global_object(),
+                     jsgraph->isolate()),
+      global_proxy_(broker->target_native_context().object()->global_proxy(),
+                    jsgraph->isolate()),
       dependencies_(dependencies),
       zone_(zone),
       shared_zone_(shared_zone),
@@ -668,7 +669,8 @@ Reduction JSNativeContextSpecialization::ReduceJSPromiseResolve(Node* node) {
   // Check if the {constructor} is the %Promise% function.
   HeapObjectMatcher m(constructor);
   if (!m.HasValue() ||
-      !m.Ref(broker()).equals(broker()->native_context().promise_function())) {
+      !m.Ref(broker()).equals(
+          broker()->target_native_context().promise_function())) {
     return NoChange();
   }
 
