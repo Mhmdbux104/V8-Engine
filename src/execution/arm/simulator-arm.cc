@@ -4079,7 +4079,11 @@ void ShiftByRegister(Simulator* simulator, int Vd, int Vm, int Vn) {
   simulator->get_neon_register<T, SIZE>(Vm, src);
   simulator->get_neon_register<S_T, SIZE>(Vn, shift);
   for (int i = 0; i < kElems; i++) {
-    if ((shift[i]) >= 0) {
+    // If the shift amount is greater than the size, it's an undefined behavior,
+    // make sure to emulate what the hardware does here.
+    if (std::abs(shift[i]) >= static_cast<int>(sizeof(T) * 8)) {
+      src[i] = 0;
+    } else if ((shift[i]) >= 0) {
       src[i] <<= shift[i];
     } else {
       src[i] = ArithmeticShiftRight(src[i], -shift[i]);
