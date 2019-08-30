@@ -16,6 +16,24 @@
       "revId": "6878cb7faeeb1e4d57a3b6f51b4d007098006513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a648ea19_cbbe6866",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-08-30T14:20:18Z",
+      "side": 1,
+      "message": "They\u0027re generated, thanks for checking!",
+      "parentUuid": "6164447a_49bd0ce5",
+      "revId": "6878cb7faeeb1e4d57a3b6f51b4d007098006513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
