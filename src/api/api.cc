@@ -738,6 +738,9 @@ StartupData SnapshotCreator::CreateBlob(
   // We might rehash strings and re-sort descriptors. Clear the lookup cache.
   isolate->descriptor_lookup_cache()->Clear();
 
+  // We do not serialize the runtime profiler.
+  isolate->runtime_profiler()->Teardown();
+
   // If we don't do this then we end up with a stray root pointing at the
   // context even after we have disposed of the context.
   isolate->heap()->CollectAllAvailableGarbage(
