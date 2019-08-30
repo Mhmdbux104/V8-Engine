@@ -493,14 +493,18 @@ std::unique_ptr<protocol::Runtime::RemoteObject> InjectedScript::wrapTable(
                              &limit, &limit, &preview);
   if (!preview) return nullptr;
 
-  std::unordered_set<String16> selectedColumns;
+  std::vector<String16> selectedColumns;
   v8::Local<v8::Array> v8Columns;
   if (maybeColumns.ToLocal(&v8Columns)) {
+    std::unordered_set<String16> columnSet;
     for (uint32_t i = 0; i < v8Columns->Length(); ++i) {
       v8::Local<v8::Value> column;
       if (v8Columns->Get(context, i).ToLocal(&column) && column->IsString()) {
-        selectedColumns.insert(
-            toProtocolString(isolate, column.As<v8::String>()));
+        String16 name = toProtocolString(isolate, column.As<v8::String>());
+        if (columnSet.find(name) == columnSet.end()) {
+          columnSet.insert(name);
+          selectedColumns.push_back(name);
+        }
       }
     }
   }
@@ -511,11 +515,11 @@ std::unique_ptr<protocol::Runtime::RemoteObject> InjectedScript::wrapTable(
       if (!columnPreview) continue;
 
       auto filtered = v8::base::make_unique<Array<PropertyPreview>>();
-      for (const std::unique_ptr<PropertyPreview>& property :
-           *columnPreview->getProperties()) {
-        if (selectedColumns.find(property->getName()) !=
-            selectedColumns.end()) {
-          filtered->emplace_back(property->clone());
+      for (const String16& column : selectedColumns) {
+        for (const std::unique_ptr<PropertyPreview>& property :
+             *columnPreview->getProperties()) {
+          if (property->getName() != column) continue;
+          filtered->push_back(property->clone());
         }
       }
       columnPreview->setProperties(std::move(filtered));
