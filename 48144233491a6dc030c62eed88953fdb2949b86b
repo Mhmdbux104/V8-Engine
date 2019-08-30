@@ -16,6 +16,24 @@
       "revId": "48144233491a6dc030c62eed88953fdb2949b86b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ebf050f_510ca494",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-08-30T17:48:52Z",
+      "side": 1,
+      "message": "Good catch! Let me fix this in the next patchset, thanks!",
+      "parentUuid": "1dbfe158_9cd32064",
+      "revId": "48144233491a6dc030c62eed88953fdb2949b86b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
