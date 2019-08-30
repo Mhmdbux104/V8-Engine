@@ -727,6 +727,8 @@ class Heap {
 
   void SetBuiltinsConstantsTable(FixedArray cache);
 
+  void SetLastTicksFeedbackVectors(FixedArray v);
+
   // A full copy of the interpreter entry trampoline, used as a template to
   // create copies of the builtin at runtime. The copies are used to create
   // better profiling information for ticks in bytecode execution. Note that
