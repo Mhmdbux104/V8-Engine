@@ -13,6 +13,7 @@
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
 #include "src/handles/global-handles.h"
+#include "src/heap/heap-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
 #include "src/tracing/trace-event.h"
@@ -22,17 +23,17 @@ namespace internal {
 
 // Number of times a function has to be seen on the stack before it is
 // optimized.
-static const int kProfilerTicksBeforeOptimization = 2;
+static const int kProfilerTicksBeforeOptimization = 4;
 
 // The number of ticks required for optimizing a function increases with
 // the size of the bytecode. This is in addition to the
 // kProfilerTicksBeforeOptimization required for any function.
-static const int kBytecodeSizeAllowancePerTick = 1200;
+static const int kBytecodeSizeAllowancePerTick = 600;
 
 // Maximum size in bytes of generate code for a function to allow OSR.
 static const int kOSRBytecodeSizeAllowanceBase = 180;
 
-static const int kOSRBytecodeSizeAllowancePerTick = 48;
+static const int kOSRBytecodeSizeAllowancePerTick = 24;
 
 // Maximum size in bytes of generated code for a function to be optimized
 // the very first time it is seen on the stack.
@@ -68,6 +69,13 @@ std::ostream& operator<<(std::ostream& os, OptimizationReason reason) {
 
 RuntimeProfiler::RuntimeProfiler(Isolate* isolate)
     : isolate_(isolate), any_ic_changed_(false) {}
+
+void RuntimeProfiler::Init() {
+  HandleScope scope(isolate_);
+  isolate_->heap()->SetLastTicksFeedbackVectors(
+      *isolate_->factory()->NewFixedArray(
+          FLAG_runtime_profiler_recent_ticks_window_size));
+}
 
 static void TraceRecompile(JSFunction function, const char* reason,
                            const char* type) {
@@ -181,7 +189,7 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
   if (ticks >= ticks_for_optimization) {
     return OptimizationReason::kHotAndStable;
-  } else if (!any_ic_changed_ &&
+  } else if (!any_ic_changed_ && ticks > 0 &&
              bytecode.length() < kMaxBytecodeSizeForEarlyOpt) {
     // If no IC was patched since the last tick and this function is very
     // small, optimistically optimize it now.
@@ -237,8 +245,29 @@ void RuntimeProfiler::MarkCandidatesForOptimization() {
     int64_t total_ticks = function.feedback_vector().total_profiler_ticks();
     function.feedback_vector().set_total_profiler_ticks(
         base::saturated_cast<int32_t>(total_ticks + 1));
+
+    isolate_->runtime_profiler()->NotifyTickOnFeedbackVector(
+        function.feedback_vector());
   }
   any_ic_changed_ = false;
+}
+
+void RuntimeProfiler::NotifyTickOnFeedbackVector(FeedbackVector new_vector) {
+  FixedArray window = isolate_->heap()->last_ticks_feedback_vectors();
+  recent_tick_window_last_index_ =
+      (recent_tick_window_last_index_ + 1) % window.length();
+  window.set(recent_tick_window_last_index_, new_vector);
+}
+
+double RuntimeProfiler::RecentFrequencyOfFeedbackVector(
+    FeedbackVector new_vector) {
+  FixedArray window = isolate_->heap()->last_ticks_feedback_vectors();
+  double seen = 0;
+  for (int i = 0; i < window.length(); ++i) {
+    if (window.get(i) == new_vector) ++seen;
+  }
+  // Avoid estimating zero.
+  return (seen + 0.1) / (window.length() + 0.1);
 }
 
 }  // namespace internal
