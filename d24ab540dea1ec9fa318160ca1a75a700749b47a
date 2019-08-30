@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75812358_d781045c",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-30T11:13:12Z",
+      "side": 1,
+      "message": "braces please",
+      "revId": "d24ab540dea1ec9fa318160ca1a75a700749b47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705d5b6c_a390f40f",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-30T11:13:12Z",
+      "side": 1,
+      "message": "StoreInLiteral",
+      "range": {
+        "startLine": 207,
+        "startChar": 40,
+        "endLine": 207,
+        "endChar": 46
+      },
+      "revId": "d24ab540dea1ec9fa318160ca1a75a700749b47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e7d51d_58e56c58",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-08-30T11:13:12Z",
+      "side": 1,
+      "message": "StoreInLiteral",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 46
+      },
+      "revId": "d24ab540dea1ec9fa318160ca1a75a700749b47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
