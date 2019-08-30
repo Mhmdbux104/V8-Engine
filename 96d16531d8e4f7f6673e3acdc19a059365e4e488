@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e84c3d70_7cff5ac6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-30T16:20:22Z",
+      "side": 1,
+      "message": "should?",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "96d16531d8e4f7f6673e3acdc19a059365e4e488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c313ea_50399e8f",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-30T16:20:22Z",
+      "side": 1,
+      "message": "Old comment",
+      "range": {
+        "startLine": 2078,
+        "startChar": 20,
+        "endLine": 2078,
+        "endChar": 24
+      },
+      "revId": "96d16531d8e4f7f6673e3acdc19a059365e4e488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3db92b9_b505be34",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-08-30T16:20:22Z",
+      "side": 1,
+      "message": "Old comment",
+      "range": {
+        "startLine": 2083,
+        "startChar": 20,
+        "endLine": 2083,
+        "endChar": 24
+      },
+      "revId": "96d16531d8e4f7f6673e3acdc19a059365e4e488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
