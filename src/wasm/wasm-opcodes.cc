@@ -310,6 +310,7 @@ const char* WasmOpcodes::OpcodeName(WasmOpcode opcode) {
     CASE_S1x8_OP(AllTrue, "all_true")
     CASE_S1x16_OP(AnyTrue, "any_true")
     CASE_S1x16_OP(AllTrue, "all_true")
+    CASE_F32x4_OP(Qfma, "qfma")
 
     // Atomic operations.
     CASE_OP(AtomicNotify, "atomic.notify")
