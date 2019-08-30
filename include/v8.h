@@ -7011,7 +7011,28 @@ typedef void (*FailedAccessCheckCallback)(Local<Object> target,
  */
 typedef bool (*AllowCodeGenerationFromStringsCallback)(Local<Context> context,
                                                        Local<String> source);
-typedef MaybeLocal<String> (*ModifyCodeGenerationFromStringsCallback)(
+
+/**
+ * Possible configurations:
+ *
+ * * codegen_allowed:
+ *   * modified_source present: proceed with codegen, use the modified source.
+ *   * modified_source empty: callback could not transform the original source
+ *         object into a string for codegen, but will not block any other step
+ *         in the algorithm from successfully doing so.
+ *
+ * * !codegen_allowed: block code generation.
+ */
+struct ModifyCodeGenerationResult {
+  MaybeLocal<String> modified_source;
+  bool codegen_allowed = false;
+};
+
+/**
+ * Callback to check if an object can be converted to a string, and if code
+ * generation is allowed from it.
+ */
+typedef ModifyCodeGenerationResult (*ModifyCodeGenerationFromStringsCallback)(
     Local<Context> context, Local<Value> source);
 
 // --- WebAssembly compilation callbacks ---
