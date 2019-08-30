@@ -125,7 +125,14 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     case IrOpcode::kJSStoreNamed: {
       if (!FLAG_concurrent_inlining) {
         NamedAccess const& p = NamedAccessOf(node->op());
-        NameRef(broker(), p.name());
+        NameRef name(broker(), p.name());
+        if (p.feedback().IsValid()) {
+          broker()->ProcessFeedbackForPropertyAccess(
+              p.feedback(),
+              node->opcode() == IrOpcode::kJSLoadNamed ? AccessMode::kLoad
+                                                       : AccessMode::kStore,
+              name);
+        }
       }
       break;
     }
@@ -172,7 +179,59 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
       }
       break;
     }
-
+    case IrOpcode::kJSLoadProperty:
+    case IrOpcode::kJSStoreProperty:
+    case IrOpcode::kJSHasProperty: {
+      if (!FLAG_concurrent_inlining) {
+        PropertyAccess const& p = PropertyAccessOf(node->op());
+        AccessMode access_mode;
+        if (node->opcode() == IrOpcode::kJSLoadProperty)
+          access_mode = AccessMode::kLoad;
+        else if (node->opcode() == IrOpcode::kJSStoreProperty)
+          access_mode = AccessMode::kStore;
+        else
+          access_mode = AccessMode::kHas;
+        if (p.feedback().IsValid()) {
+          broker()->ProcessFeedbackForPropertyAccess(p.feedback(), access_mode,
+                                                     base::nullopt);
+        }
+      }
+      break;
+    }
+    case IrOpcode::kJSStoreInArrayLiteral:
+    case IrOpcode::kJSStoreDataPropertyInLiteral: {
+      if (!FLAG_concurrent_inlining) {
+        FeedbackParameter const& p = FeedbackParameterOf(node->op());
+        if (p.feedback().IsValid()) {
+          broker()->ProcessFeedbackForPropertyAccess(
+              p.feedback(), AccessMode::kStore, base::nullopt);
+        }
+      }
+      break;
+    }
+    case IrOpcode::kJSStoreNamedOwn: {
+      if (!FLAG_concurrent_inlining) {
+        StoreNamedOwnParameters const& p =
+            StoreNamedOwnParametersOf(node->op());
+        if (p.feedback().IsValid()) {
+          broker()->ProcessFeedbackForPropertyAccess(
+              p.feedback(), AccessMode::kStore, NameRef(broker(), p.name()));
+        }
+      }
+      break;
+    }
+    case IrOpcode::kJSGetIterator: {
+      if (!FLAG_concurrent_inlining) {
+        PropertyAccess const& p = PropertyAccessOf(node->op());
+        NameRef name(broker(),
+                     broker()->isolate()->factory()->iterator_symbol());
+        if (p.feedback().IsValid()) {
+          broker()->ProcessFeedbackForPropertyAccess(p.feedback(),
+                                                     AccessMode::kStore, name);
+        }
+      }
+      break;
+    }
     default:
       break;
   }
