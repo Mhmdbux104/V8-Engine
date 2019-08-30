@@ -3507,6 +3507,8 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
   }
 #endif
 
+  runtime_profiler()->Init();
+
   delete setup_delegate_;
   setup_delegate_ = nullptr;
 
