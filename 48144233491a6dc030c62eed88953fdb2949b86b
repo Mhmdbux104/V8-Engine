@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dbfe158_9cd32064",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2019-08-30T12:18:27Z",
+      "side": 1,
+      "message": "I don\u0027t think this is doing what the hardware does:\n - only the lowest eight bits of the shift register are used in hardware, as a signed 8-bit value.\n - the operation pseudocode uses \"\u003c\u003c\" for the shift, which is defined for shifts larger than the input type. This results in, eg. min_int \u003c\u003c -128 \u003d -1, not 0.\n\nSee the Arm Architecture Reference Manual, section F6.1.217 at https://static.docs.arm.com/ddi0487/ea/DDI0487E_a_armv8_arm.pdf#G41.5234496",
+      "revId": "48144233491a6dc030c62eed88953fdb2949b86b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
