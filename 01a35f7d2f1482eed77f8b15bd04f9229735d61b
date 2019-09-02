@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "6aa29e4f_7c48b965",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2997,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-09-02T10:02:46Z",
+      "side": 1,
+      "message": "Why can this check be done already here? Isn\u0027t this a departure from the original behavior if is_turbo_control_flow_aware_allocation is off?",
+      "range": {
+        "startLine": 2997,
+        "startChar": 2,
+        "endLine": 2997,
+        "endChar": 58
+      },
+      "revId": "01a35f7d2f1482eed77f8b15bd04f9229735d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f083b5_49eaf7f1",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-09-02T10:02:46Z",
+      "side": 1,
+      "message": "This can be an excessive number of live-ranges. Is there no way to iterate over the live ranges of a certain top-level live range? Or would this be as expensive?",
+      "range": {
+        "startLine": 3011,
+        "startChar": 6,
+        "endLine": 3011,
+        "endChar": 59
+      },
+      "revId": "01a35f7d2f1482eed77f8b15bd04f9229735d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aef0d92c_a24763b9",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 3
