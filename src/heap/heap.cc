@@ -2856,7 +2856,10 @@ HeapObject Heap::CreateFillerObjectAt(Address addr, int size,
     }
   }
   if (clear_slots_mode == ClearRecordedSlots::kYes) {
-    ClearRecordedSlotRange(addr, addr + size);
+    MemoryChunk* chunk = MemoryChunk::FromAddress(addr);
+    if (!chunk->SweepingDone()) {
+      ClearRecordedSlotRange(addr, addr + size);
+    }
   }
 
   // At this point, we may be deserializing the heap from a snapshot, and
