@@ -17,6 +17,7 @@
 #include "src/base/macros.h"
 #include "src/base/optional.h"
 #include "src/builtins/builtins-definitions.h"
+#include "src/codegen/source-position-table.h"
 #include "src/handles/handles.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/utils/vector.h"
@@ -104,6 +105,15 @@ class V8_EXPORT_PRIVATE WasmCode final {
     return source_position_table_.as_vector();
   }
 
+  void set_annotate_info();
+  Vector<const byte> annotate_source_positions() const {
+    return annotate_source_position_table_.as_vector();
+  }
+  std::string annotate_filename_at_position(
+      const SourcePositionTableIterator& iter) const {
+    auto it = annotate_source_files_.find(iter.code_offset());
+    return it != annotate_source_files_.end() ? it->second : "";
+  }
   uint32_t index() const {
     DCHECK(!IsAnonymous());
     return index_;
@@ -240,6 +250,8 @@ class V8_EXPORT_PRIVATE WasmCode final {
   Vector<byte> instructions_;
   OwnedVector<const byte> reloc_info_;
   OwnedVector<const byte> source_position_table_;
+  OwnedVector<const byte> annotate_source_position_table_;
+  std::unordered_map<int, std::string> annotate_source_files_;
   NativeModule* native_module_ = nullptr;
   uint32_t index_;
   Kind kind_;
