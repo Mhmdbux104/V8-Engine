@@ -897,7 +897,8 @@ class Heap {
   // changes that require special synchronization with the concurrent marker.
   // The old size is the size of the object before layout change.
   void NotifyObjectLayoutChange(HeapObject object, int old_size,
-                                const DisallowHeapAllocation&);
+                                const DisallowHeapAllocation&,
+                                bool invalidate_old_to_new = true);
 
 #ifdef VERIFY_HEAP
   // This function checks that either

@@ -3388,7 +3388,8 @@ void Heap::RegisterDeserializedObjectsForBlackAllocation(
 }
 
 void Heap::NotifyObjectLayoutChange(HeapObject object, int size,
-                                    const DisallowHeapAllocation&) {
+                                    const DisallowHeapAllocation&,
+                                    bool invalidate_old_to_new) {
   if (incremental_marking()->IsMarking()) {
     incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(object);
     if (incremental_marking()->IsCompacting() &&
@@ -3397,7 +3398,7 @@ void Heap::NotifyObjectLayoutChange(HeapObject object, int size,
           ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, size);
     }
   }
-  if (MayContainRecordedSlots(object)) {
+  if (invalidate_old_to_new && MayContainRecordedSlots(object)) {
     MemoryChunk::FromHeapObject(object)
         ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(object, size);
   }
