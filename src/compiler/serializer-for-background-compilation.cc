@@ -1130,6 +1130,42 @@ void SerializerForBackgroundCompilation::VisitInvokeIntrinsic(
     ProcessHintsForPromiseResolve(resolution_hints);
     environment()->accumulator_hints().Clear();
     return;
+  } else if (functionId == Runtime::kInlineAsyncGeneratorReject ||
+             functionId == Runtime::kAsyncGeneratorReject) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncGeneratorReject));
+  } else if (functionId == Runtime::kInlineAsyncGeneratorResolve ||
+             functionId == Runtime::kAsyncGeneratorResolve) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncGeneratorResolve));
+  } else if (functionId == Runtime::kInlineAsyncGeneratorYield ||
+             functionId == Runtime::kAsyncGeneratorYield) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncGeneratorYield));
+  } else if (functionId == Runtime::kInlineAsyncGeneratorAwaitUncaught ||
+             functionId == Runtime::kAsyncGeneratorAwaitUncaught) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncGeneratorAwaitUncaught));
+  } else if (functionId == Runtime::kInlineAsyncGeneratorAwaitCaught ||
+             functionId == Runtime::kAsyncGeneratorAwaitCaught) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncGeneratorAwaitCaught));
+  } else if (functionId == Runtime::kInlineAsyncFunctionAwaitUncaught ||
+             functionId == Runtime::kAsyncFunctionAwaitUncaught) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncFunctionAwaitUncaught));
+  } else if (functionId == Runtime::kInlineAsyncFunctionAwaitCaught ||
+             functionId == Runtime::kAsyncFunctionAwaitCaught) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncFunctionAwaitCaught));
+  } else if (functionId == Runtime::kInlineAsyncFunctionReject ||
+             functionId == Runtime::kAsyncFunctionReject) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncFunctionReject));
+  } else if (functionId == Runtime::kInlineAsyncFunctionResolve ||
+             functionId == Runtime::kAsyncFunctionResolve) {
+    broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+        Builtins::kAsyncFunctionResolve));
   }
   environment()->ClearEphemeralHints();
 }
@@ -1966,6 +2002,18 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 1) {
         ProcessHintsForObjectGetPrototype(arguments[0]);
       }
+      break;
+    case Builtins::kMapIteratorPrototypeNext:
+      broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+          Builtins::kOrderedHashTableHealIndex));
+      broker()->GetOrCreateData(
+          broker()->isolate()->factory()->empty_ordered_hash_map());
+      break;
+    case Builtins::kSetIteratorPrototypeNext:
+      broker()->GetOrCreateData(broker()->isolate()->builtins()->builtin_handle(
+          Builtins::kOrderedHashTableHealIndex));
+      broker()->GetOrCreateData(
+          broker()->isolate()->factory()->empty_ordered_hash_set());
       break;
     default:
       break;
