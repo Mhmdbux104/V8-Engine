@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e5a0002_10ae2005",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-02T13:58:15Z",
+      "side": 1,
+      "message": "Precisely because of this race, I would prefer to not merge the sets in RefillFreeList.\n\nInstead scavenger could merge the sets before iterating them if sweeping is done for the page.\n\nIf sweeping is not done, then the scavenging task has exclusive access to the sets, so it can iterate them both.",
+      "range": {
+        "startLine": 248,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 23
+      },
+      "revId": "7df62fd0265baeab50dc41a38069fc2eca6413ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d3e1b1_ae76bf63",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-02T13:58:15Z",
+      "side": 1,
+      "message": "I think it is cheaper to iterate OLD_TO_NEW set because it should be smaller (or empty) most of the time.\n\nSo you could accumulate into OLD_TO_NEW_SWEEPING and swap it with the OLD_TO_NEW.",
+      "range": {
+        "startLine": 870,
+        "startChar": 16,
+        "endLine": 870,
+        "endChar": 35
+      },
+      "revId": "7df62fd0265baeab50dc41a38069fc2eca6413ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edba174a_ac4d54b5",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-02T13:58:15Z",
+      "side": 1,
+      "message": "If we don\u0027t merge on RefillFreeList, then both sets may be non empty here.\nIn that case we can merge OLD_TO_NEW into OLD_TO_NEW_SWEEPING and empty the OLD_TO_NEW.",
+      "range": {
+        "startLine": 520,
+        "startChar": 2,
+        "endLine": 520,
+        "endChar": 47
+      },
+      "revId": "7df62fd0265baeab50dc41a38069fc2eca6413ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
