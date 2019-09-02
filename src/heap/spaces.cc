@@ -19,6 +19,7 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-controller.h"
 #include "src/heap/incremental-marking-inl.h"
+#include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
@@ -698,6 +699,8 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   chunk->set_owner(owner);
   chunk->InitializeReservedMemory();
   base::AsAtomicPointer::Release_Store(&chunk->slot_set_[OLD_TO_NEW], nullptr);
+  base::AsAtomicPointer::Release_Store(&chunk->slot_set_[OLD_TO_NEW_SWEEPING],
+                                       nullptr);
   base::AsAtomicPointer::Release_Store(&chunk->slot_set_[OLD_TO_OLD], nullptr);
   base::AsAtomicPointer::Release_Store(&chunk->typed_slot_set_[OLD_TO_NEW],
                                        nullptr);
@@ -854,6 +857,35 @@ Page* Page::ConvertNewToOld(Page* old_page) {
   Page* new_page = old_space->InitializePage(old_page);
   old_space->AddPage(new_page);
   return new_page;
+}
+
+void Page::MoveOldToNewRememberedSetForSweeping() {
+  MergeOldToNewRememberedSets();
+
+  CHECK_NULL(slot_set_[OLD_TO_NEW_SWEEPING]);
+  slot_set_[OLD_TO_NEW_SWEEPING] = slot_set_[OLD_TO_NEW];
+  slot_set_[OLD_TO_NEW] = nullptr;
+}
+
+void Page::MergeOldToNewRememberedSets() {
+  if (slot_set_[OLD_TO_NEW_SWEEPING] == nullptr) return;
+
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(this);
+  RememberedSet<OLD_TO_NEW>::Iterate(
+      this,
+      [this, &filter](MaybeObjectSlot slot) {
+        Address address = slot.address();
+        if (!filter.IsValid(address)) return KEEP_SLOT;
+        RememberedSet<OLD_TO_NEW_SWEEPING>::Insert(this, address);
+        return KEEP_SLOT;
+      },
+      SlotSet::KEEP_EMPTY_BUCKETS);
+
+  ReleaseSlotSet<OLD_TO_NEW>();
+
+  CHECK_NULL(slot_set_[OLD_TO_NEW]);
+  slot_set_[OLD_TO_NEW] = slot_set_[OLD_TO_NEW_SWEEPING];
+  slot_set_[OLD_TO_NEW_SWEEPING] = nullptr;
 }
 
 size_t MemoryChunk::CommittedPhysicalMemory() {
@@ -1376,6 +1408,7 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
   }
 
   ReleaseSlotSet<OLD_TO_NEW>();
+  ReleaseSlotSet<OLD_TO_NEW_SWEEPING>();
   ReleaseSlotSet<OLD_TO_OLD>();
   ReleaseTypedSlotSet<OLD_TO_NEW>();
   ReleaseTypedSlotSet<OLD_TO_OLD>();
@@ -1623,6 +1656,7 @@ void PagedSpace::RefillFreeList() {
           category->Reset(free_list());
         });
       }
+
       // Only during compaction pages can actually change ownership. This is
       // safe because there exists no other competing action on the page links
       // during compaction.
