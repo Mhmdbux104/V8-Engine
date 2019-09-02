@@ -34,6 +34,24 @@
       "revId": "f6057ff1e356b07096901bb1e56facbd9463ff12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf5ba30_1ce83fcc",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-09-02T08:29:49Z",
+      "side": 0,
+      "message": "It is for testing mostly, but I think it makes sense to keep it if the results are good. I don\u0027t see any problem with doing this in a separate CL though.",
+      "parentUuid": "9e1268a3_f0c26e45",
+      "revId": "f6057ff1e356b07096901bb1e56facbd9463ff12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
