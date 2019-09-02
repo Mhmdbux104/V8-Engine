@@ -462,13 +462,8 @@ class MachineRepresentationChecker {
             break;
           case IrOpcode::kWord64Equal:
             if (Is64()) {
-              if (COMPRESS_POINTERS_BOOL) {
-                CheckValueInputForInt64Op(node, 0);
-                CheckValueInputForInt64Op(node, 1);
-              } else {
-                CheckValueInputIsTaggedOrPointer(node, 0);
-                CheckValueInputIsTaggedOrPointer(node, 1);
-              }
+              CheckValueInputIsTaggedOrPointer(node, 0);
+              CheckValueInputIsTaggedOrPointer(node, 1);
               if (!is_stub_) {
                 CheckValueInputRepresentationIs(
                     node, 1, inferrer_->GetRepresentation(node->InputAt(0)));
@@ -520,15 +515,8 @@ class MachineRepresentationChecker {
                     node, 1, inferrer_->GetRepresentation(node->InputAt(0)));
               }
             } else {
-              if (COMPRESS_POINTERS_BOOL) {
-                // We explicitly allow 64-bit tagged values into Word32Equal,
-                // for truncating tagged pointer comparison.
-                CheckValueIsCompressedOrTaggedOrInt32(node, 0);
-                CheckValueIsCompressedOrTaggedOrInt32(node, 0);
-              } else {
-                CheckValueIsCompressedOrInt32(node, 0);
-                CheckValueIsCompressedOrInt32(node, 1);
-              }
+              CheckValueIsCompressedOrInt32(node, 0);
+              CheckValueIsCompressedOrInt32(node, 1);
             }
             break;
 
