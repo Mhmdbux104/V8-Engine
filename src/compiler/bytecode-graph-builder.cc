@@ -1315,14 +1315,15 @@ void BytecodeGraphBuilder::VisitBytecodes() {
 
   bool has_one_shot_bytecode = false;
   for (; !bytecode_iterator().done(); bytecode_iterator().Advance()) {
-    if (interpreter::Bytecodes::IsOneShotBytecode(
+    if (!FLAG_concurrent_inlining &&
+        interpreter::Bytecodes::IsOneShotBytecode(
             bytecode_iterator().current_bytecode())) {
       has_one_shot_bytecode = true;
     }
     VisitSingleBytecode();
   }
 
-  if (has_one_shot_bytecode) {
+  if (!FLAG_concurrent_inlining && has_one_shot_bytecode) {
     isolate()->CountUsage(
         v8::Isolate::UseCounterFeature::kOptimizedFunctionWithOneShotBytecode);
   }
