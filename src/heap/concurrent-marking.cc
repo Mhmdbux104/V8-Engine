@@ -207,7 +207,7 @@ class ConcurrentMarkingVisitor final
   // ===========================================================================
 
   int VisitJSObject(Map map, JSObject object) {
-    return VisitJSObjectSubclass(map, object);
+    return VisitEmbedderTracingSubclass(map, object);
   }
 
   int VisitJSObjectFast(Map map, JSObject object) {
@@ -603,7 +603,6 @@ class ConcurrentMarkingVisitor final
 
   template <typename T>
   int VisitEmbedderTracingSubclass(Map map, T object) {
-    DCHECK(object.IsApiWrapper());
     int size = VisitJSObjectSubclass(map, object);
     if (size && embedder_tracing_enabled_) {
       // Success: The object needs to be processed for embedder references on

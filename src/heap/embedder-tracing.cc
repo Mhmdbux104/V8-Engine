@@ -85,9 +85,9 @@ LocalEmbedderHeapTracer::ProcessingScope::~ProcessingScope() {
 
 void LocalEmbedderHeapTracer::ProcessingScope::TracePossibleWrapper(
     JSObject js_object) {
-  DCHECK(js_object.IsApiWrapper());
   if (js_object.GetEmbedderFieldCount() < 2) return;
 
+  DCHECK(js_object.IsApiWrapper());
   void* pointer0;
   void* pointer1;
   if (EmbedderDataSlot(js_object, 0).ToAlignedPointer(&pointer0) && pointer0 &&
