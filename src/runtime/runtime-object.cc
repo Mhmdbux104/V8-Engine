@@ -132,8 +132,9 @@ bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
   // for properties stored in the descriptor array.
   if (details.location() == kField) {
     DisallowHeapAllocation no_allocation;
-    isolate->heap()->NotifyObjectLayoutChange(
-        *receiver, receiver_map->instance_size(), no_allocation);
+    int receiver_size = receiver_map->instance_size();
+    isolate->heap()->NotifyObjectLayoutChange(*receiver, receiver_size,
+                                              no_allocation, false);
     FieldIndex index =
         FieldIndex::ForPropertyIndex(*receiver_map, details.field_index());
     // Special case deleting the last out-of object property.
@@ -151,6 +152,9 @@ bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
       if (index.is_inobject() && !receiver_map->IsUnboxedDoubleField(index)) {
         isolate->heap()->ClearRecordedSlot(*receiver,
                                            receiver->RawField(index.offset()));
+        MemoryChunk::FromHeapObject(*receiver)
+            ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(*receiver,
+                                                             receiver_size);
       }
     }
   }
