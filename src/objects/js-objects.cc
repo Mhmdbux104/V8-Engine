@@ -2778,7 +2778,8 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
 
   int old_instance_size = old_map->instance_size();
 
-  heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation);
+  heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation,
+                                 InvalidateObject::kNo);
 
   // Copy (real) inobject properties. If necessary, stop at number_of_fields to
   // avoid overwriting |one_pointer_filler_map|.
@@ -2796,6 +2797,14 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
       if (i < old_number_of_fields && !old_map->IsUnboxedDoubleField(index)) {
         // Transition from tagged to untagged slot.
         heap->ClearRecordedSlot(*object, object->RawField(index.offset()));
+        if (heap->incremental_marking()->IsCompacting()) {
+          MemoryChunk::FromHeapObject(*object)
+              ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(
+                  *object, old_instance_size);
+        }
+        MemoryChunk::FromHeapObject(*object)
+            ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(*object,
+                                                             old_instance_size);
       } else {
 #ifdef DEBUG
         heap->VerifyClearedSlot(*object, object->RawField(index.offset()));
@@ -2892,7 +2901,8 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
 
   Heap* heap = isolate->heap();
   int old_instance_size = map->instance_size();
-  heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation);
+  heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation,
+                                 InvalidateObject::kNo);
 
   // Resize the object in the heap if necessary.
   int new_instance_size = new_map->instance_size();
