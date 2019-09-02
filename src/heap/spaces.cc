@@ -1509,6 +1509,13 @@ void MemoryChunk::RegisterObjectWithInvalidatedSlots(HeapObject object) {
   invalidated_slots<type>()->insert(object);
 }
 
+void MemoryChunk::InvalidateObject(HeapObject object) {
+  if (heap()->incremental_marking()->IsCompacting()) {
+    RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object);
+  }
+  RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(object);
+}
+
 template bool MemoryChunk::RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(
     HeapObject object);
 template bool MemoryChunk::RegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(
