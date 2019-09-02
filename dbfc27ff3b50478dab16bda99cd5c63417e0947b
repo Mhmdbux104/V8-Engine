@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ce617a0_24413834",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-02T07:56:59Z",
+      "side": 1,
+      "message": "Nit: maybe add some brackets to clarify priority.",
+      "range": {
+        "startLine": 1216,
+        "startChar": 27,
+        "endLine": 1216,
+        "endChar": 64
+      },
+      "revId": "dbfc27ff3b50478dab16bda99cd5c63417e0947b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c325a75d_e9c79087",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-02T07:56:59Z",
+      "side": 1,
+      "message": "Nit: does this description need to be updated now?",
+      "range": {
+        "startLine": 570,
+        "startChar": 13,
+        "endLine": 571,
+        "endChar": 69
+      },
+      "revId": "dbfc27ff3b50478dab16bda99cd5c63417e0947b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
