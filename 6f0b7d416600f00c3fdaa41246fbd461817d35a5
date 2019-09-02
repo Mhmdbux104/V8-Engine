@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "225e27a5_26f77953",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-02T12:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fcbdb26_9fcdc772",
+      "revId": "6f0b7d416600f00c3fdaa41246fbd461817d35a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e886dae_d67855aa",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 1
@@ -50,6 +68,24 @@
       "revId": "6f0b7d416600f00c3fdaa41246fbd461817d35a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b187eda4_13cc7e9f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-02T12:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e886dae_d67855aa",
+      "revId": "6f0b7d416600f00c3fdaa41246fbd461817d35a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
