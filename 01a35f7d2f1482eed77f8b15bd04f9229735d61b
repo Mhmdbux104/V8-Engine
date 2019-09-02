@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7ec1e6c_2f3eacd8",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2997,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-09-02T11:13:31Z",
+      "side": 1,
+      "message": "The check was done right before the call to FindOptimalSpillingPos in the original code, regardless of the flag. I don\u0027t see why moving it inside should change the behavior? This just shifts the responsibility from the caller to the callee.",
+      "parentUuid": "6aa29e4f_7c48b965",
+      "range": {
+        "startLine": 2997,
+        "startChar": 2,
+        "endLine": 2997,
+        "endChar": 58
+      },
+      "revId": "01a35f7d2f1482eed77f8b15bd04f9229735d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1f083b5_49eaf7f1",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-02T10:02:46Z",
       "side": 1,
       "message": "This can be an excessive number of live-ranges. Is there no way to iterate over the live ranges of a certain top-level live range? Or would this be as expensive?",
+      "range": {
+        "startLine": 3011,
+        "startChar": 6,
+        "endLine": 3011,
+        "endChar": 59
+      },
+      "revId": "01a35f7d2f1482eed77f8b15bd04f9229735d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0cbce1_947924f4",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-09-02T11:13:31Z",
+      "side": 1,
+      "message": "Note that only active ranges are stored in this vector. In the test cases I have seen so far it looked like the active set stayed relatively small.\nWe can absolutely iterate over the top level live range instead. Both approaches have expensive edge-cases and I have no reason to believe one is preferable. Although with the current approach, if the number of live ranges becomes a problem, we could store the state in a map instead since we really only need to lookup one specific virtual register.",
+      "parentUuid": "d1f083b5_49eaf7f1",
       "range": {
         "startLine": 3011,
         "startChar": 6,
@@ -62,6 +110,24 @@
       "revId": "01a35f7d2f1482eed77f8b15bd04f9229735d61b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc72fc68_21c294b2",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-09-02T11:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef0d92c_a24763b9",
+      "revId": "01a35f7d2f1482eed77f8b15bd04f9229735d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
