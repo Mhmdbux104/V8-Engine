@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b5f8e9_54162c20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-02T09:01:28Z",
+      "side": 1,
+      "message": "I think we have had already a bunch of CLs with that title (and it was never true :)\n\nHow about adding/replacing with\n\"Move one-shot-bytecode counter increment to serializer\"",
+      "revId": "6f0b7d416600f00c3fdaa41246fbd461817d35a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcbdb26_9fcdc772",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-02T09:01:28Z",
+      "side": 1,
+      "message": "Either of the two changes is sufficient.",
+      "revId": "6f0b7d416600f00c3fdaa41246fbd461817d35a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e886dae_d67855aa",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-02T09:01:28Z",
+      "side": 1,
+      "message": "Nit:\nhas_one_shot_bytecode \u003d has_one_shot_bytecode || \n   interpreter::Bytecodes::IsOneShotBytecode(iterator.current_bytecode());\n\nI find this clearer and it avoids the IsOneShotBytecode check once we have already set it to true.",
+      "revId": "6f0b7d416600f00c3fdaa41246fbd461817d35a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
