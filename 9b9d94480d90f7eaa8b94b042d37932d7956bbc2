@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b88d8826_9fb919ab",
+        "filename": "include/v8.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 7024,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-09-02T11:57:44Z",
+      "side": 1,
+      "message": "Do you think it would make more sense to have the flag as an extra output parameter?",
+      "range": {
+        "startLine": 7024,
+        "startChar": 7,
+        "endLine": 7024,
+        "endChar": 44
+      },
+      "revId": "9b9d94480d90f7eaa8b94b042d37932d7956bbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
