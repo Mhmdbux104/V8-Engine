@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "869a6166_87b9d9c5",
+        "filename": "test/fuzzer/wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-02T14:02:07Z",
+      "side": 1,
+      "message": "I am not sure if this has an effect without applying implications afterwards. Those implications would then *not* be reset by the FlagScope.\nDid you verify that this is working as intended?",
+      "revId": "02becb16146aa6dfc3d410733d93f2e41bd723e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
