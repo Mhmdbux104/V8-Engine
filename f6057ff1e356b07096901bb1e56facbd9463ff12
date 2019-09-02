@@ -16,6 +16,24 @@
       "revId": "f6057ff1e356b07096901bb1e56facbd9463ff12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4059c4c9_a87e49b0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-09-02T08:21:40Z",
+      "side": 0,
+      "message": "In any case, I suggest doing the flag change in a separate CL, so reverting will not affect the feature code in this CL.",
+      "parentUuid": "9e1268a3_f0c26e45",
+      "revId": "f6057ff1e356b07096901bb1e56facbd9463ff12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
