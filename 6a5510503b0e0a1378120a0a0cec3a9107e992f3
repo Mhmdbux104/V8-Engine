@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e099a05_62f3efda",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-02T12:56:48Z",
+      "side": 1,
+      "message": "Let\u0027s move this to where the other strings are processed.",
+      "revId": "6a5510503b0e0a1378120a0a0cec3a9107e992f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c08c59_54af9d64",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-02T12:56:48Z",
+      "side": 1,
+      "message": "Please use a switch.",
+      "revId": "6a5510503b0e0a1378120a0a0cec3a9107e992f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a38e8eb_1a7f6a85",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-02T12:56:48Z",
+      "side": 1,
+      "message": "Here and elsewhere, just use ObjectRef(broker(), ...);",
+      "revId": "6a5510503b0e0a1378120a0a0cec3a9107e992f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
