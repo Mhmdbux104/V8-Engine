@@ -730,6 +730,7 @@ class MemoryChunk : public BasicMemoryChunk {
   void ReleaseInvalidatedSlots();
   template <RememberedSetType type>
   V8_EXPORT_PRIVATE void RegisterObjectWithInvalidatedSlots(HeapObject object);
+  void InvalidateObject(HeapObject object);
   template <RememberedSetType type>
   bool RegisteredObjectWithInvalidatedSlots(HeapObject object);
   template <RememberedSetType type>
