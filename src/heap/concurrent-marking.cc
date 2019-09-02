@@ -207,7 +207,7 @@ class ConcurrentMarkingVisitor final
   // ===========================================================================
 
   int VisitJSObject(Map map, JSObject object) {
-    return VisitJSObjectSubclass(map, object);
+    return VisitJSObjectSubclassFast(map, object);
   }
 
   int VisitJSObjectFast(Map map, JSObject object) {
