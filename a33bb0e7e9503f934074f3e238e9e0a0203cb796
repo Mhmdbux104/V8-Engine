@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf5777a3_60f898a1",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-03T17:21:18Z",
+      "side": 1,
+      "message": "Can we move it to SmiFromInt32",
+      "revId": "a33bb0e7e9503f934074f3e238e9e0a0203cb796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf6fd149_03c2ba65",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-03T17:21:18Z",
+      "side": 1,
+      "message": "This should be UintPtr",
+      "revId": "a33bb0e7e9503f934074f3e238e9e0a0203cb796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b04371_81aaf0e2",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-03T17:21:18Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "a33bb0e7e9503f934074f3e238e9e0a0203cb796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
