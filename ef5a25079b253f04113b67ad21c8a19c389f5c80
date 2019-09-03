@@ -22,6 +22,30 @@
       "revId": "ef5a25079b253f04113b67ad21c8a19c389f5c80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b447db_ef59a576",
+        "filename": "test/fuzzer/wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-03T07:59:56Z",
+      "side": 1,
+      "message": "First I thought, no, because in the context of the fuzzer we don\u0027t gain anything from resetting the flag. However, we already use FlagScopes for --wasm-max-mem-pages and --wasm-max-table-size, so it is consistent to also use it here.",
+      "parentUuid": "31558fd7_d4c6088e",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "ef5a25079b253f04113b67ad21c8a19c389f5c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
