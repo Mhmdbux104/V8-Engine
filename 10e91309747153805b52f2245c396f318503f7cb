@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d8413ad_a795b8ac",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-03T12:40:03Z",
+      "side": 1,
+      "message": "Please use StdoutStream instead of std::cerr. And lets keep the original CHECK, just print the object before that.\n\nif (data_ \u003d\u003d nullptr) {  // TODO(mslekova): Remove this again.\n  AllowHandleDereference handle_dereference;\n  StdoutStream os;\n  object-\u003ePrint(os);\n  os \u003c\u003c std::flush;\n}\nCHECK_WITH_MSG(data_ !\u003d nullptr, \"Object is not known to the heap broker\");",
+      "revId": "10e91309747153805b52f2245c396f318503f7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
