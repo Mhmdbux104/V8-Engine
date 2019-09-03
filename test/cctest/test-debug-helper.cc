@@ -112,8 +112,15 @@ TEST(GetObjectProperties) {
     CHECK(props->type == std::string("v8::internal::HeapObject"));
     CHECK_EQ(props->num_properties, 1);
     CheckProp(*props->properties[0], "v8::internal::Map", "map");
+    // "maybe" prefix indicates that GetObjectProperties recognized the offset
+    // within the page as matching a known object, but didn't know whether the
+    // object is on the right page. This response can only happen in builds
+    // without pointer compression, because otherwise heap roots would be at
+    // deterministic locations within the heap reservation.
     CHECK(std::string(props->brief).substr(0, 21) ==
-          std::string("maybe EmptyFixedArray"));
+              std::string("maybe EmptyFixedArray") ||
+          std::string(props->brief).substr(0, 15) ==
+              std::string("EmptyFixedArray"));
 
     // Provide a heap root so the API can be more sure.
     roots.read_only_space =

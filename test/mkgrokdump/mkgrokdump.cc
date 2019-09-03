@@ -97,6 +97,13 @@ static void DumpKnownObject(FILE* out, i::Heap* heap, const char* space_name,
 #undef RO_ROOT_LIST_CASE
 }
 
+static void DumpSpaceRoot(FILE* out, i::PagedSpace* space) {
+  const char* name = space->name();
+  i::Address first_page = reinterpret_cast<i::Address>(space->first_page());
+  i::Tagged_t compressed = i::CompressTagged(first_page);
+  i::PrintF(out, "  %d: \"%s\",\n", compressed, name);
+}
+
 static int DumpHeapConstants(FILE* out, const char* argv0) {
   // Start up V8.
   std::unique_ptr<v8::Platform> platform = v8::platform::NewDefaultPlatform();
@@ -161,6 +168,19 @@ static int DumpHeapConstants(FILE* out, const char* argv0) {
           DumpKnownObject(out, heap, sname, o);
         }
       }
+      i::PrintF(out, "}\n");
+    }
+
+    if (COMPRESS_POINTERS_BOOL) {
+      // Dump a list of space roots, because they are positioned
+      // deterministically within the 4GB heap reservation.
+      i::PrintF(out, "\n# Lower 32 bits of V8 heap root addresses.\n");
+      i::PrintF(out, "HEAP_ROOTS = {\n");
+      i::PagedSpaceIterator it(heap);
+      for (i::PagedSpace* s = it.Next(); s != nullptr; s = it.Next()) {
+        DumpSpaceRoot(out, s);
+      }
+      DumpSpaceRoot(out, read_only_heap->read_only_space());
       i::PrintF(out, "}\n");
     }
 

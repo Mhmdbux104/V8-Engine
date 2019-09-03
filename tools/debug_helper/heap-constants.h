@@ -20,6 +20,7 @@ std::string FindKnownObjectInReadOnlySpace(uintptr_t offset);
 std::string FindKnownObjectInMapSpace(uintptr_t offset);
 std::string FindKnownMapInstanceTypeInMapSpace(uintptr_t offset);
 std::string FindKnownMapInstanceTypeInReadOnlySpace(uintptr_t offset);
+void FillInUnknownRoots(d::Roots* roots, uintptr_t any_uncompressed_ptr);
 
 std::string FindKnownObject(uintptr_t address, const d::Roots& roots);
 

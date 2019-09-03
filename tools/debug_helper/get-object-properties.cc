@@ -447,7 +447,7 @@ std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
 }
 
 std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
-    uintptr_t address, d::MemoryAccessor memory_accessor, const d::Roots& roots,
+    uintptr_t address, d::MemoryAccessor memory_accessor, d::Roots roots,
     const char* type_hint) {
   // Try to figure out the heap range, for pointer compression (this is unused
   // if pointer compression is disabled).
@@ -457,6 +457,7 @@ std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
   if (any_uncompressed_ptr == 0) any_uncompressed_ptr = roots.map_space;
   if (any_uncompressed_ptr == 0) any_uncompressed_ptr = roots.old_space;
   if (any_uncompressed_ptr == 0) any_uncompressed_ptr = roots.read_only_space;
+  FillInUnknownRoots(&roots, any_uncompressed_ptr);
   if (any_uncompressed_ptr == 0) {
     // We can't figure out the heap range. Just check for known objects.
     std::string brief = FindKnownObject(address, roots);
@@ -466,10 +467,6 @@ std::unique_ptr<ObjectPropertiesResult> GetHeapObjectProperties(
         "v8::internal::TaggedValue",
         std::vector<std::unique_ptr<ObjectProperty>>());
   }
-
-  // TODO(v8:9376): It seems that the space roots are at predictable offsets
-  // within the heap reservation block when pointer compression is enabled, so
-  // we should be able to set those here.
 
   address = Decompress(address, any_uncompressed_ptr);
   // From here on all addresses should be decompressed.
