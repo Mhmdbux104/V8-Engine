@@ -46,6 +46,30 @@
       "revId": "9c380130301faccce78f5d3a0b9cba42e731e819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66c726ff_81afadd9",
+        "filename": "src/execution/v8threads.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-03T13:43:47Z",
+      "side": 1,
+      "message": "The test suite seems to be happy with that. Done.",
+      "parentUuid": "951ebf1f_cb724977",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "9c380130301faccce78f5d3a0b9cba42e731e819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
