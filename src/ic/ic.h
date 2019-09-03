@@ -268,9 +268,9 @@ class StoreIC : public IC {
 
  protected:
   // Stub accessors.
-  virtual Handle<Code> slow_stub() const {
+  virtual Handle<Smi> slow_stub() const {
     // All StoreICs share the same slow stub.
-    return BUILTIN_CODE(isolate(), KeyedStoreIC_Slow);
+    return StoreHandler::StoreSlow(isolate());
   }
 
   // Update the inline cache and the global stub cache based on the
@@ -294,8 +294,8 @@ class StoreGlobalIC : public StoreIC {
                                                   Handle<Object> value);
 
  protected:
-  Handle<Code> slow_stub() const override {
-    return BUILTIN_CODE(isolate(), StoreGlobalIC_Slow);
+  Handle<Smi> slow_stub() const override {
+    return StoreHandler::StoreSlow(isolate());
   }
 };
 
@@ -328,8 +328,8 @@ class KeyedStoreIC : public StoreIC {
                           KeyedAccessStoreMode store_mode,
                           Handle<Map> new_receiver_map);
 
-  Handle<Code> slow_stub() const override {
-    return BUILTIN_CODE(isolate(), KeyedStoreIC_Slow);
+  Handle<Smi> slow_stub() const override {
+    return StoreHandler::StoreSlow(isolate());
   }
 
  private:
@@ -358,8 +358,8 @@ class StoreInArrayLiteralIC : public KeyedStoreIC {
   void Store(Handle<JSArray> array, Handle<Object> index, Handle<Object> value);
 
  private:
-  Handle<Code> slow_stub() const override {
-    return BUILTIN_CODE(isolate(), StoreInArrayLiteralIC_Slow);
+  Handle<Smi> slow_stub() const override {
+    return StoreHandler::StoreSlow(isolate());
   }
 };
 
