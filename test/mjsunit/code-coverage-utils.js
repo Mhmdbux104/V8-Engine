@@ -6,33 +6,39 @@
 
 let TestCoverage;
 let TestCoverageNoGC;
+let GetCoverage;
 
 let nop;
 let gen;
 
 !function() {
-  function GetCoverage(source) {
+  function CollectCoverage(source) {
     for (var script of %DebugCollectCoverage()) {
       if (script.script === source) return script;
     }
     return undefined;
   };
 
-  function TestCoverageInternal(name, source, expectation, collect_garbage) {
+  function TestCoverageInternal(name, source, expectation, collect_garbage, dontAssert) {
     source = source.trim();
     eval(source);
     if (collect_garbage) %CollectGarbage("collect dead objects");
-    var covfefe = GetCoverage(source);
+    var covfefe = CollectCoverage(source);
     var stringified_result = JSON.stringify(covfefe);
     var stringified_expectation = JSON.stringify(expectation);
     if (stringified_result != stringified_expectation) {
       print(stringified_result.replace(/[}],[{]/g, "},\n {"));
     }
-    assertEquals(stringified_expectation, stringified_result, name + " failed");
+    dontAssert || assertEquals(stringified_expectation, stringified_result, name + " failed");
+    return covfefe;
   };
 
   TestCoverage = function(name, source, expectation) {
     TestCoverageInternal(name, source, expectation, true);
+  };
+
+  GetCoverage = function(name, source, expectation) {
+    return TestCoverageInternal(name, source, expectation, true, true);
   };
 
   TestCoverageNoGC = function(name, source, expectation) {
