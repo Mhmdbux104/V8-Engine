@@ -487,6 +487,32 @@ base::SmallVector<base::AddressRegion, 1> SplitRangeByReservationsIfNeeded(
 #endif
   return split_ranges;
 }
+
+// Returns an overapproximation of the code size overhead per new code space
+// created by the jump tables.
+size_t GetOverheadPerCodeSpace(uint32_t num_declared_functions) {
+  size_t overhead = RoundUp<kCodeAlignment>(
+      JumpTableAssembler::SizeForNumberOfSlots(num_declared_functions));
+  if (NativeModule::kNeedsFarJumpsBetweenCodeSpaces) {
+    overhead +=
+        RoundUp<kCodeAlignment>(JumpTableAssembler::SizeForNumberOfFarJumpSlots(
+            num_declared_functions));
+  }
+  return overhead;
+}
+
+size_t GetReservationSize(size_t code_size_estimate, size_t overhead,
+                          size_t total_reserved) {
+  // Reserve a power of at least as big as any of
+  //   a) needed size + overhead (this is the minimum needed)
+  //   b) 2 * overhead (to not waste too much space by overhead)
+  //   c) 1/4 of current reservations (to grow exponentially)
+  return base::bits::RoundUpToPowerOfTwo(
+      std::max(std::max(RoundUp<kCodeAlignment>(code_size_estimate) + overhead,
+                        2 * overhead),
+               total_reserved / 4));
+}
+
 }  // namespace
 
 Vector<byte> WasmCodeAllocator::AllocateForCode(NativeModule* native_module,
@@ -521,8 +547,9 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
     // course at least {size}. Round up to the next power of two.
     size_t total_reserved = 0;
     for (auto& vmem : owned_code_space_) total_reserved += vmem.size();
-    size_t reserve_size =
-        base::bits::RoundUpToPowerOfTwo(std::max(size, total_reserved / 5));
+    size_t overhead = GetOverheadPerCodeSpace(
+        native_module->module()->num_declared_functions);
+    size_t reserve_size = GetReservationSize(size, overhead, total_reserved);
     VirtualMemory new_mem =
         code_manager_->TryAllocate(reserve_size, reinterpret_cast<void*>(hint));
     if (!new_mem.IsReserved()) {
@@ -1169,7 +1196,8 @@ void NativeModule::PatchJumpTablesLocked(uint32_t func_index, Address target) {
 void NativeModule::AddCodeSpace(base::AddressRegion region) {
   // Each code space must be at least twice as large as the overhead per code
   // space. Otherwise, we are wasting too much memory.
-  const bool is_first_code_space = code_space_data_.empty();
+  CHECK_GE(region.size(),
+           2 * GetOverheadPerCodeSpace(module()->num_declared_functions));
   const bool implicit_alloc_disabled =
       engine_->code_manager()->IsImplicitAllocationsDisabledForTesting();
 
@@ -1195,6 +1223,7 @@ void NativeModule::AddCodeSpace(base::AddressRegion region) {
   WasmCode* far_jump_table = nullptr;
   const uint32_t num_wasm_functions = module_->num_declared_functions;
   const bool has_functions = num_wasm_functions > 0;
+  const bool is_first_code_space = code_space_data_.empty();
   // TODO(clemensh): Avoid additional jump table if the code space is close
   // enough to another existing code space.
   const bool needs_jump_table =
@@ -1426,8 +1455,6 @@ size_t WasmCodeManager::EstimateNativeModuleCodeSize(const WasmModule* module) {
   for (auto& function : module->functions) {
     estimate += kCodeOverhead + kCodeSizeMultiplier * function.code.length();
   }
-  estimate +=
-      JumpTableAssembler::SizeForNumberOfSlots(module->num_declared_functions);
   estimate += kImportSize * module->num_imported_functions;
 
   return estimate;
@@ -1465,8 +1492,10 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   }
 
   // If the code must be contiguous, reserve enough address space up front.
+  size_t overhead = GetOverheadPerCodeSpace(module->num_declared_functions);
   size_t code_vmem_size =
-      kRequiresCodeRange ? kMaxWasmCodeMemory : code_size_estimate;
+      kRequiresCodeRange ? kMaxWasmCodeMemory
+                         : GetReservationSize(code_size_estimate, overhead, 0);
   // Try up to two times; getting rid of dead JSArrayBuffer allocations might
   // require two GCs because the first GC maybe incremental and may have
   // floating garbage.
