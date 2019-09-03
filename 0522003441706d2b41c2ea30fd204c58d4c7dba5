@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "797a7a0c_60616ed8",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "How about InvalidateRecordedSlots?",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34440c05_aaafd824",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "Please add a comment describing how to use this parameter, i.e. when is it safe to use kNo",
+      "range": {
+        "startLine": 902,
+        "startChar": 23,
+        "endLine": 902,
+        "endChar": 65
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8068cb_cb69ac10",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "Please add a comment that slot_set_[OLD_TO_OLD] !\u003d nullptr does work here because concurrent marker maybe adding new slots in another thread.",
+      "range": {
+        "startLine": 1513,
+        "startChar": 1,
+        "endLine": 1513,
+        "endChar": 54
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e94f615_f731ea52",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "To make this check valid we need to flush the store buffer.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 6,
+        "endLine": 1517,
+        "endChar": 38
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983e9cd8_5963d98d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "InvalidateRecordedSlots?",
+      "range": {
+        "startLine": 733,
+        "startChar": 7,
+        "endLine": 733,
+        "endChar": 23
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27bd51f_a6143eb2",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "Please add comment justifying kNo: we invalidate the recorded slots only on tagged to untagged transition.",
+      "range": {
+        "startLine": 2779,
+        "startChar": 57,
+        "endLine": 2779,
+        "endChar": 78
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1764bbbf_b1b3edba",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "Please justify safety of kNo here",
+      "range": {
+        "startLine": 2895,
+        "startChar": 57,
+        "endLine": 2895,
+        "endChar": 78
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57504231_3de58c0e",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-03T10:16:31Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 136,
+        "startChar": 45,
+        "endLine": 136,
+        "endChar": 67
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
