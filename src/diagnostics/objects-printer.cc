@@ -1129,7 +1129,8 @@ void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {  // NOLINT
   os << "\n - invocation count: " << invocation_count();
   os << "\n - profiler ticks since last feedback change: "
      << profiler_ticks_since_last_feedback_change();
-  os << "\n - total profiler ticks: " << total_profiler_ticks();
+  os << "\n - global profiler ticks at first tick: "
+     << global_profiler_ticks_at_first_tick();
 
   FeedbackMetadataIterator iter(metadata());
   while (iter.HasNext()) {

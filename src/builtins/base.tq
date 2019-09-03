@@ -1520,7 +1520,7 @@ extern class FeedbackVector extends HeapObject {
   length: int32;
   invocation_count: int32;
   profiler_ticks_since_last_feedback_change: int32;
-  total_profiler_ticks: int32;
+  global_profiler_ticks_at_first_tick: uint32;
 }
 
 extern class FeedbackCell extends Struct {
