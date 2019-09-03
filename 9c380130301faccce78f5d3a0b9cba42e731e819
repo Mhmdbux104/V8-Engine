@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5030c866_ef22ab27",
+        "filename": "src/execution/v8threads.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-03T10:40:36Z",
+      "side": 1,
+      "message": "Somewhat surprisingly, this is actually needed, because \"InitThread\" is more of a \"EnsureThreadDoesntLookUninitialized\" and might just not do anything unless ClearThread has been called before.",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "9c380130301faccce78f5d3a0b9cba42e731e819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b620b668_f18f2d3a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-03T10:40:36Z",
+      "side": 0,
+      "message": "A method called \"ArchiveThread\" is a surprising place to perform initialization of *another* thread, so I\u0027ve moved this out of here.",
+      "range": {
+        "startLine": 2652,
+        "startChar": 2,
+        "endLine": 2652,
+        "endChar": 23
+      },
+      "revId": "f3796bbcbe6f09c2e670ddb885f1d6c48f9eb60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0fa0e14a_5abb0ba7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-03T10:40:36Z",
+      "side": 0,
+      "message": "Or it might be a duct-tape-y workaround for a real bug elsewhere.",
+      "range": {
+        "startLine": 2662,
+        "startChar": 3,
+        "endLine": 2662,
+        "endChar": 30
+      },
+      "revId": "f3796bbcbe6f09c2e670ddb885f1d6c48f9eb60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9861d4b_d0eb47dc",
+        "filename": "src/execution/v8threads.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-03T10:40:36Z",
+      "side": 0,
+      "message": "Another case of surprising partial responsibilities, so I\u0027ve moved this to where it\u0027s easier to find.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "f3796bbcbe6f09c2e670ddb885f1d6c48f9eb60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
