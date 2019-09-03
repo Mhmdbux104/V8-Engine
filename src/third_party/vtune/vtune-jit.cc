@@ -59,6 +59,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <iostream>
 #include <list>
 #include <unordered_map>
 
@@ -177,15 +178,23 @@ void VTUNEJITInterface::event_handler(const v8::JitCodeEvent* event) {
 
         Local<UnboundScript> script = event->script;
 
-        if (*script != NULL) {
+        if (*script != NULL || event->wasm_code != NULL) {
           // Get the source file name and set it to jmethod.source_file_name
-          if ((*script->GetScriptName())->IsString()) {
+          if (*script != NULL && (*script->GetScriptName())->IsString()) {
             Local<String> script_name =
                 Local<String>::Cast(script->GetScriptName());
             temp_file_name =
                 new char[script_name->Utf8Length(event->isolate) + 1];
             script_name->WriteUtf8(event->isolate, temp_file_name);
             jmethod.source_file_name = temp_file_name;
+          } else if (event->wasm_code != NULL) {
+            const std::string& filename = event->wasm_source_filename;
+            if (!filename.empty()) {
+              temp_file_name = new char[filename.size() + 1];
+              filename.copy(temp_file_name, filename.size(), 0);
+              temp_file_name[filename.size()] = '\0';
+              jmethod.source_file_name = temp_file_name;
+            }
           }
 
           JitInfoMap::iterator entry =
@@ -203,13 +212,16 @@ void VTUNEJITInterface::event_handler(const v8::JitCodeEvent* event) {
 
             std::list<JITCodeLineInfo::LineNumInfo>::iterator Iter;
             int index = 0;
+            unsigned int last_line_number = 0;
             for (Iter = vtunelineinfo->begin();
                  Iter != vtunelineinfo->end();
                  Iter++) {
               jmethod.line_number_table[index].Offset =
                   static_cast<unsigned int>(Iter->pc_);
               jmethod.line_number_table[index++].LineNumber =
-                  script->GetLineNumber(Iter->pos_) + 1;
+                  *script != NULL ? script->GetLineNumber(Iter->pos_) + 1
+                                  : last_line_number;
+              last_line_number = Iter->pos_ + 1;
             }
             GetEntries()->erase(event->code_start);
           }

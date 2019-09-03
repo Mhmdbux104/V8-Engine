@@ -672,6 +672,13 @@ void JitLogger::LogRecordedBuffer(const wasm::WasmCode* code, const char* name,
   event.code_len = code->instructions().length();
   event.name.str = name;
   event.name.len = length;
+  event.wasm_code = const_cast<wasm::WasmCode*>(code);
+  if (FLAG_vtune_prof_annotate_wasm) {
+    SourcePositionTableIterator iter(code->annotate_source_positions());
+    if (!iter.done()) {
+      event.wasm_source_filename = code->annotate_filename_at_position(iter);
+    }
+  }
   event.isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   code_event_handler_(&event);
 }

@@ -119,6 +119,32 @@ base::AddressRegion DisjointAllocationPool::AllocateInRegion(
   return {};
 }
 
+void WasmCode::set_annotate_info() {
+  SourcePositionTableBuilder builder;
+  WasmModuleSourceMap* source_map = native_module()->GetWasmSourceMap();
+  WireBytesRef code_ref = native_module()->module()->functions[index()].code;
+  uint32_t code_offset = code_ref.offset();
+  uint32_t code_end_offset = code_ref.end_offset();
+
+  if (!source_map || !source_map->IsValid() ||
+      !source_map->HasSource(code_offset, code_end_offset))
+    return;
+
+  for (SourcePositionTableIterator iterator(source_positions());
+       !iterator.done(); iterator.Advance()) {
+    uint32_t offset = iterator.source_position().ScriptOffset() + code_offset;
+    if (!source_map->HasValidEntry(code_offset, offset)) continue;
+    size_t line_number = source_map->GetSourceLine(offset);
+    builder.AddPosition(iterator.code_offset(),
+                        SourcePosition(static_cast<int>(line_number)),
+                        JitCodeEvent::POSITION);
+    annotate_source_files_[iterator.code_offset()] =
+        source_map->GetFilename(offset);
+  }
+
+  annotate_source_position_table_ = builder.ToSourcePositionTableVector();
+}
+
 Address WasmCode::constant_pool() const {
   if (FLAG_enable_embedded_constant_pool) {
     if (constant_pool_offset_ < code_comments_offset_) {
@@ -195,6 +221,18 @@ void WasmCode::LogCode(Isolate* isolate) const {
         base::make_unique<WasmModuleSourceMap>(v8_isolate, source_map_str));
   }
 
+  if (FLAG_perf_prof_annotate_wasm || FLAG_vtune_prof_annotate_wasm) {
+    const_cast<WasmCode*>(this)->set_annotate_info();
+  }
+
+  if (!source_positions().empty()) {
+    LOG_CODE_EVENT(isolate,
+                   CodeLinePosInfoRecordEvent(instruction_start(),
+                                              FLAG_vtune_prof_annotate_wasm
+                                                  ? annotate_source_positions()
+                                                  : source_positions()));
+  }
+
   if (!name_vec.empty()) {
     HandleScope scope(isolate);
     MaybeHandle<String> maybe_name = isolate->factory()->NewStringFromUtf8(
@@ -216,11 +254,6 @@ void WasmCode::LogCode(Isolate* isolate) const {
     generated_name.Truncate(length);
     PROFILE(isolate, CodeCreateEvent(CodeEventListener::FUNCTION_TAG, this,
                                      generated_name));
-  }
-
-  if (!source_positions().empty()) {
-    LOG_CODE_EVENT(isolate, CodeLinePosInfoRecordEvent(instruction_start(),
-                                                       source_positions()));
   }
 }
 

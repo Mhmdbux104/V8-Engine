@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <memory>
+#include <string>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -134,6 +135,7 @@ class ThreadLocalTop;
 namespace wasm {
 class NativeModule;
 class StreamingDecoder;
+class WasmCode;
 }  // namespace wasm
 
 }  // namespace internal
@@ -7196,6 +7198,10 @@ struct JitCodeEvent {
   void* code_start;
   // Size of the instructions.
   size_t code_len;
+  // C/C++ filename of source code for generating current WASM function
+  std::string wasm_source_filename;
+  // Generated code of WASM function
+  internal::wasm::WasmCode* wasm_code;
   // Script info for CODE_ADDED event.
   Local<UnboundScript> script;
   // User-defined data for *_LINE_INFO_* event. It's used to hold the source
