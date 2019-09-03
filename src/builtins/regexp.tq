@@ -23,7 +23,7 @@ namespace regexp {
   }
 
   extern macro RegExpBuiltinsAssembler::RegExpExec(Context, Object, Object):
-      Object;
+      JSAny;
 
   extern macro
   RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResultFast(
