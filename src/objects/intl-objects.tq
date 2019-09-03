@@ -14,6 +14,7 @@
 #include 'src/objects/js-segment-iterator.h'
 #include 'src/objects/js-segmenter.h'
 
+@instanceTypeName(JS_INTL_DATE_TIME_FORMAT_TYPE)
 extern class JSDateTimeFormat extends JSObject {
   icu_locale: Foreign;                // Managed<icu::Locale>
   icu_simple_date_format: Foreign;    // Managed<icu::SimpleDateFormat>
@@ -22,12 +23,14 @@ extern class JSDateTimeFormat extends JSObject {
   flags: Smi;
 }
 
+@instanceTypeName(JS_INTL_LIST_FORMAT_TYPE)
 extern class JSListFormat extends JSObject {
   locale: String;
   icu_formatter: Foreign;  // Managed<icu::ListFormatter>
   flags: Smi;
 }
 
+@instanceTypeName(JS_INTL_NUMBER_FORMAT_TYPE)
 extern class JSNumberFormat extends JSObject {
   locale: String;
   icu_number_formatter:
@@ -36,6 +39,7 @@ extern class JSNumberFormat extends JSObject {
   flags: Smi;
 }
 
+@instanceTypeName(JS_INTL_PLURAL_RULES_TYPE)
 extern class JSPluralRules extends JSObject {
   locale: String;
   flags: Smi;
@@ -44,28 +48,33 @@ extern class JSPluralRules extends JSObject {
       Foreign;  // Managed<icu::number::LocalizedNumberFormatter>
 }
 
+@instanceTypeName(JS_INTL_RELATIVE_TIME_FORMAT_TYPE)
 extern class JSRelativeTimeFormat extends JSObject {
   locale: String;
   icu_formatter: Foreign;  // Managed<icu::RelativeDateTimeFormatter>
   flags: Smi;
 }
 
+@instanceTypeName(JS_INTL_LOCALE_TYPE)
 extern class JSLocale extends JSObject {
   icu_locale: Foreign;  // Managed<icu::Locale>
 }
 
+@instanceTypeName(JS_INTL_SEGMENTER_TYPE)
 extern class JSSegmenter extends JSObject {
   locale: String;
   icu_break_iterator: Foreign;  // Managed<icu::BreakIterator>
   flags: Smi;
 }
 
+@instanceTypeName(JS_INTL_SEGMENT_ITERATOR_TYPE)
 extern class JSSegmentIterator extends JSObject {
   icu_break_iterator: Foreign;  // Managed<icu::BreakIterator>
   unicode_string: Foreign;      // Managed<icu::UnicodeString>
   flags: Smi;
 }
 
+@instanceTypeName(JS_INTL_V8_BREAK_ITERATOR_TYPE)
 extern class JSV8BreakIterator extends JSObject {
   locale: String;
   break_iterator: Foreign;  // Managed<icu::BreakIterator>;
@@ -78,6 +87,7 @@ extern class JSV8BreakIterator extends JSObject {
   break_iterator_type: Smi;
 }
 
+@instanceTypeName(JS_INTL_COLLATOR_TYPE)
 extern class JSCollator extends JSObject {
   icu_collator: Foreign;  // Managed<icu::Collator>
   bound_compare: Undefined | JSFunction;
