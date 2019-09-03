@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d220b2dc_740afae3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-03T12:04:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem correct for:\n\nclass extends this.#foo { #foo }\n\nsince this.#foo (heritage) will be parsed in the class scope?\n\nI think we need to check whether scope()-\u003eis_class_scope() \u0026\u0026 scope()-\u003eAsClassScope()-\u003eIsParsingHeritage() in addition. Perhaps that should be moved into the new GetPrivateNameScope() in the first condition (we only care about that bit for the first scope() in the chain).",
+      "revId": "fea7cca60f645e1d0b9093d3c664eb3558b1dfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
