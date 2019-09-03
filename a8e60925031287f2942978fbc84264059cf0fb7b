@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a5e6ffa_9a09b116",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-09-03T05:37:39Z",
+      "side": 1,
+      "message": "As WasmCode::LogCode is a const member function, it might not be expected to alter the members within this function, especially by converting the const \"this\" pointer to a non-const one. However, the annotate info of WasmCode depends on source map and it is set only when perf_prof_annotate_wasm option is enabled. I\u0027d like to know if it is proper to set annotate info in this way?",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 31
+      },
+      "revId": "a8e60925031287f2942978fbc84264059cf0fb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
