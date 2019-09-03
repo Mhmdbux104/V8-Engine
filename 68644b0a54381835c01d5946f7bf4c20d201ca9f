@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49992789_6c7f46fb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-03T12:11:28Z",
+      "side": 1,
+      "message": "It\u0027s first tick, which is close to first execution.",
+      "parentUuid": "a0a4d39d_1279ed1e",
+      "range": {
+        "startLine": 1523,
+        "startChar": 24,
+        "endLine": 1523,
+        "endChar": 26
+      },
+      "revId": "68644b0a54381835c01d5946f7bf4c20d201ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1607ed59_8d4928a6",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-03T12:03:39Z",
       "side": 1,
       "message": "Why do we have a 20x change here?",
+      "range": {
+        "startLine": 569,
+        "startChar": 37,
+        "endLine": 569,
+        "endChar": 38
+      },
+      "revId": "68644b0a54381835c01d5946f7bf4c20d201ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4156c1_e1789b9f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-03T12:11:28Z",
+      "side": 1,
+      "message": "Because now we count executed bytecode from all functions, not just the parent function.",
+      "parentUuid": "1607ed59_8d4928a6",
       "range": {
         "startLine": 569,
         "startChar": 37,
@@ -68,6 +116,30 @@
       "revId": "68644b0a54381835c01d5946f7bf4c20d201ca9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6385de_4c539419",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-03T12:11:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99b76114_6b2c22dd",
+      "range": {
+        "startLine": 212,
+        "startChar": 51,
+        "endLine": 212,
+        "endChar": 56
+      },
+      "revId": "68644b0a54381835c01d5946f7bf4c20d201ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
