@@ -360,6 +360,9 @@ int64_t LessEqual(double a, double b) { return a <= b ? -1 : 0; }
 #define WASM_SIMD_STORE_MEM(index, val) \
   index, val, WASM_SIMD_OP(kExprS128StoreMem), ZERO_ALIGNMENT, ZERO_OFFSET
 
+#define WASM_SIMD_F32x4_QFMA(a, b, c) a, b, c, WASM_SIMD_OP(kExprF32x4Qfma)
+#define WASM_SIMD_F32x4_QFMS(a, b, c) a, b, c, WASM_SIMD_OP(kExprF32x4Qfms)
+
 // Runs tests of compiled code, using the interpreter as a reference.
 #define WASM_SIMD_COMPILED_TEST(name)                              \
   void RunWasm_##name##_Impl(LowerSimd lower_simd,                 \
@@ -719,6 +722,108 @@ WASM_SIMD_TEST(F32x4Lt) {
 
 WASM_SIMD_TEST(F32x4Le) {
   RunF32x4CompareOpTest(execution_tier, lower_simd, kExprF32x4Le, LessEqual);
+}
+
+// FMA does a + b * c, the 5 params are a, b, and c, expected result of FMA
+// operation, and expected result of lowered FMA operation, which performs an
+// intermediate rounding of b * c.
+static constexpr float QFMA_TEST[][5] = {
+    // a b c, fma, non-fma
+    {1.0f, 2.0f, 3.0f, 7.0f, 7.0f},
+    // intermediate b * c overflows to inf
+    {-std::numeric_limits<float>::infinity(), 1e20, 1e20,
+     -std::numeric_limits<float>::infinity(),
+     std::numeric_limits<float>::quiet_NaN()},
+    // intermediate b * c overflows to -inf
+    {std::numeric_limits<float>::infinity(), -1e20, 1e20,
+     std::numeric_limits<float>::infinity(),
+     std::numeric_limits<float>::quiet_NaN()},
+    // NaN
+    {std::numeric_limits<float>::quiet_NaN(), 2.0f, 3.0f,
+     std::numeric_limits<float>::quiet_NaN(),
+     std::numeric_limits<float>::quiet_NaN()},
+    // -NaN
+    {-std::numeric_limits<float>::quiet_NaN(), 2.0f, 3.0f,
+     std::numeric_limits<float>::quiet_NaN(),
+     std::numeric_limits<float>::quiet_NaN()}};
+
+WASM_SIMD_TEST(F32x4Qfma) {
+  WasmRunner<int32_t, float, float, float> r(execution_tier, lower_simd);
+  // Set up global to hold mask output.
+  float* g = r.builder().AddGlobal<float>(kWasmS128);
+  // Build fn to splat test values, perform compare op, and write the result.
+  byte value1 = 0, value2 = 1, value3 = 2;
+  BUILD(r,
+        WASM_SET_GLOBAL(0, WASM_SIMD_F32x4_QFMA(
+                               WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value1)),
+                               WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value2)),
+                               WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value3)))),
+        WASM_ONE);
+
+  for (size_t i = 0; i < arraysize(QFMA_TEST); ++i) {
+    r.Call(QFMA_TEST[i][0], QFMA_TEST[i][1], QFMA_TEST[i][2]);
+    // check FMA
+    // check non-FMA
+    float expected = QFMA_TEST[i][3];
+    for (int i = 0; i < 4; i++) {
+      float actual = ReadLittleEndianValue<float>(&g[i]);
+      float x = QFMA_TEST[i][0];
+      float y = QFMA_TEST[i][1];
+      /* CHECK_EQ(expected, actual); */
+      CheckFloatResult(x, y, expected, actual, true /* exact */);
+    }
+  }
+}
+
+// FMS does a - b * c, the 5 params are a, b, and c, expected result of FMS
+// operation, and expected result of lowered FMS operation, which performs an
+// intermediate rounding of b * c.
+static constexpr float QFMS_TEST[][5] = {
+    // a b c, fms, non-fms
+    {1.0f, 2.0f, 3.0f, -5.0f, -5.0f},
+    // intermediate b * c overflows to inf
+    {std::numeric_limits<float>::infinity(), 1e20, 1e20,
+     std::numeric_limits<float>::infinity(),
+     std::numeric_limits<float>::quiet_NaN()},
+    // intermediate b * c overflows to -inf
+    {-std::numeric_limits<float>::infinity(), -1e20, 1e20,
+     -std::numeric_limits<float>::infinity(),
+     std::numeric_limits<float>::quiet_NaN()},
+    // NaN
+    {std::numeric_limits<float>::quiet_NaN(), 2.0f, 3.0f,
+     std::numeric_limits<float>::quiet_NaN(),
+     std::numeric_limits<float>::quiet_NaN()},
+    // -NaN
+    {-std::numeric_limits<float>::quiet_NaN(), 2.0f, 3.0f,
+     std::numeric_limits<float>::quiet_NaN(),
+     std::numeric_limits<float>::quiet_NaN()}};
+
+WASM_SIMD_TEST(F32x4Qfms) {
+  WasmRunner<int32_t, float, float, float> r(execution_tier, lower_simd);
+  // Set up global to hold mask output.
+  float* g = r.builder().AddGlobal<float>(kWasmS128);
+  // Build fn to splat test values, perform compare op, and write the result.
+  byte value1 = 0, value2 = 1, value3 = 2;
+  BUILD(r,
+        WASM_SET_GLOBAL(0, WASM_SIMD_F32x4_QFMS(
+                               WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value1)),
+                               WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value2)),
+                               WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value3)))),
+        WASM_ONE);
+
+  for (size_t i = 0; i < arraysize(QFMS_TEST); ++i) {
+    r.Call(QFMS_TEST[i][0], QFMS_TEST[i][1], QFMS_TEST[i][2]);
+    // check FMS
+    // check non-FMS
+    float expected = QFMS_TEST[i][3];
+    for (int i = 0; i < 4; i++) {
+      float actual = ReadLittleEndianValue<float>(&g[i]);
+      float x = QFMS_TEST[i][0];
+      float y = QFMS_TEST[i][1];
+      /* CHECK_EQ(expected, actual); */
+      CheckFloatResult(x, y, expected, actual, true /* exact */);
+    }
+  }
 }
 
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
@@ -3075,6 +3180,8 @@ WASM_SIMD_TEST_NO_LOWERING(I16x8GtUMixed) {
 #undef WASM_SIMD_TEST_NO_LOWERING
 #undef WASM_SIMD_ANYTRUE_TEST
 #undef WASM_SIMD_ALLTRUE_TEST
+#undef WASM_SIMD_F32x4_QFMA
+#undef WASM_SIMD_F32x4_QFMS
 
 }  // namespace test_run_wasm_simd
 }  // namespace wasm

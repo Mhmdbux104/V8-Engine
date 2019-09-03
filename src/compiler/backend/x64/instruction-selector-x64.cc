@@ -2871,6 +2871,34 @@ void InstructionSelector::VisitF32x4UConvertI32x4(Node* node) {
        g.UseRegister(node->InputAt(0)));
 }
 
+void InstructionSelector::VisitF32x4Qfma(Node* node) {
+  X64OperandGenerator g(this);
+  if (CpuFeatures::IsSupported(FMA3)) {
+    Emit(kX64F32x4Qfma, g.DefineSameAsFirst(node),
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+         g.UseRegister(node->InputAt(2)));
+  } else {
+    InstructionOperand temps[] = {g.TempDoubleRegister()};
+    Emit(kX64F32x4Qfma, g.DefineSameAsFirst(node),
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+         g.UseRegister(node->InputAt(2)), arraysize(temps), temps);
+  }
+}
+
+void InstructionSelector::VisitF32x4Qfms(Node* node) {
+  X64OperandGenerator g(this);
+  if (CpuFeatures::IsSupported(FMA3)) {
+    Emit(kX64F32x4Qfms, g.DefineSameAsFirst(node),
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+         g.UseRegister(node->InputAt(2)));
+  } else {
+    InstructionOperand temps[] = {g.TempDoubleRegister()};
+    Emit(kX64F32x4Qfms, g.DefineSameAsFirst(node),
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+         g.UseRegister(node->InputAt(2)), arraysize(temps), temps);
+  }
+}
+
 void InstructionSelector::VisitI64x2ShrS(Node* node) {
   X64OperandGenerator g(this);
   InstructionOperand temps[] = {g.TempRegister()};
