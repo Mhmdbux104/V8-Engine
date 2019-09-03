@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5a4e28b4_8568ca8a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-03T12:23:53Z",
+      "side": 1,
+      "message": "I see. Maybe a comment with a small example in the form of\nfunction f() {  // \u003c- N KB bytecode, invoked X times\n  g();  // M KB bytecode, invoked Y times\n}\nwith concrete values of N, M, X and Y, such that {g} gets inlined, would be helpful. Feel free to leave this for the design doc. However simple it may sound, I\u0027d really find it easier to get a sense of what the {min_inlining_frequency} means then.",
+      "parentUuid": "3d4156c1_e1789b9f",
+      "range": {
+        "startLine": 569,
+        "startChar": 37,
+        "endLine": 569,
+        "endChar": 38
+      },
+      "revId": "68644b0a54381835c01d5946f7bf4c20d201ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99b76114_6b2c22dd",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 6
