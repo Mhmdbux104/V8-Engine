@@ -397,7 +397,7 @@ DEFINE_BOOL_READONLY(enable_sealed_frozen_elements_kind, false,
 DEFINE_BOOL(unbox_double_arrays, true, "automatically unbox arrays of doubles")
 DEFINE_BOOL_READONLY(string_slices, true, "use string slices")
 
-DEFINE_INT(interrupt_budget, 144 * KB,
+DEFINE_INT(interrupt_budget, 72 * KB,
            "interrupt budget which should be used for the profiler counter")
 
 // Flags for jitless
@@ -566,7 +566,7 @@ DEFINE_INT(max_optimized_bytecode_size, 60 * KB,
            "maximum bytecode size to "
            "be considered for optimization; too high values may cause "
            "the compiler to hit (release) assertions")
-DEFINE_FLOAT(min_inlining_frequency, 21.7,
+DEFINE_FLOAT(min_inlining_frequency, 1,
              "minimum call frequency for inlining, measured in invocations per "
              "KB of executed bytecode, scaled down with inlinee size")
 DEFINE_BOOL(polymorphic_inlining, true, "polymorphic inlining")

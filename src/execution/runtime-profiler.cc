@@ -13,6 +13,7 @@
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
 #include "src/handles/global-handles.h"
+#include "src/heap/heap-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
 #include "src/tracing/trace-event.h"
@@ -22,20 +23,20 @@ namespace internal {
 
 // Number of times a function has to be seen on the stack before it is
 // optimized.
-static const int kProfilerTicksBeforeOptimization = 2;
+static const int kProfilerTicksBeforeOptimization = 4;
 
 // The number of ticks required for optimizing a function increases with
 // the size of the bytecode. This is in addition to the
 // kProfilerTicksBeforeOptimization required for any function.
-static const int kBytecodeSizeAllowancePerTick = 1200;
+static const int kBytecodeSizeAllowancePerTick = 600;
 
 // Maximum size in bytes of generate code for a function to allow OSR.
 static const int kOSRBytecodeSizeAllowanceBase = 180;
 
-static const int kOSRBytecodeSizeAllowancePerTick = 48;
+static const int kOSRBytecodeSizeAllowancePerTick = 24;
 
 // Maximum size in bytes of generated code for a function to be optimized
-// the very first time it is seen on the stack.
+// the second time it is seen on the stack.
 static const int kMaxBytecodeSizeForEarlyOpt = 90;
 
 #define OPTIMIZATION_REASON_LIST(V)   \
@@ -181,7 +182,7 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
   if (ticks >= ticks_for_optimization) {
     return OptimizationReason::kHotAndStable;
-  } else if (!any_ic_changed_ &&
+  } else if (!any_ic_changed_ && ticks > 0 &&
              bytecode.length() < kMaxBytecodeSizeForEarlyOpt) {
     // If no IC was patched since the last tick and this function is very
     // small, optimistically optimize it now.
@@ -234,11 +235,31 @@ void RuntimeProfiler::MarkCandidatesForOptimization() {
         function.feedback_vector().profiler_ticks_since_last_feedback_change();
     function.feedback_vector().set_profiler_ticks_since_last_feedback_change(
         base::saturated_cast<int32_t>(stable_ticks + 1));
-    int64_t total_ticks = function.feedback_vector().total_profiler_ticks();
-    function.feedback_vector().set_total_profiler_ticks(
-        base::saturated_cast<int32_t>(total_ticks + 1));
+
+    isolate_->runtime_profiler()->NotifyTickOnFeedbackVector(
+        function.feedback_vector());
   }
   any_ic_changed_ = false;
+}
+
+void RuntimeProfiler::NotifyTickOnFeedbackVector(FeedbackVector vector) {
+  if (vector.global_profiler_ticks_at_first_tick() == 0) {
+    vector.set_global_profiler_ticks_at_first_tick(global_ticks_);
+  }
+  global_ticks_++;
+}
+
+// Invocation frequency in the time window since the function started executing,
+// measured per KB of globally executed bytecode.
+double RuntimeProfiler::InvocationFrequency(FeedbackVector vector) {
+  double ticks = global_ticks_ - vector.global_profiler_ticks_at_first_tick();
+  if (vector.global_profiler_ticks_at_first_tick() == 0) {
+    // This can only happen in tests when forcing optimization.
+    // Pick a big number so that inlining still happens.
+    return 100 * FLAG_min_inlining_frequency;
+  }
+  return (vector.invocation_count() / (ticks + 1)) /
+         (FLAG_interrupt_budget / KB);
 }
 
 }  // namespace internal

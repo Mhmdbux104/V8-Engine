@@ -24,6 +24,9 @@ class RuntimeProfiler {
 
   void NotifyICChanged() { any_ic_changed_ = true; }
 
+  void NotifyTickOnFeedbackVector(FeedbackVector vector);
+  double InvocationFrequency(FeedbackVector new_vector);
+
   void AttemptOnStackReplacement(InterpretedFrame* frame,
                                  int nesting_levels = 1);
 
@@ -39,6 +42,7 @@ class RuntimeProfiler {
 
   Isolate* isolate_;
   bool any_ic_changed_;
+  uint32_t global_ticks_ = 0;
 };
 
 }  // namespace internal
