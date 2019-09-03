@@ -546,6 +546,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Called by the {WasmCodeAllocator} to register a new code space.
   void AddCodeSpace(base::AddressRegion);
 
+  // Returns the code size overhead per new code space (used by the
+  // {WasmCodeAllocator} to determine the reservation size of new code spaces).
+  size_t GetOverheadPerCodeSpace(bool first_code_space) const;
+
   // Hold the {allocation_mutex_} when calling this method.
   bool has_interpreter_redirection(uint32_t func_index) {
     DCHECK_LT(func_index, num_functions());

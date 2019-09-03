@@ -521,8 +521,14 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
     // course at least {size}. Round up to the next power of two.
     size_t total_reserved = 0;
     for (auto& vmem : owned_code_space_) total_reserved += vmem.size();
-    size_t reserve_size =
-        base::bits::RoundUpToPowerOfTwo(std::max(size, total_reserved / 5));
+    size_t overhead = native_module->GetOverheadPerCodeSpace(false);
+    // Reserve a power of at least as big as any of
+    //   a) needed size + overhead (this is the minimum needed)
+    //   b) 2 * overhead (to not waste too much space by overhead)
+    //   c) 20% of current reservations (to grow exponentially)
+    size_t reserve_size = base::bits::RoundUpToPowerOfTwo(std::max(
+        std::max(RoundUp<kCodeAlignment>(size) + overhead, 2 * overhead),
+        total_reserved / 5));
     VirtualMemory new_mem =
         code_manager_->TryAllocate(reserve_size, reinterpret_cast<void*>(hint));
     if (!new_mem.IsReserved()) {
@@ -1170,6 +1176,7 @@ void NativeModule::AddCodeSpace(base::AddressRegion region) {
   // Each code space must be at least twice as large as the overhead per code
   // space. Otherwise, we are wasting too much memory.
   const bool is_first_code_space = code_space_data_.empty();
+  CHECK_GE(region.size(), 2 * GetOverheadPerCodeSpace(is_first_code_space));
   const bool implicit_alloc_disabled =
       engine_->code_manager()->IsImplicitAllocationsDisabledForTesting();
 
@@ -1225,6 +1232,20 @@ void NativeModule::AddCodeSpace(base::AddressRegion region) {
   if (is_first_code_space) main_jump_table_ = jump_table;
 
   code_space_data_.push_back(CodeSpaceData{region, jump_table, far_jump_table});
+}
+
+size_t NativeModule::GetOverheadPerCodeSpace(bool first_code_space) const {
+  size_t overhead = 0;
+  uint32_t num_wasm_functions = module()->num_declared_functions;
+  if (first_code_space || kNeedsFarJumpsBetweenCodeSpaces) {
+    overhead += RoundUp<kCodeAlignment>(
+        JumpTableAssembler::SizeForNumberOfSlots(num_wasm_functions));
+  }
+  if (kNeedsFarJumpsBetweenCodeSpaces) {
+    overhead += RoundUp<kCodeAlignment>(
+        JumpTableAssembler::SizeForNumberOfFarJumpSlots(num_wasm_functions));
+  }
+  return overhead;
 }
 
 namespace {
@@ -1426,8 +1447,6 @@ size_t WasmCodeManager::EstimateNativeModuleCodeSize(const WasmModule* module) {
   for (auto& function : module->functions) {
     estimate += kCodeOverhead + kCodeSizeMultiplier * function.code.length();
   }
-  estimate +=
-      JumpTableAssembler::SizeForNumberOfSlots(module->num_declared_functions);
   estimate += kImportSize * module->num_imported_functions;
 
   return estimate;
