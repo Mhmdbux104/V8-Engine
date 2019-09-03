@@ -497,7 +497,7 @@ Vector<byte> WasmCodeAllocator::AllocateForCode(NativeModule* native_module,
 
 Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
     NativeModule* native_module, size_t size, base::AddressRegion region) {
-  base::MutexGuard lock(&mutex_);
+  base::RecursiveMutexGuard lock(&mutex_);
   DCHECK_EQ(code_manager_, native_module->engine()->code_manager());
   DCHECK_LT(0, size);
   v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
@@ -574,7 +574,7 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
 }
 
 bool WasmCodeAllocator::SetExecutable(bool executable) {
-  base::MutexGuard lock(&mutex_);
+  base::RecursiveMutexGuard lock(&mutex_);
   if (is_executable_ == executable) return true;
   TRACE_HEAP("Setting module %p as executable: %d.\n", this, executable);
 
@@ -637,7 +637,7 @@ void WasmCodeAllocator::FreeCode(Vector<WasmCode* const> codes) {
   freed_code_size_.fetch_add(code_size);
 
   // Merge {freed_regions} into {freed_code_space_} and discard full pages.
-  base::MutexGuard guard(&mutex_);
+  base::RecursiveMutexGuard guard(&mutex_);
   PageAllocator* allocator = GetPlatformPageAllocator();
   size_t commit_page_size = allocator->CommitPageSize();
   for (auto region : freed_regions.regions()) {
@@ -661,7 +661,7 @@ void WasmCodeAllocator::FreeCode(Vector<WasmCode* const> codes) {
 }
 
 base::AddressRegion WasmCodeAllocator::GetSingleCodeRegion() const {
-  base::MutexGuard lock(&mutex_);
+  base::RecursiveMutexGuard lock(&mutex_);
   DCHECK_EQ(1, owned_code_space_.size());
   return owned_code_space_[0].region();
 }
@@ -754,13 +754,13 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
 
   // Add jump table entry for jump to the lazy compile stub.
   uint32_t slot_index = func_index - module_->num_imported_functions;
+  DCHECK_NULL(code_table_[slot_index]);
   DCHECK_NE(runtime_stub_entry(WasmCode::kWasmCompileLazy), kNullAddress);
   Address lazy_compile_target =
       lazy_compile_table_->instruction_start() +
       JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
-  JumpTableAssembler::PatchJumpTableSlot(main_jump_table_->instruction_start(),
-                                         slot_index, lazy_compile_target,
-                                         WasmCode::kFlushICache);
+  base::MutexGuard guard(&allocation_mutex_);
+  PatchJumpTablesLocked(func_index, lazy_compile_target);
 }
 
 // TODO(mstarzinger): Remove {Isolate} parameter once {V8_EMBEDDED_BUILTINS}
@@ -1050,9 +1050,7 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
     }
 
     if (update_jump_table) {
-      JumpTableAssembler::PatchJumpTableSlot(
-          main_jump_table_->instruction_start(), slot_idx,
-          code->instruction_start(), WasmCode::kFlushICache);
+      PatchJumpTablesLocked(code->index(), code->instruction_start());
     }
   }
   WasmCodeRefScope::AddRef(code.get());
@@ -1146,6 +1144,26 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
   return PublishCode(std::move(code));
 }
 
+void NativeModule::PatchJumpTablesLocked(uint32_t func_index, Address target) {
+  // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
+  DCHECK(!allocation_mutex_.TryLock());
+  if (engine_->code_manager()->IsImplicitAllocationsDisabledForTesting()) {
+    return;
+  }
+
+  uint32_t slot_index = func_index - module_->num_imported_functions;
+  for (auto& code_space_data : code_space_data_) {
+    Address jump_table_base = code_space_data.jump_table->instruction_start();
+    Address far_jump_table_base =
+        code_space_data.far_jump_table
+            ? code_space_data.far_jump_table->instruction_start()
+            : kNullAddress;
+    JumpTableAssembler::PatchJumpTableSlot(jump_table_base, far_jump_table_base,
+                                           slot_index, target,
+                                           WasmCode::kFlushICache);
+  }
+}
+
 void NativeModule::AddCodeSpace(base::AddressRegion region) {
   // Each code space must be at least twice as large as the overhead per code
   // space. Otherwise, we are wasting too much memory.
@@ -1172,10 +1190,18 @@ void NativeModule::AddCodeSpace(base::AddressRegion region) {
 
   WasmCodeRefScope code_ref_scope;
   WasmCode* jump_table = nullptr;
+  WasmCode* far_jump_table = nullptr;
   const uint32_t num_wasm_functions = module_->num_declared_functions;
   const bool has_functions = num_wasm_functions > 0;
+  // TODO(clemensh): Avoid additional jump table if the code space is close
+  // enough to another existing code space.
   const bool needs_jump_table =
-      has_functions && is_first_code_space && !implicit_alloc_disabled;
+      has_functions &&
+      (kNeedsFarJumpsBetweenCodeSpaces || is_first_code_space) &&
+      !implicit_alloc_disabled;
+  const bool needs_far_jump_table =
+      has_functions && kNeedsFarJumpsBetweenCodeSpaces &&
+      FLAG_wasm_far_jump_table && !implicit_alloc_disabled;
 
   if (needs_jump_table) {
     jump_table = CreateEmptyJumpTableInRegion(
@@ -1183,9 +1209,20 @@ void NativeModule::AddCodeSpace(base::AddressRegion region) {
     CHECK(region.contains(jump_table->instruction_start()));
   }
 
+  if (needs_far_jump_table) {
+    far_jump_table = CreateEmptyJumpTableInRegion(
+        JumpTableAssembler::SizeForNumberOfFarJumpSlots(num_wasm_functions),
+        region);
+    CHECK(region.contains(far_jump_table->instruction_start()));
+    // Initialize far jump table with slots that jump to themselves. This
+    // ensures that concurrent updates happen correctly on all architectures.
+    JumpTableAssembler::InitializeFarJumpTable(
+        far_jump_table->instruction_start(), num_wasm_functions);
+  }
+
   if (is_first_code_space) main_jump_table_ = jump_table;
 
-  code_space_data_.push_back(CodeSpaceData{region, jump_table});
+  code_space_data_.push_back(CodeSpaceData{region, jump_table, far_jump_table});
 }
 
 namespace {

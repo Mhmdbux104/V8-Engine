@@ -25,13 +25,20 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   JumpToInstructionStream(builtin_target);
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
-  // On x64, all code is allocated within a single code section, so we can use
-  // relative jumps.
-  static_assert(kMaxWasmCodeMemory <= size_t{2} * GB, "can use relative jump");
+bool JumpTableAssembler::EmitJumpSlot(Address target) {
   intptr_t displacement = static_cast<intptr_t>(
       reinterpret_cast<byte*>(target) - pc_ - kNearJmpInstrSize);
-  near_jmp(displacement, RelocInfo::NONE);
+  if (!is_int32(displacement)) return false;
+  near_jmp(displacement, RelocInfo::NONE);  // 5 bytes
+  return true;
+}
+
+void JumpTableAssembler::EmitFarJumpSlot(Address target) {
+  intptr_t displacement =
+      static_cast<intptr_t>(reinterpret_cast<byte*>(target) - pc_);
+  // {rdi} is not a parameter register on x64, see wasm-linkage.h.
+  movq_imm64(rdi, displacement);  // 10 bytes
+  jmp(rdi);                       // 2 bytes
 }
 
 void JumpTableAssembler::NopBytes(int bytes) {
@@ -50,9 +57,12 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   JumpToInstructionStream(builtin_target);
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+bool JumpTableAssembler::EmitJumpSlot(Address target) {
   jmp(target, RelocInfo::NONE);
+  return true;
 }
+
+void JumpTableAssembler::EmitFarJumpSlot(Address target) { UNREACHABLE(); }
 
 void JumpTableAssembler::NopBytes(int bytes) {
   DCHECK_LE(0, bytes);
@@ -79,12 +89,15 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   CheckConstPool(true, false);  // force emit of const pool
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+bool JumpTableAssembler::EmitJumpSlot(Address target) {
   // Note that {Move32BitImmediate} emits [ldr, constant] for the relocation
   // mode used below, we need this to allow concurrent patching of this slot.
   Move32BitImmediate(pc, Operand(target, RelocInfo::WASM_CALL));
   CheckConstPool(true, false);  // force emit of const pool
+  return true;
 }
+
+void JumpTableAssembler::EmitFarJumpSlot(Address target) { UNREACHABLE(); }
 
 void JumpTableAssembler::NopBytes(int bytes) {
   DCHECK_LE(0, bytes);
@@ -110,14 +123,20 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   ForceConstantPoolEmissionWithoutJump();
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
-  // TODO(wasm): Currently this is guaranteed to be a {near_call} and hence is
-  // patchable concurrently. Once {kMaxWasmCodeMemory} is raised on ARM64, make
-  // sure concurrent patching is still supported.
-  DCHECK(TurboAssembler::IsNearCallOffset(
-      (reinterpret_cast<byte*>(target) - pc_) / kInstrSize));
+bool JumpTableAssembler::EmitJumpSlot(Address target) {
+  if (!TurboAssembler::IsNearCallOffset(
+          (reinterpret_cast<byte*>(target) - pc_) / kInstrSize)) {
+    DCHECK(FLAG_wasm_far_jump_table);
+    return false;
+  }
 
   Jump(target, RelocInfo::NONE);
+  return true;
+}
+
+void JumpTableAssembler::EmitFarJumpSlot(Address target) {
+  Mov(ip0, Immediate(target, RelocInfo::NONE));
+  Br(ip0);
 }
 
 void JumpTableAssembler::NopBytes(int bytes) {

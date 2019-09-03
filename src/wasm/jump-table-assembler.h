@@ -71,12 +71,26 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
     return line_index * kJumpTableLineSize + line_offset;
   }
 
+  // Translate a far jump table index to an offset into the table.
+  static uint32_t FarJumpSlotIndexToOffset(uint32_t slot_index) {
+    uint32_t line_index = slot_index / kFarJumpTableSlotsPerLine;
+    uint32_t line_offset =
+        (slot_index % kFarJumpTableSlotsPerLine) * kFarJumpTableSlotSize;
+    return line_index * kJumpTableLineSize + line_offset;
+  }
+
   // Determine the size of a jump table containing the given number of slots.
   static constexpr uint32_t SizeForNumberOfSlots(uint32_t slot_count) {
-    // TODO(wasm): Once the {RoundUp} utility handles non-powers of two values,
-    // use: {RoundUp<kJumpTableSlotsPerLine>(slot_count) * kJumpTableLineSize}
     return ((slot_count + kJumpTableSlotsPerLine - 1) /
             kJumpTableSlotsPerLine) *
+           kJumpTableLineSize;
+  }
+
+  // Determine the size of a far jump table containing the given number of
+  // slots.
+  static constexpr uint32_t SizeForNumberOfFarJumpSlots(uint32_t slot_count) {
+    return ((slot_count + kFarJumpTableSlotsPerLine - 1) /
+            kFarJumpTableSlotsPerLine) *
            kJumpTableLineSize;
   }
 
@@ -131,15 +145,45 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
     FlushInstructionCache(base, table_size);
   }
 
-  static void PatchJumpTableSlot(Address base, uint32_t slot_index,
-                                 Address new_target,
+  static void InitializeFarJumpTable(Address base, uint32_t num_slots) {
+    uint32_t table_size = SizeForNumberOfFarJumpSlots(num_slots);
+    // Assume enough space, so the Assembler does not try to grow the buffer.
+    JumpTableAssembler jtasm(base, table_size + 256);
+    for (uint32_t index = 0; index < num_slots; ++index) {
+      uint32_t offset = FarJumpSlotIndexToOffset(index);
+      DCHECK_GT(kFarJumpTableSlotSize, offset - jtasm.pc_offset());
+      jtasm.NopBytes(offset - jtasm.pc_offset());
+      jtasm.EmitFarJumpSlot(base + offset);
+    }
+    jtasm.NopBytes(table_size - jtasm.pc_offset());
+    FlushInstructionCache(base, table_size);
+  }
+
+  static void PatchJumpTableSlot(Address jump_table_base,
+                                 Address far_jump_table_base,
+                                 uint32_t slot_index, Address new_target,
                                  WasmCode::FlushICache flush_i_cache) {
-    Address slot = base + JumpSlotIndexToOffset(slot_index);
-    JumpTableAssembler jtasm(slot);
-    jtasm.EmitJumpSlot(new_target);
+    Address jump_table_slot =
+        jump_table_base + JumpSlotIndexToOffset(slot_index);
+    // First, try to patch the jump table slot.
+    JumpTableAssembler jtasm(jump_table_slot);
+    if (!jtasm.EmitJumpSlot(new_target)) {
+      // If that fails, we need to patch the far jump table slot, and then
+      // update the jump table slot to jump to this far jump table slot.
+      CHECK_NE(kNullAddress, far_jump_table_base);
+      Address far_jump_table_slot =
+          far_jump_table_base + JumpSlotIndexToOffset(slot_index);
+      JumpTableAssembler far_jtasm(far_jump_table_slot);
+      far_jtasm.EmitFarJumpSlot(new_target);
+      jtasm.NopBytes(kFarJumpTableSlotSize - jtasm.pc_offset());
+      if (flush_i_cache) {
+        FlushInstructionCache(jump_table_slot, kJumpTableSlotSize);
+      }
+      CHECK(jtasm.EmitJumpSlot(far_jump_table_slot));
+    }
     jtasm.NopBytes(kJumpTableSlotSize - jtasm.pc_offset());
     if (flush_i_cache) {
-      FlushInstructionCache(slot, kJumpTableSlotSize);
+      FlushInstructionCache(jump_table_slot, kJumpTableSlotSize);
     }
   }
 
@@ -157,21 +201,25 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
 #if V8_TARGET_ARCH_X64
   static constexpr int kJumpTableLineSize = 64;
   static constexpr int kJumpTableSlotSize = 5;
+  static constexpr int kFarJumpTableSlotSize = 12;
   static constexpr int kLazyCompileTableSlotSize = 10;
   static constexpr int kJumpTableStubSlotSize = 18;
 #elif V8_TARGET_ARCH_IA32
   static constexpr int kJumpTableLineSize = 64;
   static constexpr int kJumpTableSlotSize = 5;
+  static constexpr int kFarJumpTableSlotSize = 1;  // unused
   static constexpr int kLazyCompileTableSlotSize = 10;
   static constexpr int kJumpTableStubSlotSize = 10;
 #elif V8_TARGET_ARCH_ARM
   static constexpr int kJumpTableLineSize = 3 * kInstrSize;
   static constexpr int kJumpTableSlotSize = 3 * kInstrSize;
+  static constexpr int kFarJumpTableSlotSize = 1;  // unused
   static constexpr int kLazyCompileTableSlotSize = 5 * kInstrSize;
   static constexpr int kJumpTableStubSlotSize = 5 * kInstrSize;
 #elif V8_TARGET_ARCH_ARM64
   static constexpr int kJumpTableLineSize = 1 * kInstrSize;
   static constexpr int kJumpTableSlotSize = 1 * kInstrSize;
+  static constexpr int kFarJumpTableSlotSize = 2 * kInstrSize;
   static constexpr int kLazyCompileTableSlotSize = 3 * kInstrSize;
   static constexpr int kJumpTableStubSlotSize = 6 * kInstrSize;
 #elif V8_TARGET_ARCH_S390X
@@ -203,7 +251,10 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
 
   static constexpr int kJumpTableSlotsPerLine =
       kJumpTableLineSize / kJumpTableSlotSize;
+  static constexpr int kFarJumpTableSlotsPerLine =
+      kJumpTableLineSize / kFarJumpTableSlotSize;
   STATIC_ASSERT(kJumpTableSlotsPerLine >= 1);
+  STATIC_ASSERT(kFarJumpTableSlotsPerLine >= 1);
 
   // {JumpTableAssembler} is never used during snapshot generation, and its code
   // must be independent of the code range of any isolate anyway. Just ensure
@@ -220,7 +271,10 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
 
   void EmitRuntimeStubSlot(Address builtin_target);
 
-  void EmitJumpSlot(Address target);
+  // Returns {true} if the jump fits in the jump table slot, {false} otherwise.
+  bool EmitJumpSlot(Address target);
+
+  void EmitFarJumpSlot(Address target);
 
   void NopBytes(int bytes);
 };
