@@ -16,6 +16,24 @@
       "revId": "fea7cca60f645e1d0b9093d3c664eb3558b1dfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e3e960_a133b439",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-09-03T23:15:41Z",
+      "side": 1,
+      "message": "Good catch, will fix and add test case.",
+      "parentUuid": "d220b2dc_740afae3",
+      "revId": "fea7cca60f645e1d0b9093d3c664eb3558b1dfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
