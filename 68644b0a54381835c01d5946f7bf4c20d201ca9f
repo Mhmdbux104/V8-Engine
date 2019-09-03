@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "40e6ff7c_220ca241",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-03T12:30:54Z",
+      "side": 1,
+      "message": "I\u0027m sorry but I\u0027m also not keen on this approach at a high level. Again this is using non-local information (what runs between first run and optimization) to decide what the inline budget of a function should be. This seems problematic for long-running applications, where a function might be run once (e.g., due to interaction) then not run for a while until the user interacts again, and now the speed of subsequent runs is determined by how long the user waited to run the followup run where it was optimized. Also, for server applications like NodeJS this would seem like it could impact them.\n\nI\u0027d really prefer to debate the possible inlining approaches with the whole team on a design doc rather than via code reviews.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 64
+      },
+      "revId": "68644b0a54381835c01d5946f7bf4c20d201ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0a4d39d_1279ed1e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 6
