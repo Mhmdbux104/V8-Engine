@@ -2307,6 +2307,12 @@ void Isolate::ReportPendingMessagesImpl(bool report_externally) {
   }
 }
 
+#ifdef V8_TARGET_ARCH_32_BIT
+std::bitset<Isolate::kCodePagesBitsetSize>* Isolate::get_code_pages_bitset() {
+  return &code_pages_bitset_;
+}
+#endif  // V8_TARGET_ARCH_32_BIT
+
 void Isolate::ReportPendingMessages() {
   DCHECK(AllowExceptions::IsAllowed(this));
 
