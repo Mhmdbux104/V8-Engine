@@ -2039,42 +2039,8 @@ TF_BUILTIN(RegExpPrototypeMatchAll, RegExpMatchAllAssembler) {
   Generate(context, native_context, receiver, maybe_string);
 }
 
-void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodyFast(
-    TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string) {
-  CSA_ASSERT(this, IsFastRegExpPermissive(context, regexp));
-
-  // Grab the initial value of last index.
-  TNode<Smi> previous_last_index = FastLoadLastIndex(regexp);
-
-  // Ensure last index is 0.
-  FastStoreLastIndex(regexp, SmiZero());
-
-  // Call exec.
-  Label if_didnotmatch(this);
-  TNode<RegExpMatchInfo> match_indices = RegExpPrototypeExecBodyWithoutResult(
-      context, regexp, string, &if_didnotmatch, true);
-
-  // Successful match.
-  {
-    // Reset last index.
-    FastStoreLastIndex(regexp, previous_last_index);
-
-    // Return the index of the match.
-    TNode<Object> const index = LoadFixedArrayElement(
-        match_indices, RegExpMatchInfo::kFirstCaptureIndex);
-    Return(index);
-  }
-
-  BIND(&if_didnotmatch);
-  {
-    // Reset last index and return -1.
-    FastStoreLastIndex(regexp, previous_last_index);
-    Return(SmiConstant(-1));
-  }
-}
-
-void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodySlow(
-    TNode<Context> context, Node* const regexp, Node* const string) {
+TNode<Object> RegExpBuiltinsAssembler::RegExpPrototypeSearchBodySlow(
+    TNode<Context> context, TNode<JSReceiver> regexp, TNode<String> string) {
   CSA_ASSERT(this, IsJSReceiver(regexp));
   CSA_ASSERT(this, IsString(string));
 
@@ -2083,8 +2049,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodySlow(
   TNode<Smi> const smi_zero = SmiZero();
 
   // Grab the initial value of last index.
-  TNode<Object> const previous_last_index =
-      SlowLoadLastIndex(context, CAST(regexp));
+  TNode<Object> const previous_last_index = SlowLoadLastIndex(context, regexp);
 
   // Ensure last index is 0.
   {
@@ -2103,8 +2068,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodySlow(
   // Reset last index if necessary.
   {
     Label next(this), slow(this, Label::kDeferred);
-    TNode<Object> const current_last_index =
-        SlowLoadLastIndex(context, CAST(regexp));
+    TNode<Object> const current_last_index = SlowLoadLastIndex(context, regexp);
 
     BranchIfSameValue(current_last_index, previous_last_index, &next, &slow);
 
@@ -2114,11 +2078,15 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodySlow(
     BIND(&next);
   }
 
+  TVARIABLE(Object, var_result);
+  Label done(this);
+
   // Return -1 if no match was found.
   {
     Label next(this);
     GotoIfNot(IsNull(exec_result), &next);
-    Return(SmiConstant(-1));
+    var_result = SmiConstant(-1);
+    Goto(&done);
     BIND(&next);
   }
 
@@ -2131,54 +2099,20 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodySlow(
     {
       TNode<Object> const index =
           LoadObjectField(CAST(exec_result), JSRegExpResult::kIndexOffset);
-      Return(index);
+      var_result = index;
+      Goto(&done);
     }
 
     BIND(&slow_result);
     {
-      Return(GetProperty(context, exec_result,
-                         isolate->factory()->index_string()));
+      var_result =
+          GetProperty(context, exec_result, isolate->factory()->index_string());
+      Goto(&done);
     }
   }
-}
 
-// ES#sec-regexp.prototype-@@search
-// RegExp.prototype [ @@search ] ( string )
-TF_BUILTIN(RegExpPrototypeSearch, RegExpBuiltinsAssembler) {
-  TNode<Object> maybe_receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> maybe_string = CAST(Parameter(Descriptor::kString));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-
-  // Ensure {maybe_receiver} is a JSReceiver.
-  ThrowIfNotJSReceiver(context, maybe_receiver,
-                       MessageTemplate::kIncompatibleMethodReceiver,
-                       "RegExp.prototype.@@search");
-  TNode<JSReceiver> receiver = CAST(maybe_receiver);
-
-  // Convert {maybe_string} to a String.
-  TNode<String> const string = ToString_Inline(context, maybe_string);
-
-  Label fast_path(this), slow_path(this);
-  BranchIfFastRegExp_Permissive(context, receiver, &fast_path, &slow_path);
-
-  BIND(&fast_path);
-  // TODO(pwong): Could be optimized to remove the overhead of calling the
-  //              builtin (at the cost of a larger builtin).
-  Return(CallBuiltin(Builtins::kRegExpSearchFast, context, receiver, string));
-
-  BIND(&slow_path);
-  RegExpPrototypeSearchBodySlow(context, receiver, string);
-}
-
-// Helper that skips a few initial checks. and assumes...
-// 1) receiver is a "fast" RegExp
-// 2) pattern is a string
-TF_BUILTIN(RegExpSearchFast, RegExpBuiltinsAssembler) {
-  TNode<JSRegExp> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<String> string = CAST(Parameter(Descriptor::kPattern));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-
-  RegExpPrototypeSearchBodyFast(context, receiver, string);
+  BIND(&done);
+  return var_result.value();
 }
 
 // Generates the fast path for @@split. {regexp} is an unmodified, non-sticky
