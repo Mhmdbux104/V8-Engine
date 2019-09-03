@@ -59,6 +59,7 @@
   DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS(name, int)
 
 #define DECL_INT32_ACCESSORS(name) DECL_PRIMITIVE_ACCESSORS(name, int32_t)
+#define DECL_UINT32_ACCESSORS(name) DECL_PRIMITIVE_ACCESSORS(name, uint32_t)
 
 #define DECL_UINT16_ACCESSORS(name) \
   inline uint16_t name() const;     \
@@ -107,6 +108,12 @@
 #define INT32_ACCESSORS(holder, name, offset)                         \
   int32_t holder::name() const { return ReadField<int32_t>(offset); } \
   void holder::set_##name(int32_t value) { WriteField<int32_t>(offset, value); }
+
+#define UINT32_ACCESSORS(holder, name, offset)                          \
+  uint32_t holder::name() const { return ReadField<uint32_t>(offset); } \
+  void holder::set_##name(uint32_t value) {                             \
+    WriteField<uint32_t>(offset, value);                                \
+  }
 
 #define RELAXED_INT32_ACCESSORS(holder, name, offset) \
   int32_t holder::name() const {                      \
