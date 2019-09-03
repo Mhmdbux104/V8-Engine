@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31558fd7_d4c6088e",
+        "filename": "test/fuzzer/wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-03T07:44:03Z",
+      "side": 1,
+      "message": "question: Would it make sense to use a {FlagScope} here as well?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "ef5a25079b253f04113b67ad21c8a19c389f5c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
