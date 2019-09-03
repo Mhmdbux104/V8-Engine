@@ -73,6 +73,8 @@ class Variable final : public ZoneObject {
     return MaybeAssignedFlagField::decode(bit_field_);
   }
   void SetMaybeAssigned() {
+    if (is_sloppy_function_name()) return;
+
     // If this variable is dynamically shadowing another variable, then that
     // variable could also be assigned (in the non-shadowing case).
     if (has_local_if_not_shadowed()) {
@@ -174,6 +176,10 @@ class Variable final : public ZoneObject {
 
   void set_local_if_not_shadowed(Variable* local) {
     local_if_not_shadowed_ = local;
+    if (local->is_sloppy_function_name()) {
+      bit_field_ =
+          VariableKindField::update(bit_field_, SLOPPY_FUNCTION_NAME_VARIABLE);
+    }
   }
 
   VariableLocation location() const {
