@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43df306a_aaf2f348",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-09-03T13:05:37Z",
+      "side": 1,
+      "message": "Come to think of it, we could handle generator functions similarly, instead of manipulating the source position in {GetSourcePosition}, wdyt?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 60
+      },
+      "revId": "93fa2c9d726806663fa112cae3ddb9e4a3b192c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
