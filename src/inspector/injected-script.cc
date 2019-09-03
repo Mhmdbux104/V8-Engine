@@ -757,7 +757,10 @@ InjectedScript::Scope::Scope(V8InspectorSessionImpl* session)
       m_userGesture(false),
       m_allowEval(false),
       m_contextGroupId(session->contextGroupId()),
-      m_sessionId(session->sessionId()) {}
+      m_sessionId(session->sessionId()) {
+  // Report exceptions caught by the handler as if they were not caught.
+  m_tryCatch.SetVerbose(true);
+}
 
 Response InjectedScript::Scope::initialize() {
   cleanup();

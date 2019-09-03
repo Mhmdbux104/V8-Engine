@@ -45,7 +45,7 @@ paused on exception:
     objectId : <objectId>
     subtype : error
     type : object
-    uncaught : false
+    uncaught : true
 }
 Runtime.evaluate exceptionDetails:
 {
@@ -72,7 +72,7 @@ paused on exception:
     objectId : <objectId>
     subtype : error
     type : object
-    uncaught : false
+    uncaught : true
 }
 Runtime.evaluate exceptionDetails:
 {
