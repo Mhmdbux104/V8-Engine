@@ -455,6 +455,11 @@
   'test-unwinder/*': [SKIP]
 }],
 
+# The code page bitset is only supported on some 32-bit architectures.
+['arch != arm and arch != ia32 and arch != s390', {
+  'test-code-pages/*': [SKIP]
+}],
+
 ##############################################################################
 # Windows stack unwinding is only supported on x64.
 ['arch != x64 or system != windows', {

@@ -18,6 +18,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <bitset>
 #include <memory>
 #include <type_traits>
 #include <utility>
@@ -8643,6 +8644,11 @@ class V8_EXPORT Isolate {
    * Returns the UnwindState necessary for use with the Unwinder API.
    */
   UnwindState GetUnwindState();
+
+  static constexpr size_t kCodePagesBitsetShift = 14;
+  static constexpr size_t kCodePagesBitsetSize = 1 << kCodePagesBitsetShift;
+
+  void CopyCodePagesBitset(std::bitset<kCodePagesBitsetSize>* code_pages_out);
 
   /** Set the callback to invoke in case of fatal errors. */
   void SetFatalErrorHandler(FatalErrorCallback that);

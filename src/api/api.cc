@@ -8513,6 +8513,21 @@ UnwindState Isolate::GetUnwindState() {
   return unwind_state;
 }
 
+#if V8_TARGET_ARCH_32_BIT && !V8_TARGET_ARCH_PPC
+
+// Changing page-size will change the size of the per-isolate bitset.
+STATIC_ASSERT(kPageSizeBits + v8::Isolate::kCodePagesBitsetShift == 32);
+
+void Isolate::CopyCodePagesBitset(
+    std::bitset<kCodePagesBitsetSize>* code_pages_out) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  *code_pages_out = *isolate->get_code_pages_bitset();
+}
+#else
+void Isolate::CopyCodePagesBitset(
+    std::bitset<kCodePagesBitsetSize>* code_pages_out) {}
+#endif  // V8_TARGET_ARCH_32_BIT
+
 #define CALLBACK_SETTER(ExternalName, Type, InternalName)      \
   void Isolate::Set##ExternalName(Type callback) {             \
     i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this); \

@@ -5,6 +5,7 @@
 #ifndef V8_EXECUTION_ISOLATE_H_
 #define V8_EXECUTION_ISOLATE_H_
 
+#include <bitset>
 #include <cstddef>
 #include <functional>
 #include <memory>
@@ -15,6 +16,7 @@
 #include "include/v8-inspector.h"
 #include "include/v8-internal.h"
 #include "include/v8.h"
+#include "src/base/build_config.h"
 #include "src/base/macros.h"
 #include "src/builtins/builtins.h"
 #include "src/common/globals.h"
@@ -675,6 +677,11 @@ class Isolate final : private HiddenFactory {
   inline Address* js_entry_sp_address() {
     return &thread_local_top()->js_entry_sp_;
   }
+
+#if V8_TARGET_ARCH_32_BIT
+  V8_EXPORT_PRIVATE std::bitset<v8::Isolate::kCodePagesBitsetSize>*
+  get_code_pages_bitset();
+#endif  // V8_TARGET_ARCH_32_BIT
 
   // Returns the global object of the current context. It could be
   // a builtin object, or a JS global object.
@@ -1892,6 +1899,10 @@ class Isolate final : private HiddenFactory {
   // know if this is the case, so I'm preserving it for now.
   base::Mutex thread_data_table_mutex_;
   ThreadDataTable thread_data_table_;
+
+#if V8_TARGET_ARCH_32_BIT
+  std::bitset<v8::Isolate::kCodePagesBitsetSize> code_pages_bitset_;
+#endif  // V8_TARGET_ARCH_32_BIT
 
   // Enables the host application to provide a mechanism for recording a
   // predefined set of data as crash keys to be used in postmortem debugging
