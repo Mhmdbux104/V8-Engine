@@ -89,12 +89,14 @@ class RegExpStack {
   // Structure holding the allocated memory, size and limit.
   struct ThreadLocal {
     ThreadLocal() { Clear(); }
-    // If memory_size_ > 0 then memory_ must be non-nullptr.
+    // If memory_size_ > 0 then memory_ and memory_top_ must be non-nullptr.
     byte* memory_;
+    byte* memory_top_;
     size_t memory_size_;
     Address limit_;
     void Clear() {
       memory_ = nullptr;
+      memory_top_ = nullptr;
       memory_size_ = 0;
       limit_ = kMemoryTop;
     }
@@ -109,6 +111,11 @@ class RegExpStack {
   // Address of size of allocated memory.
   Address memory_size_address() {
     return reinterpret_cast<Address>(&thread_local_.memory_size_);
+  }
+
+  // Address of top of memory used as stack.
+  Address memory_top_address() {
+    return reinterpret_cast<Address>(&thread_local_.memory_top_);
   }
 
   // Resets the buffer if it has grown beyond the default/minimum size.
