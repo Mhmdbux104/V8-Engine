@@ -1,6 +1,122 @@
 Tests that all sessions get exception notifications.
 Throwing in 2
+From session 1
+{
+    method : Runtime.exceptionThrown
+    params : {
+        exceptionDetails : {
+            columnNumber : 0
+            exception : {
+                type : string
+                value : error1
+            }
+            exceptionId : <exceptionId>
+            executionContextId : <executionContextId>
+            lineNumber : 0
+            stackTrace : {
+                callFrames : [
+                    [0] : {
+                        columnNumber : 0
+                        functionName :
+                        lineNumber : 0
+                        scriptId : <scriptId>
+                        url :
+                    }
+                ]
+            }
+            text : Uncaught error1
+        }
+        timestamp : <timestamp>
+    }
+}
+From session 2
+{
+    method : Runtime.exceptionThrown
+    params : {
+        exceptionDetails : {
+            columnNumber : 0
+            exception : {
+                type : string
+                value : error1
+            }
+            exceptionId : <exceptionId>
+            executionContextId : <executionContextId>
+            lineNumber : 0
+            stackTrace : {
+                callFrames : [
+                    [0] : {
+                        columnNumber : 0
+                        functionName :
+                        lineNumber : 0
+                        scriptId : <scriptId>
+                        url :
+                    }
+                ]
+            }
+            text : Uncaught error1
+        }
+        timestamp : <timestamp>
+    }
+}
 Throwing in 1
+From session 1
+{
+    method : Runtime.exceptionThrown
+    params : {
+        exceptionDetails : {
+            columnNumber : 0
+            exception : {
+                type : string
+                value : error2
+            }
+            exceptionId : <exceptionId>
+            executionContextId : <executionContextId>
+            lineNumber : 0
+            stackTrace : {
+                callFrames : [
+                    [0] : {
+                        columnNumber : 0
+                        functionName :
+                        lineNumber : 0
+                        scriptId : <scriptId>
+                        url :
+                    }
+                ]
+            }
+            text : Uncaught error2
+        }
+        timestamp : <timestamp>
+    }
+}
+From session 2
+{
+    method : Runtime.exceptionThrown
+    params : {
+        exceptionDetails : {
+            columnNumber : 0
+            exception : {
+                type : string
+                value : error2
+            }
+            exceptionId : <exceptionId>
+            executionContextId : <executionContextId>
+            lineNumber : 0
+            stackTrace : {
+                callFrames : [
+                    [0] : {
+                        columnNumber : 0
+                        functionName :
+                        lineNumber : 0
+                        scriptId : <scriptId>
+                        url :
+                    }
+                ]
+            }
+            text : Uncaught error2
+        }
+        timestamp : <timestamp>
+    }
+}
 Throwing in setTimeout 1
 From session 1
 {
@@ -19,10 +135,10 @@ From session 1
                 callFrames : [
                     [0] : {
                         columnNumber : 19
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
@@ -48,10 +164,10 @@ From session 2
                 callFrames : [
                     [0] : {
                         columnNumber : 19
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
@@ -78,10 +194,10 @@ From session 1
                 callFrames : [
                     [0] : {
                         columnNumber : 19
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
@@ -107,10 +223,10 @@ From session 2
                 callFrames : [
                     [0] : {
                         columnNumber : 19
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
@@ -137,10 +253,10 @@ From session 1
                 callFrames : [
                     [0] : {
                         columnNumber : 40
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
@@ -166,10 +282,10 @@ From session 2
                 callFrames : [
                     [0] : {
                         columnNumber : 40
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
@@ -215,10 +331,10 @@ From session 1
                 callFrames : [
                     [0] : {
                         columnNumber : 40
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
@@ -244,10 +360,10 @@ From session 2
                 callFrames : [
                     [0] : {
                         columnNumber : 40
-                        functionName : 
+                        functionName :
                         lineNumber : 0
                         scriptId : <scriptId>
-                        url : 
+                        url :
                     }
                 ]
             }
