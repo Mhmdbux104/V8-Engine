@@ -16,6 +16,24 @@
       "revId": "487f5aba21c9a1b72a57bf7fdf90b84e2a65a4a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1425a0d7_ba5c5b8e",
+        "filename": "test/mjsunit/regress/wasm/regress-8505.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-03T11:53:40Z",
+      "side": 1,
+      "message": "The \"mjsunit/wasm/asm-wasm-math-intrinsic\" test already contains a full coverage of the other intrinsics over the same set of values.",
+      "parentUuid": "e5d40b74_212218b9",
+      "revId": "487f5aba21c9a1b72a57bf7fdf90b84e2a65a4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
