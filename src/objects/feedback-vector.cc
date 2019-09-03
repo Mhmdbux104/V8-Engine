@@ -247,6 +247,7 @@ Handle<FeedbackVector> FeedbackVector::New(
   DCHECK_EQ(vector->invocation_count(), 0);
   DCHECK_EQ(vector->profiler_ticks_since_last_feedback_change(), 0);
   DCHECK_EQ(vector->total_profiler_ticks(), 0);
+  DCHECK_EQ(vector->global_profiler_ticks_at_first_tick(), 0);
 
   // Ensure we can skip the write barrier
   Handle<Object> uninitialized_sentinel = UninitializedSentinel(isolate);

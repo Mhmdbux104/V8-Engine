@@ -209,9 +209,9 @@ class FeedbackVector : public HeapObject {
   // or feedback change.
   DECL_INT32_ACCESSORS(profiler_ticks_since_last_feedback_change)
 
-  // [total_profiler_ticks]: Total profiler ticks, not reset on feedback changes
-  // or optimizations.
-  DECL_INT32_ACCESSORS(total_profiler_ticks)
+  // [global profiler ticks at first tick]: Global total profiler ticks at the
+  // time this FeedbackVector received it's first profiler tick.
+  DECL_UINT32_ACCESSORS(global_profiler_ticks_at_first_tick)
 
   inline void clear_invocation_count();
 

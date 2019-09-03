@@ -109,7 +109,8 @@ INT32_ACCESSORS(FeedbackVector, length, kLengthOffset)
 INT32_ACCESSORS(FeedbackVector, invocation_count, kInvocationCountOffset)
 INT32_ACCESSORS(FeedbackVector, profiler_ticks_since_last_feedback_change,
                 kProfilerTicksSinceLastFeedbackChangeOffset)
-INT32_ACCESSORS(FeedbackVector, total_profiler_ticks, kTotalProfilerTicksOffset)
+UINT32_ACCESSORS(FeedbackVector, global_profiler_ticks_at_first_tick,
+                 kGlobalProfilerTicksAtFirstTickOffset)
 
 bool FeedbackVector::is_empty() const { return length() == 0; }
 
