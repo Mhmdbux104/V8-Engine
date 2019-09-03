@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d40b74_212218b9",
+        "filename": "test/mjsunit/regress/wasm/regress-8505.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-03T11:47:36Z",
+      "side": 1,
+      "message": "I am wondering if we should test *all* the math functions here? Or is this test just a copy of some general test I fail to find? Should be rename this test so it becomes this more general test? Something like test/mjsunit/asm/math.js?",
+      "revId": "487f5aba21c9a1b72a57bf7fdf90b84e2a65a4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
