@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e078d3_3370450c",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-04T10:41:50Z",
+      "side": 1,
+      "message": "Can we TNode this (and target) too?",
+      "range": {
+        "startLine": 1412,
+        "startChar": 4,
+        "endLine": 1412,
+        "endChar": 9
+      },
+      "revId": "7e19a37391487673646b6e2f618262caed8531e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca64e52_678aa56a",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-04T10:41:50Z",
+      "side": 1,
+      "message": "Are you planning on following up to make this non-Sloppy? Could you add a TODO.",
+      "range": {
+        "startLine": 162,
+        "startChar": 42,
+        "endLine": 162,
+        "endChar": 62
+      },
+      "revId": "7e19a37391487673646b6e2f618262caed8531e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f237ecc_2ae1ca0b",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 12
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-04T10:41:50Z",
+      "side": 1,
+      "message": "Why is this related to pointer compression? And why slower without (same question for above)?",
+      "revId": "7e19a37391487673646b6e2f618262caed8531e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
