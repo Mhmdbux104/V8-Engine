@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea475a11_1e3ed5e5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:58:33Z",
+      "side": 1,
+      "message": "Please use kNoBuiltinId",
+      "revId": "1e939a39e85d3959412d1aa1c4a362087913e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1970c3a_43a46652",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:58:33Z",
+      "side": 1,
+      "message": "nit: Let\u0027s call this stack_top, it\u0027s slightly confusing if the comment says \u0027Start\u0027 and the variable is named \u0027_end\u0027 :p",
+      "revId": "1e939a39e85d3959412d1aa1c4a362087913e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3828dbea_ed760abe",
+        "filename": "src/regexp/regexp-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:58:33Z",
+      "side": 1,
+      "message": "memory_top_",
+      "revId": "1e939a39e85d3959412d1aa1c4a362087913e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5be381d_5c788971",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:58:33Z",
+      "side": 1,
+      "message": "This could DCHECK the top \u003d base + size invariant and just return memory_top_.",
+      "revId": "1e939a39e85d3959412d1aa1c4a362087913e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f70d91_dc860b8c",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:58:33Z",
+      "side": 1,
+      "message": "And memory_top_ \u003d memory_ + memory_size_",
+      "revId": "1e939a39e85d3959412d1aa1c4a362087913e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965b9b81_ffa4887c",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:58:33Z",
+      "side": 1,
+      "message": "nit: In the rest of V8 we started being more precise when naming these kinds of functions: it returns the address of the address of the top of the stack so it should be called memory_top_address_address. Likewise the external reference.",
+      "revId": "1e939a39e85d3959412d1aa1c4a362087913e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
