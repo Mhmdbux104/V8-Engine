@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2025f9d_56c58bce",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-04T14:49:08Z",
+      "side": 1,
+      "message": "Do you need this additional bit? Wouldn\u0027t simply the following work:\n\nprivate_name_lookup_skips_outer_class_ \u003d outer_scope-\u003eis_class_scope() \u0026\u0026 outer_scope-\u003eAsClassScope()-\u003eIsParsingHeritage();\n\nWe never look 2 scopes ahead afaict?",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae452421_98c6a484",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-04T14:49:08Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f52387_14826a16",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-04T14:49:08Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why we need an explicit recalc function. Why don\u0027t we copy it in when we 1) recreate Scope for ScopeInfos, 2) the lazy compiled function from the SharedFunctionInfo? If we do that (don\u0027t you?) it seems like we shouldn\u0027t need a separate pass?",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
