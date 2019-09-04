@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b9561cac_512b7f3f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-09-04T23:41:30Z",
+      "side": 1,
+      "message": "Correct, we never look 2 scopes ahead.\n\nI figured having all non-class scopes in between two class scopes having the same skip bit value would be easier to understand and more consistent. I\u0027m happy to change it to your suggestion.",
+      "parentUuid": "f2025f9d_56c58bce",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae452421_98c6a484",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 10
@@ -47,6 +65,24 @@
       "writtenOn": "2019-09-04T14:49:08Z",
       "side": 1,
       "message": "I don\u0027t really understand why we need an explicit recalc function. Why don\u0027t we copy it in when we 1) recreate Scope for ScopeInfos, 2) the lazy compiled function from the SharedFunctionInfo? If we do that (don\u0027t you?) it seems like we shouldn\u0027t need a separate pass?",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f07814a_ebd8e7bf",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-09-04T23:41:30Z",
+      "side": 1,
+      "message": "The recalc is needed to ensure SFI and ScopeInfos encode the right value for the skip bit. Since the ScopeInfo chain doesn\u0027t contain every Scope, a Scope will incorrectly skip an outer class if its original outer class isn\u0027t on the context chain.\n\nIt\u0027s easier to walk through the test case (a variant is included in private-name-scopes.js):\n\n  var gf;\n  class O {\n    #foo\n    static C \u003d class C extends (gf \u003d function () {\n            return class D { m(o) { return o.#foo } }\n    }) { #foo \u003d \"C.#foo\" }\n  }\n\n  var c \u003d new O.C;\n  var D \u003d gf();\n  print((new D).m(c)); // Supposed to TypeError, not print \"C.#foo\"\n\n\nThe last line throws because m()\u0027s o.#foo is referring to the #foo in class O, not class C, and so when passed a C receiver, it\u0027s supposed to TypeError.\n\n*Without* recalc, the following happens:\n\n(1) m is preparsed while parsing gf. m\u0027s Scope has private_name_lookup_skips_outer_class_ \u003d\u003d false, because it\u0027s a regular method in class D.\n(2) During AllocateScopeInfos, the ClassScope for D is !NeedsContext(), so no ScopeInfo is allocated for it.\n(3) The SFI for m has private_name_lookup_skips_outer_class_ \u003d\u003d false as well, because m\u0027s Scope has it as false from (1).\n(4) m is reparsed. Now m\u0027s closest outer class is class C, and its private_name_lookup_skips_outer_class_ \u003d\u003d false. It incorrectly resolves #foo on C.\n\nWith recalc, gf is marked as needing a private name context chain recalc because one of its inner scopes has an unresolved private name. When allocating ScopeInfos before (2), recalc sees that since class D doesn\u0027t need a context, its inner scope needs to inherit D\u0027s ClassScope\u0027s skip bit. m has its private_name_lookup_skips_outer_class set to true. During (3), SFI encodes a true skip bit, and (4) correctly errors because o.#foo is resolved to O\u0027s #foo.",
+      "parentUuid": "f1f52387_14826a16",
       "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
