@@ -22,7 +22,13 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
 }
 
 void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
-  JumpToInstructionStream(builtin_target);
+  constexpr Register kTmpReg = rdi;
+  STATIC_ASSERT(kTmpReg != kRuntimeCallFunctionRegister);
+  STATIC_ASSERT(kTmpReg != kRuntimeCallArgCountRegister);
+  STATIC_ASSERT(kTmpReg != kRuntimeCallArgvRegister);
+  STATIC_ASSERT(kTmpReg != kContextRegister);
+  movq_imm64(kTmpReg, builtin_target);  // 10 bytes
+  jmp(kTmpReg);                         // 2 bytes
 }
 
 void JumpTableAssembler::EmitJumpSlot(Address target) {
@@ -47,7 +53,7 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
 }
 
 void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
-  JumpToInstructionStream(builtin_target);
+  jmp(builtin_target, RelocInfo::NONE);
 }
 
 void JumpTableAssembler::EmitJumpSlot(Address target) {
