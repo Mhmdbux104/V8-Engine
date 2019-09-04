@@ -50,6 +50,121 @@
       "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2e0b3f_2b388b83",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-04T11:08:23Z",
+      "side": 1,
+      "message": "JSAny? Also for the mentions of Object below.",
+      "range": {
+        "startLine": 43,
+        "startChar": 33,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92c7ffe_95c4c2c9",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-04T11:08:23Z",
+      "side": 1,
+      "message": "JSRegExpResult?",
+      "range": {
+        "startLine": 46,
+        "startChar": 69,
+        "endLine": 46,
+        "endChar": 75
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac76e86f_ba179b33",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-04T11:08:23Z",
+      "side": 1,
+      "message": "Can this be a cast to JSRegExpResult?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af5daa3_5fc89d58",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-04T11:08:23Z",
+      "side": 1,
+      "message": "We could have two types for FastJSRegExp, one for the permissive and one for the strict check, with the strict one being a subtype of the permissive one.\n@jgruber: Or do we want to get rid of this distinction anyway?",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a673f3ff_2e8bc36c",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-04T11:08:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t they be JSAny too?",
+      "range": {
+        "startLine": 25,
+        "startChar": 60,
+        "endLine": 25,
+        "endChar": 74
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
