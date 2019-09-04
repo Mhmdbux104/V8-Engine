@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf314fe9_62b008f8",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T07:15:42Z",
+      "side": 1,
+      "message": "Is this needed? In Torque you can just do `result.index`.",
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50af7a6d_afeb12e5",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T07:15:42Z",
+      "side": 1,
+      "message": "Please use \u0027try/label DidNotMatch\u0027 instead of while.",
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5da8e96_eb5f1678",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T07:15:42Z",
+      "side": 1,
+      "message": "nit: Please preserve the \u0027Successful match.\u0027 comment",
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
