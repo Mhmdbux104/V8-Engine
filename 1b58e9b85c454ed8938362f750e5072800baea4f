@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e7a9ee_517258a2",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-09-04T18:29:59Z",
+      "side": 1,
+      "message": "x30 is an alias for `lr`, the link register, are you sure it\u0027s OK to clobber it here? I would assume this results in an infinite loop as when the stub returns it\u0027ll call itself again.\n\nInstead, for this purpose the assembler\u0027s scratch registers would be more suitable:\n\n```\nUseScratchRegisterScope temps(this);\nRegister scratch \u003d temps.AcquireX();\nldr_pcrel(scratch, 2);\nbr(scratch);\ndq(builtin_target);\n```\n\nThat being said, looking into `JumpToInstructionStream()`, doesn\u0027t it generate exactly the same instruction sequence already? \n\nAlternatively, if you prefer to use the assembler directly in order to have a one-to-one mapping of instructions, you could could use an `InstructionAccurateScope` to disallow the MacroAssembler (see https://chromium.googlesource.com/v8/v8/+/2b31e8aa9a78231cfc3ba3d122230b73a63f1309/src/codegen/arm64/macro-assembler-arm64.h#1967).\n\n```\nUseScratchRegisterScope temps(this);\nRegister scratch \u003d temps.AcquireX();\n// This will assert if you use a capitalized MacroAssembler method or generate more instructions than you have.\nInstructionAccurateScope ias(this, kJumpTableStubSlotSize / kInstrSize);\nldr_pcrel(scratch, 2);\nbr(scratch);\ndq(builtin_target);\n```",
+      "revId": "1b58e9b85c454ed8938362f750e5072800baea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
