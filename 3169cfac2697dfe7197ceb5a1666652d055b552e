@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "710be5de_88d100ec",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf314fe9_62b008f8",
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50af7a6d_afeb12e5",
         "filename": "src/builtins/regexp-search.tq",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ab13dc3f_b9a178c2",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50af7a6d_afeb12e5",
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5da8e96_eb5f1678",
         "filename": "src/builtins/regexp-search.tq",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5869b32d_6bc098e7",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5da8e96_eb5f1678",
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "85d8ab07_6c662e56",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c2e0b3f_2b388b83",
+      "range": {
+        "startLine": 43,
+        "startChar": 33,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a92c7ffe_95c4c2c9",
         "filename": "src/builtins/regexp-search.tq",
         "patchSetId": 4
@@ -96,6 +174,30 @@
       "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f909f5_e34cbd38",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a92c7ffe_95c4c2c9",
+      "range": {
+        "startLine": 46,
+        "startChar": 69,
+        "endLine": 46,
+        "endChar": 75
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "923ba377_373770da",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac76e86f_ba179b33",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8af5daa3_5fc89d58",
         "filename": "src/builtins/regexp-search.tq",
         "patchSetId": 4
@@ -133,6 +259,30 @@
       "writtenOn": "2019-09-04T11:08:23Z",
       "side": 1,
       "message": "We could have two types for FastJSRegExp, one for the permissive and one for the strict check, with the strict one being a subtype of the permissive one.\n@jgruber: Or do we want to get rid of this distinction anyway?",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a37f8b8_3feb8e46",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "pls let me know if you want to introduce FastJSRegExpStrict and FastJSRegExpPermissive",
+      "parentUuid": "8af5daa3_5fc89d58",
       "range": {
         "startLine": 106,
         "startChar": 8,
@@ -165,6 +315,30 @@
       "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf2b2af5_26bba945",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-04T17:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a673f3ff_2e8bc36c",
+      "range": {
+        "startLine": 25,
+        "startChar": 60,
+        "endLine": 25,
+        "endChar": 74
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
