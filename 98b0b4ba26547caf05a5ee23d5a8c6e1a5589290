@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "403d9182_2f5526d6",
+        "filename": "src/execution/protectors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-04T12:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802bf874_d49098a4",
+      "revId": "98b0b4ba26547caf05a5ee23d5a8c6e1a5589290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3ae77d4_861138a3",
         "filename": "src/execution/protectors.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "98b0b4ba26547caf05a5ee23d5a8c6e1a5589290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f205024c_d21a1d5b",
+        "filename": "src/execution/protectors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-04T12:23:53Z",
+      "side": 1,
+      "message": "yea, I did not realize we might have protectors on isolate indefinitely. macro created.",
+      "parentUuid": "f3ae77d4_861138a3",
+      "revId": "98b0b4ba26547caf05a5ee23d5a8c6e1a5589290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
