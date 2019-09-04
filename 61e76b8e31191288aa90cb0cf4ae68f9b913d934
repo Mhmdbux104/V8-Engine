@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b582ba18_2e057614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:42:50Z",
+      "side": 1,
+      "message": "statement",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbbf747_b8fd4e16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:42:50Z",
+      "side": 1,
+      "message": "Please also add v8:8381",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b93b1d3_fa8dd170",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:42:50Z",
+      "side": 1,
+      "message": "Instead of a new type, wdyt of adding a dedicated IsSynthetic bit?",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8d8c82_f2178451",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:42:50Z",
+      "side": 1,
+      "message": "nit: anonymous namespace",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adee31c7_8d3e4d60",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:42:50Z",
+      "side": 1,
+      "message": "nit: please move this down to roughly match the order in the .h.",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de14e282_fbe00eb0",
+        "filename": "test/mjsunit/code-coverage-precise-async.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:42:50Z",
+      "side": 1,
+      "message": "This file is called \u0027precise\u0027 but tests block coverage; could you add these tests to the code-coverage-block.js file instead?",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869430ca_159c3a46",
+        "filename": "test/mjsunit/code-coverage-utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T06:42:50Z",
+      "side": 1,
+      "message": "What\u0027s this function for? Do you think it\u0027ll be useful for debugging in the future? If so, does it still need the \u0027expectation\u0027 arg?",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
