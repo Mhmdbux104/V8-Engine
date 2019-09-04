@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a409e6c1_9024d6a9",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-04T05:57:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "797a7a0c_60616ed8",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34440c05_aaafd824",
         "filename": "src/heap/heap.h",
         "patchSetId": 15
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "432bfcc7_6dc3c908",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-04T05:57:37Z",
+      "side": 1,
+      "message": "Do you mean that slot_set_[OLD_TO_OLD] does NOT work here?",
+      "parentUuid": "ee8068cb_cb69ac10",
+      "range": {
+        "startLine": 1513,
+        "startChar": 1,
+        "endLine": 1513,
+        "endChar": 54
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e94f615_f731ea52",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 15
@@ -82,6 +130,30 @@
       "writtenOn": "2019-09-03T10:16:31Z",
       "side": 1,
       "message": "To make this check valid we need to flush the store buffer.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 6,
+        "endLine": 1517,
+        "endChar": 38
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83bb0d4e_029a9951",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-04T05:57:37Z",
+      "side": 1,
+      "message": "Thanks, good catch!",
+      "parentUuid": "3e94f615_f731ea52",
       "range": {
         "startLine": 1517,
         "startChar": 6,
@@ -114,6 +186,30 @@
       "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95942124_bfda51e5",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-04T05:57:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983e9cd8_5963d98d",
+      "range": {
+        "startLine": 733,
+        "startChar": 7,
+        "endLine": 733,
+        "endChar": 23
+      },
+      "revId": "0522003441706d2b41c2ea30fd204c58d4c7dba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
