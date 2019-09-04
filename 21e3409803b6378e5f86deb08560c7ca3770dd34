@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "202a2d2a_dcd7a1ba",
+        "filename": "src/ast/source-range-ast-visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T07:04:55Z",
+      "side": 1,
+      "message": "Oh very nice, I love it when code makes nice geometric shapes ;)",
+      "revId": "21e3409803b6378e5f86deb08560c7ca3770dd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

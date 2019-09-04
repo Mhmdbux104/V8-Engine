@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "be9b3e15_f8d6f8cc",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-04T07:04:55Z",
+      "side": 1,
+      "message": "Offline discussion: I didn\u0027t realize this solution was suggested by Toon, no objections in that case.\n\nHere\u0027s what I was thinking: for block coverage, it would be nice to be able to distinguish between synthetic and natural (\u003d corresponding directly to user-JS) AST nodes in general. I don\u0027t know if this would be useful anywhere else though.",
+      "parentUuid": "f2f5959d_51042ff5",
+      "revId": "61e76b8e31191288aa90cb0cf4ae68f9b913d934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef8d8c82_f2178451",
         "filename": "src/ast/source-range-ast-visitor.cc",
         "patchSetId": 1
