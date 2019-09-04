@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "22232c99_50b0d03f",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-04T11:02:09Z",
+      "side": 1,
+      "message": "Yes, I have WIP follow-up CLs that address this.",
+      "parentUuid": "04e078d3_3370450c",
+      "range": {
+        "startLine": 1412,
+        "startChar": 4,
+        "endLine": 1412,
+        "endChar": 9
+      },
+      "revId": "7e19a37391487673646b6e2f618262caed8531e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ca64e52_678aa56a",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d987b741_fab484cb",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-04T11:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca64e52_678aa56a",
+      "range": {
+        "startLine": 162,
+        "startChar": 42,
+        "endLine": 162,
+        "endChar": 62
+      },
+      "revId": "7e19a37391487673646b6e2f618262caed8531e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f237ecc_2ae1ca0b",
         "filename": "test/mozilla/mozilla.status",
         "patchSetId": 12
@@ -62,6 +110,24 @@
       "revId": "7e19a37391487673646b6e2f618262caed8531e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16244a53_35737d5b",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 12
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-04T11:02:09Z",
+      "side": 1,
+      "message": "I saw timeouts on the CQ bots (but only for non pointer compression). Since it is supposed to be covered by mjsunit (https://cs.chromium.org/chromium/src/v8/test/mozilla/mozilla.status?q\u003djs1_5/Regress/regress-80981\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d58) I thought I might as well mark it as slow (and if it timeouted again, we could SKIP it).",
+      "parentUuid": "5f237ecc_2ae1ca0b",
+      "revId": "7e19a37391487673646b6e2f618262caed8531e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
