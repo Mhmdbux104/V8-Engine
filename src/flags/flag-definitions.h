@@ -397,7 +397,7 @@ DEFINE_BOOL_READONLY(enable_sealed_frozen_elements_kind, false,
 DEFINE_BOOL(unbox_double_arrays, true, "automatically unbox arrays of doubles")
 DEFINE_BOOL_READONLY(string_slices, true, "use string slices")
 
-DEFINE_INT(interrupt_budget, 144 * KB,
+DEFINE_INT(interrupt_budget, 10 * KB,
            "interrupt budget which should be used for the profiler counter")
 
 // Flags for jitless
