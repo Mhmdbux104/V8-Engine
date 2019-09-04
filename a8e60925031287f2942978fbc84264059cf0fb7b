@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b624b202_b5ca3c39",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-09-04T05:48:18Z",
+      "side": 1,
+      "message": "Moved this section of to perf-jit.cc with the revision you suggested, thanks!",
+      "parentUuid": "d37ebd65_34df89a9",
+      "revId": "a8e60925031287f2942978fbc84264059cf0fb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a5e6ffa_9a09b116",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 4
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "4396be35_89d5677f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-09-04T05:48:18Z",
+      "side": 1,
+      "message": "As the annotate info is removed from WasmCode, we can avoid the const_cast. Thanks!",
+      "parentUuid": "4c4e4a43_6c90489f",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 31
+      },
+      "revId": "a8e60925031287f2942978fbc84264059cf0fb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5602be95_39e6b816",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 4
@@ -77,6 +119,30 @@
       "writtenOn": "2019-09-03T08:53:46Z",
       "side": 1,
       "message": "I see several problems with these fields:\n1) naming: should refer to \"source map\" or something like that instead of \"annotate\".\n2) they add quite some size to each WasmCode object, even though they are unused most of the time.\n3) they seem to be used at most once, in LogCode().\n4) the {annotate_source_files_} map will contain a lot of copies of the same file name.\n\nI see two better alternatives:\n1) Extract all this information to a separate class, maybe \"DecodedWasmSourceMap\", construct this class only once per NativeModule (not per code object), and store it in the NativeModule (in a unique_ptr).\n2) Do not store this information at all, but reconstruct it from the source map when needed (in LogCode).\n\nI would actually prefer 2).\nWDYT?",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 62
+      },
+      "revId": "a8e60925031287f2942978fbc84264059cf0fb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37095ce_2043a8c3",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-09-04T05:48:18Z",
+      "side": 1,
+      "message": "I agree with your concern. The newly added fields were initially for profiling support of both Perf and VTune tools. However, considering that the fields are used only in LogCode(), the extra cost of memory is unnecessary. Among the suggested alternatives, I\u0027d prefer 2). I\u0027ve removed the fields and offloaded the construction of position info to perf-jit.cc, where the mapping relations are needed. Thanks for your suggestion!",
+      "parentUuid": "5602be95_39e6b816",
       "range": {
         "startLine": 253,
         "startChar": 0,
