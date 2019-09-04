@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ad88d70_00fd861f",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-04T11:05:44Z",
+      "side": 1,
+      "message": "Created a SmiFromUint32 in CSA that encapsulates this. WDYT?",
+      "parentUuid": "cf5777a3_60f898a1",
+      "revId": "a33bb0e7e9503f934074f3e238e9e0a0203cb796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf6fd149_03c2ba65",
         "filename": "src/interpreter/interpreter-assembler.h",
         "patchSetId": 12
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4be0283b_e5831734",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-04T11:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6fd149_03c2ba65",
+      "revId": "a33bb0e7e9503f934074f3e238e9e0a0203cb796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94b04371_81aaf0e2",
         "filename": "src/interpreter/interpreter-assembler.h",
         "patchSetId": 12
@@ -50,6 +86,24 @@
       "revId": "a33bb0e7e9503f934074f3e238e9e0a0203cb796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb07b8e_814f7f1c",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-04T11:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94b04371_81aaf0e2",
+      "revId": "a33bb0e7e9503f934074f3e238e9e0a0203cb796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
