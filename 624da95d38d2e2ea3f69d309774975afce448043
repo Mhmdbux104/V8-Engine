@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "304f4f5a_f8488f82",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-09-05T14:41:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment is correct.\nInstructionAccurateScope does give maximum control over the generated code. It will enforce that only non-macro assembler instructions are used, and the constructor has a parameter that can be used to set the number of instructions that will be emitted. So that can be used to enforce the number of instructions emitted matches kJumpTableStubSlotSize.\n\nWith UseScratchRegisterScope, you could have a `DCHECK(tmp.Is(x16))` but this code doesn\u0027t need to explicitly care that x16 is being used.",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 59
+      },
+      "revId": "624da95d38d2e2ea3f69d309774975afce448043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
