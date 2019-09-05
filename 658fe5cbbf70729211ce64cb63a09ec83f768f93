@@ -63,6 +63,52 @@
       "revId": "658fe5cbbf70729211ce64cb63a09ec83f768f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47faf414_92dbfc56",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T12:19:55Z",
+      "side": 1,
+      "message": "Can you make this a JSGeneratorObject (and remove the cast below)",
+      "range": {
+        "startLine": 307,
+        "startChar": 8,
+        "endLine": 307,
+        "endChar": 14
+      },
+      "revId": "658fe5cbbf70729211ce64cb63a09ec83f768f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27274d7_f210589f",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T12:19:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 316,
+        "startChar": 8,
+        "endLine": 316,
+        "endChar": 14
+      },
+      "revId": "658fe5cbbf70729211ce64cb63a09ec83f768f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
