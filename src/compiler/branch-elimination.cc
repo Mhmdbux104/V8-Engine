@@ -6,6 +6,7 @@
 
 #include "src/base/small-vector.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/simplified-operator.h"
 
@@ -302,11 +303,202 @@ void BranchElimination::ControlPathConditions::AddCondition(
   PushFront({condition, branch, is_true}, zone, hint);
 }
 
+template <typename T>
+RangeType::Limits makeInt32CompareRange(Node* compareNode, T conValue, T Min,
+                                        T Max) {
+  if (compareNode->opcode() == IrOpcode::kInt32LessThan ||
+      compareNode->opcode() == IrOpcode::kUint32LessThan) {
+    // LessThan
+    if (conValue == Min) return RangeType::Limits::Empty();
+    return RangeType::Limits(Min, conValue - 1);
+
+  } else if (compareNode->opcode() == IrOpcode::kInt32LessThanOrEqual ||
+             compareNode->opcode() == IrOpcode::kUint32LessThanOrEqual) {
+    // LessThanOrEqual
+    return RangeType::Limits(Min, conValue);
+  } else {
+    UNREACHABLE();
+  }
+  return RangeType::Limits::Empty();
+}
+
+template <typename T>
+RangeType::Limits makeInvertedInt32CompareRange(Node* compareNode, T conValue,
+                                                T Min, T Max) {
+  if (compareNode->opcode() == IrOpcode::kInt32LessThan ||
+      compareNode->opcode() == IrOpcode::kUint32LessThan) {
+    // LessThan -> GraterThanOrEqual
+    return RangeType::Limits(conValue, Max);
+
+  } else if (compareNode->opcode() == IrOpcode::kInt32LessThanOrEqual ||
+             compareNode->opcode() == IrOpcode::kUint32LessThanOrEqual) {
+    // LessThanOrEqual -> GraterThan
+    if (conValue == Max) return RangeType::Limits::Empty();
+    return RangeType::Limits(conValue + 1, Max);
+  } else {
+    UNREACHABLE();
+  }
+  return RangeType::Limits::Empty();
+}
+
+template <typename T>
+RangeType::Limits makeSwappedInt32CompareRange(Node* compareNode, T conValue,
+                                               T Min, T Max) {
+  if (compareNode->opcode() == IrOpcode::kInt32LessThan ||
+      compareNode->opcode() == IrOpcode::kUint32LessThan) {
+    // LessThan -> GraterThan
+    if (conValue == Max) RangeType::Limits::Empty();
+    return RangeType::Limits(conValue + 1, Max);
+
+  } else if (compareNode->opcode() == IrOpcode::kInt32LessThanOrEqual ||
+             compareNode->opcode() == IrOpcode::kUint32LessThanOrEqual) {
+    // LessThanOrEqual -> GraterThanOrEqual
+    return RangeType::Limits(conValue, Max);
+  } else {
+    UNREACHABLE();
+  }
+  return RangeType::Limits::Empty();
+}
+
+template <typename T>
+RangeType::Limits makeSwappedInvertedInt32CompareRange(Node* compareNode,
+                                                       T conValue, T Min,
+                                                       T Max) {
+  if (compareNode->opcode() == IrOpcode::kInt32LessThan ||
+      compareNode->opcode() == IrOpcode::kUint32LessThan) {
+    // LessThan -> GreaterThan -> LessThanEqual
+    return RangeType::Limits(Min, conValue);
+
+  } else if (compareNode->opcode() == IrOpcode::kInt32LessThanOrEqual ||
+             compareNode->opcode() == IrOpcode::kUint32LessThanOrEqual) {
+    // LessThanOrEqual -> GreaterThanOrEqual -> LessThan
+    if (conValue == Min) return RangeType::Limits::Empty();
+    return RangeType::Limits(Min, conValue - 1);
+  } else {
+    UNREACHABLE();
+  }
+  return RangeType::Limits::Empty();
+}
+
+bool IsInt32Compare(Node* node) {
+  return node->opcode() == IrOpcode::kInt32LessThan ||
+         node->opcode() == IrOpcode::kInt32LessThanOrEqual;
+}
+
+bool IsUint32Compare(Node* node) {
+  return node->opcode() == IrOpcode::kUint32LessThan ||
+         node->opcode() == IrOpcode::kUint32LessThanOrEqual;
+}
+
+template <class IntCmpMatcher, typename T>
+Node* GetConstantRangeIfComparable(Node* compare_node, bool should_inverted,
+                                   T Min, T Max, RangeType::Limits* range) {
+  DCHECK(IsInt32Compare(compare_node) || IsUint32Compare(compare_node));
+  // If the integer comparison has a constant input, then find a possible
+  // constant range of the non-constant input and return the non-constant
+  // input.
+  IntCmpMatcher compare_matcher(compare_node);
+  if (compare_matcher.left().HasValue() &&
+      !compare_matcher.right().HasValue()) {
+    // If lhs is constant, then we should swap.
+    if (should_inverted) {
+      *range = makeSwappedInvertedInt32CompareRange<T>(
+          compare_node, compare_matcher.left().Value(), Min, Max);
+    } else {
+      *range = makeSwappedInt32CompareRange<T>(
+          compare_node, compare_matcher.left().Value(), Min, Max);
+    }
+    return compare_matcher.right().node();
+  } else if (compare_matcher.right().HasValue() &&
+             !compare_matcher.left().HasValue()) {
+    if (should_inverted) {
+      *range = makeInvertedInt32CompareRange<T>(
+          compare_node, compare_matcher.right().Value(), Min, Max);
+    } else {
+      *range = makeInt32CompareRange<T>(
+          compare_node, compare_matcher.right().Value(), Min, Max);
+    }
+    return compare_matcher.left().node();
+  } else {
+    return nullptr;
+  }
+}
+
+template <class IntCmpMatcher, typename T>
+bool IsInt32CmpDominated(Node* previous_condition, Node* current_condition,
+                         bool is_in_ture, bool* is_always_true, T Min, T Max) {
+  DCHECK(!previous_condition->IsDead() && !current_condition->IsDead());
+  RangeType::Limits current_range = RangeType::Limits::Empty();
+  RangeType::Limits previous_range = RangeType::Limits::Empty();
+
+  Node* pCndNoneConstInput = GetConstantRangeIfComparable<IntCmpMatcher, T>(
+      previous_condition, !is_in_ture, Min, Max, &previous_range);
+
+  if (!pCndNoneConstInput ||
+      pCndNoneConstInput !=
+          GetConstantRangeIfComparable<IntCmpMatcher, T>(
+              current_condition, false, Min, Max, &current_range))
+    return false;
+
+  RangeType::Limits intersect_range =
+      RangeType::Limits::Intersect(previous_range, current_range);
+  if (intersect_range.IsEmpty()) {
+    *is_always_true = false;
+    return true;
+  }
+
+  if ((intersect_range.min == previous_range.min &&
+       intersect_range.max == previous_range.max)) {
+    *is_always_true = true;
+    return true;
+  }
+  return false;
+}
+
+bool BranchElimination::ControlPathConditions::IsConditionDominated(
+    BranchCondition* pre_branch_info, Node* current_condition,
+    bool* is_always_true) const {
+  // Check if the execution of control flow is known based on the constant range
+  // information of the dominating branch condition.  For example, in the graph
+  // below, the second branch will always be true.
+  //
+  //          LessThan (i, 5)
+  //                   \
+  //                   branch
+  //                   /    \
+  //                 true  false
+  //                  |
+  // LessThan (i, 10) |
+  //              \   |
+  //            second_branch
+  //               /   \
+  //             true  false
+  //
+  Node* previous_condition = pre_branch_info->condition;
+  if (previous_condition == current_condition) {
+    *is_always_true = pre_branch_info->is_true;
+    return true;
+  }
+  if (previous_condition->IsDead()) return false;
+
+  // For now, we only handle int32/uint32 comparison with constant inputs.
+  if (IsInt32Compare(previous_condition) && IsInt32Compare(current_condition)) {
+    return IsInt32CmpDominated<Int32BinopMatcher, int>(
+        previous_condition, current_condition, pre_branch_info->is_true,
+        is_always_true, kMinInt, kMaxInt);
+  } else if (IsUint32Compare(previous_condition) &&
+             IsUint32Compare(current_condition)) {
+    return IsInt32CmpDominated<Uint32BinopMatcher, uint32_t>(
+        previous_condition, current_condition, pre_branch_info->is_true,
+        is_always_true, kMinUInt32, kMaxUInt32);
+  }
+  return false;
+}
+
 bool BranchElimination::ControlPathConditions::LookupCondition(
     Node* condition, Node** branch, bool* is_true) const {
   for (BranchCondition element : *this) {
-    if (element.condition == condition) {
-      *is_true = element.is_true;
+    if (IsConditionDominated(&element, condition, is_true)) {
       *branch = element.branch;
       return true;
     }
