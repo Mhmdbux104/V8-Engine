@@ -2127,21 +2127,23 @@ TF_BUILTIN(ArrayConstructorImpl, ArrayBuiltinsAssembler) {
 }
 
 void ArrayBuiltinsAssembler::GenerateConstructor(
-    Node* context, Node* array_function, Node* array_map, Node* array_size,
-    Node* allocation_site, ElementsKind elements_kind,
+    Node* context, Node* array_function, Node* array_map,
+    Node* maybe_array_size, Node* allocation_site, ElementsKind elements_kind,
     AllocationSiteMode mode) {
   Label ok(this);
   Label smi_size(this);
   Label small_smi_size(this);
   Label call_runtime(this, Label::kDeferred);
 
-  Branch(TaggedIsSmi(array_size), &smi_size, &call_runtime);
+  Branch(TaggedIsSmi(maybe_array_size), &smi_size, &call_runtime);
 
   BIND(&smi_size);
+  TNode<Smi> array_size =
+      NormalizeSmiIndex(UncheckedCast<Smi>(maybe_array_size));
 
   if (IsFastPackedElementsKind(elements_kind)) {
     Label abort(this, Label::kDeferred);
-    Branch(SmiEqual(CAST(array_size), SmiConstant(0)), &small_smi_size, &abort);
+    Branch(SmiEqual(array_size, SmiConstant(0)), &small_smi_size, &abort);
 
     BIND(&abort);
     TNode<Smi> reason =
@@ -2154,14 +2156,14 @@ void ArrayBuiltinsAssembler::GenerateConstructor(
         (kMaxRegularHeapObjectSize - FixedArray::kHeaderSize - JSArray::kSize -
          AllocationMemento::kSize) /
         element_size;
-    Branch(SmiAboveOrEqual(CAST(array_size), SmiConstant(max_fast_elements)),
+    Branch(SmiAboveOrEqual(array_size, SmiConstant(max_fast_elements)),
            &call_runtime, &small_smi_size);
   }
 
   BIND(&small_smi_size);
   {
     TNode<JSArray> array = AllocateJSArray(
-        elements_kind, CAST(array_map), array_size, CAST(array_size),
+        elements_kind, CAST(array_map), array_size, array_size,
         mode == DONT_TRACK_ALLOCATION_SITE ? nullptr : allocation_site,
         CodeStubAssembler::SMI_PARAMETERS);
     Return(array);
@@ -2169,8 +2171,8 @@ void ArrayBuiltinsAssembler::GenerateConstructor(
 
   BIND(&call_runtime);
   {
-    TailCallRuntime(Runtime::kNewArray, context, array_function, array_size,
-                    array_function, allocation_site);
+    TailCallRuntime(Runtime::kNewArray, context, array_function,
+                    maybe_array_size, array_function, allocation_site);
   }
 }
 

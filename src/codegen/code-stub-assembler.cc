@@ -107,6 +107,7 @@ void CodeStubAssembler::Check(const BranchGenerator& branch,
   branch(&ok, &not_ok);
 
   BIND(&not_ok);
+  DebugBreak();
   FailAssert(message, file, line, extra_nodes);
 
   BIND(&ok);
@@ -584,15 +585,37 @@ TNode<BoolT> CodeStubAssembler::IsValidSmi(TNode<Smi> smi) {
   return Int32TrueConstant();
 }
 
+TNode<BoolT> CodeStubAssembler::IsValidSmiIndex(TNode<Smi> smi) {
+  if (COMPRESS_POINTERS_BOOL) {
+    return WordEqual(BitcastTaggedSignedToWord(smi),
+                     BitcastTaggedSignedToWord(NormalizeSmiIndex(smi)));
+  }
+  return Int32TrueConstant();
+}
+
+TNode<Smi> CodeStubAssembler::NormalizeSmiIndex(TNode<Smi> smi_index) {
+  if (COMPRESS_POINTERS_BOOL) {
+    TNode<Int32T> raw =
+        TruncateWordToInt32(BitcastTaggedSignedToWord(smi_index));
+    smi_index = BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(raw));
+  }
+  return smi_index;
+}
+
 Node* CodeStubAssembler::SmiShiftBitsConstant() {
   return IntPtrConstant(kSmiShiftSize + kSmiTagSize);
 }
 
 TNode<Smi> CodeStubAssembler::SmiFromInt32(SloppyTNode<Int32T> value) {
-  TNode<IntPtrT> value_intptr = ChangeInt32ToIntPtr(value);
-  TNode<Smi> smi =
-      BitcastWordToTaggedSigned(WordShl(value_intptr, SmiShiftBitsConstant()));
-  return smi;
+  if (COMPRESS_POINTERS_BOOL) {
+    static_assert(!COMPRESS_POINTERS_BOOL || (kSmiShiftSize + kSmiTagSize == 1),
+                  "Use shifting instead of add");
+    return BitcastWordToTaggedSigned(
+        ChangeUint32ToWord(Int32Add(value, value)));
+
+  } else {
+    return SmiTag(ChangeInt32ToIntPtr(value));
+  }
 }
 
 TNode<BoolT> CodeStubAssembler::IsValidPositiveSmi(TNode<IntPtrT> value) {
@@ -612,9 +635,13 @@ TNode<Smi> CodeStubAssembler::SmiTag(SloppyTNode<IntPtrT> value) {
   if (ToInt32Constant(value, &constant_value) && Smi::IsValid(constant_value)) {
     return SmiConstant(constant_value);
   }
-  TNode<Smi> smi =
-      BitcastWordToTaggedSigned(WordShl(value, SmiShiftBitsConstant()));
-  return smi;
+  if (COMPRESS_POINTERS_BOOL) {
+    return SmiFromInt32(TruncateIntPtrToInt32(value));
+  } else {
+    TNode<Smi> smi =
+        BitcastWordToTaggedSigned(WordShl(value, SmiShiftBitsConstant()));
+    return smi;
+  }
 }
 
 TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
@@ -622,13 +649,25 @@ TNode<IntPtrT> CodeStubAssembler::SmiUntag(SloppyTNode<Smi> value) {
   if (ToIntPtrConstant(value, &constant_value)) {
     return IntPtrConstant(constant_value >> (kSmiShiftSize + kSmiTagSize));
   }
-  return Signed(
-      WordSar(BitcastTaggedSignedToWord(value), SmiShiftBitsConstant()));
+  if (COMPRESS_POINTERS_BOOL) {
+    return ChangeInt32ToIntPtr(SmiToInt32(value));
+    //    return ChangeUint32ToWord(SmiToInt32(value));
+  } else {
+    return Signed(
+        WordSar(BitcastTaggedSignedToWord(value), SmiShiftBitsConstant()));
+  }
 }
 
 TNode<Int32T> CodeStubAssembler::SmiToInt32(SloppyTNode<Smi> value) {
-  TNode<IntPtrT> result = SmiUntag(value);
-  return TruncateIntPtrToInt32(result);
+  if (COMPRESS_POINTERS_BOOL) {
+    return Signed(
+        Word32Sar(TruncateIntPtrToInt32(BitcastTaggedSignedToWord(value)),
+                  SmiShiftBitsConstant()));
+
+  } else {
+    TNode<IntPtrT> result = SmiUntag(value);
+    return TruncateIntPtrToInt32(result);
+  }
 }
 
 TNode<Float64T> CodeStubAssembler::SmiToFloat64(SloppyTNode<Smi> value) {
@@ -2006,18 +2045,16 @@ TNode<BoolT> CodeStubAssembler::IsStrongReferenceTo(TNode<MaybeObject> object,
 }
 
 TNode<BoolT> CodeStubAssembler::IsNotWeakReferenceTo(TNode<MaybeObject> object,
-                                                     TNode<Object> value) {
+                                                     TNode<HeapObject> value) {
 #if defined(V8_HOST_ARCH_32_BIT) || defined(V8_COMPRESS_POINTERS)
   return Word32NotEqual(
-      Word32And(TruncateWordToInt32(BitcastMaybeObjectToWord(object)),
-                Uint32Constant(
-                    static_cast<uint32_t>(~kWeakHeapObjectMask & kMaxUInt32))),
-      TruncateWordToInt32(BitcastTaggedToWord(value)));
+      TruncateWordToInt32(BitcastMaybeObjectToWord(object)),
+      Word32Or(Int32Constant(kWeakHeapObjectMask),
+               TruncateWordToInt32(BitcastTaggedToWord(value))));
 #else
-  return WordNotEqual(WordAnd(BitcastMaybeObjectToWord(object),
-                              IntPtrConstant(~kWeakHeapObjectMask)),
-                      BitcastTaggedToWord(value));
-
+  return WordNotEqual(
+      BitcastMaybeObjectToWord(object),
+      WordOr(IntPtrConstant(kWeakHeapObjectMask), BitcastTaggedToWord(value)));
 #endif
 }
 
@@ -2154,6 +2191,19 @@ TNode<IntPtrT> CodeStubAssembler::LoadPropertyArrayLength(
   return Signed(DecodeWord<PropertyArray::LengthField>(value));
 }
 
+TNode<RawPtrT> CodeStubAssembler::ExtenalPointerForOffHeapArray(
+    TNode<RawPtrT> external_pointer) {
+  if (COMPRESS_POINTERS_BOOL) {
+    TNode<TaggedT> compressed_smi_zero =
+        ReinterpretCast<TaggedT>(Int32Constant(0));
+    TNode<WordT> smi_decompression_offset = Signed(
+        BitcastTaggedToWord(ChangeCompressedToTagged(compressed_smi_zero)));
+    external_pointer = UncheckedCast<RawPtrT>(
+        IntPtrSub(external_pointer, smi_decompression_offset));
+  }
+  return external_pointer;
+}
+
 TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayBackingStore(
     TNode<JSTypedArray> typed_array) {
   // Backing store = external_pointer + base_pointer.
@@ -2162,6 +2212,13 @@ TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayBackingStore(
                       MachineType::Pointer());
   TNode<Object> base_pointer =
       LoadObjectField(typed_array, JSTypedArray::kBasePointerOffset);
+  // if (COMPRESS_POINTERS_BOOL) {
+  //   // Normalize Smi value if necessary.
+  //   base_pointer = Select<Object>(
+  //       TaggedIsSmi(base_pointer),
+  //       [=] { return NormalizeSmiIndex(UncheckedCast<Smi>(base_pointer)); },
+  //       [=] { return base_pointer; });
+  // }
   return UncheckedCast<RawPtrT>(
       IntPtrAdd(external_pointer, BitcastTaggedToWord(base_pointer)));
 }
@@ -7629,11 +7686,11 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
 
   // Make the hash mask from the length of the number string cache. It
   // contains two elements (number and string) for each cache entry.
-  // TODO(ishell): cleanup mask handling.
-  TNode<IntPtrT> mask =
-      BitcastTaggedSignedToWord(LoadFixedArrayBaseLength(number_string_cache));
-  TNode<IntPtrT> one = IntPtrConstant(1);
-  mask = IntPtrSub(mask, one);
+  TNode<IntPtrT> number_string_cache_length =
+      LoadAndUntagFixedArrayBaseLength(number_string_cache);
+  TNode<Int32T> one = Int32Constant(1);
+  TNode<Word32T> mask = Int32Sub(
+      Word32Shr(TruncateWordToInt32(number_string_cache_length), one), one);
 
   GotoIfNot(TaggedIsSmi(input), &if_heap_number);
   smi_input = CAST(input);
@@ -7652,9 +7709,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
     TNode<Int32T> high = LoadObjectField<Int32T>(
         heap_number_input, HeapNumber::kValueOffset + kIntSize);
     TNode<Word32T> hash = Word32Xor(low, high);
-    TNode<IntPtrT> word_hash = WordShl(ChangeInt32ToIntPtr(hash), one);
-    TNode<WordT> index =
-        WordAnd(word_hash, WordSar(mask, SmiShiftBitsConstant()));
+    TNode<Word32T> word_hash = Word32Shl(hash, one);
+    TNode<WordT> index = ChangeUint32ToWord(Word32And(word_hash, mask));
 
     // Cache entry's key must be a heap number
     TNode<Object> number_key =
@@ -7681,15 +7737,16 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
   {
     Comment("NumberToString - Smi");
     // Load the smi key, make sure it matches the smi we're looking for.
-    TNode<Object> smi_index = BitcastWordToTagged(WordAnd(
-        WordShl(BitcastTaggedSignedToWord(smi_input.value()), one), mask));
+    TNode<Word32T> hash = Word32And(SmiToInt32(smi_input.value()), mask);
+    TNode<IntPtrT> entry_index =
+        Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
     TNode<Object> smi_key = UnsafeLoadFixedArrayElement(
-        number_string_cache, smi_index, 0, SMI_PARAMETERS);
+        number_string_cache, entry_index, 0, INTPTR_PARAMETERS);
     GotoIf(TaggedNotEqual(smi_key, smi_input.value()), &runtime);
 
     // Smi match, return value from cache entry.
-    result = CAST(UnsafeLoadFixedArrayElement(number_string_cache, smi_index,
-                                              kTaggedSize, SMI_PARAMETERS));
+    result = CAST(UnsafeLoadFixedArrayElement(number_string_cache, entry_index,
+                                              kTaggedSize, INTPTR_PARAMETERS));
     Goto(&done);
   }
 
@@ -10153,7 +10210,14 @@ TNode<IntPtrT> CodeStubAssembler::ElementOffsetFromIndex(Node* index_node,
     element_size_shift -= kSmiShiftBits;
     Smi smi_index;
     constant_index = ToSmiConstant(index_node, &smi_index);
-    if (constant_index) index = smi_index.value();
+    if (constant_index) {
+      index = smi_index.value();
+    } else {
+      if (COMPRESS_POINTERS_BOOL) {
+        // CSA_ASSERT(this, IsValidSmiIndex(UncheckedCast<Smi>(index_node)));
+        index_node = NormalizeSmiIndex(UncheckedCast<Smi>(index_node));
+      }
+    }
     index_node = BitcastTaggedSignedToWord(index_node);
   } else {
     DCHECK(mode == INTPTR_PARAMETERS);
@@ -13457,6 +13521,10 @@ void CodeStubArguments::SetReceiver(TNode<Object> object) const {
 TNode<WordT> CodeStubArguments::AtIndexPtr(
     Node* index, CodeStubAssembler::ParameterMode mode) const {
   using Node = compiler::Node;
+  if (COMPRESS_POINTERS_BOOL && mode == CodeStubAssembler::SMI_PARAMETERS) {
+    CSA_ASSERT(assembler_, assembler_->IsValidSmiIndex(
+                               assembler_->UncheckedCast<Smi>(index)));
+  }
   Node* negated_index = assembler_->IntPtrOrSmiSub(
       assembler_->IntPtrOrSmiConstant(0, mode), index, mode);
   TNode<IntPtrT> offset = assembler_->ElementOffsetFromIndex(
@@ -13674,21 +13742,16 @@ Node* CodeStubAssembler::
 }
 
 TNode<Code> CodeStubAssembler::LoadBuiltin(TNode<Smi> builtin_id) {
-  CSA_ASSERT(this, SmiGreaterThanOrEqual(builtin_id, SmiConstant(0)));
-  CSA_ASSERT(this,
-             SmiLessThan(builtin_id, SmiConstant(Builtins::builtin_count)));
+  CSA_ASSERT(this, SmiBelow(builtin_id, SmiConstant(Builtins::builtin_count)));
 
-  int const kSmiShiftBits = kSmiShiftSize + kSmiTagSize;
-  int index_shift = kSystemPointerSizeLog2 - kSmiShiftBits;
-  TNode<WordT> table_index =
-      index_shift >= 0
-          ? WordShl(BitcastTaggedSignedToWord(builtin_id), index_shift)
-          : WordSar(BitcastTaggedSignedToWord(builtin_id), -index_shift);
+  ParameterMode mode = OptimalParameterMode();
+  TNode<WordT> offset = ElementOffsetFromIndex(
+      TaggedToParameter(builtin_id, mode), SYSTEM_POINTER_ELEMENTS, mode);
 
   return CAST(
       Load(MachineType::TaggedPointer(),
            ExternalConstant(ExternalReference::builtins_address(isolate())),
-           table_index));
+           offset));
 }
 
 TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(

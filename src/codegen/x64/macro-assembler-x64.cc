@@ -288,21 +288,21 @@ void TurboAssembler::StoreTaggedField(Operand dst_field_operand,
 void TurboAssembler::DecompressTaggedSigned(Register destination,
                                             Operand field_operand) {
   RecordComment("[ DecompressTaggedSigned");
-  movsxlq(destination, field_operand);
+  movl(destination, field_operand);
   RecordComment("]");
 }
 
 void TurboAssembler::DecompressTaggedSigned(Register destination,
                                             Register source) {
   RecordComment("[ DecompressTaggedSigned");
-  movsxlq(destination, source);
+  movl(destination, source);
   RecordComment("]");
 }
 
 void TurboAssembler::DecompressTaggedPointer(Register destination,
                                              Operand field_operand) {
   RecordComment("[ DecompressTaggedPointer");
-  movsxlq(destination, field_operand);
+  movl(destination, field_operand);
   addq(destination, kRootRegister);
   RecordComment("]");
 }
@@ -310,7 +310,7 @@ void TurboAssembler::DecompressTaggedPointer(Register destination,
 void TurboAssembler::DecompressTaggedPointer(Register destination,
                                              Register source) {
   RecordComment("[ DecompressTaggedPointer");
-  movsxlq(destination, source);
+  movl(destination, source);
   addq(destination, kRootRegister);
   RecordComment("]");
 }
@@ -329,10 +329,10 @@ void TurboAssembler::DecompressRegisterAnyTagged(Register destination,
     // a smi or add the isolate root if it is a heap object.
     addq(destination, masked_root);
   } else {
-    Label done;
-    JumpIfSmi(destination, &done);
+    // Label done;
+    // JumpIfSmi(destination, &done);
     addq(destination, kRootRegister);
-    bind(&done);
+    // bind(&done);
   }
 }
 
@@ -341,7 +341,7 @@ void TurboAssembler::DecompressAnyTagged(Register destination,
                                          Register scratch) {
   DCHECK(!AreAliased(destination, scratch));
   RecordComment("[ DecompressAnyTagged");
-  movsxlq(destination, field_operand);
+  movl(destination, field_operand);
   DecompressRegisterAnyTagged(destination, scratch);
   RecordComment("]");
 }
@@ -350,7 +350,7 @@ void TurboAssembler::DecompressAnyTagged(Register destination, Register source,
                                          Register scratch) {
   DCHECK(!AreAliased(destination, scratch));
   RecordComment("[ DecompressAnyTagged");
-  movsxlq(destination, source);
+  movl(destination, source);
   DecompressRegisterAnyTagged(destination, scratch);
   RecordComment("]");
 }
@@ -1109,7 +1109,11 @@ Register TurboAssembler::GetSmiConstant(Smi source) {
     xorl(kScratchRegister, kScratchRegister);
     return kScratchRegister;
   }
-  Move(kScratchRegister, source);
+  if (SmiValuesAre32Bits()) {
+    Move(kScratchRegister, source);
+  } else {
+    movl(kScratchRegister, Immediate(source));
+  }
   return kScratchRegister;
 }
 
@@ -1134,21 +1138,37 @@ void TurboAssembler::Move(Register dst, ExternalReference ext) {
 }
 
 void MacroAssembler::SmiTag(Register dst, Register src) {
+#ifdef V8_COMPRESS_POINTERS
+  STATIC_ASSERT(kSmiTag == 0);
+  if (dst != src) {
+    movl(dst, src);
+  }
+  DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
+  shll(dst, Immediate(kSmiShift));
+#else
   STATIC_ASSERT(kSmiTag == 0);
   if (dst != src) {
     movq(dst, src);
   }
   DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
   shlq(dst, Immediate(kSmiShift));
+#endif
 }
 
 void TurboAssembler::SmiUntag(Register dst, Register src) {
+#ifdef V8_COMPRESS_POINTERS
+  STATIC_ASSERT(kSmiTag == 0);
+  DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
+  movsxlq(dst, src);
+  sarq(dst, Immediate(kSmiShift));
+#else
   STATIC_ASSERT(kSmiTag == 0);
   if (dst != src) {
     movq(dst, src);
   }
   DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
   sarq(dst, Immediate(kSmiShift));
+#endif
 }
 
 void TurboAssembler::SmiUntag(Register dst, Operand src) {
@@ -1160,10 +1180,11 @@ void TurboAssembler::SmiUntag(Register dst, Operand src) {
     DCHECK(SmiValuesAre31Bits());
 #ifdef V8_COMPRESS_POINTERS
     movsxlq(dst, src);
+    sarq(dst, Immediate(kSmiShift));
 #else
     movq(dst, src);
-#endif
     sarq(dst, Immediate(kSmiShift));
+#endif
   }
 }
 
@@ -1283,12 +1304,9 @@ SmiIndex MacroAssembler::SmiToIndex(Register dst, Register src, int shift) {
     return SmiIndex(dst, times_1);
   } else {
     DCHECK(SmiValuesAre31Bits());
-    if (dst != src) {
-      mov_tagged(dst, src);
-    }
     // We have to sign extend the index register to 64-bit as the SMI might
     // be negative.
-    movsxlq(dst, dst);
+    movsxlq(dst, src);
     if (shift < kSmiShift) {
       sarq(dst, Immediate(kSmiShift - shift));
     } else if (shift != kSmiShift) {

@@ -293,11 +293,11 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
     JSTypedArray typed_array = JSTypedArray::cast(obj);
     // Only fixup for the off-heap case.
     if (!typed_array.is_on_heap()) {
-      Smi store_index(
+      Address store_index(
           reinterpret_cast<Address>(typed_array.external_pointer()));
-      byte* backing_store = off_heap_backing_stores_[store_index.value()] +
-                            typed_array.byte_offset();
-      typed_array.set_external_pointer(backing_store);
+      byte* backing_store =
+          off_heap_backing_stores_[store_index] + typed_array.byte_offset();
+      typed_array.set_external_pointer_off_heap(isolate_, backing_store);
     }
   } else if (obj.IsJSArrayBuffer()) {
     JSArrayBuffer buffer = JSArrayBuffer::cast(obj);

@@ -188,10 +188,13 @@ class JSTypedArray : public JSArrayBufferView {
   DECL_PRIMITIVE_ACCESSORS(length, size_t)
 
   // [external_pointer]: TODO(v8:4153)
-  DECL_PRIMITIVE_ACCESSORS(external_pointer, void*)
+  inline void* external_pointer() const;
+  inline void set_external_pointer_off_heap(Isolate* isolate, void* value);
+  inline void set_external_pointer_on_heap(Address offset);
 
   // [base_pointer]: TODO(v8:4153)
   DECL_ACCESSORS(base_pointer, Object)
+  DECL_PRIMITIVE_ACCESSORS(base_pointer_raw, StrongTaggedValue)
 
   // ES6 9.4.5.3
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnProperty(
@@ -250,6 +253,8 @@ class JSTypedArray : public JSArrayBufferView {
 #endif
 
  private:
+  DECL_PRIMITIVE_ACCESSORS(external_pointer_raw, Address)
+
   static Handle<JSArrayBuffer> MaterializeArrayBuffer(
       Handle<JSTypedArray> typed_array);
 

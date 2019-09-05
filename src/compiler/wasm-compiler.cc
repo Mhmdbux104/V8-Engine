@@ -3070,14 +3070,25 @@ Node* WasmGraphBuilder::BuildChangeInt32ToIntPtr(Node* value) {
 }
 
 Node* WasmGraphBuilder::BuildChangeInt32ToSmi(Node* value) {
-  value = BuildChangeInt32ToIntPtr(value);
-  return graph()->NewNode(mcgraph()->machine()->WordShl(), value,
-                          BuildSmiShiftBitsConstant());
+  if (COMPRESS_POINTERS_BOOL) {
+    return graph()->NewNode(mcgraph()->machine()->Word32Shl(), value,
+                            BuildSmiShiftBitsConstant());
+  } else {
+    value = BuildChangeInt32ToIntPtr(value);
+    return graph()->NewNode(mcgraph()->machine()->WordShl(), value,
+                            BuildSmiShiftBitsConstant());
+  }
 }
 
 Node* WasmGraphBuilder::BuildChangeUint31ToSmi(Node* value) {
-  return graph()->NewNode(mcgraph()->machine()->WordShl(),
-                          Uint32ToUintptr(value), BuildSmiShiftBitsConstant());
+  if (COMPRESS_POINTERS_BOOL) {
+    return graph()->NewNode(mcgraph()->machine()->Word32Shl(), value,
+                            BuildSmiShiftBitsConstant());
+  } else {
+    return graph()->NewNode(mcgraph()->machine()->WordShl(),
+                            Uint32ToUintptr(value),
+                            BuildSmiShiftBitsConstant());
+  }
 }
 
 Node* WasmGraphBuilder::BuildSmiShiftBitsConstant() {
@@ -3085,11 +3096,18 @@ Node* WasmGraphBuilder::BuildSmiShiftBitsConstant() {
 }
 
 Node* WasmGraphBuilder::BuildChangeSmiToInt32(Node* value) {
-  value = graph()->NewNode(mcgraph()->machine()->WordSar(), value,
-                           BuildSmiShiftBitsConstant());
-  if (mcgraph()->machine()->Is64()) {
+  if (COMPRESS_POINTERS_BOOL) {
     value =
         graph()->NewNode(mcgraph()->machine()->TruncateInt64ToInt32(), value);
+    value = graph()->NewNode(mcgraph()->machine()->Word32Sar(), value,
+                             BuildSmiShiftBitsConstant());
+  } else {
+    value = graph()->NewNode(mcgraph()->machine()->WordSar(), value,
+                             BuildSmiShiftBitsConstant());
+    if (mcgraph()->machine()->Is64()) {
+      value =
+          graph()->NewNode(mcgraph()->machine()->TruncateInt64ToInt32(), value);
+    }
   }
   return value;
 }

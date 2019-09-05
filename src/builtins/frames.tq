@@ -22,11 +22,9 @@ FromConstexpr<FrameType, constexpr FrameType>(t: constexpr FrameType):
 }
 Cast<FrameType>(o: Object): FrameType
     labels CastError {
-  if (TaggedIsNotSmi(o)) goto CastError;
-  assert(
-      (Convert<uintptr>(BitcastTaggedToWord(o)) >>> kSmiTagSize) <
-      kFrameTypeCount);
-  return %RawDownCast<FrameType>(o);
+  const smi: Smi = Cast<Smi>(o) otherwise CastError;
+  assert(Convert<uintptr>(SmiUntag(smi)) < kFrameTypeCount);
+  return %RawDownCast<FrameType>(smi);
 }
 
 type FrameBase extends RawPtr constexpr 'void*';

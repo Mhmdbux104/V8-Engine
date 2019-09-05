@@ -1163,19 +1163,22 @@ void AccessorAssembler::CheckFieldType(TNode<DescriptorArray> descriptors,
     DCHECK_NE(static_cast<uint32_t>(kNoneType), kClearedWeakHeapObjectLower32);
     DCHECK_NE(static_cast<uint32_t>(kAnyType), kClearedWeakHeapObjectLower32);
     // FieldType::None can't hold any value.
-    GotoIf(WordEqual(BitcastMaybeObjectToWord(field_type),
-                     IntPtrConstant(kNoneType)),
-           bailout);
+    GotoIf(
+        TaggedEqual(field_type, BitcastWordToTagged(IntPtrConstant(kNoneType))),
+        bailout);
     // FieldType::Any can hold any value.
-    GotoIf(WordEqual(BitcastMaybeObjectToWord(field_type),
-                     IntPtrConstant(kAnyType)),
-           &all_fine);
+    GotoIf(
+        TaggedEqual(field_type, BitcastWordToTagged(IntPtrConstant(kAnyType))),
+        &all_fine);
     // Cleared weak references count as FieldType::None, which can't hold any
     // value.
+    CSA_ASSERT(this, IsWeakOrCleared(field_type));
     TNode<Map> field_type_map =
         CAST(GetHeapObjectAssumeWeak(field_type, bailout));
     // FieldType::Class(...) performs a map check.
     Branch(TaggedEqual(LoadMap(value), field_type_map), &all_fine, bailout);
+    // Branch(IsNotWeakReferenceTo(field_type, LoadMap(value)), bailout,
+    //        &all_fine);
   }
 
   BIND(&all_fine);
@@ -1422,6 +1425,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       {
         TNode<MaybeObject> maybe_transition_map =
             LoadHandlerDataField(handler, 1);
+        CSA_ASSERT(this, IsWeakOrCleared(maybe_transition_map));
         TNode<Map> transition_map =
             CAST(GetHeapObjectAssumeWeak(maybe_transition_map, miss));
 
@@ -1731,6 +1735,7 @@ Node* AccessorAssembler::PrepareValueForStore(Node* handler_word, Node* holder,
     GotoIf(TaggedIsSmi(maybe_field_type), &done);
     // Check that value type matches the field type.
     {
+      CSA_ASSERT(this, IsWeakOrCleared(maybe_field_type));
       TNode<HeapObject> field_type =
           GetHeapObjectAssumeWeak(maybe_field_type, bailout);
       Branch(TaggedEqual(LoadMap(CAST(value)), field_type), &done, bailout);
@@ -3346,6 +3351,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
       {
         TNode<MaybeObject> maybe_transition_map =
             LoadHandlerDataField(CAST(handler), 1);
+        CSA_ASSERT(this, IsWeakOrCleared(maybe_transition_map));
         TNode<Map> transition_map =
             CAST(GetHeapObjectAssumeWeak(maybe_transition_map, &miss));
         GotoIf(IsDeprecatedMap(transition_map), &miss);

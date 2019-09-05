@@ -177,7 +177,7 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
          typed_array->byte_length());
 
   typed_array->set_elements(ReadOnlyRoots(isolate).empty_byte_array());
-  typed_array->set_external_pointer(backing_store);
+  typed_array->set_external_pointer_off_heap(isolate, backing_store);
   typed_array->set_base_pointer(Smi::kZero);
   DCHECK(!typed_array->is_on_heap());
 

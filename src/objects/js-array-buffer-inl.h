@@ -10,6 +10,7 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/tagged-value-inl.h"
 #include "src/wasm/wasm-engine.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -136,15 +137,41 @@ void JSTypedArray::set_length(size_t value) {
   WriteField<size_t>(kLengthOffset, value);
 }
 
-void* JSTypedArray::external_pointer() const {
-  return reinterpret_cast<void*>(ReadField<Address>(kExternalPointerOffset));
+Address JSTypedArray::external_pointer_raw() const {
+  return ReadField<Address>(kExternalPointerOffset);
 }
 
-void JSTypedArray::set_external_pointer(void* value) {
-  WriteField<Address>(kExternalPointerOffset, reinterpret_cast<Address>(value));
+void JSTypedArray::set_external_pointer_raw(Address value) {
+  WriteField<Address>(kExternalPointerOffset, value);
+}
+
+void* JSTypedArray::external_pointer() const {
+  return reinterpret_cast<void*>(external_pointer_raw());
+}
+
+void JSTypedArray::set_external_pointer_off_heap(Isolate* isolate,
+                                                 void* value) {
+  Address address = reinterpret_cast<Address>(value);
+  if (COMPRESS_POINTERS_BOOL) {
+    // Off-heap typed arrays contain Smi value in |base_pointer| field
+    // which after decompression may become non-zero value.
+    // Ensure that the |external_pointer| field contains value that takes
+    // this decompression side effect into account.
+    Address smi_decompression_offset = DecompressTaggedAny(isolate, 0);
+    address -= smi_decompression_offset;
+  }
+  set_external_pointer_raw(address);
+}
+
+void JSTypedArray::set_external_pointer_on_heap(Address offset) {
+  set_external_pointer_raw(offset);
 }
 
 ACCESSORS(JSTypedArray, base_pointer, Object, kBasePointerOffset)
+
+StrongTaggedValue JSTypedArray::base_pointer_raw() const {
+  return StrongTaggedValue(ReadField<Tagged_t>(kBasePointerOffset));
+}
 
 void* JSTypedArray::DataPtr() {
   return reinterpret_cast<void*>(
@@ -155,7 +182,7 @@ bool JSTypedArray::is_on_heap() const {
   DisallowHeapAllocation no_gc;
   // Checking that buffer()->backing_store() is not nullptr is not sufficient;
   // it will be nullptr when byte_length is 0 as well.
-  return base_pointer().ptr() == elements().ptr();
+  return base_pointer_raw() == elements();
 }
 
 // static

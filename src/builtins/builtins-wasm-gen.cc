@@ -224,8 +224,10 @@ TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Code> centry = LoadCEntryFromInstance(instance);
   TNode<Object> context = LoadContextFromInstance(instance);
+  //  Print("WasmMemoryGrow: num_pages_smi: ", num_pages_smi);
   TNode<Smi> ret_smi = UncheckedCast<Smi>(CallRuntimeWithCEntry(
       Runtime::kWasmMemoryGrow, centry, context, instance, num_pages_smi));
+  //  Print("WasmMemoryGrow: ret_smi: ", ret_smi);
   TNode<Int32T> ret = SmiToInt32(ret_smi);
   ReturnRaw(ret);
 
@@ -249,6 +251,7 @@ TF_BUILTIN(WasmTableGet, WasmBuiltinsAssembler) {
   TNode<Smi> table_index_smi =
       UncheckedCast<Smi>(Parameter(Descriptor::kTableIndex));
 
+  //  Print("WasmTableGet: entry_index_smi: ", entry_index_smi);
   TailCallRuntimeWithCEntry(Runtime::kWasmFunctionTableGet, centry, context,
                             instance, table_index_smi, entry_index_smi);
 
@@ -275,6 +278,7 @@ TF_BUILTIN(WasmTableSet, WasmBuiltinsAssembler) {
   TNode<Smi> table_index_smi =
       UncheckedCast<Smi>(Parameter(Descriptor::kTableIndex));
   TNode<Object> value = UncheckedCast<Object>(Parameter(Descriptor::kValue));
+  //  Print("WasmTableSet: entry_index_smi: ", entry_index_smi);
   TailCallRuntimeWithCEntry(Runtime::kWasmFunctionTableSet, centry, context,
                             instance, table_index_smi, entry_index_smi, value);
 

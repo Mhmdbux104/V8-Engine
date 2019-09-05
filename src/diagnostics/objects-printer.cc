@@ -87,6 +87,7 @@ void Object::Print() const {
 
 void Object::Print(std::ostream& os) const {  // NOLINT
   if (IsSmi()) {
+    os << reinterpret_cast<void*>(ptr()) << ": ";
     os << "Smi: " << std::hex << "0x" << Smi::ToInt(*this);
     os << std::dec << " (" << Smi::ToInt(*this) << ")\n";
   } else {

@@ -318,6 +318,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   }
 
   Node* TaggedToParameter(SloppyTNode<Smi> value, ParameterMode mode) {
+    value = NormalizeSmiIndex(value);
     if (mode != SMI_PARAMETERS) return SmiUntag(value);
     return value;
   }
@@ -346,7 +347,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<IntPtrT> BIntToIntPtr(TNode<BInt> source) {
     return SmiToIntPtr(source);
   }
-  TNode<BInt> SmiToBInt(TNode<Smi> source) { return source; }
+  TNode<BInt> SmiToBInt(TNode<Smi> source) { return NormalizeSmiIndex(source); }
   TNode<BInt> IntPtrToBInt(TNode<IntPtrT> source) {
     return SmiFromIntPtr(source);
   }
@@ -358,6 +359,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 #else
 #error Unknown architecture.
 #endif
+
+  TNode<BoolT> IsValidSmiIndex(TNode<Smi> smi);
+  TNode<Smi> NormalizeSmiIndex(TNode<Smi> smi_index);
 
   TNode<Smi> TaggedToSmi(TNode<Object> value, Label* fail) {
     GotoIf(TaggedIsNotSmi(value), fail);
@@ -470,16 +474,32 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<BoolT> TaggedEqual(TNode<UnionT<Object, MaybeObject>> a,
                            TNode<UnionT<Object, MaybeObject>> b) {
-    // In pointer-compressed architectures, the instruction selector will narrow
-    // this comparison to a 32-bit one.
-    return WordEqual(ReinterpretCast<WordT>(a), ReinterpretCast<WordT>(b));
+    // We use very sketchy looking ReinterpretCasts here to avoid adding bit
+    // casts (which mess with GVN since they introduce themselves into the
+    // effect chain). It happens to be safe here, but don't try this at home!
+    if (kTaggedSize == kInt64Size) {
+      return WordEqual(ReinterpretCast<WordT>(a), ReinterpretCast<WordT>(b));
+    } else {
+      DCHECK_EQ(kTaggedSize, kInt32Size);
+      // These casts will also truncate under pointer compression.
+      return Word32Equal(ReinterpretCast<Word32T>(a),
+                         ReinterpretCast<Word32T>(b));
+    }
   }
 
   TNode<BoolT> TaggedNotEqual(TNode<UnionT<Object, MaybeObject>> a,
                               TNode<UnionT<Object, MaybeObject>> b) {
-    // In pointer-compressed architectures, the instruction selector will narrow
-    // this comparison to a 32-bit one.
-    return WordNotEqual(ReinterpretCast<WordT>(a), ReinterpretCast<WordT>(b));
+    // We use very sketchy looking ReinterpretCasts here to avoid adding bit
+    // casts (which mess with GVN since they introduce themselves into the
+    // effect chain). It happens to be safe here, but don't try this at home!
+    if (kTaggedSize == kInt64Size) {
+      return WordNotEqual(ReinterpretCast<WordT>(a), ReinterpretCast<WordT>(b));
+    } else {
+      DCHECK_EQ(kTaggedSize, kInt32Size);
+      // These casts will also truncate under pointer compression.
+      return Word32NotEqual(ReinterpretCast<Word32T>(a),
+                            ReinterpretCast<Word32T>(b));
+    }
   }
 
   TNode<Object> NoContextConstant();
@@ -1185,7 +1205,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsWeakReferenceTo(TNode<MaybeObject> object,
                                  TNode<Object> value);
   TNode<BoolT> IsNotWeakReferenceTo(TNode<MaybeObject> object,
-                                    TNode<Object> value);
+                                    TNode<HeapObject> value);
   TNode<BoolT> IsStrongReferenceTo(TNode<MaybeObject> object,
                                    TNode<Object> value);
 
@@ -3440,6 +3460,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // JSTypedArray helpers
   TNode<UintPtrT> LoadJSTypedArrayLength(TNode<JSTypedArray> typed_array);
+  TNode<RawPtrT> ExtenalPointerForOffHeapArray(TNode<RawPtrT> external_pointer);
   TNode<RawPtrT> LoadJSTypedArrayBackingStore(TNode<JSTypedArray> typed_array);
 
   TNode<IntPtrT> ElementOffsetFromIndex(Node* index, ElementsKind kind,

@@ -342,7 +342,7 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
   serializer_->SerializeObject(map);
 }
 
-int32_t Serializer::ObjectSerializer::SerializeBackingStore(
+uint32_t Serializer::ObjectSerializer::SerializeBackingStore(
     void* backing_store, int32_t byte_length) {
   SerializerReference reference =
       serializer_->reference_map()->LookupReference(backing_store);
@@ -358,7 +358,7 @@ int32_t Serializer::ObjectSerializer::SerializeBackingStore(
     serializer_->reference_map()->Add(backing_store, reference);
   }
 
-  return static_cast<int32_t>(reference.off_heap_backing_store_index());
+  return reference.off_heap_backing_store_index();
 }
 
 void Serializer::ObjectSerializer::SerializeJSTypedArray() {
@@ -377,16 +377,15 @@ void Serializer::ObjectSerializer::SerializeJSTypedArray() {
       void* backing_store = reinterpret_cast<void*>(
           reinterpret_cast<intptr_t>(typed_array.external_pointer()) -
           byte_offset);
-      int32_t ref = SerializeBackingStore(backing_store, byte_length);
+      uint32_t ref = SerializeBackingStore(backing_store, byte_length);
 
       // The external_pointer is the backing_store + typed_array->byte_offset.
       // To properly share the buffer, we set the backing store ref here. On
       // deserialization we re-add the byte_offset to external_pointer.
-      typed_array.set_external_pointer(
-          reinterpret_cast<void*>(Smi::FromInt(ref).ptr()));
+      typed_array.set_external_pointer_on_heap(ref);
     }
   } else {
-    typed_array.set_external_pointer(nullptr);
+    typed_array.set_external_pointer_on_heap(0);
   }
   SerializeObject();
 }
@@ -400,7 +399,8 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
 
   // The embedder-allocated backing store only exists for the off-heap case.
   if (backing_store != nullptr) {
-    int32_t ref = SerializeBackingStore(backing_store, byte_length);
+    int32_t ref =
+        static_cast<int32_t>(SerializeBackingStore(backing_store, byte_length));
     buffer.set_backing_store(reinterpret_cast<void*>(Smi::FromInt(ref).ptr()));
   }
   SerializeObject();

@@ -2505,8 +2505,12 @@ JSNativeContextSpecialization::BuildElementAccess(
       // {external_pointer} might be invalid if the {buffer} was detached, so
       // we need to make sure that any access is properly guarded.
       base_pointer = jsgraph()->ZeroConstant();
-      external_pointer =
-          jsgraph()->PointerConstant(typed_array->external_pointer());
+      Address external_pointer_value =
+          reinterpret_cast<Address>(typed_array->external_pointer());
+      if (COMPRESS_POINTERS_BOOL) {
+        external_pointer_value += DecompressTaggedAny(jsgraph()->isolate(), 0);
+      }
+      external_pointer = jsgraph()->PointerConstant(external_pointer_value);
     } else {
       // Load the {receiver}s length.
       length = effect = graph()->NewNode(
@@ -2519,7 +2523,12 @@ JSNativeContextSpecialization::BuildElementAccess(
       // the base to Smi zero here allows the EffectControlLinearizer to
       // optimize away the tricky part of the access later.
       if (JSTypedArray::kMaxSizeInHeap == 0) {
-        base_pointer = jsgraph()->ZeroConstant();
+        if (COMPRESS_POINTERS_BOOL) {
+          external_pointer = jsgraph()->PointerConstant(
+              DecompressTaggedAny(jsgraph()->isolate(), 0));
+        } else {
+          base_pointer = jsgraph()->ZeroConstant();
+        }
       } else {
         base_pointer = effect =
             graph()->NewNode(simplified()->LoadField(
