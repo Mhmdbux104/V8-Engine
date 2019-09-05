@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3790b49d_307868b8",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T11:11:41Z",
+      "side": 1,
+      "message": "nit - put the return type on the next line if clang format doesn\u0027t complain.",
+      "range": {
+        "startLine": 1412,
+        "startChar": 27,
+        "endLine": 1412,
+        "endChar": 32
+      },
+      "revId": "3cac3bd0e63acb075f28bddea65b5e243622415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186254a5_063ca5a4",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T11:11:41Z",
+      "side": 1,
+      "message": "This should be RawPtrT (and all up the call chain)",
+      "range": {
+        "startLine": 1382,
+        "startChar": 55,
+        "endLine": 1382,
+        "endChar": 60
+      },
+      "revId": "3cac3bd0e63acb075f28bddea65b5e243622415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5705d8_a1783b02",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T11:11:41Z",
+      "side": 1,
+      "message": "Could you remove the return types from Dispatch and DispatchToBytecode and return void instead - they shouldn\u0027t be returning anything.",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 25
+      },
+      "revId": "3cac3bd0e63acb075f28bddea65b5e243622415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4ebcad_a1ed28a5",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T11:11:41Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 25
+      },
+      "revId": "3cac3bd0e63acb075f28bddea65b5e243622415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c68d60d_ff63e125",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T11:11:41Z",
+      "side": 1,
+      "message": "ditto on Jump, it shouldn\u0027t be returning anything",
+      "range": {
+        "startLine": 380,
+        "startChar": 2,
+        "endLine": 380,
+        "endChar": 25
+      },
+      "revId": "3cac3bd0e63acb075f28bddea65b5e243622415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec194a7e_de3e5db4",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-05T11:11:41Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 414,
+        "startChar": 1,
+        "endLine": 414,
+        "endChar": 25
+      },
+      "revId": "3cac3bd0e63acb075f28bddea65b5e243622415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
