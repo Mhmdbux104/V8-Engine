@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db18be6d_35e3b330",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-05T06:36:45Z",
+      "side": 1,
+      "message": "Slightly confusing since that commit is itself the revert :p I think the \u0027reland\u0027 in the CL title is obvious enough.",
+      "revId": "55c363b39b555491fc2ed969fb7a8f55bc1db471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810ab06a_f29aedd3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-05T06:36:45Z",
+      "side": 1,
+      "message": "Please add \u0027// In-object properties:\u0027 above to clarify.\n\nAlternatively, the preferred approach (until we have proper in-object property support in Torque) is to declare IOPs in C++, see e.g. JSRegExp\u0027s lastIndex.",
+      "revId": "55c363b39b555491fc2ed969fb7a8f55bc1db471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3427e56a_a7ceaf1c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-05T06:36:45Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "55c363b39b555491fc2ed969fb7a8f55bc1db471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
