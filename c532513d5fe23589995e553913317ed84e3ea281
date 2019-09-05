@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "316ea844_662a8a7b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4857,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-05T14:29:45Z",
+      "side": 1,
+      "message": "Can we share this code with the in-object case? It\u0027s the same as soon as we loaded the the tagged value.",
+      "range": {
+        "startLine": 4851,
+        "startChar": 6,
+        "endLine": 4857,
+        "endChar": 73
+      },
+      "revId": "c532513d5fe23589995e553913317ed84e3ea281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
