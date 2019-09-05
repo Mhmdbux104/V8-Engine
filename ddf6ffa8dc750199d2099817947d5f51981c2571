@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a751d393_d5362da2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-05T13:28:00Z",
+      "side": 1,
+      "message": "Oh actually it might be necessary if we end up lazy compiling and some of the outer scopes aren\u0027t context-allocated. Do you have a test for this case?\n\ne.g. something like, \n\nclass extends (()\u003d\u003e{function f() {this.#foo}; f()})() { #foo }\n\nWhen we compile foo, the arrow function scope might already be gone, so we better copy the bit into f. \n\nThis is basically the flip-side of what you described below for Recalc (The skipping scope is dropped rather than the skipped scope). Although I guess Recalc will automatically fix these up as well? In that case I\u0027d prefer to keep this info there and not partially duplicate it here.",
+      "parentUuid": "b9561cac_512b7f3f",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae452421_98c6a484",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 10
@@ -83,6 +101,41 @@
       "side": 1,
       "message": "The recalc is needed to ensure SFI and ScopeInfos encode the right value for the skip bit. Since the ScopeInfo chain doesn\u0027t contain every Scope, a Scope will incorrectly skip an outer class if its original outer class isn\u0027t on the context chain.\n\nIt\u0027s easier to walk through the test case (a variant is included in private-name-scopes.js):\n\n  var gf;\n  class O {\n    #foo\n    static C \u003d class C extends (gf \u003d function () {\n            return class D { m(o) { return o.#foo } }\n    }) { #foo \u003d \"C.#foo\" }\n  }\n\n  var c \u003d new O.C;\n  var D \u003d gf();\n  print((new D).m(c)); // Supposed to TypeError, not print \"C.#foo\"\n\n\nThe last line throws because m()\u0027s o.#foo is referring to the #foo in class O, not class C, and so when passed a C receiver, it\u0027s supposed to TypeError.\n\n*Without* recalc, the following happens:\n\n(1) m is preparsed while parsing gf. m\u0027s Scope has private_name_lookup_skips_outer_class_ \u003d\u003d false, because it\u0027s a regular method in class D.\n(2) During AllocateScopeInfos, the ClassScope for D is !NeedsContext(), so no ScopeInfo is allocated for it.\n(3) The SFI for m has private_name_lookup_skips_outer_class_ \u003d\u003d false as well, because m\u0027s Scope has it as false from (1).\n(4) m is reparsed. Now m\u0027s closest outer class is class C, and its private_name_lookup_skips_outer_class_ \u003d\u003d false. It incorrectly resolves #foo on C.\n\nWith recalc, gf is marked as needing a private name context chain recalc because one of its inner scopes has an unresolved private name. When allocating ScopeInfos before (2), recalc sees that since class D doesn\u0027t need a context, its inner scope needs to inherit D\u0027s ClassScope\u0027s skip bit. m has its private_name_lookup_skips_outer_class set to true. During (3), SFI encodes a true skip bit, and (4) correctly errors because o.#foo is resolved to O\u0027s #foo.",
       "parentUuid": "f1f52387_14826a16",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d6813d_bd02489d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-05T13:28:00Z",
+      "side": 1,
+      "message": "I see now how it works. Ugh :)\n\nI think this needs a comment like:\n\nThe outermost scope at a class heritage position is marked to skip the class scope during private variable resolution. It is possible, however, that either the class scope won\u0027t require a context/scope info, or the outermost scope in the heritage position won\u0027t. If we simply copy the bit from full parse into the ScopeInfo, this will break lazy compilation. In the former case we will walk through a scope that is marked to skip its outer scope, skipping a different scope than the one we intended to skip. In the latter case variables resolved through an inner scope will not skip the class scope since we lost the bit from the outermost heritage scope. We fix the former issue by letting inner non-class scopes inherit the bit from their outer scope. We fix the latter by letting the heritage scopes copy the but outside of the class scope if it won\u0027t be context allocated.\n\nFeel free to rewrite/edit.",
+      "parentUuid": "6f07814a_ebd8e7bf",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53631a26_5243fa53",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-05T13:28:00Z",
+      "side": 1,
+      "message": "I wonder if it wouldn\u0027t be clearer if we simply deal with explicitly the 2 cases I\u0027ve outlined in my comment above. This works too of course, but it on the one hand marks too many contexts, and on the other hand (I believe it) isn\u0027t as clear as to why it helps.",
       "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
