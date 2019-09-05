@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "221e828d_eddaf3d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-09-05T13:13:32Z",
+      "side": 1,
+      "message": "Here\u0027s a table I made earlier to convince myself that we need a change deeper down (i.e., in V8): \n  https://docs.google.com/document/d/1-jCsTqJlcuSN91U3wabk1rjtn1tV03ZdOC_T7PkQAqU/edit\n\nNote the three red fields. To both preserve legacy eval behaviour (which is to return an object unchanged), and also to implement sane semantics for CSP + TT, we need several different result behaviours. V8 doesn\u0027t have enough information to cleanly distinguish between those, so we either need to \"import\" knowledge about the desired semantics (meaning, V8 would need to understand parts of CSP + TT), or we need a means for the embedder to tell V8 more precisely what it should do. This change implements the latter.",
+      "parentUuid": "acf629fc_848c5d95",
+      "range": {
+        "startLine": 9,
+        "startChar": 248,
+        "endLine": 9,
+        "endChar": 333
+      },
+      "revId": "9b9d94480d90f7eaa8b94b042d37932d7956bbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b88d8826_9fb919ab",
         "filename": "include/v8.h",
         "patchSetId": 21
