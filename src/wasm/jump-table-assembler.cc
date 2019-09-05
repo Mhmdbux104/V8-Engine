@@ -110,8 +110,11 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
 }
 
 void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
-  JumpToInstructionStream(builtin_target);
-  ForceConstantPoolEmissionWithoutJump();
+  // Load from [pc + 2 * kInstrSize] to x28, then branch to [x28].
+  ldr_pcrel(x28, 2);   // 1 instruction
+  br(x28);             // 1 instruction
+  dq(builtin_target);  // 8 bytes (== 2 instructions)
+  STATIC_ASSERT(kInstrSize == kInt32Size);
 }
 
 void JumpTableAssembler::EmitJumpSlot(Address target) {
