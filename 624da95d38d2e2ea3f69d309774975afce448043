@@ -22,6 +22,30 @@
       "revId": "624da95d38d2e2ea3f69d309774975afce448043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da031a16_c7f6e1ef",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-05T15:48:40Z",
+      "side": 1,
+      "message": "The constructor of InstructionAccurateScope does suspicious things like \"CheckVeneerPool\" and \"StartBlockVeneerPool\". It then binds a label which is only used later for a check.\n\nI think it\u0027s two different design patterns that clash here. You seem to prefer the use of high-level methods that check many things and do other things automatically, where I prefer to use the raw low-level thing because I know exactly which instruction sequence I want to emit, and I do not need any of the magic that happens in the high-level helpers. There is a cost to these helpers, not only in runtime, but also in complexity of the code. I can totally see which code is being generated for the version I proposed. It is very hard to tell how many instructions (or bytes) are being generated in the old version.\n\nThus I would very much prefer to just use plain assembler methods if possible.",
+      "parentUuid": "304f4f5a_f8488f82",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 59
+      },
+      "revId": "624da95d38d2e2ea3f69d309774975afce448043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
