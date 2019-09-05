@@ -4820,6 +4820,15 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
       } else {
         Node* result =
             __ Load(MachineType::TypeCompressedTagged(), object, offset);
+        // We may have transitioned in-place away from double, so check that
+        // this is a HeapNumber -- otherwise the load is fine and we don't need
+        // to copy anything anyway.
+        __ GotoIf(ObjectIsSmi(result), &done, result);
+        Node* result_map = __ LoadField(AccessBuilder::ForMap(), result);
+        __ GotoIfNot(
+            __ TaggedEqual(result_map, jsgraph()->HeapNumberMapConstant()),
+            &done, result);
+
         result = __ LoadField(AccessBuilder::ForHeapNumberValue(), result);
         __ Goto(&done_double, result);
       }
@@ -4836,6 +4845,15 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
                                       kHeapObjectTag));
       Node* result =
           __ Load(MachineType::TypeCompressedTagged(), properties, offset);
+      // We may have transitioned in-place away from double, so check that
+      // this is a HeapNumber -- otherwise the load is fine and we don't need
+      // to copy anything anyway.
+      __ GotoIf(ObjectIsSmi(result), &done, result);
+      Node* result_map = __ LoadField(AccessBuilder::ForMap(), result);
+      __ GotoIfNot(
+          __ TaggedEqual(result_map, jsgraph()->HeapNumberMapConstant()), &done,
+          result);
+
       result = __ LoadField(AccessBuilder::ForHeapNumberValue(), result);
       __ Goto(&done_double, result);
     }
