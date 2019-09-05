@@ -23,7 +23,10 @@ class String16 {
   static const size_t kNotFound = static_cast<size_t>(-1);
 
   String16() = default;
-  String16(const String16&) V8_NOEXCEPT = default;
+  // Explicitly implement this, because gcc assumes that the copy constructor of
+  // std::basic_string can throw.
+  String16(const String16& other) V8_NOEXCEPT : m_impl(other.m_impl),
+                                                hash_code(other.hash_code) {}
   String16(String16&&) V8_NOEXCEPT = default;
   String16(const UChar* characters, size_t size);
   V8_EXPORT String16(const UChar* characters);  // NOLINT(runtime/explicit)
@@ -32,7 +35,13 @@ class String16 {
   explicit String16(const std::basic_string<UChar>& impl);
   explicit String16(std::basic_string<UChar>&& impl);
 
-  String16& operator=(const String16&) V8_NOEXCEPT = default;
+  // Explicitly implement this, because gcc assumes that the copy assignment
+  // operator of std::basic_string can throw.
+  String16& operator=(const String16& other) V8_NOEXCEPT {
+    m_impl = other.m_impl;
+    hash_code = other.hash_code;
+    return *this;
+  }
   String16& operator=(String16&&) V8_NOEXCEPT = default;
 
   static String16 fromInteger(int);
