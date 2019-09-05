@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8866800c_0007e6de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-09-05T14:15:08Z",
+      "side": 1,
+      "message": "If the source object is not a string and you return an empty handle, eval() will pass through the object without attempting to evaluate it. In order to throw, we would need to fall in this case [1], with unknown_object \u003d\u003d false, which is impossible currently, as unknown_object \u003d !source_object-\u003eIsString();\n\n[1] https://cs.chromium.org/chromium/src/v8/src/codegen/compiler.cc?l\u003d1667\u0026rcl\u003dbc35d7b2e29578b33f9b28f024ea2dd2e550ce9b",
+      "parentUuid": "221e828d_eddaf3d5",
+      "range": {
+        "startLine": 9,
+        "startChar": 248,
+        "endLine": 9,
+        "endChar": 333
+      },
+      "revId": "9b9d94480d90f7eaa8b94b042d37932d7956bbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b88d8826_9fb919ab",
         "filename": "include/v8.h",
         "patchSetId": 21
