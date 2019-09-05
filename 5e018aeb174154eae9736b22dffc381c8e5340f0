@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2d9c0c99_ac0ce323",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-05T18:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a26c86fd_5d7bc577",
+      "revId": "5e018aeb174154eae9736b22dffc381c8e5340f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abe359c4_7ec26ae8",
         "filename": "test/mkgrokdump/mkgrokdump.cc",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "5e018aeb174154eae9736b22dffc381c8e5340f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57456be_5eb25efe",
+        "filename": "test/mkgrokdump/mkgrokdump.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-05T18:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2669b0cc_b59be968",
+      "revId": "5e018aeb174154eae9736b22dffc381c8e5340f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "78652d86_18ea97ee",
+        "filename": "test/mkgrokdump/mkgrokdump.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-05T18:34:19Z",
+      "side": 1,
+      "message": "I added some extra comments here about those assumptions, but I don\u0027t have any good ideas about making it less brittle overall. If snapshot deserialization changes so that these pages are initialized to different places in the heap reservation region, then I expect test-debug-helper to fail immediately and let us know something is wrong. However, any change that might cause these pages to get relocated would indeed cause silent failures here. Such failures would not be catastrophic, but GetObjectProperties would just start returning slightly less descriptive strings for objects. I think that this is an acceptable level of risk for a debug-only tool; do you agree?",
+      "parentUuid": "847efa6f_ee8def8f",
+      "revId": "5e018aeb174154eae9736b22dffc381c8e5340f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a364e926_f1cee2d7",
         "filename": "tools/debug_helper/heap-constants.h",
         "patchSetId": 2
@@ -157,6 +211,24 @@
       "revId": "5e018aeb174154eae9736b22dffc381c8e5340f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b8fc14_45686a00",
+        "filename": "tools/debug_helper/heap-constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-05T18:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35bca1ea_ff358027",
+      "revId": "5e018aeb174154eae9736b22dffc381c8e5340f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
