@@ -46,6 +46,30 @@
       "revId": "624da95d38d2e2ea3f69d309774975afce448043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e6627e_882fd300",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-09-05T16:37:35Z",
+      "side": 1,
+      "message": "The label is used so that it can check the number of instructions emitted matches the expected output.\n\nThe suggestion is to use an InstructionAccurateScope, and still keep the ldr_pcrel/br/dq sequence that you wrote here. That way you can see the exact sequence and also have some of the benefits of the higher level functions / classes; it\u0027s a little cleaner and more maintainable.\n\nBut let\u0027s go with your code, and we can revisit later, if needed.",
+      "parentUuid": "da031a16_c7f6e1ef",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 59
+      },
+      "revId": "624da95d38d2e2ea3f69d309774975afce448043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
