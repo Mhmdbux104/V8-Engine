@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "80c47df3_2ab67195",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-09-05T18:20:52Z",
+      "side": 1,
+      "message": "Yeah, recalc will fix that case up, as it goes outer to inner. Every dropped scope propagates its skip bit down to all its immediate inner scopes. If the skipped class scope is dropped, the skipping scope needs to adopt skipped scope\u0027s bit. If the skipping scope is dropped, its inner scope needs to become skipping. The fix for both cases is the same.",
+      "parentUuid": "a751d393_d5362da2",
+      "revId": "ddf6ffa8dc750199d2099817947d5f51981c2571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae452421_98c6a484",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 10
