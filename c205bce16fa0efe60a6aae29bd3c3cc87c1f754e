@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e326b8d3_0e84f0a0",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-05T13:47:00Z",
+      "side": 1,
+      "message": "What about updating this to DCHECK_IMPLIES(local_if_not_shadowed()-\u003emode() !\u003d VariableMode::kConst, local_if_not_shadowed()-\u003emaybe_assigned()); and dropping the change at 179 below? I\u0027m not sure it\u0027s correct since it\u0027ll mark mutable (dynamic) variables as kConst. That may lead to problems.",
+      "revId": "c205bce16fa0efe60a6aae29bd3c3cc87c1f754e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
