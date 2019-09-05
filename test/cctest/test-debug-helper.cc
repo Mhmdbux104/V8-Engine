@@ -162,6 +162,7 @@ TEST(GetObjectProperties) {
   // its properties should match what we read last time.
   d::ObjectPropertiesResultPtr props2;
   {
+    roots.read_only_space = 0;
     uintptr_t map_address =
         d::GetObjectProperties(
             *reinterpret_cast<i::Tagged_t*>(props->properties[0]->address),
@@ -179,6 +180,13 @@ TEST(GetObjectProperties) {
     CheckProp(*props2->properties[1], "uint32_t", "hash_field",
               *reinterpret_cast<int32_t*>(props->properties[1]->address));
     CheckProp(*props2->properties[2], "int32_t", "length", 2);
+
+    // The type hint we provided was the abstract class String, but
+    // GetObjectProperties should have recognized that the Map pointer looked
+    // like the right value for a SeqOneByteString.
+    CHECK_EQ(props2->num_guessed_types, 1);
+    CHECK(std::string(props2->guessed_types[0]) ==
+          std::string("v8::internal::SeqOneByteString"));
   }
 
   // Try a weak reference.
