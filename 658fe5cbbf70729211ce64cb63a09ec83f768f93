@@ -22,6 +22,47 @@
       "revId": "658fe5cbbf70729211ce64cb63a09ec83f768f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df57b499_e5136226",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-05T12:19:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94433fd8_ea664567",
+      "range": {
+        "startLine": 3097,
+        "startChar": 28,
+        "endLine": 3097,
+        "endChar": 42
+      },
+      "revId": "658fe5cbbf70729211ce64cb63a09ec83f768f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6536fcd_45994e6c",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-05T12:19:49Z",
+      "side": 1,
+      "message": "Could this be TNode\u003cHeapObject\u003e? Looks like we don\u0027t expect an Smi here. If we change it to HeapObject we can drop the CAST below.",
+      "revId": "658fe5cbbf70729211ce64cb63a09ec83f768f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
