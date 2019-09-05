@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "acf629fc_848c5d95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-05T13:06:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the problem. IF the original source object is not a string, you can still trigger an EvalError by returning an empty handle, right?\n\nIn what scenario would you return a modified non-empty source, but still block evaluation?",
+      "range": {
+        "startLine": 9,
+        "startChar": 248,
+        "endLine": 9,
+        "endChar": 333
+      },
+      "revId": "9b9d94480d90f7eaa8b94b042d37932d7956bbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b88d8826_9fb919ab",
         "filename": "include/v8.h",
         "patchSetId": 21
