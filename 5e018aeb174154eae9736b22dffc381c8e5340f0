@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "847efa6f_ee8def8f",
+        "filename": "test/mkgrokdump/mkgrokdump.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-05T09:17:57Z",
+      "side": 1,
+      "message": "AFAIK the first pages of each space are currently special in that they are deserialized from the startup snapshot. These pages are currently immortal-immovable. \n\nJust saying this is likely not guaranteed for the future, and this might break silently.",
+      "parentUuid": "418a2901_9e626019",
+      "revId": "5e018aeb174154eae9736b22dffc381c8e5340f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a364e926_f1cee2d7",
         "filename": "tools/debug_helper/heap-constants.h",
         "patchSetId": 2
