@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94433fd8_ea664567",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-05T11:00:08Z",
+      "side": 1,
+      "message": "We are in the case of IsMap(enumerator), so it\u0027s more specific to use map_enumerator",
+      "range": {
+        "startLine": 3097,
+        "startChar": 28,
+        "endLine": 3097,
+        "endChar": 42
+      },
+      "revId": "658fe5cbbf70729211ce64cb63a09ec83f768f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
