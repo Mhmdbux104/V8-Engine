@@ -73,6 +73,8 @@ class Variable final : public ZoneObject {
     return MaybeAssignedFlagField::decode(bit_field_);
   }
   void SetMaybeAssigned() {
+    if (mode() == VariableMode::kConst) return;
+
     // If this variable is dynamically shadowing another variable, then that
     // variable could also be assigned (in the non-shadowing case).
     if (has_local_if_not_shadowed()) {
@@ -174,6 +176,9 @@ class Variable final : public ZoneObject {
 
   void set_local_if_not_shadowed(Variable* local) {
     local_if_not_shadowed_ = local;
+    if (local->mode() == VariableMode::kConst) {
+      set_mode(VariableMode::kConst);
+    }
   }
 
   VariableLocation location() const {
