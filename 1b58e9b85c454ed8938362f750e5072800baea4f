@@ -34,6 +34,24 @@
       "revId": "1b58e9b85c454ed8938362f750e5072800baea4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d0acacb_dd029fd2",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-09-05T11:57:51Z",
+      "side": 1,
+      "message": "If not using UseScratchRegisterScope, would you consider using a CHECK instead of a DCHECK to make sure the caller isn\u0027t using x16 already? I\u0027m slightly worried this could be mis-used in the future, probably not by using `EmitRuntimeStubSlot` wrongly directly but by copying this sequence elsewhere. The reason I\u0027m worried about release mode is that in theory there could be paths in the macro-assembler that clobbers x16 which aren\u0027t exercised by the tests since they are mostly edge-cases such as out-of-range immediates.\n\nI\u0027m being a little paranoid I know :-), I\u0027ve found bugs like that in the past and they are scary! Which is why we generally advice using UseScratchRegisterScope instead of dealing with x16/x17 directly. The scope will automatically use x17 if x16 is in use, or crash in release mode if both are in use.",
+      "parentUuid": "04b865ac_401f1afb",
+      "revId": "1b58e9b85c454ed8938362f750e5072800baea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
