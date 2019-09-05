@@ -295,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "44b9ecb5_c9d5d398",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-05T06:01:05Z",
+      "side": 1,
+      "message": "Ideally, at some point all regexp fast-path checks should be permissive and we can get rid of the strict variant. This still requires work though. \n\nRegarding fast-path logic in general, I have something similar to in mind to what we did in Array.p.sort. Kind of an object-oriented approach to fast/slow paths, with a wrapper object that holds both the JSRegExp and its fast/slow state. That\u0027s for future work though.",
+      "parentUuid": "3a37f8b8_3feb8e46",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a673f3ff_2e8bc36c",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 4

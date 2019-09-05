@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c75bcb_105c068b",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-05T06:01:05Z",
+      "side": 1,
+      "message": "Successful",
+      "revId": "65b37e8949b62c630f7dedf805b111068da10ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
