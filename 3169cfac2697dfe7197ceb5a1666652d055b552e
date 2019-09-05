@@ -319,6 +319,30 @@
     },
     {
       "key": {
+        "uuid": "795b13f3_5dbcf244",
+        "filename": "src/builtins/regexp-search.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-05T17:01:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44b9ecb5_c9d5d398",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "3169cfac2697dfe7197ceb5a1666652d055b552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a673f3ff_2e8bc36c",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 4
