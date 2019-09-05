@@ -629,14 +629,8 @@ LoadElimination::AbstractState::KillFields(Node* object, MaybeHandle<Name> name,
 
 LoadElimination::AbstractState const* LoadElimination::AbstractState::KillAll(
     Zone* zone) const {
-  // Kill everything except for const fields
-  for (size_t i = 0; i < const_fields_.size(); ++i) {
-    if (const_fields_[i]) {
-      AbstractState* that = new (zone) AbstractState();
-      that->const_fields_ = const_fields_;
-      return that;
-    }
-  }
+  // We should not kill const field information here.
+  // At the moment, we do though as a hot-fix for crbug:983764.
   return LoadElimination::empty_state();
 }
 
