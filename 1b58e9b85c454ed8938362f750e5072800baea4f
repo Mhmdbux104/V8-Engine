@@ -16,6 +16,24 @@
       "revId": "1b58e9b85c454ed8938362f750e5072800baea4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04b865ac_401f1afb",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-05T10:57:17Z",
+      "side": 1,
+      "message": "Thanks, Pierre, this helped a lot. I switched to x16 now, and DCHECK that this is really an available tmp register. I would like to avoid any complex macroassembler helpers here, because we know exactly which instruction sequence we want to emit.\n\nThe previous \"JumpToInstructionStream\" records reloc info for the constant pool, which adds considerable size and is not needed here. Hence the new code uses only 4 instructions instead of 6 previously.",
+      "parentUuid": "52e7a9ee_517258a2",
+      "revId": "1b58e9b85c454ed8938362f750e5072800baea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
