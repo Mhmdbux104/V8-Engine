@@ -70,6 +70,24 @@
       "revId": "1b58e9b85c454ed8938362f750e5072800baea4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7987e52b_045b5e8b",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-05T14:08:46Z",
+      "side": 1,
+      "message": "I think a DCHECK here is fine. However I think it would make sense to leave a comment explaining this reasoning why we decided not to use {UseScratchRegisterScope} in this particular case to prevent this piece of code being accidentally copy-pasted elsewhere. WDYT?",
+      "parentUuid": "f664a822_69f38882",
+      "revId": "1b58e9b85c454ed8938362f750e5072800baea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
