@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "44c55e70_92211fc8",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-05T11:22:18Z",
+      "side": 1,
+      "message": "This also shouldn\u0027t return anything. That\u0027s also true for the other TailCall helpers.",
+      "range": {
+        "startLine": 1397,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 14
+      },
+      "revId": "3cac3bd0e63acb075f28bddea65b5e243622415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3790b49d_307868b8",
         "filename": "src/compiler/code-assembler.cc",
         "patchSetId": 4
