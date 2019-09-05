@@ -127,6 +127,24 @@ class RememberedSet : public AllStatic {
       }
     }
   }
+  //
+  // Iterates over all memory chunks that contains non-empty slot sets.
+  // The callback should take (MemoryChunk* chunk) and return void.
+  template <typename Callback>
+  static void IterateMemoryChunksForAnyOldToNew(Heap* heap, Callback callback) {
+    OldGenerationMemoryChunkIterator it(heap);
+    MemoryChunk* chunk;
+    while ((chunk = it.next()) != nullptr) {
+      SlotSet* slots = chunk->slot_set<OLD_TO_NEW>();
+      SlotSet* sweeping_slots = chunk->slot_set<OLD_TO_NEW_SWEEPING>();
+      TypedSlotSet* typed_slots = chunk->typed_slot_set<OLD_TO_NEW>();
+      if (slots != nullptr || sweeping_slots != nullptr ||
+          typed_slots != nullptr ||
+          chunk->invalidated_slots<OLD_TO_NEW>() != nullptr) {
+        callback(chunk);
+      }
+    }
+  }
 
   // Iterates and filters the remembered set in the given memory chunk with
   // the given callback. The callback should take (Address slot) and return
