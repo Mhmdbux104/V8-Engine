@@ -16,6 +16,24 @@
       "revId": "c205bce16fa0efe60a6aae29bd3c3cc87c1f754e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be82a2f9_2f8d63ba",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-05T13:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e326b8d3_0e84f0a0",
+      "revId": "c205bce16fa0efe60a6aae29bd3c3cc87c1f754e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
