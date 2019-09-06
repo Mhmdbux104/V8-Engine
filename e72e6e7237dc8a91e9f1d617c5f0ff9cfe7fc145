@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a75ebae_76d1b025",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-06T07:23:05Z",
+      "side": 1,
+      "message": "Please explain here what changes you\u0027ve made.",
+      "revId": "e72e6e7237dc8a91e9f1d617c5f0ff9cfe7fc145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
