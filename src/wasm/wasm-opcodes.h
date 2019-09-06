@@ -430,7 +430,11 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(I32x4UConvertI16x8High, 0xfdd1, s_s) \
   V(I16x8AddHoriz, 0xfdbd, s_ss)         \
   V(I32x4AddHoriz, 0xfdbe, s_ss)         \
-  V(F32x4AddHoriz, 0xfdbf, s_ss)
+  V(F32x4AddHoriz, 0xfdbf, s_ss)         \
+  V(F64x2Qfma, 0xfdd2, s_sss)            \
+  V(F64x2Qfms, 0xfdd3, s_sss)            \
+  V(F32x4Qfma, 0xfdd4, s_sss)            \
+  V(F32x4Qfms, 0xfdd5, s_sss)
 
 #define FOREACH_SIMD_1_OPERAND_1_PARAM_OPCODE(V) \
   V(I8x16ExtractLane, 0xfd05, _)                 \
