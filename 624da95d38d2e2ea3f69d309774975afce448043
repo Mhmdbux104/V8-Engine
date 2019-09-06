@@ -70,6 +70,30 @@
       "revId": "624da95d38d2e2ea3f69d309774975afce448043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602d5af9_815da4ca",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-06T09:00:20Z",
+      "side": 1,
+      "message": "Thanks for your opinion. I see your point, and see some benefits of the InstructionAccurateScope. I just want to avoid the added complexity for now, and also the runtime cost. This does not play such a big role for the runtime stubs, but will be more important for the far jump table (because it will have much more entries).",
+      "parentUuid": "c7e6627e_882fd300",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 59
+      },
+      "revId": "624da95d38d2e2ea3f69d309774975afce448043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
