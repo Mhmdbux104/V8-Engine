@@ -1977,6 +1977,7 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       }
       break;
     case Builtins::kRegExpPrototypeTest:
+    case Builtins::kRegExpPrototypeTestFast:
       // For JSCallReducer::ReduceRegExpPrototypeTest.
       if (arguments.size() >= 1 &&
           speculation_mode != SpeculationMode::kDisallowSpeculation) {
@@ -2106,12 +2107,11 @@ void SerializerForBackgroundCompilation::ProcessHintsForHasInPrototypeChain(
 
 void SerializerForBackgroundCompilation::ProcessHintsForPromiseResolve(
     Hints const& resolution_hints) {
+  NameRef then(broker(), broker()->isolate()->factory()->then_string());
   auto processMap = [&](Handle<Map> map) {
-    broker()->GetPropertyAccessInfo(
-        MapRef(broker(), map),
-        NameRef(broker(), broker()->isolate()->factory()->then_string()),
-        AccessMode::kLoad, dependencies(),
-        SerializationPolicy::kSerializeIfNeeded);
+    broker()->GetPropertyAccessInfo(MapRef(broker(), map), then,
+                                    AccessMode::kLoad, dependencies(),
+                                    SerializationPolicy::kSerializeIfNeeded);
   };
 
   for (auto hint : resolution_hints.constants()) {
@@ -2159,6 +2159,7 @@ PropertyAccessInfo SerializerForBackgroundCompilation::ProcessMapForRegExpTest(
 
 void SerializerForBackgroundCompilation::ProcessHintsForRegExpTest(
     Hints const& regexp_hints) {
+  NameRef(broker(), broker()->isolate()->factory()->exec_string());
   for (auto hint : regexp_hints.constants()) {
     if (!hint->IsJSRegExp()) continue;
     Handle<JSRegExp> regexp(Handle<JSRegExp>::cast(hint));
