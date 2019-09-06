@@ -22,6 +22,30 @@
       "revId": "07de83af59b1cd067d6a650db02df70249a6332f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ab8726_50ee0a9f",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-09-06T08:37:32Z",
+      "side": 1,
+      "message": "If you are referring to Compiler::GetWrappedFunction, then yes, I plan a follow-up CL that moves this into a common place (a ParseInfo helper probably).",
+      "parentUuid": "6a6d1f1e_1adcac67",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 59
+      },
+      "revId": "07de83af59b1cd067d6a650db02df70249a6332f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
