@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf2b1365_b65d61f4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-09-06T15:33:34Z",
+      "side": 1,
+      "message": "I changed the description string, thanks!",
+      "parentUuid": "7233ac2a_cf459c23",
+      "range": {
+        "startLine": 1261,
+        "startChar": 11,
+        "endLine": 1261,
+        "endChar": 25
+      },
+      "revId": "e431336a01196a6ac0f848b52b43f056ff62b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "398957ae_9cc0b305",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "e431336a01196a6ac0f848b52b43f056ff62b691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93415ab_7308bbe5",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6164,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-09-06T15:33:34Z",
+      "side": 1,
+      "message": "Renamed the method to TierUpUntick(), thanks!",
+      "parentUuid": "b071becf_09531dd9",
+      "range": {
+        "startLine": 6164,
+        "startChar": 15,
+        "endLine": 6164,
+        "endChar": 28
+      },
+      "revId": "e431336a01196a6ac0f848b52b43f056ff62b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +209,30 @@
       "revId": "e431336a01196a6ac0f848b52b43f056ff62b691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110c12fe_8d767bad",
+        "filename": "test/mjsunit/regexp-tier-up-multiple.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-09-06T15:33:34Z",
+      "side": 1,
+      "message": "Changed this so it is more clear what a functional replace is.",
+      "parentUuid": "d24873e1_012616f1",
+      "range": {
+        "startLine": 5,
+        "startChar": 59,
+        "endLine": 5,
+        "endChar": 69
+      },
+      "revId": "e431336a01196a6ac0f848b52b43f056ff62b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
