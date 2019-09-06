@@ -806,8 +806,8 @@ void IrregexpInterpreter::Disassemble(ByteArray byte_array,
 IrregexpInterpreter::Result IrregexpInterpreter::Match(
     Isolate* isolate, JSRegExp regexp, String subject_string, int* registers,
     int registers_length, int start_position, RegExp::CallOrigin call_origin) {
-  if (FLAG_regexp_tier_up) {
-    regexp.MarkTierUpForNextExec();
+  if (FLAG_regexp_tier_up > 0) {
+    regexp.TierUpTick();
   }
 
   bool is_one_byte = String::IsOneByteRepresentationUnderneath(subject_string);

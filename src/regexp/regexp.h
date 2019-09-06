@@ -57,10 +57,10 @@ class RegExp final : public AllStatic {
  public:
   // Whether the irregexp engine generates native code or interpreter bytecode.
   static bool CanGenerateNativeCode() {
-    return !FLAG_regexp_interpret_all || FLAG_regexp_tier_up;
+    return !FLAG_regexp_interpret_all || FLAG_regexp_tier_up >= 0;
   }
   static bool CanGenerateBytecode() {
-    return FLAG_regexp_interpret_all || FLAG_regexp_tier_up;
+    return FLAG_regexp_interpret_all || FLAG_regexp_tier_up > 0;
   }
 
   // Parses the RegExp pattern and prepares the JSRegExp object with

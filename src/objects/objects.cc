@@ -6147,31 +6147,43 @@ Object JSRegExp::Bytecode(bool is_latin1) const {
 
 bool JSRegExp::ShouldProduceBytecode() {
   return FLAG_regexp_interpret_all ||
-         (FLAG_regexp_tier_up && !MarkedForTierUp());
+         (FLAG_regexp_tier_up != 0 && !MarkedForTierUp());
 }
 
 // An irregexp is considered to be marked for tier up if the tier-up ticks value
-// is not zero. An atom is not subject to tier-up implementation, so the tier-up
-// ticks value is not set.
+// reaches zero. An atom is not subject to tier-up implementation, so the
+// tier-up ticks value is not set.
 bool JSRegExp::MarkedForTierUp() {
   DCHECK(data().IsFixedArray());
-  if (TypeTag() == JSRegExp::ATOM) {
+  if (TypeTag() == JSRegExp::ATOM || FLAG_regexp_tier_up < 0) {
     return false;
   }
-  return Smi::ToInt(DataAt(kIrregexpTierUpTicksIndex)) != 0;
+  return Smi::ToInt(DataAt(kIrregexpTierUpTicksIndex)) == 0;
 }
 
-void JSRegExp::ResetTierUp() {
-  DCHECK(FLAG_regexp_tier_up);
+void JSRegExp::TierUpUntick() {
+  DCHECK_GT(FLAG_regexp_tier_up, 0);
   DCHECK_EQ(TypeTag(), JSRegExp::IRREGEXP);
-  FixedArray::cast(data()).set(JSRegExp::kIrregexpTierUpTicksIndex, Smi::kZero);
+  int tierUpTicks = Smi::ToInt(DataAt(kIrregexpTierUpTicksIndex)) + 1;
+  FixedArray::cast(data()).set(JSRegExp::kIrregexpTierUpTicksIndex,
+                               Smi::FromInt(tierUpTicks));
+}
+
+void JSRegExp::TierUpTick() {
+  DCHECK_GT(FLAG_regexp_tier_up, 0);
+  DCHECK_EQ(TypeTag(), JSRegExp::IRREGEXP);
+  int tierUpTicks = Smi::ToInt(DataAt(kIrregexpTierUpTicksIndex));
+  if (tierUpTicks == 0) {
+    return;
+  }
+  FixedArray::cast(data()).set(JSRegExp::kIrregexpTierUpTicksIndex,
+                               Smi::FromInt(tierUpTicks - 1));
 }
 
 void JSRegExp::MarkTierUpForNextExec() {
-  DCHECK(FLAG_regexp_tier_up);
+  DCHECK_GT(FLAG_regexp_tier_up, 0);
   DCHECK_EQ(TypeTag(), JSRegExp::IRREGEXP);
-  FixedArray::cast(data()).set(JSRegExp::kIrregexpTierUpTicksIndex,
-                               Smi::FromInt(1));
+  FixedArray::cast(data()).set(JSRegExp::kIrregexpTierUpTicksIndex, Smi::kZero);
 }
 
 namespace {
