@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caecef98_ca9278c2",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-06T09:48:11Z",
+      "side": 1,
+      "message": "PTAL at this TNodification: CAST fails, and this seems the correct way of doing it.",
+      "revId": "aca6c59b1c3ab5f64ed2f4ea811cec2df6052703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
