@@ -22,6 +22,30 @@
       "revId": "494e62b1c22e6d47f9977cd9e64a5115b3315ab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d34d95a_978389d0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-06T15:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf17278b_3ef183f8",
+      "range": {
+        "startLine": 1021,
+        "startChar": 4,
+        "endLine": 1021,
+        "endChar": 58
+      },
+      "revId": "494e62b1c22e6d47f9977cd9e64a5115b3315ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
