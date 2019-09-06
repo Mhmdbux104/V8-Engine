@@ -46,6 +46,30 @@
       "revId": "2015dca03361b4c2f33d293ceb1ae1f5f0a4a23e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db274cd8_a4068614",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-09-06T22:38:30Z",
+      "side": 1,
+      "message": "It looks like Cvtqui2sd is not a very simple macro instruction [0], so it might be the same in terms of performance. Regardless I think it would be a good idea to use Cvtqui2sd because the codegen is more readable, rather than this one full of constants I don\u0027t really understand. I\u0027ll make the change, thanks!\n\n[0] https://cs.chromium.org/chromium/src/v8/src/codegen/x64/macro-assembler-x64.cc?l\u003d929\u0026rcl\u003d73694fd32996da7f914e05ebc84aa9fbe2cd6b52",
+      "parentUuid": "3167965f_8c15d59f",
+      "range": {
+        "startLine": 2340,
+        "startChar": 0,
+        "endLine": 2340,
+        "endChar": 12
+      },
+      "revId": "2015dca03361b4c2f33d293ceb1ae1f5f0a4a23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
