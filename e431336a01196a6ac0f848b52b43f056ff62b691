@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52c9e6b9_72420275",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-09-06T13:24:55Z",
+      "side": 1,
+      "message": "This method is never used, should we delete it?",
+      "revId": "e431336a01196a6ac0f848b52b43f056ff62b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22e08de_6301a0ea",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-09-06T13:24:55Z",
+      "side": 1,
+      "message": "This can be simplified to\n\n   return FLAG_regexp_tier_up !\u003d 0;\n\nbecause of the implication between interpret-all and tier-up flags, but it might not be as obvious this way. Wdyt, should we change this?",
+      "revId": "e431336a01196a6ac0f848b52b43f056ff62b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
