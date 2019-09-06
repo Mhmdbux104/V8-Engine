@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf17278b_3ef183f8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-06T13:50:45Z",
+      "side": 1,
+      "message": "nit: {} please, here and below.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 4,
+        "endLine": 1021,
+        "endChar": 58
+      },
+      "revId": "494e62b1c22e6d47f9977cd9e64a5115b3315ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
