@@ -19,10 +19,10 @@ class JSOperatorBuilder;
 // Pair of a context and its distance from some point of reference.
 struct OuterContext {
   OuterContext() = default;
-  OuterContext(Handle<Context> context_, size_t distance_)
+  OuterContext(ContextRef context_, size_t distance_)
       : context(context_), distance(distance_) {}
 
-  Handle<Context> context;
+  base::Optional<ContextRef> context;
   size_t distance = 0;
 };
 
@@ -36,7 +36,7 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
  public:
   JSContextSpecialization(Editor* editor, JSGraph* jsgraph,
                           JSHeapBroker* broker, Maybe<OuterContext> outer,
-                          MaybeHandle<JSFunction> closure)
+                          base::Optional<JSFunctionRef> closure)
       : AdvancedReducer(editor),
         jsgraph_(jsgraph),
         outer_(outer),
@@ -62,12 +62,12 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
   Isolate* isolate() const;
   JSGraph* jsgraph() const { return jsgraph_; }
   Maybe<OuterContext> outer() const { return outer_; }
-  MaybeHandle<JSFunction> closure() const { return closure_; }
+  base::Optional<JSFunctionRef> closure() const { return closure_; }
   JSHeapBroker* broker() const { return broker_; }
 
   JSGraph* const jsgraph_;
   Maybe<OuterContext> outer_;
-  MaybeHandle<JSFunction> closure_;
+  base::Optional<JSFunctionRef> closure_;
   JSHeapBroker* const broker_;
 
   DISALLOW_COPY_AND_ASSIGN(JSContextSpecialization);

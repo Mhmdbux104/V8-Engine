@@ -610,14 +610,19 @@ class ContextData : public HeapObjectData {
       JSHeapBroker* broker, int index,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
+  bool IsModuleContext() const;
+
  private:
   ZoneMap<int, ObjectData*> slots_;
   ContextData* previous_ = nullptr;
+  bool is_module_context_;
 };
 
 ContextData::ContextData(JSHeapBroker* broker, ObjectData** storage,
                          Handle<Context> object)
-    : HeapObjectData(broker, storage, object), slots_(broker->zone()) {}
+    : HeapObjectData(broker, storage, object),
+      slots_(broker->zone()),
+      is_module_context_(object->IsModuleContext()) {}
 
 ContextData* ContextData::previous(JSHeapBroker* broker, size_t* depth,
                                    SerializationPolicy policy) {
@@ -661,6 +666,8 @@ ObjectData* ContextData::GetSlot(JSHeapBroker* broker, int index,
 
   return nullptr;
 }
+
+bool ContextData::IsModuleContext() const { return is_module_context_; }
 
 class NativeContextData : public ContextData {
  public:
@@ -2246,6 +2253,15 @@ base::Optional<ObjectRef> ContextRef::get(int index,
     return ObjectRef(broker(), optional_slot);
   }
   return base::nullopt;
+}
+
+bool ContextRef::IsModuleContext() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference handle_dereference;
+    return object()->IsModuleContext();
+  }
+  ContextData* context_data = data()->AsContext();
+  return context_data->IsModuleContext();
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
