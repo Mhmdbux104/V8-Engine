@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f132184_afde12a6",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-06T13:37:36Z",
+      "side": 0,
+      "message": "Note that {AllocatedOperand} is now the only class inheriting from {LocationOperand}. So we could take this even further (in a follow-up CL) and merge {AllocatedOperand} and {LocationOperand} into one.",
+      "range": {
+        "startLine": 531,
+        "startChar": 6,
+        "endLine": 531,
+        "endChar": 47
+      },
+      "revId": "ff0a0575d5cd1e72eec0257d08bfbab505b8a434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
