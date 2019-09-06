@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb183fff_95ff932f",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2019-09-06T09:26:56Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this check is really needed, the 2nd one should suffice.",
+      "range": {
+        "startLine": 911,
+        "startChar": 8,
+        "endLine": 911,
+        "endChar": 33
+      },
+      "revId": "48cc1dc8f70fe536f2c43551dad32ce26bd3da03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
