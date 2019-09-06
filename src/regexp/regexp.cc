@@ -573,7 +573,7 @@ int RegExpImpl::IrregexpExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
           // The string has changed representation, and we must restart the
           // match.
           // We need to reset the tier up to start over with compilation.
-          if (FLAG_regexp_tier_up) {
+          if (FLAG_regexp_tier_up > 0) {
             regexp->ResetTierUp();
           }
           is_one_byte = String::IsOneByteRepresentationUnderneath(*subject);

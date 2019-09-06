@@ -4,7 +4,8 @@
 
 // Tier-up behavior differs between slow and fast paths in functional
 // RegExp.prototype.replace.
-// Flags: --regexp-tier-up --allow-natives-syntax --no-force-slow-path
+// Flags: --regexp-tier-up=1 --allow-natives-syntax --no-force-slow-path
+// Flags: --no-regexp-interpret-all
 
 const kLatin1 = true;
 const kUnicode = false;

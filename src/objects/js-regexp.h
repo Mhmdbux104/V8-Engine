@@ -97,6 +97,7 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
 
   bool MarkedForTierUp();
   void ResetTierUp();
+  void TierUpTick();
   void MarkTierUpForNextExec();
 
   inline Type TypeTag() const;
@@ -176,6 +177,11 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // Maps names of named capture groups (at indices 2i) to their corresponding
   // (1-based) capture group indices (at indices 2i + 1).
   static const int kIrregexpCaptureNameMapIndex = kDataIndex + 6;
+  // Tier-up ticks are set to the value of the tier-up flag. The value is
+  // decremented on each execution of the bytecode, so that the tier-up
+  // happens once the ticks reach zero.
+  // This value is automatically set to -1 if the regexp-interpret-all flag is
+  // turned on.
   static const int kIrregexpTierUpTicksIndex = kDataIndex + 7;
 
   static const int kIrregexpDataSize = kIrregexpTierUpTicksIndex + 1;

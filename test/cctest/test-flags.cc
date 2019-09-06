@@ -211,7 +211,7 @@ TEST(FlagsJitlessImplications) {
 
 TEST(FlagsRegexpInterpretAllImplications) {
   if (FLAG_regexp_interpret_all) {
-    CHECK(!FLAG_regexp_tier_up);
+    CHECK_EQ(FLAG_regexp_tier_up, -1);
   }
 }
 
