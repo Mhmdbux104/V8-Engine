@@ -453,23 +453,24 @@ local function CheckCorrectnessForArch(arch, for_test)
        processed_files,
        errors_found and "Errors found" or "No errors found")
 
-   return errors_found, output
+   local success = not errors_found
+   return success, output
 end
 
 local function SafeCheckCorrectnessForArch(arch, for_test)
-   local status, errors, output = pcall(CheckCorrectnessForArch, arch, for_test)
+   local status, success, output = pcall(CheckCorrectnessForArch, arch, for_test)
    if not status then
       print(string.format("There was an error: %s", errors))
-      errors = true
+      success = false
    end
-   return errors, output
+   return success, output
 end
 
 local function TestRun()
-   local errors, output = SafeCheckCorrectnessForArch('x64', true)
-   if not errors then
+   local success, output = SafeCheckCorrectnessForArch('x64', true)
+   if success then
       log("** Test file should produce errors, but none were found.")
-      return true
+      return false
    end
 
    local filename = "tools/gcmole/test-expectations.txt"
@@ -478,21 +479,21 @@ local function TestRun()
 
    if output ~= expectations then
       log("** Output mismatch from running tests. Please run them manually.")
-      return true
+      return false
    else
       log("** Tests ran successfully")
-      return false
+      return true
    end
 end
 
-local errors = TestRun()
+local success = TestRun()
 
 for _, arch in ipairs(ARCHS) do
    if not ARCHITECTURES[arch] then
       error ("Unknown arch: " .. arch)
    end
 
-   errors = SafeCheckCorrectnessForArch(arch, false) or errors
+   success = SafeCheckCorrectnessForArch(arch, false) and success
 end
 
-os.exit(errors and 1 or 0)
+os.exit(success and 0 or 1)
