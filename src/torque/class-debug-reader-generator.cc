@@ -36,6 +36,8 @@ void GenerateClassDebugReader(const ClassType& type, std::ostream& h_contents,
                 "GetProperties(d::MemoryAccessor accessor) const override;\n";
   h_contents << "  const char* GetName() const override;\n";
   h_contents << "  void Visit(TqObjectVisitor* visitor) const override;\n";
+  h_contents
+      << "  bool IsSuperclassOf(const TqObject* other) const override;\n";
 
   cc_contents << "\nconst char* Tq" << name << "::GetName() const {\n";
   cc_contents << "  return \"v8::internal::" << name << "\";\n";
@@ -44,6 +46,13 @@ void GenerateClassDebugReader(const ClassType& type, std::ostream& h_contents,
   cc_contents << "\nvoid Tq" << name
               << "::Visit(TqObjectVisitor* visitor) const {\n";
   cc_contents << "  visitor->Visit" << name << "(this);\n";
+  cc_contents << "}\n";
+
+  cc_contents << "\nbool Tq" << name
+              << "::IsSuperclassOf(const TqObject* other) const {\n";
+  cc_contents
+      << "  return GetName() != other->GetName() && dynamic_cast<const Tq"
+      << name << "*>(other) != nullptr;\n";
   cc_contents << "}\n";
 
   visitor << "  virtual void Visit" << name << "(const Tq" << name
