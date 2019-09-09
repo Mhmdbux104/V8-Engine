@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c92d03d_b6e6d696",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13980,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-09T15:00:35Z",
+      "side": 1,
+      "message": "Can you TNode this too (You pass TNode\u003cHeapObject\u003e to it)",
+      "range": {
+        "startLine": 13980,
+        "startChar": 45,
+        "endLine": 13980,
+        "endChar": 50
+      },
+      "revId": "25f1a685df125920661d843eadddb37374595ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
