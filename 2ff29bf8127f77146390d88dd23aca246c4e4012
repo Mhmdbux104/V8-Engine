@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "780c376d_05fbc7e9",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-09T13:08:24Z",
+      "side": 1,
+      "message": "You can replace all this with:\n\n  Handle\u003cBigInt\u003e bigint \u003d Handle\u003cBigInt\u003e::cast(value);\n\nor just inline it as:\n\n  WriteGlobalValue(global, BigInt::cast(*value)-\u003eAsInt64());",
+      "range": {
+        "startLine": 1191,
+        "startChar": 4,
+        "endLine": 1195,
+        "endChar": 5
+      },
+      "revId": "2ff29bf8127f77146390d88dd23aca246c4e4012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
