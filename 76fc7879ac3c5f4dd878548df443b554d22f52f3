@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c84cd87_eca436aa",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-09T14:52:17Z",
+      "side": 1,
+      "message": "Did you mean Smi::kZero here (because before it was set to Smi::kZero)?\n\nIf not, then consider:\nSmi ticks_until_tier_up \u003d FLAG_regexp_tier_up ? Smi::FromInt(FLAG_regexp_tier_up) : uninitialized;",
+      "range": {
+        "startLine": 3899,
+        "startChar": 51,
+        "endLine": 3899,
+        "endChar": 70
+      },
+      "revId": "76fc7879ac3c5f4dd878548df443b554d22f52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
