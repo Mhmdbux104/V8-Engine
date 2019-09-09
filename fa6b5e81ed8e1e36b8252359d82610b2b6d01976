@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fab660f9_0ba5d388",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-09T13:07:34Z",
+      "side": 1,
+      "message": "This syntax is not recognized by Gerrit (it\u0027s not being transformed into a link).\nI think the current correct syntax is \"Bug: v8:9429\".",
+      "revId": "fa6b5e81ed8e1e36b8252359d82610b2b6d01976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e596a972_f6e2c58f",
+        "filename": "src/codegen/mips/macro-assembler-mips.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-09T13:07:34Z",
+      "side": 1,
+      "message": "Nit: There is more option for cleanup here. The style guide sais that pure output parameters should come after input parameters. Here, I think {offset} and {scratch} are pure output parameters.\nAs this is mips, it\u0027s probably not important. Feel free to ignore, or leave a TODO.",
+      "range": {
+        "startLine": 852,
+        "startChar": 2,
+        "endLine": 854,
+        "endChar": 61
+      },
+      "revId": "fa6b5e81ed8e1e36b8252359d82610b2b6d01976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a001d087_947978e4",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-09T13:07:34Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 853,
+        "startChar": 2,
+        "endLine": 855,
+        "endChar": 61
+      },
+      "revId": "fa6b5e81ed8e1e36b8252359d82610b2b6d01976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a29940_1d7212ac",
+        "filename": "src/codegen/source-position-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-09T13:07:34Z",
+      "side": 1,
+      "message": "Looks like {raw_entries} could be a const reference here.",
+      "revId": "fa6b5e81ed8e1e36b8252359d82610b2b6d01976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
