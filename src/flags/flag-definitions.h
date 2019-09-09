@@ -398,7 +398,7 @@ DEFINE_BOOL_READONLY(enable_sealed_frozen_elements_kind, false,
 DEFINE_BOOL(unbox_double_arrays, true, "automatically unbox arrays of doubles")
 DEFINE_BOOL_READONLY(string_slices, true, "use string slices")
 
-DEFINE_INT(interrupt_budget, 144 * KB,
+DEFINE_INT(interrupt_budget, 10 * KB,
            "interrupt budget which should be used for the profiler counter")
 
 // Flags for jitless
@@ -471,7 +471,7 @@ DEFINE_BOOL(trace_migration, false, "trace object migration")
 DEFINE_BOOL(trace_generalization, false, "trace map generalization")
 
 // Flags for TurboProp.
-DEFINE_BOOL(turboprop, false,
+DEFINE_BOOL(turboprop, true,
             "enable experimental turboprop mid-tier compiler.")
 DEFINE_NEG_IMPLICATION(turboprop, turbo_inlining)
 DEFINE_NEG_IMPLICATION(turboprop, inline_accessors)
