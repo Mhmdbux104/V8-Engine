@@ -22,6 +22,30 @@
       "revId": "2d626a5288d03b119373aa6a2fdef90767363c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a446e0_5902f4d7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-09T10:40:21Z",
+      "side": 1,
+      "message": "Look good. Thanks! Sorry for introducing this conflict.",
+      "parentUuid": "971c69d6_429612f7",
+      "range": {
+        "startLine": 336,
+        "startChar": 10,
+        "endLine": 336,
+        "endChar": 29
+      },
+      "revId": "2d626a5288d03b119373aa6a2fdef90767363c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
