@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d3f7ef6_8f87a560",
+        "filename": "src/compiler/backend/mips/code-generator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3476,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-09T14:58:03Z",
+      "side": 1,
+      "message": "question: Since we are comparing stack pointers here, shouldn\u0027t this be an unsigned comparison instead?",
+      "range": {
+        "startLine": 3476,
+        "startChar": 25,
+        "endLine": 3476,
+        "endChar": 27
+      },
+      "revId": "51ea31d1683ba8813f0e986d0adf40af3851b574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fac799b_58c16097",
+        "filename": "src/compiler/backend/mips64/code-generator-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3635,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-09T14:58:03Z",
+      "side": 1,
+      "message": "question: Likewise.",
+      "range": {
+        "startLine": 3635,
+        "startChar": 25,
+        "endLine": 3635,
+        "endChar": 27
+      },
+      "revId": "51ea31d1683ba8813f0e986d0adf40af3851b574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
