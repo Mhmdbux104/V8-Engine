@@ -2307,6 +2307,16 @@ void Isolate::ReportPendingMessagesImpl(bool report_externally) {
   }
 }
 
+std::vector<MemoryRange>* Isolate::GetCodePages() const {
+  // TODO(petermarshall) memory order.
+  return code_pages_.load();
+}
+
+void Isolate::SetCodePages(std::vector<MemoryRange>* new_code_pages) {
+  // TODO(petermarshall) memory order.
+  code_pages_.store(new_code_pages);
+}
+
 void Isolate::ReportPendingMessages() {
   DCHECK(AllowExceptions::IsAllowed(this));
 
@@ -3049,6 +3059,11 @@ void Isolate::Deinit() {
   delete compiler_zone_;
   compiler_zone_ = nullptr;
   compiler_cache_ = nullptr;
+
+  if (code_pages_.load()) {
+    delete code_pages_.load();
+    code_pages_.store(nullptr);
+  }
 
   ClearSerializerData();
 
