@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "893f409f_37c614e9",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-09T08:50:03Z",
+      "side": 1,
+      "message": "Oh so \u0027ticks\u0027 are now set to an initial value and decremented on each execution? IMO we should change the name then, when I read \u0027ticks\u0027 I expect an increasing value.",
+      "revId": "3af091faf69c2ce07821670a6f2373f84e018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01308c14_ad563351",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-09T08:50:03Z",
+      "side": 1,
+      "message": "Please separate the \u0027enable tier-up\u0027 and \u0027tier-up tick count\u0027 flags to reduce confusion (e.g.: what does a value of 0 mean? what does -1 mean?). I\u0027d suggest --regexp-tier-up and --regexp-tier-up-tick-count or similar.",
+      "revId": "3af091faf69c2ce07821670a6f2373f84e018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571f022c_0a16b296",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-09T08:50:03Z",
+      "side": 1,
+      "message": "nit: please remove this last part of the comment (it\u0027s bound to stale), and move logic for handling the \u0027tier-up is disabled\u0027 case into JSRegExp object setup.",
+      "revId": "3af091faf69c2ce07821670a6f2373f84e018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e029694_366e171f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6167,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-09T08:50:03Z",
+      "side": 1,
+      "message": "nit: the convention is tier_up_ticks (also below).",
+      "revId": "3af091faf69c2ce07821670a6f2373f84e018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cb23a7_d9f0d049",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-09T08:50:03Z",
+      "side": 1,
+      "message": "This is the only use of this, right? Let\u0027s please just remove this complication and handle changed string representation like an additional execution.",
+      "revId": "3af091faf69c2ce07821670a6f2373f84e018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
