@@ -158,6 +158,49 @@ size_t Heap::NewSpaceAllocationCounter() {
   return new_space_allocation_counter_ + new_space()->AllocatedSinceLastGC();
 }
 
+// TODO(victor): do i need to add the DCHECKs like in AllocateRaw?
+AllocationResult Heap::AllocateRawYoung(int size_in_bytes,
+                                        AllocationOrigin origin,
+                                        AllocationAlignment alignment) {
+  if (FLAG_single_generation)
+    return AllocateRaw(size_in_bytes, AllocationType::kOld, origin, alignment);
+
+  AllocationResult allocation;
+
+  if (size_in_bytes > kMaxRegularHeapObjectSize) {
+    if (FLAG_young_generation_large_objects) {
+      allocation = new_lo_space_->AllocateRaw(size_in_bytes);
+    } else {
+      allocation = lo_space_->AllocateRaw(size_in_bytes);
+    }
+  } else {
+    allocation = new_space_->AllocateRaw(size_in_bytes, alignment, origin);
+  }
+
+  HeapObject object;
+  if (allocation.To(&object)) OnAllocationEvent(object, size_in_bytes);
+
+  return allocation;
+}
+
+// TODO(victor): do i need to add the DCHECKs like in AllocateRaw?
+AllocationResult Heap::AllocateRawOld(int size_in_bytes,
+                                      AllocationOrigin origin,
+                                      AllocationAlignment alignment) {
+  AllocationResult allocation;
+
+  if (size_in_bytes > kMaxRegularHeapObjectSize) {
+    allocation = lo_space_->AllocateRaw(size_in_bytes);
+  } else {
+    allocation = old_space_->AllocateRaw(size_in_bytes, alignment, origin);
+  }
+
+  HeapObject object;
+  if (allocation.To(&object)) OnAllocationEvent(object, size_in_bytes);
+
+  return allocation;
+}
+
 AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
                                    AllocationOrigin origin,
                                    AllocationAlignment alignment) {

@@ -2780,18 +2780,12 @@ HeapObject Heap::AlignWithFiller(HeapObject object, int object_size,
   return object;
 }
 
-void Heap::RegisterBackingStore(JSArrayBuffer buffer,
-                                std::shared_ptr<BackingStore> backing_store) {
-  ArrayBufferTracker::RegisterNew(this, buffer, std::move(backing_store));
+void Heap::RegisterNewArrayBuffer(JSArrayBuffer buffer) {
+  ArrayBufferTracker::RegisterNew(this, buffer);
 }
 
-std::shared_ptr<BackingStore> Heap::UnregisterBackingStore(
-    JSArrayBuffer buffer) {
-  return ArrayBufferTracker::Unregister(this, buffer);
-}
-
-std::shared_ptr<BackingStore> Heap::LookupBackingStore(JSArrayBuffer buffer) {
-  return ArrayBufferTracker::Lookup(this, buffer);
+void Heap::UnregisterArrayBuffer(JSArrayBuffer buffer) {
+  ArrayBufferTracker::Unregister(this, buffer);
 }
 
 void Heap::ConfigureInitialOldGenerationSize() {
@@ -4914,9 +4908,9 @@ HeapObject Heap::AllocateRawWithLightRetry(int size, AllocationType allocation,
   return HeapObject();
 }
 
-HeapObject Heap::AllocateRawWithRetryOrFail(int size, AllocationType allocation,
-                                            AllocationOrigin origin,
-                                            AllocationAlignment alignment) {
+HeapObject Heap::AllocateRawWithRetryOrFailSlowPath(
+    int size, AllocationType allocation, AllocationOrigin origin,
+    AllocationAlignment alignment) {
   AllocationResult alloc;
   HeapObject result =
       AllocateRawWithLightRetry(size, allocation, origin, alignment);
@@ -4935,6 +4929,41 @@ HeapObject Heap::AllocateRawWithRetryOrFail(int size, AllocationType allocation,
   // TODO(1181417): Fix this.
   FatalProcessOutOfMemory("CALL_AND_RETRY_LAST");
   return HeapObject();
+}
+
+HeapObject Heap::AllocateRawWithRetryOrFail(int size, AllocationType allocation,
+                                            AllocationOrigin origin,
+                                            AllocationAlignment alignment) {
+  Heap* heap = isolate()->heap();
+  Address* top = heap->NewSpaceAllocationTopAddress();
+  Address* limit = heap->NewSpaceAllocationLimitAddress();
+  if (allocation == AllocationType::kYoung &&
+      alignment == AllocationAlignment::kWordAligned &&
+      size < kMaxRegularHeapObjectSize &&
+      (*limit - *top >= static_cast<unsigned>(size)) &&
+      V8_LIKELY(!FLAG_single_generation && FLAG_inline_new)) {
+    HeapObject obj = HeapObject::FromAddress(*top);
+    *top += size;
+    heap->CreateFillerObjectAt(obj.address(), size, ClearRecordedSlots::kNo);
+    MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size);
+    return obj;
+  }
+  return AllocateRawWithRetryOrFailSlowPath(size, allocation, origin,
+                                            alignment);
+}
+
+HeapObject Heap::AllocateRawYoungWithRetryOrFail(
+    int size, AllocationOrigin origin, AllocationAlignment alignment) {
+  HeapObject result;
+  AllocationResult alloc = AllocateRawYoung(size, origin, alignment);
+  if (alloc.To(&result)) {
+    DCHECK(result != ReadOnlyRoots(this).exception());
+    return result;
+  }
+  CollectGarbage(alloc.RetrySpace(),
+                 GarbageCollectionReason::kAllocationFailure);
+  return AllocateRawWithRetryOrFail(size, AllocationType::kYoung, origin,
+                                    alignment);
 }
 
 // TODO(jkummerow): Refactor this. AllocateRaw should take an "immovability"
