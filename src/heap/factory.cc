@@ -209,10 +209,24 @@ HeapObject Factory::AllocateRawWithImmortalMap(int size,
                                                AllocationType allocation,
                                                Map map,
                                                AllocationAlignment alignment) {
-  HeapObject result = isolate()->heap()->AllocateRawWithRetryOrFail(
-      size, allocation, alignment);
-  result.set_map_after_allocation(map, SKIP_WRITE_BARRIER);
-  return result;
+  HeapObject obj;
+  Heap* heap = isolate()->heap();
+  Address* top = heap->NewSpaceAllocationTopAddress();
+  Address* limit = heap->NewSpaceAllocationLimitAddress();
+  if (allocation == AllocationType::kYoung &&
+      alignment == AllocationAlignment::kWordAligned &&
+      V8_LIKELY(!FLAG_single_generation) && V8_LIKELY(FLAG_inline_new) &&
+      size < kMaxRegularHeapObjectSize && (*limit >= *top + size) &&
+      FLAG_inline_new) {
+    obj = HeapObject::FromAddress(*top);
+    *top += size;
+    heap->CreateFillerObjectAt(obj.address(), size, ClearRecordedSlots::kNo);
+    MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size);
+  } else {
+    obj = heap->AllocateRawWithRetryOrFail(size, allocation, alignment);
+  }
+  obj.set_map_after_allocation(map, SKIP_WRITE_BARRIER);
+  return obj;
 }
 
 HeapObject Factory::AllocateRawWithAllocationSite(

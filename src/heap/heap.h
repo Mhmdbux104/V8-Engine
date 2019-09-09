@@ -1738,6 +1738,12 @@ class Heap {
       int size_in_bytes, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kWordAligned);
+  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRawYoung(
+      int size_in_bytes, AllocationOrigin origin = AllocationOrigin::kRuntime,
+      AllocationAlignment alignment = kWordAligned);
+  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRawOld(
+      int size_in_bytes, AllocationOrigin origin = AllocationOrigin::kRuntime,
+      AllocationAlignment alignment = kWordAligned);
 
   // This method will try to perform an allocation of a given size of a given
   // AllocationType. If the allocation fails, a regular full garbage collection
@@ -1769,6 +1775,14 @@ class Heap {
     return AllocateRawWithRetryOrFail(size, allocation,
                                       AllocationOrigin::kRuntime, alignment);
   }
+
+  HeapObject AllocateRawWithRetryOrFailSlowPath(
+      int size, AllocationType allocation, AllocationOrigin origin,
+      AllocationAlignment alignment = kWordAligned);
+
+  HeapObject AllocateRawYoungWithRetryOrFail(
+      int size, AllocationOrigin origin,
+      AllocationAlignment alignment = kWordAligned);
 
   HeapObject AllocateRawCodeInLargeObjectSpace(int size);
 
