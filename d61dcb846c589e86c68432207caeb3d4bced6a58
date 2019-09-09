@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30a380f5_a694a460",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-09T12:11:39Z",
+      "side": 0,
+      "message": "@Georg after our offline discussion, I tried getting the optional\u003cJSFunctionRef\u003e back to a MaybeHandle, but this one here allocates a handle, so it\u0027s not only a matter of converting the Handle to a Ref. PTAL.",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "d61dcb846c589e86c68432207caeb3d4bced6a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
