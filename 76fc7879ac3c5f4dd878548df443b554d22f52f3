@@ -22,6 +22,30 @@
       "revId": "76fc7879ac3c5f4dd878548df443b554d22f52f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf660d71_00aa6ed7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1356117
+      },
+      "writtenOn": "2019-09-09T15:03:24Z",
+      "side": 1,
+      "message": "We changed the logic of the ticks to count down to zero, so it needs to be either a valid value or uninitialized. Thanks, changing this to your suggestion! :)",
+      "parentUuid": "2c84cd87_eca436aa",
+      "range": {
+        "startLine": 3899,
+        "startChar": 51,
+        "endLine": 3899,
+        "endChar": 70
+      },
+      "revId": "76fc7879ac3c5f4dd878548df443b554d22f52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
