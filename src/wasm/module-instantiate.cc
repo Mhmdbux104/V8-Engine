@@ -1187,7 +1187,7 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
     return true;
   }
 
-  if (enabled_.bigint && global.type == kWasmI64) {
+  if (enabled_.bigint && global.type == kWasmI64 && value->IsBigInt()) {
     Handle<BigInt> bigint;
 
     if (!BigInt::FromObject(isolate_, value).ToHandle(&bigint)) {
