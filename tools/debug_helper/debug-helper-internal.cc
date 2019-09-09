@@ -55,4 +55,8 @@ void TqObject::Visit(TqObjectVisitor* visitor) const {
   visitor->VisitObject(this);
 }
 
+bool TqObject::IsSuperclassOf(const TqObject* other) const {
+  return GetName() != other->GetName();
+}
+
 }  // namespace v8_debug_helper_internal
