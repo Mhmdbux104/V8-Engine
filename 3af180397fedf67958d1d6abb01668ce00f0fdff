@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e4d227_0501ef7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T08:18:32Z",
+      "side": 1,
+      "message": "Please delete this confusing message, even better replace it with a real one.",
+      "revId": "3af180397fedf67958d1d6abb01668ce00f0fdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

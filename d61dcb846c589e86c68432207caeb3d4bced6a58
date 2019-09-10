@@ -22,6 +22,30 @@
       "revId": "d61dcb846c589e86c68432207caeb3d4bced6a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd05019_4ee3579f",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T08:18:32Z",
+      "side": 0,
+      "message": "I don\u0027t see how this allocates a handle. What error are you getting?",
+      "parentUuid": "30a380f5_a694a460",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "d61dcb846c589e86c68432207caeb3d4bced6a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
