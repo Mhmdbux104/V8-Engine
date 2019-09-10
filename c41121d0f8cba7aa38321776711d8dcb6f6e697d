@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9617798_e25834d8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-09-10T16:42:36Z",
+      "side": 1,
+      "message": "No need for a backslash here.",
+      "range": {
+        "startLine": 223,
+        "startChar": 66,
+        "endLine": 223,
+        "endChar": 68
+      },
+      "revId": "c41121d0f8cba7aa38321776711d8dcb6f6e697d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
