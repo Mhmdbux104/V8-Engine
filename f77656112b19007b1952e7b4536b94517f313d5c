@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14add0b8_accb5d59",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-10T15:25:50Z",
+      "side": 1,
+      "message": "nit: Lets move this DCHECK down to the end of the loop body, now that the nop-filling is gone. This way it covers the last iteration as well, and feels more naturally placed IMHO.",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 43
+      },
+      "revId": "f77656112b19007b1952e7b4536b94517f313d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
