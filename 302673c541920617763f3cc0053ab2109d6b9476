@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "b5402047_a18f0ab9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-09-10T08:06:26Z",
+      "side": 1,
+      "message": "I see what you did there; this nicely avoids the need to rewrite all existing V8 JS tests that simply call `gc()`.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 64
+      },
+      "revId": "302673c541920617763f3cc0053ab2109d6b9476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba8a6684_2daa9f70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-09-10T08:06:26Z",
+      "side": 1,
+      "message": "This is for backwards compatibility with e.g. `gc(true)`, right? If so, let\u0027s mention that nuance in the description, since without knowing that context I\u0027d have been surprised.",
+      "revId": "302673c541920617763f3cc0053ab2109d6b9476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e8f9eea_f6831b6a",
         "filename": "src/extensions/gc-extension.cc",
         "patchSetId": 4
