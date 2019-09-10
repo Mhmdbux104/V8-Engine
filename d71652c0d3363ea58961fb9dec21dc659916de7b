@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5832121_cd66b43e",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-09-10T04:49:23Z",
+      "side": 1,
+      "message": "nit: Extract into a small private method \"ShouldAddMessageOfKind\" or similar",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "d71652c0d3363ea58961fb9dec21dc659916de7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
