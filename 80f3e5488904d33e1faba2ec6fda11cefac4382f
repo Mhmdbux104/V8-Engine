@@ -34,6 +34,24 @@
       "revId": "80f3e5488904d33e1faba2ec6fda11cefac4382f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb01fe5_ae917615",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-09-10T17:08:07Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t clear, I meant if you don\u0027t use DefineSameAsFirst here, I think you can get rid of one instruction - i.e. the last movaps seems unnecessary to me. My rough idea of what this would look like - src0, src1, and dst are three separate registers so the codegen would boil down to -\n\n__ movaps(tmp2, src1)\n__ pcmpgtq(tmp2, src0)\n__ movaps(dst, src1)\n__ blendvpd(dst, src0)\n\nThis uses the same number of registers anyway, we just use it here as a dst register instead of a temp register. Wdyt?",
+      "parentUuid": "d669cbdd_63cb71a8",
+      "revId": "80f3e5488904d33e1faba2ec6fda11cefac4382f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
