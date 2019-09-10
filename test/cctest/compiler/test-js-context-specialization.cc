@@ -33,8 +33,23 @@ class ContextSpecializationTester : public HandleAndZoneScope {
         jsgraph_(main_isolate(), graph(), common(), &javascript_, &simplified_,
                  &machine_),
         reducer_(main_zone(), graph(), &tick_counter_),
-        js_heap_broker_(main_isolate(), main_zone(), FLAG_trace_heap_broker),
-        spec_(&reducer_, jsgraph(), &js_heap_broker_, context,
+        js_heap_broker_(std::make_unique<JSHeapBroker>(
+            main_isolate(), main_zone(), FLAG_trace_heap_broker)),
+        spec_(&reducer_, jsgraph(), js_heap_broker_.get(), context,
+              MaybeHandle<JSFunction>()) {}
+
+  ContextSpecializationTester(Maybe<OuterContext> context, JSHeapBroker* broker)
+      : canonical_(main_isolate()),
+        graph_(new (main_zone()) Graph(main_zone())),
+        common_(main_zone()),
+        javascript_(main_zone()),
+        machine_(main_zone()),
+        simplified_(main_zone()),
+        jsgraph_(main_isolate(), graph(), common(), &javascript_, &simplified_,
+                 &machine_),
+        reducer_(main_zone(), graph(), &tick_counter_),
+        js_heap_broker_(broker),
+        spec_(&reducer_, jsgraph(), js_heap_broker_.get(), context,
               MaybeHandle<JSFunction>()) {}
 
   JSContextSpecialization* spec() { return &spec_; }
@@ -52,7 +67,7 @@ class ContextSpecializationTester : public HandleAndZoneScope {
   void CheckContextInputAndDepthChanges(Node* node, Node* expected_new_context,
                                         size_t expected_new_depth);
 
-  JSHeapBroker* broker() { return &js_heap_broker_; }
+  JSHeapBroker* broker() { return js_heap_broker_.get(); }
 
  private:
   TickCounter tick_counter_;
@@ -64,7 +79,7 @@ class ContextSpecializationTester : public HandleAndZoneScope {
   SimplifiedOperatorBuilder simplified_;
   JSGraph jsgraph_;
   GraphReducer reducer_;
-  JSHeapBroker js_heap_broker_;
+  std::unique_ptr<JSHeapBroker> js_heap_broker_;
   JSContextSpecialization spec_;
 };
 
@@ -347,7 +362,12 @@ TEST(ReduceJSLoadContext3) {
   context_object0->set(slot_index, *slot_value0);
   context_object1->set(slot_index, *slot_value1);
 
-  ContextSpecializationTester t(Just(OuterContext(context_object1, 0)));
+  std::unique_ptr<JSHeapBroker> broker = std::make_unique<JSHeapBroker>(
+      handle_zone_scope.main_isolate(), handle_zone_scope.main_zone(),
+      FLAG_trace_heap_broker);
+  ContextSpecializationTester t(
+      Just(OuterContext(ContextRef(broker.get(), context_object1), 0)),
+      broker.release());
 
   Node* start = t.graph()->NewNode(t.common()->Start(2));
   t.graph()->SetStart(start);
@@ -585,7 +605,12 @@ TEST(ReduceJSStoreContext3) {
   context_object0->set(slot_index, *slot_value0);
   context_object1->set(slot_index, *slot_value1);
 
-  ContextSpecializationTester t(Just(OuterContext(context_object1, 0)));
+  std::unique_ptr<JSHeapBroker> broker = std::make_unique<JSHeapBroker>(
+      handle_zone_scope.main_isolate(), handle_zone_scope.main_zone(),
+      FLAG_trace_heap_broker);
+  ContextSpecializationTester t(
+      Just(OuterContext(ContextRef(broker.get(), context_object1), 0)),
+      broker.release());
 
   Node* start = t.graph()->NewNode(t.common()->Start(2));
   t.graph()->SetStart(start);
