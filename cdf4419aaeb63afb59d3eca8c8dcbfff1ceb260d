@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19456d75_4e59e395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-10T14:59:24Z",
+      "side": 1,
+      "message": "nit: Rather remove this. Only add to the CL description what should be persisted in git. This comment is fine to send as a message here in the code review tools.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 103
+      },
+      "revId": "cdf4419aaeb63afb59d3eca8c8dcbfff1ceb260d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b64a83f_89839268",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-10T14:59:24Z",
+      "side": 1,
+      "message": "This requires a tracker prefix to distinguish from chromium bugs:\nBug: v8:9694",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "cdf4419aaeb63afb59d3eca8c8dcbfff1ceb260d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
