@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c5cc6bd8_721f1819",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-09-10T15:42:36Z",
+      "side": 1,
+      "message": "Agree, as discussed offline let\u0027s do this in a followup.",
+      "parentUuid": "fe7fb25e_0fda4073",
+      "revId": "2e6ec4913d4009bf2947dcc37d3e1d93c3191642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "576cc0a7_931c3b2e",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-10T15:13:06Z",
       "side": 1,
       "message": "Once the type is cleared, I don\u0027t think we track it anymore. Could we just handle this inline? (Don\u0027t check the type if so?)",
+      "revId": "2e6ec4913d4009bf2947dcc37d3e1d93c3191642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc32411_a3a56bf9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-09-10T15:42:36Z",
+      "side": 1,
+      "message": "Will do, also in a followup (to get separate performance profiles to these code merge changes)",
+      "parentUuid": "576cc0a7_931c3b2e",
       "revId": "2e6ec4913d4009bf2947dcc37d3e1d93c3191642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
