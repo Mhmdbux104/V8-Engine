@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed2eb6ad_b0aaa6f3",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T12:21:21Z",
+      "side": 1,
+      "message": "Did you see my earlier comment on why I don\u0027t like this approach?",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f573908c_caec71b7",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T12:21:21Z",
+      "side": 1,
+      "message": "Please keep pipeline changes out of this CL.",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b73b62_54c848d1",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T12:21:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand the comment. Setting search_distance \u003d 24 doubles the search distance?",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f425437_8d031a66",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T12:21:21Z",
+      "side": 1,
+      "message": "search_distance should be 1 each time (or else we will be skipping contexts) and we must abort when previous(...) doesn\u0027t decrease it.",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba49ee1_fe082fa9",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T12:21:21Z",
+      "side": 1,
+      "message": "Is this always the same as info-\u003econtext? Do we still need the latter?",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
