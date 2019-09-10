@@ -10,7 +10,13 @@
 namespace v8 {
 namespace internal {
 
-const int BYTECODE_MASK = 0xff;
+// Maximum number of bytecodes that will be used (next power of 2 of actually
+// defined bytecodes).
+// All slots between the last actually defined bytecode and maximum id will be
+// filled with BREAKs, indicating an invalid operation. This way using
+// BYTECODE_MASK guarantees no OOB access to the dispatch table.
+const int MAX_BYTECODE_ID = 1 << 6;
+const int BYTECODE_MASK = MAX_BYTECODE_ID - 1;
 // The first argument is packed in with the byte code in one word, but so it
 // has 24 bits, but it can be positive and negative so only use 23 bits for
 // positive values.
@@ -72,8 +78,25 @@ const int BYTECODE_SHIFT = 8;
   V(SET_CURRENT_POSITION_FROM_END, 51, 4) /* bc8 idx24 */                      \
   V(CHECK_CURRENT_POSITION, 52, 8)        /* bc8 idx24 addr32 */
 
+/* TODO(pthier): Find a way to fill up with BREAKs automatically (at compile
+ * time)*/
+#define BYTECODE_FILLER_ITERATOR(V) \
+  V(BREAK, 53, 4)                   \
+  V(BREAK, 54, 4)                   \
+  V(BREAK, 55, 4)                   \
+  V(BREAK, 56, 4)                   \
+  V(BREAK, 57, 4)                   \
+  V(BREAK, 58, 4)                   \
+  V(BREAK, 59, 4)                   \
+  V(BREAK, 60, 4)                   \
+  V(BREAK, 61, 4)                   \
+  V(BREAK, 62, 4)                   \
+  V(BREAK, 63, 4)
+
 #define COUNT(...) +1
 static constexpr int kRegExpBytecodeCount = BYTECODE_ITERATOR(COUNT);
+static constexpr int kRegExpBytecodeFillerCount =
+    BYTECODE_FILLER_ITERATOR(COUNT);
 #undef COUNT
 
 // Just making sure we assigned values above properly. They should be
@@ -81,6 +104,11 @@ static constexpr int kRegExpBytecodeCount = BYTECODE_ITERATOR(COUNT);
 // TODO(jgruber): Do not explicitly assign values, instead generate them
 // implicitly from the list order.
 STATIC_ASSERT(kRegExpBytecodeCount == 53);
+
+// Make sure every bytecode we get by using BYTECODE_MASK is well defined.
+STATIC_ASSERT(kRegExpBytecodeCount < MAX_BYTECODE_ID);
+STATIC_ASSERT(kRegExpBytecodeCount + kRegExpBytecodeFillerCount ==
+              MAX_BYTECODE_ID);
 
 #define DECLARE_BYTECODES(name, code, length) \
   static constexpr int BC_##name = code;
