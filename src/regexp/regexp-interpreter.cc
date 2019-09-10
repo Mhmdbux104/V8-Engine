@@ -298,8 +298,12 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
 
 #if V8_USE_COMPUTED_GOTO
 #define DECLARE_DISPATCH_TABLE_ENTRY(name, code, length) &&BC_##name,
-  static const void* const dispatch_table[] = {
-      BYTECODE_ITERATOR(DECLARE_DISPATCH_TABLE_ENTRY)};
+  // clang-format off
+  static const void* const dispatch_table[MAX_BYTECODE_ID] = {
+      BYTECODE_ITERATOR(DECLARE_DISPATCH_TABLE_ENTRY)
+      BYTECODE_FILLER_ITERATOR(DECLARE_DISPATCH_TABLE_ENTRY)
+  };
+  // clang-format on
 #undef DECLARE_DISPATCH_TABLE_ENTRY
 #endif
 
