@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f54823ec_6c405c9b",
+        "filename": "src/compiler/backend/mips/code-generator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3476,
+      "author": {
+        "id": 1355070
+      },
+      "writtenOn": "2019-09-10T02:04:55Z",
+      "side": 1,
+      "message": "Yes, I will correct this. Thanks.",
+      "parentUuid": "6d3f7ef6_8f87a560",
+      "range": {
+        "startLine": 3476,
+        "startChar": 25,
+        "endLine": 3476,
+        "endChar": 27
+      },
+      "revId": "51ea31d1683ba8813f0e986d0adf40af3851b574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fac799b_58c16097",
         "filename": "src/compiler/backend/mips64/code-generator-mips64.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "51ea31d1683ba8813f0e986d0adf40af3851b574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2930985_deae5810",
+        "filename": "src/compiler/backend/mips64/code-generator-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3635,
+      "author": {
+        "id": 1355070
+      },
+      "writtenOn": "2019-09-10T02:04:55Z",
+      "side": 1,
+      "message": "Likewise.",
+      "parentUuid": "4fac799b_58c16097",
+      "range": {
+        "startLine": 3635,
+        "startChar": 25,
+        "endLine": 3635,
+        "endChar": 27
+      },
+      "revId": "51ea31d1683ba8813f0e986d0adf40af3851b574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
