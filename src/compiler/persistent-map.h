@@ -72,6 +72,8 @@ class PersistentMap {
     return GetFocusedValue(tree, key);
   }
 
+  bool contains(const Key& key) const { return Get(key) != def_value_; }
+
   // Add or overwrite an existing key-value pair.
   void Set(Key key, Value value);
 
@@ -98,6 +100,8 @@ class PersistentMap {
     return iterator::begin(tree_, def_value_);
   }
   iterator end() const { return iterator::end(def_value_); }
+
+  bool empty() const { return begin() == end(); }
 
   // Iterator to traverse two maps in lockstep, producing matching value pairs
   // for each key where at least one value is different from the respective
