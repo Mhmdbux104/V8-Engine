@@ -538,6 +538,12 @@
 }],  # 'arch == arm64 and mode == debug and simulator_run'
 
 ##############################################################################
+['arch == arm64 and mode == debug and simulator_run', {
+  # https://crbug.com/v8/9696
+  'bit-not': [SKIP],
+}],  # 'arch == arm64 and mode == debug and simulator_run'
+
+##############################################################################
 ['asan == True', {
   # Skip tests not suitable for ASAN.
   'big-array-literal': [SKIP],
