@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77e419d4_20369ad8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-09-10T08:16:51Z",
+      "side": 1,
+      "message": "Yip.",
+      "parentUuid": "b5402047_a18f0ab9",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 64
+      },
+      "revId": "302673c541920617763f3cc0053ab2109d6b9476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a6684_2daa9f70",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "302673c541920617763f3cc0053ab2109d6b9476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2712f7cc_6e8d93b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-09-10T08:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8a6684_2daa9f70",
+      "revId": "302673c541920617763f3cc0053ab2109d6b9476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
