@@ -46,6 +46,30 @@
       "revId": "d61dcb846c589e86c68432207caeb3d4bced6a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8960bc87_9f781a7b",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-10T09:00:19Z",
+      "side": 0,
+      "message": "My bad, it doesn\u0027t allocate indeed. Turning it back to a MaybeHandle.",
+      "parentUuid": "edd05019_4ee3579f",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "d61dcb846c589e86c68432207caeb3d4bced6a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
