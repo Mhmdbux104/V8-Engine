@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92e572c9_03770007",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:27:39Z",
+      "side": 1,
+      "message": "There\u0027s no need to put this on the ContextData as well, just implement it directly for ContextRef in terms of map().instance_type(), no matter what the broker mode is.",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df60480_8b6c153b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:27:39Z",
+      "side": 1,
+      "message": "As mentioned earlier, please leave changes to the pipeline out of this CL (modulo the context stuff of course).",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67752203_8c2faf4c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:27:39Z",
+      "side": 1,
+      "message": "Why is this needed now (same question below)?",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b21fc9_95d3c887",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:27:39Z",
+      "side": 1,
+      "message": "Please leave these string-related changes out of the CL, I\u0027d like to review them separately.",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d71a0368_c4c2eb35",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:27:39Z",
+      "side": 1,
+      "message": "Can this be null at all?",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5362b0_420dc7f4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:27:39Z",
+      "side": 1,
+      "message": "How about CellRef to make it clear what the constant is in that case.",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

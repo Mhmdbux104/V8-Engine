@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "6b6342cf_95155ce7",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:27:39Z",
+      "side": 1,
+      "message": "It will be true if, as I suggested, we always serialize the function\u0027s context chain.",
+      "parentUuid": "c6de3351_f1aa4a23",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba49ee1_fe082fa9",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 14
