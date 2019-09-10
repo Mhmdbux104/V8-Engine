@@ -22,6 +22,30 @@
       "revId": "302673c541920617763f3cc0053ab2109d6b9476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4c8ad0_4d82170d",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-09-10T07:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e8f9eea_f6831b6a",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "302673c541920617763f3cc0053ab2109d6b9476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
