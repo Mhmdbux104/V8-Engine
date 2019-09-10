@@ -249,13 +249,38 @@ struct VirtualContext {
     return HandleComparator<Context>()(context, other.context) &&
            distance < other.distance;
   }
+  struct Hash {
+    size_t operator()(const VirtualContext& vcontext) const {
+      return base::hash_combine(vcontext.distance,
+                                Handle<Context>::hash()(vcontext.context));
+    }
+  };
+  struct Equals {
+    bool operator()(const VirtualContext& lhs,
+                    const VirtualContext& rhs) const {
+      return lhs.distance == rhs.distance && lhs.context.equals(rhs.context);
+    }
+  };
 };
 
 class FunctionBlueprint;
-using ConstantsSet = ZoneSet<Handle<Object>, HandleComparator<Object>>;
-using VirtualContextsSet = ZoneSet<VirtualContext>;
-using MapsSet = ZoneSet<Handle<Map>, HandleComparator<Map>>;
-using BlueprintsSet = ZoneSet<FunctionBlueprint>;
+struct FunctionBlueprintHash {
+  size_t operator()(const FunctionBlueprint& blueprint) const;
+};
+struct FunctionBlueprintEquals {
+  bool operator()(const FunctionBlueprint& lhs,
+                  const FunctionBlueprint& rhs) const;
+};
+
+using ConstantsSet = ZoneUnorderedSet<Handle<Object>, Handle<Object>::hash,
+                                      Handle<Object>::equal_to>;
+using VirtualContextsSet =
+    ZoneUnorderedSet<VirtualContext, VirtualContext::Hash,
+                     VirtualContext::Equals>;
+using MapsSet =
+    ZoneUnorderedSet<Handle<Map>, Handle<Map>::hash, Handle<Map>::equal_to>;
+using BlueprintsSet = ZoneUnorderedSet<FunctionBlueprint, FunctionBlueprintHash,
+                                       FunctionBlueprintEquals>;
 
 class Hints {
  public:
@@ -313,11 +338,26 @@ class FunctionBlueprint {
                                               other.feedback_vector_);
   }
 
+  friend struct FunctionBlueprintHash;
+  friend struct FunctionBlueprintEquals;
+
  private:
   Handle<SharedFunctionInfo> shared_;
   Handle<FeedbackVector> feedback_vector_;
   Hints context_hints_;
 };
+
+size_t FunctionBlueprintHash::operator()(
+    const FunctionBlueprint& blueprint) const {
+  return base::hash_combine(
+      Handle<SharedFunctionInfo>::hash()(blueprint.shared_),
+      Handle<FeedbackVector>::hash()(blueprint.feedback_vector_));
+}
+bool FunctionBlueprintEquals::operator()(const FunctionBlueprint& lhs,
+                                         const FunctionBlueprint& rhs) const {
+  return lhs.shared_.equals(rhs.shared_) &&
+         lhs.feedback_vector_.equals(rhs.feedback_vector_);
+}
 
 class CompilationSubject {
  public:
@@ -529,9 +569,9 @@ Hints::Hints(Zone* zone)
 
 #ifdef ENABLE_SLOW_DCHECKS
 namespace {
-template <typename K, typename Compare>
-bool SetIncludes(ZoneSet<K, Compare> const& lhs,
-                 ZoneSet<K, Compare> const& rhs) {
+template <typename K, typename Hash, typename EqualTo>
+bool SetIncludes(ZoneUnorderedSet<K, Hash, EqualTo> const& lhs,
+                 ZoneUnorderedSet<K, Hash, EqualTo> const& rhs) {
   return std::all_of(rhs.cbegin(), rhs.cend(),
                      [&](K const& x) { return lhs.find(x) != lhs.cend(); });
 }
@@ -1972,6 +2012,9 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 2) {
         Hints const& resolution_hints = arguments[1];
         ProcessHintsForPromiseResolve(resolution_hints);
+      } else {
+        ProcessHintsForPromiseResolve(Hints::SingleConstant(
+            broker()->isolate()->factory()->undefined_value(), zone()));
       }
       break;
     case Builtins::kPromiseInternalResolve:
@@ -1980,9 +2023,13 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 3) {
         Hints const& resolution_hints = arguments[2];
         ProcessHintsForPromiseResolve(resolution_hints);
+      } else {
+        ProcessHintsForPromiseResolve(Hints::SingleConstant(
+            broker()->isolate()->factory()->undefined_value(), zone()));
       }
       break;
     case Builtins::kRegExpPrototypeTest:
+    case Builtins::kRegExpPrototypeTestFast:
       // For JSCallReducer::ReduceRegExpPrototypeTest.
       if (arguments.size() >= 1 &&
           speculation_mode != SpeculationMode::kDisallowSpeculation) {
@@ -2112,12 +2159,11 @@ void SerializerForBackgroundCompilation::ProcessHintsForHasInPrototypeChain(
 
 void SerializerForBackgroundCompilation::ProcessHintsForPromiseResolve(
     Hints const& resolution_hints) {
+  NameRef then(broker(), broker()->isolate()->factory()->then_string());
   auto processMap = [&](Handle<Map> map) {
-    broker()->GetPropertyAccessInfo(
-        MapRef(broker(), map),
-        NameRef(broker(), broker()->isolate()->factory()->then_string()),
-        AccessMode::kLoad, dependencies(),
-        SerializationPolicy::kSerializeIfNeeded);
+    broker()->GetPropertyAccessInfo(MapRef(broker(), map), then,
+                                    AccessMode::kLoad, dependencies(),
+                                    SerializationPolicy::kSerializeIfNeeded);
   };
 
   for (auto hint : resolution_hints.constants()) {
@@ -2165,6 +2211,7 @@ PropertyAccessInfo SerializerForBackgroundCompilation::ProcessMapForRegExpTest(
 
 void SerializerForBackgroundCompilation::ProcessHintsForRegExpTest(
     Hints const& regexp_hints) {
+  NameRef(broker(), broker()->isolate()->factory()->exec_string());
   for (auto hint : regexp_hints.constants()) {
     if (!hint->IsJSRegExp()) continue;
     Handle<JSRegExp> regexp(Handle<JSRegExp>::cast(hint));
@@ -2209,6 +2256,9 @@ void ProcessMapForFunctionBind(MapRef map) {
 
 void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
     Hints const& receiver_hints) {
+  ReadOnlyRoots roots(broker()->isolate());
+  StringRef length_string(broker(), roots.length_string_handle());
+  StringRef name_string(broker(), roots.name_string_handle());
   for (auto constant : receiver_hints.constants()) {
     if (!constant->IsJSFunction()) continue;
     JSFunctionRef function(broker(), constant);
@@ -2521,6 +2571,10 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
       FunctionTemplateInfoRef fti(broker(), access_info.constant());
       if (fti.has_call_code()) fti.SerializeCallCode();
     }
+  } else if (access_info.IsModuleExport() &&
+             !access_info.constant().is_null()) {
+    // For JSNativeContextSpecialization::BuildPropertyLoad
+    ObjectRef(broker(), access_info.constant());
   }
 
   // For PropertyAccessBuilder::TryBuildLoadConstantDataField
@@ -2643,6 +2697,8 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
 
   JSGlobalProxyRef global_proxy =
       broker()->target_native_context().global_proxy_object();
+  ObjectRef prototype_string(
+      broker(), broker()->isolate()->factory()->prototype_string());
   for (Handle<Object> hint : receiver.constants()) {
     ObjectRef object(broker(), hint);
     if (access_mode == AccessMode::kLoad && object.IsJSObject()) {
@@ -2660,8 +2716,7 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
     }
     // For JSNativeContextSpecialization::ReduceJSLoadNamed.
     if (access_mode == AccessMode::kLoad && object.IsJSFunction() &&
-        feedback.name().equals(ObjectRef(
-            broker(), broker()->isolate()->factory()->prototype_string()))) {
+        feedback.name().equals(prototype_string)) {
       JSFunctionRef function = object.AsJSFunction();
       function.Serialize();
       if (new_accumulator_hints != nullptr && function.has_prototype()) {
