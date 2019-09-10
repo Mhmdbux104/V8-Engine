@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e06ec71a_81dced6d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-10T13:47:20Z",
+      "side": 1,
+      "message": "Now I saw it, please look at the modified version.",
+      "parentUuid": "ed2eb6ad_b0aaa6f3",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f573908c_caec71b7",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 14
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-10T12:21:21Z",
       "side": 1,
       "message": "Please keep pipeline changes out of this CL.",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee21e57_0ee1427e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-10T13:47:20Z",
+      "side": 1,
+      "message": "These changes were only moving furniture around in preparation for the move, but okay.",
+      "parentUuid": "f573908c_caec71b7",
       "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6fa69b_70c861d8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-10T13:47:20Z",
+      "side": 1,
+      "message": "Set it to 1 instead.",
+      "parentUuid": "39b73b62_54c848d1",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "c6de3351_f1aa4a23",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-10T13:47:20Z",
+      "side": 1,
+      "message": "For now setting it to 1 seems to work, but I\u0027ll think about a change in the interface. Why do you think such a CHECK would hold true?",
+      "parentUuid": "20dfba6c_88adbdbc",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba49ee1_fe082fa9",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 14
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "a96e8efd_9414c1a4",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-10T13:47:20Z",
+      "side": 1,
+      "message": "Yes, should be. I\u0027ll remove the latter.",
+      "parentUuid": "eba49ee1_fe082fa9",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afeeec98_b43777dd",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 14
@@ -119,6 +209,24 @@
       "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7eb534_d073158d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-10T13:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afeeec98_b43777dd",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
