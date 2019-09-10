@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "20dfba6c_88adbdbc",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T12:48:48Z",
+      "side": 1,
+      "message": "On second thought, we should CHECK that it always decreases to 0 and make sure in the serializer that we always serialize the function\u0027s context chain.\n\nFeel free to suggest a nicer interface for doing this.",
+      "parentUuid": "9f425437_8d031a66",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba49ee1_fe082fa9",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 14
@@ -81,6 +99,23 @@
       "writtenOn": "2019-09-10T12:21:21Z",
       "side": 1,
       "message": "Is this always the same as info-\u003econtext? Do we still need the latter?",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afeeec98_b43777dd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T12:48:48Z",
+      "side": 1,
+      "message": "Please make this a separate CL as well so that we still get good test coverage for the other changes.",
       "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
