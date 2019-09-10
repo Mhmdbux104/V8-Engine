@@ -202,15 +202,6 @@ OptimizedCompilationInfo::ReleaseWasmCompilationResult() {
   return std::move(wasm_compilation_result_);
 }
 
-bool OptimizedCompilationInfo::has_context() const {
-  return !closure().is_null();
-}
-
-Context OptimizedCompilationInfo::context() const {
-  DCHECK(has_context());
-  return closure()->context();
-}
-
 bool OptimizedCompilationInfo::has_native_context() const {
   return !closure().is_null() && !closure()->native_context().is_null();
 }
