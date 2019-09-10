@@ -36,9 +36,8 @@ Reduction JSContextSpecialization::ReduceParameter(Node* node) {
   int const index = ParameterIndexOf(node->op());
   if (index == Linkage::kJSCallClosureParamIndex) {
     // Constant-fold the function parameter {node}.
-    Handle<JSFunction> function;
-    if (closure().ToHandle(&function)) {
-      Node* value = jsgraph()->HeapConstant(function);
+    if (closure().has_value()) {
+      Node* value = jsgraph()->Constant(*closure());
       return Replace(value);
     }
   }
@@ -114,7 +113,7 @@ base::Optional<ContextRef> GetSpecializationContext(
       if (maybe_outer.To(&outer) && IsContextParameter(node) &&
           *distance >= outer.distance) {
         *distance -= outer.distance;
-        return ContextRef(broker, outer.context);
+        return outer.context;
       }
       break;
     }

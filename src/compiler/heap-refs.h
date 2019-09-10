@@ -374,6 +374,8 @@ class ContextRef : public HeapObjectRef {
       int index, SerializationPolicy policy =
                      SerializationPolicy::kAssumeSerialized) const;
 
+  bool IsModuleContext() const;
+
   // We only serialize the ScopeInfo if certain Promise
   // builtins are called.
   void SerializeScopeInfo();
