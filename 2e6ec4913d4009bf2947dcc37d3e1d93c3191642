@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe7fb25e_0fda4073",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-10T15:13:06Z",
+      "side": 1,
+      "message": "We don\u0027t really need to miss here, we could just update the handlerword...",
+      "revId": "2e6ec4913d4009bf2947dcc37d3e1d93c3191642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576cc0a7_931c3b2e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-10T15:13:06Z",
+      "side": 1,
+      "message": "Once the type is cleared, I don\u0027t think we track it anymore. Could we just handle this inline? (Don\u0027t check the type if so?)",
+      "revId": "2e6ec4913d4009bf2947dcc37d3e1d93c3191642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
