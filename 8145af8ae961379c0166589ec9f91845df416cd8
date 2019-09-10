@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "2c0e5718_6b7a1b15",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:31:22Z",
+      "side": 1,
+      "message": "Here\u0027s what I had in mind:\n\nContextRef current \u003d closure.context();\nwhile (!current.IsNativeContext()) {\n  if (current.IsModuleContext()) {\n    return Just(OuterContext(current, distance));\n  }\n  size_t distance \u003d 1;\n  current \u003d current.previous(\u0026distance);\n  CHECK_EQ(*distance, 0);\n}\nreturn Nothing\u003cOuterContext\u003e();",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc0c092_1517c0cb",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-10T15:31:22Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 1243,
+        "startChar": 48,
+        "endLine": 1243,
+        "endChar": 64
+      },
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9df60480_8b6c153b",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 16
