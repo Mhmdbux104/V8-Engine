@@ -209,9 +209,6 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   void SetWasmCompilationResult(std::unique_ptr<wasm::WasmCompilationResult>);
   std::unique_ptr<wasm::WasmCompilationResult> ReleaseWasmCompilationResult();
 
-  bool has_context() const;
-  Context context() const;
-
   bool has_native_context() const;
   NativeContext native_context() const;
 

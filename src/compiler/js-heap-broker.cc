@@ -610,6 +610,8 @@ class ContextData : public HeapObjectData {
       JSHeapBroker* broker, int index,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
+  bool IsModuleContext() const;
+
  private:
   ZoneMap<int, ObjectData*> slots_;
   ContextData* previous_ = nullptr;
@@ -1052,6 +1054,10 @@ class MapData : public HeapObjectData {
 
   bool serialized_for_element_store_ = false;
 };
+
+bool ContextData::IsModuleContext() const {
+  return map()->instance_type() == MODULE_CONTEXT_TYPE;
+}
 
 AccessorInfoData::AccessorInfoData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<AccessorInfo> object)
@@ -2246,6 +2252,15 @@ base::Optional<ObjectRef> ContextRef::get(int index,
     return ObjectRef(broker(), optional_slot);
   }
   return base::nullopt;
+}
+
+bool ContextRef::IsModuleContext() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference handle_dereference;
+    return object()->IsModuleContext();
+  }
+  ContextData* context_data = data()->AsContext();
+  return context_data->IsModuleContext();
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
