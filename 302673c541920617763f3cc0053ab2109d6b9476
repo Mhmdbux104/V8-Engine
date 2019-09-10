@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e8f9eea_f6831b6a",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-10T07:51:17Z",
+      "side": 1,
+      "message": "These parts can be extracted into a function.",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "302673c541920617763f3cc0053ab2109d6b9476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
