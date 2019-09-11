@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "e8a2e362_5a407535",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-11T13:12:26Z",
+      "side": 1,
+      "message": "Ok, in that case I would expect the following code:\n\n      if (arguments.size() \u003e\u003d 1) {\n        Hints const\u0026 resolution_hints \u003d arguments.size() \u003e\u003d 2\n            ? arguments[1]\n            : Hints::SingleConstant(\n                 broker()-\u003eisolate()-\u003efactory()-\u003eundefined_value(), zone());\n        ProcessHintsForPromiseResolve(resolution_hints);\n      }\n\nIf arguments.size() \u003e\u003d 1 holds vacuously, we can remove that (also in other cases?).",
+      "parentUuid": "f5df086c_12621423",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69b21fc9_95d3c887",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 16
@@ -224,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "76701816_39f2de04",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-11T13:12:26Z",
+      "side": 1,
+      "message": "1) So far all string constants are serialized in InitializeAndStartSerializing, that\u0027s why I don\u0027t like some of them now appearing here in various places. We should either have a plan for moving them all into the serializer functions or keep them all in the initialization code.\n\n2) At least the \"then\" string is already serialized in the above mentioned function.\n\n3) Why do you mix two styles of accessing the strings here, once using factory and once using ReadOnlyRoots?",
+      "parentUuid": "f8eea166_0f165d20",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d71a0368_c4c2eb35",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 16
@@ -253,6 +289,24 @@
       "side": 1,
       "message": "In the tests no, but it\u0027s a sanity check. I could turn it into a CHECK if that would be better?",
       "parentUuid": "d71a0368_c4c2eb35",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0bb39b_1a9a46a4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-11T13:12:26Z",
+      "side": 1,
+      "message": "Did you look at the code? I don\u0027t see how this could happen. There\u0027s no need for a CHECK, a DCHECK would be more than enough.",
+      "parentUuid": "033327cd_181451fa",
       "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
