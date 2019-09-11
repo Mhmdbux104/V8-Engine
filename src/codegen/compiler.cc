@@ -667,20 +667,23 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Code> GetCodeFromOptimizedCodeCache(
       RuntimeCallCounterId::kCompileGetFromOptimizedCodeMap);
   Handle<SharedFunctionInfo> shared(function->shared(), function->GetIsolate());
   DisallowHeapAllocation no_gc;
+  Code code;
   if (osr_offset.IsNone()) {
     if (function->has_feedback_vector()) {
       FeedbackVector feedback_vector = function->feedback_vector();
       feedback_vector.EvictOptimizedCodeMarkedForDeoptimization(
           function->shared(), "GetCodeFromOptimizedCodeCache");
-      Code code = feedback_vector.optimized_code();
-
-      if (!code.is_null()) {
-        // Caching of optimized code enabled and optimized code found.
-        DCHECK(!code.marked_for_deoptimization());
-        DCHECK(function->shared().is_compiled());
-        return Handle<Code>(code, feedback_vector.GetIsolate());
-      }
+      code = feedback_vector.optimized_code();
     }
+  } else {
+    code = function->context().native_context().SearchOSROptimizedCodeCache(
+        function->shared(), osr_offset);
+  }
+  if (!code.is_null()) {
+    // Caching of optimized code enabled and optimized code found.
+    DCHECK(!code.marked_for_deoptimization());
+    DCHECK(function->shared().is_compiled());
+    return Handle<Code>(code, function->GetIsolate());
   }
   return MaybeHandle<Code>();
 }
@@ -698,6 +701,8 @@ void InsertCodeIntoOptimizedCodeCache(
     OptimizedCompilationInfo* compilation_info) {
   Handle<Code> code = compilation_info->code();
   if (code->kind() != Code::OPTIMIZED_FUNCTION) return;  // Nothing to do.
+  // FIXME remove this.
+  if (FLAG_trace_opt_verbose) printf("Trying to insert code\n");
 
   // Function context specialization folds-in the function context,
   // so no sharing can occur.
@@ -707,16 +712,27 @@ void InsertCodeIntoOptimizedCodeCache(
     ClearOptimizedCodeCache(compilation_info);
     return;
   }
+  // FIXME remove this.
+  if (FLAG_trace_opt_verbose) {
+    printf("Not Function context specialized \n");
+  }
 
   // Cache optimized context-specific code.
   Handle<JSFunction> function = compilation_info->closure();
   Handle<SharedFunctionInfo> shared(function->shared(), function->GetIsolate());
-  Handle<Context> native_context(function->context().native_context(),
-                                 function->GetIsolate());
+  Handle<NativeContext> native_context(function->context().native_context(),
+                                       function->GetIsolate());
   if (compilation_info->osr_offset().IsNone()) {
     Handle<FeedbackVector> vector =
         handle(function->feedback_vector(), function->GetIsolate());
     FeedbackVector::SetOptimizedCode(vector, code);
+  } else {
+    // FIXME remove this.
+    if (FLAG_trace_opt) {
+      printf("Caching OSR code %d\n", compilation_info->osr_offset().ToInt());
+    }
+    NativeContext::AddToOSROptimizedCodeCache(native_context, shared, code,
+                                              compilation_info->osr_offset());
   }
 }
 
