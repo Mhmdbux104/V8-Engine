@@ -20,71 +20,87 @@ class Node;
 
 }
 
-struct UntaggedT {};
+class UntaggedT {};
 
-struct IntegralT : UntaggedT {};
+class IntegralT : public UntaggedT {};
 
-struct WordT : IntegralT {
+class WordT : public IntegralT {
+ public:
   static const MachineRepresentation kMachineRepresentation =
       (kSystemPointerSize == 4) ? MachineRepresentation::kWord32
                                 : MachineRepresentation::kWord64;
 };
 
-struct RawPtrT : WordT {
+class RawPtrT : public WordT {
+ public:
   static constexpr MachineType kMachineType = MachineType::Pointer();
 };
 
 template <class To>
-struct RawPtr : RawPtrT {};
+class RawPtr : public RawPtrT {};
 
-struct Word32T : IntegralT {
+class Word32T : public IntegralT {
+ public:
   static const MachineRepresentation kMachineRepresentation =
       MachineRepresentation::kWord32;
 };
-struct Int32T : Word32T {
+class Int32T : public Word32T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Int32();
 };
-struct Uint32T : Word32T {
+class Uint32T : public Word32T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Uint32();
 };
-struct Int16T : Int32T {
+class Int16T : public Int32T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Int16();
 };
-struct Uint16T : Uint32T, Int32T {
+class Uint16T : public Uint32T, public Int32T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Uint16();
 };
-struct Int8T : Int16T {
+class Int8T : public Int16T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Int8();
 };
-struct Uint8T : Uint16T, Int16T {
+class Uint8T : public Uint16T, public Int16T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Uint8();
 };
 
-struct Word64T : IntegralT {
+class Word64T : public IntegralT {
+ public:
   static const MachineRepresentation kMachineRepresentation =
       MachineRepresentation::kWord64;
 };
-struct Int64T : Word64T {
+class Int64T : public Word64T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Int64();
 };
-struct Uint64T : Word64T {
+class Uint64T : public Word64T {
+ public:
   static constexpr MachineType kMachineType = MachineType::Uint64();
 };
 
-struct IntPtrT : WordT {
+class IntPtrT : public WordT {
+ public:
   static constexpr MachineType kMachineType = MachineType::IntPtr();
 };
-struct UintPtrT : WordT {
+class UintPtrT : public WordT {
+ public:
   static constexpr MachineType kMachineType = MachineType::UintPtr();
 };
 
-struct Float32T : UntaggedT {
+class Float32T : public UntaggedT {
+ public:
   static const MachineRepresentation kMachineRepresentation =
       MachineRepresentation::kFloat32;
   static constexpr MachineType kMachineType = MachineType::Float32();
 };
 
-struct Float64T : UntaggedT {
+class Float64T : public UntaggedT {
+ public:
   static const MachineRepresentation kMachineRepresentation =
       MachineRepresentation::kFloat64;
   static constexpr MachineType kMachineType = MachineType::Float64();
@@ -97,11 +113,11 @@ using TaggedT = IntPtrT;
 #endif
 
 // Result of a comparison operation.
-struct BoolT : Word32T {};
+class BoolT : public Word32T {};
 
 // Value type of a Turbofan node with two results.
 template <class T1, class T2>
-struct PairT {};
+class PairT {};
 
 inline constexpr MachineType CommonMachineType(MachineType type1,
                                                MachineType type2) {
