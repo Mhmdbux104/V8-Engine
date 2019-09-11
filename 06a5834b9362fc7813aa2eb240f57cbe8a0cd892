@@ -46,6 +46,30 @@
       "revId": "06a5834b9362fc7813aa2eb240f57cbe8a0cd892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a015b7f_344b1db5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-11T11:13:15Z",
+      "side": 1,
+      "message": "Done. Yep, went for the DCHECK instead.",
+      "parentUuid": "edbe9f9e_88369e13",
+      "range": {
+        "startLine": 1766,
+        "startChar": 8,
+        "endLine": 1766,
+        "endChar": 45
+      },
+      "revId": "06a5834b9362fc7813aa2eb240f57cbe8a0cd892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
