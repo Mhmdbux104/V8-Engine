@@ -1627,7 +1627,7 @@ void Code::CodePrint(std::ostream& os) {  // NOLINT
   os << "\n";
 #ifdef ENABLE_DISASSEMBLER
   if (FLAG_use_verbose_printer) {
-    Disassemble(nullptr, os);
+    Disassemble(nullptr, os, nullptr);
   }
 #endif
 }
@@ -2801,10 +2801,11 @@ V8_EXPORT_PRIVATE extern void _v8_internal_Print_Code(void* object) {
 
   if (!isolate->heap()->InSpaceSlow(address, i::CODE_SPACE) &&
       !isolate->heap()->InSpaceSlow(address, i::LO_SPACE) &&
-      !i::InstructionStream::PcIsOffHeap(isolate, address)) {
+      !i::InstructionStream::PcIsOffHeap(isolate, address) &&
+      !i::IsReadOnlyHeapObject(i::HeapObject::FromAddress(address))) {
     i::PrintF(
-        "%p is not within the current isolate's large object, code or embedded "
-        "spaces\n",
+        "%p is not within the current isolate's large object, code, read_only "
+        "or embedded spaces\n",
         object);
     return;
   }
@@ -2816,7 +2817,7 @@ V8_EXPORT_PRIVATE extern void _v8_internal_Print_Code(void* object) {
   }
 #ifdef ENABLE_DISASSEMBLER
   i::StdoutStream os;
-  code.Disassemble(nullptr, os, address);
+  code.Disassemble(nullptr, os, isolate, address);
 #else   // ENABLE_DISASSEMBLER
   code.Print();
 #endif  // ENABLE_DISASSEMBLER

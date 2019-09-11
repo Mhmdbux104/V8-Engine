@@ -206,7 +206,7 @@ void Builtins::PrintBuiltinCode() {
                      CStrVector(FLAG_print_builtin_code_filter))) {
       CodeTracer::Scope trace_scope(isolate_->GetCodeTracer());
       OFStream os(trace_scope.file());
-      code->Disassemble(builtin_name, os);
+      code->Disassemble(builtin_name, os, isolate_);
       os << "\n";
     }
   }
@@ -345,23 +345,60 @@ class OffHeapTrampolineGenerator {
   MacroAssembler masm_;
 };
 
+class EmptyTrampolineGenerator {
+ public:
+  explicit EmptyTrampolineGenerator(Isolate* isolate)
+      : isolate_(isolate),
+        masm_(isolate, CodeObjectRequired::kYes,
+              ExternalAssemblerBuffer(buffer_, kBufferSize)) {}
+
+  CodeDesc Generate(Address off_heap_entry) {
+    // Generate replacement code that simply tail-calls the off-heap code.
+    CodeDesc desc;
+    masm_.GetCode(isolate_, &desc);
+    return desc;
+  }
+
+  Handle<HeapObject> CodeObject() { return masm_.CodeObject(); }
+
+ private:
+  Isolate* isolate_;
+  // Enough to fit the single jmp.
+  static constexpr int kBufferSize = 256;
+  byte buffer_[kBufferSize];
+  MacroAssembler masm_;
+};
+
 constexpr int OffHeapTrampolineGenerator::kBufferSize;
 
 }  // namespace
 
 // static
-Handle<Code> Builtins::GenerateOffHeapTrampolineFor(
-    Isolate* isolate, Address off_heap_entry, int32_t kind_specfic_flags) {
+Handle<Code> Builtins::GenerateOffHeapTrampolineFor(Isolate* isolate,
+                                                    Address off_heap_entry,
+                                                    int32_t kind_specfic_flags,
+                                                    bool read_only_code) {
   DCHECK_NOT_NULL(isolate->embedded_blob());
   DCHECK_NE(0, isolate->embedded_blob_size());
 
-  OffHeapTrampolineGenerator generator(isolate);
-  CodeDesc desc = generator.Generate(off_heap_entry);
+  if (read_only_code) {
+    EmptyTrampolineGenerator generator(isolate);
+    CodeDesc desc = generator.Generate(off_heap_entry);
 
-  return Factory::CodeBuilder(isolate, desc, Code::BUILTIN)
-      .set_self_reference(generator.CodeObject())
-      .set_read_only_data_container(kind_specfic_flags)
-      .Build();
+    return Factory::CodeBuilder(isolate, desc, Code::BUILTIN)
+        .set_self_reference(generator.CodeObject())
+        .set_read_only_data_container(kind_specfic_flags)
+        .set_read_only(true)
+        .Build();
+  } else {
+    OffHeapTrampolineGenerator generator(isolate);
+    CodeDesc desc = generator.Generate(off_heap_entry);
+
+    return Factory::CodeBuilder(isolate, desc, Code::BUILTIN)
+        .set_self_reference(generator.CodeObject())
+        .set_read_only_data_container(kind_specfic_flags)
+        .Build();
+  }
 }
 
 // static

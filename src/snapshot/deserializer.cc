@@ -398,7 +398,9 @@ HeapObject Deserializer::ReadObject(SnapshotSpace space) {
 
 #ifdef DEBUG
   if (obj.IsCode()) {
-    DCHECK_EQ(space, SnapshotSpace::kCode);
+    if (space != SnapshotSpace::kReadOnlyHeap) {
+      DCHECK_EQ(space, SnapshotSpace::kCode);
+    }
   } else {
     DCHECK_NE(space, SnapshotSpace::kCode);
   }

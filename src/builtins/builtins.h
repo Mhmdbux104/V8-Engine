@@ -174,7 +174,8 @@ class Builtins {
   // function.
   static Handle<Code> GenerateOffHeapTrampolineFor(Isolate* isolate,
                                                    Address off_heap_entry,
-                                                   int32_t kind_specific_flags);
+                                                   int32_t kind_specific_flags,
+                                                   bool has_js_linkage);
 
   // Generate the RelocInfo ByteArray that would be generated for an offheap
   // trampoline.

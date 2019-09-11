@@ -10,6 +10,7 @@
 #include "src/builtins/accessors.h"
 #include "src/builtins/constants-table-builder.h"
 #include "src/codegen/compiler.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
@@ -116,12 +117,12 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
 
     CodePageCollectionMemoryModificationScope code_allocation(heap);
     HeapObject result;
+    AllocationType allocation_type =
+        read_only_ ? AllocationType::kReadOnly : AllocationType::kCode;
     if (retry_allocation_or_fail) {
-      result =
-          heap->AllocateRawWithRetryOrFail(object_size, AllocationType::kCode);
+      result = heap->AllocateRawWithRetryOrFail(object_size, allocation_type);
     } else {
-      result =
-          heap->AllocateRawWithLightRetry(object_size, AllocationType::kCode);
+      result = heap->AllocateRawWithLightRetry(object_size, allocation_type);
       // Return an empty handle if we cannot allocate the code object.
       if (result.is_null()) return MaybeHandle<Code>();
     }
@@ -136,10 +137,12 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
 
     result.set_map_after_allocation(*factory->code_map(), SKIP_WRITE_BARRIER);
     code = handle(Code::cast(result), isolate_);
-    DCHECK(IsAligned(code->address(), kCodeAlignment));
-    DCHECK_IMPLIES(
-        !heap->memory_allocator()->code_range().is_empty(),
-        heap->memory_allocator()->code_range().contains(code->address()));
+    if (!read_only_) {
+      DCHECK(IsAligned(code->address(), kCodeAlignment));
+      DCHECK_IMPLIES(
+          !heap->memory_allocator()->code_range().is_empty(),
+          heap->memory_allocator()->code_range().contains(code->address()));
+    }
 
     constexpr bool kIsNotOffHeapTrampoline = false;
     const bool has_unwinding_info = code_desc_.unwinding_info != nullptr;
@@ -2621,15 +2624,58 @@ Handle<CodeDataContainer> Factory::NewCodeDataContainer(
   return data_container;
 }
 
+namespace {
+bool CanBeInReadOnlySpace(int builtin_index) {
+  if (Builtins::KindOf(builtin_index) == Builtins::TFJ) return false;
+  switch (builtin_index) {
+    case Builtins::kInterpreterEntryTrampoline:
+    case Builtins::kToNumber:
+    case Builtins::kI64ToBigInt:
+    case Builtins::kBigIntToI64:
+    case Builtins::kCompileLazy:
+    case Builtins::kCompileLazyDeoptimizedCode:
+    case Builtins::kAllocateHeapNumber:
+    case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
+    case Builtins::kCEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
+    case Builtins::kCEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCallFunction_ReceiverIsNullOrUndefined:
+    case Builtins::kCallFunction_ReceiverIsNotNullOrUndefined:
+    case Builtins::kCallFunction_ReceiverIsAny:
+    case Builtins::kCallBoundFunction:
+    case Builtins::kCall_ReceiverIsNullOrUndefined:
+    case Builtins::kCall_ReceiverIsNotNullOrUndefined:
+    case Builtins::kCall_ReceiverIsAny:
+    case Builtins::kArgumentsAdaptorTrampoline:
+    case Builtins::kHandleApiCall:
+    case Builtins::kInstantiateAsmJs:
+
+      // required for ia32
+    case Builtins::kI32PairToBigInt:
+    case Builtins::kBigIntToI32Pair:
+      return false;
+    default:
+      return true;
+  }
+}
+}  // namespace
+
 Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
                                               Address off_heap_entry) {
   CHECK_NOT_NULL(isolate()->embedded_blob());
   CHECK_NE(0, isolate()->embedded_blob_size());
   CHECK(Builtins::IsIsolateIndependentBuiltin(*code));
 
+  bool read_only_code = CanBeInReadOnlySpace(code->builtin_index());
   Handle<Code> result = Builtins::GenerateOffHeapTrampolineFor(
       isolate(), off_heap_entry,
-      code->code_data_container().kind_specific_flags());
+      code->code_data_container().kind_specific_flags(), read_only_code);
   // The CodeDataContainer should not be modified beyond this point since it's
   // now possibly canonicalized.
 
@@ -2655,7 +2701,12 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
     // canonical one stored in the roots to avoid duplicating it for every
     // single builtin.
     ByteArray canonical_reloc_info =
-        ReadOnlyRoots(isolate()).off_heap_trampoline_relocation_info();
+        read_only_code
+            ? ReadOnlyRoots(isolate()).empty_byte_array()
+            : ReadOnlyRoots(isolate()).off_heap_trampoline_relocation_info();
+    // printf("RelocInfo (read_only = %s) (%d): %d\n", read_only_code ? "true" :
+    // "false", code->builtin_index(),
+    //        result->relocation_info().length());
 #ifdef DEBUG
     // Verify that the contents are the same.
     ByteArray reloc_info = result->relocation_info();
