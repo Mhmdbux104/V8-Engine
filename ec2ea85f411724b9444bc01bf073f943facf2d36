@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eeb2b05_773a1b51",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-09-11T12:12:21Z",
+      "side": 0,
+      "message": "is this intentionally deleted, or missed?",
+      "range": {
+        "startLine": 518,
+        "startChar": 37,
+        "endLine": 518,
+        "endChar": 65
+      },
+      "revId": "ec2ea85f411724b9444bc01bf073f943facf2d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
