@@ -45,7 +45,6 @@ static Isolate* GetIsolateFrom(LocalContext* context) {
   return reinterpret_cast<Isolate*>((*context)->GetIsolate());
 }
 
-
 static Handle<JSWeakSet> AllocateJSWeakSet(Isolate* isolate) {
   Factory* factory = isolate->factory();
   Handle<Map> map = factory->NewMap(JS_WEAK_SET_TYPE, JSWeakSet::kSize);
@@ -69,7 +68,6 @@ static void WeakPointerCallback(const v8::WeakCallbackInfo<void>& data) {
   NumberOfWeakCalls++;
   p->first->Reset();
 }
-
 
 TEST(WeakSet_Weakness) {
   FLAG_incremental_marking = false;
@@ -120,7 +118,6 @@ TEST(WeakSet_Weakness) {
       1, EphemeronHashTable::cast(weakset->table()).NumberOfDeletedElements());
 }
 
-
 TEST(WeakSet_Shrinking) {
   LocalContext context;
   Isolate* isolate = GetIsolateFrom(&context);
@@ -159,7 +156,6 @@ TEST(WeakSet_Shrinking) {
   CHECK_EQ(32, EphemeronHashTable::cast(weakset->table()).Capacity());
 }
 
-
 // Test that weak set values on an evacuation candidate which are not reachable
 // by other paths are correctly recorded in the slots buffer.
 TEST(WeakSet_Regress2060a) {
@@ -184,7 +180,7 @@ TEST(WeakSet_Regress2060a) {
     HandleScope scope(isolate);
     for (int i = 0; i < 32; i++) {
       Handle<JSObject> object =
-          factory->NewJSObject(function, AllocationType::kOld);
+          factory->NewJSObject<AllocationType::kOld>(function);
       CHECK(!Heap::InYoungGeneration(*object));
       CHECK(!first_page->Contains(object->address()));
       int32_t hash = key->GetOrCreateHash(isolate).value();
@@ -196,7 +192,6 @@ TEST(WeakSet_Regress2060a) {
   CHECK(FLAG_always_compact);
   CcTest::CollectAllGarbage();
 }
-
 
 // Test that weak set keys on an evacuation candidate which are reachable by
 // other strong paths are correctly recorded in the slots buffer.
@@ -222,7 +217,7 @@ TEST(WeakSet_Regress2060b) {
   // Fill up weak set with keys on an evacuation candidate.
   Handle<JSObject> keys[32];
   for (int i = 0; i < 32; i++) {
-    keys[i] = factory->NewJSObject(function, AllocationType::kOld);
+    keys[i] = factory->NewJSObject<AllocationType::kOld>(function);
     CHECK(!Heap::InYoungGeneration(*keys[i]));
     CHECK(!first_page->Contains(keys[i]->address()));
   }

@@ -748,8 +748,9 @@ class BytecodeGenerator::GlobalDeclarationsBuilder final : public ZoneObject {
                                           Isolate* isolate) {
     DCHECK(has_constant_pool_entry_);
     int array_index = 0;
-    Handle<FixedArray> data = isolate->factory()->NewFixedArray(
-        static_cast<int>(declarations_.size() * 4), AllocationType::kOld);
+    Handle<FixedArray> data =
+        isolate->factory()->NewFixedArray<AllocationType::kOld>(
+            static_cast<int>(declarations_.size() * 4));
     for (const Declaration& declaration : declarations_) {
       FunctionLiteral* func = declaration.func;
       Handle<Object> initial_value;

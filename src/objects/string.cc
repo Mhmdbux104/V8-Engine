@@ -23,8 +23,8 @@
 namespace v8 {
 namespace internal {
 
-Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
-                                   AllocationType allocation) {
+template <AllocationType allocation>
+Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons) {
   DCHECK_NE(cons->second().length(), 0);
 
   // TurboFan can create cons strings with empty first parts.
@@ -41,22 +41,28 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
 
   DCHECK(AllowHeapAllocation::IsAllowed());
   int length = cons->length();
-  allocation =
-      ObjectInYoungGeneration(*cons) ? allocation : AllocationType::kOld;
   Handle<SeqString> result;
   if (cons->IsOneByteRepresentation()) {
     Handle<SeqOneByteString> flat =
-        isolate->factory()
-            ->NewRawOneByteString(length, allocation)
-            .ToHandleChecked();
+        ObjectInYoungGeneration(*cons)
+            ? isolate->factory()
+                  ->NewRawOneByteString<allocation>(length)
+                  .ToHandleChecked()
+            : isolate->factory()
+                  ->NewRawOneByteString<AllocationType::kOld>(length)
+                  .ToHandleChecked();
     DisallowHeapAllocation no_gc;
     WriteToFlat(*cons, flat->GetChars(no_gc), 0, length);
     result = flat;
   } else {
     Handle<SeqTwoByteString> flat =
-        isolate->factory()
-            ->NewRawTwoByteString(length, allocation)
-            .ToHandleChecked();
+        ObjectInYoungGeneration(*cons)
+            ? isolate->factory()
+                  ->NewRawTwoByteString<allocation>(length)
+                  .ToHandleChecked()
+            : isolate->factory()
+                  ->NewRawTwoByteString<AllocationType::kOld>(length)
+                  .ToHandleChecked();
     DisallowHeapAllocation no_gc;
     WriteToFlat(*cons, flat->GetChars(no_gc), 0, length);
     result = flat;
@@ -66,6 +72,13 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
   DCHECK(result->IsFlat());
   return result;
 }
+
+template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+    Handle<String> String::SlowFlatten<AllocationType::kYoung>(
+        Isolate*, Handle<ConsString>);
+template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+    Handle<String> String::SlowFlatten<AllocationType::kOld>(
+        Isolate*, Handle<ConsString>);
 
 namespace {
 

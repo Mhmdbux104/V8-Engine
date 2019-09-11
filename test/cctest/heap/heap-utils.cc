@@ -52,13 +52,13 @@ std::vector<Handle<FixedArray>> FillOldSpacePageWithFixedArrays(Heap* heap,
            static_cast<int>(MemoryChunkLayout::AllocatableMemoryInDataPage())) -
           remainder;
       int last_array_len = heap::FixedArrayLenFromSize(size);
-      array = isolate->factory()->NewFixedArray(last_array_len,
-                                                AllocationType::kOld);
+      array = isolate->factory()->NewFixedArray<AllocationType::kOld>(
+          last_array_len);
       CHECK_EQ(size, array->Size());
       allocated += array->Size() + remainder;
     } else {
       array =
-          isolate->factory()->NewFixedArray(kArrayLen, AllocationType::kOld);
+          isolate->factory()->NewFixedArray<AllocationType::kOld>(kArrayLen);
       allocated += array->Size();
       CHECK_EQ(kArraySize, array->Size());
     }
@@ -72,8 +72,8 @@ std::vector<Handle<FixedArray>> FillOldSpacePageWithFixedArrays(Heap* heap,
   return handles;
 }
 
+template <AllocationType allocation>
 std::vector<Handle<FixedArray>> CreatePadding(Heap* heap, int padding_size,
-                                              AllocationType allocation,
                                               int object_size) {
   std::vector<Handle<FixedArray>> handles;
   Isolate* isolate = heap->isolate();
@@ -107,7 +107,7 @@ std::vector<Handle<FixedArray>> CreatePadding(Heap* heap, int padding_size,
         break;
       }
     }
-    handles.push_back(isolate->factory()->NewFixedArray(length, allocation));
+    handles.push_back(isolate->factory()->NewFixedArray<allocation>(length));
     CHECK((allocation == AllocationType::kYoung &&
            heap->new_space()->Contains(*handles.back())) ||
           (allocation == AllocationType::kOld &&
@@ -117,6 +117,11 @@ std::vector<Handle<FixedArray>> CreatePadding(Heap* heap, int padding_size,
   return handles;
 }
 
+template std::vector<Handle<FixedArray>> CreatePadding<AllocationType::kYoung>(
+    Heap*, int, int);
+template std::vector<Handle<FixedArray>> CreatePadding<AllocationType::kOld>(
+    Heap*, int, int);
+
 void AllocateAllButNBytes(v8::internal::NewSpace* space, int extra_bytes,
                           std::vector<Handle<FixedArray>>* out_handles) {
   PauseAllocationObserversScope pause_observers(space->heap());
@@ -125,8 +130,9 @@ void AllocateAllButNBytes(v8::internal::NewSpace* space, int extra_bytes,
   CHECK(space_remaining >= extra_bytes);
   int new_linear_size = space_remaining - extra_bytes;
   if (new_linear_size == 0) return;
-  std::vector<Handle<FixedArray>> handles = heap::CreatePadding(
-      space->heap(), new_linear_size, i::AllocationType::kYoung);
+  std::vector<Handle<FixedArray>> handles =
+      heap::CreatePadding<i::AllocationType::kYoung>(space->heap(),
+                                                     new_linear_size);
   if (out_handles != nullptr)
     out_handles->insert(out_handles->end(), handles.begin(), handles.end());
 }
@@ -142,8 +148,9 @@ bool FillUpOnePage(v8::internal::NewSpace* space,
   int space_remaining = static_cast<int>(*space->allocation_limit_address() -
                                          *space->allocation_top_address());
   if (space_remaining == 0) return false;
-  std::vector<Handle<FixedArray>> handles = heap::CreatePadding(
-      space->heap(), space_remaining, i::AllocationType::kYoung);
+  std::vector<Handle<FixedArray>> handles =
+      heap::CreatePadding<i::AllocationType::kYoung>(space->heap(),
+                                                     space_remaining);
   if (out_handles != nullptr)
     out_handles->insert(out_handles->end(), handles.begin(), handles.end());
   return true;

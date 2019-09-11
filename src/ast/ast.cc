@@ -234,11 +234,9 @@ int FunctionLiteral::start_position() const {
   return scope()->start_position();
 }
 
-
 int FunctionLiteral::end_position() const {
   return scope()->end_position();
 }
-
 
 LanguageMode FunctionLiteral::language_mode() const {
   return scope()->language_mode();
@@ -339,7 +337,6 @@ bool ObjectLiteral::Property::IsCompileTimeValue() const {
   return kind_ == CONSTANT ||
          (kind_ == MATERIALIZED_LITERAL && value_->IsCompileTimeValue());
 }
-
 
 void ObjectLiteral::Property::set_emit_store(bool emit_store) {
   emit_store_ = emit_store;
@@ -698,8 +695,9 @@ void MaterializedLiteral::BuildConstants(Isolate* isolate) {
 
 Handle<TemplateObjectDescription> GetTemplateObject::GetOrBuildDescription(
     Isolate* isolate) {
-  Handle<FixedArray> raw_strings = isolate->factory()->NewFixedArray(
-      this->raw_strings()->length(), AllocationType::kOld);
+  Handle<FixedArray> raw_strings =
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(
+          this->raw_strings()->length());
   bool raw_and_cooked_match = true;
   for (int i = 0; i < raw_strings->length(); ++i) {
     if (this->cooked_strings()->at(i) == nullptr ||
@@ -711,8 +709,8 @@ Handle<TemplateObjectDescription> GetTemplateObject::GetOrBuildDescription(
   }
   Handle<FixedArray> cooked_strings = raw_strings;
   if (!raw_and_cooked_match) {
-    cooked_strings = isolate->factory()->NewFixedArray(
-        this->cooked_strings()->length(), AllocationType::kOld);
+    cooked_strings = isolate->factory()->NewFixedArray<AllocationType::kOld>(
+        this->cooked_strings()->length());
     for (int i = 0; i < cooked_strings->length(); ++i) {
       if (this->cooked_strings()->at(i) != nullptr) {
         cooked_strings->set(i, *this->cooked_strings()->at(i)->string());
@@ -772,20 +770,16 @@ bool CompareOperation::IsLiteralCompareTypeof(Expression** expr,
          MatchLiteralCompareTypeof(right_, op(), left_, expr, literal);
 }
 
-
 static bool IsVoidOfLiteral(Expression* expr) {
   UnaryOperation* maybe_unary = expr->AsUnaryOperation();
   return maybe_unary != nullptr && maybe_unary->op() == Token::VOID &&
          maybe_unary->expression()->IsLiteral();
 }
 
-
 // Check for the pattern: void <literal> equals <expression> or
 // undefined equals <expression>
-static bool MatchLiteralCompareUndefined(Expression* left,
-                                         Token::Value op,
-                                         Expression* right,
-                                         Expression** expr) {
+static bool MatchLiteralCompareUndefined(Expression* left, Token::Value op,
+                                         Expression* right, Expression** expr) {
   if (IsVoidOfLiteral(left) && Token::IsEqualityOp(op)) {
     *expr = right;
     return true;
@@ -803,10 +797,8 @@ bool CompareOperation::IsLiteralCompareUndefined(Expression** expr) {
 }
 
 // Check for the pattern: null equals <expression>
-static bool MatchLiteralCompareNull(Expression* left,
-                                    Token::Value op,
-                                    Expression* right,
-                                    Expression** expr) {
+static bool MatchLiteralCompareNull(Expression* left, Token::Value op,
+                                    Expression* right, Expression** expr) {
   if (left->IsNullLiteral() && Token::IsEqualityOp(op)) {
     *expr = right;
     return true;
@@ -890,7 +882,7 @@ Handle<Object> Literal::BuildValue(Isolate* isolate) const {
     case kSmi:
       return handle(Smi::FromInt(smi_), isolate);
     case kHeapNumber:
-      return isolate->factory()->NewNumber(number_, AllocationType::kOld);
+      return isolate->factory()->NewNumber<AllocationType::kOld>(number_);
     case kString:
       return string_->string();
     case kSymbol:
@@ -948,7 +940,6 @@ uint32_t Literal::Hash() {
   return IsString() ? AsRawString()->Hash()
                     : ComputeLongHash(double_to_uint64(AsNumber()));
 }
-
 
 // static
 bool Literal::Match(void* a, void* b) {

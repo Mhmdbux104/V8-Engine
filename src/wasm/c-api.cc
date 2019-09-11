@@ -1221,8 +1221,7 @@ class SignatureHelper : public i::AllStatic {
     int sig_size =
         static_cast<int>(type->params().size() + type->results().size() + 1);
     i::Handle<i::PodArray<i::wasm::ValueType>> sig =
-        i::PodArray<i::wasm::ValueType>::New(isolate, sig_size,
-                                             i::AllocationType::kOld);
+        i::PodArray<i::wasm::ValueType>::New(isolate, sig_size);
     int index = 0;
     // TODO(jkummerow): Consider making vec<> range-based for-iterable.
     for (size_t i = 0; i < type->results().size(); i++) {

@@ -16371,7 +16371,7 @@ static void CreateGarbageInOldSpace() {
   v8::HandleScope scope(CcTest::isolate());
   i::AlwaysAllocateScope always_allocate(CcTest::i_isolate());
   for (int i = 0; i < 1000; i++) {
-    factory->NewFixedArray(1000, i::AllocationType::kOld);
+    factory->NewFixedArray<i::AllocationType::kOld>(1000);
   }
 }
 
@@ -16522,8 +16522,8 @@ TEST(GetHeapSpaceStatistics) {
   // Force allocation in LO_SPACE so that every space has non-zero size.
   v8::internal::Isolate* i_isolate =
       reinterpret_cast<v8::internal::Isolate*>(isolate);
-  auto unused = i_isolate->factory()->TryNewFixedArray(512 * 1024,
-                                                       i::AllocationType::kOld);
+  auto unused = i_isolate->factory()->TryNewFixedArray<i::AllocationType::kOld>(
+      512 * 1024);
   USE(unused);
 
   isolate->GetHeapStatistics(&heap_statistics);
@@ -21117,8 +21117,9 @@ class RegExpInterruptTest {
 
     // The string must be in old space to support externalization.
     i::Handle<i::String> i_string =
-        i_isolate->factory()->NewStringFromAsciiChecked(
-            &kOneByteSubjectString[0], i::AllocationType::kOld);
+        i_isolate->factory()
+            ->NewStringFromAsciiChecked<i::AllocationType::kOld>(
+                &kOneByteSubjectString[0]);
     v8::Local<v8::String> string = v8::Utils::ToLocal(i_string);
 
     env_->Global()->Set(env_.local(), v8_str("a"), string).FromJust();

@@ -224,7 +224,6 @@ class InstanceBuilder {
   // Process initialization of globals.
   void InitGlobals(Handle<WasmInstanceObject> instance);
 
-
   bool NeedsWrappers() const;
 
   // Process the exports, creating wrappers for functions, tables, memories,
@@ -370,9 +369,10 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   uint32_t untagged_globals_buffer_size = module_->untagged_globals_buffer_size;
   if (untagged_globals_buffer_size > 0) {
     MaybeHandle<JSArrayBuffer> result =
-        isolate_->factory()->NewJSArrayBufferAndBackingStore(
-            untagged_globals_buffer_size, InitializedFlag::kZeroInitialized,
-            AllocationType::kOld);
+        isolate_->factory()
+            ->NewJSArrayBufferAndBackingStore<AllocationType::kOld>(
+                untagged_globals_buffer_size,
+                InitializedFlag::kZeroInitialized);
 
     if (!result.ToHandle(&untagged_globals_)) {
       thrower_->RangeError("Out of memory: wasm globals");
@@ -398,8 +398,9 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     // TODO(binji): This allocates one slot for each mutable global, which is
     // more than required if multiple globals are imported from the same
     // module.
-    Handle<FixedArray> buffers_array = isolate_->factory()->NewFixedArray(
-        module_->num_imported_mutable_globals, AllocationType::kOld);
+    Handle<FixedArray> buffers_array =
+        isolate_->factory()->NewFixedArray<AllocationType::kOld>(
+            module_->num_imported_mutable_globals);
     instance->set_imported_mutable_globals_buffers(*buffers_array);
   }
 
@@ -408,8 +409,9 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   int exceptions_count = static_cast<int>(module_->exceptions.size());
   if (exceptions_count > 0) {
-    Handle<FixedArray> exception_table = isolate_->factory()->NewFixedArray(
-        exceptions_count, AllocationType::kOld);
+    Handle<FixedArray> exception_table =
+        isolate_->factory()->NewFixedArray<AllocationType::kOld>(
+            exceptions_count);
     instance->set_exceptions_table(*exception_table);
     exception_wrappers_.resize(exceptions_count);
   }

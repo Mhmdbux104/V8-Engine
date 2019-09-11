@@ -341,7 +341,7 @@ bool Heap::CreateInitialMaps() {
   }
 
 #define ALLOCATE_VARSIZE_MAP(instance_type, field_name) \
-    ALLOCATE_MAP(instance_type, kVariableSizeSentinel, field_name)
+  ALLOCATE_MAP(instance_type, kVariableSizeSentinel, field_name)
 
 #define ALLOCATE_PRIMITIVE_MAP(instance_type, size, field_name, \
                                constructor_function_index)      \
@@ -427,14 +427,14 @@ bool Heap::CreateInitialMaps() {
 
     // The "no closures" and "one closure" FeedbackCell maps need
     // to be marked unstable because their objects can change maps.
-    ALLOCATE_MAP(
-      FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize, no_closures_cell)
+    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
+                 no_closures_cell)
     roots.no_closures_cell_map().mark_unstable();
-    ALLOCATE_MAP(
-      FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize, one_closure_cell)
+    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
+                 one_closure_cell)
     roots.one_closure_cell_map().mark_unstable();
-    ALLOCATE_MAP(
-      FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize, many_closures_cell)
+    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
+                 many_closures_cell)
 
     ALLOCATE_VARSIZE_MAP(TRANSITION_ARRAY_TYPE, transition_array)
 
@@ -602,9 +602,9 @@ void Heap::CreateApiObjects() {
 
   set_message_listeners(*TemplateList::New(isolate, 2));
 
-  Handle<InterceptorInfo> info =
-      Handle<InterceptorInfo>::cast(isolate->factory()->NewStruct(
-          INTERCEPTOR_INFO_TYPE, AllocationType::kReadOnly));
+  Handle<InterceptorInfo> info = Handle<InterceptorInfo>::cast(
+      isolate->factory()->NewStruct<AllocationType::kReadOnly>(
+          INTERCEPTOR_INFO_TYPE));
   info->set_flags(0);
   set_noop_interceptor_info(*info);
 }
@@ -616,19 +616,19 @@ void Heap::CreateInitialObjects() {
 
   // The -0 value must be set before NewNumber works.
   set_minus_zero_value(
-      *factory->NewHeapNumber(-0.0, AllocationType::kReadOnly));
+      *factory->NewHeapNumber<AllocationType::kReadOnly>(-0.0));
   DCHECK(std::signbit(roots.minus_zero_value().Number()));
 
-  set_nan_value(*factory->NewHeapNumber(
-      std::numeric_limits<double>::quiet_NaN(), AllocationType::kReadOnly));
-  set_hole_nan_value(*factory->NewHeapNumberFromBits(
-      kHoleNanInt64, AllocationType::kReadOnly));
+  set_nan_value(*factory->NewHeapNumber<AllocationType::kReadOnly>(
+      std::numeric_limits<double>::quiet_NaN()));
+  set_hole_nan_value(*factory->NewHeapNumberFromBits<AllocationType::kReadOnly>(
+      kHoleNanInt64));
   set_infinity_value(
-      *factory->NewHeapNumber(V8_INFINITY, AllocationType::kReadOnly));
+      *factory->NewHeapNumber<AllocationType::kReadOnly>(V8_INFINITY));
   set_minus_infinity_value(
-      *factory->NewHeapNumber(-V8_INFINITY, AllocationType::kReadOnly));
+      *factory->NewHeapNumber<AllocationType::kReadOnly>(-V8_INFINITY));
 
-  set_hash_seed(*factory->NewByteArray(kInt64Size, AllocationType::kReadOnly));
+  set_hash_seed(*factory->NewByteArray<AllocationType::kReadOnly>(kInt64Size));
   InitializeHashSeed();
 
   // There's no "current microtask" in the beginning.
@@ -638,8 +638,9 @@ void Heap::CreateInitialObjects() {
   set_weak_refs_keep_during_job(roots.undefined_value());
 
   // Allocate cache for single character one byte strings.
-  set_single_character_string_cache(*factory->NewFixedArray(
-      String::kMaxOneByteCharCode + 1, AllocationType::kOld));
+  set_single_character_string_cache(
+      *factory->NewFixedArray<AllocationType::kOld>(
+          String::kMaxOneByteCharCode + 1));
 
   // Allocate initial string table.
   set_string_table(*StringTable::New(isolate(), kInitialStringTableSize));
@@ -704,18 +705,17 @@ void Heap::CreateInitialObjects() {
                            Oddball::kStaleRegister));
 
   // Initialize the self-reference marker.
-  set_self_reference_marker(
-      *factory->NewSelfReferenceMarker(AllocationType::kReadOnly));
+  set_self_reference_marker(*factory->NewSelfReferenceMarker());
 
   set_interpreter_entry_trampoline_for_profiling(roots.undefined_value());
 
   {
     HandleScope scope(isolate());
-#define SYMBOL_INIT(_, name)                                                \
-  {                                                                         \
-    Handle<Symbol> symbol(                                                  \
-        isolate()->factory()->NewPrivateSymbol(AllocationType::kReadOnly)); \
-    roots_table()[RootIndex::k##name] = symbol->ptr();                      \
+#define SYMBOL_INIT(_, name)                                                  \
+  {                                                                           \
+    Handle<Symbol> symbol(                                                    \
+        isolate()->factory()->NewPrivateSymbol<AllocationType::kReadOnly>()); \
+    roots_table()[RootIndex::k##name] = symbol->ptr();                        \
   }
     PRIVATE_SYMBOL_LIST_GENERATOR(SYMBOL_INIT, /* not used */)
 #undef SYMBOL_INIT
@@ -724,7 +724,7 @@ void Heap::CreateInitialObjects() {
   {
     HandleScope scope(isolate());
 #define SYMBOL_INIT(_, name, description)                                \
-  Handle<Symbol> name = factory->NewSymbol(AllocationType::kReadOnly);   \
+  Handle<Symbol> name = factory->NewSymbol<AllocationType::kReadOnly>(); \
   Handle<String> name##d = factory->InternalizeUtf8String(#description); \
   name->set_name(*name##d);                                              \
   roots_table()[RootIndex::k##name] = name->ptr();
@@ -732,7 +732,7 @@ void Heap::CreateInitialObjects() {
 #undef SYMBOL_INIT
 
 #define SYMBOL_INIT(_, name, description)                                \
-  Handle<Symbol> name = factory->NewSymbol(AllocationType::kReadOnly);   \
+  Handle<Symbol> name = factory->NewSymbol<AllocationType::kReadOnly>(); \
   Handle<String> name##d = factory->InternalizeUtf8String(#description); \
   name->set_is_well_known_symbol(true);                                  \
   name->set_name(*name##d);                                              \
@@ -753,14 +753,14 @@ void Heap::CreateInitialObjects() {
   set_api_symbol_table(*empty_property_dictionary);
   set_api_private_symbol_table(*empty_property_dictionary);
 
-  set_number_string_cache(*factory->NewFixedArray(
-      kInitialNumberStringCacheSize * 2, AllocationType::kOld));
+  set_number_string_cache(*factory->NewFixedArray<AllocationType::kOld>(
+      kInitialNumberStringCacheSize * 2));
 
   // Allocate cache for string split and regexp-multiple.
-  set_string_split_cache(*factory->NewFixedArray(
-      RegExpResultsCache::kRegExpResultsCacheSize, AllocationType::kOld));
-  set_regexp_multiple_cache(*factory->NewFixedArray(
-      RegExpResultsCache::kRegExpResultsCacheSize, AllocationType::kOld));
+  set_string_split_cache(*factory->NewFixedArray<AllocationType::kOld>(
+      RegExpResultsCache::kRegExpResultsCacheSize));
+  set_regexp_multiple_cache(*factory->NewFixedArray<AllocationType::kOld>(
+      RegExpResultsCache::kRegExpResultsCacheSize));
 
   // Allocate FeedbackCell for builtins.
   Handle<FeedbackCell> many_closures_cell =
@@ -769,7 +769,7 @@ void Heap::CreateInitialObjects() {
 
   {
     Handle<FixedArray> empty_sloppy_arguments_elements =
-        factory->NewFixedArray(2, AllocationType::kReadOnly);
+        factory->NewFixedArray<AllocationType::kReadOnly>(2);
     empty_sloppy_arguments_elements->set_map_after_allocation(
         roots.sloppy_arguments_elements_map(), SKIP_WRITE_BARRIER);
     set_empty_sloppy_arguments_elements(*empty_sloppy_arguments_elements);
@@ -791,7 +791,7 @@ void Heap::CreateInitialObjects() {
   slow_element_dictionary->set_requires_slow_elements();
   set_empty_slow_element_dictionary(*slow_element_dictionary);
 
-  set_materialized_objects(*factory->NewFixedArray(0, AllocationType::kOld));
+  set_materialized_objects(*factory->NewFixedArray<AllocationType::kOld>(0));
 
   // Handling of script id generation is in Heap::NextScriptId().
   set_last_script_id(Smi::FromInt(v8::UnboundScript::kNoScriptId));
@@ -799,8 +799,9 @@ void Heap::CreateInitialObjects() {
   set_next_template_serial_number(Smi::zero());
 
   // Allocate the empty OrderedHashMap.
-  Handle<FixedArray> empty_ordered_hash_map = factory->NewFixedArray(
-      OrderedHashMap::HashTableStartIndex(), AllocationType::kReadOnly);
+  Handle<FixedArray> empty_ordered_hash_map =
+      factory->NewFixedArray<AllocationType::kReadOnly>(
+          OrderedHashMap::HashTableStartIndex());
   empty_ordered_hash_map->set_map_no_write_barrier(
       *factory->ordered_hash_map_map());
   for (int i = 0; i < empty_ordered_hash_map->length(); ++i) {
@@ -809,8 +810,9 @@ void Heap::CreateInitialObjects() {
   set_empty_ordered_hash_map(*empty_ordered_hash_map);
 
   // Allocate the empty OrderedHashSet.
-  Handle<FixedArray> empty_ordered_hash_set = factory->NewFixedArray(
-      OrderedHashSet::HashTableStartIndex(), AllocationType::kReadOnly);
+  Handle<FixedArray> empty_ordered_hash_set =
+      factory->NewFixedArray<AllocationType::kReadOnly>(
+          OrderedHashSet::HashTableStartIndex());
   empty_ordered_hash_set->set_map_no_write_barrier(
       *factory->ordered_hash_set_map());
   for (int i = 0; i < empty_ordered_hash_set->length(); ++i) {
@@ -820,7 +822,7 @@ void Heap::CreateInitialObjects() {
 
   // Allocate the empty FeedbackMetadata.
   Handle<FeedbackMetadata> empty_feedback_metadata =
-      factory->NewFeedbackMetadata(0, 0, AllocationType::kReadOnly);
+      factory->NewFeedbackMetadata<AllocationType::kReadOnly>(0, 0);
   set_empty_feedback_metadata(*empty_feedback_metadata);
 
   // Canonical scope arrays.
@@ -848,8 +850,8 @@ void Heap::CreateInitialObjects() {
   cell->set_value(Smi::FromInt(Isolate::kProtectorValid));
   set_no_elements_protector(*cell);
 
-  cell = factory->NewPropertyCell(factory->empty_string(),
-                                  AllocationType::kReadOnly);
+  cell = factory->NewPropertyCell<AllocationType::kReadOnly>(
+      factory->empty_string());
   cell->set_value(roots.the_hole_value());
   set_empty_property_cell(*cell);
 
@@ -915,13 +917,12 @@ void Heap::CreateInitialObjects() {
       *Builtins::GenerateOffHeapTrampolineRelocInfo(isolate_));
 
   set_trampoline_trivial_code_data_container(
-      *isolate()->factory()->NewCodeDataContainer(0,
-                                                  AllocationType::kReadOnly));
+      *isolate()->factory()->NewCodeDataContainer<AllocationType::kReadOnly>(
+          0));
 
   set_trampoline_promise_rejection_code_data_container(
-      *isolate()->factory()->NewCodeDataContainer(
-          Code::IsPromiseRejectionField::encode(true),
-          AllocationType::kReadOnly));
+      *isolate()->factory()->NewCodeDataContainer<AllocationType::kReadOnly>(
+          Code::IsPromiseRejectionField::encode(true)));
 
   // Evaluate the hash values which will then be cached in the strings.
   isolate()->factory()->zero_string()->Hash();

@@ -323,9 +323,8 @@ RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
   // allocations, don't request it.
   double_align = false;
 
-  return *isolate->factory()->NewFillerObject(size, double_align,
-                                              AllocationType::kYoung,
-                                              AllocationOrigin::kGeneratedCode);
+  return *isolate->factory()->NewFillerObject<AllocationType::kYoung>(
+      size, double_align, AllocationOrigin::kGeneratedCode);
 }
 
 RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
@@ -341,9 +340,8 @@ RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
   if (!allow_large_object_allocation) {
     CHECK(size <= kMaxRegularHeapObjectSize);
   }
-  return *isolate->factory()->NewFillerObject(size, double_align,
-                                              AllocationType::kOld,
-                                              AllocationOrigin::kGeneratedCode);
+  return *isolate->factory()->NewFillerObject<AllocationType::kOld>(
+      size, double_align, AllocationOrigin::kGeneratedCode);
 }
 
 RUNTIME_FUNCTION(Runtime_AllocateByteArray) {
