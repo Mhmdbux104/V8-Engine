@@ -419,10 +419,11 @@ TestCoverage(
 `,
 [{"start":0,"end":399,"count":1},
  {"start":1,"end":351,"count":1},
- {"start":154,"end":204,"count":0},
- {"start":226,"end":350,"count":0}]
+ {"start":154,"end":176,"count":0},
+ {"start":254,"end":276,"count":0}]
 );
 
+//TODO fix range after inline switch
 TestCoverage(
 "labeled break statements",
 `
@@ -449,8 +450,8 @@ TestCoverage(
 `,
 [{"start":0,"end":999,"count":1},
  {"start":1,"end":951,"count":1},
- {"start":152,"end":202,"count":0},
- {"start":285,"end":353,"count":0}]
+ {"start":152,"end":168,"count":0},
+ {"start":287,"end":310,"count":0}]
 );
 
 TestCoverage(
@@ -1022,5 +1023,50 @@ try {                                     // 0500
  {"start":0,"end":201,"count":2},
  {"start":69,"end":153,"count":1}]
 );
+
+TestCoverage(
+  "https://crbug.com/v8/9705",
+  `
+  function f(x) {                           // 0000
+    switch (x) {                            // 0100
+      case 40: nop();                       // 0150
+      case 41: nop(); return 1;             // 0150
+      case 42: nop(); break;                // 0200
+    }                                       // 0250
+    return 3;                               // 0300
+  };                                        // 0350
+  f(40);                                    // 0400
+  f(41);                                    // 0400
+  f(42);                                    // 0450
+  f(43);                                    // 0500
+  `,
+  [{"start":0,"end":621,"count":1},
+  {"start":0,"end":365,"count":4},
+  {"start":108,"end":123,"count":1},
+  {"start":160,"end":185,"count":2},
+  {"start":212,"end":234,"count":1},
+  {"start":263,"end":364,"count":2}]
+  );
+
+TestCoverage(
+  "https://crbug.com/v8/9705",
+  `
+  function f(x) {                           // 0000
+    switch (x) {                            // 0100
+      case 40: nop();                       // 0150
+      case 41: nop(); return 1;             // 0150
+      case 42: nop(); break;                // 0200
+    }                                       // 0250
+    return 3;                               // 0300
+  };                                        // 0350
+  f(42);                                    // 0400
+  f(43);                                    // 0450
+  `,
+  [{"start":0,"end":517,"count":1},
+  {"start":0,"end":365,"count":2},
+  {"start":108,"end":123,"count":0},
+  {"start":160,"end":185,"count":0},
+  {"start":212,"end":234,"count":1}]
+  );
 
 %DebugToggleBlockCoverage(false);
