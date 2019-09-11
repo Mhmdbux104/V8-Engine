@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fb09cf45_6ed7a885",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T14:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8eaa4ad_1c465c2c",
+      "revId": "5093d4e639f1bc5e78a9c1d5ff33c38c85cdef29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8e22f00_ef338df6",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 18
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-11T13:12:26Z",
       "side": 1,
       "message": "Can\u0027t you do that in the PipelineData constructor?",
+      "revId": "5093d4e639f1bc5e78a9c1d5ff33c38c85cdef29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7dae4ee_405094fa",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T14:46:12Z",
+      "side": 1,
+      "message": "No, because the is_function_context_specializing() on the info is always returning false (the flag is set by PipelineCompilationJob::PrepareJobImpl).",
+      "parentUuid": "d8e22f00_ef338df6",
       "revId": "5093d4e639f1bc5e78a9c1d5ff33c38c85cdef29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
