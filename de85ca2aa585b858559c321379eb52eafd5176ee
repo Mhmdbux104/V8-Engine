@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "582740f6_e179aec9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-11T13:55:50Z",
+      "side": 1,
+      "message": "suggestion: It seems we have multiple places where this calculation is done. Could we hoist it into a helper function?",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 14
+      },
+      "revId": "de85ca2aa585b858559c321379eb52eafd5176ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcdd95f_e2237ffd",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-11T13:55:50Z",
+      "side": 1,
+      "message": "nit: \"[... current] total [reservation ...]\" just for clarity.",
+      "range": {
+        "startLine": 523,
+        "startChar": 17,
+        "endLine": 523,
+        "endChar": 37
+      },
+      "revId": "de85ca2aa585b858559c321379eb52eafd5176ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
