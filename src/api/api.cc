@@ -513,6 +513,28 @@ void V8::SetSnapshotDataBlob(StartupData* snapshot_blob) {
   i::V8::SetSnapshotBlob(snapshot_blob);
 }
 
+void V8::BillPrint(Local<Value> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
+void V8::BillPrint(Local<Context> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
+void V8::BillStore(Local<Value> val, uintptr_t location) {
+  i::Address* addr = reinterpret_cast<i::Address*>(location);
+  *addr = Utils::OpenHandle(*val)->ptr();
+}
+
+static bool crash_on_exit = false;
+
+void V8::BillCrashOnExit() {
+  crash_on_exit = true;
+}
+
+
 namespace {
 
 class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
@@ -1222,6 +1244,7 @@ void Context::Enter() {
 }
 
 void Context::Exit() {
+  CHECK(!crash_on_exit);
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* isolate = env->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
@@ -1231,7 +1254,8 @@ void Context::Exit() {
     return;
   }
   impl->LeaveContext();
-  isolate->set_context(impl->RestoreContext());
+  i::Context context = impl->RestoreContext();
+  isolate->set_context(context);
 }
 
 Context::BackupIncumbentScope::BackupIncumbentScope(
@@ -8477,6 +8501,25 @@ void Isolate::SetJitCodeEventHandler(JitCodeEventOptions options,
   // Ensure that logging is initialized for our isolate.
   isolate->InitializeLoggingAndCounters();
   isolate->logger()->SetCodeEventHandler(options, event_handler);
+}
+
+void Isolate::SetHostCallResolver(HostCallResolver resolver) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->set_host_call_resolver(resolver);
+}
+
+Local<Value> Isolate::RegisterHostLocal(Local<Value> host_value) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::HandleScope scope(isolate);
+  i::Handle<i::Object> result(*Utils::OpenHandle(*host_value), isolate);
+  return Utils::ToLocal(scope.CloseAndEscape(result));
+}
+
+Local<Context> Isolate::RegisterHostLocal(Local<Context> host_context) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::HandleScope scope(isolate);
+  i::Handle<i::Context> result(*Utils::OpenHandle(*host_context), isolate);
+  return Utils::ToLocal(scope.CloseAndEscape(result));
 }
 
 void Isolate::SetStackLimit(uintptr_t stack_limit) {
