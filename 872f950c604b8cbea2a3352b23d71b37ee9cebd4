@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2d85886_2d2da505",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-11T16:30:35Z",
+      "side": 1,
+      "message": "This seems to be used only with kOld in production code, and the kYoung version is needed only for tests. Maybe we can change the test and remove kYoung.\n\nThis might be true for other functions as well. We should try to minimize the number of templatized functions to keep binary size small. Maybe it is worthwhile to separate out a CL that removes unnecessary allocation types where possible.",
+      "range": {
+        "startLine": 903,
+        "startChar": 22,
+        "endLine": 903,
+        "endChar": 36
+      },
+      "revId": "872f950c604b8cbea2a3352b23d71b37ee9cebd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5692379b_85194964",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-11T16:30:35Z",
+      "side": 1,
+      "message": "Let\u0027s extract this to a separate CL because it is independent from the other changes",
+      "revId": "872f950c604b8cbea2a3352b23d71b37ee9cebd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
