@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2e0f551a_6ce57f15",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee21e57_0ee1427e",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b73b62_54c848d1",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 14
@@ -175,6 +193,24 @@
       "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "025de1e2_a7f0b996",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "As discussed offline, this will be unnecessary.",
+      "parentUuid": "6b6342cf_95155ce7",
+      "revId": "0169a7167e4c1fed9ecdaf3481251a759ba2e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

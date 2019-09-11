@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b22e64e_45a8ce6d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e572c9_03770007",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c0e5718_6b7a1b15",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e14e3ede_9eac4a57",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0e5718_6b7a1b15",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "47d16612_57a73b82",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc0c092_1517c0cb",
+      "range": {
+        "startLine": 1243,
+        "startChar": 48,
+        "endLine": 1243,
+        "endChar": 64
+      },
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9df60480_8b6c153b",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 16
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "c2c2a210_65287340",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df60480_8b6c153b",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67752203_8c2faf4c",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 16
@@ -87,6 +165,24 @@
       "writtenOn": "2019-09-10T15:27:39Z",
       "side": 1,
       "message": "Why is this needed now (same question below)?",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5df086c_12621423",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "For cases where you call Promise.resolve() -\u003e the resolution is undefined and we still want to do the processing, e.g. to get the \"then_string\" ref into the broker.",
+      "parentUuid": "67752203_8c2faf4c",
       "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "f8eea166_0f165d20",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "Now that the rest of the changes are minimized significantly, do you still insist on that?",
+      "parentUuid": "69b21fc9_95d3c887",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d71a0368_c4c2eb35",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 16
@@ -121,6 +235,24 @@
       "writtenOn": "2019-09-10T15:27:39Z",
       "side": 1,
       "message": "Can this be null at all?",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033327cd_181451fa",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "In the tests no, but it\u0027s a sanity check. I could turn it into a CHECK if that would be better?",
+      "parentUuid": "d71a0368_c4c2eb35",
       "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -141,6 +273,24 @@
       "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba31c91f_c940fbfa",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-11T12:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b5362b0_420dc7f4",
+      "revId": "8145af8ae961379c0166589ec9f91845df416cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
