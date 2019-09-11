@@ -1542,9 +1542,9 @@ void AsyncCompileJob::FinishCompile() {
   Handle<Script> script(module_object_->script(), isolate_);
   if (script->type() == Script::TYPE_WASM &&
       module_object_->module()->source_map_url.size() != 0) {
-    MaybeHandle<String> src_map_str = isolate_->factory()->NewStringFromUtf8(
-        CStrVector(module_object_->module()->source_map_url.c_str()),
-        AllocationType::kOld);
+    MaybeHandle<String> src_map_str =
+        isolate_->factory()->NewStringFromUtf8<AllocationType::kOld>(
+            CStrVector(module_object_->module()->source_map_url.c_str()));
     script->set_source_mapping_url(*src_map_str.ToHandleChecked());
   }
   isolate_->debug()->OnAfterCompile(script);
@@ -2342,8 +2342,9 @@ CompilationStateImpl::GetNextJSToWasmWrapperCompilationUnit() {
 void CompilationStateImpl::FinalizeJSToWasmWrappers(
     Isolate* isolate, const WasmModule* module,
     Handle<FixedArray>* export_wrappers_out) {
-  *export_wrappers_out = isolate->factory()->NewFixedArray(
-      MaxNumExportWrappers(module), AllocationType::kOld);
+  *export_wrappers_out =
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(
+          MaxNumExportWrappers(module));
   // TODO(6792): Wrappers below are allocated with {Factory::NewCode}. As an
   // optimization we keep the code space unlocked to avoid repeated unlocking
   // because many such wrapper are allocated in sequence below.
@@ -2600,8 +2601,9 @@ class CompileJSToWasmWrapperTask final : public CancelableTask {
 
 void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module,
                              Handle<FixedArray>* export_wrappers_out) {
-  *export_wrappers_out = isolate->factory()->NewFixedArray(
-      MaxNumExportWrappers(module), AllocationType::kOld);
+  *export_wrappers_out =
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(
+          MaxNumExportWrappers(module));
 
   JSToWasmWrapperQueue queue;
   JSToWasmWrapperUnitMap compilation_units;
@@ -2697,14 +2699,15 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
 
   int name_chars = SNPrintF(ArrayVector(buffer), "wasm-%08x", hash);
   DCHECK(name_chars >= 0 && name_chars < kBufferSize);
-  MaybeHandle<String> name_str = isolate->factory()->NewStringFromOneByte(
-      VectorOf(reinterpret_cast<uint8_t*>(buffer), name_chars),
-      AllocationType::kOld);
+  MaybeHandle<String> name_str =
+      isolate->factory()->NewStringFromOneByte<AllocationType::kOld>(
+          VectorOf(reinterpret_cast<uint8_t*>(buffer), name_chars));
   script->set_name(*name_str.ToHandleChecked());
 
   if (source_map_url.size() != 0) {
-    MaybeHandle<String> src_map_str = isolate->factory()->NewStringFromUtf8(
-        CStrVector(source_map_url.c_str()), AllocationType::kOld);
+    MaybeHandle<String> src_map_str =
+        isolate->factory()->NewStringFromUtf8<AllocationType::kOld>(
+            CStrVector(source_map_url.c_str()));
     script->set_source_mapping_url(*src_map_str.ToHandleChecked());
   }
   return script;

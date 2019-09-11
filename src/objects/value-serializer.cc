@@ -1797,7 +1797,6 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
           byte_length, InitializedFlag::kUninitialized);
   Handle<JSArrayBuffer> array_buffer;
   if (!result.ToHandle(&array_buffer)) return result;
-
   if (byte_length > 0) {
     memcpy(array_buffer->backing_store(), position_, byte_length);
   }
