@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "34d6a674_fcc5467a",
+        "filename": "src/builtins/builtins-arguments-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-11T17:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ac5a75_4dcc29d2",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "28ec211ce5f1be4b2e927437c6490eff81f19013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ed9b76_d2f8c2ba",
         "filename": "src/builtins/builtins-arguments-gen.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2a1a14eb_fd92181f",
+        "filename": "src/builtins/builtins-arguments-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-11T17:05:17Z",
+      "side": 1,
+      "message": "I added such a TODO to the CSA header where these IntPtrOrSmiXXX are defined.",
+      "parentUuid": "25ed9b76_d2f8c2ba",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "28ec211ce5f1be4b2e927437c6490eff81f19013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4ec1674_67453e94",
         "filename": "src/builtins/builtins-function-gen.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "28ec211ce5f1be4b2e927437c6490eff81f19013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81153b7f_14072717",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-11T17:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ec1674_67453e94",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "28ec211ce5f1be4b2e927437c6490eff81f19013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
