@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd093375_87d4b107",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-11T09:31:11Z",
+      "side": 1,
+      "message": "nit: s/msan/asan/ ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "90c8feeaf68897cec5ba0e9999c5d5aa0ae471c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
