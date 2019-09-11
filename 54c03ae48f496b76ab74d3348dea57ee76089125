@@ -22,6 +22,30 @@
       "revId": "54c03ae48f496b76ab74d3348dea57ee76089125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6f0915_d2e6446f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-11T13:03:55Z",
+      "side": 1,
+      "message": "Yes, we do. Added it here and at two more places where it was missing.",
+      "parentUuid": "718b191a_78118557",
+      "range": {
+        "startLine": 1148,
+        "startChar": 35,
+        "endLine": 1148,
+        "endChar": 59
+      },
+      "revId": "54c03ae48f496b76ab74d3348dea57ee76089125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
