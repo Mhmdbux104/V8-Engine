@@ -846,9 +846,7 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
                                          WasmCode::kFlushICache);
 }
 
-// TODO(mstarzinger): Remove {Isolate} parameter once {V8_EMBEDDED_BUILTINS}
-// was removed and embedded builtins are no longer optional.
-void NativeModule::SetRuntimeStubs(Isolate* isolate) {
+void NativeModule::SetRuntimeStubs() {
 #ifndef V8_EMBEDDED_BUILTINS
   FATAL(
       "WebAssembly is not supported in no-embed builds. no-embed builds are "
