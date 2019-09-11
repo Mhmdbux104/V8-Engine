@@ -617,7 +617,7 @@ TEST(BytecodeArray) {
 
   heap::SimulateFullSpace(heap->old_space());
   Handle<FixedArray> constant_pool =
-      factory->NewFixedArray(5, AllocationType::kOld);
+      factory->NewFixedArray<AllocationType::kOld>(5);
   for (int i = 0; i < 5; i++) {
     Handle<Object> number = factory->NewHeapNumber(i);
     constant_pool->set(i, *number);
@@ -1100,7 +1100,7 @@ TEST(Iteration) {
   // Allocate a small string to OLD_DATA_SPACE and NEW_SPACE
   objs[next_objs_index++] = factory->NewStringFromStaticChars("abcdefghij");
   objs[next_objs_index++] =
-      factory->NewStringFromStaticChars("abcdefghij", AllocationType::kOld);
+      factory->NewStringFromStaticChars<AllocationType::kOld>("abcdefghij");
 
   // Allocate a large string (for large object space).
   int large_size = kMaxRegularHeapObjectSize + 1;
@@ -1108,7 +1108,7 @@ TEST(Iteration) {
   for (int i = 0; i < large_size - 1; ++i) str[i] = 'a';
   str[large_size - 1] = '\0';
   objs[next_objs_index++] =
-      factory->NewStringFromAsciiChecked(str, AllocationType::kOld);
+      factory->NewStringFromAsciiChecked<AllocationType::kOld>(str);
   delete[] str;
 
   // Add a Map object to look for.
@@ -1579,7 +1579,7 @@ HEAP_TEST(TestSizeOfObjects) {
     AlwaysAllocateScope always_allocate(CcTest::i_isolate());
     int filler_size = static_cast<int>(FixedArray::SizeFor(8192));
     for (int i = 1; i <= 100; i++) {
-      isolate->factory()->NewFixedArray(8192, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(8192);
       CHECK_EQ(initial_size + i * filler_size,
                static_cast<int>(heap->SizeOfObjects()));
     }
@@ -1791,7 +1791,7 @@ TEST(HeapNumberAlignment) {
 
     AlignOldSpace(required_alignment, offset);
     Handle<Object> number_old =
-        factory->NewNumber(1.000321, AllocationType::kOld);
+        factory->NewNumber<AllocationType::kOld>(1.000321);
     CHECK(number_old->IsHeapNumber());
     CHECK(heap->InOldSpace(*number_old));
     CHECK_EQ(0, Heap::GetFillToAlign(HeapObject::cast(*number_old).address(),
@@ -3009,7 +3009,7 @@ TEST(ReleaseOverReservedPages) {
   for (int i = 0; i < number_of_test_pages; i++) {
     AlwaysAllocateScope always_allocate(isolate);
     heap::SimulateFullSpace(old_space);
-    factory->NewFixedArray(1, AllocationType::kOld);
+    factory->NewFixedArray<AllocationType::kOld>(1);
   }
   CHECK_EQ(overall_page_count, old_space->CountTotalPages());
 
@@ -3552,7 +3552,7 @@ TEST(Regress169928) {
 
   // Allocate the object.
   Handle<FixedArray> array_data =
-      factory->NewFixedArray(2, AllocationType::kYoung);
+      factory->NewFixedArray<AllocationType::kYoung>(2);
   array_data->set(0, Smi::FromInt(1));
   array_data->set(1, Smi::FromInt(2));
 
@@ -3604,7 +3604,7 @@ TEST(LargeObjectSlotRecording) {
   // Create an object on an evacuation candidate.
   heap::SimulateFullSpace(heap->old_space());
   Handle<FixedArray> lit =
-      isolate->factory()->NewFixedArray(4, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(4);
   Page* evac_page = Page::FromHeapObject(*lit);
   heap::ForceEvacuationCandidate(evac_page);
   FixedArray old_location = *lit;
@@ -3613,7 +3613,7 @@ TEST(LargeObjectSlotRecording) {
   int size = Max(1000000, kMaxRegularHeapObjectSize + KB);
   CHECK_LT(kMaxRegularHeapObjectSize, size);
   Handle<FixedArray> lo =
-      isolate->factory()->NewFixedArray(size, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(size);
   CHECK(heap->lo_space()->Contains(*lo));
 
   // Start incremental marking to active write barrier.
@@ -4786,8 +4786,8 @@ HEAP_TEST(Regress538257) {
     for (int i = 0; (i < kMaxObjects) &&
                     heap->CanExpandOldGeneration(old_space->AreaSize());
          i++) {
-      objects[i] = i_isolate->factory()->NewFixedArray(kFixedArrayLen,
-                                                       AllocationType::kOld);
+      objects[i] = i_isolate->factory()->NewFixedArray<AllocationType::kOld>(
+          kFixedArrayLen);
       heap::ForceEvacuationCandidate(Page::FromHeapObject(*objects[i]));
     }
     heap::SimulateFullSpace(old_space);
@@ -4873,8 +4873,8 @@ TEST(Regress388880) {
   heap::SimulateFullSpace(heap->old_space());
   size_t padding_size =
       desired_offset - MemoryChunkLayout::ObjectStartOffsetInDataPage();
-  heap::CreatePadding(heap, static_cast<int>(padding_size),
-                      AllocationType::kOld);
+  heap::CreatePadding<AllocationType::kOld>(heap,
+                                            static_cast<int>(padding_size));
 
   Handle<JSObject> o = factory->NewJSObjectFromMap(map1, AllocationType::kOld);
   o->set_raw_properties_or_hash(*factory->empty_fixed_array());
@@ -5081,9 +5081,10 @@ void AllocateInSpace(Isolate* isolate, size_t bytes, AllocationSpace space) {
   AlwaysAllocateScope always_allocate(isolate);
   int elements =
       static_cast<int>((bytes - FixedArray::kHeaderSize) / kTaggedSize);
-  Handle<FixedArray> array = factory->NewFixedArray(
-      elements,
-      space == NEW_SPACE ? AllocationType::kYoung : AllocationType::kOld);
+  Handle<FixedArray> array =
+      space == NEW_SPACE
+          ? factory->NewFixedArray<AllocationType::kYoung>(elements)
+          : factory->NewFixedArray<AllocationType::kOld>(elements);
   CHECK((space == NEW_SPACE) == Heap::InYoungGeneration(*array));
   CHECK_EQ(bytes, static_cast<size_t>(array->Size()));
 }
@@ -5328,7 +5329,7 @@ HEAP_TEST(Regress587004) {
   Factory* factory = isolate->factory();
   const int N =
       (kMaxRegularHeapObjectSize - FixedArray::kHeaderSize) / kTaggedSize;
-  Handle<FixedArray> array = factory->NewFixedArray(N, AllocationType::kOld);
+  Handle<FixedArray> array = factory->NewFixedArray<AllocationType::kOld>(N);
   CHECK(heap->old_space()->Contains(*array));
   Handle<Object> number = factory->NewHeapNumber(1.0);
   CHECK(Heap::InYoungGeneration(*number));
@@ -5413,7 +5414,7 @@ HEAP_TEST(Regress589413) {
     {
       AlwaysAllocateScope always_allocate(isolate);
       Handle<HeapObject> ec_obj =
-          factory->NewFixedArray(5000, AllocationType::kOld);
+          factory->NewFixedArray<AllocationType::kOld>(5000);
       Page* ec_page = Page::FromHeapObject(*ec_obj);
       heap::ForceEvacuationCandidate(ec_page);
       // Make all arrays point to evacuation candidate so that
@@ -5451,15 +5452,16 @@ TEST(Regress598319) {
 
   struct Arr {
     Arr(Isolate* isolate, int number_of_objects) {
-      root = isolate->factory()->NewFixedArray(1, AllocationType::kOld);
+      root = isolate->factory()->NewFixedArray<AllocationType::kOld>(1);
       {
         // Temporary scope to avoid getting any other objects into the root set.
         v8::HandleScope scope(CcTest::isolate());
-        Handle<FixedArray> tmp = isolate->factory()->NewFixedArray(
-            number_of_objects, AllocationType::kOld);
+        Handle<FixedArray> tmp =
+            isolate->factory()->NewFixedArray<AllocationType::kOld>(
+                number_of_objects);
         root->set(0, *tmp);
         for (int i = 0; i < get().length(); i++) {
-          tmp = isolate->factory()->NewFixedArray(100, AllocationType::kOld);
+          tmp = isolate->factory()->NewFixedArray<AllocationType::kOld>(100);
           get().set(i, *tmp);
         }
       }
@@ -5554,7 +5556,7 @@ Handle<FixedArray> ShrinkArrayAndCheckSize(Heap* heap, int length) {
   heap->mark_compact_collector()->EnsureSweepingCompleted();
   size_t size_before_allocation = heap->SizeOfObjects();
   Handle<FixedArray> array =
-      heap->isolate()->factory()->NewFixedArray(length, AllocationType::kOld);
+      heap->isolate()->factory()->NewFixedArray<AllocationType::kOld>(length);
   size_t size_after_allocation = heap->SizeOfObjects();
   CHECK_EQ(size_after_allocation, size_before_allocation + array->Size());
   array->Shrink(heap->isolate(), 1);
@@ -5609,7 +5611,7 @@ TEST(Regress615489) {
   {
     AlwaysAllocateScope always_allocate(CcTest::i_isolate());
     v8::HandleScope inner(CcTest::isolate());
-    isolate->factory()->NewFixedArray(500, AllocationType::kOld)->Size();
+    isolate->factory()->NewFixedArray<AllocationType::kOld>(500)->Size();
   }
   const double kStepSizeInMs = 100;
   while (!marking->IsComplete()) {
@@ -5658,9 +5660,9 @@ TEST(Regress631969) {
   // candidate.
   heap::SimulateFullSpace(heap->old_space());
   Handle<String> s1 =
-      factory->NewStringFromStaticChars("123456789", AllocationType::kOld);
+      factory->NewStringFromStaticChars<AllocationType::kOld>("123456789");
   Handle<String> s2 =
-      factory->NewStringFromStaticChars("01234", AllocationType::kOld);
+      factory->NewStringFromStaticChars<AllocationType::kOld>("01234");
   heap::ForceEvacuationCandidate(Page::FromHeapObject(*s1));
 
   heap::SimulateIncrementalMarking(heap, false);
@@ -5717,9 +5719,9 @@ TEST(LeftTrimFixedArrayInBlackArea) {
   // Ensure that we allocate a new page, set up a bump pointer area, and
   // perform the allocation in a black area.
   heap::SimulateFullSpace(heap->old_space());
-  isolate->factory()->NewFixedArray(4, AllocationType::kOld);
+  isolate->factory()->NewFixedArray<AllocationType::kOld>(4);
   Handle<FixedArray> array =
-      isolate->factory()->NewFixedArray(50, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(50);
   CHECK(heap->old_space()->Contains(*array));
   IncrementalMarking::MarkingState* marking_state = marking->marking_state();
   CHECK(marking_state->IsBlack(*array));
@@ -5757,11 +5759,11 @@ TEST(ContinuousLeftTrimFixedArrayInBlackArea) {
   // Ensure that we allocate a new page, set up a bump pointer area, and
   // perform the allocation in a black area.
   heap::SimulateFullSpace(heap->old_space());
-  isolate->factory()->NewFixedArray(10, AllocationType::kOld);
+  isolate->factory()->NewFixedArray<AllocationType::kOld>(10);
 
   // Allocate the fixed array that will be trimmed later.
   Handle<FixedArray> array =
-      isolate->factory()->NewFixedArray(100, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(100);
   Address start_address = array->address();
   Address end_address = start_address + array->Size();
   Page* page = Page::FromAddress(start_address);
@@ -5825,11 +5827,11 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
   // Ensure that we allocate a new page, set up a bump pointer area, and
   // perform the allocation in a black area.
   heap::SimulateFullSpace(heap->old_space());
-  isolate->factory()->NewFixedArray(10, AllocationType::kOld);
+  isolate->factory()->NewFixedArray<AllocationType::kOld>(10);
 
   // Allocate the fixed array that will be trimmed later.
   Handle<FixedArray> array =
-      CcTest::i_isolate()->factory()->NewFixedArray(100, AllocationType::kOld);
+      CcTest::i_isolate()->factory()->NewFixedArray<AllocationType::kOld>(100);
   Address start_address = array->address();
   Address end_address = start_address + array->Size();
   Page* page = Page::FromAddress(start_address);
@@ -5978,7 +5980,7 @@ TEST(UncommitUnusedLargeObjectMemory) {
   Isolate* isolate = heap->isolate();
 
   Handle<FixedArray> array =
-      isolate->factory()->NewFixedArray(200000, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(200000);
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array);
   CHECK(chunk->owner_identity() == LO_SPACE);
 
@@ -6001,8 +6003,9 @@ TEST(RememberedSetRemoveRange) {
   Heap* heap = CcTest::heap();
   Isolate* isolate = heap->isolate();
 
-  Handle<FixedArray> array = isolate->factory()->NewFixedArray(
-      Page::kPageSize / kTaggedSize, AllocationType::kOld);
+  Handle<FixedArray> array =
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(Page::kPageSize /
+                                                              kTaggedSize);
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array);
   CHECK(chunk->owner_identity() == LO_SPACE);
   Address start = array->address();
@@ -6093,8 +6096,8 @@ HEAP_TEST(Regress670675) {
   for (size_t i = 0; i < n + 40; i++) {
     {
       HandleScope inner_scope(isolate);
-      isolate->factory()->NewFixedArray(static_cast<int>(array_length),
-                                        AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(
+          static_cast<int>(array_length));
     }
     if (marking->IsStopped()) break;
     double deadline = heap->MonotonicallyIncreasingTimeInMs() + 1;
@@ -6171,7 +6174,7 @@ TEST(Regress6800) {
 
   const int kRootLength = 1000;
   Handle<FixedArray> root =
-      isolate->factory()->NewFixedArray(kRootLength, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(kRootLength);
   {
     HandleScope inner_scope(isolate);
     Handle<FixedArray> new_space_array = isolate->factory()->NewFixedArray(1);
@@ -6194,7 +6197,7 @@ TEST(Regress6800LargeObject) {
 
   const int kRootLength = i::kMaxRegularHeapObjectSize / kTaggedSize;
   Handle<FixedArray> root =
-      isolate->factory()->NewFixedArray(kRootLength, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(kRootLength);
   CcTest::heap()->lo_space()->Contains(*root);
   {
     HandleScope inner_scope(isolate);
@@ -6336,14 +6339,14 @@ UNINITIALIZED_TEST(OutOfMemoryIneffectiveGC) {
     HandleScope scope(i_isolate);
     while (heap->OldGenerationSizeOfObjects() <
            heap->MaxOldGenerationSize() * 0.9) {
-      factory->NewFixedArray(100, AllocationType::kOld);
+      factory->NewFixedArray<AllocationType::kOld>(100);
     }
     {
       int initial_ms_count = heap->ms_count();
       int ineffective_ms_start = initial_ms_count;
       while (heap->ms_count() < initial_ms_count + 10) {
         HandleScope inner_scope(i_isolate);
-        factory->NewFixedArray(30000, AllocationType::kOld);
+        factory->NewFixedArray<AllocationType::kOld>(30000);
         if (heap->tracer()->AverageMarkCompactMutatorUtilization() >= 0.3) {
           ineffective_ms_start = heap->ms_count() + 1;
         }
@@ -6381,7 +6384,7 @@ HEAP_TEST(Regress779503) {
       HandleScope handle_scope(isolate);
       // The FixedArray in old space serves as space for slots.
       Handle<FixedArray> fixed_array =
-          isolate->factory()->NewFixedArray(kArraySize, AllocationType::kOld);
+          isolate->factory()->NewFixedArray<AllocationType::kOld>(kArraySize);
       CHECK(!Heap::InYoungGeneration(*fixed_array));
       for (int i = 0; i < kArraySize; i++) {
         fixed_array->set(i, *byte_array);
@@ -6626,7 +6629,7 @@ HEAP_TEST(MemoryReducerActivationForSmallHeaps) {
   size_t initial_capacity = heap->OldGenerationCapacity();
   while (heap->OldGenerationCapacity() <
          initial_capacity + kActivationThreshold) {
-    isolate->factory()->NewFixedArray(1 * KB, AllocationType::kOld);
+    isolate->factory()->NewFixedArray<AllocationType::kOld>(1 * KB);
   }
   CHECK_EQ(heap->memory_reducer()->state_.action, MemoryReducer::Action::kWait);
 }

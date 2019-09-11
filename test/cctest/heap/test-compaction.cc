@@ -61,10 +61,9 @@ HEAP_TEST(CompactionFullAbortedPage) {
     {
       HandleScope scope2(isolate);
       CHECK(heap->old_space()->Expand());
-      auto compaction_page_handles = heap::CreatePadding(
+      auto compaction_page_handles = heap::CreatePadding<AllocationType::kOld>(
           heap,
-          static_cast<int>(MemoryChunkLayout::AllocatableMemoryInDataPage()),
-          AllocationType::kOld);
+          static_cast<int>(MemoryChunkLayout::AllocatableMemoryInDataPage()));
       Page* to_be_aborted_page =
           Page::FromHeapObject(*compaction_page_handles.front());
       to_be_aborted_page->SetFlag(
@@ -84,7 +83,6 @@ HEAP_TEST(CompactionFullAbortedPage) {
     }
   }
 }
-
 
 HEAP_TEST(CompactionPartiallyAbortedPage) {
   if (FLAG_never_compact) return;
@@ -115,10 +113,10 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
       // Fill another page with objects of size {object_size} (last one is
       // properly adjusted).
       CHECK(heap->old_space()->Expand());
-      auto compaction_page_handles = heap::CreatePadding(
+      auto compaction_page_handles = heap::CreatePadding<AllocationType::kOld>(
           heap,
           static_cast<int>(MemoryChunkLayout::AllocatableMemoryInDataPage()),
-          AllocationType::kOld, object_size);
+          object_size);
       Page* to_be_aborted_page =
           Page::FromHeapObject(*compaction_page_handles.front());
       to_be_aborted_page->SetFlag(
@@ -132,8 +130,8 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
         CHECK(heap->old_space()->Expand());
         const int num_objects = 3;
         std::vector<Handle<FixedArray>> page_to_fill_handles =
-            heap::CreatePadding(heap, object_size * num_objects,
-                                AllocationType::kOld, object_size);
+            heap::CreatePadding<AllocationType::kOld>(
+                heap, object_size * num_objects, object_size);
         Page* page_to_fill =
             Page::FromAddress(page_to_fill_handles.front()->address());
 
@@ -163,7 +161,6 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
   }
 }
 
-
 HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
   if (FLAG_never_compact) return;
   // Test the scenario where we reach OOM during compaction and parts of the
@@ -188,7 +185,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
   {
     HandleScope scope1(isolate);
     Handle<FixedArray> root_array =
-        isolate->factory()->NewFixedArray(10, AllocationType::kOld);
+        isolate->factory()->NewFixedArray<AllocationType::kOld>(10);
 
     heap::SealCurrentObjects(heap);
 
@@ -199,11 +196,11 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
       // properly adjusted).
       CHECK(heap->old_space()->Expand());
       std::vector<Handle<FixedArray>> compaction_page_handles =
-          heap::CreatePadding(
+          heap::CreatePadding<AllocationType::kOld>(
               heap,
               static_cast<int>(
                   MemoryChunkLayout::AllocatableMemoryInDataPage()),
-              AllocationType::kOld, object_size);
+              object_size);
       to_be_aborted_page =
           Page::FromHeapObject(*compaction_page_handles.front());
       to_be_aborted_page->SetFlag(
@@ -222,8 +219,8 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
       const int num_objects = 2;
       int used_memory = object_size * num_objects;
       std::vector<Handle<FixedArray>> page_to_fill_handles =
-          heap::CreatePadding(heap, used_memory, AllocationType::kOld,
-                              object_size);
+          heap::CreatePadding<AllocationType::kOld>(heap, used_memory,
+                                                    object_size);
       Page* page_to_fill = Page::FromHeapObject(*page_to_fill_handles.front());
 
       heap->set_force_oom(true);
@@ -254,7 +251,6 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
   }
 }
 
-
 HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
   if (FLAG_never_compact) return;
   // Test the scenario where we reach OOM during compaction and parts of the
@@ -282,7 +278,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
   {
     HandleScope scope1(isolate);
     Handle<FixedArray> root_array =
-        isolate->factory()->NewFixedArray(10, AllocationType::kOld);
+        isolate->factory()->NewFixedArray<AllocationType::kOld>(10);
     heap::SealCurrentObjects(heap);
 
     Page* to_be_aborted_page = nullptr;
@@ -291,10 +287,10 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
       // Fill another page with objects of size {object_size} (last one is
       // properly adjusted).
       CHECK(heap->old_space()->Expand());
-      auto compaction_page_handles = heap::CreatePadding(
+      auto compaction_page_handles = heap::CreatePadding<AllocationType::kOld>(
           heap,
           static_cast<int>(MemoryChunkLayout::AllocatableMemoryInDataPage()),
-          AllocationType::kOld, object_size);
+          object_size);
       // Sanity check that we have enough space for linking up arrays.
       CHECK_GE(compaction_page_handles.front()->length(), 2);
       to_be_aborted_page =
@@ -307,7 +303,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
       }
       root_array->set(0, *compaction_page_handles.back());
       Handle<FixedArray> new_space_array =
-          isolate->factory()->NewFixedArray(1, AllocationType::kYoung);
+          isolate->factory()->NewFixedArray<AllocationType::kYoung>(1);
       CHECK(Heap::InYoungGeneration(*new_space_array));
       compaction_page_handles.front()->set(1, *new_space_array);
       CheckAllObjectsOnPage(compaction_page_handles, to_be_aborted_page);
@@ -321,8 +317,8 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
       const int num_objects = 2;
       int used_memory = object_size * num_objects;
       std::vector<Handle<FixedArray>> page_to_fill_handles =
-          heap::CreatePadding(heap, used_memory, AllocationType::kOld,
-                              object_size);
+          heap::CreatePadding<AllocationType::kOld>(heap, used_memory,
+                                                    object_size);
       Page* page_to_fill = Page::FromHeapObject(*page_to_fill_handles.front());
 
       heap->set_force_oom(true);
@@ -353,7 +349,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
 
       // Allocate a new object in new space.
       Handle<FixedArray> holder =
-          isolate->factory()->NewFixedArray(10, AllocationType::kYoung);
+          isolate->factory()->NewFixedArray<AllocationType::kYoung>(10);
       // Create a broken address that looks like a tagged pointer to a new space
       // object.
       Address broken_address = holder->address() + 2 * kTaggedSize + 1;
@@ -369,8 +365,8 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
         // the first word in the string. Since the first object definitely
         // migrated we can just allocate until we hit the aborted page.
         string = isolate->factory()
-                     ->NewStringFromOneByte(string_to_broken_addresss,
-                                            AllocationType::kOld)
+                     ->NewStringFromOneByte<AllocationType::kOld>(
+                         string_to_broken_addresss)
                      .ToHandleChecked();
       } while (Page::FromHeapObject(*string) != to_be_aborted_page);
 
