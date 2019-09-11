@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00ae5f49_a20db5fd",
+        "filename": "gni/v8.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-11T09:58:53Z",
+      "side": 1,
+      "message": "This change is to support the compiler:rtti config swaps in tools/debug_helper/BUILD.gn, right?",
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0fc9d1_86cd619a",
+        "filename": "tools/debug_helper/debug-helper-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-11T09:58:53Z",
+      "side": 1,
+      "message": "So currently this only checks whether types differ, not if a superclass relationship exists?",
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
