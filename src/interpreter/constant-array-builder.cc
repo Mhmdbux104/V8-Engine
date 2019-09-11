@@ -178,8 +178,9 @@ MaybeHandle<Object> ConstantArrayBuilder::At(size_t index,
 }
 
 Handle<FixedArray> ConstantArrayBuilder::ToFixedArray(Isolate* isolate) {
-  Handle<FixedArray> fixed_array = isolate->factory()->NewFixedArrayWithHoles(
-      static_cast<int>(size()), AllocationType::kOld);
+  Handle<FixedArray> fixed_array =
+      isolate->factory()->NewFixedArrayWithHoles<AllocationType::kOld>(
+          static_cast<int>(size()));
   int array_index = 0;
   for (const ConstantArraySlice* slice : idx_slice_) {
     DCHECK_EQ(slice->reserved(), 0);
@@ -228,28 +229,30 @@ size_t ConstantArrayBuilder::Insert(double number) {
 
 size_t ConstantArrayBuilder::Insert(const AstRawString* raw_string) {
   return constants_map_
-      .LookupOrInsert(reinterpret_cast<intptr_t>(raw_string),
-                      raw_string->Hash(),
-                      [&]() { return AllocateIndex(Entry(raw_string)); },
-                      ZoneAllocationPolicy(zone_))
+      .LookupOrInsert(
+          reinterpret_cast<intptr_t>(raw_string), raw_string->Hash(),
+          [&]() { return AllocateIndex(Entry(raw_string)); },
+          ZoneAllocationPolicy(zone_))
       ->value;
 }
 
 size_t ConstantArrayBuilder::Insert(AstBigInt bigint) {
   return constants_map_
-      .LookupOrInsert(reinterpret_cast<intptr_t>(bigint.c_str()),
-                      static_cast<uint32_t>(base::hash_value(bigint.c_str())),
-                      [&]() { return AllocateIndex(Entry(bigint)); },
-                      ZoneAllocationPolicy(zone_))
+      .LookupOrInsert(
+          reinterpret_cast<intptr_t>(bigint.c_str()),
+          static_cast<uint32_t>(base::hash_value(bigint.c_str())),
+          [&]() { return AllocateIndex(Entry(bigint)); },
+          ZoneAllocationPolicy(zone_))
       ->value;
 }
 
 size_t ConstantArrayBuilder::Insert(const Scope* scope) {
   return constants_map_
-      .LookupOrInsert(reinterpret_cast<intptr_t>(scope),
-                      static_cast<uint32_t>(base::hash_value(scope)),
-                      [&]() { return AllocateIndex(Entry(scope)); },
-                      ZoneAllocationPolicy(zone_))
+      .LookupOrInsert(
+          reinterpret_cast<intptr_t>(scope),
+          static_cast<uint32_t>(base::hash_value(scope)),
+          [&]() { return AllocateIndex(Entry(scope)); },
+          ZoneAllocationPolicy(zone_))
       ->value;
 }
 
@@ -378,7 +381,7 @@ Handle<Object> ConstantArrayBuilder::Entry::ToHandle(Isolate* isolate) const {
     case Tag::kRawString:
       return raw_string_->string();
     case Tag::kHeapNumber:
-      return isolate->factory()->NewNumber(heap_number_, AllocationType::kOld);
+      return isolate->factory()->NewNumber<AllocationType::kOld>(heap_number_);
     case Tag::kBigInt:
       // This should never fail: the parser will never create a BigInt
       // literal that cannot be allocated.

@@ -183,7 +183,7 @@ Handle<FixedArray> AllocateArrayOnFreshPage(Isolate* isolate,
                                             PagedSpace* old_space, int length) {
   AlwaysAllocateScope always_allocate(isolate);
   heap::SimulateFullSpace(old_space);
-  return isolate->factory()->NewFixedArray(length, AllocationType::kOld);
+  return isolate->factory()->NewFixedArray<AllocationType::kOld>(length);
 }
 
 Handle<FixedArray> AllocateArrayOnEvacuationCandidate(Isolate* isolate,
@@ -243,8 +243,8 @@ HEAP_TEST(InvalidatedSlotsRightTrimLargeFixedArray) {
   Handle<FixedArray> trimmed;
   {
     AlwaysAllocateScope always_allocate(isolate);
-    trimmed = factory->NewFixedArray(
-        kMaxRegularHeapObjectSize / kTaggedSize + 100, AllocationType::kOld);
+    trimmed = factory->NewFixedArray<AllocationType::kOld>(
+        kMaxRegularHeapObjectSize / kTaggedSize + 100);
     DCHECK(MemoryChunk::FromHeapObject(*trimmed)->InLargeObjectSpace());
   }
   heap::SimulateIncrementalMarking(heap);
@@ -322,7 +322,7 @@ HEAP_TEST(InvalidatedSlotsFastToSlow) {
     AlwaysAllocateScope always_allocate(isolate);
     Handle<JSFunction> function = factory->NewFunctionForTest(name);
     function->shared().set_expected_nof_properties(3);
-    obj = factory->NewJSObject(function, AllocationType::kOld);
+    obj = factory->NewJSObject<AllocationType::kOld>(function);
   }
   // Start incremental marking.
   heap::SimulateIncrementalMarking(heap);

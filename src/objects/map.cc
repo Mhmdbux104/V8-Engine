@@ -2674,7 +2674,7 @@ Handle<Map> Map::TransitionToPrototype(Isolate* isolate, Handle<Map> map,
 
 Handle<NormalizedMapCache> NormalizedMapCache::New(Isolate* isolate) {
   Handle<WeakFixedArray> array(
-      isolate->factory()->NewWeakFixedArray(kEntries, AllocationType::kOld));
+      isolate->factory()->NewWeakFixedArray<AllocationType::kOld>(kEntries));
   return Handle<NormalizedMapCache>::cast(array);
 }
 
