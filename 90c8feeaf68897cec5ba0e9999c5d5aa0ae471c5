@@ -22,6 +22,23 @@
       "revId": "90c8feeaf68897cec5ba0e9999c5d5aa0ae471c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7668c34c_d64559ed",
+        "filename": "gni/v8.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-11T09:37:19Z",
+      "side": 1,
+      "message": "\u0027if a snapshot is used\u0027 no longer applies",
+      "revId": "90c8feeaf68897cec5ba0e9999c5d5aa0ae471c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
