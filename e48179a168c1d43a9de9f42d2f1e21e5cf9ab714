@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87e4a139_d213df61",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-11T14:22:09Z",
+      "side": 1,
+      "message": "suggestion: Likewise to one of the previous CLs, lets use a helper to compute this.",
+      "range": {
+        "startLine": 1196,
+        "startChar": 0,
+        "endLine": 1199,
+        "endChar": 16
+      },
+      "revId": "e48179a168c1d43a9de9f42d2f1e21e5cf9ab714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8225d923_362f1b1a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-11T14:22:09Z",
+      "side": 1,
+      "message": "Strong +1 on this TODO, I think we should prioritize this next. Having {Mutex} catch accidental recursive uses has caught many bugs in the past.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 74
+      },
+      "revId": "e48179a168c1d43a9de9f42d2f1e21e5cf9ab714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c5ab38_71666475",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-11T14:22:09Z",
+      "side": 1,
+      "message": "nit: Lets {DCHECK_LT(tag, WasmCode::kRuntimeStubCount)} here.",
+      "range": {
+        "startLine": 396,
+        "startChar": 8,
+        "endLine": 396,
+        "endChar": 64
+      },
+      "revId": "e48179a168c1d43a9de9f42d2f1e21e5cf9ab714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
