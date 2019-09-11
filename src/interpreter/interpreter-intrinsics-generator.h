@@ -17,9 +17,8 @@ class Node;
 namespace interpreter {
 
 extern compiler::Node* GenerateInvokeIntrinsic(
-    InterpreterAssembler* assembler, compiler::TNode<Uint32T> function_id,
-    compiler::TNode<Context> context,
-    const InterpreterAssembler::RegListNodePair& args);
+    InterpreterAssembler* assembler, TNode<Uint32T> function_id,
+    TNode<Context> context, const InterpreterAssembler::RegListNodePair& args);
 
 }  // namespace interpreter
 }  // namespace internal
