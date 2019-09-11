@@ -19,6 +19,13 @@ bool PCIsInCodeRange(const v8::MemoryRange& code_range, void* pc) {
   return pc_as_byte >= start && pc_as_byte < end;
 }
 
+bool PCIsInCodePages(std::vector<MemoryRange>* code_pages, void* pc) {
+  for (const MemoryRange& range : *code_pages) {
+    if (PCIsInCodeRange(range, pc)) return true;
+  }
+  return false;
+}
+
 bool IsInUnsafeJSEntryRange(const v8::JSEntryStub& js_entry_stub, void* pc) {
   return PCIsInCodeRange(js_entry_stub.code, pc);
 
@@ -54,15 +61,14 @@ bool AddressIsInStack(const void* address, const void* stack_base,
   return address <= stack_base && address >= stack_top;
 }
 
-}  // namespace
-
-bool Unwinder::TryUnwindV8Frames(const UnwindState& unwind_state,
-                                 RegisterState* register_state,
-                                 const void* stack_base) {
+template <typename UnwindStateType>
+bool TryUnwindV8FramesTemplated(const UnwindStateType& unwind_state,
+                                RegisterState* register_state,
+                                const void* stack_base) {
   const void* stack_top = register_state->sp;
 
   void* pc = register_state->pc;
-  if (PCIsInV8(unwind_state, pc) &&
+  if (Unwinder::PCIsInV8(unwind_state, pc) &&
       !IsInUnsafeJSEntryRange(unwind_state.js_entry_stub, pc)) {
     void* current_fp = register_state->fp;
     if (!AddressIsInStack(current_fp, stack_base, stack_top)) return false;
@@ -70,7 +76,7 @@ bool Unwinder::TryUnwindV8Frames(const UnwindState& unwind_state,
     // Peek at the return address that the caller pushed. If it's in V8, then we
     // assume the caller frame is a JS frame and continue to unwind.
     void* next_pc = GetReturnAddressFromFP(current_fp);
-    while (PCIsInV8(unwind_state, next_pc)) {
+    while (Unwinder::PCIsInV8(unwind_state, next_pc)) {
       current_fp = GetCallerFPFromFP(current_fp);
       if (!AddressIsInStack(current_fp, stack_base, stack_top)) return false;
       next_pc = GetReturnAddressFromFP(current_fp);
@@ -96,8 +102,27 @@ bool Unwinder::TryUnwindV8Frames(const UnwindState& unwind_state,
   return false;
 }
 
+}  // namespace
+
+bool Unwinder::TryUnwindV8Frames(const UnwindState& unwind_state,
+                                 RegisterState* register_state,
+                                 const void* stack_base) {
+  return TryUnwindV8FramesTemplated(unwind_state, register_state, stack_base);
+}
+
+bool Unwinder::TryUnwindV8Frames(const UnwindStateV2& unwind_state,
+                                 RegisterState* register_state,
+                                 const void* stack_base) {
+  return TryUnwindV8FramesTemplated(unwind_state, register_state, stack_base);
+}
+
 bool Unwinder::PCIsInV8(const UnwindState& unwind_state, void* pc) {
   return pc && (PCIsInCodeRange(unwind_state.code_range, pc) ||
+                PCIsInCodeRange(unwind_state.embedded_code_range, pc));
+}
+
+bool Unwinder::PCIsInV8(const UnwindStateV2& unwind_state, void* pc) {
+  return pc && (PCIsInCodePages(unwind_state.code_pages, pc) ||
                 PCIsInCodeRange(unwind_state.embedded_code_range, pc));
 }
 

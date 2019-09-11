@@ -30,6 +30,28 @@ TEST(Unwind_BadState_Fail) {
   CHECK_NULL(register_state.pc);
 }
 
+TEST(Unwind_BadState_Fail_V2) {
+  UnwindStateV2 unwind_state;  // Fields are intialized to nullptr.
+  RegisterState register_state;
+
+  bool unwound = v8::Unwinder::TryUnwindV8Frames(unwind_state, &register_state,
+                                                 unlimited_stack_base);
+  CHECK(!unwound);
+  // The register state should not change when unwinding fails.
+  CHECK_NULL(register_state.fp);
+  CHECK_NULL(register_state.sp);
+  CHECK_NULL(register_state.pc);
+}
+
+UnwindStateV2 GetSynchronousUnwindStateV2(
+    v8::Isolate* isolate, std::vector<MemoryRange>* code_pages_copy) {
+  UnwindStateV2 unwind_state_v2 = isolate->GetUnwindStateV2();
+  code_pages_copy->reserve(v8::Isolate::kMinCodePagesVectorSize);
+  isolate->CopyCodePages(code_pages_copy);
+  unwind_state_v2.code_pages = code_pages_copy;
+  return unwind_state_v2;
+}
+
 TEST(Unwind_BuiltinPCInMiddle_Success) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -56,6 +78,22 @@ TEST(Unwind_BuiltinPCInMiddle_Success) {
 
   bool unwound = v8::Unwinder::TryUnwindV8Frames(unwind_state, &register_state,
                                                  stack_base);
+  CHECK(unwound);
+  CHECK_EQ(reinterpret_cast<void*>(stack + 2), register_state.fp);
+  CHECK_EQ(reinterpret_cast<void*>(stack + 2), register_state.sp);
+  CHECK_EQ(reinterpret_cast<void*>(202), register_state.pc);
+
+  register_state.sp = stack;
+  register_state.fp = stack;
+  register_state.pc =
+      reinterpret_cast<void*>(builtin.InstructionStart() + offset);
+  std::vector<MemoryRange> code_pages_copy;
+  UnwindStateV2 unwind_state_v2 =
+      GetSynchronousUnwindStateV2(isolate, &code_pages_copy);
+
+  unwound = v8::Unwinder::TryUnwindV8Frames(unwind_state_v2, &register_state,
+                                            stack_base);
+
   CHECK(unwound);
   CHECK_EQ(reinterpret_cast<void*>(stack + 2), register_state.fp);
   CHECK_EQ(reinterpret_cast<void*>(stack + 2), register_state.sp);

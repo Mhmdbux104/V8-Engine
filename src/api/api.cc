@@ -8513,6 +8513,23 @@ UnwindState Isolate::GetUnwindState() {
   return unwind_state;
 }
 
+UnwindStateV2 Isolate::GetUnwindStateV2() {
+  UnwindStateV2 unwind_state;
+
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  unwind_state.embedded_code_range.start =
+      reinterpret_cast<const void*>(isolate->embedded_blob());
+  unwind_state.embedded_code_range.length_in_bytes =
+      isolate->embedded_blob_size();
+
+  i::Code js_entry = isolate->heap()->builtin(i::Builtins::kJSEntry);
+  unwind_state.js_entry_stub.code.start =
+      reinterpret_cast<const void*>(js_entry.InstructionStart());
+  unwind_state.js_entry_stub.code.length_in_bytes = js_entry.InstructionSize();
+
+  return unwind_state;
+}
+
 void Isolate::CopyCodePages(std::vector<MemoryRange>* code_pages_out) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   std::vector<MemoryRange>* code_pages = isolate->GetCodePages();

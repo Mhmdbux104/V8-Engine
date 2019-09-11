@@ -2073,6 +2073,12 @@ struct UnwindState {
   JSEntryStub js_entry_stub;
 };
 
+struct UnwindStateV2 {
+  MemoryRange embedded_code_range;
+  JSEntryStub js_entry_stub;
+  std::vector<MemoryRange>* code_pages;
+};
+
 /**
  * A JSON Parser and Stringifier.
  */
@@ -8644,6 +8650,8 @@ class V8_EXPORT Isolate {
    */
   UnwindState GetUnwindState();
 
+  UnwindStateV2 GetUnwindStateV2();
+
   static constexpr size_t kMinCodePagesVectorSize = 32;
 
   // If the caller sees that code_pages_out->capacity() == size() after this
@@ -9961,6 +9969,10 @@ class V8_EXPORT Unwinder {
                                 RegisterState* register_state,
                                 const void* stack_base);
 
+  static bool TryUnwindV8Frames(const UnwindStateV2& unwind_state,
+                                RegisterState* register_state,
+                                const void* stack_base);
+
   /**
    * Whether the PC is within the V8 code range represented by code_range or
    * embedded_code_range in |unwind_state|.
@@ -9970,6 +9982,8 @@ class V8_EXPORT Unwinder {
    * (but not necessarily) be successful.
    */
   static bool PCIsInV8(const UnwindState& unwind_state, void* pc);
+
+  static bool PCIsInV8(const UnwindStateV2& unwind_state, void* pc);
 };
 
 // --- Implementation ---
