@@ -135,7 +135,6 @@ static unsigned int PseudorandomAreaSize() {
   return lo & 0xFFFFF;
 }
 
-
 TEST(MemoryChunk) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
@@ -167,7 +166,6 @@ TEST(MemoryChunk) {
                       heap->old_space());
   }
 }
-
 
 TEST(MemoryAllocator) {
   Isolate* isolate = CcTest::i_isolate();
@@ -272,7 +270,6 @@ TEST(NewSpace) {
   new_space.TearDown();
   memory_allocator->unmapper()->EnsureUnmappingCompleted();
 }
-
 
 TEST(OldSpace) {
   Isolate* isolate = CcTest::i_isolate();
@@ -648,7 +645,7 @@ TEST(ShrinkPageToHighWaterMarkFreeSpaceEnd) {
   // Prepare page that only contains a single object and a trailing FreeSpace
   // filler.
   Handle<FixedArray> array =
-      isolate->factory()->NewFixedArray(128, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(128);
   Page* page = Page::FromHeapObject(*array);
 
   // Reset space so high water mark is consistent.

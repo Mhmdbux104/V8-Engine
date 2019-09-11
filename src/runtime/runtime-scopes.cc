@@ -175,8 +175,9 @@ Object DeclareGlobals(Isolate* isolate, Handle<FixedArray> declarations,
       Handle<SharedFunctionInfo> shared =
           Handle<SharedFunctionInfo>::cast(initial_value);
       Handle<JSFunction> function =
-          isolate->factory()->NewFunctionFromSharedFunctionInfo(
-              shared, context, feedback_cell, AllocationType::kOld);
+          isolate->factory()
+              ->NewFunctionFromSharedFunctionInfo<AllocationType::kOld>(
+                  shared, context, feedback_cell);
       value = function;
     } else {
       value = isolate->factory()->undefined_value();
@@ -399,8 +400,9 @@ Handle<JSObject> NewSloppyArguments(Isolate* isolate, Handle<JSFunction> callee,
   if (argument_count > 0) {
     if (parameter_count > 0) {
       int mapped_count = Min(argument_count, parameter_count);
-      Handle<FixedArray> parameter_map = isolate->factory()->NewFixedArray(
-          mapped_count + 2, AllocationType::kYoung);
+      Handle<FixedArray> parameter_map =
+          isolate->factory()->NewFixedArray<AllocationType::kYoung>(
+              mapped_count + 2);
       parameter_map->set_map(
           ReadOnlyRoots(isolate).sloppy_arguments_elements_map());
       result->set_map(isolate->native_context()->fast_aliased_arguments_map());
@@ -409,8 +411,9 @@ Handle<JSObject> NewSloppyArguments(Isolate* isolate, Handle<JSFunction> callee,
       // Store the context and the arguments array at the beginning of the
       // parameter map.
       Handle<Context> context(isolate->context(), isolate);
-      Handle<FixedArray> arguments = isolate->factory()->NewFixedArray(
-          argument_count, AllocationType::kYoung);
+      Handle<FixedArray> arguments =
+          isolate->factory()->NewFixedArray<AllocationType::kYoung>(
+              argument_count);
       parameter_map->set(0, *context);
       parameter_map->set(1, *arguments);
 
@@ -445,8 +448,9 @@ Handle<JSObject> NewSloppyArguments(Isolate* isolate, Handle<JSFunction> callee,
     } else {
       // If there is no aliasing, the arguments object elements are not
       // special in any way.
-      Handle<FixedArray> elements = isolate->factory()->NewFixedArray(
-          argument_count, AllocationType::kYoung);
+      Handle<FixedArray> elements =
+          isolate->factory()->NewFixedArray<AllocationType::kYoung>(
+              argument_count);
       result->set_elements(*elements);
       for (int i = 0; i < argument_count; ++i) {
         elements->set(i, parameters[i]);
@@ -478,7 +482,6 @@ class ParameterArguments {
 
 }  // namespace
 
-
 RUNTIME_FUNCTION(Runtime_NewSloppyArguments_Generic) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -491,7 +494,6 @@ RUNTIME_FUNCTION(Runtime_NewSloppyArguments_Generic) {
   HandleArguments argument_getter(arguments.get());
   return *NewSloppyArguments(isolate, callee, argument_getter, argument_count);
 }
-
 
 RUNTIME_FUNCTION(Runtime_NewStrictArguments) {
   HandleScope scope(isolate);
@@ -517,7 +519,6 @@ RUNTIME_FUNCTION(Runtime_NewStrictArguments) {
   return *result;
 }
 
-
 RUNTIME_FUNCTION(Runtime_NewRestParameter) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -542,7 +543,6 @@ RUNTIME_FUNCTION(Runtime_NewRestParameter) {
   }
   return *result;
 }
-
 
 RUNTIME_FUNCTION(Runtime_NewSloppyArguments) {
   HandleScope scope(isolate);
@@ -605,8 +605,9 @@ RUNTIME_FUNCTION(Runtime_NewClosure) {
   CONVERT_ARG_HANDLE_CHECKED(FeedbackCell, feedback_cell, 1);
   Handle<Context> context(isolate->context(), isolate);
   Handle<JSFunction> function =
-      isolate->factory()->NewFunctionFromSharedFunctionInfo(
-          shared, context, feedback_cell, AllocationType::kYoung);
+      isolate->factory()
+          ->NewFunctionFromSharedFunctionInfo<AllocationType::kYoung>(
+              shared, context, feedback_cell);
   return *function;
 }
 
@@ -619,8 +620,9 @@ RUNTIME_FUNCTION(Runtime_NewClosure_Tenured) {
   // The caller ensures that we pretenure closures that are assigned
   // directly to properties.
   Handle<JSFunction> function =
-      isolate->factory()->NewFunctionFromSharedFunctionInfo(
-          shared, context, feedback_cell, AllocationType::kOld);
+      isolate->factory()
+          ->NewFunctionFromSharedFunctionInfo<AllocationType::kOld>(
+              shared, context, feedback_cell);
   return *function;
 }
 
@@ -734,7 +736,6 @@ RUNTIME_FUNCTION(Runtime_PushCatchContext) {
   return *context;
 }
 
-
 RUNTIME_FUNCTION(Runtime_PushBlockContext) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -745,7 +746,6 @@ RUNTIME_FUNCTION(Runtime_PushBlockContext) {
   isolate->set_context(*context);
   return *context;
 }
-
 
 RUNTIME_FUNCTION(Runtime_DeleteLookupSlot) {
   HandleScope scope(isolate);
@@ -782,7 +782,6 @@ RUNTIME_FUNCTION(Runtime_DeleteLookupSlot) {
   MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
   return isolate->heap()->ToBoolean(result.FromJust());
 }
-
 
 namespace {
 
@@ -852,7 +851,6 @@ MaybeHandle<Object> LoadLookupSlot(Isolate* isolate, Handle<String> name,
 
 }  // namespace
 
-
 RUNTIME_FUNCTION(Runtime_LoadLookupSlot) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -861,14 +859,12 @@ RUNTIME_FUNCTION(Runtime_LoadLookupSlot) {
                            LoadLookupSlot(isolate, name, kThrowOnError));
 }
 
-
 RUNTIME_FUNCTION(Runtime_LoadLookupSlotInsideTypeof) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
   RETURN_RESULT_OR_FAILURE(isolate, LoadLookupSlot(isolate, name, kDontThrow));
 }
-
 
 RUNTIME_FUNCTION_RETURN_PAIR(Runtime_LoadLookupSlotForCall) {
   HandleScope scope(isolate);
@@ -882,7 +878,6 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_LoadLookupSlotForCall) {
       MakePair(ReadOnlyRoots(isolate).exception(), Object()));
   return MakePair(*value, *receiver);
 }
-
 
 namespace {
 
@@ -951,7 +946,6 @@ MaybeHandle<Object> StoreLookupSlot(
 }
 
 }  // namespace
-
 
 RUNTIME_FUNCTION(Runtime_StoreLookupSlot_Sloppy) {
   HandleScope scope(isolate);
