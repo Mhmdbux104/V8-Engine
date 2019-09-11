@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510f06d0_30e7a1ea",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-11T14:10:43Z",
+      "side": 1,
+      "message": "Including the generated code here simplifies things a lot:\n- CallDescriptors::Key name##Descriptor::key() at the end of the header needs all interface descriptors being defined already.\n- The generated code uses DECLARE_DESCRIPTOR_WITH_BASE, which is only available inside of this header.\n- It kind of maintains that all interface descriptors are in this single header.\n\nIn general, I think including Torque-generated code like this is preferable to making the header structure much more complicated just to accommodate Torque-generated code.",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8912544d_f5a1fe8e",
+        "filename": "src/codegen/tnode.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-11T14:10:43Z",
+      "side": 1,
+      "message": "Turning these structs into classes simplifies forward declarations.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
