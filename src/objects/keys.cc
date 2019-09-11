@@ -279,6 +279,7 @@ void FastKeyAccumulator::Prepare() {
   is_receiver_simple_enum_ = false;
   has_empty_prototype_ = true;
   JSReceiver last_prototype;
+  is_prototype_chain_simple_enum_ = IsSimpleEnum(*receiver_);
   for (PrototypeIterator iter(isolate_, *receiver_); !iter.IsAtEnd();
        iter.Advance()) {
     JSReceiver current = iter.GetCurrent<JSReceiver>();
@@ -286,6 +287,9 @@ void FastKeyAccumulator::Prepare() {
     if (has_no_properties) continue;
     last_prototype = current;
     has_empty_prototype_ = false;
+    if (is_prototype_chain_simple_enum_) {
+      is_prototype_chain_simple_enum_ = IsSimpleEnum(current);
+    }
   }
   if (has_empty_prototype_) {
     is_receiver_simple_enum_ =
@@ -436,6 +440,38 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
     GetKeysConversion keys_conversion) {
   bool own_only = has_empty_prototype_ || mode_ == KeyCollectionMode::kOwnOnly;
   Map map = receiver_->map();
+  if (!own_only && is_prototype_chain_simple_enum_) {
+    Handle<FixedArray> keys =
+        isolate_->factory()->NewFixedArray(enum_property_num_);
+    int length = map.EnumLength();
+    map.instance_descriptors().enum_cache().keys().CopyTo(0, *keys, 0, length);
+    int pos = length;
+    for (PrototypeIterator iter(isolate_, *receiver_); !iter.IsAtEnd();
+         iter.Advance()) {
+      JSReceiver current = iter.GetCurrent<JSReceiver>();
+      map = current.map();
+      length = map.EnumLength();
+      if (length != 0) {
+        FixedArray prototype_keys =
+            map.instance_descriptors().enum_cache().keys();
+        int num = 0;
+        for (int i = 0; i < length; i++) {
+          Object key = prototype_keys.get(i);
+          int j;
+          for (j = 0; j < pos; j++) {
+            if (key == keys->get(j)) break;
+          }
+          if (j == pos) {
+            keys->set(pos + num++, key);
+          }
+        }
+        pos += num;
+      }
+    }
+    keys->Shrink(isolate_, pos);
+    return keys;
+  }
+
   if (!own_only || map.IsCustomElementsReceiverMap()) {
     return MaybeHandle<FixedArray>();
   }
@@ -503,6 +539,24 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysSlow(
   MAYBE_RETURN(accumulator.CollectKeys(receiver_, receiver_),
                MaybeHandle<FixedArray>());
   return accumulator.GetKeys(keys_conversion);
+}
+
+bool FastKeyAccumulator::IsSimpleEnum(JSReceiver receiver) {
+  if (!receiver.IsJSObject() ||
+      JSObject::cast(receiver).HasEnumerableElements())
+    return false;
+
+  Map map = receiver.map();
+  int enum_length = map.EnumLength();
+  if (enum_length == kInvalidEnumCacheSentinel) return false;
+
+  if (map.prototype().IsNull(isolate_) ||
+      enum_length == map.NumberOfOwnDescriptors()) {
+    enum_property_num_ += enum_length;
+    return true;
+  }
+
+  return false;
 }
 
 namespace {

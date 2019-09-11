@@ -160,6 +160,10 @@ class FastKeyAccumulator {
 
   MaybeHandle<FixedArray> GetOwnKeysWithUninitializedEnumCache();
 
+  // Return false if the receiver has element, non-enumerable property or enum
+  // cache is invalid. Else, accumulate its enum length and return true.
+  bool IsSimpleEnum(JSReceiver receiver);
+
   Isolate* isolate_;
   Handle<JSReceiver> receiver_;
   Handle<JSReceiver> last_non_empty_prototype_;
@@ -169,6 +173,8 @@ class FastKeyAccumulator {
   bool skip_indices_ = false;
   bool is_receiver_simple_enum_ = false;
   bool has_empty_prototype_ = false;
+  bool is_prototype_chain_simple_enum_ = false;
+  int enum_property_num_ = 0;
 
   DISALLOW_COPY_AND_ASSIGN(FastKeyAccumulator);
 };
