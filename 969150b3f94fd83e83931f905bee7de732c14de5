@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40285e1a_a732a2d4",
+        "filename": "src/builtins/builtins-constructor-gen.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-11T15:27:46Z",
+      "side": 1,
+      "message": "This one and below to be TNodified in a follow-up CL",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "969150b3f94fd83e83931f905bee7de732c14de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
