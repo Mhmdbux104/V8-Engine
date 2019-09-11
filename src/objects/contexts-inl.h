@@ -252,6 +252,11 @@ void NativeContext::set_microtask_queue(MicrotaskQueue* microtask_queue) {
                       reinterpret_cast<Address>(microtask_queue));
 }
 
+bool NativeContext::OSROptimizedCodeCacheIsCleared() {
+  return osr_code_table() ==
+         ReadOnlyRoots(GetIsolate()).empty_weak_fixed_array();
+}
+
 OBJECT_CONSTRUCTORS_IMPL(NativeContext, Context)
 
 }  // namespace internal

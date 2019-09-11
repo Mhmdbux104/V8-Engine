@@ -346,6 +346,7 @@ enum ContextLookupFlags {
   V(WEAKMAP_SET_INDEX, JSFunction, weakmap_set)                                \
   V(WEAKMAP_GET_INDEX, JSFunction, weakmap_get)                                \
   V(WEAKSET_ADD_INDEX, JSFunction, weakset_add)                                \
+  V(OSR_CODE_TABLE_INDEX, WeakFixedArray, osr_code_table)                      \
   NATIVE_CONTEXT_INTRINSIC_FUNCTIONS(V)
 
 // A table of all script contexts. Every loaded top-level script with top-level
@@ -696,6 +697,26 @@ class NativeContext : public Context {
   Object OptimizedCodeListHead();
   void SetDeoptimizedCodeListHead(Object head);
   Object DeoptimizedCodeListHead();
+
+  // Removes a specific optimized code object from the optimized code map.
+  // In case of non-OSR the code reference is cleared from the cache entry but
+  // the entry itself is left in the map in order to proceed sharing literals.
+  void EvictFromOSROptimizedCodeCache(Code optimized_code, const char* reason);
+  void EvictMarkedCodeFromOSROptimizedCodeCache();
+
+  // Clear optimized code map.
+  void ClearOSROptimizedCodeCache();
+
+  // A native context keeps track of all osrd optimized functions.
+  inline bool OSROptimizedCodeCacheIsCleared();
+  Code SearchOSROptimizedCodeCache(SharedFunctionInfo shared,
+                                   BailoutId osr_offset);
+  int SearchOSROptimizedCodeCacheEntry(SharedFunctionInfo shared,
+                                       BailoutId osr_offset);
+  static void AddToOSROptimizedCodeCache(Handle<NativeContext> native_context,
+                                         Handle<SharedFunctionInfo> shared,
+                                         Handle<Code> code,
+                                         BailoutId osr_offset);
 
   void ResetErrorsThrown();
   void IncrementErrorsThrown();
