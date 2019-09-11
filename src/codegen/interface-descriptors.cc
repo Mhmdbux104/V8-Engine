@@ -6,6 +6,9 @@
 
 #include "src/codegen/macro-assembler.h"
 
+#include "src/objects/objects-inl.h"
+#include "torque-generated/internal-class-definitions-tq.h"
+
 namespace v8 {
 namespace internal {
 
@@ -133,6 +136,23 @@ bool CallInterfaceDescriptor::IsValidFloatParameterRegister(Register reg) {
   return true;
 }
 #endif
+
+// This template is in the cc-file since it needs all src/objects/* classes
+// being included. By mentioning all used TorqueInterfaceDescriptor
+// specializations in interface-descriptors.h (as superclasses of interface
+// descriptors), C++ will create all the needed specializations.
+template <class ReturnType, class... ParameterTypes>
+void TorqueInterfaceDescriptor<ReturnType, ParameterTypes...>::
+    InitializePlatformIndependent(CallInterfaceDescriptorData* data) {
+  MachineType machine_types[] = {MachineTypeOf<ReturnType>::value,
+                                 MachineTypeOf<ParameterTypes>::value...};
+  static_assert(
+      kReturnCount + kParameterCount == arraysize(machine_types),
+      "Parameter names definition is not consistent with parameter types");
+  data->InitializePlatformIndependent(Flags(kDescriptorFlags), kReturnCount,
+                                      kParameterCount, machine_types,
+                                      arraysize(machine_types));
+}
 
 void VoidDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
