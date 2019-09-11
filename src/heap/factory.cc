@@ -3539,8 +3539,9 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
   }
   // Link into the list.
   Handle<WeakArrayList> noscript_list = noscript_shared_function_infos();
-  noscript_list = WeakArrayList::AddToEnd(isolate(), noscript_list,
-                                          MaybeObjectHandle::Weak(share));
+  noscript_list = WeakArrayList::AddCompact(isolate(), noscript_list,
+                                            MaybeObjectHandle::Weak(share),
+                                            AllocationType::kOld);
   isolate()->heap()->set_noscript_shared_function_infos(*noscript_list);
 
 #ifdef VERIFY_HEAP
