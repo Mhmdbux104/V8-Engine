@@ -22,6 +22,30 @@
       "revId": "06a5834b9362fc7813aa2eb240f57cbe8a0cd892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edbe9f9e_88369e13",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-11T10:26:45Z",
+      "side": 1,
+      "message": "Hm, without it the CHECK_NULL below will fail whenever it would return non-null. So strictly speaking yes, it\u0027s needed to make the code work as expected, even though it will stay empty in every run :/\nWe could make the CHECK_NULL a DCHECK_NULL and put it in an \"#ifdef DEBUG\" together with the WasmCodeRefScope to avoid the overhead in release builds.",
+      "parentUuid": "1985d695_8c6e80ec",
+      "range": {
+        "startLine": 1766,
+        "startChar": 8,
+        "endLine": 1766,
+        "endChar": 45
+      },
+      "revId": "06a5834b9362fc7813aa2eb240f57cbe8a0cd892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
