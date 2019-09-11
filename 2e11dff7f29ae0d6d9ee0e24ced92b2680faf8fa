@@ -34,6 +34,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4266e29b_93de998a",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-09-11T12:21:43Z",
+      "side": 0,
+      "message": "Cool. Until that\u0027s done, this change will break cross builds, correct? If so, this should wait for that to be done.\n\nThe mac-\u003ewin cross build also has users; as does the 32-bit (linux only, not mac) cross build.",
+      "parentUuid": "cf2b8807_bf709821",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
