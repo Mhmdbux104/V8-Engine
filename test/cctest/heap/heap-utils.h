@@ -38,9 +38,9 @@ int FixedArrayLenFromSize(int size);
 std::vector<Handle<FixedArray>> FillOldSpacePageWithFixedArrays(Heap* heap,
                                                                 int remainder);
 
+template <AllocationType allocation>
 std::vector<Handle<FixedArray>> CreatePadding(
-    Heap* heap, int padding_size, AllocationType allocation,
-    int object_size = kMaxRegularHeapObjectSize);
+    Heap* heap, int padding_size, int object_size = kMaxRegularHeapObjectSize);
 
 void AllocateAllButNBytes(
     v8::internal::NewSpace* space, int extra_bytes,
