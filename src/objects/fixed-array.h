@@ -339,6 +339,18 @@ class WeakArrayList : public HeapObject {
       Isolate* isolate, Handle<WeakArrayList> array,
       const MaybeObjectHandle& value);
 
+  static Handle<WeakArrayList> AddCompact(Isolate* isolate,
+                                          Handle<WeakArrayList> array,
+                                          const MaybeObjectHandle& value,
+                                          AllocationType allocation);
+  static Handle<WeakArrayList> Compact(Isolate* isolate,
+                                       Handle<WeakArrayList> array,
+                                       int new_length,
+                                       AllocationType allocation);
+
+  Handle<WeakArrayList> Compact(Isolate* isolate, int new_length);
+  void InPlaceCompact(Isolate* isolate);
+
   inline MaybeObject Get(int index) const;
   inline MaybeObject Get(Isolate* isolate, int index) const;
 
@@ -392,6 +404,11 @@ class WeakArrayList : public HeapObject {
   class Iterator;
 
  private:
+  static Handle<WeakArrayList> ForceCompact(Isolate* isolate,
+                                            Handle<WeakArrayList> array,
+                                            int new_length,
+                                            AllocationType allocation);
+
   static int OffsetOfElementAt(int index) {
     return kHeaderSize + index * kTaggedSize;
   }

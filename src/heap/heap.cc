@@ -5367,21 +5367,7 @@ Handle<WeakArrayList> CompactWeakArrayList(Heap* heap,
     return array;
   }
 
-  Handle<WeakArrayList> new_array = WeakArrayList::EnsureSpace(
-      heap->isolate(),
-      handle(ReadOnlyRoots(heap).empty_weak_array_list(), heap->isolate()),
-      new_length, allocation);
-  // Allocation might have caused GC and turned some of the elements into
-  // cleared weak heap objects. Count the number of live references again and
-  // fill in the new array.
-  int copy_to = 0;
-  for (int i = 0; i < array->length(); i++) {
-    MaybeObject element = array->Get(i);
-    if (element->IsCleared()) continue;
-    new_array->Set(copy_to++, element);
-  }
-  new_array->set_length(copy_to);
-  return new_array;
+  return WeakArrayList::Compact(heap->isolate(), array, new_length, allocation);
 }
 
 }  // anonymous namespace
