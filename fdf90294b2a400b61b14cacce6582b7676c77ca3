@@ -22,6 +22,30 @@
       "revId": "fdf90294b2a400b61b14cacce6582b7676c77ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e112ed73_b0b85da0",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-11T11:55:39Z",
+      "side": 1,
+      "message": "I guess update is 1 additional instruction?",
+      "parentUuid": "ea292b3c_110d61a1",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 65
+      },
+      "revId": "fdf90294b2a400b61b14cacce6582b7676c77ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
