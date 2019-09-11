@@ -2653,10 +2653,11 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
     }
     // For JSNativeContextSpecialization::ReduceNamedAccessFromNexus.
     if (object.equals(global_proxy)) {
-      // TODO(neis): Record accumulator hint? Also for string.length and maybe
-      // more.
-      global_proxy.GetPropertyCell(feedback.name(),
-                                   SerializationPolicy::kSerializeIfNeeded);
+      base::Optional<PropertyCellRef> cell = global_proxy.GetPropertyCell(
+          feedback.name(), SerializationPolicy::kSerializeIfNeeded);
+      if (new_accumulator_hints != nullptr && cell.has_value()) {
+        new_accumulator_hints->AddConstant(cell->value().object());
+      }
     }
     // For JSNativeContextSpecialization::ReduceJSLoadNamed.
     if (access_mode == AccessMode::kLoad && object.IsJSFunction() &&
@@ -2668,6 +2669,8 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
         new_accumulator_hints->AddConstant(function.prototype().object());
       }
     }
+    // TODO(neis): Also record accumulator hint for string.length and maybe
+    // more?
   }
 }
 
