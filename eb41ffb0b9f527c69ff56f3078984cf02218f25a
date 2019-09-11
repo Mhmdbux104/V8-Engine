@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7016dfa_9ec99f44",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-11T13:32:44Z",
+      "side": 1,
+      "message": "VisitCaseClause doesn\u0027t work?",
+      "revId": "eb41ffb0b9f527c69ff56f3078984cf02218f25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e2de9cf_6a3c8633",
+        "filename": "test/mjsunit/code-coverage-block.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-11T13:32:44Z",
+      "side": 1,
+      "message": "nit: here and below the numbers are off (150, 400, 50 is missing, also below)",
+      "revId": "eb41ffb0b9f527c69ff56f3078984cf02218f25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3256c53b_495f2eb3",
+        "filename": "test/mjsunit/code-coverage-utils.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-11T13:32:44Z",
+      "side": 1,
+      "message": "nit: 80 cols",
+      "revId": "eb41ffb0b9f527c69ff56f3078984cf02218f25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
