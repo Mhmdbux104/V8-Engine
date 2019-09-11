@@ -22,6 +22,30 @@
       "revId": "2e0eccdaf0b7e003dc50dd3eb9d9e076788e712e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333583fd_92ba832a",
+        "filename": "test/debugger/regress/regress-9482.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-09-11T08:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331bb529_21a878e6",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "2e0eccdaf0b7e003dc50dd3eb9d9e076788e712e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
