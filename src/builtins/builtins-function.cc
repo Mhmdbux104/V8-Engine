@@ -124,8 +124,9 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
     Handle<Map> map = Map::AsLanguageMode(isolate, initial_map, shared_info);
 
     Handle<Context> context(function->context(), isolate);
-    function = isolate->factory()->NewFunctionFromSharedFunctionInfo(
-        map, shared_info, context, AllocationType::kYoung);
+    function = isolate->factory()
+                   ->NewFunctionFromSharedFunctionInfo<AllocationType::kYoung>(
+                       map, shared_info, context);
   }
   return function;
 }

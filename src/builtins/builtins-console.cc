@@ -162,7 +162,7 @@ BUILTIN(ConsoleContext) {
   Handle<JSObject> prototype = factory->NewJSObject(isolate->object_function());
   JSFunction::SetPrototype(cons, prototype);
 
-  Handle<JSObject> context = factory->NewJSObject(cons, AllocationType::kOld);
+  Handle<JSObject> context = factory->NewJSObject<AllocationType::kOld>(cons);
   DCHECK(context->IsJSObject());
   int id = isolate->last_console_context_id() + 1;
   isolate->set_last_console_context_id(id);
