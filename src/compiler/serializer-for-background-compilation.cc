@@ -1972,6 +1972,9 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 2) {
         Hints const& resolution_hints = arguments[1];
         ProcessHintsForPromiseResolve(resolution_hints);
+      } else {
+        ProcessHintsForPromiseResolve(Hints::SingleConstant(
+            broker()->isolate()->factory()->undefined_value(), zone()));
       }
       break;
     case Builtins::kPromiseInternalResolve:
@@ -1980,9 +1983,13 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 3) {
         Hints const& resolution_hints = arguments[2];
         ProcessHintsForPromiseResolve(resolution_hints);
+      } else {
+        ProcessHintsForPromiseResolve(Hints::SingleConstant(
+            broker()->isolate()->factory()->undefined_value(), zone()));
       }
       break;
     case Builtins::kRegExpPrototypeTest:
+    case Builtins::kRegExpPrototypeTestFast:
       // For JSCallReducer::ReduceRegExpPrototypeTest.
       if (arguments.size() >= 1 &&
           speculation_mode != SpeculationMode::kDisallowSpeculation) {
@@ -2112,12 +2119,11 @@ void SerializerForBackgroundCompilation::ProcessHintsForHasInPrototypeChain(
 
 void SerializerForBackgroundCompilation::ProcessHintsForPromiseResolve(
     Hints const& resolution_hints) {
+  NameRef then(broker(), broker()->isolate()->factory()->then_string());
   auto processMap = [&](Handle<Map> map) {
-    broker()->GetPropertyAccessInfo(
-        MapRef(broker(), map),
-        NameRef(broker(), broker()->isolate()->factory()->then_string()),
-        AccessMode::kLoad, dependencies(),
-        SerializationPolicy::kSerializeIfNeeded);
+    broker()->GetPropertyAccessInfo(MapRef(broker(), map), then,
+                                    AccessMode::kLoad, dependencies(),
+                                    SerializationPolicy::kSerializeIfNeeded);
   };
 
   for (auto hint : resolution_hints.constants()) {
@@ -2165,6 +2171,7 @@ PropertyAccessInfo SerializerForBackgroundCompilation::ProcessMapForRegExpTest(
 
 void SerializerForBackgroundCompilation::ProcessHintsForRegExpTest(
     Hints const& regexp_hints) {
+  NameRef(broker(), broker()->isolate()->factory()->exec_string());
   for (auto hint : regexp_hints.constants()) {
     if (!hint->IsJSRegExp()) continue;
     Handle<JSRegExp> regexp(Handle<JSRegExp>::cast(hint));
@@ -2209,6 +2216,9 @@ void ProcessMapForFunctionBind(MapRef map) {
 
 void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
     Hints const& receiver_hints) {
+  ReadOnlyRoots roots(broker()->isolate());
+  StringRef length_string(broker(), roots.length_string_handle());
+  StringRef name_string(broker(), roots.name_string_handle());
   for (auto constant : receiver_hints.constants()) {
     if (!constant->IsJSFunction()) continue;
     JSFunctionRef function(broker(), constant);
@@ -2521,6 +2531,10 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
       FunctionTemplateInfoRef fti(broker(), access_info.constant());
       if (fti.has_call_code()) fti.SerializeCallCode();
     }
+  } else if (access_info.IsModuleExport() &&
+             !access_info.constant().is_null()) {
+    // For JSNativeContextSpecialization::BuildPropertyLoad
+    CellRef(broker(), access_info.constant());
   }
 
   // For PropertyAccessBuilder::TryBuildLoadConstantDataField
@@ -2643,6 +2657,8 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
 
   JSGlobalProxyRef global_proxy =
       broker()->target_native_context().global_proxy_object();
+  ObjectRef prototype_string(
+      broker(), broker()->isolate()->factory()->prototype_string());
   for (Handle<Object> hint : receiver.constants()) {
     ObjectRef object(broker(), hint);
     if (access_mode == AccessMode::kLoad && object.IsJSObject()) {
@@ -2660,8 +2676,7 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
     }
     // For JSNativeContextSpecialization::ReduceJSLoadNamed.
     if (access_mode == AccessMode::kLoad && object.IsJSFunction() &&
-        feedback.name().equals(ObjectRef(
-            broker(), broker()->isolate()->factory()->prototype_string()))) {
+        feedback.name().equals(prototype_string)) {
       JSFunctionRef function = object.AsJSFunction();
       function.Serialize();
       if (new_accumulator_hints != nullptr && function.has_prototype()) {

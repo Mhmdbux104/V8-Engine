@@ -2248,6 +2248,10 @@ base::Optional<ObjectRef> ContextRef::get(int index,
   return base::nullopt;
 }
 
+bool ContextRef::IsModuleContext() const {
+  return map().instance_type() == MODULE_CONTEXT_TYPE;
+}
+
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
                            bool tracing_enabled)
     : isolate_(isolate),
