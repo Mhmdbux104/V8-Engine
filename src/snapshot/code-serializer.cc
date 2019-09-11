@@ -241,9 +241,9 @@ void CreateInterpreterDataForDeserializedCode(Isolate* isolate,
     Handle<Code> code = isolate->factory()->CopyCode(Handle<Code>::cast(
         isolate->factory()->interpreter_entry_trampoline_for_profiling()));
 
-    Handle<InterpreterData> interpreter_data =
-        Handle<InterpreterData>::cast(isolate->factory()->NewStruct(
-            INTERPRETER_DATA_TYPE, AllocationType::kOld));
+    Handle<InterpreterData> interpreter_data = Handle<InterpreterData>::cast(
+        isolate->factory()->NewStruct<AllocationType::kOld>(
+            INTERPRETER_DATA_TYPE));
 
     interpreter_data->set_bytecode_array(info.GetBytecodeArray());
     interpreter_data->set_interpreter_trampoline(*code);
@@ -358,7 +358,6 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
   }
   return scope.CloseAndEscape(result);
 }
-
 
 SerializedCodeData::SerializedCodeData(const std::vector<byte>* payload,
                                        const CodeSerializer* cs) {

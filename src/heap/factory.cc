@@ -85,7 +85,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
   const auto factory = isolate_->factory();
   // Allocate objects needed for code initialization.
   Handle<ByteArray> reloc_info =
-      factory->NewByteArray(code_desc_.reloc_size, AllocationType::kOld);
+      factory->NewByteArray<AllocationType::kOld>(code_desc_.reloc_size);
   Handle<CodeDataContainer> data_container;
 
   // Use a canonical off-heap trampoline CodeDataContainer if possible.
@@ -103,9 +103,10 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
               kind_specific_flags_);
     data_container = canonical_code_data_container;
   } else {
-    data_container = factory->NewCodeDataContainer(
-        0, read_only_data_container_ ? AllocationType::kReadOnly
-                                     : AllocationType::kOld);
+    data_container =
+        read_only_data_container_
+            ? factory->NewCodeDataContainer<AllocationType::kReadOnly>(0)
+            : factory->NewCodeDataContainer<AllocationType::kOld>(0);
     data_container->set_kind_specific_flags(kind_specific_flags_);
   }
 
@@ -284,8 +285,8 @@ HeapObject Factory::New(Handle<Map> map, AllocationType allocation) {
   return result;
 }
 
+template <AllocationType allocation>
 Handle<HeapObject> Factory::NewFillerObject(int size, bool double_align,
-                                            AllocationType allocation,
                                             AllocationOrigin origin) {
   AllocationAlignment alignment = double_align ? kDoubleAligned : kWordAligned;
   Heap* heap = isolate()->heap();
@@ -295,9 +296,14 @@ Handle<HeapObject> Factory::NewFillerObject(int size, bool double_align,
   return Handle<HeapObject>(result, isolate());
 }
 
+template Handle<HeapObject> Factory::NewFillerObject<AllocationType::kYoung>(
+    int, bool, AllocationOrigin);
+template Handle<HeapObject> Factory::NewFillerObject<AllocationType::kOld>(
+    int, bool, AllocationOrigin);
+
 Handle<PrototypeInfo> Factory::NewPrototypeInfo() {
   Handle<PrototypeInfo> result = Handle<PrototypeInfo>::cast(
-      NewStruct(PROTOTYPE_INFO_TYPE, AllocationType::kOld));
+      NewStruct<AllocationType::kOld>(PROTOTYPE_INFO_TYPE));
   result->set_prototype_users(Smi::kZero);
   result->set_registry_slot(PrototypeInfo::UNREGISTERED);
   result->set_bit_field(0);
@@ -307,27 +313,33 @@ Handle<PrototypeInfo> Factory::NewPrototypeInfo() {
 
 Handle<EnumCache> Factory::NewEnumCache(Handle<FixedArray> keys,
                                         Handle<FixedArray> indices) {
-  Handle<EnumCache> result = Handle<EnumCache>::cast(
-      NewStruct(ENUM_CACHE_TYPE, AllocationType::kOld));
+  Handle<EnumCache> result =
+      Handle<EnumCache>::cast(NewStruct<AllocationType::kOld>(ENUM_CACHE_TYPE));
   result->set_keys(*keys);
   result->set_indices(*indices);
   return result;
 }
 
-Handle<Tuple2> Factory::NewTuple2(Handle<Object> value1, Handle<Object> value2,
-                                  AllocationType allocation) {
+template <AllocationType allocation>
+Handle<Tuple2> Factory::NewTuple2(Handle<Object> value1,
+                                  Handle<Object> value2) {
   Handle<Tuple2> result =
-      Handle<Tuple2>::cast(NewStruct(TUPLE2_TYPE, allocation));
+      Handle<Tuple2>::cast(NewStruct<allocation>(TUPLE2_TYPE));
   result->set_value1(*value1);
   result->set_value2(*value2);
   return result;
 }
 
+template Handle<Tuple2> Factory::NewTuple2<AllocationType::kYoung>(
+    Handle<Object>, Handle<Object>);
+template Handle<Tuple2> Factory::NewTuple2<AllocationType::kOld>(
+    Handle<Object>, Handle<Object>);
+
+template <AllocationType allocation>
 Handle<Tuple3> Factory::NewTuple3(Handle<Object> value1, Handle<Object> value2,
-                                  Handle<Object> value3,
-                                  AllocationType allocation) {
+                                  Handle<Object> value3) {
   Handle<Tuple3> result =
-      Handle<Tuple3>::cast(NewStruct(TUPLE3_TYPE, allocation));
+      Handle<Tuple3>::cast(NewStruct<allocation>(TUPLE3_TYPE));
   result->set_value1(*value1);
   result->set_value2(*value2);
   result->set_value3(*value3);
@@ -338,7 +350,7 @@ Handle<ArrayBoilerplateDescription> Factory::NewArrayBoilerplateDescription(
     ElementsKind elements_kind, Handle<FixedArrayBase> constant_values) {
   Handle<ArrayBoilerplateDescription> result =
       Handle<ArrayBoilerplateDescription>::cast(
-          NewStruct(ARRAY_BOILERPLATE_DESCRIPTION_TYPE, AllocationType::kOld));
+          NewStruct<AllocationType::kOld>(ARRAY_BOILERPLATE_DESCRIPTION_TYPE));
   result->set_elements_kind(elements_kind);
   result->set_constant_elements(*constant_values);
   return result;
@@ -350,7 +362,7 @@ Handle<TemplateObjectDescription> Factory::NewTemplateObjectDescription(
   DCHECK_LT(0, raw_strings->length());
   Handle<TemplateObjectDescription> result =
       Handle<TemplateObjectDescription>::cast(
-          NewStruct(TEMPLATE_OBJECT_DESCRIPTION_TYPE, AllocationType::kOld));
+          NewStruct<AllocationType::kOld>(TEMPLATE_OBJECT_DESCRIPTION_TYPE));
   result->set_raw_strings(*raw_strings);
   result->set_cooked_strings(*cooked_strings);
   return result;
@@ -358,24 +370,23 @@ Handle<TemplateObjectDescription> Factory::NewTemplateObjectDescription(
 
 Handle<Oddball> Factory::NewOddball(Handle<Map> map, const char* to_string,
                                     Handle<Object> to_number,
-                                    const char* type_of, byte kind,
-                                    AllocationType allocation) {
-  Handle<Oddball> oddball(Oddball::cast(New(map, allocation)), isolate());
+                                    const char* type_of, byte kind) {
+  Handle<Oddball> oddball(Oddball::cast(New(map, AllocationType::kReadOnly)),
+                          isolate());
   Oddball::Initialize(isolate(), oddball, to_string, to_number, type_of, kind);
   return oddball;
 }
 
-Handle<Oddball> Factory::NewSelfReferenceMarker(AllocationType allocation) {
+Handle<Oddball> Factory::NewSelfReferenceMarker() {
   return NewOddball(self_reference_marker_map(), "self_reference_marker",
                     handle(Smi::FromInt(-1), isolate()), "undefined",
-                    Oddball::kSelfReferenceMarker, allocation);
+                    Oddball::kSelfReferenceMarker);
 }
 
-Handle<PropertyArray> Factory::NewPropertyArray(int length,
-                                                AllocationType allocation) {
+Handle<PropertyArray> Factory::NewPropertyArray(int length) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_property_array();
-  HeapObject result = AllocateRawFixedArray(length, allocation);
+  HeapObject result = AllocateRawFixedArray(length, AllocationType::kYoung);
   result.set_map_after_allocation(*property_array_map(), SKIP_WRITE_BARRIER);
   Handle<PropertyArray> array(PropertyArray::cast(result), isolate());
   array->initialize_length(length);
@@ -410,8 +421,7 @@ Handle<T> Factory::NewFixedArrayWithMap(RootIndex map_root_index, int length,
 
 template <typename T>
 Handle<T> Factory::NewWeakFixedArrayWithMap(RootIndex map_root_index,
-                                            int length,
-                                            AllocationType allocation) {
+                                            int length) {
   static_assert(std::is_base_of<WeakFixedArray, T>::value,
                 "T must be a descendant of WeakFixedArray");
 
@@ -419,7 +429,7 @@ Handle<T> Factory::NewWeakFixedArrayWithMap(RootIndex map_root_index,
   DCHECK_LT(0, length);
 
   HeapObject result =
-      AllocateRawArray(WeakFixedArray::SizeFor(length), allocation);
+      AllocateRawArray(WeakFixedArray::SizeFor(length), AllocationType::kOld);
   Map map = Map::cast(isolate()->root(map_root_index));
   result.set_map_after_allocation(map, SKIP_WRITE_BARRIER);
 
@@ -433,16 +443,23 @@ Handle<T> Factory::NewWeakFixedArrayWithMap(RootIndex map_root_index,
 template Handle<FixedArray> Factory::NewFixedArrayWithMap<FixedArray>(
     RootIndex, int, AllocationType allocation);
 
-Handle<FixedArray> Factory::NewFixedArray(int length,
-                                          AllocationType allocation) {
+template <AllocationType allocation>
+Handle<FixedArray> Factory::NewFixedArray(int length) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_fixed_array();
   return NewFixedArrayWithFiller(RootIndex::kFixedArrayMap, length,
                                  *undefined_value(), allocation);
 }
 
-Handle<WeakFixedArray> Factory::NewWeakFixedArray(int length,
-                                                  AllocationType allocation) {
+template V8_EXPORT_PRIVATE Handle<FixedArray>
+Factory::NewFixedArray<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE Handle<FixedArray>
+Factory::NewFixedArray<AllocationType::kOld>(int);
+template V8_EXPORT_PRIVATE Handle<FixedArray>
+Factory::NewFixedArray<AllocationType::kReadOnly>(int);
+
+template <AllocationType allocation>
+Handle<WeakFixedArray> Factory::NewWeakFixedArray(int length) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_weak_fixed_array();
   HeapObject result =
@@ -455,8 +472,13 @@ Handle<WeakFixedArray> Factory::NewWeakFixedArray(int length,
   return array;
 }
 
-MaybeHandle<FixedArray> Factory::TryNewFixedArray(
-    int length, AllocationType allocation_type) {
+template V8_EXPORT_PRIVATE Handle<WeakFixedArray>
+Factory::NewWeakFixedArray<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE Handle<WeakFixedArray>
+Factory::NewWeakFixedArray<AllocationType::kOld>(int);
+
+template <AllocationType allocation_type>
+MaybeHandle<FixedArray> Factory::TryNewFixedArray(int length) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_fixed_array();
 
@@ -477,16 +499,25 @@ MaybeHandle<FixedArray> Factory::TryNewFixedArray(
   return array;
 }
 
-Handle<FixedArray> Factory::NewFixedArrayWithHoles(int length,
-                                                   AllocationType allocation) {
+template V8_EXPORT_PRIVATE MaybeHandle<FixedArray>
+Factory::TryNewFixedArray<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE MaybeHandle<FixedArray>
+Factory::TryNewFixedArray<AllocationType::kOld>(int);
+
+template <AllocationType allocation>
+Handle<FixedArray> Factory::NewFixedArrayWithHoles(int length) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_fixed_array();
   return NewFixedArrayWithFiller(RootIndex::kFixedArrayMap, length,
                                  *the_hole_value(), allocation);
 }
 
-Handle<FixedArray> Factory::NewUninitializedFixedArray(
-    int length, AllocationType allocation) {
+template V8_EXPORT_PRIVATE Handle<FixedArray>
+Factory::NewFixedArrayWithHoles<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE Handle<FixedArray>
+Factory::NewFixedArrayWithHoles<AllocationType::kOld>(int);
+
+Handle<FixedArray> Factory::NewUninitializedFixedArray(int length) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_fixed_array();
 
@@ -494,30 +525,30 @@ Handle<FixedArray> Factory::NewUninitializedFixedArray(
   // array. After getting canary/performance coverage, either remove the
   // function or revert to returning uninitilized array.
   return NewFixedArrayWithFiller(RootIndex::kFixedArrayMap, length,
-                                 *undefined_value(), allocation);
+                                 *undefined_value(), AllocationType::kYoung);
 }
 
 Handle<ClosureFeedbackCellArray> Factory::NewClosureFeedbackCellArray(
-    int length, AllocationType allocation) {
+    int length) {
   if (length == 0) return empty_closure_feedback_cell_array();
 
   Handle<ClosureFeedbackCellArray> feedback_cell_array =
       NewFixedArrayWithMap<ClosureFeedbackCellArray>(
-          RootIndex::kClosureFeedbackCellArrayMap, length, allocation);
+          RootIndex::kClosureFeedbackCellArrayMap, length,
+          AllocationType::kYoung);
 
   return feedback_cell_array;
 }
 
 Handle<FeedbackVector> Factory::NewFeedbackVector(
     Handle<SharedFunctionInfo> shared,
-    Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
-    AllocationType allocation) {
+    Handle<ClosureFeedbackCellArray> closure_feedback_cell_array) {
   int length = shared->feedback_metadata().slot_count();
   DCHECK_LE(0, length);
   int size = FeedbackVector::SizeFor(length);
 
-  HeapObject result =
-      AllocateRawWithImmortalMap(size, allocation, *feedback_vector_map());
+  HeapObject result = AllocateRawWithImmortalMap(size, AllocationType::kOld,
+                                                 *feedback_vector_map());
   Handle<FeedbackVector> vector(FeedbackVector::cast(result), isolate());
   vector->set_shared_function_info(*shared);
   vector->set_optimized_code_weak_or_smi(MaybeObject::FromSmi(Smi::FromEnum(
@@ -534,13 +565,12 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   return vector;
 }
 
-Handle<EmbedderDataArray> Factory::NewEmbedderDataArray(
-    int length, AllocationType allocation) {
+Handle<EmbedderDataArray> Factory::NewEmbedderDataArray(int length) {
   DCHECK_LE(0, length);
   int size = EmbedderDataArray::SizeFor(length);
 
-  HeapObject result =
-      AllocateRawWithImmortalMap(size, allocation, *embedder_data_array_map());
+  HeapObject result = AllocateRawWithImmortalMap(size, AllocationType::kYoung,
+                                                 *embedder_data_array_map());
   Handle<EmbedderDataArray> array(EmbedderDataArray::cast(result), isolate());
   array->set_length(length);
 
@@ -589,8 +619,8 @@ Handle<ObjectBoilerplateDescription> Factory::NewObjectBoilerplateDescription(
   return description;
 }
 
-Handle<FixedArrayBase> Factory::NewFixedDoubleArray(int length,
-                                                    AllocationType allocation) {
+template <AllocationType allocation>
+Handle<FixedArrayBase> Factory::NewFixedDoubleArray(int length) {
   if (length == 0) return empty_fixed_array();
   if (length < 0 || length > FixedDoubleArray::kMaxLength) {
     isolate()->heap()->FatalProcessOutOfMemory("invalid array length");
@@ -604,18 +634,23 @@ Handle<FixedArrayBase> Factory::NewFixedDoubleArray(int length,
   return array;
 }
 
-Handle<FixedArrayBase> Factory::NewFixedDoubleArrayWithHoles(
-    int length, AllocationType allocation) {
+template V8_EXPORT_PRIVATE Handle<FixedArrayBase>
+Factory::NewFixedDoubleArray<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE Handle<FixedArrayBase>
+Factory::NewFixedDoubleArray<AllocationType::kOld>(int);
+
+Handle<FixedArrayBase> Factory::NewFixedDoubleArrayWithHoles(int length) {
   DCHECK_LE(0, length);
-  Handle<FixedArrayBase> array = NewFixedDoubleArray(length, allocation);
+  Handle<FixedArrayBase> array = NewFixedDoubleArray(length);
   if (length > 0) {
     Handle<FixedDoubleArray>::cast(array)->FillWithHoles(0, length);
   }
   return array;
 }
 
-Handle<FeedbackMetadata> Factory::NewFeedbackMetadata(
-    int slot_count, int feedback_cell_count, AllocationType allocation) {
+template <AllocationType allocation>
+Handle<FeedbackMetadata> Factory::NewFeedbackMetadata(int slot_count,
+                                                      int feedback_cell_count) {
   DCHECK_LE(0, slot_count);
   int size = FeedbackMetadata::SizeFor(slot_count);
   HeapObject result =
@@ -633,11 +668,15 @@ Handle<FeedbackMetadata> Factory::NewFeedbackMetadata(
   return data;
 }
 
-Handle<FrameArray> Factory::NewFrameArray(int number_of_frames,
-                                          AllocationType allocation) {
+template Handle<FeedbackMetadata>
+Factory::NewFeedbackMetadata<AllocationType::kOld>(int, int);
+template Handle<FeedbackMetadata>
+Factory::NewFeedbackMetadata<AllocationType::kReadOnly>(int, int);
+
+Handle<FrameArray> Factory::NewFrameArray(int number_of_frames) {
   DCHECK_LE(0, number_of_frames);
-  Handle<FixedArray> result = NewFixedArrayWithHoles(
-      FrameArray::LengthFor(number_of_frames), allocation);
+  Handle<FixedArray> result =
+      NewFixedArrayWithHoles(FrameArray::LengthFor(number_of_frames));
   result->set(FrameArray::kFrameCountIndex, Smi::kZero);
   return Handle<FrameArray>::cast(result);
 }
@@ -703,7 +742,7 @@ Handle<OrderedNameDictionary> Factory::NewOrderedNameDictionary() {
 
 Handle<AccessorPair> Factory::NewAccessorPair() {
   Handle<AccessorPair> accessors = Handle<AccessorPair>::cast(
-      NewStruct(ACCESSOR_PAIR_TYPE, AllocationType::kOld));
+      NewStruct<AllocationType::kOld>(ACCESSOR_PAIR_TYPE));
   accessors->set_getter(*null_value(), SKIP_WRITE_BARRIER);
   accessors->set_setter(*null_value(), SKIP_WRITE_BARRIER);
   return accessors;
@@ -734,12 +773,10 @@ Handle<String> Factory::InternalizeString(const Vector<const Char>& string,
   return InternalizeStringWithKey(&key);
 }
 
-template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    Handle<String> Factory::InternalizeString(
-        const Vector<const uint8_t>& string, bool convert_encoding);
-template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    Handle<String> Factory::InternalizeString(
-        const Vector<const uint16_t>& string, bool convert_encoding);
+template V8_EXPORT_PRIVATE Handle<String> Factory::InternalizeString(
+    const Vector<const uint8_t>& string, bool convert_encoding);
+template V8_EXPORT_PRIVATE Handle<String> Factory::InternalizeString(
+    const Vector<const uint16_t>& string, bool convert_encoding);
 
 template <typename SeqString>
 Handle<String> Factory::InternalizeString(Handle<SeqString> string, int from,
@@ -761,15 +798,16 @@ Handle<String> Factory::InternalizeStringWithKey(StringTableKey* key) {
   return StringTable::LookupKey(isolate(), key);
 }
 
+template <AllocationType allocation>
 MaybeHandle<String> Factory::NewStringFromOneByte(
-    const Vector<const uint8_t>& string, AllocationType allocation) {
+    const Vector<const uint8_t>& string) {
   DCHECK_NE(allocation, AllocationType::kReadOnly);
   int length = string.length();
   if (length == 0) return empty_string();
   if (length == 1) return LookupSingleCharacterStringFromCode(string[0]);
   Handle<SeqOneByteString> result;
   ASSIGN_RETURN_ON_EXCEPTION(isolate(), result,
-                             NewRawOneByteString(string.length(), allocation),
+                             NewRawOneByteString<allocation>(string.length()),
                              String);
 
   DisallowHeapAllocation no_gc;
@@ -779,8 +817,14 @@ MaybeHandle<String> Factory::NewStringFromOneByte(
   return result;
 }
 
-MaybeHandle<String> Factory::NewStringFromUtf8(const Vector<const char>& string,
-                                               AllocationType allocation) {
+template V8_EXPORT_PRIVATE MaybeHandle<String> Factory::NewStringFromOneByte<
+    AllocationType::kYoung>(const Vector<const uint8_t>&);
+template V8_EXPORT_PRIVATE MaybeHandle<String> Factory::NewStringFromOneByte<
+    AllocationType::kOld>(const Vector<const uint8_t>&);
+
+template <AllocationType allocation>
+MaybeHandle<String> Factory::NewStringFromUtf8(
+    const Vector<const char>& string) {
   Vector<const uint8_t> utf8_data = Vector<const uint8_t>::cast(string);
   Utf8Decoder decoder(utf8_data);
 
@@ -791,7 +835,7 @@ MaybeHandle<String> Factory::NewStringFromUtf8(const Vector<const char>& string,
     Handle<SeqOneByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate(), result,
-        NewRawOneByteString(decoder.utf16_length(), allocation), String);
+        NewRawOneByteString<allocation>(decoder.utf16_length()), String);
 
     DisallowHeapAllocation no_gc;
     decoder.Decode(result->GetChars(no_gc), utf8_data);
@@ -802,16 +846,21 @@ MaybeHandle<String> Factory::NewStringFromUtf8(const Vector<const char>& string,
   Handle<SeqTwoByteString> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate(), result,
-      NewRawTwoByteString(decoder.utf16_length(), allocation), String);
+      NewRawTwoByteString<allocation>(decoder.utf16_length()), String);
 
   DisallowHeapAllocation no_gc;
   decoder.Decode(result->GetChars(no_gc), utf8_data);
   return result;
 }
 
+template V8_EXPORT_PRIVATE MaybeHandle<String>
+Factory::NewStringFromUtf8<AllocationType::kYoung>(const Vector<const char>&);
+template V8_EXPORT_PRIVATE MaybeHandle<String>
+Factory::NewStringFromUtf8<AllocationType::kOld>(const Vector<const char>&);
+
+template <AllocationType allocation>
 MaybeHandle<String> Factory::NewStringFromUtf8SubString(
-    Handle<SeqOneByteString> str, int begin, int length,
-    AllocationType allocation) {
+    Handle<SeqOneByteString> str, int begin, int length) {
   Vector<const uint8_t> utf8_data;
   {
     DisallowHeapAllocation no_gc;
@@ -839,7 +888,7 @@ MaybeHandle<String> Factory::NewStringFromUtf8SubString(
     Handle<SeqOneByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate(), result,
-        NewRawOneByteString(decoder.utf16_length(), allocation), String);
+        NewRawOneByteString<allocation>(decoder.utf16_length()), String);
     DisallowHeapAllocation no_gc;
     // Update pointer references, since the original string may have moved after
     // allocation.
@@ -852,7 +901,7 @@ MaybeHandle<String> Factory::NewStringFromUtf8SubString(
   Handle<SeqTwoByteString> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate(), result,
-      NewRawTwoByteString(decoder.utf16_length(), allocation), String);
+      NewRawTwoByteString<allocation>(decoder.utf16_length()), String);
 
   DisallowHeapAllocation no_gc;
   // Update pointer references, since the original string may have moved after
@@ -862,39 +911,63 @@ MaybeHandle<String> Factory::NewStringFromUtf8SubString(
   return result;
 }
 
-MaybeHandle<String> Factory::NewStringFromTwoByte(const uc16* string,
-                                                  int length,
-                                                  AllocationType allocation) {
+template V8_EXPORT_PRIVATE MaybeHandle<String>
+Factory::NewStringFromUtf8SubString<AllocationType::kYoung>(
+    Handle<SeqOneByteString>, int, int);
+template V8_EXPORT_PRIVATE MaybeHandle<String>
+Factory::NewStringFromUtf8SubString<AllocationType::kOld>(
+    Handle<SeqOneByteString>, int, int);
+
+template <AllocationType allocation>
+V8_EXPORT_PRIVATE MaybeHandle<String> Factory::NewStringFromTwoByte(
+    const uc16* string, int length) {
   DCHECK_NE(allocation, AllocationType::kReadOnly);
   if (length == 0) return empty_string();
   if (String::IsOneByte(string, length)) {
     if (length == 1) return LookupSingleCharacterStringFromCode(string[0]);
     Handle<SeqOneByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(isolate(), result,
-                               NewRawOneByteString(length, allocation), String);
+                               NewRawOneByteString<allocation>(length), String);
     DisallowHeapAllocation no_gc;
     CopyChars(result->GetChars(no_gc), string, length);
     return result;
   } else {
     Handle<SeqTwoByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(isolate(), result,
-                               NewRawTwoByteString(length, allocation), String);
+                               NewRawTwoByteString<allocation>(length), String);
     DisallowHeapAllocation no_gc;
     CopyChars(result->GetChars(no_gc), string, length);
     return result;
   }
 }
 
-MaybeHandle<String> Factory::NewStringFromTwoByte(
-    const Vector<const uc16>& string, AllocationType allocation) {
-  return NewStringFromTwoByte(string.begin(), string.length(), allocation);
+template V8_EXPORT_PRIVATE MaybeHandle<String>
+Factory::NewStringFromTwoByte<AllocationType::kYoung>(const uc16*, int);
+template V8_EXPORT_PRIVATE MaybeHandle<String>
+Factory::NewStringFromTwoByte<AllocationType::kOld>(const uc16*, int);
+
+template <AllocationType allocation>
+V8_EXPORT_PRIVATE MaybeHandle<String> Factory::NewStringFromTwoByte(
+    const Vector<const uc16>& string) {
+  return NewStringFromTwoByte<allocation>(string.begin(), string.length());
 }
 
+template V8_EXPORT_PRIVATE MaybeHandle<String> Factory::NewStringFromTwoByte<
+    AllocationType::kYoung>(const Vector<const uc16>&);
+template V8_EXPORT_PRIVATE MaybeHandle<String>
+Factory::NewStringFromTwoByte<AllocationType::kOld>(const Vector<const uc16>&);
+
+template <AllocationType allocation>
 MaybeHandle<String> Factory::NewStringFromTwoByte(
-    const ZoneVector<uc16>* string, AllocationType allocation) {
-  return NewStringFromTwoByte(string->data(), static_cast<int>(string->size()),
-                              allocation);
+    const ZoneVector<uc16>* string) {
+  return NewStringFromTwoByte<allocation>(string->data(),
+                                          static_cast<int>(string->size()));
 }
+
+template MaybeHandle<String>
+Factory::NewStringFromTwoByte<AllocationType::kYoung>(const ZoneVector<uc16>*);
+template MaybeHandle<String>
+Factory::NewStringFromTwoByte<AllocationType::kOld>(const ZoneVector<uc16>*);
 
 namespace {
 
@@ -1075,8 +1148,8 @@ template Handle<ExternalOneByteString>
 template Handle<ExternalTwoByteString>
     Factory::InternalizeExternalString<ExternalTwoByteString>(Handle<String>);
 
-MaybeHandle<SeqOneByteString> Factory::NewRawOneByteString(
-    int length, AllocationType allocation) {
+template <AllocationType allocation>
+MaybeHandle<SeqOneByteString> Factory::NewRawOneByteString(int length) {
   if (length > String::kMaxLength || length < 0) {
     THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError(), SeqOneByteString);
   }
@@ -1093,8 +1166,13 @@ MaybeHandle<SeqOneByteString> Factory::NewRawOneByteString(
   return string;
 }
 
-MaybeHandle<SeqTwoByteString> Factory::NewRawTwoByteString(
-    int length, AllocationType allocation) {
+template V8_EXPORT_PRIVATE MaybeHandle<SeqOneByteString>
+Factory::NewRawOneByteString<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE MaybeHandle<SeqOneByteString>
+Factory::NewRawOneByteString<AllocationType::kOld>(int);
+
+template <AllocationType allocation>
+MaybeHandle<SeqTwoByteString> Factory::NewRawTwoByteString(int length) {
   if (length > String::kMaxLength || length < 0) {
     THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError(), SeqTwoByteString);
   }
@@ -1110,6 +1188,11 @@ MaybeHandle<SeqTwoByteString> Factory::NewRawTwoByteString(
   DCHECK_EQ(size, string->Size());
   return string;
 }
+
+template V8_EXPORT_PRIVATE MaybeHandle<SeqTwoByteString>
+Factory::NewRawTwoByteString<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE MaybeHandle<SeqTwoByteString>
+Factory::NewRawTwoByteString<AllocationType::kOld>(int);
 
 Handle<String> Factory::LookupSingleCharacterStringFromCode(uint16_t code) {
   if (code <= unibrow::Latin1::kMaxChar) {
@@ -1392,7 +1475,8 @@ Handle<JSStringIterator> Factory::NewJSStringIterator(Handle<String> string) {
   return iterator;
 }
 
-Handle<Symbol> Factory::NewSymbol(AllocationType allocation) {
+template <AllocationType allocation>
+Handle<Symbol> Factory::NewSymbol(void) {
   DCHECK(allocation != AllocationType::kYoung);
   // Statically ensure that it is safe to allocate symbols in paged spaces.
   STATIC_ASSERT(Symbol::kSize <= kMaxRegularHeapObjectSize);
@@ -1412,12 +1496,22 @@ Handle<Symbol> Factory::NewSymbol(AllocationType allocation) {
   return symbol;
 }
 
-Handle<Symbol> Factory::NewPrivateSymbol(AllocationType allocation) {
-  DCHECK(allocation != AllocationType::kYoung);
-  Handle<Symbol> symbol = NewSymbol(allocation);
+template V8_EXPORT_PRIVATE Handle<Symbol>
+Factory::NewSymbol<AllocationType::kOld>(void);
+template V8_EXPORT_PRIVATE Handle<Symbol>
+Factory::NewSymbol<AllocationType::kReadOnly>(void);
+
+template <AllocationType allocation>
+Handle<Symbol> Factory::NewPrivateSymbol(void) {
+  Handle<Symbol> symbol = NewSymbol<allocation>();
   symbol->set_is_private(true);
   return symbol;
 }
+
+template V8_EXPORT_PRIVATE Handle<Symbol>
+Factory::NewPrivateSymbol<AllocationType::kOld>(void);
+template V8_EXPORT_PRIVATE Handle<Symbol>
+Factory::NewPrivateSymbol<AllocationType::kReadOnly>(void);
 
 Handle<Symbol> Factory::NewPrivateNameSymbol(Handle<String> name) {
   Handle<Symbol> symbol = NewSymbol();
@@ -1426,9 +1520,9 @@ Handle<Symbol> Factory::NewPrivateNameSymbol(Handle<String> name) {
   return symbol;
 }
 
+template <AllocationType allocation>
 Handle<Context> Factory::NewContext(RootIndex map_root_index, int size,
-                                    int variadic_part_length,
-                                    AllocationType allocation) {
+                                    int variadic_part_length) {
   DCHECK(RootsTable::IsImmortalImmovable(map_root_index));
   DCHECK_LE(Context::kTodoHeaderSize, size);
   DCHECK(IsAligned(size, kTaggedSize));
@@ -1450,9 +1544,10 @@ Handle<Context> Factory::NewContext(RootIndex map_root_index, int size,
 }
 
 Handle<NativeContext> Factory::NewNativeContext() {
-  Handle<NativeContext> context = Handle<NativeContext>::cast(
-      NewContext(RootIndex::kNativeContextMap, NativeContext::kSize,
-                 NativeContext::NATIVE_CONTEXT_SLOTS, AllocationType::kOld));
+  Handle<NativeContext> context =
+      Handle<NativeContext>::cast(NewContext<AllocationType::kOld>(
+          RootIndex::kNativeContextMap, NativeContext::kSize,
+          NativeContext::NATIVE_CONTEXT_SLOTS));
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(Context::unchecked_cast(Smi::zero()));
   context->set_extension(*the_hole_value());
@@ -1468,9 +1563,9 @@ Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
                                           Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), SCRIPT_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
-  Handle<Context> context = NewContext(
+  Handle<Context> context = NewContext<AllocationType::kOld>(
       RootIndex::kScriptContextMap, Context::SizeFor(variadic_part_length),
-      variadic_part_length, AllocationType::kOld);
+      variadic_part_length);
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
   context->set_extension(*the_hole_value());
@@ -1492,9 +1587,9 @@ Handle<Context> Factory::NewModuleContext(Handle<SourceTextModule> module,
                                           Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), MODULE_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
-  Handle<Context> context = NewContext(
+  Handle<Context> context = NewContext<AllocationType::kOld>(
       RootIndex::kModuleContextMap, Context::SizeFor(variadic_part_length),
-      variadic_part_length, AllocationType::kOld);
+      variadic_part_length);
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
   context->set_extension(*module);
@@ -1519,7 +1614,7 @@ Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
   int variadic_part_length = scope_info->ContextLength();
   Handle<Context> context =
       NewContext(mapRootIndex, Context::SizeFor(variadic_part_length),
-                 variadic_part_length, AllocationType::kYoung);
+                 variadic_part_length);
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
   context->set_extension(*the_hole_value());
@@ -1534,9 +1629,9 @@ Handle<Context> Factory::NewCatchContext(Handle<Context> previous,
   STATIC_ASSERT(Context::MIN_CONTEXT_SLOTS == Context::THROWN_OBJECT_INDEX);
   // TODO(ishell): Take the details from CatchContext class.
   int variadic_part_length = Context::MIN_CONTEXT_SLOTS + 1;
-  Handle<Context> context = NewContext(
-      RootIndex::kCatchContextMap, Context::SizeFor(variadic_part_length),
-      variadic_part_length, AllocationType::kYoung);
+  Handle<Context> context =
+      NewContext(RootIndex::kCatchContextMap,
+                 Context::SizeFor(variadic_part_length), variadic_part_length);
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
   context->set_extension(*the_hole_value());
@@ -1557,9 +1652,9 @@ Handle<Context> Factory::NewDebugEvaluateContext(Handle<Context> previous,
                                : Handle<HeapObject>::cast(extension);
   // TODO(ishell): Take the details from DebugEvaluateContextContext class.
   int variadic_part_length = Context::MIN_CONTEXT_SLOTS + 2;
-  Handle<Context> c = NewContext(RootIndex::kDebugEvaluateContextMap,
-                                 Context::SizeFor(variadic_part_length),
-                                 variadic_part_length, AllocationType::kYoung);
+  Handle<Context> c =
+      NewContext(RootIndex::kDebugEvaluateContextMap,
+                 Context::SizeFor(variadic_part_length), variadic_part_length);
   c->set_scope_info(*scope_info);
   c->set_previous(*previous);
   c->set_native_context(previous->native_context());
@@ -1575,9 +1670,9 @@ Handle<Context> Factory::NewWithContext(Handle<Context> previous,
   DCHECK_EQ(scope_info->scope_type(), WITH_SCOPE);
   // TODO(ishell): Take the details from WithContext class.
   int variadic_part_length = Context::MIN_CONTEXT_SLOTS;
-  Handle<Context> context = NewContext(
-      RootIndex::kWithContextMap, Context::SizeFor(variadic_part_length),
-      variadic_part_length, AllocationType::kYoung);
+  Handle<Context> context =
+      NewContext(RootIndex::kWithContextMap,
+                 Context::SizeFor(variadic_part_length), variadic_part_length);
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
   context->set_extension(*extension);
@@ -1590,9 +1685,9 @@ Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
   DCHECK_IMPLIES(scope_info->scope_type() != BLOCK_SCOPE,
                  scope_info->scope_type() == CLASS_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
-  Handle<Context> context = NewContext(
-      RootIndex::kBlockContextMap, Context::SizeFor(variadic_part_length),
-      variadic_part_length, AllocationType::kYoung);
+  Handle<Context> context =
+      NewContext(RootIndex::kBlockContextMap,
+                 Context::SizeFor(variadic_part_length), variadic_part_length);
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
   context->set_extension(*the_hole_value());
@@ -1603,9 +1698,9 @@ Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
 Handle<Context> Factory::NewBuiltinContext(Handle<NativeContext> native_context,
                                            int variadic_part_length) {
   DCHECK_LE(Context::MIN_CONTEXT_SLOTS, variadic_part_length);
-  Handle<Context> context = NewContext(
-      RootIndex::kFunctionContextMap, Context::SizeFor(variadic_part_length),
-      variadic_part_length, AllocationType::kYoung);
+  Handle<Context> context =
+      NewContext(RootIndex::kFunctionContextMap,
+                 Context::SizeFor(variadic_part_length), variadic_part_length);
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(*native_context);
   context->set_extension(*the_hole_value());
@@ -1613,8 +1708,8 @@ Handle<Context> Factory::NewBuiltinContext(Handle<NativeContext> native_context,
   return context;
 }
 
-Handle<Struct> Factory::NewStruct(InstanceType type,
-                                  AllocationType allocation) {
+template <AllocationType allocation>
+Handle<Struct> Factory::NewStruct(InstanceType type) {
   Map map = Map::GetStructMap(isolate(), type);
   int size = map.instance_size();
   HeapObject result = AllocateRawWithImmortalMap(size, allocation, map);
@@ -1623,17 +1718,24 @@ Handle<Struct> Factory::NewStruct(InstanceType type,
   return str;
 }
 
+template Handle<Struct> Factory::NewStruct<AllocationType::kYoung>(
+    InstanceType type);
+template Handle<Struct> Factory::NewStruct<AllocationType::kOld>(
+    InstanceType type);
+template Handle<Struct> Factory::NewStruct<AllocationType::kReadOnly>(
+    InstanceType type);
+
 Handle<AliasedArgumentsEntry> Factory::NewAliasedArgumentsEntry(
     int aliased_context_slot) {
   Handle<AliasedArgumentsEntry> entry = Handle<AliasedArgumentsEntry>::cast(
-      NewStruct(ALIASED_ARGUMENTS_ENTRY_TYPE, AllocationType::kYoung));
+      NewStruct(ALIASED_ARGUMENTS_ENTRY_TYPE));
   entry->set_aliased_context_slot(aliased_context_slot);
   return entry;
 }
 
 Handle<AccessorInfo> Factory::NewAccessorInfo() {
   Handle<AccessorInfo> info = Handle<AccessorInfo>::cast(
-      NewStruct(ACCESSOR_INFO_TYPE, AllocationType::kOld));
+      NewStruct<AllocationType::kOld>(ACCESSOR_INFO_TYPE));
   DisallowHeapAllocation no_gc;
   info->set_name(*empty_string());
   info->set_flags(0);  // Must clear the flags, it was initialized as undefined.
@@ -1648,20 +1750,16 @@ Handle<AccessorInfo> Factory::NewAccessorInfo() {
   return info;
 }
 
-Handle<Script> Factory::NewScript(Handle<String> source,
-                                  AllocationType allocation) {
-  return NewScriptWithId(source, isolate()->heap()->NextScriptId(), allocation);
+Handle<Script> Factory::NewScript(Handle<String> source) {
+  return NewScriptWithId(source, isolate()->heap()->NextScriptId());
 }
 
-Handle<Script> Factory::NewScriptWithId(Handle<String> source, int script_id,
-                                        AllocationType allocation) {
-  DCHECK(allocation == AllocationType::kOld ||
-         allocation == AllocationType::kReadOnly);
+Handle<Script> Factory::NewScriptWithId(Handle<String> source, int script_id) {
   // Create and initialize script object.
   Heap* heap = isolate()->heap();
   ReadOnlyRoots roots(heap);
   Handle<Script> script =
-      Handle<Script>::cast(NewStruct(SCRIPT_TYPE, allocation));
+      Handle<Script>::cast(NewStruct<AllocationType::kOld>(SCRIPT_TYPE));
   script->set_source(*source);
   script->set_name(roots.undefined_value());
   script->set_id(script_id);
@@ -1691,7 +1789,7 @@ Handle<Script> Factory::CloneScript(Handle<Script> script) {
   Heap* heap = isolate()->heap();
   int script_id = isolate()->heap()->NextScriptId();
   Handle<Script> new_script =
-      Handle<Script>::cast(NewStruct(SCRIPT_TYPE, AllocationType::kOld));
+      Handle<Script>::cast(NewStruct<AllocationType::kOld>(SCRIPT_TYPE));
   new_script->set_source(script->source());
   new_script->set_name(script->name());
   new_script->set_id(script_id);
@@ -1748,18 +1846,19 @@ Handle<PromiseResolveThenableJobTask> Factory::NewPromiseResolveThenableJobTask(
   return microtask;
 }
 
-Handle<Foreign> Factory::NewForeign(Address addr, AllocationType allocation) {
+Handle<Foreign> Factory::NewForeign(Address addr) {
   // Statically ensure that it is safe to allocate foreigns in paged spaces.
   STATIC_ASSERT(Foreign::kSize <= kMaxRegularHeapObjectSize);
   Map map = *foreign_map();
-  HeapObject result =
-      AllocateRawWithImmortalMap(map.instance_size(), allocation, map);
+  HeapObject result = AllocateRawWithImmortalMap(map.instance_size(),
+                                                 AllocationType::kYoung, map);
   Handle<Foreign> foreign(Foreign::cast(result), isolate());
   foreign->set_foreign_address(addr);
   return foreign;
 }
 
-Handle<ByteArray> Factory::NewByteArray(int length, AllocationType allocation) {
+template <AllocationType allocation>
+Handle<ByteArray> Factory::NewByteArray(int length) {
   DCHECK_LE(0, length);
   if (length > ByteArray::kMaxLength) {
     isolate()->heap()->FatalProcessOutOfMemory("invalid array length");
@@ -1772,6 +1871,13 @@ Handle<ByteArray> Factory::NewByteArray(int length, AllocationType allocation) {
   array->clear_padding();
   return array;
 }
+
+template V8_EXPORT_PRIVATE Handle<ByteArray>
+Factory::NewByteArray<AllocationType::kYoung>(int length);
+template V8_EXPORT_PRIVATE Handle<ByteArray>
+Factory::NewByteArray<AllocationType::kOld>(int length);
+template V8_EXPORT_PRIVATE Handle<ByteArray>
+Factory::NewByteArray<AllocationType::kReadOnly>(int length);
 
 Handle<BytecodeArray> Factory::NewBytecodeArray(
     int length, const byte* raw_bytecodes, int frame_size, int parameter_count,
@@ -1817,8 +1923,9 @@ Handle<Cell> Factory::NewCell(Handle<Object> value) {
 
 Handle<FeedbackCell> Factory::NewNoClosuresCell(Handle<HeapObject> value) {
   AllowDeferredHandleDereference convert_to_cell;
-  HeapObject result = AllocateRawWithImmortalMap(FeedbackCell::kAlignedSize,
-      AllocationType::kOld, *no_closures_cell_map());
+  HeapObject result =
+      AllocateRawWithImmortalMap(FeedbackCell::kAlignedSize,
+                                 AllocationType::kOld, *no_closures_cell_map());
   Handle<FeedbackCell> cell(FeedbackCell::cast(result), isolate());
   cell->set_value(*value);
   cell->set_interrupt_budget(FeedbackCell::GetInitialInterruptBudget());
@@ -1828,8 +1935,9 @@ Handle<FeedbackCell> Factory::NewNoClosuresCell(Handle<HeapObject> value) {
 
 Handle<FeedbackCell> Factory::NewOneClosureCell(Handle<HeapObject> value) {
   AllowDeferredHandleDereference convert_to_cell;
-  HeapObject result = AllocateRawWithImmortalMap(FeedbackCell::kAlignedSize,
-      AllocationType::kOld, *one_closure_cell_map());
+  HeapObject result =
+      AllocateRawWithImmortalMap(FeedbackCell::kAlignedSize,
+                                 AllocationType::kOld, *one_closure_cell_map());
   Handle<FeedbackCell> cell(FeedbackCell::cast(result), isolate());
   cell->set_value(*value);
   cell->set_interrupt_budget(FeedbackCell::GetInitialInterruptBudget());
@@ -1840,7 +1948,8 @@ Handle<FeedbackCell> Factory::NewOneClosureCell(Handle<HeapObject> value) {
 Handle<FeedbackCell> Factory::NewManyClosuresCell(Handle<HeapObject> value) {
   AllowDeferredHandleDereference convert_to_cell;
   HeapObject result = AllocateRawWithImmortalMap(FeedbackCell::kAlignedSize,
-      AllocationType::kOld, *many_closures_cell_map());
+                                                 AllocationType::kOld,
+                                                 *many_closures_cell_map());
   Handle<FeedbackCell> cell(FeedbackCell::cast(result), isolate());
   cell->set_value(*value);
   cell->set_interrupt_budget(FeedbackCell::GetInitialInterruptBudget());
@@ -1848,8 +1957,8 @@ Handle<FeedbackCell> Factory::NewManyClosuresCell(Handle<HeapObject> value) {
   return cell;
 }
 
-Handle<PropertyCell> Factory::NewPropertyCell(Handle<Name> name,
-                                              AllocationType allocation) {
+template <AllocationType allocation>
+Handle<PropertyCell> Factory::NewPropertyCell(Handle<Name> name) {
   DCHECK(name->IsUniqueName());
   STATIC_ASSERT(PropertyCell::kSize <= kMaxRegularHeapObjectSize);
   HeapObject result = AllocateRawWithImmortalMap(
@@ -1863,9 +1972,14 @@ Handle<PropertyCell> Factory::NewPropertyCell(Handle<Name> name,
   return cell;
 }
 
+template V8_EXPORT_PRIVATE Handle<PropertyCell>
+    Factory::NewPropertyCell<AllocationType::kOld>(Handle<Name>);
+template V8_EXPORT_PRIVATE Handle<PropertyCell>
+    Factory::NewPropertyCell<AllocationType::kReadOnly>(Handle<Name>);
+
+template <AllocationType allocation>
 Handle<DescriptorArray> Factory::NewDescriptorArray(int number_of_descriptors,
-                                                    int slack,
-                                                    AllocationType allocation) {
+                                                    int slack) {
   DCHECK(Heap::IsRegularObjectAllocation(allocation));
   int number_of_all_descriptors = number_of_descriptors + slack;
   // Zero-length case must be handled outside.
@@ -1880,11 +1994,16 @@ Handle<DescriptorArray> Factory::NewDescriptorArray(int number_of_descriptors,
   return Handle<DescriptorArray>(array, isolate());
 }
 
+template Handle<DescriptorArray>
+Factory::NewDescriptorArray<AllocationType::kYoung>(int, int);
+template Handle<DescriptorArray>
+Factory::NewDescriptorArray<AllocationType::kOld>(int, int);
+
 Handle<TransitionArray> Factory::NewTransitionArray(int number_of_transitions,
                                                     int slack) {
   int capacity = TransitionArray::LengthFor(number_of_transitions + slack);
   Handle<TransitionArray> array = NewWeakFixedArrayWithMap<TransitionArray>(
-      RootIndex::kTransitionArrayMap, capacity, AllocationType::kOld);
+      RootIndex::kTransitionArrayMap, capacity);
   // Transition arrays are AllocationType::kOld. When black allocation is on we
   // have to add the transition array to the list of
   // encountered_transition_arrays.
@@ -2113,16 +2232,21 @@ Handle<FixedArray> Factory::CopyFixedArrayWithMap(Handle<FixedArray> array,
   return CopyArrayWithMap(array, map);
 }
 
+template <AllocationType allocation>
 Handle<FixedArray> Factory::CopyFixedArrayAndGrow(Handle<FixedArray> array,
-                                                  int grow_by,
-                                                  AllocationType allocation) {
+                                                  int grow_by) {
   return CopyArrayAndGrow(array, grow_by, allocation);
 }
 
+template V8_EXPORT_PRIVATE Handle<FixedArray>
+Factory::CopyFixedArrayAndGrow<AllocationType::kYoung>(Handle<FixedArray>, int);
+template V8_EXPORT_PRIVATE Handle<FixedArray>
+Factory::CopyFixedArrayAndGrow<AllocationType::kOld>(Handle<FixedArray>, int);
+
 Handle<WeakFixedArray> Factory::CopyWeakFixedArrayAndGrow(
-    Handle<WeakFixedArray> src, int grow_by, AllocationType allocation) {
+    Handle<WeakFixedArray> src, int grow_by) {
   DCHECK(!src->IsTransitionArray());  // Compacted by GC, this code doesn't work
-  return CopyArrayAndGrow(src, grow_by, allocation);
+  return CopyArrayAndGrow(src, grow_by, AllocationType::kOld);
 }
 
 Handle<WeakArrayList> Factory::CopyWeakArrayListAndGrow(
@@ -2149,13 +2273,13 @@ Handle<WeakArrayList> Factory::CopyWeakArrayListAndGrow(
 }
 
 Handle<PropertyArray> Factory::CopyPropertyArrayAndGrow(
-    Handle<PropertyArray> array, int grow_by, AllocationType allocation) {
-  return CopyArrayAndGrow(array, grow_by, allocation);
+    Handle<PropertyArray> array, int grow_by) {
+  return CopyArrayAndGrow(array, grow_by, AllocationType::kYoung);
 }
 
+template <AllocationType allocation>
 Handle<FixedArray> Factory::CopyFixedArrayUpTo(Handle<FixedArray> array,
-                                               int new_len,
-                                               AllocationType allocation) {
+                                               int new_len) {
   DCHECK_LE(0, new_len);
   DCHECK_LE(new_len, array->length());
   if (new_len == 0) return empty_fixed_array();
@@ -2172,6 +2296,11 @@ Handle<FixedArray> Factory::CopyFixedArrayUpTo(Handle<FixedArray> array,
   return result;
 }
 
+template Handle<FixedArray> Factory::CopyFixedArrayUpTo<AllocationType::kYoung>(
+    Handle<FixedArray>, int);
+template Handle<FixedArray> Factory::CopyFixedArrayUpTo<AllocationType::kOld>(
+    Handle<FixedArray>, int);
+
 Handle<FixedArray> Factory::CopyFixedArray(Handle<FixedArray> array) {
   if (array->length() == 0) return array;
   return CopyArrayWithMap(array, handle(array->map(), isolate()));
@@ -2181,7 +2310,7 @@ Handle<FixedArray> Factory::CopyAndTenureFixedCOWArray(
     Handle<FixedArray> array) {
   DCHECK(Heap::InYoungGeneration(*array));
   Handle<FixedArray> result =
-      CopyFixedArrayUpTo(array, array->length(), AllocationType::kOld);
+      CopyFixedArrayUpTo<AllocationType::kOld>(array, array->length());
 
   // TODO(mvstanton): The map is set twice because of protection against calling
   // set() on a COW FixedArray. Issue v8:3221 created to track this, and
@@ -2194,8 +2323,8 @@ Handle<FixedDoubleArray> Factory::CopyFixedDoubleArray(
     Handle<FixedDoubleArray> array) {
   int len = array->length();
   if (len == 0) return array;
-  Handle<FixedDoubleArray> result = Handle<FixedDoubleArray>::cast(
-      NewFixedDoubleArray(len, AllocationType::kYoung));
+  Handle<FixedDoubleArray> result =
+      Handle<FixedDoubleArray>::cast(NewFixedDoubleArray(len));
   Heap::CopyBlock(
       result->address() + FixedDoubleArray::kLengthOffset,
       array->address() + FixedDoubleArray::kLengthOffset,
@@ -2203,32 +2332,8 @@ Handle<FixedDoubleArray> Factory::CopyFixedDoubleArray(
   return result;
 }
 
-Handle<Object> Factory::NewNumber(double value, AllocationType allocation) {
-  // Materialize as a SMI if possible.
-  int32_t int_value;
-  if (DoubleToSmiInteger(value, &int_value)) {
-    return handle(Smi::FromInt(int_value), isolate());
-  }
-  return NewHeapNumber(value, allocation);
-}
-
-Handle<Object> Factory::NewNumberFromInt(int32_t value,
-                                         AllocationType allocation) {
-  if (Smi::IsValid(value)) return handle(Smi::FromInt(value), isolate());
-  // Bypass NewNumber to avoid various redundant checks.
-  return NewHeapNumber(FastI2D(value), allocation);
-}
-
-Handle<Object> Factory::NewNumberFromUint(uint32_t value,
-                                          AllocationType allocation) {
-  int32_t int32v = static_cast<int32_t>(value);
-  if (int32v >= 0 && Smi::IsValid(int32v)) {
-    return handle(Smi::FromInt(int32v), isolate());
-  }
-  return NewHeapNumber(FastUI2D(value), allocation);
-}
-
-Handle<HeapNumber> Factory::NewHeapNumber(AllocationType allocation) {
+template <AllocationType allocation>
+Handle<HeapNumber> Factory::NewHeapNumber(void) {
   STATIC_ASSERT(HeapNumber::kSize <= kMaxRegularHeapObjectSize);
   Map map = *heap_number_map();
   HeapObject result = AllocateRawWithImmortalMap(HeapNumber::kSize, allocation,
@@ -2236,10 +2341,17 @@ Handle<HeapNumber> Factory::NewHeapNumber(AllocationType allocation) {
   return handle(HeapNumber::cast(result), isolate());
 }
 
+template V8_EXPORT_PRIVATE Handle<HeapNumber>
+Factory::NewHeapNumber<AllocationType::kYoung>();
+template V8_EXPORT_PRIVATE Handle<HeapNumber>
+Factory::NewHeapNumber<AllocationType::kOld>();
+template V8_EXPORT_PRIVATE Handle<HeapNumber>
+Factory::NewHeapNumber<AllocationType::kReadOnly>();
+
 Handle<HeapNumber> Factory::NewHeapNumberForCodeAssembler(double value) {
-  return NewHeapNumber(value, isolate()->heap()->CanAllocateInReadOnlySpace()
-                                  ? AllocationType::kReadOnly
-                                  : AllocationType::kOld);
+  if (isolate()->heap()->CanAllocateInReadOnlySpace())
+    return NewHeapNumber<AllocationType::kReadOnly>(value);
+  return NewHeapNumber<AllocationType::kOld>(value);
 }
 
 Handle<FreshlyAllocatedBigInt> Factory::NewBigInt(int length,
@@ -2330,10 +2442,10 @@ DEFINE_ERROR(WasmLinkError, wasm_link_error)
 DEFINE_ERROR(WasmRuntimeError, wasm_runtime_error)
 #undef DEFINE_ERROR
 
+template <AllocationType allocation>
 Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
                                         Handle<SharedFunctionInfo> info,
-                                        Handle<Context> context,
-                                        AllocationType allocation) {
+                                        Handle<Context> context) {
   Handle<JSFunction> function(JSFunction::cast(New(map, allocation)),
                               isolate());
 
@@ -2353,6 +2465,15 @@ Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
   InitializeJSObjectBody(function, map, header_size);
   return function;
 }
+
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunction<AllocationType::kYoung>(Handle<Map>,
+                                                 Handle<SharedFunctionInfo>,
+                                                 Handle<Context>);
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunction<AllocationType::kOld>(Handle<Map>,
+                                               Handle<SharedFunctionInfo>,
+                                               Handle<Context>);
 
 Handle<JSFunction> Factory::NewFunctionForTest(Handle<String> name) {
   NewFunctionArgs args = NewFunctionArgs::ForFunctionWithoutCode(
@@ -2489,32 +2610,48 @@ Handle<WeakCell> Factory::NewWeakCell() {
   return result;
 }
 
+template <AllocationType allocation>
 Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
-    Handle<SharedFunctionInfo> info, Handle<Context> context,
-    AllocationType allocation) {
+    Handle<SharedFunctionInfo> info, Handle<Context> context) {
   Handle<Map> initial_map(
       Map::cast(context->native_context().get(info->function_map_index())),
       isolate());
-  return NewFunctionFromSharedFunctionInfo(initial_map, info, context,
-                                           allocation);
+  return NewFunctionFromSharedFunctionInfo<allocation>(initial_map, info,
+                                                       context);
 }
 
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kYoung>(
+        Handle<SharedFunctionInfo>, Handle<Context>);
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kOld>(
+        Handle<SharedFunctionInfo>, Handle<Context>);
+
+template <AllocationType allocation>
 Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
     Handle<SharedFunctionInfo> info, Handle<Context> context,
-    Handle<FeedbackCell> feedback_cell, AllocationType allocation) {
+    Handle<FeedbackCell> feedback_cell) {
   Handle<Map> initial_map(
       Map::cast(context->native_context().get(info->function_map_index())),
       isolate());
-  return NewFunctionFromSharedFunctionInfo(initial_map, info, context,
-                                           feedback_cell, allocation);
+  return NewFunctionFromSharedFunctionInfo<allocation>(initial_map, info,
+                                                       context, feedback_cell);
 }
 
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kYoung>(
+        Handle<SharedFunctionInfo>, Handle<Context>, Handle<FeedbackCell>);
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kOld>(
+        Handle<SharedFunctionInfo>, Handle<Context>, Handle<FeedbackCell>);
+
+template <AllocationType allocation>
 Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
     Handle<Map> initial_map, Handle<SharedFunctionInfo> info,
-    Handle<Context> context, AllocationType allocation) {
+    Handle<Context> context) {
   DCHECK_EQ(JS_FUNCTION_TYPE, initial_map->instance_type());
   Handle<JSFunction> result =
-      NewFunction(initial_map, info, context, allocation);
+      NewFunction<allocation>(initial_map, info, context);
 
   // Give compiler a chance to pre-initialize.
   Compiler::PostInstantiation(result);
@@ -2522,13 +2659,20 @@ Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
   return result;
 }
 
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kYoung>(
+        Handle<Map>, Handle<SharedFunctionInfo>, Handle<Context>);
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kOld>(
+        Handle<Map>, Handle<SharedFunctionInfo>, Handle<Context>);
+
+template <AllocationType allocation>
 Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
     Handle<Map> initial_map, Handle<SharedFunctionInfo> info,
-    Handle<Context> context, Handle<FeedbackCell> feedback_cell,
-    AllocationType allocation) {
+    Handle<Context> context, Handle<FeedbackCell> feedback_cell) {
   DCHECK_EQ(JS_FUNCTION_TYPE, initial_map->instance_type());
   Handle<JSFunction> result =
-      NewFunction(initial_map, info, context, allocation);
+      NewFunction<allocation>(initial_map, info, context);
 
   // Bump the closure count that is encoded in the feedback cell's map.
   if (feedback_cell->map() == *no_closures_cell_map()) {
@@ -2554,11 +2698,26 @@ Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
   return result;
 }
 
-Handle<ScopeInfo> Factory::NewScopeInfo(int length, AllocationType type) {
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kYoung>(
+        Handle<Map>, Handle<SharedFunctionInfo>, Handle<Context>,
+        Handle<FeedbackCell>);
+template V8_EXPORT_PRIVATE Handle<JSFunction>
+    Factory::NewFunctionFromSharedFunctionInfo<AllocationType::kOld>(
+        Handle<Map>, Handle<SharedFunctionInfo>, Handle<Context>,
+        Handle<FeedbackCell>);
+
+template <AllocationType type>
+Handle<ScopeInfo> Factory::NewScopeInfo(int length) {
   DCHECK(type == AllocationType::kOld || type == AllocationType::kReadOnly);
   return NewFixedArrayWithMap<ScopeInfo>(RootIndex::kScopeInfoMap, length,
                                          type);
 }
+
+template V8_EXPORT_PRIVATE Handle<ScopeInfo>
+Factory::NewScopeInfo<AllocationType::kOld>(int);
+template V8_EXPORT_PRIVATE Handle<ScopeInfo>
+Factory::NewScopeInfo<AllocationType::kReadOnly>(int);
 
 Handle<SourceTextModuleInfo> Factory::NewSourceTextModuleInfo() {
   return NewFixedArrayWithMap<SourceTextModuleInfo>(
@@ -2617,8 +2776,8 @@ Handle<JSObject> Factory::NewExternal(void* value) {
   return external;
 }
 
-Handle<CodeDataContainer> Factory::NewCodeDataContainer(
-    int flags, AllocationType allocation) {
+template <AllocationType allocation>
+Handle<CodeDataContainer> Factory::NewCodeDataContainer(int flags) {
   Handle<CodeDataContainer> data_container(
       CodeDataContainer::cast(New(code_data_container_map(), allocation)),
       isolate());
@@ -2627,6 +2786,11 @@ Handle<CodeDataContainer> Factory::NewCodeDataContainer(
   data_container->clear_padding();
   return data_container;
 }
+
+template Handle<CodeDataContainer>
+Factory::NewCodeDataContainer<AllocationType::kOld>(int);
+template Handle<CodeDataContainer>
+Factory::NewCodeDataContainer<AllocationType::kReadOnly>(int);
 
 Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
                                               Address off_heap_entry) {
@@ -2678,8 +2842,9 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
 }
 
 Handle<Code> Factory::CopyCode(Handle<Code> code) {
-  Handle<CodeDataContainer> data_container = NewCodeDataContainer(
-      code->code_data_container().kind_specific_flags(), AllocationType::kOld);
+  Handle<CodeDataContainer> data_container =
+      NewCodeDataContainer<AllocationType::kOld>(
+          code->code_data_container().kind_specific_flags());
 
   Heap* heap = isolate()->heap();
   Handle<Code> new_code;
@@ -2737,16 +2902,20 @@ Handle<BytecodeArray> Factory::CopyBytecodeArray(
   return copy;
 }
 
-Handle<JSObject> Factory::NewJSObject(Handle<JSFunction> constructor,
-                                      AllocationType allocation) {
+template <AllocationType allocation>
+Handle<JSObject> Factory::NewJSObject(Handle<JSFunction> constructor) {
   JSFunction::EnsureHasInitialMap(constructor);
   Handle<Map> map(constructor->initial_map(), isolate());
   return NewJSObjectFromMap(map, allocation);
 }
 
-Handle<JSObject> Factory::NewJSObjectWithNullProto(AllocationType allocation) {
-  Handle<JSObject> result =
-      NewJSObject(isolate()->object_function(), allocation);
+template V8_EXPORT_PRIVATE Handle<JSObject>
+    Factory::NewJSObject<AllocationType::kYoung>(Handle<JSFunction>);
+template V8_EXPORT_PRIVATE Handle<JSObject>
+    Factory::NewJSObject<AllocationType::kOld>(Handle<JSFunction>);
+
+Handle<JSObject> Factory::NewJSObjectWithNullProto() {
+  Handle<JSObject> result = NewJSObject(isolate()->object_function());
   Handle<Map> new_map = Map::Copy(
       isolate(), Handle<Map>(result->map(), isolate()), "ObjectWithNullProto");
   Map::SetPrototype(isolate(), new_map, null_value());
@@ -2895,13 +3064,14 @@ Handle<JSObject> Factory::NewSlowJSObjectFromMap(
 
 Handle<JSObject> Factory::NewSlowJSObjectWithPropertiesAndElements(
     Handle<HeapObject> prototype, Handle<NameDictionary> properties,
-    Handle<FixedArrayBase> elements, AllocationType allocation) {
+    Handle<FixedArrayBase> elements) {
   Handle<Map> object_map = isolate()->slow_object_with_object_prototype_map();
   if (object_map->prototype() != *prototype) {
     object_map = Map::TransitionToPrototype(isolate(), object_map, prototype);
   }
   DCHECK(object_map->is_dictionary_map());
-  Handle<JSObject> object = NewJSObjectFromMap(object_map, allocation);
+  Handle<JSObject> object =
+      NewJSObjectFromMap(object_map, AllocationType::kYoung);
   object->set_raw_properties_or_hash(*properties);
   if (*elements != ReadOnlyRoots(isolate()).empty_fixed_array()) {
     DCHECK(elements->IsNumberDictionary());
@@ -3093,7 +3263,8 @@ Handle<SyntheticModule> Factory::NewSyntheticModule(
   return module;
 }
 
-Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(AllocationType allocation) {
+template <AllocationType allocation>
+Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(void) {
   Handle<Map> map(isolate()->native_context()->array_buffer_fun().initial_map(),
                   isolate());
   auto result =
@@ -3103,9 +3274,14 @@ Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(AllocationType allocation) {
   return result;
 }
 
+template Handle<JSArrayBuffer>
+Factory::NewJSArrayBuffer<AllocationType::kYoung>(void);
+template Handle<JSArrayBuffer> Factory::NewJSArrayBuffer<AllocationType::kOld>(
+    void);
+
+template <AllocationType allocation>
 MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
-    size_t byte_length, InitializedFlag initialized,
-    AllocationType allocation) {
+    size_t byte_length, InitializedFlag initialized) {
   // TODO(titzer): Don't bother allocating a 0-length backing store.
   // This is currently required because the embedder API for
   // TypedArray::HasBuffer() checks if the backing store is nullptr.
@@ -3123,13 +3299,19 @@ MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
   return array_buffer;
 }
 
-Handle<JSArrayBuffer> Factory::NewJSSharedArrayBuffer(
-    AllocationType allocation) {
+template V8_EXPORT_PRIVATE MaybeHandle<JSArrayBuffer>
+    Factory::NewJSArrayBufferAndBackingStore<AllocationType::kYoung>(
+        size_t, InitializedFlag);
+template V8_EXPORT_PRIVATE MaybeHandle<JSArrayBuffer>
+    Factory::NewJSArrayBufferAndBackingStore<AllocationType::kOld>(
+        size_t, InitializedFlag);
+
+Handle<JSArrayBuffer> Factory::NewJSSharedArrayBuffer(void) {
   Handle<Map> map(
       isolate()->native_context()->shared_array_buffer_fun().initial_map(),
       isolate());
-  auto result =
-      Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
+  auto result = Handle<JSArrayBuffer>::cast(
+      NewJSObjectFromMap(map, AllocationType::kYoung));
   ZeroEmbedderFields(result);
   result->SetupEmpty(SharedFlag::kShared);
   return result;
@@ -3210,13 +3392,12 @@ void ForFixedTypedArray(ExternalArrayType array_type, size_t* element_size,
 
 Handle<JSArrayBufferView> Factory::NewJSArrayBufferView(
     Handle<Map> map, Handle<FixedArrayBase> elements,
-    Handle<JSArrayBuffer> buffer, size_t byte_offset, size_t byte_length,
-    AllocationType allocation) {
+    Handle<JSArrayBuffer> buffer, size_t byte_offset, size_t byte_length) {
   CHECK_LE(byte_length, buffer->byte_length());
   CHECK_LE(byte_offset, buffer->byte_length());
   CHECK_LE(byte_offset + byte_length, buffer->byte_length());
-  Handle<JSArrayBufferView> array_buffer_view =
-      Handle<JSArrayBufferView>::cast(NewJSObjectFromMap(map, allocation));
+  Handle<JSArrayBufferView> array_buffer_view = Handle<JSArrayBufferView>::cast(
+      NewJSObjectFromMap(map, AllocationType::kYoung));
   array_buffer_view->set_elements(*elements);
   array_buffer_view->set_buffer(*buffer);
   array_buffer_view->set_byte_offset(byte_offset);
@@ -3229,8 +3410,8 @@ Handle<JSArrayBufferView> Factory::NewJSArrayBufferView(
 
 Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
                                               Handle<JSArrayBuffer> buffer,
-                                              size_t byte_offset, size_t length,
-                                              AllocationType allocation) {
+                                              size_t byte_offset,
+                                              size_t length) {
   size_t element_size;
   ElementsKind elements_kind;
   ForFixedTypedArray(type, &element_size, &elements_kind);
@@ -3255,9 +3436,9 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
     default:
       UNREACHABLE();
   }
-  Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(
-      NewJSArrayBufferView(map, empty_byte_array(), buffer, byte_offset,
-                           byte_length, allocation));
+  Handle<JSTypedArray> typed_array =
+      Handle<JSTypedArray>::cast(NewJSArrayBufferView(
+          map, empty_byte_array(), buffer, byte_offset, byte_length));
   typed_array->set_length(length);
   typed_array->set_external_pointer(
       reinterpret_cast<byte*>(buffer->backing_store()) + byte_offset);
@@ -3267,12 +3448,11 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
 
 Handle<JSDataView> Factory::NewJSDataView(Handle<JSArrayBuffer> buffer,
                                           size_t byte_offset,
-                                          size_t byte_length,
-                                          AllocationType allocation) {
+                                          size_t byte_length) {
   Handle<Map> map(isolate()->native_context()->data_view_fun().initial_map(),
                   isolate());
   Handle<JSDataView> obj = Handle<JSDataView>::cast(NewJSArrayBufferView(
-      map, empty_fixed_array(), buffer, byte_offset, byte_length, allocation));
+      map, empty_fixed_array(), buffer, byte_offset, byte_length));
   obj->set_data_pointer(static_cast<uint8_t*>(buffer->backing_store()) +
                         byte_offset);
   return obj;
@@ -3481,7 +3661,7 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
   Handle<String> shared_name;
   bool has_shared_name = maybe_name.ToHandle(&shared_name);
   if (has_shared_name) {
-    shared_name = String::Flatten(isolate(), shared_name, AllocationType::kOld);
+    shared_name = String::Flatten<AllocationType::kOld>(isolate(), shared_name);
   }
 
   Handle<Map> map = shared_function_info_map();
@@ -3564,15 +3744,16 @@ Handle<String> Factory::NumberToStringCacheSet(Handle<Object> number, int hash,
                                                bool check_cache) {
   // We tenure the allocated string since it is referenced from the
   // number-string cache which lives in the old space.
-  Handle<String> js_string = NewStringFromAsciiChecked(
-      string, check_cache ? AllocationType::kOld : AllocationType::kYoung);
-  if (!check_cache) return js_string;
+  if (!check_cache)
+    return NewStringFromAsciiChecked<AllocationType::kYoung>(string);
 
+  Handle<String> js_string =
+      NewStringFromAsciiChecked<AllocationType::kOld>(string);
   if (!number_string_cache()->get(hash * 2).IsUndefined(isolate())) {
     int full_size = isolate()->heap()->MaxNumberToStringCacheSize();
     if (number_string_cache()->length() != full_size) {
       Handle<FixedArray> new_cache =
-          NewFixedArray(full_size, AllocationType::kOld);
+          NewFixedArray<AllocationType::kOld>(full_size);
       isolate()->heap()->set_number_string_cache(*new_cache);
       return js_string;
     }
@@ -3636,7 +3817,7 @@ Handle<String> Factory::NumberToString(Smi number, bool check_cache) {
 
 Handle<ClassPositions> Factory::NewClassPositions(int start, int end) {
   Handle<ClassPositions> class_positions = Handle<ClassPositions>::cast(
-      NewStruct(CLASS_POSITIONS_TYPE, AllocationType::kOld));
+      NewStruct<AllocationType::kOld>(CLASS_POSITIONS_TYPE));
   class_positions->set_start(start);
   class_positions->set_end(end);
   return class_positions;
@@ -3647,7 +3828,7 @@ Handle<DebugInfo> Factory::NewDebugInfo(Handle<SharedFunctionInfo> shared) {
   Heap* heap = isolate()->heap();
 
   Handle<DebugInfo> debug_info =
-      Handle<DebugInfo>::cast(NewStruct(DEBUG_INFO_TYPE, AllocationType::kOld));
+      Handle<DebugInfo>::cast(NewStruct<AllocationType::kOld>(DEBUG_INFO_TYPE));
   debug_info->set_flags(DebugInfo::kNone);
   debug_info->set_shared(*shared);
   debug_info->set_debugger_hints(0);
@@ -3683,7 +3864,7 @@ Handle<CoverageInfo> Factory::NewCoverageInfo(
 
 Handle<BreakPointInfo> Factory::NewBreakPointInfo(int source_position) {
   Handle<BreakPointInfo> new_break_point_info = Handle<BreakPointInfo>::cast(
-      NewStruct(TUPLE2_TYPE, AllocationType::kOld));
+      NewStruct<AllocationType::kOld>(TUPLE2_TYPE));
   new_break_point_info->set_source_position(source_position);
   new_break_point_info->set_break_points(*undefined_value());
   return new_break_point_info;
@@ -3691,7 +3872,7 @@ Handle<BreakPointInfo> Factory::NewBreakPointInfo(int source_position) {
 
 Handle<BreakPoint> Factory::NewBreakPoint(int id, Handle<String> condition) {
   Handle<BreakPoint> new_break_point =
-      Handle<BreakPoint>::cast(NewStruct(TUPLE2_TYPE, AllocationType::kOld));
+      Handle<BreakPoint>::cast(NewStruct<AllocationType::kOld>(TUPLE2_TYPE));
   new_break_point->set_id(id);
   new_break_point->set_condition(*condition);
   return new_break_point;
@@ -3699,8 +3880,8 @@ Handle<BreakPoint> Factory::NewBreakPoint(int id, Handle<String> condition) {
 
 Handle<StackTraceFrame> Factory::NewStackTraceFrame(
     Handle<FrameArray> frame_array, int index) {
-  Handle<StackTraceFrame> frame = Handle<StackTraceFrame>::cast(
-      NewStruct(STACK_TRACE_FRAME_TYPE, AllocationType::kYoung));
+  Handle<StackTraceFrame> frame =
+      Handle<StackTraceFrame>::cast(NewStruct(STACK_TRACE_FRAME_TYPE));
   frame->set_frame_array(*frame_array);
   frame->set_frame_index(index);
   frame->set_frame_info(*undefined_value());
@@ -3761,8 +3942,8 @@ Handle<StackFrameInfo> Factory::NewStackFrameInfo(
     type_name = frame->GetTypeName();
   }
 
-  Handle<StackFrameInfo> info = Handle<StackFrameInfo>::cast(
-      NewStruct(STACK_FRAME_INFO_TYPE, AllocationType::kYoung));
+  Handle<StackFrameInfo> info =
+      Handle<StackFrameInfo>::cast(NewStruct(STACK_FRAME_INFO_TYPE));
 
   DisallowHeapAllocation no_gc;
 
@@ -3800,8 +3981,8 @@ Factory::NewSourcePositionTableWithFrameCache(
   Handle<SourcePositionTableWithFrameCache>
       source_position_table_with_frame_cache =
           Handle<SourcePositionTableWithFrameCache>::cast(
-              NewStruct(SOURCE_POSITION_TABLE_WITH_FRAME_CACHE_TYPE,
-                        AllocationType::kOld));
+              NewStruct<AllocationType::kOld>(
+                  SOURCE_POSITION_TABLE_WITH_FRAME_CACHE_TYPE));
   source_position_table_with_frame_cache->set_source_position_table(
       *source_position_table);
   source_position_table_with_frame_cache->set_stack_frame_cache(
@@ -3851,7 +4032,7 @@ Handle<Map> Factory::ObjectLiteralMapFromCache(Handle<NativeContext> context,
   Handle<Object> maybe_cache(context->map_cache(), isolate());
   if (maybe_cache->IsUndefined(isolate())) {
     // Allocate the new map cache for the native context.
-    maybe_cache = NewWeakFixedArray(kMapCacheSize, AllocationType::kOld);
+    maybe_cache = NewWeakFixedArray<AllocationType::kOld>(kMapCacheSize);
     context->set_map_cache(*maybe_cache);
   } else {
     // Check to see whether there is a matching element in the cache.
@@ -3873,8 +4054,8 @@ Handle<Map> Factory::ObjectLiteralMapFromCache(Handle<NativeContext> context,
   return map;
 }
 
-Handle<LoadHandler> Factory::NewLoadHandler(int data_count,
-                                            AllocationType allocation) {
+template <AllocationType allocation>
+Handle<LoadHandler> Factory::NewLoadHandler(int data_count) {
   Handle<Map> map;
   switch (data_count) {
     case 1:
@@ -3891,6 +4072,11 @@ Handle<LoadHandler> Factory::NewLoadHandler(int data_count,
   }
   return handle(LoadHandler::cast(New(map, allocation)), isolate());
 }
+
+template V8_EXPORT_PRIVATE Handle<LoadHandler>
+Factory::NewLoadHandler<AllocationType::kYoung>(int);
+template V8_EXPORT_PRIVATE Handle<LoadHandler>
+Factory::NewLoadHandler<AllocationType::kOld>(int);
 
 Handle<StoreHandler> Factory::NewStoreHandler(int data_count) {
   Handle<Map> map;
@@ -4177,17 +4363,17 @@ Handle<Map> Factory::CreateClassFunctionMap(Handle<JSFunction> empty_function) {
   return map;
 }
 
-Handle<JSPromise> Factory::NewJSPromiseWithoutHook(AllocationType allocation) {
-  Handle<JSPromise> promise = Handle<JSPromise>::cast(
-      NewJSObject(isolate()->promise_function(), allocation));
+Handle<JSPromise> Factory::NewJSPromiseWithoutHook() {
+  Handle<JSPromise> promise =
+      Handle<JSPromise>::cast(NewJSObject(isolate()->promise_function()));
   promise->set_reactions_or_result(Smi::kZero);
   promise->set_flags(0);
   ZeroEmbedderFields(promise);
   return promise;
 }
 
-Handle<JSPromise> Factory::NewJSPromise(AllocationType allocation) {
-  Handle<JSPromise> promise = NewJSPromiseWithoutHook(allocation);
+Handle<JSPromise> Factory::NewJSPromise() {
+  Handle<JSPromise> promise = NewJSPromiseWithoutHook();
   isolate()->RunPromiseHook(PromiseHookType::kInit, promise, undefined_value());
   return promise;
 }
