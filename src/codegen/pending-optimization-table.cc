@@ -37,9 +37,9 @@ void PendingOptimizationTable::PreparedForOptimization(
           : handle(ObjectHashTable::cast(
                        isolate->heap()->pending_optimize_for_test_bytecode()),
                    isolate);
-  Handle<Tuple2> tuple = isolate->factory()->NewTuple2(
+  Handle<Tuple2> tuple = isolate->factory()->NewTuple2<AllocationType::kYoung>(
       handle(function->shared().GetBytecodeArray(), isolate),
-      handle(Smi::FromInt(status), isolate), AllocationType::kYoung);
+      handle(Smi::FromInt(status), isolate));
   table =
       ObjectHashTable::Put(table, handle(function->shared(), isolate), tuple);
   isolate->heap()->SetPendingOptimizeForTestBytecode(*table);

@@ -16,9 +16,9 @@ namespace v8 {
 namespace internal {
 namespace heap {
 
-Handle<LoadHandler> CreateLoadHandlerForTest(
-    Factory* factory, AllocationType allocation = AllocationType::kYoung) {
-  Handle<LoadHandler> result = factory->NewLoadHandler(1, allocation);
+template <AllocationType allocation = AllocationType::kYoung>
+Handle<LoadHandler> CreateLoadHandlerForTest(Factory* factory) {
+  Handle<LoadHandler> result = factory->NewLoadHandler<allocation>(1);
   result->set_smi_handler(Smi::kZero);
   result->set_validity_cell(Smi::kZero);
   result->set_data1(MaybeObject::FromSmi(Smi::zero()));
@@ -78,12 +78,12 @@ TEST(WeakReferencesOldToOld) {
 
   HandleScope outer_scope(isolate);
   Handle<LoadHandler> lh =
-      CreateLoadHandlerForTest(factory, AllocationType::kOld);
+      CreateLoadHandlerForTest<AllocationType::kOld>(factory);
   CHECK(heap->InOldSpace(*lh));
 
   // Create a new FixedArray which the LoadHandler will point to.
   Handle<FixedArray> fixed_array =
-      factory->NewFixedArray(1, AllocationType::kOld);
+      factory->NewFixedArray<AllocationType::kOld>(1);
   CHECK(heap->InOldSpace(*fixed_array));
   lh->set_data1(HeapObjectReference::Weak(*fixed_array));
 
@@ -107,7 +107,7 @@ TEST(WeakReferencesOldToNew) {
 
   HandleScope outer_scope(isolate);
   Handle<LoadHandler> lh =
-      CreateLoadHandlerForTest(factory, AllocationType::kOld);
+      CreateLoadHandlerForTest<AllocationType::kOld>(factory);
   CHECK(heap->InOldSpace(*lh));
 
   // Create a new FixedArray which the LoadHandler will point to.
@@ -132,7 +132,7 @@ TEST(WeakReferencesOldToNewScavenged) {
 
   HandleScope outer_scope(isolate);
   Handle<LoadHandler> lh =
-      CreateLoadHandlerForTest(factory, AllocationType::kOld);
+      CreateLoadHandlerForTest<AllocationType::kOld>(factory);
   CHECK(heap->InOldSpace(*lh));
 
   // Create a new FixedArray which the LoadHandler will point to.
@@ -159,7 +159,7 @@ TEST(WeakReferencesOldToCleared) {
 
   HandleScope outer_scope(isolate);
   Handle<LoadHandler> lh =
-      CreateLoadHandlerForTest(factory, AllocationType::kOld);
+      CreateLoadHandlerForTest<AllocationType::kOld>(factory);
   CHECK(heap->InOldSpace(*lh));
   lh->set_data1(HeapObjectReference::ClearedValue(isolate));
 

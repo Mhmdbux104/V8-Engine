@@ -359,7 +359,7 @@ TEST(Regress5829) {
   CHECK(marking->IsMarking());
   marking->StartBlackAllocationForTesting();
   Handle<FixedArray> array =
-      isolate->factory()->NewFixedArray(10, AllocationType::kOld);
+      isolate->factory()->NewFixedArray<AllocationType::kOld>(10);
   Address old_end = array->address() + array->Size();
   // Right trim the array without clearing the mark bits.
   array->set_length(9);

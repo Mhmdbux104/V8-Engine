@@ -331,7 +331,7 @@ void WasmModuleObject::AddBreakpoint(Handle<WasmModuleObject> module_object,
     breakpoint_infos = handle(module_object->breakpoint_infos(), isolate);
   } else {
     breakpoint_infos =
-        isolate->factory()->NewFixedArray(4, AllocationType::kOld);
+        isolate->factory()->NewFixedArray<AllocationType::kOld>(4);
     module_object->set_breakpoint_infos(*breakpoint_infos);
   }
 
@@ -354,8 +354,9 @@ void WasmModuleObject::AddBreakpoint(Handle<WasmModuleObject> module_object,
                            .IsUndefined(isolate);
   Handle<FixedArray> new_breakpoint_infos = breakpoint_infos;
   if (need_realloc) {
-    new_breakpoint_infos = isolate->factory()->NewFixedArray(
-        2 * breakpoint_infos->length(), AllocationType::kOld);
+    new_breakpoint_infos =
+        isolate->factory()->NewFixedArray<AllocationType::kOld>(
+            2 * breakpoint_infos->length());
     module_object->set_breakpoint_infos(*new_breakpoint_infos);
     // Copy over the entries [0, insert_pos).
     for (int i = 0; i < insert_pos; ++i)
@@ -458,7 +459,7 @@ Handle<ByteArray> GetDecodedAsmJsOffsetTable(
             1 + static_cast<uint64_t>(num_entries) * kOTESize * kIntSize);
   int total_size = 1 + num_entries * kOTESize * kIntSize;
   Handle<ByteArray> decoded_table =
-      isolate->factory()->NewByteArray(total_size, AllocationType::kOld);
+      isolate->factory()->NewByteArray<AllocationType::kOld>(total_size);
   decoded_table->set(total_size - 1, AsmJsTableType::Decoded);
   module_object->set_asm_js_offset_table(*decoded_table);
 
@@ -1073,8 +1074,8 @@ void WasmTableObject::UpdateDispatchTables(
         wasm_code->instructions().length());
     isolate->counters()->wasm_reloc_size()->Increment(
         wasm_code->reloc_info().length());
-    Handle<Tuple2> tuple = isolate->factory()->NewTuple2(
-        instance, capi_function, AllocationType::kOld);
+    Handle<Tuple2> tuple = isolate->factory()->NewTuple2<AllocationType::kOld>(
+        instance, capi_function);
     // Note that {SignatureMap::Find} may return {-1} if the signature is
     // not found; it will simply never match any check.
     auto sig_id = instance->module()->signature_map.Find(sig);
@@ -1107,9 +1108,8 @@ void WasmTableObject::SetFunctionTablePlaceholder(
     Handle<WasmInstanceObject> instance, int func_index) {
   // Put (instance, func_index) as a Tuple2 into the table_index.
   // The {WasmExportedFunction} will be created lazily.
-  Handle<Tuple2> tuple = isolate->factory()->NewTuple2(
-      instance, Handle<Smi>(Smi::FromInt(func_index), isolate),
-      AllocationType::kYoung);
+  Handle<Tuple2> tuple = isolate->factory()->NewTuple2<AllocationType::kYoung>(
+      instance, Handle<Smi>(Smi::FromInt(func_index), isolate));
   table->entries().set(entry_index, *tuple);
 }
 
@@ -1261,7 +1261,7 @@ Handle<WasmMemoryObject> WasmMemoryObject::New(
       isolate->native_context()->wasm_memory_constructor(), isolate);
 
   auto memory_object = Handle<WasmMemoryObject>::cast(
-      isolate->factory()->NewJSObject(memory_ctor, AllocationType::kOld));
+      isolate->factory()->NewJSObject<AllocationType::kOld>(memory_ctor));
   memory_object->set_array_buffer(*buffer);
   memory_object->set_maximum_pages(maximum);
 
@@ -1433,7 +1433,7 @@ MaybeHandle<WasmGlobalObject> WasmGlobalObject::New(
     if (!maybe_tagged_buffer.ToHandle(&tagged_buffer)) {
       // If no buffer was provided, create one.
       tagged_buffer =
-          isolate->factory()->NewFixedArray(1, AllocationType::kOld);
+          isolate->factory()->NewFixedArray<AllocationType::kOld>(1);
       CHECK_EQ(offset, 0);
     }
     global_obj->set_tagged_buffer(*tagged_buffer);
@@ -1543,7 +1543,7 @@ void ImportedFunctionEntry::SetWasmToJs(
   DCHECK(wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToJsWrapper ||
          wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToCapiWrapper);
   Handle<Tuple2> tuple =
-      isolate->factory()->NewTuple2(instance_, callable, AllocationType::kOld);
+      isolate->factory()->NewTuple2<AllocationType::kOld>(instance_, callable);
   instance_->imported_function_refs().set(index_, *tuple);
   instance_->imported_function_targets()[index_] =
       wasm_to_js_wrapper->instruction_start();
@@ -1648,7 +1648,7 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
   Handle<JSFunction> instance_cons(
       isolate->native_context()->wasm_instance_constructor(), isolate);
   Handle<JSObject> instance_object =
-      isolate->factory()->NewJSObject(instance_cons, AllocationType::kOld);
+      isolate->factory()->NewJSObject<AllocationType::kOld>(instance_cons);
 
   Handle<WasmInstanceObject> instance(
       WasmInstanceObject::cast(*instance_object), isolate);
@@ -1932,7 +1932,7 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
 
   // Update the dispatch table.
   Handle<Tuple2> tuple =
-      isolate->factory()->NewTuple2(instance, callable, AllocationType::kOld);
+      isolate->factory()->NewTuple2<AllocationType::kOld>(instance, callable);
   IndirectFunctionTableEntry(instance, table_index, entry_index)
       .Set(sig_id, call_target, *tuple);
 }
@@ -1949,14 +1949,14 @@ Handle<WasmExceptionObject> WasmExceptionObject::New(
   DCHECK_LE(sig->parameter_count(), std::numeric_limits<int>::max());
   int sig_size = static_cast<int>(sig->parameter_count());
   Handle<PodArray<wasm::ValueType>> serialized_sig =
-      PodArray<wasm::ValueType>::New(isolate, sig_size, AllocationType::kOld);
+      PodArray<wasm::ValueType>::New(isolate, sig_size);
   int index = 0;  // Index into the {PodArray} above.
   for (wasm::ValueType param : sig->parameters()) {
     serialized_sig->set(index++, param);
   }
 
   Handle<JSObject> exception_object =
-      isolate->factory()->NewJSObject(exception_cons, AllocationType::kOld);
+      isolate->factory()->NewJSObject<AllocationType::kOld>(exception_cons);
   Handle<WasmExceptionObject> exception =
       Handle<WasmExceptionObject>::cast(exception_object);
   exception->set_serialized_signature(*serialized_sig);
@@ -2125,9 +2125,9 @@ bool WasmCapiFunction::IsWasmCapiFunction(Object object) {
 Handle<WasmCapiFunction> WasmCapiFunction::New(
     Isolate* isolate, Address call_target, Handle<Foreign> embedder_data,
     Handle<PodArray<wasm::ValueType>> serialized_signature) {
-  Handle<WasmCapiFunctionData> fun_data =
-      Handle<WasmCapiFunctionData>::cast(isolate->factory()->NewStruct(
-          WASM_CAPI_FUNCTION_DATA_TYPE, AllocationType::kOld));
+  Handle<WasmCapiFunctionData> fun_data = Handle<WasmCapiFunctionData>::cast(
+      isolate->factory()->NewStruct<AllocationType::kOld>(
+          WASM_CAPI_FUNCTION_DATA_TYPE));
   fun_data->set_call_target(call_target);
   fun_data->set_embedder_data(*embedder_data);
   fun_data->set_serialized_signature(*serialized_signature);
@@ -2164,8 +2164,9 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
     jump_table_offset = static_cast<int>(jump_table_diff);
   }
   Handle<WasmExportedFunctionData> function_data =
-      Handle<WasmExportedFunctionData>::cast(isolate->factory()->NewStruct(
-          WASM_EXPORTED_FUNCTION_DATA_TYPE, AllocationType::kOld));
+      Handle<WasmExportedFunctionData>::cast(
+          isolate->factory()->NewStruct<AllocationType::kOld>(
+              WASM_EXPORTED_FUNCTION_DATA_TYPE));
   function_data->set_wrapper_code(*export_wrapper);
   function_data->set_instance(*instance);
   function_data->set_jump_table_offset(jump_table_offset);
@@ -2237,7 +2238,7 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   int return_count = static_cast<int>(sig->return_count());
   int parameter_count = static_cast<int>(sig->parameter_count());
   Handle<PodArray<wasm::ValueType>> serialized_sig =
-      PodArray<wasm::ValueType>::New(isolate, sig_size, AllocationType::kOld);
+      PodArray<wasm::ValueType>::New(isolate, sig_size);
   if (sig_size > 0) {
     serialized_sig->copy_in(0, sig->all().begin(), sig_size);
   }
@@ -2245,9 +2246,9 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   // per signature instead of compiling a new one for every instantiation.
   Handle<Code> wrapper_code =
       compiler::CompileJSToJSWrapper(isolate, sig).ToHandleChecked();
-  Handle<WasmJSFunctionData> function_data =
-      Handle<WasmJSFunctionData>::cast(isolate->factory()->NewStruct(
-          WASM_JS_FUNCTION_DATA_TYPE, AllocationType::kOld));
+  Handle<WasmJSFunctionData> function_data = Handle<WasmJSFunctionData>::cast(
+      isolate->factory()->NewStruct<AllocationType::kOld>(
+          WASM_JS_FUNCTION_DATA_TYPE));
   function_data->set_serialized_return_count(return_count);
   function_data->set_serialized_parameter_count(parameter_count);
   function_data->set_serialized_signature(*serialized_sig);
@@ -2310,9 +2311,9 @@ bool WasmExternalFunction::IsWasmExternalFunction(Object object) {
 }
 
 Handle<WasmExceptionTag> WasmExceptionTag::New(Isolate* isolate, int index) {
-  Handle<WasmExceptionTag> result =
-      Handle<WasmExceptionTag>::cast(isolate->factory()->NewStruct(
-          WASM_EXCEPTION_TAG_TYPE, AllocationType::kOld));
+  Handle<WasmExceptionTag> result = Handle<WasmExceptionTag>::cast(
+      isolate->factory()->NewStruct<AllocationType::kOld>(
+          WASM_EXCEPTION_TAG_TYPE));
   result->set_index(index);
   return result;
 }
@@ -2329,7 +2330,7 @@ Handle<AsmWasmData> AsmWasmData::New(
       Managed<wasm::NativeModule>::FromSharedPtr(isolate, memory_estimate,
                                                  std::move(native_module));
   Handle<AsmWasmData> result = Handle<AsmWasmData>::cast(
-      isolate->factory()->NewStruct(ASM_WASM_DATA_TYPE, AllocationType::kOld));
+      isolate->factory()->NewStruct<AllocationType::kOld>(ASM_WASM_DATA_TYPE));
   result->set_managed_native_module(*managed_native_module);
   result->set_export_wrappers(*export_wrappers);
   result->set_asm_js_offset_table(*asm_js_offset_table);
