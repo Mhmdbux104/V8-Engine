@@ -380,14 +380,14 @@ const Char* String::GetChars(const DisallowHeapAllocation& no_gc) {
              : CharTraits<Char>::String::cast(*this).GetChars(no_gc);
 }
 
-Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
-                               AllocationType allocation) {
+template <AllocationType allocation>
+Handle<String> String::Flatten(Isolate* isolate, Handle<String> string) {
   if (string->IsConsString()) {
     Handle<ConsString> cons = Handle<ConsString>::cast(string);
     if (cons->IsFlat()) {
       string = handle(cons->first(), isolate);
     } else {
-      return SlowFlatten(isolate, cons, allocation);
+      return SlowFlatten<allocation>(isolate, cons);
     }
   }
   if (string->IsThinString()) {

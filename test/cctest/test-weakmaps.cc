@@ -55,7 +55,6 @@ static void WeakPointerCallback(const v8::WeakCallbackInfo<void>& data) {
   p->first->Reset();
 }
 
-
 TEST(Weakness) {
   FLAG_incremental_marking = false;
   LocalContext context;
@@ -108,7 +107,6 @@ TEST(Weakness) {
   CHECK_EQ(
       2, EphemeronHashTable::cast(weakmap->table()).NumberOfDeletedElements());
 }
-
 
 TEST(Shrinking) {
   LocalContext context;
@@ -245,7 +243,7 @@ TEST(Regress2060a) {
     HandleScope scope(isolate);
     for (int i = 0; i < 32; i++) {
       Handle<JSObject> object =
-          factory->NewJSObject(function, AllocationType::kOld);
+          factory->NewJSObject<AllocationType::kOld>(function);
       CHECK(!Heap::InYoungGeneration(*object));
       CHECK(!first_page->Contains(object->address()));
       int32_t hash = key->GetOrCreateHash(isolate).value();
@@ -257,7 +255,6 @@ TEST(Regress2060a) {
   CHECK(FLAG_always_compact);
   CcTest::CollectAllGarbage();
 }
-
 
 // Test that weak map keys on an evacuation candidate which are reachable by
 // other strong paths are correctly recorded in the slots buffer.
@@ -283,7 +280,7 @@ TEST(Regress2060b) {
   // Fill up weak map with keys on an evacuation candidate.
   Handle<JSObject> keys[32];
   for (int i = 0; i < 32; i++) {
-    keys[i] = factory->NewJSObject(function, AllocationType::kOld);
+    keys[i] = factory->NewJSObject<AllocationType::kOld>(function);
     CHECK(!Heap::InYoungGeneration(*keys[i]));
     CHECK(!first_page->Contains(keys[i]->address()));
   }
@@ -301,7 +298,6 @@ TEST(Regress2060b) {
   CcTest::CollectAllGarbage();
   CcTest::CollectAllGarbage();
 }
-
 
 TEST(Regress399527) {
   if (!FLAG_incremental_marking) return;

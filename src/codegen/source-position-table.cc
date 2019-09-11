@@ -161,8 +161,9 @@ Handle<ByteArray> SourcePositionTableBuilder::ToSourcePositionTable(
   if (bytes_.empty()) return isolate->factory()->empty_byte_array();
   DCHECK(!Omit());
 
-  Handle<ByteArray> table = isolate->factory()->NewByteArray(
-      static_cast<int>(bytes_.size()), AllocationType::kOld);
+  Handle<ByteArray> table =
+      isolate->factory()->NewByteArray<AllocationType::kOld>(
+          static_cast<int>(bytes_.size()));
   MemCopy(table->GetDataStartAddress(), bytes_.data(), bytes_.size());
 
 #ifdef ENABLE_SLOW_DCHECKS

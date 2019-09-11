@@ -421,7 +421,7 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
 
   Factory* factory = isolate->factory();
   Handle<ScopeInfo> scope_info =
-      factory->NewScopeInfo(length, AllocationType::kReadOnly);
+      factory->NewScopeInfo<AllocationType::kReadOnly>(length);
 
   // Encode the flags.
   int flags =
@@ -895,8 +895,9 @@ Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
     Handle<HeapObject> local_name, Handle<HeapObject> import_name,
     int module_request, int cell_index, int beg_pos, int end_pos) {
   Handle<SourceTextModuleInfoEntry> result =
-      Handle<SourceTextModuleInfoEntry>::cast(isolate->factory()->NewStruct(
-          SOURCE_TEXT_MODULE_INFO_ENTRY_TYPE, AllocationType::kOld));
+      Handle<SourceTextModuleInfoEntry>::cast(
+          isolate->factory()->NewStruct<AllocationType::kOld>(
+              SOURCE_TEXT_MODULE_INFO_ENTRY_TYPE));
   result->set_export_name(*export_name);
   result->set_local_name(*local_name);
   result->set_import_name(*import_name);
