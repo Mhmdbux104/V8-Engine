@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5907185e_2b604cfe",
+        "filename": "gni/v8.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-11T22:05:29Z",
+      "side": 1,
+      "message": "Right. I copied the pattern from v8_executable above.",
+      "parentUuid": "00ae5f49_a20db5fd",
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df0fc9d1_86cd619a",
         "filename": "tools/debug_helper/debug-helper-internal.cc",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-11T09:58:53Z",
       "side": 1,
       "message": "So currently this only checks whether types differ, not if a superclass relationship exists?",
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11da9cd2_0151f081",
+        "filename": "tools/debug_helper/debug-helper-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-11T22:05:29Z",
+      "side": 1,
+      "message": "Yes, because everything\u0027s a subclass of Object. The generated overrides of this virtual method on other types use dynamic_cast to check that a superclass relationship actually exists, like so:\n\nbool TqContext::IsSuperclassOf(const TqObject* other) const {\n  return GetName() !\u003d other-\u003eGetName() \u0026\u0026 dynamic_cast\u003cconst TqContext*\u003e(other) !\u003d nullptr;\n}\n\nI\u0027m happy to add the dynamic_cast part here too for consistency if you\u0027d like.",
+      "parentUuid": "df0fc9d1_86cd619a",
       "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
