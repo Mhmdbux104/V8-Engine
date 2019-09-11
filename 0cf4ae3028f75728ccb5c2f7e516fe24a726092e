@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "396f0159_d9ac4640",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-11T15:28:25Z",
+      "side": 0,
+      "message": "Unused.",
+      "range": {
+        "startLine": 350,
+        "startChar": 2,
+        "endLine": 350,
+        "endChar": 0
+      },
+      "revId": "0cf4ae3028f75728ccb5c2f7e516fe24a726092e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
