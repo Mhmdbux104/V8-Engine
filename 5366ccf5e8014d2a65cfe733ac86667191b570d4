@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e7bdc70_f23c8a39",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-12T10:05:58Z",
+      "side": 1,
+      "message": "Did you check if this maybe always holds? We should do that, but can be a separate CL if the answer is yes.",
+      "revId": "5366ccf5e8014d2a65cfe733ac86667191b570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
