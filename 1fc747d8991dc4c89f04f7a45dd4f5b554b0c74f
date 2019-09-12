@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83676904_63f39378",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-12T11:22:14Z",
+      "side": 1,
+      "message": "\"(void)\" \u003d\u003e \"()\" here and all other places.",
+      "range": {
+        "startLine": 911,
+        "startChar": 44,
+        "endLine": 911,
+        "endChar": 48
+      },
+      "revId": "1fc747d8991dc4c89f04f7a45dd4f5b554b0c74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae75b61_943bf62e",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3820,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-12T11:22:14Z",
+      "side": 1,
+      "message": "This parameter is unused and can be removed now.",
+      "range": {
+        "startLine": 3820,
+        "startChar": 42,
+        "endLine": 3820,
+        "endChar": 67
+      },
+      "revId": "1fc747d8991dc4c89f04f7a45dd4f5b554b0c74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
