@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e19cddfc_8099a39c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8394,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-12T22:47:37Z",
+      "side": 1,
+      "message": "There are still several cases where we have TVariable\u003cTIndex\u003e and for those we need this overloads.",
+      "parentUuid": "d20557a0_bf0e5f5a",
+      "range": {
+        "startLine": 8383,
+        "startChar": 0,
+        "endLine": 8394,
+        "endChar": 45
+      },
+      "revId": "6dd38f54530341fca5f35151d3b46adebca70b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "209d6c67_9f0c1d72",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "88c2c9de_3e2468a2",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-12T22:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "209d6c67_9f0c1d72",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "6dd38f54530341fca5f35151d3b46adebca70b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a176ea5_8298485f",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "6dd38f54530341fca5f35151d3b46adebca70b15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b966cff_6962a088",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-12T22:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a176ea5_8298485f",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 6
+      },
+      "revId": "6dd38f54530341fca5f35151d3b46adebca70b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
