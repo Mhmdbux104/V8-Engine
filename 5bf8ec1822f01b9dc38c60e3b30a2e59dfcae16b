@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57a2b12e_9bbfcb9d",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-12T10:59:57Z",
+      "side": 1,
+      "message": "I think TNode has Numeric which is Number | BigInt. This can be Numeric.",
+      "revId": "5bf8ec1822f01b9dc38c60e3b30a2e59dfcae16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
