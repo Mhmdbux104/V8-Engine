@@ -106,6 +106,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed04a556_d35765b7",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-09-12T14:04:45Z",
+      "side": 0,
+      "message": "The cost of toggling this before the replacement is ready is that it breaks everyone who uses the cross build.\n\nWhat\u0027s the cost of keeping this around until after the replacement is ready?",
+      "parentUuid": "ee449e6c_366b6f99",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
