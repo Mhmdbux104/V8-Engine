@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d78c470_e62ff882",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T05:08:32Z",
+      "side": 1,
+      "message": "So is V8 style \u0027const Type\u0026 name\u0027 or Type const\u0026 name\u0027 or either? I\u0027ve seen both in the codebase, but should we be trying to converge on one?\n\nPersonally I prefer the former, and V8 seems to agree:\n\n$ git grep \u0027const [A-Z]\\w*\u0026 \\w*\u0027 | wc -l\n6881\n$ git grep \u0027[A-Z]\\w* const\u0026 \\w*\u0027 | wc -l\n820",
+      "revId": "d941be025a8120d6851bb8373e6370b587dc629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
