@@ -401,6 +401,185 @@ void NativeContext::AddOptimizedCode(Code code) {
   set(OPTIMIZED_CODE_LIST, code, UPDATE_WEAK_WRITE_BARRIER);
 }
 
+namespace {
+enum OSRCodeCacheConstants {
+  kSharedOffset = 0,
+  kCachedCodeOffset = kSharedOffset + 1,
+  kOsrIdOffset = kCachedCodeOffset + 1,
+  kEntryLength = kOsrIdOffset + 1
+};
+
+static const int kOSRCodeCacheInitialLength =
+    OSRCodeCacheConstants::kEntryLength * 4;
+
+int SearchOSROptimizedCodeCacheEntry(WeakFixedArray osr_cache,
+                                     SharedFunctionInfo shared,
+                                     BailoutId osr_offset) {
+  DisallowHeapAllocation no_gc;
+  DCHECK(!osr_offset.IsNone());
+
+  int length = osr_cache.length();
+  Smi osr_offset_smi = Smi::FromInt(osr_offset.ToInt());
+  for (int i = 0; i < length; i += kEntryLength) {
+    HeapObject sfi_entry;
+    if (!osr_cache.Get(i + OSRCodeCacheConstants::kSharedOffset)
+             ->GetHeapObject(&sfi_entry) ||
+        (SharedFunctionInfo::cast(sfi_entry) != shared)) {
+      continue;
+    }
+
+    Smi osr_offset_entry;
+    if (!osr_cache.Get(i + OSRCodeCacheConstants::kOsrIdOffset)
+             ->ToSmi(&osr_offset_entry) ||
+        osr_offset_entry != osr_offset_smi) {
+      continue;
+    }
+
+    return i;
+  }
+  return -1;
+}
+}  // namespace
+
+Code NativeContext::SearchOSROptimizedCodeCache(SharedFunctionInfo shared,
+                                                BailoutId osr_offset) {
+  DisallowHeapAllocation no_gc;
+  WeakFixedArray osr_cache = osr_code_table();
+  int entry = SearchOSROptimizedCodeCacheEntry(osr_cache, shared, osr_offset);
+  if (entry == -1) return Code();
+
+  DCHECK_LE(entry + OSRCodeCacheConstants::kEntryLength, osr_cache.length());
+  MaybeObject code_entry =
+      osr_cache.Get(entry + OSRCodeCacheConstants::kCachedCodeOffset);
+  HeapObject heap_object;
+  Code code = code_entry->GetHeapObject(&heap_object) ? Code::cast(heap_object)
+                                                      : Code();
+  DCHECK(code.is_null() ||
+         (code.is_optimized_code() && !code.marked_for_deoptimization()));
+  return code;
+}
+
+void NativeContext::AddToOSROptimizedCodeCache(
+    Handle<SharedFunctionInfo> shared, Handle<Code> code,
+    BailoutId osr_offset) {
+  DCHECK(!osr_offset.IsNone());
+  DCHECK(code->kind() == Code::OPTIMIZED_FUNCTION);
+
+  Isolate* isolate = GetIsolate();
+  if (isolate->serializer_enabled()) return;
+
+  STATIC_ASSERT(kEntryLength == 3);
+  int entry;
+  Handle<WeakFixedArray> osr_cache(osr_code_table(), isolate);
+  if (OSROptimizedCodeCacheIsCleared()) {
+    osr_cache = isolate->factory()->NewWeakFixedArray(
+        kOSRCodeCacheInitialLength, AllocationType::kOld);
+    for (int i = 0; i < kOSRCodeCacheInitialLength; i++) {
+      osr_cache->Set(i, HeapObjectReference::ClearedValue(isolate));
+    }
+    set_osr_code_table(*osr_cache);
+    entry = 0;
+  } else {
+    entry = SearchOSROptimizedCodeCacheEntry(*osr_cache, *shared, osr_offset);
+    if (entry >= 0) {
+      // There is an existing entry, Just update the code of the entry.
+      osr_cache->Set(entry + OSRCodeCacheConstants::kCachedCodeOffset,
+                     HeapObjectReference::Weak(*code));
+      return;
+    }
+
+    // Find an empty entry.
+    DCHECK_LT(entry, 0);
+    int length = osr_cache->length();
+    for (int i = 0; i < length; i += kEntryLength) {
+      if (!osr_cache->Get(i + kSharedOffset)->IsCleared()) {
+        entry = i;
+        break;
+      }
+    }
+
+    // No free space available, replace the first entry.
+    // TODO(mythria): We could try other strategies like picking a random entry,
+    // using an LRU policy or simply growing the OSR cache table and shrinking
+    // it when evicting the optimized code.
+    if (entry < 0) {
+      entry = 0;
+    }
+  }
+  osr_cache->Set(entry + OSRCodeCacheConstants::kSharedOffset,
+                 HeapObjectReference::Weak(*shared));
+  osr_cache->Set(entry + OSRCodeCacheConstants::kCachedCodeOffset,
+                 HeapObjectReference::Weak(*code));
+  osr_cache->Set(entry + OSRCodeCacheConstants::kOsrIdOffset,
+                 MaybeObject::FromSmi(Smi::FromInt(osr_offset.ToInt())));
+}
+
+void NativeContext::EvictFromOSROptimizedCodeCache(Code optimized_code,
+                                                   const char* reason) {
+  if (OSROptimizedCodeCacheIsCleared()) return;
+
+  Handle<WeakFixedArray> osr_cache(osr_code_table(), GetIsolate());
+  for (int index = 0; index < osr_cache->length(); index += kEntryLength) {
+    MaybeObject code_entry =
+        osr_cache->Get(index + OSRCodeCacheConstants::kCachedCodeOffset);
+    HeapObject heap_object;
+    if (code_entry->GetHeapObject(&heap_object) &&
+        heap_object == optimized_code) {
+      Smi osr_offset_entry;
+      osr_cache->Get(index + kOsrIdOffset)->ToSmi(&osr_offset_entry);
+      BailoutId osr(osr_offset_entry.value());
+      if (FLAG_trace_opt) {
+        PrintF("[evicting entry from osr code cache (%s) for ", reason);
+        ShortPrint();
+        DCHECK(!osr.IsNone());
+        PrintF(" (osr ast id %d)]\n", osr.ToInt());
+      }
+      // Clear the entry
+      osr_cache->Set(index + OSRCodeCacheConstants::kSharedOffset,
+                     HeapObjectReference::ClearedValue(GetIsolate()));
+      osr_cache->Set(index + OSRCodeCacheConstants::kCachedCodeOffset,
+                     osr_cache->Get(index + kCachedCodeOffset));
+    }
+  }
+}
+
+void NativeContext::EvictMarkedCodeFromOSROptimizedCodeCache() {
+  DisallowHeapAllocation no_gc;
+  if (OSROptimizedCodeCacheIsCleared()) return;
+  WeakFixedArray osr_cache = osr_code_table();
+  for (int index = 0; index < osr_cache.length(); index += kEntryLength) {
+    MaybeObject code_entry = osr_cache.Get(index + kCachedCodeOffset);
+    HeapObject heap_object;
+    if (!code_entry->GetHeapObject(&heap_object)) continue;
+    DCHECK(heap_object.IsCode());
+    DCHECK(Code::cast(heap_object).is_optimized_code());
+    if (!Code::cast(heap_object).marked_for_deoptimization()) continue;
+
+    // Clear the entry marked for deoptimization.
+    Smi osr_offset_entry;
+    osr_cache.Get(index + kOsrIdOffset)->ToSmi(&osr_offset_entry);
+    BailoutId osr(osr_offset_entry.value());
+    if (FLAG_trace_opt) {
+      PrintF(
+          "[evicting entry from osr code cache (marked for deoptimization) "
+          "for ");
+      ShortPrint();
+      DCHECK(!osr.IsNone());
+      PrintF(" (osr ast id %d)]\n", osr.ToInt());
+    }
+    // Clear the entry
+    osr_cache.Set(index + kSharedOffset,
+                  HeapObjectReference::ClearedValue(GetIsolate()));
+    osr_cache.Set(index + kCachedCodeOffset,
+                  HeapObjectReference::ClearedValue(GetIsolate()));
+  }
+}
+
+void NativeContext::ClearOSROptimizedCodeCache() {
+  DCHECK(IsNativeContext());
+  set_osr_code_table(*GetIsolate()->factory()->empty_weak_fixed_array());
+}
+
 void NativeContext::SetOptimizedCodeListHead(Object head) {
   set(OPTIMIZED_CODE_LIST, head, UPDATE_WEAK_WRITE_BARRIER);
 }
