@@ -34,6 +34,24 @@
       "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2239ce_8020eadb",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-12T12:21:09Z",
+      "side": 1,
+      "message": "Couldn\u0027t it be evaluating though? We currently CHECK_NE that it is not evaluating, it probably cannot happen in the synchronous case though, so maybe it is fine?",
+      "parentUuid": "ab6e7cf7_9a13dfdc",
+      "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

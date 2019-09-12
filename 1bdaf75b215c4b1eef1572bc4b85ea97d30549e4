@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "75821c85_836c7d38",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-12T12:21:09Z",
+      "side": 1,
+      "message": "Err, what I meant is that the top level Module::Evaluate already does this check and returns the exception. Only dependent \u0027required\u0027 modules were incorrectly returning the exception. However, with the CHECK_NE(errored) in place, we need the fix in both places.",
+      "parentUuid": "9e784f13_9f20090d",
+      "revId": "1bdaf75b215c4b1eef1572bc4b85ea97d30549e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d720cfa_313628c2",
         "filename": "test/cctest/test-modules.cc",
         "patchSetId": 3
