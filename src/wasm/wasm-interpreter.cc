@@ -1127,14 +1127,36 @@ class ThreadImpl {
     Activation(uint32_t fp, sp_t sp) : fp(fp), sp(sp) {}
   };
 
+ private:
+  // The {ReferenceStackScope} sets up the reference stack in the interpreter.
+  // The handle to the reference stack has to be re-initialized everytime we
+  // call into the interpreter because there is no HandleScope that could
+  // contain that handle. A global handle is not an option because it can lead
+  // to a memory leak if a reference to the {WasmInstanceObject} is put onto the
+  // reference stack and thereby transitively keeps the interpreter alive.
+  class ReferenceStackScope {
+   public:
+    explicit ReferenceStackScope(ThreadImpl* impl)
+        : impl_(impl), scope_(impl_->isolate_) {
+      Handle<WasmDebugInfo> debug_info(impl_->instance_object_->debug_info(),
+                                       impl_->isolate_);
+      impl_->reference_stack_cell_ =
+          handle(debug_info->interpreter_reference_stack(), impl_->isolate_);
+    }
+
+    ~ReferenceStackScope() { impl_->reference_stack_cell_ = Handle<Cell>(); }
+
+   private:
+    ThreadImpl* impl_;
+    HandleScope scope_;
+  };
+
  public:
   ThreadImpl(Zone* zone, CodeMap* codemap,
-             Handle<WasmInstanceObject> instance_object,
-             Handle<Cell> reference_stack_cell)
+             Handle<WasmInstanceObject> instance_object)
       : codemap_(codemap),
         isolate_(instance_object->GetIsolate()),
         instance_object_(instance_object),
-        reference_stack_cell_(reference_stack_cell),
         frames_(zone),
         activations_(zone) {}
 
@@ -1148,8 +1170,11 @@ class ThreadImpl {
     DCHECK_EQ(current_activation().fp, frames_.size());
     InterpreterCode* code = codemap()->GetCode(function);
     size_t num_params = function->sig->parameter_count();
-    EnsureStackSpace(num_params);
-    Push(args, num_params);
+    {
+      ReferenceStackScope reference_stack_scope(this);
+      EnsureStackSpace(num_params);
+      Push(args, num_params);
+    }
     PushFrame(code);
   }
 
@@ -1165,7 +1190,10 @@ class ThreadImpl {
       TRACE("  => Run(%d)\n", num_steps);
     }
     state_ = WasmInterpreter::RUNNING;
-    Execute(frames_.back().code, frames_.back().pc, num_steps);
+    {
+      ReferenceStackScope reference_stack_scope(this);
+      Execute(frames_.back().code, frames_.back().pc, num_steps);
+    }
     // If state_ is STOPPED, the current activation must be fully unwound.
     DCHECK_IMPLIES(state_ == WasmInterpreter::STOPPED,
                    current_activation().fp == frames_.size());
@@ -1176,7 +1204,10 @@ class ThreadImpl {
 
   void Reset() {
     TRACE("----- RESET -----\n");
-    ResetStack(0);
+    {
+      ReferenceStackScope reference_stack_scope(this);
+      ResetStack(0);
+    }
     frames_.clear();
     state_ = WasmInterpreter::STOPPED;
     trap_reason_ = kTrapCount;
@@ -1394,6 +1425,7 @@ class ThreadImpl {
   };
 
   friend class InterpretedFrameImpl;
+  friend class ReferenceStackScope;
 
   CodeMap* codemap_;
   Isolate* isolate_;
@@ -4024,16 +4056,10 @@ class WasmInterpreterInternals : public ZoneObject {
       : module_bytes_(wire_bytes.start(), wire_bytes.end(), zone),
         codemap_(module, module_bytes_.data(), zone),
         threads_(zone) {
-    Isolate* isolate = instance_object->GetIsolate();
-    Handle<Cell> reference_stack = isolate->global_handles()->Create(
-        *isolate->factory()->NewCell(isolate->factory()->empty_fixed_array()));
-    threads_.emplace_back(zone, &codemap_, instance_object, reference_stack);
+    threads_.emplace_back(zone, &codemap_, instance_object);
   }
 
-  ~WasmInterpreterInternals() {
-    DCHECK_EQ(1, threads_.size());
-    GlobalHandles::Destroy(threads_[0].reference_stack_cell().location());
-  }
+  void Destroy() { DCHECK_EQ(1, threads_.size()); }
 };
 
 namespace {
@@ -4064,7 +4090,7 @@ WasmInterpreter::WasmInterpreter(Isolate* isolate, const WasmModule* module,
       internals_(new (&zone_) WasmInterpreterInternals(
           &zone_, module, wire_bytes, MakeWeak(isolate, instance_object))) {}
 
-WasmInterpreter::~WasmInterpreter() { internals_->~WasmInterpreterInternals(); }
+WasmInterpreter::~WasmInterpreter() { internals_->Destroy(); }
 
 void WasmInterpreter::Run() { internals_->threads_[0].Run(); }
 
