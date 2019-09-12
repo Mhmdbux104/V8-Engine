@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78363d3d_7625dcb2",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-09-12T16:26:32Z",
+      "side": 1,
+      "message": "remove line?",
+      "range": {
+        "startLine": 3317,
+        "startChar": 0,
+        "endLine": 3317,
+        "endChar": 60
+      },
+      "revId": "5224be627b700764ebbc55354455c3b617f74d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
