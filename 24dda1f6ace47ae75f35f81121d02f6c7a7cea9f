@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "d75be326_f28eb077",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T14:57:04Z",
+      "side": 1,
+      "message": "The 4-space (relative to the line before) in the line below can stay. That\u0027s after (.\n\n(I know it sucks when working with Java previously... There might be tools that could help us).",
+      "parentUuid": "fb4c48de_27b3e91b",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 4
+      },
+      "revId": "24dda1f6ace47ae75f35f81121d02f6c7a7cea9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00a7e536_ebbbb060",
         "filename": "PRESUBMIT.py",
         "patchSetId": 4
