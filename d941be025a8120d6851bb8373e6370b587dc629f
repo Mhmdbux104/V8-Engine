@@ -16,6 +16,24 @@
       "revId": "d941be025a8120d6851bb8373e6370b587dc629f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee94d70_a3ef4a99",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-12T08:53:51Z",
+      "side": 1,
+      "message": "I find \"Foo const\u0026\" more natural than \"const Foo\u0026\" because it\u0027s the reference that is const, not the underlying Foo object.",
+      "parentUuid": "8d78c470_e62ff882",
+      "revId": "d941be025a8120d6851bb8373e6370b587dc629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
