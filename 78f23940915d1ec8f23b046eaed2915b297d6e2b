@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "57081391_d3573e96",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-12T11:58:07Z",
+      "side": 1,
+      "message": "Indeed. I\u0027ve added a comment and I think it\u0027s enough to mention that all the containers are initialized from the single zone in the constructor, so we don\u0027t need to add dchecks. I also moved the definition out-of-line to conform with style for this class.",
+      "parentUuid": "9c3bd7ba_4e4ca416",
+      "range": {
+        "startLine": 271,
+        "startChar": 30,
+        "endLine": 271,
+        "endChar": 40
+      },
+      "revId": "78f23940915d1ec8f23b046eaed2915b297d6e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d558361_e092757c",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "78f23940915d1ec8f23b046eaed2915b297d6e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbecb2e3_9ce41b7e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-12T11:58:07Z",
+      "side": 1,
+      "message": "Yes, much better. LOL...\"carefully\".",
+      "parentUuid": "1d558361_e092757c",
+      "range": {
+        "startLine": 584,
+        "startChar": 15,
+        "endLine": 584,
+        "endChar": 33
+      },
+      "revId": "78f23940915d1ec8f23b046eaed2915b297d6e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
