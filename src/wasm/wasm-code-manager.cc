@@ -508,7 +508,6 @@ size_t OverheadPerCodeSpace(uint32_t num_declared_functions) {
   // Overhead for the far jump table.
   overhead +=
       RoundUp<kCodeAlignment>(JumpTableAssembler::SizeForNumberOfFarJumpSlots(
-          WasmCode::kRuntimeStubCount,
           NumWasmFunctionsInFarJumpTable(num_declared_functions)));
 
   return overhead;
@@ -1145,10 +1144,19 @@ void NativeModule::PatchJumpTablesLocked(uint32_t func_index, Address target) {
 
   uint32_t slot_index = func_index - module_->num_imported_functions;
   for (auto& code_space_data : code_space_data_) {
+    DCHECK_IMPLIES(code_space_data.jump_table, code_space_data.far_jump_table);
     if (!code_space_data.jump_table) continue;
-    Address jump_table_base = code_space_data.jump_table->instruction_start();
-    JumpTableAssembler::PatchJumpTableSlot(jump_table_base, slot_index, target,
-                                           WasmCode::kFlushICache);
+    Address jump_table_start = code_space_data.jump_table->instruction_start();
+    // Only pass the far jump table start if the far jump table actually has a
+    // slot for this function index (i.e. does not only contains runtime stubs).
+    Address far_jump_table_start =
+        code_space_data.far_jump_table->instructions().size() >=
+                JumpTableAssembler::SizeForNumberOfFarJumpSlots(func_index + 1)
+            ? code_space_data.far_jump_table->instruction_start()
+            : kNullAddress;
+    JumpTableAssembler::PatchJumpTableSlot(jump_table_start,
+                                           far_jump_table_start, slot_index,
+                                           target, WasmCode::kFlushICache);
   }
 }
 
@@ -1211,8 +1219,7 @@ void NativeModule::AddCodeSpace(base::AddressRegion region) {
   if (needs_far_jump_table) {
     int num_function_slots = NumWasmFunctionsInFarJumpTable(num_wasm_functions);
     far_jump_table = CreateEmptyJumpTableInRegion(
-        JumpTableAssembler::SizeForNumberOfFarJumpSlots(
-            WasmCode::kRuntimeStubCount, num_function_slots),
+        JumpTableAssembler::SizeForNumberOfFarJumpSlots(num_function_slots),
         region);
     CHECK(region.contains(far_jump_table->instruction_start()));
     EmbeddedData embedded_data = EmbeddedData::FromBlob();
@@ -1230,7 +1237,7 @@ void NativeModule::AddCodeSpace(base::AddressRegion region) {
     }
     JumpTableAssembler::GenerateFarJumpTable(
         far_jump_table->instruction_start(), builtin_addresses,
-        WasmCode::kRuntimeStubCount, num_function_slots);
+        num_function_slots);
   }
 
   if (is_first_code_space) main_jump_table_ = jump_table;
