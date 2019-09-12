@@ -52,6 +52,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa185ed7_c08e6b1f",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T09:53:58Z",
+      "side": 0,
+      "message": "\u003e Cool. Until that\u0027s done, this change will break cross builds, correct? If so, this should wait for that to be done.\n\nWe met up with hwennborg@ recently and agreed not to block nosnap-build removal on X-\u003ewin cross builds. A few observations:\n\n- X-\u003ewin cross builds were, afaik, never officially supported.\n- We announced nosnap deprecation and removal back in February (https://groups.google.com/forum/#!msg/v8-users/9F53xqBjpkI/9WmKSbcWBAAJ)\n- V8 already started removing workarounds required to support nosnap builds (e.g. Wasm now requires snapshots and embedded builtins).\n- The win_cross bot has been broken for at least a month and nobody seems to have noticed (https://ci.chromium.org/p/chromium/builders/ci/linux-win_cross-rel?limit\u003d200).\n\nSo in a nutshell, we don\u0027t want to block progress on this, *but* I do have this on my plate to make Linux-\u003eWindows possible again.\n\n\u003e The mac-\u003ewin cross build also has users; as does the 32-bit (linux only, not mac) cross build.\n\nIs that x64 macOS -\u003e x64 Windows? And ia32 Linux -\u003e ia32 Windows? Could you point me to the relevant bots?",
+      "parentUuid": "4266e29b_93de998a",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
