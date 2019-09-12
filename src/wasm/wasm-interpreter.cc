@@ -4030,7 +4030,7 @@ class WasmInterpreterInternals : public ZoneObject {
     threads_.emplace_back(zone, &codemap_, instance_object, reference_stack);
   }
 
-  ~WasmInterpreterInternals() {
+  void Destroy() {
     DCHECK_EQ(1, threads_.size());
     GlobalHandles::Destroy(threads_[0].reference_stack_cell().location());
   }
@@ -4064,7 +4064,7 @@ WasmInterpreter::WasmInterpreter(Isolate* isolate, const WasmModule* module,
       internals_(new (&zone_) WasmInterpreterInternals(
           &zone_, module, wire_bytes, MakeWeak(isolate, instance_object))) {}
 
-WasmInterpreter::~WasmInterpreter() { internals_->~WasmInterpreterInternals(); }
+WasmInterpreter::~WasmInterpreter() { internals_->Destroy(); }
 
 void WasmInterpreter::Run() { internals_->threads_[0].Run(); }
 
