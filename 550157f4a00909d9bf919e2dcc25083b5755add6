@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d519217b_7dd1d80c",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a743c059_a16e9b17",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "410637df_4553bdfc",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "158ec57a_3ecf3ac3",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "410637df_4553bdfc",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb955622_d346a7d1",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565081a3_8ff16151",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb955622_d346a7d1",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +139,24 @@
       "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b1675f_325df7a4",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b144fd_278e3fac",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -152,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "d1178ca7_06a81bdf",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d4fd7a3_b83e6b8b",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e3ad7e8_e2b8d3dd",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 5
@@ -166,6 +256,24 @@
       "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b54d83_174f3334",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3ad7e8_e2b8d3dd",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "470756a5_6b638fb4",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2701,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d458a8b5_19dc559f",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8afa9430_cae7683d",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 5
@@ -200,6 +326,24 @@
       "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e93166_30fc9184",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-12T13:17:46Z",
+      "side": 1,
+      "message": "I got rid of this special case now. It was because Number and Numeric are typedefs, so they couldn\u0027t be forward declared.",
+      "parentUuid": "8afa9430_cae7683d",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
