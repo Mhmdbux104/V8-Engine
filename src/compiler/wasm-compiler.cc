@@ -61,6 +61,12 @@ namespace compiler {
 
 namespace {
 
+void foo(Address isolate_root, void* xxx) {
+  // TODO code gen for this store
+  Isolate* isolate = Isolate::FromRoot(isolate_root);
+  isolate->set_context(Context());
+}
+
 // TODO(titzer): pull WASM_64 up to a common header.
 #if !V8_TARGET_ARCH_32_BIT || V8_TARGET_ARCH_X64
 #define WASM_64 1
@@ -6022,6 +6028,104 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     if (ContainsInt64(sig_)) LowerInt64(kCalledFromWasm);
   }
 
+  void BuildHostCallWrapper(Address address) {
+    // Store arguments on our stack, then align the stack for calling to C.
+    int param_bytes = 0;
+    for (wasm::ValueType type : sig_->parameters()) {
+      param_bytes += wasm::ValueTypes::MemSize(type);
+    }
+    int return_bytes = 0;
+    for (wasm::ValueType type : sig_->returns()) {
+      return_bytes += wasm::ValueTypes::MemSize(type);
+    }
+
+    int stack_slot_bytes = std::max(param_bytes + kSystemPointerSize,
+                                    return_bytes);  // Native context is extra
+    Node* stack_slot = stack_slot_bytes == 0
+                           ? mcgraph()->IntPtrConstant(0)
+                           : graph()->NewNode(mcgraph()->machine()->StackSlot(
+                                 stack_slot_bytes, kDoubleAlignment));
+
+    int offset = 0;
+    int param_count = static_cast<int>(sig_->parameter_count());
+    for (int i = 0; i < param_count; ++i) {
+      wasm::ValueType type = sig_->GetParam(i);
+      size_t param_size = wasm::ValueTypes::ElementSizeInBytes(type);
+      // Start from the parameter with index 1 to drop the instance_node.
+      SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), stack_slot,
+                                 Int32Constant(offset), Param(i + 1), Effect(),
+                                 Control()));
+      offset += param_size;
+    }
+
+    Node* native_context = SetEffect(graph()->NewNode(
+        mcgraph()->machine()->Load(MachineType::AnyTagged()),
+        instance_node_.get(),
+        mcgraph()->Int32Constant(WASM_INSTANCE_OBJECT_OFFSET(NativeContext)),
+        Effect(), Control()));
+
+    SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, wasm::kWasmAnyRef),
+                               stack_slot, Int32Constant(offset),
+                               native_context, Effect(), Control()));
+
+    Node* isolate_root = BuildLoadIsolateRoot();
+    Node* fp_value = graph()->NewNode(mcgraph()->machine()->LoadFramePointer());
+    STORE_RAW(isolate_root, Isolate::c_entry_fp_offset(), fp_value,
+              MachineType::PointerRepresentation(), kNoWriteBarrier);
+
+    BuildModifyThreadInWasmFlag(false);
+
+    const ExternalReference ref = ExternalReference::Create(address);
+    Node* function =
+        graph()->NewNode(mcgraph()->common()->ExternalConstant(ref));
+
+    MachineType host_sig_types[] = {MachineType::Pointer(),
+                                    MachineType::Pointer()};
+    MachineSignature host_sig(0, 2, host_sig_types);
+    WasmInstanceCacheNodes instance_cache;
+    InitInstanceCache(&instance_cache);
+
+    // SetEffect(BuildCallToRuntimeWithContext(Runtime::kDebugPrint,
+    //                                         native_context, &stack_slot, 1,
+    //                                         effect_, Control()));
+
+    const ExternalReference foo_ref = ExternalReference::Create((Address)&foo);
+    Node* foo_function =
+        graph()->NewNode(mcgraph()->common()->ExternalConstant(foo_ref));
+    BuildCCall(&host_sig, foo_function,
+               LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer()),
+               instance_cache.mem_start);
+    BuildCCall(&host_sig, function, stack_slot, instance_cache.mem_start);
+
+    BuildModifyThreadInWasmFlag(true);
+
+    DCHECK_LT(sig_->return_count(), wasm::kV8MaxWasmFunctionMultiReturns);
+    size_t return_count = sig_->return_count();
+    if (return_count == 0) {
+      Return(Int32Constant(0));
+    } else {
+      Vector<Node*> returns = Buffer(return_count);
+      offset = 0;
+      for (size_t i = 0; i < return_count; ++i) {
+        wasm::ValueType type = sig_->GetReturn(i);
+        size_t param_size = wasm::ValueTypes::ElementSizeInBytes(type);
+        Node* val = SetEffect(
+            graph()->NewNode(GetSafeLoadOperator(offset, type), stack_slot,
+                             Int32Constant(0), Effect(), Control()));
+
+        // SetEffect(BuildCallToRuntimeWithContext(Runtime::kDebugPrint,
+        //                                         native_context, &val, 1,
+        //                                         effect_, Control()));
+
+        returns[i] = val;
+        offset += param_size;
+      }
+      Return(returns);
+    }
+
+    if (ContainsInt64(sig_)) LowerInt64(kCalledFromWasm);
+  }
+
   void BuildWasmInterpreterEntry(int func_index) {
     int param_count = static_cast<int>(sig_->parameter_count());
 
@@ -6651,6 +6755,60 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine* wasm_engine,
       result.tagged_parameter_slots, std::move(result.protected_instructions),
       std::move(result.source_positions), wasm::WasmCode::kWasmToCapiWrapper,
       wasm::ExecutionTier::kNone);
+  return native_module->PublishCode(std::move(wasm_code));
+}
+
+wasm::WasmCode* CompileWasmHostCallWrapper(wasm::WasmEngine* wasm_engine,
+                                           wasm::NativeModule* native_module,
+                                           wasm::FunctionSig* sig,
+                                           Address address) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"), "CompileWasmHostFunction");
+
+  Zone zone(wasm_engine->allocator(), ZONE_NAME);
+
+  // TODO(jkummerow): Extract common code into helper method.
+  SourcePositionTable* source_positions = nullptr;
+  MachineGraph* mcgraph = new (&zone) MachineGraph(
+      new (&zone) Graph(&zone), new (&zone) CommonOperatorBuilder(&zone),
+      new (&zone) MachineOperatorBuilder(
+          &zone, MachineType::PointerRepresentation(),
+          InstructionSelector::SupportedMachineOperatorFlags(),
+          InstructionSelector::AlignmentRequirements()));
+
+  WasmWrapperGraphBuilder builder(&zone, mcgraph, sig, source_positions,
+                                  StubCallMode::kCallWasmRuntimeStub,
+                                  native_module->enabled_features());
+
+  // Set up the graph start.
+  Node* start = builder.Start(static_cast<int>(sig->parameter_count() + 1 + 1));
+  Node* effect = start;
+  Node* control = start;
+  builder.set_effect_ptr(&effect);
+  builder.set_control_ptr(&control);
+  builder.set_instance_node(builder.Param(wasm::kWasmInstanceParameterIndex));
+
+  builder.BuildHostCallWrapper(address);
+
+  // Run the compiler pipeline to generate machine code.
+  CallDescriptor* call_descriptor =
+      GetWasmCallDescriptor(&zone, sig, WasmGraphBuilder::kNoRetpoline,
+                            WasmCallKind::kWasmCapiFunction);
+
+  if (mcgraph->machine()->Is32()) {
+    call_descriptor = GetI32WasmCallDescriptor(&zone, call_descriptor);
+  }
+
+  const char* debug_name = "WasmHostCall";
+  wasm::WasmCompilationResult result = Pipeline::GenerateCodeForWasmNativeStub(
+      wasm_engine, call_descriptor, mcgraph, Code::WASM_TO_CAPI_FUNCTION,
+      wasm::WasmCode::kWasmToCapiWrapper, debug_name,
+      WasmStubAssemblerOptions(), source_positions);
+  std::unique_ptr<wasm::WasmCode> wasm_code = native_module->AddCode(
+      wasm::kAnonymousFuncIndex, result.code_desc, result.frame_slot_count,
+      result.tagged_parameter_slots, std::move(result.protected_instructions),
+      std::move(result.source_positions), wasm::WasmCode::kWasmToCapiWrapper,
+      wasm::ExecutionTier::kNone);
+  // TODO(titzer): add counters for math intrinsic code size / allocation
   return native_module->PublishCode(std::move(wasm_code));
 }
 
