@@ -22,6 +22,30 @@
       "revId": "4c6f2e96f14549e64c3b22ae041b1e5c589a1e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b750fce7_1e8979c1",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-12T14:11:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4aa3f726_16c20875",
+      "range": {
+        "startLine": 696,
+        "startChar": 24,
+        "endLine": 696,
+        "endChar": 38
+      },
+      "revId": "4c6f2e96f14549e64c3b22ae041b1e5c589a1e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
