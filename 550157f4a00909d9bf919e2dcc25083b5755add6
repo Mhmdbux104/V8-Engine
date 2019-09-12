@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "a743c059_a16e9b17",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "Would it simplify things to pass machine types instead of V8 types as template parameters? We wouldn\u0027t need the objects-inl.h include, and the # of generated template specializations would also be reduces, likely drastically.",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410637df_4553bdfc",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "Please comment what types these template parameters contain, and a sentence on how the class is used.",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb955622_d346a7d1",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "fyi STATIC_ASSERT auto-gens the failure message.",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "510f06d0_30e7a1ea",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 5
@@ -13,6 +64,24 @@
       "writtenOn": "2019-09-11T14:10:43Z",
       "side": 1,
       "message": "Including the generated code here simplifies things a lot:\n- CallDescriptors::Key name##Descriptor::key() at the end of the header needs all interface descriptors being defined already.\n- The generated code uses DECLARE_DESCRIPTOR_WITH_BASE, which is only available inside of this header.\n- It kind of maintains that all interface descriptors are in this single header.\n\nIn general, I think including Torque-generated code like this is preferable to making the header structure much more complicated just to accommodate Torque-generated code.",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b144fd_278e3fac",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "Ack. Please add a short comment on what the .inc file contains and why it needs to be included at exactly this spot.",
+      "parentUuid": "510f06d0_30e7a1ea",
       "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +105,98 @@
         "endLine": 23,
         "endChar": 5
       },
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9037ac_641ec8ee",
+        "filename": "src/codegen/tnode.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8912544d_f5a1fe8e",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d4fd7a3_b83e6b8b",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "nit: AndInterfaceDescriptors?",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3ad7e8_e2b8d3dd",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "So the reasoning behind the .inc suffix and no include-guard is that this file must be included at a specific spot in interface-descriptors.h and is thus not considered a normal header file? If so that might be worth mentioning here.",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d458a8b5_19dc559f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2701,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "nit: prefer constants as static constexpr kCamelCase",
+      "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afa9430_cae7683d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T07:06:37Z",
+      "side": 1,
+      "message": "From a readability perspective I think this should be split up; first to distinguish conditions from actions, second to clarify what .second means. (If C++ \u003c C++20 had a decent API for this I\u0027d suggest using contains+insert.)\n\nBy the way, why the exceptions for Number/Numeric?",
       "revId": "550157f4a00909d9bf919e2dcc25083b5755add6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
