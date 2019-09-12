@@ -133,7 +133,9 @@ enum class SpaceAccountingMode { kSpaceAccounted, kSpaceUnaccounted };
 enum RememberedSetType {
   OLD_TO_NEW,
   OLD_TO_OLD,
-  NUMBER_OF_REMEMBERED_SET_TYPES = OLD_TO_OLD + 1
+  OLD_TO_NEW_SWEEPING,
+  NUMBER_OF_INVALIDATED_SLOTS_TYPES = OLD_TO_NEW_SWEEPING,
+  NUMBER_OF_REMEMBERED_SET_TYPES = OLD_TO_NEW_SWEEPING + 1
 };
 
 // A free list category maintains a linked list of free memory blocks.
@@ -607,10 +609,11 @@ class MemoryChunk : public BasicMemoryChunk {
       + kSizetSize                   // size_t progress_bar_
       + kIntptrSize                  // intptr_t live_byte_count_
       + kSystemPointerSize * NUMBER_OF_REMEMBERED_SET_TYPES  // SlotSet* array
+      + kSystemPointerSize  // SlotSet* sweeping_slot_set_
       + kSystemPointerSize *
-            NUMBER_OF_REMEMBERED_SET_TYPES  // TypedSlotSet* array
+            NUMBER_OF_INVALIDATED_SLOTS_TYPES  // TypedSlotSet* array
       + kSystemPointerSize *
-            NUMBER_OF_REMEMBERED_SET_TYPES  // InvalidatedSlots* array
+            NUMBER_OF_INVALIDATED_SLOTS_TYPES  // InvalidatedSlots* array
       + kSystemPointerSize  // std::atomic<intptr_t> high_water_mark_
       + kSystemPointerSize  // base::Mutex* mutex_
       + kSystemPointerSize  // std::atomic<ConcurrentSweepingState>
@@ -706,6 +709,13 @@ class MemoryChunk : public BasicMemoryChunk {
     return slot_set_[type];
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
+  SlotSet* sweeping_slot_set() {
+    if (access_mode == AccessMode::ATOMIC)
+      return base::AsAtomicPointer::Acquire_Load(&sweeping_slot_set_);
+    return sweeping_slot_set_;
+  }
+
   template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
   TypedSlotSet* typed_slot_set() {
     if (access_mode == AccessMode::ATOMIC)
@@ -715,9 +725,13 @@ class MemoryChunk : public BasicMemoryChunk {
 
   template <RememberedSetType type>
   V8_EXPORT_PRIVATE SlotSet* AllocateSlotSet();
+  SlotSet* AllocateSweepingSlotSet();
+  SlotSet* AllocateSlotSet(SlotSet** slot_set);
+
   // Not safe to be called concurrently.
   template <RememberedSetType type>
   void ReleaseSlotSet();
+  void ReleaseSlotSet(SlotSet** slot_set);
   template <RememberedSetType type>
   TypedSlotSet* AllocateTypedSlotSet();
   // Not safe to be called concurrently.
@@ -911,8 +925,9 @@ class MemoryChunk : public BasicMemoryChunk {
   // set for large pages. In the latter case the number of entries in the array
   // is ceil(size() / kPageSize).
   SlotSet* slot_set_[NUMBER_OF_REMEMBERED_SET_TYPES];
-  TypedSlotSet* typed_slot_set_[NUMBER_OF_REMEMBERED_SET_TYPES];
-  InvalidatedSlots* invalidated_slots_[NUMBER_OF_REMEMBERED_SET_TYPES];
+  SlotSet* sweeping_slot_set_;
+  TypedSlotSet* typed_slot_set_[NUMBER_OF_INVALIDATED_SLOTS_TYPES];
+  InvalidatedSlots* invalidated_slots_[NUMBER_OF_INVALIDATED_SLOTS_TYPES];
 
   // Assuming the initial allocation on a page is sequential,
   // count highest number of bytes ever allocated on the page.
@@ -1092,6 +1107,9 @@ class Page : public MemoryChunk {
   void InitializeFreeListCategories();
   void AllocateFreeListCategories();
   void ReleaseFreeListCategories();
+
+  void MoveOldToNewRememberedSetForSweeping();
+  void MergeOldToNewRememberedSets();
 
 #ifdef DEBUG
   void Print();
