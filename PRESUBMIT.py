@@ -404,13 +404,15 @@ def _CheckMacroUndefs(input_api, output_api):
     white_list = (r'.+\.cc',r'.+\.cpp',r'.+\.c')
     return input_api.FilterSourceFile(affected_file, white_list=white_list)
 
+  def Touches(line):
+    return line.startswith('+') or line.startswith('-')
+
+  def InvolvesMacros(line_fragment):
+    return define_pattern.match(line_fragment) or undef_pattern.match(line_fragment)
+
   def TouchesMacros(f):
-    for line in f.GenerateScmDiff().splitlines():
-      if not line.startswith('+') and not line.startswith('-'):
-        continue
-      if define_pattern.match(line[1:]) or undef_pattern.match(line[1:]):
-        return True
-    return False
+    return any(Touches(line) and InvolvesMacros(line[1:])
+               for line in f.GenerateScmDiff().splitlines())
 
   define_pattern = input_api.re.compile(r'#define (\w+)')
   undef_pattern = input_api.re.compile(r'#undef (\w+)')
