@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "445c2e95_57aeaec7",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-12T14:20:49Z",
+      "side": 1,
+      "message": "Let\u0027s go with is_null() since this is more of a simple accessor style function",
+      "range": {
+        "startLine": 513,
+        "startChar": 7,
+        "endLine": 513,
+        "endChar": 13
+      },
+      "revId": "0069bd92005f30332897915435c968227aeee5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
