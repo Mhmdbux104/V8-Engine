@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7feff24f_c5ed42ab",
+        "filename": "test/cctest/heap/test-invalidated-slots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-09-12T13:48:35Z",
+      "side": 1,
+      "message": "nit: Full sentence please.",
+      "range": {
+        "startLine": 98,
+        "startChar": 44,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "9eff80a2bc449e0d0fc42022e2c9e02a390d82f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
