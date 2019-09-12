@@ -10,6 +10,7 @@
 #include "src/compiler/access-info.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/compilation-dependencies.h"
+#include "src/compiler/functional-list.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/handles/handles-inl.h"
 #include "src/ic/call-optimization.h"
@@ -230,10 +231,56 @@ namespace compiler {
   UNCONDITIONAL_JUMPS_LIST(V)         \
   UNREACHABLE_BYTECODE_LIST(V)
 
+template <typename T, typename EqualTo = std::equal_to<T>>
+class UniqueList : public FunctionalList<T> {
+ public:
+  explicit UniqueList(Zone* zone) : zone_(zone) {}
+
+  void AddUnique(T const& elem) {
+    for (auto l : *this) {
+      if (equal_to(l, elem)) return;
+    }
+    this->PushFront(elem, zone_);
+  }
+
+  bool Includes(UniqueList<T, EqualTo> const& other) const {
+    for (auto l : other) {
+      bool found = false;
+      for (auto r : *this) {
+        if (equal_to(l, r)) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) return false;
+    }
+    return true;
+  }
+
+  bool empty() const { return this->begin() == this->end(); }
+
+  void clear() {
+    while (!empty()) {
+      this->DropFront();
+    }
+  }
+
+ private:
+  Zone* zone_;
+  EqualTo equal_to;
+};
+
 template <typename T>
 struct HandleComparator {
   bool operator()(const Handle<T>& lhs, const Handle<T>& rhs) const {
     return lhs.address() < rhs.address();
+  }
+};
+
+template <typename T>
+struct HandleEqualTo {
+  bool operator()(const Handle<T>& lhs, const Handle<T>& rhs) const {
+    return lhs.address() == rhs.address();
   }
 };
 
@@ -249,13 +296,17 @@ struct VirtualContext {
     return HandleComparator<Context>()(context, other.context) &&
            distance < other.distance;
   }
+  bool operator==(const VirtualContext& other) const {
+    return HandleEqualTo<Context>()(context, other.context) &&
+           distance == other.distance;
+  }
 };
 
 class FunctionBlueprint;
-using ConstantsSet = ZoneSet<Handle<Object>, HandleComparator<Object>>;
-using VirtualContextsSet = ZoneSet<VirtualContext>;
-using MapsSet = ZoneSet<Handle<Map>, HandleComparator<Map>>;
-using BlueprintsSet = ZoneSet<FunctionBlueprint>;
+using ConstantsSet = UniqueList<Handle<Object>, HandleEqualTo<Object>>;
+using VirtualContextsSet = UniqueList<VirtualContext>;
+using MapsSet = UniqueList<Handle<Map>, HandleEqualTo<Map>>;
+using BlueprintsSet = UniqueList<FunctionBlueprint>;
 
 class Hints {
  public:
@@ -311,6 +362,14 @@ class FunctionBlueprint {
                    shared_.equals(other.shared_));
     return HandleComparator<FeedbackVector>()(feedback_vector_,
                                               other.feedback_vector_);
+  }
+  bool operator==(const FunctionBlueprint& other) const {
+    // A feedback vector is never used for more than one SFI, so it can
+    // be used for equality of blueprints.
+    DCHECK_IMPLIES(feedback_vector_.equals(other.feedback_vector_),
+                   shared_.equals(other.shared_));
+    return HandleEqualTo<FeedbackVector>()(feedback_vector_,
+                                           other.feedback_vector_);
   }
 
  private:
@@ -537,9 +596,9 @@ bool SetIncludes(ZoneSet<K, Compare> const& lhs,
 }
 }  // namespace
 bool Hints::Includes(Hints const& other) const {
-  return SetIncludes(constants(), other.constants()) &&
-         SetIncludes(function_blueprints(), other.function_blueprints()) &&
-         SetIncludes(maps(), other.maps());
+  return constants().Includes(other.constants()) &&
+         function_blueprints().Includes(other.function_blueprints()) &&
+         maps().Includes(other.maps());
 }
 bool Hints::Equals(Hints const& other) const {
   return this->Includes(other) && other.Includes(*this);
@@ -565,17 +624,17 @@ const VirtualContextsSet& Hints::virtual_contexts() const {
 }
 
 void Hints::AddVirtualContext(VirtualContext virtual_context) {
-  virtual_contexts_.insert(virtual_context);
+  virtual_contexts_.AddUnique(virtual_context);
 }
 
 void Hints::AddConstant(Handle<Object> constant) {
-  constants_.insert(constant);
+  constants_.AddUnique(constant);
 }
 
-void Hints::AddMap(Handle<Map> map) { maps_.insert(map); }
+void Hints::AddMap(Handle<Map> map) { maps_.AddUnique(map); }
 
 void Hints::AddFunctionBlueprint(FunctionBlueprint function_blueprint) {
-  function_blueprints_.insert(function_blueprint);
+  function_blueprints_.AddUnique(function_blueprint);
 }
 
 void Hints::Add(const Hints& other) {
