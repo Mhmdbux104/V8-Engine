@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3eeb88e_32fe1c0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:13:03Z",
+      "side": 1,
+      "message": "nit: I\u0027d differentiate between the port and the builders. The port has C++ code living in V8. Also the branch 7.5 has passed. How about:\n\nRemove MIPS(64) builders from V8 infra",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "4d0937c4d9c70db2e690a402e2883cf98c912df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
