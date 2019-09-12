@@ -6104,7 +6104,7 @@ Object JSRegExp::Code(bool is_latin1) const {
 }
 
 Object JSRegExp::Bytecode(bool is_latin1) const {
-  return DataAt(bytecode_index(is_latin1));
+  return DataAt(code_index(is_latin1));
 }
 
 bool JSRegExp::ShouldProduceBytecode() {

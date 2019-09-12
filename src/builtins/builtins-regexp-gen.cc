@@ -513,9 +513,9 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
 #ifdef DEBUG
   {
     Label next(this);
-    GotoIfNot(TaggedIsSmi(var_code.value()), &next);
-    CSA_ASSERT(this, SmiEqual(CAST(var_code.value()),
-                              SmiConstant(JSRegExp::kUninitializedValue)));
+    // GotoIfNot(TaggedIsSmi(var_code.value()), &next);
+    // CSA_ASSERT(this, SmiEqual(CAST(var_code.value()),
+    //                           SmiConstant(JSRegExp::kUninitializedValue)));
     Goto(&next);
     BIND(&next);
   }
@@ -613,8 +613,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
     MachineType arg8_type = type_ptr;
     TNode<ExternalReference> arg8 = isolate_address;
 
-    // Argument 9: Regular expression object. This argument is ignored in native
-    // irregexp code.
+    // Argument 9: Regular expression object.
     MachineType arg9_type = type_tagged;
     TNode<JSRegExp> arg9 = regexp;
 

@@ -1433,13 +1433,13 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
             uc16_data.IsCode());
 
       Object one_byte_bytecode =
-          arr.get(JSRegExp::kIrregexpLatin1BytecodeIndex);
+          arr.get(JSRegExp::kIrregexpLatin1CodeIndex);
       // Smi : Not compiled yet (-1).
       // ByteArray: Bytecode to interpret regexp.
       CHECK((one_byte_bytecode.IsSmi() &&
              Smi::ToInt(one_byte_bytecode) == JSRegExp::kUninitializedValue) ||
             (can_be_interpreted && one_byte_bytecode.IsByteArray()));
-      Object uc16_bytecode = arr.get(JSRegExp::kIrregexpUC16BytecodeIndex);
+      Object uc16_bytecode = arr.get(JSRegExp::kIrregexpUC16CodeIndex);
       CHECK((uc16_bytecode.IsSmi() &&
              Smi::ToInt(uc16_bytecode) == JSRegExp::kUninitializedValue) ||
             (can_be_interpreted && uc16_bytecode.IsByteArray()));
