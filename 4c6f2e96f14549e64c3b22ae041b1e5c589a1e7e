@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aa3f726_16c20875",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:19:32Z",
+      "side": 0,
+      "message": "Everything related to this flag should go dead when these builders are removed:\nhttps://cs.chromium.org/chromium/src/v8/DEPS?q\u003dv8/DEPS\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d26\n\nPlease remove it from the DEPS file as well. And here: https://cs.chromium.org/chromium/src/v8/.gitignore?l\u003d76 And I guess: https://cs.chromium.org/chromium/src/v8/tools/mips_toolchain.tar.gz.sha1\n\nI am not so sure about https://cs.chromium.org/chromium/src/v8/DEPS?l\u003d395 - maybe you can trace down where it came from?",
+      "range": {
+        "startLine": 696,
+        "startChar": 24,
+        "endLine": 696,
+        "endChar": 38
+      },
+      "revId": "4c6f2e96f14549e64c3b22ae041b1e5c589a1e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
