@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6e7537dd_e088b1c5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T12:31:11Z",
+      "side": 1,
+      "message": "Well it has the applications you\u0027re adding in this CL ;) I\u0027m only asking because IMO it\u0027s much nicer to read.\n\nRe formatting: yes I\u0027ve had this happen a few times too, I agree it should warn.",
+      "parentUuid": "7e131e48_393c99d3",
+      "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84dd4358_852644aa",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "It works, except for the \"allocation_site !\u003d {}\" with error \"initializer list cannot be used on the right hand side of operator \u0027!\u003d\u0027\"",
       "parentUuid": "84dd4358_852644aa",
+      "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4329ab8c_50217fce",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T12:31:11Z",
+      "side": 1,
+      "message": "Okay, wouldn\u0027t that be slightly nicer than `\u003d TNode\u003cAllocationSite\u003e()`?",
+      "parentUuid": "47f564ab_53c80f5a",
       "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
