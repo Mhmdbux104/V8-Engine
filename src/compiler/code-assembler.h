@@ -510,6 +510,8 @@ class TNode {
 
   operator compiler::Node*() const { return node_; }
 
+  bool is_null() { return node_ == nullptr; }
+
   static TNode UncheckedCast(compiler::Node* node) { return TNode(node); }
 
  protected:
