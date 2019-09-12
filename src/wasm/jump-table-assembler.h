@@ -94,8 +94,8 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   // Determine the size of a far jump table containing the given number of
   // slots.
   static constexpr uint32_t SizeForNumberOfFarJumpSlots(
-      int num_stubs, int num_function_slots) {
-    int num_entries = num_stubs + num_function_slots;
+      int num_function_slots) {
+    int num_entries = WasmCode::kRuntimeStubCount + num_function_slots;
     return num_entries * kFarJumpTableSlotSize;
   }
 
@@ -125,17 +125,18 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   }
 
   static void GenerateFarJumpTable(Address base, Address* stub_targets,
-                                   int num_stubs, int num_function_slots) {
-    uint32_t table_size =
-        SizeForNumberOfFarJumpSlots(num_stubs, num_function_slots);
+                                   int num_function_slots) {
+    uint32_t table_size = SizeForNumberOfFarJumpSlots(num_function_slots);
     // Assume enough space, so the Assembler does not try to grow the buffer.
     JumpTableAssembler jtasm(base, table_size + 256);
     int offset = 0;
-    for (int index = 0; index < num_stubs + num_function_slots; ++index) {
+    for (int index = 0;
+         index < WasmCode::kRuntimeStubCount + num_function_slots; ++index) {
       DCHECK_EQ(offset, FarJumpSlotIndexToOffset(index));
       // Functions slots initially jump to themselves. They are patched before
       // being used.
-      Address target = index < num_stubs ? stub_targets[index] : base + offset;
+      Address target = index < WasmCode::kRuntimeStubCount ? stub_targets[index]
+                                                           : base + offset;
       jtasm.EmitFarJumpSlot(target);
       offset += kFarJumpTableSlotSize;
       DCHECK_EQ(offset, jtasm.pc_offset());
@@ -143,15 +144,27 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
     FlushInstructionCache(base, table_size);
   }
 
-  static void PatchJumpTableSlot(Address base, uint32_t slot_index,
-                                 Address new_target,
+  static void PatchJumpTableSlot(Address jump_table_base,
+                                 Address far_jump_table_base,
+                                 uint32_t slot_index, Address new_target,
                                  WasmCode::FlushICache flush_i_cache) {
-    Address slot = base + JumpSlotIndexToOffset(slot_index);
-    JumpTableAssembler jtasm(slot);
-    jtasm.EmitJumpSlot(new_target);
+    Address jump_table_slot =
+        jump_table_base + JumpSlotIndexToOffset(slot_index);
+    // First, try to patch the jump table slot.
+    JumpTableAssembler jtasm(jump_table_slot);
+    if (!jtasm.EmitJumpSlot(new_target)) {
+      // If that fails, we need to patch the far jump table slot, and then
+      // update the jump table slot to jump to this far jump table slot.
+      DCHECK_NE(kNullAddress, far_jump_table_base);
+      uint32_t far_jump_table_index = WasmCode::kRuntimeStubCount + slot_index;
+      Address far_jump_table_slot =
+          far_jump_table_base + FarJumpSlotIndexToOffset(far_jump_table_index);
+      JumpTableAssembler::PatchFarJumpSlot(far_jump_table_slot, new_target);
+      CHECK(jtasm.EmitJumpSlot(far_jump_table_slot));
+    }
     jtasm.NopBytes(kJumpTableSlotSize - jtasm.pc_offset());
     if (flush_i_cache) {
-      FlushInstructionCache(slot, kJumpTableSlotSize);
+      FlushInstructionCache(jump_table_slot, kJumpTableSlotSize);
     }
   }
 
@@ -227,9 +240,13 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   void EmitLazyCompileJumpSlot(uint32_t func_index,
                                Address lazy_compile_target);
 
-  void EmitJumpSlot(Address target);
+  // Returns {true} if the jump fits in the jump table slot, {false} otherwise.
+  bool EmitJumpSlot(Address target);
 
+  // Initially emit a far jump slot.
   void EmitFarJumpSlot(Address target);
+  // Patch an existing far jump slot.
+  static void PatchFarJumpSlot(Address slot, Address target);
 
   void NopBytes(int bytes);
 };
