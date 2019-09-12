@@ -400,11 +400,11 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, Handle<JSRegExp> re,
   Handle<FixedArray> data =
       Handle<FixedArray>(FixedArray::cast(re->data()), isolate);
   if (compile_data.compilation_target == RegExpCompilationTarget::kNative) {
-    data->set(JSRegExp::code_index(is_one_byte), compile_data.code);
+    Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+    data->set(JSRegExp::code_index(is_one_byte), *trampoline);
     // Reset bytecode to uninitialized. In case we use tier-up we know that
     // tier-up has happened this way.
-    data->set(JSRegExp::bytecode_index(is_one_byte),
-              Smi::FromInt(JSRegExp::kUninitializedValue));
+    data->set(JSRegExp::bytecode_index(is_one_byte), compile_data.code);
   } else {
     DCHECK_EQ(compile_data.compilation_target,
               RegExpCompilationTarget::kBytecode);

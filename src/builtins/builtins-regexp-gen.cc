@@ -613,8 +613,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
     MachineType arg8_type = type_ptr;
     TNode<ExternalReference> arg8 = isolate_address;
 
-    // Argument 9: Regular expression object. This argument is ignored in native
-    // irregexp code.
+    // Argument 9: Regular expression object.
     MachineType arg9_type = type_tagged;
     TNode<JSRegExp> arg9 = regexp;
 
