@@ -1,0 +1,6 @@
+*%(basename)s:5: RangeError: Value mom out of range for String.prototype.localeCompare options property usage
+"abc".localeCompare('efg', 'en', { usage: 'mom'});
+      ^
+RangeError: Value mom out of range for String.prototype.localeCompare options property usage
+    at String.localeCompare (<anonymous>)
+    at *%(basename)s:5:7

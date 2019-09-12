@@ -1,0 +1,6 @@
+*%(basename)s:5: RangeError: Invalid unit argument for Intl.NumberFormat() 'son'
+new Intl.NumberFormat('en', { style: 'unit', unit: 'son'});
+^
+RangeError: Invalid unit argument for Intl.NumberFormat() 'son'
+    at new NumberFormat (<anonymous>)
+    at *%(basename)s:5:1

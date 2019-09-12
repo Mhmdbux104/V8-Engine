@@ -1,0 +1,6 @@
+*%(basename)s:5: RangeError: Invalid unit argument for BigInt.prototype.toLocaleString() 'son'
+123n.toLocaleString('en', { style: 'unit', unit: 'son'});
+     ^
+RangeError: Invalid unit argument for BigInt.prototype.toLocaleString() 'son'
+    at BigInt.toLocaleString (<anonymous>)
+    at *%(basename)s:5:6

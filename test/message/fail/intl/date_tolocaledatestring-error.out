@@ -1,0 +1,6 @@
+*%(basename)s:5: RangeError: Value dad out of range for Date.prototype.toLocaleDateString options property hour
+(new Date).toLocaleDateString('en', { hour: 'dad'});
+           ^
+RangeError: Value dad out of range for Date.prototype.toLocaleDateString options property hour
+    at Date.toLocaleDateString (<anonymous>)
+    at *%(basename)s:5:12

@@ -1,0 +1,6 @@
+*%(basename)s:5: RangeError: Value dad out of range for Intl.DateTimeFormat options property hour
+new Intl.DateTimeFormat('en', { hour: 'dad'});
+^
+RangeError: Value dad out of range for Intl.DateTimeFormat options property hour
+    at new DateTimeFormat (<anonymous>)
+    at *%(basename)s:5:1

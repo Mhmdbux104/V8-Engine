@@ -1,0 +1,6 @@
+*%(basename)s:5: RangeError: Invalid unit argument for Number.prototype.toLocaleString() 'son'
+Math.PI.toLocaleString('en', { style: 'unit', unit: 'son'});
+        ^
+RangeError: Invalid unit argument for Number.prototype.toLocaleString() 'son'
+    at Number.toLocaleString (<anonymous>)
+    at *%(basename)s:5:9

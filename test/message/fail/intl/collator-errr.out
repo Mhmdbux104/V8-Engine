@@ -1,0 +1,6 @@
+*%(basename)s:5: RangeError: Value mom out of range for Intl.Collator options property usage
+new Intl.Collator('en', { usage: 'mom'});
+^
+RangeError: Value mom out of range for Intl.Collator options property usage
+    at new Collator (<anonymous>)
+    at *%(basename)s:5:1
