@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bf48c2b_266e02e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:01:38Z",
+      "side": 1,
+      "message": "nit: Add more context to CL title, e.g. with hashtags.\n\n[test] Refactoring presubmit for readability",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "24dda1f6ace47ae75f35f81121d02f6c7a7cea9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705027a1_9d709fd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:01:38Z",
+      "side": 1,
+      "message": "When you only touch presubmit, you can omit running all the other tests by adding this to the footers list below:\nNo-Try: true",
+      "revId": "24dda1f6ace47ae75f35f81121d02f6c7a7cea9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1ad9ae_2dcd5f29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:01:38Z",
+      "side": 1,
+      "message": "Did you actually type \"none\"? You can also leave it blank on upload, then the tool removes the line.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "24dda1f6ace47ae75f35f81121d02f6c7a7cea9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3991229_36d4ce97",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:01:38Z",
+      "side": 1,
+      "message": "nit: 2-space indent. 4-space only after round parens (",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 4
+      },
+      "revId": "24dda1f6ace47ae75f35f81121d02f6c7a7cea9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a7e536_ebbbb060",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:01:38Z",
+      "side": 1,
+      "message": "nit: space after ,",
+      "range": {
+        "startLine": 339,
+        "startChar": 29,
+        "endLine": 339,
+        "endChar": 30
+      },
+      "revId": "24dda1f6ace47ae75f35f81121d02f6c7a7cea9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e694bac_a29d1f00",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-12T13:01:38Z",
+      "side": 1,
+      "message": "nit: 80 chars max line length. Shorter name for line_fragment, e.g. text?",
+      "range": {
+        "startLine": 414,
+        "startChar": 4,
+        "endLine": 414,
+        "endChar": 84
+      },
+      "revId": "24dda1f6ace47ae75f35f81121d02f6c7a7cea9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
