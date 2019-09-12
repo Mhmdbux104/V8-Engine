@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "481abf84_b2e8f3be",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T13:12:02Z",
+      "side": 1,
+      "message": "Why not just \n\n bool is_null() const {\n   return node_ \u003d\u003d nullptr;\n }\n\non TNode itself?",
+      "parentUuid": "8a487603_8ba63a07",
+      "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84dd4358_852644aa",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "How would you do the !\u003d operation though? What would you check against?",
       "parentUuid": "4329ab8c_50217fce",
+      "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da777cc3_e7141059",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T13:12:02Z",
+      "side": 1,
+      "message": "{} is just shorthand for `TNode\u003cAllocationSite\u003e()`, so you could use that here in the header file for the default arg value. How the !\u003d is done seems unrelated, no?",
+      "parentUuid": "ee3d7caf_0f3a2113",
       "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
