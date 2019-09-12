@@ -7314,6 +7314,13 @@ enum JitCodeEventOptions {
 typedef void (*JitCodeEventHandler)(const JitCodeEvent* event);
 
 /**
+ * Callback function passed to SetHostCallResolver.
+ *
+ * \param function_name Name of imported host function.
+ */
+typedef void* (*HostCallResolver)(Local<String> module, Local<String> function);
+
+/**
  * Callback function passed to SetUnhandledExceptionCallback.
  */
 #if defined(V8_OS_WIN)
@@ -7601,6 +7608,12 @@ class V8_EXPORT Isolate {
      * notified each time code is added, moved or removed.
      */
     JitCodeEventHandler code_event_handler;
+
+    /**
+     * Allows the host application to provide the address of a function that is
+     * imported by a WebAssembly module.
+     */
+    HostCallResolver host_call_resolver;
 
     /**
      * ResourceConstraints to use for the new Isolate.
@@ -8626,6 +8639,12 @@ class V8_EXPORT Isolate {
   void SetJitCodeEventHandler(JitCodeEventOptions options,
                               JitCodeEventHandler event_handler);
 
+  void SetHostCallResolver(HostCallResolver resolver);
+
+  Local<Value> ConvertAnyRefToValue(uintptr_t anyRef);
+  Local<Context> ConvertAnyRefToContext(uintptr_t anyRef);
+  uintptr_t ConvertValueToAnyRef(Local<Value> val);
+
   /**
    * Modifies the stack limit for this Isolate.
    *
@@ -8923,6 +8942,8 @@ class V8_EXPORT V8 {
   /** Set the callback to invoke in case of Dcheck failures. */
   static void SetDcheckErrorHandler(DcheckErrorCallback that);
 
+  static void BillPrint(Local<Value> val, Isolate* isolate);
+  static void BillPrint(Local<Context> val, Isolate* isolate);
 
   /**
    * Sets V8 flags from a string.
