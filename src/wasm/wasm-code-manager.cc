@@ -1145,10 +1145,12 @@ void NativeModule::PatchJumpTablesLocked(uint32_t func_index, Address target) {
 
   uint32_t slot_index = func_index - module_->num_imported_functions;
   for (auto& code_space_data : code_space_data_) {
+    DCHECK_IMPLIES(code_space_data.jump_table, code_space_data.far_jump_table);
     if (!code_space_data.jump_table) continue;
-    Address jump_table_base = code_space_data.jump_table->instruction_start();
-    JumpTableAssembler::PatchJumpTableSlot(jump_table_base, slot_index, target,
-                                           WasmCode::kFlushICache);
+    JumpTableAssembler::PatchJumpTableSlot(
+        code_space_data.jump_table->instruction_start(),
+        code_space_data.far_jump_table->instruction_start(), slot_index, target,
+        WasmCode::kFlushICache);
   }
 }
 

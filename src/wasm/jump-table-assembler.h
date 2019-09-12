@@ -143,15 +143,26 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
     FlushInstructionCache(base, table_size);
   }
 
-  static void PatchJumpTableSlot(Address base, uint32_t slot_index,
-                                 Address new_target,
+  static void PatchJumpTableSlot(Address jump_table_base,
+                                 Address far_jump_table_base,
+                                 uint32_t slot_index, Address new_target,
                                  WasmCode::FlushICache flush_i_cache) {
-    Address slot = base + JumpSlotIndexToOffset(slot_index);
-    JumpTableAssembler jtasm(slot);
-    jtasm.EmitJumpSlot(new_target);
+    Address jump_table_slot =
+        jump_table_base + JumpSlotIndexToOffset(slot_index);
+    // First, try to patch the jump table slot.
+    JumpTableAssembler jtasm(jump_table_slot);
+    if (!jtasm.EmitJumpSlot(new_target)) {
+      // If that fails, we need to patch the far jump table slot, and then
+      // update the jump table slot to jump to this far jump table slot.
+      DCHECK_NE(kNullAddress, far_jump_table_base);
+      Address far_jump_table_slot =
+          far_jump_table_base + FarJumpSlotIndexToOffset(slot_index);
+      JumpTableAssembler::PatchFarJumpSlot(far_jump_table_slot, new_target);
+      DCHECK(jtasm.EmitJumpSlot(far_jump_table_slot));
+    }
     jtasm.NopBytes(kJumpTableSlotSize - jtasm.pc_offset());
     if (flush_i_cache) {
-      FlushInstructionCache(slot, kJumpTableSlotSize);
+      FlushInstructionCache(jump_table_slot, kJumpTableSlotSize);
     }
   }
 
@@ -227,9 +238,13 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   void EmitLazyCompileJumpSlot(uint32_t func_index,
                                Address lazy_compile_target);
 
-  void EmitJumpSlot(Address target);
+  // Returns {true} if the jump fits in the jump table slot, {false} otherwise.
+  bool EmitJumpSlot(Address target);
 
+  // Initially emit a far jump slot.
   void EmitFarJumpSlot(Address target);
+  // Patch an existing far jump slot.
+  static void PatchFarJumpSlot(Address slot, Address target);
 
   void NopBytes(int bytes);
 };
