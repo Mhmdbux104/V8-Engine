@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83faa22b_7fac48af",
+        "filename": "test/message/fail/intl/bigint_tolocalestring-error.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-12T10:18:46Z",
+      "side": 1,
+      "message": "I\u0027m fine with keeping the tests you have; I\u0027d just like to point out that there would have been a different approach: you could have added a single file to the mjsunit suite that performs a series of checks, as follows:\n\nassertThrows(\n    \"123n.toLocaleString(\u0027en\u0027, { style: \u0027unit\u0027, unit: \u0027son\u0027});\",\n    RangeError,\n    \"Invalid unit argument for BigInt.prototype.toLocaleString() \u0027son\u0027\");\nassertThrows(\n    \"new Intl.Collator(\u0027en\u0027, { usage: \u0027mom\u0027});\",\n    RangeError,\n    \"Value mom out of range for Intl.Collator options property usage\");\nassertThrows(...);\n\nEither way, you\u0027ll have to skip these tests (or make them pass) for no_i18n builds.",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 65
+      },
+      "revId": "23a2be751e4bf0095a528d73ebc90e76c47f5b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
