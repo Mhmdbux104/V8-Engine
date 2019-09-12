@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaa69ae1_01cf22f8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-12T12:37:54Z",
+      "side": 1,
+      "message": "This can be const. But even better we would remove this and add a zone_stats() getter on ZoneStats::Scope and just use that in the one place where we need to pass on the stats.",
+      "revId": "1b3e4f905e70844e21721eaf309817063ee09f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
