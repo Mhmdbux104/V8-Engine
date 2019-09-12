@@ -88,6 +88,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee449e6c_366b6f99",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-12T12:47:05Z",
+      "side": 0,
+      "message": "\u003e \u003e X-\u003ewin cross builds were, afaik, never officially supported.\n\u003e \n\u003e We don\u0027t have CQ capacity to run them by default. When the build breaks we still fix issues quickly, and I\u0027d guess (by number of emails we get from people complaining when it\u0027s broken, by random questions we get about it, by praise we get about it every now and then) that 50+ people use it.\n\nI meant they were not officially supported from the V8 side, it basically worked coincidentally but without guarantees that it would keep working. \n\nDidn\u0027t mean to imply that there was something wrong with support from your side, I hope it did not come across that way :)\n\n\u003e \n\u003e So even counting the temporary higher cost to you I think it\u0027d be a net productive negative for chrome team if you broke the cross build while you look at making this work.\n\u003e \n\u003e I will point out that hwennborg had a patch for adding snapshot support for this config to v8 a year or two ago, which y\u0027all blocked. So we even made an effort to make this work.\n\nDo you mean https://crrev.com/c/980758? I don\u0027t think there was intentional blockage there. I only saw it for the first time shortly before our meeting a few weeks ago. I\u0027d very much welcome your help in this direction. I do want to do some digging first though to see if a simpler way is possible, now that JS execution at mksnapshot-time is no longer needed.\n\n\u003e \u003csnip\u003e\n\nSo like I said, I don\u0027t think it makes sense to pull back from the decision at this point. I recognize this is important to you and affected Chrome folks, and I\u0027ll prioritize accordingly. Wdyt?",
+      "parentUuid": "94eda43d_aa5e003e",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
