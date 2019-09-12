@@ -16,6 +16,24 @@
       "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6e7cf7_9a13dfdc",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-12T12:12:15Z",
+      "side": 1,
+      "message": "That\u0027s equivalent since you already handled kErrored.",
+      "parentUuid": "22d6064e_724cb8a8",
+      "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

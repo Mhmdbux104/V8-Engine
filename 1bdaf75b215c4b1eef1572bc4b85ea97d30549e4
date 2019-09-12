@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9e784f13_9f20090d",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-12T12:12:15Z",
+      "side": 1,
+      "message": "Do you mean this check?\n  if (!InnerModuleEvaluation(isolate, module, \u0026stack, \u0026dfs_index)\n           .ToHandle(\u0026result)) {\n\nThis branch will be taken only when InnerModuleEvaluation returns an empty MaybeHandle.",
+      "parentUuid": "5ea3f3f3_31e21d75",
+      "revId": "1bdaf75b215c4b1eef1572bc4b85ea97d30549e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d720cfa_313628c2",
         "filename": "test/cctest/test-modules.cc",
         "patchSetId": 3
