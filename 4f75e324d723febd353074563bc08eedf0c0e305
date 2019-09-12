@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8a487603_8ba63a07",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-12T12:57:27Z",
+      "side": 1,
+      "message": "We could have a \n\u003ctemplate type T\u003e\nbool is_null(Tnode\u003cT\u003e value) {\n  return value \u003d\u003d Tnode\u003cT\u003e ();\n}\n\nWdyt?",
+      "parentUuid": "6e7537dd_e088b1c5",
+      "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84dd4358_852644aa",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Okay, wouldn\u0027t that be slightly nicer than `\u003d TNode\u003cAllocationSite\u003e()`?",
       "parentUuid": "47f564ab_53c80f5a",
+      "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee3d7caf_0f3a2113",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-12T12:57:27Z",
+      "side": 1,
+      "message": "How would you do the !\u003d operation though? What would you check against?",
+      "parentUuid": "4329ab8c_50217fce",
       "revId": "4f75e324d723febd353074563bc08eedf0c0e305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
