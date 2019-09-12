@@ -11,6 +11,7 @@
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-heap-broker.h"
+#include "src/compiler/zone-stats.h"
 #include "src/handles/handles-inl.h"
 #include "src/ic/call-optimization.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -259,9 +260,13 @@ using BlueprintsSet = ZoneSet<FunctionBlueprint>;
 
 class Hints {
  public:
-  explicit Hints(Zone* zone);
+  Hints(StatMap* stats, Zone* zone);
 
-  static Hints SingleConstant(Handle<Object> constant, Zone* zone);
+  static Hints SingleConstant(Handle<Object> constant, StatMap* stats,
+                              Zone* zone);
+
+  Zone* zone() const { return constants_.get_allocator().zone(); }
+  StatMap* stats() const { return stats_; }
 
   const ConstantsSet& constants() const;
   const MapsSet& maps() const;
@@ -284,25 +289,37 @@ class Hints {
 #endif
 
  private:
+  StatMap* stats_;
   VirtualContextsSet virtual_contexts_;
   ConstantsSet constants_;
   MapsSet maps_;
   BlueprintsSet function_blueprints_;
+
+  void CheckCounter(const char* index, size_t size) const {
+    auto search = stats_->find(index);
+    if (search != stats_->end()) {
+      if (static_cast<size_t>(stats_->at(index)) < size) {
+        stats_->at(index) = static_cast<int>(size);
+      }
+    }
+  }
 };
 
 using HintsVector = ZoneVector<Hints>;
 
 class FunctionBlueprint {
  public:
-  FunctionBlueprint(Handle<JSFunction> function, Isolate* isolate, Zone* zone);
+  FunctionBlueprint(StatMap* stats, Handle<JSFunction> function,
+                    Isolate* isolate, Zone* zone);
 
-  FunctionBlueprint(Handle<SharedFunctionInfo> shared,
+  FunctionBlueprint(StatMap* stats, Handle<SharedFunctionInfo> shared,
                     Handle<FeedbackVector> feedback_vector,
                     const Hints& context_hints);
 
   Handle<SharedFunctionInfo> shared() const { return shared_; }
   Handle<FeedbackVector> feedback_vector() const { return feedback_vector_; }
   const Hints& context_hints() const { return context_hints_; }
+  Zone* zone() const { return context_hints_.zone(); }
 
   bool operator<(const FunctionBlueprint& other) const {
     // A feedback vector is never used for more than one SFI, so it can
@@ -326,7 +343,8 @@ class CompilationSubject {
 
   // The zone parameter is to correctly initialize the blueprint,
   // which contains zone-allocated context information.
-  CompilationSubject(Handle<JSFunction> closure, Isolate* isolate, Zone* zone);
+  CompilationSubject(StatMap* stats, Handle<JSFunction> closure,
+                     Isolate* isolate, Zone* zone);
 
   const FunctionBlueprint& blueprint() const { return blueprint_; }
   MaybeHandle<JSFunction> closure() const { return closure_; }
@@ -342,18 +360,20 @@ class CompilationSubject {
 class SerializerForBackgroundCompilation {
  public:
   SerializerForBackgroundCompilation(
-      JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-      Handle<JSFunction> closure, SerializerForBackgroundCompilationFlags flags,
-      BailoutId osr_offset);
+      ZoneStats* zone_stats, JSHeapBroker* broker,
+      CompilationDependencies* dependencies, Handle<JSFunction> closure,
+      SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset);
   Hints Run();  // NOTE: Returns empty for an already-serialized function.
 
   class Environment;
 
+  void AddEnvironment() {}
+
  private:
   SerializerForBackgroundCompilation(
-      JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-      CompilationSubject function, base::Optional<Hints> new_target,
-      const HintsVector& arguments,
+      ZoneStats* zone_stats, JSHeapBroker* broker,
+      CompilationDependencies* dependencies, CompilationSubject function,
+      base::Optional<Hints> new_target, const HintsVector& arguments,
       SerializerForBackgroundCompilationFlags flags);
 
   bool BailoutOnUninitialized(ProcessedFeedback const& feedback);
@@ -475,14 +495,15 @@ class SerializerForBackgroundCompilation {
 
   JSHeapBroker* broker() const { return broker_; }
   CompilationDependencies* dependencies() const { return dependencies_; }
-  Zone* zone() const { return zone_; }
+  Zone* zone() { return zone_scope_.zone(); }
   Environment* environment() const { return environment_; }
   SerializerForBackgroundCompilationFlags flags() const { return flags_; }
   BailoutId osr_offset() const { return osr_offset_; }
 
   JSHeapBroker* const broker_;
   CompilationDependencies* const dependencies_;
-  Zone* const zone_;
+  ZoneStats* zone_stats_;
+  ZoneStats::Scope zone_scope_;
   Environment* const environment_;
   ZoneUnorderedMap<int, Environment*> jump_target_environments_;
   SerializerForBackgroundCompilationFlags const flags_;
@@ -490,39 +511,45 @@ class SerializerForBackgroundCompilation {
 };
 
 void RunSerializerForBackgroundCompilation(
-    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-    Handle<JSFunction> closure, SerializerForBackgroundCompilationFlags flags,
-    BailoutId osr_offset) {
-  SerializerForBackgroundCompilation serializer(broker, dependencies, zone,
-                                                closure, flags, osr_offset);
+    ZoneStats* zone_stats, JSHeapBroker* broker,
+    CompilationDependencies* dependencies, Handle<JSFunction> closure,
+    SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset) {
+  broker->InitializeStats();
+  SerializerForBackgroundCompilation serializer(
+      zone_stats, broker, dependencies, closure, flags, osr_offset);
   serializer.Run();
+  // broker->PrintStats();
 }
 
 using BytecodeArrayIterator = interpreter::BytecodeArrayIterator;
 
-FunctionBlueprint::FunctionBlueprint(Handle<SharedFunctionInfo> shared,
+FunctionBlueprint::FunctionBlueprint(StatMap* stats,
+                                     Handle<SharedFunctionInfo> shared,
                                      Handle<FeedbackVector> feedback_vector,
                                      const Hints& context_hints)
     : shared_(shared),
       feedback_vector_(feedback_vector),
       context_hints_(context_hints) {}
 
-FunctionBlueprint::FunctionBlueprint(Handle<JSFunction> function,
+FunctionBlueprint::FunctionBlueprint(StatMap* stats,
+                                     Handle<JSFunction> function,
                                      Isolate* isolate, Zone* zone)
     : shared_(handle(function->shared(), isolate)),
       feedback_vector_(handle(function->feedback_vector(), isolate)),
-      context_hints_(zone) {
+      context_hints_(stats, zone) {
   context_hints_.AddConstant(handle(function->context(), isolate));
 }
 
-CompilationSubject::CompilationSubject(Handle<JSFunction> closure,
+CompilationSubject::CompilationSubject(StatMap* stats,
+                                       Handle<JSFunction> closure,
                                        Isolate* isolate, Zone* zone)
-    : blueprint_(closure, isolate, zone), closure_(closure) {
+    : blueprint_(stats, closure, isolate, zone), closure_(closure) {
   CHECK(closure->has_feedback_vector());
 }
 
-Hints::Hints(Zone* zone)
-    : virtual_contexts_(zone),
+Hints::Hints(StatMap* stats, Zone* zone)
+    : stats_(stats),
+      virtual_contexts_(zone),
       constants_(zone),
       maps_(zone),
       function_blueprints_(zone) {}
@@ -546,8 +573,9 @@ bool Hints::Equals(Hints const& other) const {
 }
 #endif
 
-Hints Hints::SingleConstant(Handle<Object> constant, Zone* zone) {
-  Hints result(zone);
+Hints Hints::SingleConstant(Handle<Object> constant, StatMap* stats,
+                            Zone* zone) {
+  Hints result(stats, zone);
   result.AddConstant(constant);
   return result;
 }
@@ -566,16 +594,35 @@ const VirtualContextsSet& Hints::virtual_contexts() const {
 
 void Hints::AddVirtualContext(VirtualContext virtual_context) {
   virtual_contexts_.insert(virtual_context);
+  CheckCounter(STAT_MAX_VIRTUAL_CONTEXTS, virtual_contexts_.size());
 }
 
 void Hints::AddConstant(Handle<Object> constant) {
   constants_.insert(constant);
+  CheckCounter(STAT_MAX_CONSTANTS, constants_.size());
 }
 
-void Hints::AddMap(Handle<Map> map) { maps_.insert(map); }
+void Hints::AddMap(Handle<Map> map) {
+  maps_.insert(map);
+  CheckCounter(STAT_MAX_MAPS, maps_.size());
+}
 
 void Hints::AddFunctionBlueprint(FunctionBlueprint function_blueprint) {
-  function_blueprints_.insert(function_blueprint);
+  if (function_blueprint.zone() != zone()) {
+    // This happens when copying information out of a dying child serializer
+    // run.
+    Hints new_context_hints(stats(), zone());
+    for (auto c : function_blueprint.context_hints().virtual_contexts()) {
+      new_context_hints.AddVirtualContext(c);
+    }
+    FunctionBlueprint new_blueprint(stats(), function_blueprint.shared(),
+                                    function_blueprint.feedback_vector(),
+                                    new_context_hints);
+    function_blueprints_.insert(new_blueprint);
+  } else {
+    function_blueprints_.insert(function_blueprint);
+  }
+  CheckCounter(STAT_MAX_BLUEPRINTS, function_blueprints_.size());
 }
 
 void Hints::Add(const Hints& other) {
@@ -634,9 +681,10 @@ void Hints::Clear() {
 
 class SerializerForBackgroundCompilation::Environment : public ZoneObject {
  public:
-  Environment(Zone* zone, CompilationSubject function);
-  Environment(Zone* zone, Isolate* isolate, CompilationSubject function,
-              base::Optional<Hints> new_target, const HintsVector& arguments);
+  Environment(StatMap* stats, Zone* zone, CompilationSubject function);
+  Environment(StatMap* stats, Zone* zone, Isolate* isolate,
+              CompilationSubject function, base::Optional<Hints> new_target,
+              const HintsVector& arguments);
 
   bool IsDead() const { return ephemeral_hints_.empty(); }
 
@@ -648,7 +696,7 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
 
   void Revive() {
     DCHECK(IsDead());
-    ephemeral_hints_.resize(ephemeral_hints_size(), Hints(zone()));
+    ephemeral_hints_.resize(ephemeral_hints_size(), Hints(stats_, zone()));
     DCHECK(!IsDead());
   }
 
@@ -695,6 +743,7 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
   int parameter_count() const { return parameter_count_; }
   int register_count() const { return register_count_; }
 
+  StatMap* stats_;
   Zone* const zone_;
   // Instead of storing the blueprint here, we could extract it from the
   // (closure) hints but that would be cumbersome.
@@ -716,16 +765,19 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
 };
 
 SerializerForBackgroundCompilation::Environment::Environment(
-    Zone* zone, CompilationSubject function)
-    : zone_(zone),
+    StatMap* stats, Zone* zone, CompilationSubject function)
+    : stats_(stats),
+      zone_(zone),
       function_(function.blueprint()),
       parameter_count_(
           function_.shared()->GetBytecodeArray().parameter_count()),
       register_count_(function_.shared()->GetBytecodeArray().register_count()),
-      closure_hints_(zone),
-      current_context_hints_(zone),
-      return_value_hints_(zone),
-      ephemeral_hints_(ephemeral_hints_size(), Hints(zone), zone) {
+      closure_hints_(stats, zone),
+      current_context_hints_(stats, zone),
+      return_value_hints_(stats, zone),
+      ephemeral_hints_(ephemeral_hints_size(), Hints(stats_, zone), zone) {
+  stats_->at(STAT_ENVIRONMENT_COUNT)++;
+
   Handle<JSFunction> closure;
   if (function.closure().ToHandle(&closure)) {
     closure_hints_.AddConstant(closure);
@@ -738,9 +790,9 @@ SerializerForBackgroundCompilation::Environment::Environment(
 }
 
 SerializerForBackgroundCompilation::Environment::Environment(
-    Zone* zone, Isolate* isolate, CompilationSubject function,
+    StatMap* stats, Zone* zone, Isolate* isolate, CompilationSubject function,
     base::Optional<Hints> new_target, const HintsVector& arguments)
-    : Environment(zone, function) {
+    : Environment(stats, zone, function) {
   // Copy the hints for the actually passed arguments, at most up to
   // the parameter_count.
   size_t param_count = static_cast<size_t>(parameter_count());
@@ -749,8 +801,8 @@ SerializerForBackgroundCompilation::Environment::Environment(
   }
 
   // Pad the rest with "undefined".
-  Hints undefined_hint =
-      Hints::SingleConstant(isolate->factory()->undefined_value(), zone);
+  Hints undefined_hint = Hints::SingleConstant(
+      isolate->factory()->undefined_value(), stats_, zone);
   for (size_t i = arguments.size(); i < param_count; ++i) {
     ephemeral_hints_[i] = undefined_hint;
   }
@@ -845,30 +897,36 @@ int SerializerForBackgroundCompilation::Environment::RegisterToLocalIndex(
 }
 
 SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
-    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-    Handle<JSFunction> closure, SerializerForBackgroundCompilationFlags flags,
-    BailoutId osr_offset)
+    ZoneStats* zone_stats, JSHeapBroker* broker,
+    CompilationDependencies* dependencies, Handle<JSFunction> closure,
+    SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset)
     : broker_(broker),
       dependencies_(dependencies),
-      zone_(zone),
-      environment_(new (zone) Environment(
-          zone, CompilationSubject(closure, broker_->isolate(), zone))),
-      jump_target_environments_(zone),
+      zone_stats_(zone_stats),
+      zone_scope_(zone_stats, "PARENT"),
+      environment_(new (zone()) Environment(
+          broker_->stats(), zone(),
+          CompilationSubject(broker_->stats(), closure, broker_->isolate(),
+                             zone()))),
+      jump_target_environments_(zone()),
       flags_(flags),
       osr_offset_(osr_offset) {
   JSFunctionRef(broker, closure).Serialize();
 }
 
 SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
-    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-    CompilationSubject function, base::Optional<Hints> new_target,
-    const HintsVector& arguments, SerializerForBackgroundCompilationFlags flags)
+    ZoneStats* zone_stats, JSHeapBroker* broker,
+    CompilationDependencies* dependencies, CompilationSubject function,
+    base::Optional<Hints> new_target, const HintsVector& arguments,
+    SerializerForBackgroundCompilationFlags flags)
     : broker_(broker),
       dependencies_(dependencies),
-      zone_(zone),
-      environment_(new (zone) Environment(zone, broker_->isolate(), function,
-                                          new_target, arguments)),
-      jump_target_environments_(zone),
+      zone_stats_(zone_stats),
+      zone_scope_(zone_stats, "SOME KIND OF CHILD"),
+      environment_(new (zone())
+                       Environment(broker_->stats(), zone(), broker_->isolate(),
+                                   function, new_target, arguments)),
+      jump_target_environments_(zone()),
       flags_(flags),
       osr_offset_(BailoutId::None()) {
   TraceScope tracer(
@@ -908,7 +966,7 @@ Hints SerializerForBackgroundCompilation::Run() {
     TRACE_BROKER(broker(), "Already ran serializer for SharedFunctionInfo "
                                << Brief(*shared.object())
                                << ", bailing out.\n");
-    return Hints(zone());
+    return Hints(broker()->stats(), zone());
   }
   shared.SetSerializedForCompilation(feedback_vector_ref);
 
@@ -1044,7 +1102,7 @@ void SerializerForBackgroundCompilation::VisitGetIterator(
                              AccessMode::kLoad);
   if (environment()->IsDead()) return;
 
-  const Hints& callee = Hints(zone());
+  const Hints& callee = Hints(broker()->stats(), zone());
   FeedbackSlot call_slot = iterator->GetSlotOperand(2);
   HintsVector parameters({receiver}, zone());
   ProcessCallOrConstruct(callee, base::nullopt, parameters, call_slot);
@@ -1300,7 +1358,7 @@ void SerializerForBackgroundCompilation::VisitLdaContextSlot(
       environment()->register_hints(iterator->GetRegisterOperand(0));
   const int slot = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
-  Hints new_accumulator_hints(zone());
+  Hints new_accumulator_hints(broker()->stats(), zone());
   ProcessContextAccess(context_hints, slot, depth, kIgnoreSlot,
                        &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
@@ -1312,7 +1370,7 @@ void SerializerForBackgroundCompilation::VisitLdaCurrentContextSlot(
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
   Hints const& context_hints = environment()->current_context_hints();
-  Hints new_accumulator_hints(zone());
+  Hints new_accumulator_hints(broker()->stats(), zone());
   ProcessContextAccess(context_hints, slot, depth, kIgnoreSlot,
                        &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
@@ -1325,7 +1383,7 @@ void SerializerForBackgroundCompilation::VisitLdaImmutableContextSlot(
   const int depth = iterator->GetUnsignedImmediateOperand(2);
   Hints const& context_hints =
       environment()->register_hints(iterator->GetRegisterOperand(0));
-  Hints new_accumulator_hints(zone());
+  Hints new_accumulator_hints(broker()->stats(), zone());
   ProcessContextAccess(context_hints, slot, depth, kSerializeSlot,
                        &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
@@ -1337,7 +1395,7 @@ void SerializerForBackgroundCompilation::VisitLdaImmutableCurrentContextSlot(
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
   Hints const& context_hints = environment()->current_context_hints();
-  Hints new_accumulator_hints(zone());
+  Hints new_accumulator_hints(broker()->stats(), zone());
   ProcessContextAccess(context_hints, slot, depth, kSerializeSlot,
                        &new_accumulator_hints);
   environment()->accumulator_hints().Clear();
@@ -1350,7 +1408,7 @@ void SerializerForBackgroundCompilation::ProcessModuleVariableAccess(
   const int depth = iterator->GetUnsignedImmediateOperand(1);
   Hints const& context_hints = environment()->current_context_hints();
 
-  Hints result_hints(zone());
+  Hints result_hints(broker()->stats(), zone());
   ProcessContextAccess(context_hints, slot, depth, kSerializeSlot,
                        &result_hints);
   for (Handle<Object> constant : result_hints.constants()) {
@@ -1521,7 +1579,7 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
   ObjectRef cell_value_ref(broker(), cell_value);
 
   if (cell_value->IsFeedbackVector()) {
-    FunctionBlueprint blueprint(shared,
+    FunctionBlueprint blueprint(broker()->stats(), shared,
                                 Handle<FeedbackVector>::cast(cell_value),
                                 environment()->current_context_hints());
     environment()->accumulator_hints().AddFunctionBlueprint(blueprint);
@@ -1545,8 +1603,9 @@ void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver0(
       environment()->register_hints(iterator->GetRegisterOperand(0));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
 
-  Hints receiver = Hints::SingleConstant(
-      broker()->isolate()->factory()->undefined_value(), zone());
+  Hints receiver =
+      Hints::SingleConstant(broker()->isolate()->factory()->undefined_value(),
+                            broker()->stats(), zone());
   HintsVector parameters({receiver}, zone());
   ProcessCallOrConstruct(callee, base::nullopt, parameters, slot);
 }
@@ -1559,8 +1618,9 @@ void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver1(
       environment()->register_hints(iterator->GetRegisterOperand(1));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
 
-  Hints receiver = Hints::SingleConstant(
-      broker()->isolate()->factory()->undefined_value(), zone());
+  Hints receiver =
+      Hints::SingleConstant(broker()->isolate()->factory()->undefined_value(),
+                            broker()->stats(), zone());
   HintsVector parameters({receiver, arg0}, zone());
   ProcessCallOrConstruct(callee, base::nullopt, parameters, slot);
 }
@@ -1575,8 +1635,9 @@ void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver2(
       environment()->register_hints(iterator->GetRegisterOperand(2));
   FeedbackSlot slot = iterator->GetSlotOperand(3);
 
-  Hints receiver = Hints::SingleConstant(
-      broker()->isolate()->factory()->undefined_value(), zone());
+  Hints receiver =
+      Hints::SingleConstant(broker()->isolate()->factory()->undefined_value(),
+                            broker()->stats(), zone());
   HintsVector parameters({receiver, arg0, arg1}, zone());
   ProcessCallOrConstruct(callee, base::nullopt, parameters, slot);
 }
@@ -1674,7 +1735,8 @@ void SerializerForBackgroundCompilation::VisitCallJSRuntime(
           ->target_native_context()
           .get(runtime_index, SerializationPolicy::kSerializeIfNeeded)
           .value();
-  Hints callee = Hints::SingleConstant(constant.object(), zone());
+  Hints callee =
+      Hints::SingleConstant(constant.object(), broker()->stats(), zone());
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   int reg_count = static_cast<int>(iterator->GetRegisterCountOperand(2));
   ProcessCallVarArgs(ConvertReceiverMode::kNullOrUndefined, callee, first_reg,
@@ -1697,14 +1759,18 @@ Hints SerializerForBackgroundCompilation::RunChildSerializer(
     // Fill the rest with empty hints.
     padded.resize(
         function.blueprint().shared()->GetBytecodeArray().parameter_count(),
-        Hints(zone()));
+        Hints(broker()->stats(), zone()));
     return RunChildSerializer(function, new_target, padded, false);
   }
 
-  SerializerForBackgroundCompilation child_serializer(
-      broker(), dependencies(), zone(), function, new_target, arguments,
-      flags());
-  return child_serializer.Run();
+  Hints hints(broker()->stats(), zone());
+  {
+    SerializerForBackgroundCompilation child_serializer(
+        zone_stats_, broker(), dependencies(), function, new_target, arguments,
+        flags());
+    hints.Add(child_serializer.Run());
+  }
+  return hints;
 }
 
 bool SerializerForBackgroundCompilation::ProcessSFIForCallOrConstruct(
@@ -1748,11 +1814,12 @@ MaybeHandle<JSFunction> UnrollBoundFunction(
          i >= 0; --i) {
       Hints arg = Hints::SingleConstant(
           target.AsJSBoundFunction().bound_arguments().get(i).object(),
-          broker->zone());
+          broker->stats(), broker->zone());
       reversed_bound_arguments.push_back(arg);
     }
-    Hints arg = Hints::SingleConstant(
-        target.AsJSBoundFunction().bound_this().object(), broker->zone());
+    Hints arg =
+        Hints::SingleConstant(target.AsJSBoundFunction().bound_this().object(),
+                              broker->stats(), broker->zone());
     reversed_bound_arguments.push_back(arg);
   }
 
@@ -1823,9 +1890,10 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
 
     if (ProcessCalleeForCallOrConstruct(function, *actual_arguments,
                                         speculation_mode)) {
-      environment()->accumulator_hints().Add(RunChildSerializer(
-          CompilationSubject(function, broker()->isolate(), zone()), new_target,
-          *actual_arguments, with_spread));
+      environment()->accumulator_hints().Add(
+          RunChildSerializer(CompilationSubject(broker()->stats(), function,
+                                                broker()->isolate(), zone()),
+                             new_target, *actual_arguments, with_spread));
     }
   }
 
@@ -1849,8 +1917,9 @@ void SerializerForBackgroundCompilation::ProcessCallVarArgs(
   // The receiver is either given in the first register or it is implicitly
   // the {undefined} value.
   if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
-    arguments.push_back(Hints::SingleConstant(
-        broker()->isolate()->factory()->undefined_value(), zone()));
+    arguments.push_back(
+        Hints::SingleConstant(broker()->isolate()->factory()->undefined_value(),
+                              broker()->stats(), zone()));
   }
   environment()->ExportRegisterHints(first_reg, reg_count, &arguments);
 
@@ -1938,7 +2007,8 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
         ProcessHintsForObjectCreate(arguments[1]);
       } else {
         ProcessHintsForObjectCreate(Hints::SingleConstant(
-            broker()->isolate()->factory()->undefined_value(), zone()));
+            broker()->isolate()->factory()->undefined_value(),
+            broker()->stats(), zone()));
       }
       break;
     }
@@ -2050,7 +2120,8 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
         ProcessHintsForObjectGetPrototype(arguments[1]);
       } else {
         Hints undefined_hint = Hints::SingleConstant(
-            broker()->isolate()->factory()->undefined_value(), zone());
+            broker()->isolate()->factory()->undefined_value(),
+            broker()->stats(), zone());
         ProcessHintsForObjectGetPrototype(undefined_hint);
       }
       break;
@@ -2571,7 +2642,7 @@ void SerializerForBackgroundCompilation::ProcessKeyedPropertyAccess(
     return;
   }
 
-  Hints new_accumulator_hints(zone());
+  Hints new_accumulator_hints(broker()->stats(), zone());
   switch (feedback.kind()) {
     case ProcessedFeedback::kElementAccess:
       ProcessElementAccess(receiver, key, feedback.AsElementAccess(),
@@ -2604,7 +2675,7 @@ void SerializerForBackgroundCompilation::ProcessNamedPropertyAccess(
       broker()->ProcessFeedbackForPropertyAccess(source, access_mode, name);
   if (BailoutOnUninitialized(feedback)) return;
 
-  Hints new_accumulator_hints(zone());
+  Hints new_accumulator_hints(broker()->stats(), zone());
   switch (feedback.kind()) {
     case ProcessedFeedback::kNamedAccess:
       DCHECK(name.equals(feedback.AsNamedAccess().name()));
@@ -2847,7 +2918,7 @@ void SerializerForBackgroundCompilation::VisitTestInstanceOf(
       environment()->register_hints(iterator->GetRegisterOperand(0));
   Hints rhs = environment()->accumulator_hints();
   FeedbackSlot slot = iterator->GetSlotOperand(1);
-  Hints new_accumulator_hints(zone());
+  Hints new_accumulator_hints(broker()->stats(), zone());
 
   if (slot.IsInvalid() || feedback_vector().is_null()) return;
   FeedbackSource source(feedback_vector(), slot);
