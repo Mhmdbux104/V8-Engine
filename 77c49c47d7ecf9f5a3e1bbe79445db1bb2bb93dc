@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f8b97d8_6a4a38ed",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T13:44:28Z",
+      "side": 1,
+      "message": "This seems like it can be eliminated, but AllocateTable is an override and another AllocateTable uses at_least_space_for",
+      "range": {
+        "startLine": 754,
+        "startChar": 36,
+        "endLine": 754,
+        "endChar": 54
+      },
+      "revId": "77c49c47d7ecf9f5a3e1bbe79445db1bb2bb93dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
