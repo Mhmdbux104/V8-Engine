@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4550c8a_4c13d4b3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-13T14:15:07Z",
+      "side": 1,
+      "message": "TNode\u003cHeapObject\u003e",
+      "revId": "c2c4d9387724637a751e6a5445bf95662231df6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b1457e_b0ccbc9a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-13T14:15:07Z",
+      "side": 1,
+      "message": "HeapObject",
+      "revId": "c2c4d9387724637a751e6a5445bf95662231df6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
