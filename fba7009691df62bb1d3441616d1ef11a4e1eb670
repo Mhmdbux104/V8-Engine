@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79c29b74_5fd52fb1",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-13T09:28:36Z",
+      "side": 1,
+      "message": "std::result_of is deprecated. How about:\n\nconstexpr inline auto make_array_helper(Function f, std::index_sequence\u003cIndexes...\u003e) -\u003e std::array\u003cdecltype(f(0)), sizeof...(Indexes)\u003e {",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "fba7009691df62bb1d3441616d1ef11a4e1eb670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
