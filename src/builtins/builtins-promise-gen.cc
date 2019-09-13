@@ -2240,7 +2240,7 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
     TNode<Smi> const new_capacity = var_index.value();
     GotoIf(SmiGreaterThanOrEqual(old_capacity, new_capacity), &return_promise);
     TNode<FixedArrayBase> const new_elements =
-        AllocateFixedArray(PACKED_ELEMENTS, new_capacity, SMI_PARAMETERS,
+        AllocateFixedArray(PACKED_ELEMENTS, new_capacity,
                            AllocationFlag::kAllowLargeObjectAllocation);
     CopyFixedArrayElements(PACKED_ELEMENTS, old_elements, PACKED_ELEMENTS,
                            new_elements, SmiConstant(0), old_capacity,

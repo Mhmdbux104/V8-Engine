@@ -39,10 +39,10 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
     kProxyContextLength,
   };
 
-  Node* AllocateJSArrayForCodeStubArguments(
-      Node* context,
+  TNode<JSArray> AllocateJSArrayForCodeStubArguments(
+      TNode<Context> context,
       CodeStubArguments& args,  // NOLINT(runtime/references)
-      Node* argc, ParameterMode mode);
+      TNode<IntPtrT> argc);
 
  private:
   Node* CreateProxyRevokeFunctionContext(Node* proxy, Node* native_context);

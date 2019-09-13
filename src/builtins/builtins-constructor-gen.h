@@ -21,7 +21,7 @@ class ConstructorBuiltinsAssembler : public CodeStubAssembler {
                                             ScopeType scope_type);
 
   TNode<JSRegExp> EmitCreateRegExpLiteral(
-      TNode<HeapObject> maybe_feedback_vector, TNode<UintPtrT> slot,
+      TNode<HeapObject> maybe_feedback_vector, TNode<IntPtrT> slot,
       TNode<Object> pattern, TNode<Smi> flags, TNode<Context> context);
 
   TNode<JSArray> EmitCreateShallowArrayLiteral(

@@ -58,28 +58,28 @@ TNode<JSProxy> ProxiesCodeStubAssembler::AllocateProxy(
   return CAST(proxy);
 }
 
-Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
-    Node* context, CodeStubArguments& args, Node* argc, ParameterMode mode) {
+TNode<JSArray> ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
+    TNode<Context> context, CodeStubArguments& args, TNode<IntPtrT> argc) {
   Comment("AllocateJSArrayForCodeStubArguments");
 
   Label if_empty_array(this), allocate_js_array(this);
   // Do not use AllocateJSArray since {elements} might end up in LOS.
-  VARIABLE(elements, MachineRepresentation::kTagged);
+  TVARIABLE(FixedArrayBase, elements);
 
-  TNode<Smi> length = ParameterToTagged(argc, mode);
-  GotoIf(SmiEqual(length, SmiConstant(0)), &if_empty_array);
+  GotoIf(IntPtrEqual(argc, IntPtrConstant(0)), &if_empty_array);
   {
     Label if_large_object(this, Label::kDeferred);
-    TNode<FixedArrayBase> allocated_elements = AllocateFixedArray(
-        PACKED_ELEMENTS, argc, mode, kAllowLargeObjectAllocation);
-    elements.Bind(allocated_elements);
+    TNode<FixedArrayBase> allocated_elements =
+        AllocateFixedArray(PACKED_ELEMENTS, argc, kAllowLargeObjectAllocation);
+    elements = allocated_elements;
 
     TVARIABLE(IntPtrT, offset,
               IntPtrConstant(FixedArrayBase::kHeaderSize - kHeapObjectTag));
     VariableList list({&offset}, zone());
 
-    GotoIf(SmiGreaterThan(length, SmiConstant(FixedArray::kMaxRegularLength)),
-           &if_large_object);
+    GotoIf(
+        IntPtrGreaterThan(argc, IntPtrConstant(FixedArray::kMaxRegularLength)),
+        &if_large_object);
     args.ForEach(list, [&](TNode<Object> arg) {
       StoreNoWriteBarrier(MachineRepresentation::kTagged, allocated_elements,
                           offset.value(), arg);
@@ -99,7 +99,7 @@ Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
 
   BIND(&if_empty_array);
   {
-    elements.Bind(EmptyFixedArrayConstant());
+    elements = EmptyFixedArrayConstant();
     Goto(&allocate_js_array);
   }
 
@@ -108,8 +108,8 @@ Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
   TNode<NativeContext> native_context = LoadNativeContext(context);
   TNode<Map> array_map =
       LoadJSArrayElementsMap(PACKED_ELEMENTS, native_context);
-  TNode<JSArray> array =
-      AllocateJSArray(array_map, CAST(elements.value()), length);
+  TNode<Smi> length = SmiTag(argc);
+  TNode<JSArray> array = AllocateJSArray(array_map, elements.value(), length);
 
   return array;
 }
@@ -143,11 +143,11 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   Node* argc = Parameter(Descriptor::kActualArgumentsCount);
   TNode<IntPtrT> argc_ptr = ChangeInt32ToIntPtr(argc);
   TNode<JSProxy> proxy = CAST(Parameter(Descriptor::kFunction));
-  Node* context = Parameter(Descriptor::kContext);
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   CSA_ASSERT(this, IsCallable(proxy));
 
-  PerformStackCheck(CAST(context));
+  PerformStackCheck(context);
 
   Label throw_proxy_handler_revoked(this, Label::kDeferred),
       trap_undefined(this);
@@ -175,8 +175,8 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   TNode<Object> receiver = args.GetReceiver();
 
   // 7. Let argArray be CreateArrayFromList(argumentsList).
-  Node* array = AllocateJSArrayForCodeStubArguments(context, args, argc_ptr,
-                                                    INTPTR_PARAMETERS);
+  TNode<JSArray> array =
+      AllocateJSArrayForCodeStubArguments(context, args, argc_ptr);
 
   // 8. Return Call(trap, handler, «target, thisArgument, argArray»).
   Node* result = CallJS(CodeFactory::Call(isolate()), context, trap, handler,
@@ -198,7 +198,7 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   TNode<IntPtrT> argc_ptr = ChangeInt32ToIntPtr(argc);
   Node* proxy = Parameter(Descriptor::kTarget);
   Node* new_target = Parameter(Descriptor::kNewTarget);
-  Node* context = Parameter(Descriptor::kContext);
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   CSA_ASSERT(this, IsJSProxy(proxy));
   CSA_ASSERT(this, IsCallable(proxy));
@@ -228,8 +228,8 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   CodeStubArguments args(this, argc_ptr);
 
   // 7. Let argArray be CreateArrayFromList(argumentsList).
-  Node* array = AllocateJSArrayForCodeStubArguments(context, args, argc_ptr,
-                                                    INTPTR_PARAMETERS);
+  TNode<JSArray> array =
+      AllocateJSArrayForCodeStubArguments(context, args, argc_ptr);
 
   // 8. Let newObj be ? Call(trap, handler, « target, argArray, newTarget »).
   Node* new_obj = CallJS(CodeFactory::Call(isolate()), context, trap, handler,
