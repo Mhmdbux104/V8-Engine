@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "80cdd5c3_63884111",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-13T11:36:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand your comment. My point is that it can\u0027t be right to return the exception as success value in line 907.\n\nIt also looks fishy that in the success case we never care about the concrete value. That is, why does InnerModuleEvaluation bother to return dfs_index?",
+      "parentUuid": "a0426f17_dd7e0654",
+      "revId": "1bdaf75b215c4b1eef1572bc4b85ea97d30549e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d720cfa_313628c2",
         "filename": "test/cctest/test-modules.cc",
         "patchSetId": 3

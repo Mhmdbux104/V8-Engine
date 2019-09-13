@@ -52,6 +52,24 @@
       "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924a2ecf_361bbba2",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-13T11:36:32Z",
+      "side": 1,
+      "message": "That\u0027s a different question (kEvaluating \u003c kEvaluated).\n\nI think this can\u0027t happen because you never recurse through Module::Evaluate for SourceTextModule, but through SourceTextModule::InnerModuleEvaluate instead.",
+      "parentUuid": "ce2239ce_8020eadb",
+      "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
