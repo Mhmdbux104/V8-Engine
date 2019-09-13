@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e925b994_96edac85",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2019-09-13T17:56:38Z",
+      "side": 1,
+      "message": "@ulan : who\u0027s the right person for this? This is a *really* big hammer to be coming from v8.\n\nAnd it\u0027s Mac only really : https://cs.chromium.org/search/?q\u003dOS::AdjustSchedulingParams\u0026sq\u003dpackage:chromium\u0026type\u003dcs\n\nBut it effectively makes the OS not use half the cores (e.g. disable hyper-threading ish) for all of Chrome.\n\nBut Chrome //base isn\u0027t aware of that because base::SysInfo::NumberOfProcessors() keeps returning the full # cores. So the thread pool ends up with 2X too many workers in the worst case.\n\nThis flag is a hack to help bots use all their cores, but it doesn\u0027t really fix the problem in production...",
+      "revId": "2af6c7b8a7097001ed248c0523878d12b2521c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
