@@ -22,6 +22,30 @@
       "revId": "19b07b770f26e39b5c7bfb3f95d44b15fb8da01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90cf27d2_c74a61a0",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-13T12:59:21Z",
+      "side": 1,
+      "message": "Yes, \"auto\u0026\u0026\" is the right thing. Changed. \"std::forward\u003cdecltype(x)\u003e\" however should be exactly the same as the more simple \"std::move\".",
+      "parentUuid": "b51e7576_4c8bc93f",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 77
+      },
+      "revId": "19b07b770f26e39b5c7bfb3f95d44b15fb8da01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
