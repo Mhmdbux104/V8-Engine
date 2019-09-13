@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59f86fea_787b5988",
+        "filename": "src/wasm/DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-13T11:47:39Z",
+      "side": 1,
+      "message": "Can you please check the syntax here? I tried uploading a CL to make this fail, but it does not fail (or at least not for the right reason): https://crrev.com/c/1801847",
+      "revId": "da02bb3da87de1447c052efb4ac0a88d4e792182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
