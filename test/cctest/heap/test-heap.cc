@@ -6610,23 +6610,27 @@ TEST(CodeObjectRegistry) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
 
-  Handle<Code> code1;
-  HandleScope outer_scope(heap->isolate());
-  Address code2_address;
-  {
-    code1 = DummyOptimizedCode(isolate);
-    Handle<Code> code2 = DummyOptimizedCode(isolate);
-    code2_address = code2->address();
-    // If this check breaks, change the allocation to ensure that both code
-    // objects are on the same page.
-    CHECK_EQ(MemoryChunk::FromHeapObject(*code1),
-             MemoryChunk::FromHeapObject(*code2));
+  while (true) {
+    Handle<Code> code1;
+    HandleScope outer_scope(heap->isolate());
+    Address code2_address;
+    {
+      code1 = DummyOptimizedCode(isolate);
+      Handle<Code> code2 = DummyOptimizedCode(isolate);
+      code2_address = code2->address();
+      if (MemoryChunk::FromHeapObject(*code1) !=
+          MemoryChunk::FromHeapObject(*code2)) {
+        // Retry to ensure that both code objects are on the same page.
+        continue;
+      }
+      CHECK(MemoryChunk::FromHeapObject(*code1)->Contains(code1->address()));
+      CHECK(MemoryChunk::FromHeapObject(*code2)->Contains(code2->address()));
+    }
+    CcTest::CollectAllAvailableGarbage();
     CHECK(MemoryChunk::FromHeapObject(*code1)->Contains(code1->address()));
-    CHECK(MemoryChunk::FromHeapObject(*code2)->Contains(code2->address()));
+    CHECK(MemoryChunk::FromAddress(code2_address)->Contains(code2_address));
+    break;
   }
-  CcTest::CollectAllAvailableGarbage();
-  CHECK(MemoryChunk::FromHeapObject(*code1)->Contains(code1->address()));
-  CHECK(MemoryChunk::FromAddress(code2_address)->Contains(code2_address));
 }
 
 }  // namespace heap
