@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c7d6a08_3384b17c",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-09-13T10:56:08Z",
+      "side": 1,
+      "message": "since it\u0027s longer than a line, no point keeping this as a lambda. you can define a nested function an use that. \nNew line would start like this: \"def license_filter...\"",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 59
+      },
+      "revId": "1298defaf7dc2c01efe0c85a82377df11b6276d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90df5d05_04c87b9b",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-09-13T10:56:08Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "1298defaf7dc2c01efe0c85a82377df11b6276d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
