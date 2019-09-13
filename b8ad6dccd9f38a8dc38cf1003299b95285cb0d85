@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e3ce0c2_f605ef7e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "Let\u0027s move this check inside ClearRecordedSlotRange?",
+      "range": {
+        "startLine": 2866,
+        "startChar": 4,
+        "endLine": 2867,
+        "endChar": 33
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43030ea4_2f099497",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 3450,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "We can pass FREE_EMPTY_BUCKETS here because the sweeper is not running concurrently.\nIt is probably better to do in a separate CL.",
+      "range": {
+        "startLine": 3450,
+        "startChar": 19,
+        "endLine": 3450,
+        "endChar": 40
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3856cce3_9f5870b5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 3451,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "This should be no-op because the iteration above clears the set (the callback returns REMOVE_SLOT).",
+      "range": {
+        "startLine": 3451,
+        "startChar": 6,
+        "endLine": 3451,
+        "endChar": 42
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7c7d53_bc067f9d",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "Okay for now. Long-term, we probably want another abstraction. Let\u0027s discuss offline.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aebbc54_57e7e9e0",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "Please add a comment that the sweeper is not running concurrently at this point.",
+      "range": {
+        "startLine": 158,
+        "startChar": 7,
+        "endLine": 158,
+        "endChar": 41
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f7dfc0c_29d1b77c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t sweeping_slot_set_ be empty at this point? Since we are merging the sets in RefillFreeList and MergeCompactionSpace",
+      "range": {
+        "startLine": 861,
+        "startChar": 2,
+        "endLine": 861,
+        "endChar": 32
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0257fd_dc4acce9",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "This is not needed because we will filter during iteration in scavenger and mark-compact anyway.",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 871,
+        "endChar": 73
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "986d2fa9_f2385743",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "Let\u0027s guard this a check that OLD_TO_NEW set is not null (it should be null most of the time).",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 882,
+        "endChar": 31
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b24ee6_f7a32559",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T14:49:03Z",
+      "side": 1,
+      "message": "Is this to avoid concurrent access to OLD_TO_NEW remembered set from the store-buffer processing thread?",
+      "range": {
+        "startLine": 1675,
+        "startChar": 2,
+        "endLine": 1677,
+        "endChar": 3
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
