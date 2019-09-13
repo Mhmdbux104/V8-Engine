@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "e3428580_ac2d7687",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-13T13:17:00Z",
+      "side": 1,
+      "message": "Agreed, I no longer return the exception in the latest patch. Now it only returns either the result of evaluation, or undefined in all other cases.",
+      "parentUuid": "80cdd5c3_63884111",
+      "revId": "1bdaf75b215c4b1eef1572bc4b85ea97d30549e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d720cfa_313628c2",
         "filename": "test/cctest/test-modules.cc",
         "patchSetId": 3
@@ -164,6 +182,30 @@
       "revId": "1bdaf75b215c4b1eef1572bc4b85ea97d30549e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc4bc52_7fadb17a",
+        "filename": "test/cctest/test-modules.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-13T13:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d720cfa_313628c2",
+      "range": {
+        "startLine": 312,
+        "startChar": 19,
+        "endLine": 312,
+        "endChar": 46
+      },
+      "revId": "1bdaf75b215c4b1eef1572bc4b85ea97d30549e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

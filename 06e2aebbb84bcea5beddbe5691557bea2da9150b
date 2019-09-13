@@ -70,6 +70,24 @@
       "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bbe74d5_5be85834",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-13T13:17:00Z",
+      "side": 1,
+      "message": "Right sorry, I meant the original check for status() \u003e\u003d kEvaluating. In any case, I think you are right. I have added a comment to explain that we can recurse through Module::Evaluate, but we should never see an \u0027Evaluating\u0027 module at that point. Also cleaned things up a bit.",
+      "parentUuid": "924a2ecf_361bbba2",
+      "revId": "06e2aebbb84bcea5beddbe5691557bea2da9150b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
