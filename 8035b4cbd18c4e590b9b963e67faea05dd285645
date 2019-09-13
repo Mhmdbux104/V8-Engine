@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee80b19f_c1090363",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-13T13:32:05Z",
+      "side": 1,
+      "message": "This is redundant due to the next line.",
+      "revId": "8035b4cbd18c4e590b9b963e67faea05dd285645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
