@@ -2863,7 +2863,10 @@ HeapObject Heap::CreateFillerObjectAt(Address addr, int size,
     }
   }
   if (clear_slots_mode == ClearRecordedSlots::kYes) {
-    ClearRecordedSlotRange(addr, addr + size);
+    MemoryChunk* chunk = MemoryChunk::FromAddress(addr);
+    if (!chunk->SweepingDone()) {
+      ClearRecordedSlotRange(addr, addr + size);
+    }
   }
 
   // At this point, we may be deserializing the heap from a snapshot, and
@@ -4115,6 +4118,17 @@ void CollectSlots(MemoryChunk* chunk, Address start, Address end,
         return KEEP_SLOT;
       },
       SlotSet::PREFREE_EMPTY_BUCKETS);
+  if (direction == OLD_TO_NEW) {
+    RememberedSetSweeping::Iterate(
+        chunk,
+        [start, end, untyped](MaybeObjectSlot slot) {
+          if (start <= slot.address() && slot.address() < end) {
+            untyped->insert(slot.address());
+          }
+          return KEEP_SLOT;
+        },
+        SlotSet::PREFREE_EMPTY_BUCKETS);
+  }
   RememberedSet<direction>::IterateTyped(
       chunk, [=](SlotType type, Address slot) {
         if (start <= slot && slot < end) {
