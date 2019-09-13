@@ -46,6 +46,30 @@
       "revId": "75790c9823481d21d1f2a45cf3e28ef7c041973b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8bfafbc_29875c51",
+        "filename": "src/profiler/profile-generator-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-09-13T17:29:49Z",
+      "side": 1,
+      "message": "The only minor drawback of extra includes is that they slow down compilation time. Other than that it\u0027s ok to have some.\n\nI don\u0027t think it deserves a CL. One may fix it when changing this file as a part of another CL.",
+      "parentUuid": "19c23962_5fdb1756",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "75790c9823481d21d1f2a45cf3e28ef7c041973b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
