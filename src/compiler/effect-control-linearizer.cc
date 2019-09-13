@@ -394,8 +394,9 @@ void RemoveRenameNode(Node* node) {
   node->Kill();
 }
 
-void TryCloneBranch(Node* node, BasicBlock* block, Zone* temp_zone,
-                    Graph* graph, CommonOperatorBuilder* common,
+void TryCloneBranch(Schedule* schedule, Node* node, BasicBlock* block,
+                    Zone* temp_zone, Graph* graph,
+                    CommonOperatorBuilder* common,
                     BlockEffectControlMap* block_effects,
                     SourcePositionTable* source_positions,
                     NodeOriginTable* node_origins) {
@@ -476,8 +477,15 @@ void TryCloneBranch(Node* node, BasicBlock* block, Zone* temp_zone,
       // Right now we can only handle Phi/EffectPhi nodes whose uses are
       // directly control-dependend on either the IfTrue or the IfFalse
       // successor, because we know exactly how to update those uses.
-      if (edge.from()->op()->ControlInputCount() != 1) return;
-      Node* control = NodeProperties::GetControlInput(edge.from());
+      Node* control;
+      if (edge.from()->op()->ControlInputCount() == 1) {
+        control = NodeProperties::GetControlInput(edge.from());
+      } else {
+        // Try to use schedule information if the user do not have a control
+        // input.
+        if (!schedule->block(edge.from())) return;
+        control = schedule->block(edge.from())->NodeAt(0);
+      }
       if (NodeProperties::IsPhi(edge.from())) {
         control = NodeProperties::GetControlInput(control, edge.index());
       }
@@ -527,7 +535,13 @@ void TryCloneBranch(Node* node, BasicBlock* block, Zone* temp_zone,
       DCHECK_EQ(phi->opcode(), IrOpcode::kEffectPhi);
     } else {
       for (Edge edge : phi->use_edges()) {
-        Node* control = NodeProperties::GetControlInput(edge.from());
+        Node* control;
+        if (edge.from()->op()->ControlInputCount() == 1) {
+          control = NodeProperties::GetControlInput(edge.from());
+        } else {
+          control = schedule->block(edge.from())->NodeAt(0);
+        }
+
         if (NodeProperties::IsPhi(edge.from())) {
           control = NodeProperties::GetControlInput(control, edge.index());
         }
@@ -708,8 +722,8 @@ void EffectControlLinearizer::Run() {
 
       case BasicBlock::kBranch:
         ProcessNode(block->control_input(), &frame_state, &effect, &control);
-        TryCloneBranch(block->control_input(), block, temp_zone(), graph(),
-                       common(), &block_effects, source_positions_,
+        TryCloneBranch(schedule(), block->control_input(), block, temp_zone(),
+                       graph(), common(), &block_effects, source_positions_,
                        node_origins_);
         break;
     }

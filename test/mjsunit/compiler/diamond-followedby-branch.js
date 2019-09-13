@@ -20,3 +20,24 @@ function foo(cond, v1, v2) {
 foo(1, 10, 20); foo(2, 30, 40);
 %OptimizeFunctionOnNextCall(foo);
 foo(1, 10, 20); foo(2, 30, 40);
+
+
+function  bar(cmp) {
+    cmp = cmp | 0;
+    var o = (cmp == 9) ? 1 : 2;
+    var r;
+    if(cmp == 9) {
+      r = o + 1;
+      %TurbofanStaticAssert(r == 2) ;
+    } else {
+      r = o + 2;
+      %TurbofanStaticAssert(r == 4) ;
+    }
+    return r;
+  }
+
+%PrepareFunctionForOptimization(bar);
+bar(9);
+bar(8);
+%OptimizeFunctionOnNextCall(bar);
+bar(8);
