@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36921bf0_7151ae06",
+        "filename": "tools/windbg.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-13T09:24:19Z",
+      "side": 1,
+      "message": "It might be worthwhile to make this a parameter with default 0.\n\nWe will add another OLD_TO_NEW slot set soon.",
+      "range": {
+        "startLine": 786,
+        "startChar": 27,
+        "endLine": 786,
+        "endChar": 28
+      },
+      "revId": "dbd54c0cd2eabce1a99c398a76b277d792450868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
