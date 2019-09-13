@@ -1021,8 +1021,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     {
       Comment("store_interceptor");
       TailCallRuntime(Runtime::kStorePropertyWithInterceptor, p->context(),
-                      p->value(), p->slot(), p->vector(), p->receiver(),
-                      p->name());
+                      p->name(), p->value(), p->receiver(), holder);
     }
 
     BIND(&if_slow);
@@ -1535,8 +1534,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     {
       Comment("store_interceptor");
       TailCallRuntime(Runtime::kStorePropertyWithInterceptor, p->context(),
-                      p->value(), p->slot(), p->vector(), p->receiver(),
-                      p->name());
+                      p->name(), p->value(), p->receiver(), holder);
     }
 
     BIND(&if_add_normal);
