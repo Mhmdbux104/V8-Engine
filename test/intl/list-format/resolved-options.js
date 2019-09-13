@@ -147,4 +147,4 @@ assertEquals(
 
 assertEquals(
     'ar',
-    (new Intl.ListFormat(['i-default', 'ar'])).resolvedOptions().locale);
+    (new Intl.ListFormat(['xy', 'ar'])).resolvedOptions().locale);
