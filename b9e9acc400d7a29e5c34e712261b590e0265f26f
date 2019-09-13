@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ebedf931_d9df8800",
+        "filename": "test/mjsunit/regress/regress-crbug-729597.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-13T19:06:59Z",
+      "side": 1,
+      "message": "Would this test and the one above still uncover the original bug? Though that might not be really important anymore...",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "706d9242_fab4b752",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 2
@@ -18,6 +41,53 @@
         "startChar": 2,
         "endLine": 363,
         "endChar": 38
+      },
+      "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b273298_b6eafa3c",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-13T19:06:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "706d9242_fab4b752",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 38
+      },
+      "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95058688_014f8656",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-13T19:06:59Z",
+      "side": 1,
+      "message": "This is mostly redundant to command below (at least in the version on the bots). I wonder why I included it on the bots.\n\nWhat\u0027d be better is the variant. I think it\u0027s saved as test[\u0027variant\u0027]. It can also be retrieved from the command but with slightly more work.",
+      "range": {
+        "startLine": 372,
+        "startChar": 34,
+        "endLine": 373,
+        "endChar": 46
       },
       "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
