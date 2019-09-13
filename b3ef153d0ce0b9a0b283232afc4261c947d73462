@@ -22,6 +22,30 @@
       "revId": "b3ef153d0ce0b9a0b283232afc4261c947d73462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee4a83a_4342a11e",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-13T13:14:00Z",
+      "side": 1,
+      "message": "We need slot value as Smi when we call a runtime miss function. Interpreter uses UintPtrT slots but IC stubs use Smi slots.\nIt\u0027s a workaround for LoadGlobalIC implementation where ParameterMode still seems to be useful (to avoid unnecessary conversions like Smi-\u003eUintPtrT-\u003eSmi). I\u0027ll try to unconditionally switch to UintPtrT slots later.",
+      "parentUuid": "fb59c100_43962823",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "b3ef153d0ce0b9a0b283232afc4261c947d73462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
