@@ -429,6 +429,7 @@ struct CodeEvent {
   int script_column;
   CodeEventType code_type;
   const char* comment;
+  uintptr_t previous_code_start_address;
 };
 
 class ExternalCodeEventListener : public CodeEventListener {
@@ -453,7 +454,12 @@ class ExternalCodeEventListener : public CodeEventListener {
   void GetterCallbackEvent(Name name, Address entry_point) override {}
   void SetterCallbackEvent(Name name, Address entry_point) override {}
   void SharedFunctionInfoMoveEvent(Address from, Address to) override {}
+<<<<<<< HEAD   (cb997f Version 7.7.299.15)
   void CodeMoveEvent(AbstractCode from, AbstractCode to) override {}
+=======
+  void NativeContextMoveEvent(Address from, Address to) override {}
+  void CodeMoveEvent(AbstractCode from, AbstractCode to) override;
+>>>>>>> CHANGE (ee21e3 [log] report code relocation through CodeEventHandler)
   void CodeDisableOptEvent(AbstractCode code,
                            SharedFunctionInfo shared) override {}
   void CodeMovingGCEvent() override {}
