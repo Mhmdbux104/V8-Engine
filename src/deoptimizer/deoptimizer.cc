@@ -376,6 +376,7 @@ void Deoptimizer::DeoptimizeAll(Isolate* isolate) {
     NativeContext native_context = NativeContext::cast(context);
     MarkAllCodeForContext(native_context);
     DeoptimizeMarkedCodeForContext(native_context);
+    native_context.ClearOSROptimizedCodeCache();
     context = native_context.next_context_link();
   }
 }
@@ -395,6 +396,7 @@ void Deoptimizer::DeoptimizeMarkedCode(Isolate* isolate) {
   while (!context.IsUndefined(isolate)) {
     NativeContext native_context = NativeContext::cast(context);
     DeoptimizeMarkedCodeForContext(native_context);
+    native_context.EvictMarkedCodeFromOSROptimizedCodeCache();
     context = native_context.next_context_link();
   }
 }
@@ -428,6 +430,9 @@ void Deoptimizer::DeoptimizeFunction(JSFunction function, Code code) {
     // be different from the code on the function - evict it if necessary.
     function.feedback_vector().EvictOptimizedCodeMarkedForDeoptimization(
         function.shared(), "unlinking code marked for deopt");
+    // Also evict it from the OSR cache if necessary.
+    function.context().native_context().EvictFromOSROptimizedCodeCache(
+        code, "marked for deopt");
     if (!code.deopt_already_counted()) {
       code.set_deopt_already_counted(true);
     }
