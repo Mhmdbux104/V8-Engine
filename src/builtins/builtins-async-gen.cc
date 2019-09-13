@@ -6,6 +6,7 @@
 
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/heap/factory-inl.h"
+#include "src/objects/js-generator.h"
 #include "src/objects/js-promise.h"
 #include "src/objects/shared-function-info.h"
 
@@ -23,10 +24,12 @@ class ValueUnwrapContext {
 
 }  // namespace
 
-Node* AsyncBuiltinsAssembler::AwaitOld(Node* context, Node* generator,
-                                       Node* value, Node* outer_promise,
-                                       Node* on_resolve_context_index,
-                                       Node* on_reject_context_index,
+Node* AsyncBuiltinsAssembler::AwaitOld(TNode<Context> context,
+                                       TNode<JSGeneratorObject> generator,
+                                       TNode<Object> value,
+                                       TNode<JSPromise> outer_promise,
+                                       TNode<IntPtrT> on_resolve_context_index,
+                                       TNode<IntPtrT> on_reject_context_index,
                                        Node* is_predicted_as_caught) {
   TNode<NativeContext> const native_context = LoadNativeContext(context);
 
@@ -114,13 +117,12 @@ Node* AsyncBuiltinsAssembler::AwaitOld(Node* context, Node* generator,
                      on_resolve, on_reject, var_throwaway.value());
 }
 
-Node* AsyncBuiltinsAssembler::AwaitOptimized(Node* context, Node* generator,
-                                             Node* promise, Node* outer_promise,
-                                             Node* on_resolve_context_index,
-                                             Node* on_reject_context_index,
-                                             Node* is_predicted_as_caught) {
+Node* AsyncBuiltinsAssembler::AwaitOptimized(
+    TNode<Context> context, TNode<JSGeneratorObject> generator,
+    TNode<JSPromise> promise, TNode<JSPromise> outer_promise,
+    TNode<IntPtrT> on_resolve_context_index,
+    TNode<IntPtrT> on_reject_context_index, Node* is_predicted_as_caught) {
   TNode<NativeContext> const native_context = LoadNativeContext(context);
-  CSA_ASSERT(this, IsJSPromise(promise));
 
   static const int kResolveClosureOffset =
       FixedArray::SizeFor(Context::MIN_CONTEXT_SLOTS);
@@ -182,10 +184,12 @@ Node* AsyncBuiltinsAssembler::AwaitOptimized(Node* context, Node* generator,
                      on_resolve, on_reject, var_throwaway.value());
 }
 
-Node* AsyncBuiltinsAssembler::Await(Node* context, Node* generator, Node* value,
-                                    Node* outer_promise,
-                                    Node* on_resolve_context_index,
-                                    Node* on_reject_context_index,
+Node* AsyncBuiltinsAssembler::Await(TNode<Context> context,
+                                    TNode<JSGeneratorObject> generator,
+                                    TNode<Object> value,
+                                    TNode<JSPromise> outer_promise,
+                                    TNode<IntPtrT> on_resolve_context_index,
+                                    TNode<IntPtrT> on_reject_context_index,
                                     Node* is_predicted_as_caught) {
   VARIABLE(result, MachineRepresentation::kTagged);
   Label if_old(this), if_new(this), done(this),
@@ -197,7 +201,8 @@ Node* AsyncBuiltinsAssembler::Await(Node* context, Node* generator, Node* value,
   // to allocate the wrapper promise and can just use the `AwaitOptimized`
   // logic.
   GotoIf(TaggedIsSmi(value), &if_old);
-  TNode<Map> const value_map = LoadMap(value);
+  TNode<HeapObject> value_object = CAST(value);
+  TNode<Map> const value_map = LoadMap(value_object);
   GotoIfNot(IsJSPromiseMap(value_map), &if_old);
   // We can skip the "constructor" lookup on {value} if it's [[Prototype]]
   // is the (initial) Promise.prototype and the @@species protector is
@@ -229,19 +234,18 @@ Node* AsyncBuiltinsAssembler::Await(Node* context, Node* generator, Node* value,
   Goto(&done);
 
   BIND(&if_new);
-  result.Bind(AwaitOptimized(context, generator, value, outer_promise,
-                             on_resolve_context_index, on_reject_context_index,
-                             is_predicted_as_caught));
+  result.Bind(AwaitOptimized(context, generator, SloppyTNode<JSPromise>(value),
+                             outer_promise, on_resolve_context_index,
+                             on_reject_context_index, is_predicted_as_caught));
   Goto(&done);
 
   BIND(&done);
   return result.value();
 }
 
-void AsyncBuiltinsAssembler::InitializeNativeClosure(Node* context,
-                                                     Node* native_context,
-                                                     Node* function,
-                                                     Node* context_index) {
+void AsyncBuiltinsAssembler::InitializeNativeClosure(
+    TNode<Context> context, TNode<NativeContext> native_context, Node* function,
+    TNode<IntPtrT> context_index) {
   TNode<Map> function_map = CAST(LoadContextElement(
       native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX));
   // Ensure that we don't have to initialize prototype_or_initial_map field of
@@ -276,8 +280,8 @@ void AsyncBuiltinsAssembler::InitializeNativeClosure(Node* context,
   StoreObjectFieldNoWriteBarrier(function, JSFunction::kCodeOffset, code);
 }
 
-Node* AsyncBuiltinsAssembler::CreateUnwrapClosure(Node* native_context,
-                                                  Node* done) {
+Node* AsyncBuiltinsAssembler::CreateUnwrapClosure(
+    TNode<NativeContext> native_context, Node* done) {
   TNode<Object> const map = LoadContextElement(
       native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
   TNode<SharedFunctionInfo> const on_fulfilled_shared = CAST(LoadContextElement(
@@ -289,8 +293,7 @@ Node* AsyncBuiltinsAssembler::CreateUnwrapClosure(Node* native_context,
 }
 
 Node* AsyncBuiltinsAssembler::AllocateAsyncIteratorValueUnwrapContext(
-    Node* native_context, Node* done) {
-  CSA_ASSERT(this, IsNativeContext(native_context));
+    TNode<NativeContext> native_context, Node* done) {
   CSA_ASSERT(this, IsBoolean(done));
 
   Node* const context =

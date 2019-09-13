@@ -21,10 +21,13 @@ class AsyncBuiltinsAssembler : public PromiseBuiltinsAssembler {
   // point to a SharedFunctioninfo instance used to create the closure. The
   // value following the reject index should be a similar value for the resolve
   // closure. Returns the Promise-wrapped `value`.
-  Node* Await(Node* context, Node* generator, Node* value, Node* outer_promise,
-              Node* on_resolve_context_index, Node* on_reject_context_index,
+  Node* Await(TNode<Context> context, TNode<JSGeneratorObject> generator,
+              TNode<Object> value, TNode<JSPromise> outer_promise,
+              TNode<IntPtrT> on_resolve_context_index,
+              TNode<IntPtrT> on_reject_context_index,
               Node* is_predicted_as_caught);
-  Node* Await(Node* context, Node* generator, Node* value, Node* outer_promise,
+  Node* Await(TNode<Context> context, TNode<JSGeneratorObject> generator,
+              TNode<Object> value, TNode<JSPromise> outer_promise,
               int on_resolve_context_index, int on_reject_context_index,
               Node* is_predicted_as_caught) {
     return Await(context, generator, value, outer_promise,
@@ -32,7 +35,8 @@ class AsyncBuiltinsAssembler : public PromiseBuiltinsAssembler {
                  IntPtrConstant(on_reject_context_index),
                  is_predicted_as_caught);
   }
-  Node* Await(Node* context, Node* generator, Node* value, Node* outer_promise,
+  Node* Await(TNode<Context> context, TNode<JSGeneratorObject> generator,
+              TNode<Object> value, TNode<JSPromise> outer_promise,
               int on_resolve_context_index, int on_reject_context_index,
               bool is_predicted_as_caught) {
     return Await(context, generator, value, outer_promise,
@@ -42,20 +46,26 @@ class AsyncBuiltinsAssembler : public PromiseBuiltinsAssembler {
 
   // Return a new built-in function object as defined in
   // Async Iterator Value Unwrap Functions
-  Node* CreateUnwrapClosure(Node* const native_context, Node* const done);
+  Node* CreateUnwrapClosure(TNode<NativeContext> native_context,
+                            Node* const done);
 
  private:
-  void InitializeNativeClosure(Node* context, Node* native_context,
-                               Node* function, Node* context_index);
-  Node* AllocateAsyncIteratorValueUnwrapContext(Node* native_context,
-                                                Node* done);
+  void InitializeNativeClosure(TNode<Context> context,
+                               TNode<NativeContext> native_context,
+                               Node* function, TNode<IntPtrT> context_index);
+  Node* AllocateAsyncIteratorValueUnwrapContext(
+      TNode<NativeContext> native_context, Node* done);
 
-  Node* AwaitOld(Node* context, Node* generator, Node* value,
-                 Node* outer_promise, Node* on_resolve_context_index,
-                 Node* on_reject_context_index, Node* is_predicted_as_caught);
-  Node* AwaitOptimized(Node* context, Node* generator, Node* value,
-                       Node* outer_promise, Node* on_resolve_context_index,
-                       Node* on_reject_context_index,
+  Node* AwaitOld(TNode<Context> context, TNode<JSGeneratorObject> generator,
+                 TNode<Object> value, TNode<JSPromise> outer_promise,
+                 TNode<IntPtrT> on_resolve_context_index,
+                 TNode<IntPtrT> on_reject_context_index,
+                 Node* is_predicted_as_caught);
+  Node* AwaitOptimized(TNode<Context> context,
+                       TNode<JSGeneratorObject> generator,
+                       TNode<JSPromise> promise, TNode<JSPromise> outer_promise,
+                       TNode<IntPtrT> on_resolve_context_index,
+                       TNode<IntPtrT> on_reject_context_index,
                        Node* is_predicted_as_caught);
 };
 
