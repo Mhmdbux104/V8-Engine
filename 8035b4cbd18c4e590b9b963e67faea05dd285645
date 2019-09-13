@@ -33,6 +33,24 @@
       "revId": "8035b4cbd18c4e590b9b963e67faea05dd285645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6be84e_6c6a70bc",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-13T13:46:42Z",
+      "side": 1,
+      "message": "oh right, good catch. we use a pointer instead. comment updated.",
+      "parentUuid": "35901d36_6424a1ea",
+      "revId": "8035b4cbd18c4e590b9b963e67faea05dd285645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
