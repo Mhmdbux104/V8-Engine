@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "706d9242_fab4b752",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-13T17:34:42Z",
+      "side": 1,
+      "message": "This function is a slightly adapted copy of the code in https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/api.py?q\u003dformat_duration\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1161.",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 38
+      },
+      "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
