@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0384856b_5286e892",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-13T08:31:12Z",
+      "side": 1,
+      "message": "Should I clean this up in this CL?",
+      "range": {
+        "startLine": 271,
+        "startChar": 7,
+        "endLine": 271,
+        "endChar": 23
+      },
+      "revId": "40cae60f7230479259e3721b91144d20fd9b6500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c77d96_6152aeb3",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-13T08:31:12Z",
+      "side": 1,
+      "message": "I\u0027d love to get rid of this, if you have ideas how to do it, it\u0027d be nice, thanks!",
+      "range": {
+        "startLine": 278,
+        "startChar": 7,
+        "endLine": 278,
+        "endChar": 20
+      },
+      "revId": "40cae60f7230479259e3721b91144d20fd9b6500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
