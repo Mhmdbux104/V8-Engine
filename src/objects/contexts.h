@@ -346,6 +346,7 @@ enum ContextLookupFlags {
   V(WEAKMAP_SET_INDEX, JSFunction, weakmap_set)                                \
   V(WEAKMAP_GET_INDEX, JSFunction, weakmap_get)                                \
   V(WEAKSET_ADD_INDEX, JSFunction, weakset_add)                                \
+  V(OSR_CODE_CACHE_INDEX, WeakFixedArray, osr_code_cache)                      \
   NATIVE_CONTEXT_INTRINSIC_FUNCTIONS(V)
 
 // A table of all script contexts. Every loaded top-level script with top-level
@@ -696,6 +697,30 @@ class NativeContext : public Context {
   Object OptimizedCodeListHead();
   void SetDeoptimizedCodeListHead(Object head);
   Object DeoptimizedCodeListHead();
+
+  // Returns the code corresponding to the shared function |shared| and
+  // BailoutId |offset| if an entry exists in the cache. Returns an empty
+  // object otherwise.
+  Code SearchOSROptimizedCodeCache(Handle<SharedFunctionInfo> shared,
+                                   BailoutId osr_offset);
+
+  // Caches the optimized code |code| corresponding to the shared function
+  // |shared| and bailout id |osr_offset| in the OSROptimized code cache.
+  // If the OSR code cache wasn't created before it creates a code cache with
+  // kOSRCodeCacheInitialLength entries.
+  void AddToOSROptimizedCodeCache(Handle<SharedFunctionInfo> shared,
+                                  Handle<Code> code, BailoutId osr_offset);
+
+  // Removes a specific optimized code object from the OSR optimized code cache.
+  void EvictFromOSROptimizedCodeCache(Code optimized_code, const char* reason);
+  // Remove all code objects marked for deoptimization from OSR code cache. This
+  // could be called with SealHandleScope, so the code shouldn't create any
+  // handles.
+  void EvictMarkedCodeFromOSROptimizedCodeCache();
+
+  // Sets the OSR optimized code cache to an empty array.
+  void ClearOSROptimizedCodeCache();
+  inline bool OSROptimizedCodeCacheIsCleared();
 
   void ResetErrorsThrown();
   void IncrementErrorsThrown();
