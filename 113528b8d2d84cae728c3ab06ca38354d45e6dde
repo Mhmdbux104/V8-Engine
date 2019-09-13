@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f9ba06f_c7efdd9b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-13T10:31:44Z",
+      "side": 1,
+      "message": "This isn\u0027t strictly required here. If we don\u0027t evict code marked for deopt here, we should check for marked code when searching for the code and when trying to find a free entry to insert new code. This function could be called on interrupts with a SealHandleScope, so EvictMarkedCodeFromOSROptimizedCodeCache works with raw objects.",
+      "revId": "113528b8d2d84cae728c3ab06ca38354d45e6dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f8e75a_234b8fd8",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-13T10:31:44Z",
+      "side": 1,
+      "message": "I didn\u0027t use a enum class to avoid static_cast to ints everywhere. If it\u0027s safer I don\u0027t mind changing it though.",
+      "revId": "113528b8d2d84cae728c3ab06ca38354d45e6dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
