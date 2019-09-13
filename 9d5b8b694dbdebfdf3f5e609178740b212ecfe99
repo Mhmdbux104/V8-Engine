@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d46c199_2143d54f",
+        "filename": "src/builtins/builtins-async-function-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T15:12:21Z",
+      "side": 1,
+      "message": "The preferred version is to use LoadObjectField\u003cJSPromise\u003e(...) and remove the CAST.",
+      "range": {
+        "startLine": 266,
+        "startChar": 35,
+        "endLine": 266,
+        "endChar": 55
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df1f461c_4369a4a5",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T15:12:21Z",
+      "side": 1,
+      "message": "I think we can eliminate this comment altogether. It confuses me more than it helps, e.g Why is there a \"2.\"? What is the step being skipped?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf75a71e_108fe633",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T15:12:21Z",
+      "side": 1,
+      "message": "CAST(value)",
+      "range": {
+        "startLine": 236,
+        "startChar": 46,
+        "endLine": 236,
+        "endChar": 68
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22102a7a_baa71ec5",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T15:12:21Z",
+      "side": 1,
+      "message": "Can you change value to a TNode\u003cObject\u003e? Then you wouldn\u0027t need the SloppyTNode cast at the bottom. Same for the others.\n\nSloppyTNode\u003cT\u003e as a parameter allows both TNode\u003cT\u003e and Node*",
+      "range": {
+        "startLine": 571,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 50
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3bcabb6_e3776e6a",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T15:12:21Z",
+      "side": 1,
+      "message": "This can be\nconst TNode\u003cJSPromise\u003e ... \u003d CAST(...);\nthen the cast below is not needed.",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 76
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f019fbb_51d13408",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T15:12:21Z",
+      "side": 1,
+      "message": "This is the cast that the comment above mentions",
+      "range": {
+        "startLine": 583,
+        "startChar": 8,
+        "endLine": 583,
+        "endChar": 19
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320c7658_36a2f69e",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-13T15:12:21Z",
+      "side": 1,
+      "message": "CAST(done)",
+      "range": {
+        "startLine": 149,
+        "startChar": 42,
+        "endLine": 149,
+        "endChar": 71
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
