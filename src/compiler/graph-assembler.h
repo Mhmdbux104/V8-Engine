@@ -40,6 +40,7 @@ namespace compiler {
   V(Float64Abs)                             \
   V(Word32ReverseBytes)                     \
   V(Word64ReverseBytes)                     \
+  V(Simd128ReverseBytes)                    \
   V(Float64SilenceNaN)                      \
   V(ChangeCompressedToTagged)               \
   V(ChangeTaggedToCompressed)               \
