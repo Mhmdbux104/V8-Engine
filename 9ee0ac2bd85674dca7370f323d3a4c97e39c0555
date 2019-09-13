@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fa9d498_e0c9e195",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-09-13T07:28:05Z",
+      "side": 1,
+      "message": "Do you really want to be listed twice?",
+      "revId": "9ee0ac2bd85674dca7370f323d3a4c97e39c0555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
