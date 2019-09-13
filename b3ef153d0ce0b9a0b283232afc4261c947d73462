@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb59c100_43962823",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-09-13T12:52:56Z",
+      "side": 1,
+      "message": "why lazy?",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "b3ef153d0ce0b9a0b283232afc4261c947d73462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
