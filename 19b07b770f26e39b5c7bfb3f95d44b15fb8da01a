@@ -70,6 +70,30 @@
       "revId": "19b07b770f26e39b5c7bfb3f95d44b15fb8da01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597474c8_15ba4d3d",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-13T13:11:12Z",
+      "side": 1,
+      "message": "True. Oh man, perfect forwarding is hard :)\nFixed now, thanks.",
+      "parentUuid": "8f86fb43_38bbda9b",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 77
+      },
+      "revId": "19b07b770f26e39b5c7bfb3f95d44b15fb8da01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
