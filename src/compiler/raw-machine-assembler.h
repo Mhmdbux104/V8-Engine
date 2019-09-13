@@ -892,6 +892,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* Word64ReverseBytes(Node* a) {
     return AddNode(machine()->Word64ReverseBytes(), a);
   }
+  Node* Simd128ReverseBytes(Node* a) {
+    return AddNode(machine()->Simd128ReverseBytes(), a);
+  }
 
   // Float64 bit operations.
   Node* Float64ExtractLowWord32(Node* a) {
