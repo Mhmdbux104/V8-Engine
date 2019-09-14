@@ -22,6 +22,30 @@
       "revId": "ff1dd30ea40f136d70841a0d0b983a1844ba0ac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e40fa80_3c1fa245",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-14T10:26:30Z",
+      "side": 1,
+      "message": "It doesn\u0027t work if the type of the unique ptr on the class is forward declared because then other headers can\u0027t figure out how to delete it when they inline the destructor",
+      "parentUuid": "430cc482_08458872",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 46
+      },
+      "revId": "ff1dd30ea40f136d70841a0d0b983a1844ba0ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
