@@ -39,8 +39,7 @@ namespace internal {
 
 namespace {
 void ConsoleCall(
-    Isolate* isolate,
-    internal::BuiltinArguments& args,  // NOLINT(runtime/references)
+    Isolate* isolate, internal::BuiltinArguments* args,
     void (debug::ConsoleDelegate::*func)(const v8::debug::ConsoleCallArguments&,
                                          const v8::debug::ConsoleContext&)) {
   CHECK(!isolate->has_pending_exception());
@@ -51,8 +50,8 @@ void ConsoleCall(
   // Access check. The current context has to match the context of all
   // arguments, otherwise the inspector might leak objects across contexts.
   Handle<Context> context = handle(isolate->context(), isolate);
-  for (int i = 0; i < args.length(); ++i) {
-    Handle<Object> argument = args.at<Object>(i);
+  for (int i = 0; i < args->length(); ++i) {
+    Handle<Object> argument = args->at<Object>(i);
     if (!argument->IsJSObject()) continue;
 
     Handle<JSObject> argument_obj = Handle<JSObject>::cast(argument);
@@ -63,13 +62,13 @@ void ConsoleCall(
     }
   }
 
-  debug::ConsoleCallArguments wrapper(args);
+  debug::ConsoleCallArguments wrapper(*args);
   Handle<Object> context_id_obj = JSObject::GetDataProperty(
-      args.target(), isolate->factory()->console_context_id_symbol());
+      args->target(), isolate->factory()->console_context_id_symbol());
   int context_id =
       context_id_obj->IsSmi() ? Handle<Smi>::cast(context_id_obj)->value() : 0;
   Handle<Object> context_name_obj = JSObject::GetDataProperty(
-      args.target(), isolate->factory()->console_context_name_symbol());
+      args->target(), isolate->factory()->console_context_name_symbol());
   Handle<String> context_name = context_name_obj->IsString()
                                     ? Handle<String>::cast(context_name_obj)
                                     : isolate->factory()->anonymous_string();
@@ -93,32 +92,32 @@ void LogTimerEvent(Isolate* isolate, BuiltinArguments args,
 }
 }  // namespace
 
-#define CONSOLE_BUILTIN_IMPLEMENTATION(call, name)             \
-  BUILTIN(Console##call) {                                     \
-    ConsoleCall(isolate, args, &debug::ConsoleDelegate::call); \
-    RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);            \
-    return ReadOnlyRoots(isolate).undefined_value();           \
+#define CONSOLE_BUILTIN_IMPLEMENTATION(call, name)              \
+  BUILTIN(Console##call) {                                      \
+    ConsoleCall(isolate, &args, &debug::ConsoleDelegate::call); \
+    RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);             \
+    return ReadOnlyRoots(isolate).undefined_value();            \
   }
 CONSOLE_METHOD_LIST(CONSOLE_BUILTIN_IMPLEMENTATION)
 #undef CONSOLE_BUILTIN_IMPLEMENTATION
 
 BUILTIN(ConsoleTime) {
   LogTimerEvent(isolate, args, Logger::START);
-  ConsoleCall(isolate, args, &debug::ConsoleDelegate::Time);
+  ConsoleCall(isolate, &args, &debug::ConsoleDelegate::Time);
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
 BUILTIN(ConsoleTimeEnd) {
   LogTimerEvent(isolate, args, Logger::END);
-  ConsoleCall(isolate, args, &debug::ConsoleDelegate::TimeEnd);
+  ConsoleCall(isolate, &args, &debug::ConsoleDelegate::TimeEnd);
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
 BUILTIN(ConsoleTimeStamp) {
   LogTimerEvent(isolate, args, Logger::STAMP);
-  ConsoleCall(isolate, args, &debug::ConsoleDelegate::TimeStamp);
+  ConsoleCall(isolate, &args, &debug::ConsoleDelegate::TimeStamp);
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
