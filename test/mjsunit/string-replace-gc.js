@@ -26,30 +26,20 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 //
-// Regression test for the r1512 fix.
+// Regression test for the r1513 fix.
 
 var foo = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+assertEquals(39, foo.length);
 
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
-foo = foo + foo;
+for (var i = 0; i < 12; i++) {
+  foo = foo + foo;
+}
 
-foo.replace(/[b]/, "c");  // Flatten foo.
+foo = %FlattenString(foo);
 
 var moving_string = "b" + "c";
 
-var bar = foo.replace(/[a]/g, moving_string);
+var bar = foo.replace(/a/g, moving_string);
 
-print(bar.length);
+// 39 * 2^12 * 2
+assertEquals(319488, bar.length);
