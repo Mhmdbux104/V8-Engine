@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1bc9f416_529448f8",
+        "filename": "test/mjsunit/regress/regress-crbug-729597.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T10:44:48Z",
+      "side": 1,
+      "message": "Looking at crbug.com/729597, the bug was a DCHECK failure during heap verification. Manually triggering GC causes heap verification.",
+      "parentUuid": "ebedf931_d9df8800",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "706d9242_fab4b752",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 2
@@ -92,6 +116,30 @@
       "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405f032a_2956321d",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T10:44:48Z",
+      "side": 1,
+      "message": "\u0027variant\u0027 is not available here, see https://cs.chromium.org/chromium/src/v8/tools/testrunner/testproc/progress.py?l\u003d358. We can certainly consider changing what\u0027s reported here, but I\u0027ll leave that up to a future CL.",
+      "parentUuid": "95058688_014f8656",
+      "range": {
+        "startLine": 372,
+        "startChar": 34,
+        "endLine": 373,
+        "endChar": 46
+      },
+      "revId": "b9e9acc400d7a29e5c34e712261b590e0265f26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
