@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54c88bc2_2f317765",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-09-16T13:35:07Z",
+      "side": 1,
+      "message": "This will currently return zero when the list is empty, which is a valid register code. Could you return RegisterBase::kCode_no_reg (-1) here instead?",
+      "revId": "c2da95afcda1e4f11b95fe62d723d8a3ff7b45dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
