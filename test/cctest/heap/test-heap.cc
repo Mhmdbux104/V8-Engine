@@ -5998,8 +5998,8 @@ TEST(RememberedSetRemoveRange) {
                                      },
                                      SlotSet::PREFREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start, start + kTaggedSize,
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+      chunk, start, start + kTaggedSize, SlotSet::FREE_EMPTY_BUCKETS);
   slots[start] = false;
   RememberedSet<OLD_TO_NEW>::Iterate(chunk,
                                      [&slots](MaybeObjectSlot slot) {
@@ -6008,9 +6008,9 @@ TEST(RememberedSetRemoveRange) {
                                      },
                                      SlotSet::PREFREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start + kTaggedSize,
-                                         start + Page::kPageSize,
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+      chunk, start + kTaggedSize, start + Page::kPageSize,
+      SlotSet::FREE_EMPTY_BUCKETS);
   slots[start + kTaggedSize] = false;
   slots[start + Page::kPageSize - kTaggedSize] = false;
   RememberedSet<OLD_TO_NEW>::Iterate(chunk,
@@ -6020,9 +6020,9 @@ TEST(RememberedSetRemoveRange) {
                                      },
                                      SlotSet::PREFREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start,
-                                         start + Page::kPageSize + kTaggedSize,
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+      chunk, start, start + Page::kPageSize + kTaggedSize,
+      SlotSet::FREE_EMPTY_BUCKETS);
   slots[start + Page::kPageSize] = false;
   RememberedSet<OLD_TO_NEW>::Iterate(chunk,
                                      [&slots](MaybeObjectSlot slot) {
@@ -6031,9 +6031,9 @@ TEST(RememberedSetRemoveRange) {
                                      },
                                      SlotSet::PREFREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, chunk->area_end() - kTaggedSize,
-                                         chunk->area_end(),
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+      chunk, chunk->area_end() - kTaggedSize, chunk->area_end(),
+      SlotSet::FREE_EMPTY_BUCKETS);
   slots[chunk->area_end() - kTaggedSize] = false;
   RememberedSet<OLD_TO_NEW>::Iterate(chunk,
                                      [&slots](MaybeObjectSlot slot) {
