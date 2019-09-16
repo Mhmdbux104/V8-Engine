@@ -124,6 +124,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ef3366_d3fd71af",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T08:32:02Z",
+      "side": 0,
+      "message": "\u003e What\u0027s the cost of keeping this around until after the replacement is ready?\n\nHans helped me set up a cross build just now, I\u0027ll do some digging today. I\u0027d be okay with delaying this CL, at least until there is a clearer plan on what is needed to keep supporting this build.\n\nBut just to repeat, other parts of V8 have already started removing support.  Specifically, wasm now requires embedded builtins (which basically requires a snapshot build). A few CLs have landed in this direction. I\u0027d be very reluctant to ask wasm folks to back these out again.\n\nHow useful is the cross build without wasm support?",
+      "parentUuid": "ed04a556_d35765b7",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
