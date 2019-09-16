@@ -3555,6 +3555,7 @@ v8_component("v8_libbase") {
     "src/base/template-utils.h",
     "src/base/timezone-cache.h",
     "src/base/type-traits.h",
+    "src/base/ubsan.cc",
     "src/base/utils/random-number-generator.cc",
     "src/base/utils/random-number-generator.h",
     "src/base/vlq-base64.cc",
