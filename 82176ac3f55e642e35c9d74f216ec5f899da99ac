@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f9f8e2d_a2173aa7",
+        "filename": "src/utils/memcopy.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T13:53:16Z",
+      "side": 0,
+      "message": "This one was unused? Nice.",
+      "revId": "82176ac3f55e642e35c9d74f216ec5f899da99ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
