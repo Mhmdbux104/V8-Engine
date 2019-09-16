@@ -541,7 +541,6 @@
   'intl402/Locale/constructor-tag': [FAIL],
   'intl402/Locale/getters': [FAIL],
   'intl402/Locale/likely-subtags-grandfathered': [FAIL],
-  'intl402/PluralRules/prototype/resolvedOptions/order': [FAIL],
   'intl402/RelativeTimeFormat/constructor/constructor/locales-valid': [FAIL],
   'intl402/Segmenter/constructor/constructor/locales-valid': [FAIL],
 
