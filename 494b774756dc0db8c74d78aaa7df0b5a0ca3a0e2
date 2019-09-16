@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7385fd7a_9f97967c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T13:07:07Z",
+      "side": 1,
+      "message": "How about swapping this round to reduce indenting: \n\nif (!osr_offset.IsNone()) {\n  ... SearchOSROptimizedCodeCache\n} else if (function-\u003ehas_feedback_vector()) {\n  ...\n} \n\n...",
+      "revId": "494b774756dc0db8c74d78aaa7df0b5a0ca3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10dc8754_6fa311d1",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T13:07:07Z",
+      "side": 1,
+      "message": "How about moving this call into DeoptimizeMarkedCodeForContext",
+      "revId": "494b774756dc0db8c74d78aaa7df0b5a0ca3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f97312_1123d22a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T13:07:07Z",
+      "side": 1,
+      "message": "If you move EvictMarkedCodeFromOSROptimizedCodeCache into  DeoptimizeMarkedCodeForContext then this won\u0027t be necessary (I think the whole function can be removed).",
+      "range": {
+        "startLine": 433,
+        "startChar": 4,
+        "endLine": 435,
+        "endChar": 34
+      },
+      "revId": "494b774756dc0db8c74d78aaa7df0b5a0ca3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97f1509_b63e1107",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T13:07:07Z",
+      "side": 1,
+      "message": "Won\u0027t this happen with NewNativeContext above?",
+      "revId": "494b774756dc0db8c74d78aaa7df0b5a0ca3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f06440ac_dd2e953a",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T13:07:07Z",
+      "side": 1,
+      "message": "is_empty (assuming you move this to a new class).",
+      "range": {
+        "startLine": 255,
+        "startChar": 20,
+        "endLine": 255,
+        "endChar": 50
+      },
+      "revId": "494b774756dc0db8c74d78aaa7df0b5a0ca3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e47d131_936da159",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T13:07:07Z",
+      "side": 1,
+      "message": "It feels like OSR cache could be a separate class that encapsulates all this code, then you could reduce the method names (e.g., EvictMarkedCodeFromOSROptimizedCodeCache -\u003e osr_cache()-\u003eEvictMarkedCode() WDYT?",
+      "revId": "494b774756dc0db8c74d78aaa7df0b5a0ca3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e603f9eb_07e3486c",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T13:07:07Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s make this limit more reasonable, and allow growing / shrinking of the capacity.",
+      "range": {
+        "startLine": 413,
+        "startChar": 4,
+        "endLine": 413,
+        "endChar": 43
+      },
+      "revId": "494b774756dc0db8c74d78aaa7df0b5a0ca3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
