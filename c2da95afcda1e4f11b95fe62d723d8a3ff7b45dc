@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd00bd98_1d9ab3c9",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-16T14:50:46Z",
+      "side": 1,
+      "message": "Done. I returned 0 because that was what was done in the original implementation.",
+      "parentUuid": "54c88bc2_2f317765",
+      "revId": "c2da95afcda1e4f11b95fe62d723d8a3ff7b45dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e8b9e97_77b9d928",
         "filename": "src/codegen/arm64/register-arm64.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c2da95afcda1e4f11b95fe62d723d8a3ff7b45dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "653ee4e7_a2f22a42",
+        "filename": "src/codegen/arm64/register-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-16T14:50:46Z",
+      "side": 1,
+      "message": "Yes, I tried it. However, `PopLowestIndexAsCode()` is still measurably faster than `PopLowestIndex()`, by about 2-3 seconds according to my measurements.",
+      "parentUuid": "8e8b9e97_77b9d928",
+      "revId": "c2da95afcda1e4f11b95fe62d723d8a3ff7b45dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
