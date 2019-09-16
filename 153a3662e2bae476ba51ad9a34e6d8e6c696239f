@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4829733_12671bac",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T16:09:29Z",
+      "side": 1,
+      "message": "as discussed offline: since this is only called in debug code, I would suggest to move it into an #ifdef DEBUG section in assembler-arm.cc, as a free (i.e. non-class) function using the public IsEmpty(), list(), and Remove() methods.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 47
+      },
+      "revId": "153a3662e2bae476ba51ad9a34e6d8e6c696239f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
