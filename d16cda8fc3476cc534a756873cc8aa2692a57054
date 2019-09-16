@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eeda324_f1db184c",
+        "filename": "test/cctest/heap/heap-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T18:55:36Z",
+      "side": 0,
+      "message": "Drive-by cleanup in this file as discussed. This check seems useless, and the hard-coded \"old_space\" on the next line looks like a bug.",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 44
+      },
+      "revId": "d16cda8fc3476cc534a756873cc8aa2692a57054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75b3ae2c_b8e7d500",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T18:55:36Z",
+      "side": 1,
+      "message": "This is a trimmed-down copy of the code in cctest/heap/heap-utils.cc. Specializing it for new-space saves most of the complexity. If you\u0027re unhappy with even this small amount of duplication, we can discuss where to put an implementation that cctests and runtime (or just d8?) can share.",
+      "range": {
+        "startLine": 687,
+        "startChar": 5,
+        "endLine": 687,
+        "endChar": 26
+      },
+      "revId": "f83cb0b23a2bca75417a5ad0288f62c0f2fd7637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64c8fdc3_d2232a35",
+        "filename": "test/mjsunit/md5.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T18:55:36Z",
+      "side": 1,
+      "message": "A shorter input should provide sufficient coverage. --stress-opt mode will do the rest.",
+      "range": {
+        "startLine": 204,
+        "startChar": 20,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "f83cb0b23a2bca75417a5ad0288f62c0f2fd7637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e307418_5c9bf5af",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T18:55:36Z",
+      "side": 1,
+      "message": "If it\u0027s too slow for noopt, then surely it\u0027s too slow for jitless too?",
+      "range": {
+        "startLine": 1015,
+        "startChar": 30,
+        "endLine": 1015,
+        "endChar": 37
+      },
+      "revId": "f83cb0b23a2bca75417a5ad0288f62c0f2fd7637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e9127c_5e236361",
+        "filename": "test/mjsunit/string-replace-gc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T18:55:36Z",
+      "side": 1,
+      "message": "The speedup comes from the fact that there were 15 iterations before. 12 should provide sufficient coverage.",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "f83cb0b23a2bca75417a5ad0288f62c0f2fd7637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
