@@ -20,7 +20,7 @@ class RememberedSetOperations {
  public:
   // Given a page and a slot in that page, this function adds the slot to the
   // remembered set.
-  template <AccessMode access_mode>
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   static void Insert(SlotSet* slot_set, MemoryChunk* chunk, Address slot_addr) {
     DCHECK(chunk->Contains(slot_addr));
     uintptr_t offset = slot_addr - chunk->address();
@@ -28,17 +28,18 @@ class RememberedSetOperations {
                                                            Page::kPageSize);
   }
 
-  template <typename Callback>
+  template <AccessMode access_mode = AccessMode::ATOMIC, typename Callback>
   static void Iterate(SlotSet* slots, MemoryChunk* chunk, Callback callback,
                       SlotSet::EmptyBucketMode mode) {
     if (slots != nullptr) {
       size_t pages = (chunk->size() + Page::kPageSize - 1) / Page::kPageSize;
       for (size_t page = 0; page < pages; page++) {
-        slots[page].Iterate(callback, mode);
+        slots[page].Iterate<access_mode>(callback, mode);
       }
     }
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   static void RemoveRange(SlotSet* slot_set, MemoryChunk* chunk, Address start,
                           Address end, SlotSet::EmptyBucketMode mode) {
     if (slot_set != nullptr) {
@@ -46,8 +47,8 @@ class RememberedSetOperations {
       uintptr_t end_offset = end - chunk->address();
       DCHECK_LT(start_offset, end_offset);
       if (end_offset < static_cast<uintptr_t>(Page::kPageSize)) {
-        slot_set->RemoveRange(static_cast<int>(start_offset),
-                              static_cast<int>(end_offset), mode);
+        slot_set->RemoveRange<access_mode>(static_cast<int>(start_offset),
+                                           static_cast<int>(end_offset), mode);
       } else {
         // The large page has multiple slot sets.
         // Compute slot set indicies for the range [start_offset, end_offset).
@@ -60,18 +61,19 @@ class RememberedSetOperations {
         int offset_in_end_chunk = static_cast<int>(
             end_offset - static_cast<uintptr_t>(end_chunk) * Page::kPageSize);
         if (start_chunk == end_chunk) {
-          slot_set[start_chunk].RemoveRange(offset_in_start_chunk,
-                                            offset_in_end_chunk, mode);
+          slot_set[start_chunk].RemoveRange<access_mode>(
+              offset_in_start_chunk, offset_in_end_chunk, mode);
         } else {
           // Clear all slots from start_offset to the end of first chunk.
-          slot_set[start_chunk].RemoveRange(offset_in_start_chunk,
-                                            Page::kPageSize, mode);
+          slot_set[start_chunk].RemoveRange<access_mode>(offset_in_start_chunk,
+                                                         Page::kPageSize, mode);
           // Clear all slots in intermediate chunks.
           for (int i = start_chunk + 1; i < end_chunk; i++) {
-            slot_set[i].RemoveRange(0, Page::kPageSize, mode);
+            slot_set[i].RemoveRange<access_mode>(0, Page::kPageSize, mode);
           }
           // Clear slots from the beginning of the last page to end_offset.
-          slot_set[end_chunk].RemoveRange(0, offset_in_end_chunk, mode);
+          slot_set[end_chunk].RemoveRange<access_mode>(0, offset_in_end_chunk,
+                                                       mode);
         }
       }
     }
@@ -96,6 +98,7 @@ class RememberedSet : public AllStatic {
 
   // Given a page and a slot in that page, this function returns true if
   // the remembered set contains the slot.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   static bool Contains(MemoryChunk* chunk, Address slot_addr) {
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type>();
@@ -103,28 +106,32 @@ class RememberedSet : public AllStatic {
       return false;
     }
     uintptr_t offset = slot_addr - chunk->address();
-    return slot_set[offset / Page::kPageSize].Contains(offset %
-                                                       Page::kPageSize);
+    return slot_set[offset / Page::kPageSize].Contains<access_mode>(
+        offset % Page::kPageSize);
   }
 
   // Given a page and a slot in that page, this function removes the slot from
   // the remembered set.
   // If the slot was never added, then the function does nothing.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   static void Remove(MemoryChunk* chunk, Address slot_addr) {
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type>();
     if (slot_set != nullptr) {
       uintptr_t offset = slot_addr - chunk->address();
-      slot_set[offset / Page::kPageSize].Remove(offset % Page::kPageSize);
+      slot_set[offset / Page::kPageSize].Remove<access_mode>(offset %
+                                                             Page::kPageSize);
     }
   }
 
   // Given a page and a range of slots in that page, this function removes the
   // slots from the remembered set.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   static void RemoveRange(MemoryChunk* chunk, Address start, Address end,
                           SlotSet::EmptyBucketMode mode) {
     SlotSet* slot_set = chunk->slot_set<type>();
-    RememberedSetOperations::RemoveRange(slot_set, chunk, start, end, mode);
+    RememberedSetOperations::RemoveRange<access_mode>(slot_set, chunk, start,
+                                                      end, mode);
   }
 
   // Iterates and filters the remembered set with the given callback.
@@ -190,7 +197,7 @@ class RememberedSet : public AllStatic {
     if (slots != nullptr) {
       size_t pages = (chunk->size() + Page::kPageSize - 1) / Page::kPageSize;
       for (size_t page = 0; page < pages; page++) {
-        slots[page].PreFreeEmptyBuckets();
+        slots[page].PreFreeEmptyBuckets<AccessMode::ATOMIC>();
       }
     }
   }
@@ -201,7 +208,7 @@ class RememberedSet : public AllStatic {
     if (slots != nullptr) {
       size_t pages = (chunk->size() + Page::kPageSize - 1) / Page::kPageSize;
       for (size_t page = 0; page < pages; page++) {
-        slots[page].FreeEmptyBuckets();
+        slots[page].FreeEmptyBuckets<AccessMode::ATOMIC>();
         slots[page].FreeToBeFreedBuckets();
       }
     }
@@ -380,11 +387,13 @@ class RememberedSetSweeping {
 
   // Given a page and a range of slots in that page, this function removes the
   // slots from the remembered set.
+  template <AccessMode access_mode>
   static void RemoveRange(MemoryChunk* chunk, Address start, Address end,
                           SlotSet::EmptyBucketMode mode) {
     DCHECK(!chunk->SweepingDone());
     SlotSet* slot_set = chunk->sweeping_slot_set();
-    RememberedSetOperations::RemoveRange(slot_set, chunk, start, end, mode);
+    RememberedSetOperations::RemoveRange<access_mode>(slot_set, chunk, start,
+                                                      end, mode);
   }
 
   // Iterates and filters the remembered set in the given memory chunk with

@@ -38,13 +38,13 @@ class SlotSet : public Malloced {
 
   SlotSet() {
     for (int i = 0; i < kBuckets; i++) {
-      StoreBucket(&buckets_[i], nullptr);
+      StoreBucket<AccessMode::NON_ATOMIC>(&buckets_[i], nullptr);
     }
   }
 
   ~SlotSet() {
     for (int i = 0; i < kBuckets; i++) {
-      ReleaseBucket(i);
+      ReleaseBucket<AccessMode::NON_ATOMIC>(i);
     }
     FreeToBeFreedBuckets();
   }
@@ -54,7 +54,7 @@ class SlotSet : public Malloced {
   // The slot offset specifies a slot at address page_start_ + slot_offset.
   // AccessMode defines whether there can be concurrent access on the buckets
   // or not.
-  template <AccessMode access_mode>
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void Insert(int slot_offset) {
     int bucket_index, cell_index, bit_index;
     SlotToIndices(slot_offset, &bucket_index, &cell_index, &bit_index);
@@ -78,30 +78,34 @@ class SlotSet : public Malloced {
 
   // The slot offset specifies a slot at address page_start_ + slot_offset.
   // Returns true if the set contains the slot.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   bool Contains(int slot_offset) {
     int bucket_index, cell_index, bit_index;
     SlotToIndices(slot_offset, &bucket_index, &cell_index, &bit_index);
-    Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+    Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
     if (bucket == nullptr) return false;
-    return (LoadCell(&bucket[cell_index]) & (1u << bit_index)) != 0;
+    return (LoadCell<access_mode>(&bucket[cell_index]) & (1u << bit_index)) !=
+           0;
   }
 
   // The slot offset specifies a slot at address page_start_ + slot_offset.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void Remove(int slot_offset) {
     int bucket_index, cell_index, bit_index;
     SlotToIndices(slot_offset, &bucket_index, &cell_index, &bit_index);
-    Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+    Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
     if (bucket != nullptr) {
-      uint32_t cell = LoadCell(&bucket[cell_index]);
+      uint32_t cell = LoadCell<access_mode>(&bucket[cell_index]);
       uint32_t bit_mask = 1u << bit_index;
       if (cell & bit_mask) {
-        ClearCellBits(&bucket[cell_index], bit_mask);
+        ClearCellBits<access_mode>(&bucket[cell_index], bit_mask);
       }
     }
   }
 
   // The slot offsets specify a range of slots at addresses:
   // [page_start_ + start_offset ... page_start_ + end_offset).
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void RemoveRange(int start_offset, int end_offset, EmptyBucketMode mode) {
     CHECK_LE(end_offset, 1 << kPageSizeBits);
     DCHECK_LE(start_offset, end_offset);
@@ -113,22 +117,23 @@ class SlotSet : public Malloced {
     uint32_t end_mask = ~((1u << end_bit) - 1);
     Bucket bucket;
     if (start_bucket == end_bucket && start_cell == end_cell) {
-      bucket = LoadBucket(&buckets_[start_bucket]);
+      bucket = LoadBucket<access_mode>(&buckets_[start_bucket]);
       if (bucket != nullptr) {
-        ClearCellBits(&bucket[start_cell], ~(start_mask | end_mask));
+        ClearCellBits<access_mode>(&bucket[start_cell],
+                                   ~(start_mask | end_mask));
       }
       return;
     }
     int current_bucket = start_bucket;
     int current_cell = start_cell;
-    bucket = LoadBucket(&buckets_[current_bucket]);
+    bucket = LoadBucket<access_mode>(&buckets_[current_bucket]);
     if (bucket != nullptr) {
-      ClearCellBits(&bucket[current_cell], ~start_mask);
+      ClearCellBits<access_mode>(&bucket[current_cell], ~start_mask);
     }
     current_cell++;
     if (current_bucket < end_bucket) {
       if (bucket != nullptr) {
-        ClearBucket(bucket, current_cell, kCellsPerBucket);
+        ClearBucket<access_mode>(bucket, current_cell, kCellsPerBucket);
       }
       // The rest of the current bucket is cleared.
       // Move on to the next bucket.
@@ -139,40 +144,42 @@ class SlotSet : public Malloced {
            (current_bucket < end_bucket && current_cell == 0));
     while (current_bucket < end_bucket) {
       if (mode == PREFREE_EMPTY_BUCKETS) {
-        PreFreeEmptyBucket(current_bucket);
+        PreFreeEmptyBucket<access_mode>(current_bucket);
       } else if (mode == FREE_EMPTY_BUCKETS) {
-        ReleaseBucket(current_bucket);
+        ReleaseBucket<access_mode>(current_bucket);
       } else {
         DCHECK(mode == KEEP_EMPTY_BUCKETS);
-        bucket = LoadBucket(&buckets_[current_bucket]);
+        bucket = LoadBucket<access_mode>(&buckets_[current_bucket]);
         if (bucket != nullptr) {
-          ClearBucket(bucket, 0, kCellsPerBucket);
+          ClearBucket<access_mode>(bucket, 0, kCellsPerBucket);
         }
       }
       current_bucket++;
     }
     // All buckets between start_bucket and end_bucket are cleared.
-    bucket = LoadBucket(&buckets_[current_bucket]);
+    bucket = LoadBucket<access_mode>(&buckets_[current_bucket]);
     DCHECK(current_bucket == end_bucket && current_cell <= end_cell);
     if (current_bucket == kBuckets || bucket == nullptr) {
       return;
     }
     while (current_cell < end_cell) {
-      StoreCell(&bucket[current_cell], 0);
+      StoreCell<access_mode>(&bucket[current_cell], 0);
       current_cell++;
     }
     // All cells between start_cell and end_cell are cleared.
     DCHECK(current_bucket == end_bucket && current_cell == end_cell);
-    ClearCellBits(&bucket[end_cell], ~end_mask);
+    ClearCellBits<access_mode>(&bucket[end_cell], ~end_mask);
   }
 
   // The slot offset specifies a slot at address page_start_ + slot_offset.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   bool Lookup(int slot_offset) {
     int bucket_index, cell_index, bit_index;
     SlotToIndices(slot_offset, &bucket_index, &cell_index, &bit_index);
-    Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+    Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
     if (bucket == nullptr) return false;
-    return (LoadCell(&bucket[cell_index]) & (1u << bit_index)) != 0;
+    return (LoadCell<access_mode>(&bucket[cell_index]) & (1u << bit_index)) !=
+           0;
   }
 
   // Iterate over all slots in the set and for each slot invoke the callback.
@@ -188,16 +195,16 @@ class SlotSet : public Malloced {
   //    if (good(slot)) return KEEP_SLOT;
   //    else return REMOVE_SLOT;
   // });
-  template <typename Callback>
+  template <AccessMode access_mode = AccessMode::ATOMIC, typename Callback>
   int Iterate(Callback callback, EmptyBucketMode mode) {
     int new_count = 0;
     for (int bucket_index = 0; bucket_index < kBuckets; bucket_index++) {
-      Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+      Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
       if (bucket != nullptr) {
         int in_bucket_count = 0;
         int cell_offset = bucket_index * kBitsPerBucket;
         for (int i = 0; i < kCellsPerBucket; i++, cell_offset += kBitsPerCell) {
-          uint32_t cell = LoadCell(&bucket[i]);
+          uint32_t cell = LoadCell<access_mode>(&bucket[i]);
           if (cell) {
             uint32_t old_cell = cell;
             uint32_t mask = 0;
@@ -214,12 +221,12 @@ class SlotSet : public Malloced {
             }
             uint32_t new_cell = old_cell & ~mask;
             if (old_cell != new_cell) {
-              ClearCellBits(&bucket[i], mask);
+              ClearCellBits<access_mode>(&bucket[i], mask);
             }
           }
         }
         if (mode == PREFREE_EMPTY_BUCKETS && in_bucket_count == 0) {
-          PreFreeEmptyBucket(bucket_index);
+          PreFreeEmptyBucket<access_mode>(bucket_index);
         }
         new_count += in_bucket_count;
       }
@@ -232,23 +239,25 @@ class SlotSet : public Malloced {
     return static_cast<int>(to_be_freed_buckets_.size());
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void PreFreeEmptyBuckets() {
     for (int bucket_index = 0; bucket_index < kBuckets; bucket_index++) {
-      Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+      Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
       if (bucket != nullptr) {
-        if (IsEmptyBucket(bucket)) {
-          PreFreeEmptyBucket(bucket_index);
+        if (IsEmptyBucket<access_mode>(bucket)) {
+          PreFreeEmptyBucket<access_mode>(bucket_index);
         }
       }
     }
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void FreeEmptyBuckets() {
     for (int bucket_index = 0; bucket_index < kBuckets; bucket_index++) {
-      Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+      Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
       if (bucket != nullptr) {
-        if (IsEmptyBucket(bucket)) {
-          ReleaseBucket(bucket_index);
+        if (IsEmptyBucket<access_mode>(bucket)) {
+          ReleaseBucket<access_mode>(bucket_index);
         }
       }
     }
@@ -283,18 +292,20 @@ class SlotSet : public Malloced {
     return result;
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void ClearBucket(Bucket bucket, int start_cell, int end_cell) {
     DCHECK_GE(start_cell, 0);
     DCHECK_LE(end_cell, kCellsPerBucket);
     int current_cell = start_cell;
     while (current_cell < kCellsPerBucket) {
-      StoreCell(&bucket[current_cell], 0);
+      StoreCell<access_mode>(&bucket[current_cell], 0);
       current_cell++;
     }
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void PreFreeEmptyBucket(int bucket_index) {
-    Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+    Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
     if (bucket != nullptr) {
       base::MutexGuard guard(&to_be_freed_buckets_mutex_);
       to_be_freed_buckets_.push(bucket);
@@ -302,8 +313,9 @@ class SlotSet : public Malloced {
     }
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void ReleaseBucket(int bucket_index) {
-    Bucket bucket = LoadBucket(&buckets_[bucket_index]);
+    Bucket bucket = LoadBucket<access_mode>(&buckets_[bucket_index]);
     StoreBucket(&buckets_[bucket_index], nullptr);
     DeleteArray<uint32_t>(bucket);
   }
@@ -324,9 +336,10 @@ class SlotSet : public Malloced {
     }
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   bool IsEmptyBucket(Bucket bucket) {
     for (int i = 0; i < kCellsPerBucket; i++) {
-      if (LoadCell(&bucket[i])) {
+      if (LoadCell<access_mode>(&bucket[i])) {
         return false;
       }
     }
@@ -352,12 +365,22 @@ class SlotSet : public Malloced {
     return *cell;
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void StoreCell(uint32_t* cell, uint32_t value) {
-    base::AsAtomic32::Release_Store(cell, value);
+    if (access_mode == AccessMode::ATOMIC) {
+      base::AsAtomic32::Release_Store(cell, value);
+    } else {
+      *cell = value;
+    }
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void ClearCellBits(uint32_t* cell, uint32_t mask) {
-    base::AsAtomic32::SetBits(cell, 0u, mask);
+    if (access_mode == AccessMode::ATOMIC) {
+      base::AsAtomic32::SetBits(cell, 0u, mask);
+    } else {
+      *cell = *cell & ~mask;
+    }
   }
 
   template <AccessMode access_mode = AccessMode::ATOMIC>

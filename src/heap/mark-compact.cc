@@ -2080,10 +2080,10 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   MemoryChunk* chunk = MemoryChunk::FromAddress(compiled_data_start);
 
   // Clear any recorded slots for the compiled data as being invalid.
-  RememberedSet<OLD_TO_NEW>::RemoveRange(
+  RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
       chunk, compiled_data_start, compiled_data_start + compiled_data_size,
       SlotSet::PREFREE_EMPTY_BUCKETS);
-  RememberedSet<OLD_TO_OLD>::RemoveRange(
+  RememberedSet<OLD_TO_OLD>::RemoveRange<AccessMode::ATOMIC>(
       chunk, compiled_data_start, compiled_data_start + compiled_data_size,
       SlotSet::PREFREE_EMPTY_BUCKETS);
 
@@ -2233,12 +2233,12 @@ void MarkCompactCollector::RightTrimDescriptorArray(DescriptorArray array,
   DCHECK_LE(0, new_nof_all_descriptors);
   Address start = array.GetDescriptorSlot(new_nof_all_descriptors).address();
   Address end = array.GetDescriptorSlot(old_nof_all_descriptors).address();
-  RememberedSet<OLD_TO_NEW>::RemoveRange(MemoryChunk::FromHeapObject(array),
-                                         start, end,
-                                         SlotSet::PREFREE_EMPTY_BUCKETS);
-  RememberedSet<OLD_TO_OLD>::RemoveRange(MemoryChunk::FromHeapObject(array),
-                                         start, end,
-                                         SlotSet::PREFREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+      MemoryChunk::FromHeapObject(array), start, end,
+      SlotSet::PREFREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_OLD>::RemoveRange<AccessMode::ATOMIC>(
+      MemoryChunk::FromHeapObject(array), start, end,
+      SlotSet::PREFREE_EMPTY_BUCKETS);
   heap()->CreateFillerObjectAt(start, static_cast<int>(end - start),
                                ClearRecordedSlots::kNo);
   array.set_number_of_all_descriptors(new_nof_all_descriptors);
@@ -3787,9 +3787,9 @@ void MarkCompactCollector::PostProcessEvacuationCandidates() {
     // might not have recorded them in first place.
 
     // Remove outdated slots.
-    RememberedSet<OLD_TO_NEW>::RemoveRange(page, page->address(),
-                                           failed_object.address(),
-                                           SlotSet::PREFREE_EMPTY_BUCKETS);
+    RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+        page, page->address(), failed_object.address(),
+        SlotSet::PREFREE_EMPTY_BUCKETS);
     RememberedSet<OLD_TO_NEW>::RemoveRangeTyped(page, page->address(),
                                                 failed_object.address());
     // Recompute live bytes.
