@@ -160,6 +160,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f83a9ade_89fb3d4f",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T13:19:24Z",
+      "side": 0,
+      "message": "It sounds like we are in agreement then: hold this CL until Linux-to-Windows builds work in snapshot builds, with the caveat that Wasm is no longer supported and other things may potentially break since we no longer test this configuration. \n\nFiled https://crbug.com/v8/9736 to track progress on cross-build support in snapshot builds. I\u0027m hoping to make progress in the next couple of days.",
+      "parentUuid": "253ebfa0_8541bbd4",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
