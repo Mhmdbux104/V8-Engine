@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a182d99e_e4bfaa80",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3558,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T15:08:12Z",
+      "side": 1,
+      "message": "I don\u0027t know much about the build system, but can we only include this file on 32-bit platforms, maybe even only on sanitizer builds?",
+      "revId": "1c4e7cfe02b5ad0275e10adcace43f9fc1768f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0c220c_54c28649",
+        "filename": "src/base/ubsan.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T15:08:12Z",
+      "side": 1,
+      "message": "proposal: \"32-bit chunks\"? No need for generality here. For 32-bit systems, the currently terminology even seems wrong.",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "1c4e7cfe02b5ad0275e10adcace43f9fc1768f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00219405_6e9dbcbf",
+        "filename": "src/base/ubsan.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T15:08:12Z",
+      "side": 1,
+      "message": "Is this name correct? Shouldn\u0027t it be kPointerBits? Since we are targetting 32-bit?",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "1c4e7cfe02b5ad0275e10adcace43f9fc1768f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be3522f_23cb9d0c",
+        "filename": "src/base/ubsan.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T15:08:12Z",
+      "side": 1,
+      "message": "nit: Not sure if this computation helps readability. What about just \"32\"?",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "1c4e7cfe02b5ad0275e10adcace43f9fc1768f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
