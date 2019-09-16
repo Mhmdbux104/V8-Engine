@@ -34,6 +34,7 @@ for more details about the presubmit API built into gcl.
 import json
 import re
 import sys
+import os
 
 
 _EXCLUDED_PATHS = (
@@ -133,9 +134,10 @@ def _CheckUnwantedDependencies(input_api, output_api):
   finally:
     # Restore sys.path to what it was before.
     sys.path = original_sys_path
-
   added_includes = []
-  for f in input_api.AffectedFiles():
+  affected_files = input_api.AffectedFiles()
+  impacted_by_deps = _FilesImpactedByDepsChange(affected_files)
+  for f in affected_files + impacted_by_deps:
     if not CppChecker.IsCppFile(f.LocalPath()):
       continue
 
@@ -167,6 +169,46 @@ def _CheckUnwantedDependencies(input_api, output_api):
         warning_descriptions))
   return results
 
+def _FilesImpactedByDepsChange(files):
+  all_paths = [f.AbsoluteLocalPath() for f in files]
+  deps_dirs = [p for p in all_paths if IsDepsFile(p)]
+  impacted_paths = flatten([_CollectImpactedFiles(path) for path in deps_dirs])
+  impacted_files = [ImpactedFile(path) for path in impacted_paths]
+  return impacted_files
+
+def IsDepsFile(p):
+  return os.path.isfile(p) and os.path.basename(p) == 'DEPS'
+
+def flatten(list_of_lists):
+  return sum(list_of_lists, [])
+
+def _CollectImpactedFiles(deps_file):
+  result = []
+  parent_dir = os.path.dirname(deps_file)
+  for root, _, files in os.walk(parent_dir):
+    for file in files:
+      result.append(os.path.join(root, file))
+  return result
+
+class ImpactedFile(object):
+  """Duck type version of AffectedFile needed to check files under directories
+  where a DEPS file changed. Extend the interface along the line of
+  AffectedFile if you need it for other checks. Current interface is
+  necessary and sufficient for current usage"""
+
+  def __init__(self, path):
+    self._path = path
+
+  def LocalPath(self):
+    path = self._path.replace(os.sep, '/')
+    return os.path.normpath(path)
+
+  def ChangedContents(self):
+    """We will return the whole content of the file as future proofing (future
+    checks)"""
+    with open(self._path) as f:
+      lines = f.readlines()
+    return enumerate(lines, start=1)
 
 def _CheckHeadersHaveIncludeGuards(input_api, output_api):
   """Ensures that all header files have include guards."""
