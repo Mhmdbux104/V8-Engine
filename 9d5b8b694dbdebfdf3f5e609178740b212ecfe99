@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a43af1e_b18cdc3e",
+        "filename": "src/builtins/builtins-async-function-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-16T08:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d46c199_2143d54f",
+      "range": {
+        "startLine": 266,
+        "startChar": 35,
+        "endLine": 266,
+        "endChar": 55
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df1f461c_4369a4a5",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d36e1ef6_ce51d21d",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-16T08:02:45Z",
+      "side": 1,
+      "message": "I agree with Jakob on this one. The comment might look a little bit out-of-order, as the other comments in this function don\u0027t contain the numbers. For this one though I prefer to leave the number, to make it clear which step of the spec we\u0027re skipping.",
+      "parentUuid": "b3cdca23_14936858",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf75a71e_108fe633",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 2
@@ -92,6 +140,30 @@
       "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f735b0_a3c52fec",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-16T08:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf75a71e_108fe633",
+      "range": {
+        "startLine": 236,
+        "startChar": 46,
+        "endLine": 236,
+        "endChar": 68
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "62880d54_99f52afd",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-16T08:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22102a7a_baa71ec5",
+      "range": {
+        "startLine": 571,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 50
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3bcabb6_e3776e6a",
         "filename": "src/builtins/builtins-async-generator-gen.cc",
         "patchSetId": 2
@@ -138,6 +234,30 @@
       "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c8ac02_1222a487",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-16T08:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3bcabb6_e3776e6a",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 76
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "669bc96f_b0545cab",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-16T08:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f019fbb_51d13408",
+      "range": {
+        "startLine": 583,
+        "startChar": 8,
+        "endLine": 583,
+        "endChar": 19
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "320c7658_36a2f69e",
         "filename": "src/builtins/builtins-async-iterator-gen.cc",
         "patchSetId": 2
@@ -184,6 +328,30 @@
       "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7c76f1_adc91df7",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-16T08:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320c7658_36a2f69e",
+      "range": {
+        "startLine": 149,
+        "startChar": 42,
+        "endLine": 149,
+        "endChar": 71
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
