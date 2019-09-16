@@ -73,6 +73,29 @@
     },
     {
       "key": {
+        "uuid": "add33fa8_f59c00ac",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-09-16T23:50:17Z",
+      "side": 1,
+      "message": "This file would be a lot more readable if it used multi-line raw string literals. Is that permissible?",
+      "range": {
+        "startLine": 40,
+        "startChar": 69,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df0fc9d1_86cd619a",
         "filename": "tools/debug_helper/debug-helper-internal.cc",
         "patchSetId": 6
@@ -123,6 +146,98 @@
       "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a9f73ae_cbcb4db2",
+        "filename": "tools/debug_helper/debug-helper-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-09-16T23:50:17Z",
+      "side": 1,
+      "message": "Is there value in passing in these params by value then doing a std::move, over just passing the params by const reference and used the default copy assignment to the members?",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae4f895d_e89d4aba",
+        "filename": "tools/debug_helper/debug-helper-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-09-16T23:50:17Z",
+      "side": 1,
+      "message": "Is \"clear()\" preferable here for clarity? (I always get confused between \"resize\" and \"capacity\" and need to double check the docs to confirm :-) )",
+      "range": {
+        "startLine": 100,
+        "startChar": 23,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9951fb_028c395d",
+        "filename": "tools/debug_helper/debug-helper-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-09-16T23:50:17Z",
+      "side": 1,
+      "message": "Any reason this isn\u0027t a 32-bit value if it should be a compressed pointer (e.g. uint32_t)?",
+      "range": {
+        "startLine": 146,
+        "startChar": 21,
+        "endLine": 146,
+        "endChar": 38
+      },
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b150df_34b6af12",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-09-16T23:50:17Z",
+      "side": 1,
+      "message": "When is the types.size() not 1 for a high confidence guess? If \u003e 1 does it then just get shown as HeapObject when it falls through to the code below? (Assuming no hint and no low confidence types).",
+      "range": {
+        "startLine": 268,
+        "startChar": 27,
+        "endLine": 268,
+        "endChar": 38
+      },
+      "revId": "ca85e6817bda2418bd07494859a3d8904d4ebdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
