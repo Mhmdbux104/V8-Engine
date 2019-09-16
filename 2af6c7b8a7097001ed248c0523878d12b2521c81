@@ -16,6 +16,47 @@
       "revId": "2af6c7b8a7097001ed248c0523878d12b2521c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64459c31_e2f6ec49",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-16T11:36:27Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s make the scheduler aware of this or even move the logic to the scheduler.",
+      "parentUuid": "e925b994_96edac85",
+      "revId": "2af6c7b8a7097001ed248c0523878d12b2521c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298d3d43_b5324de6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-16T11:36:27Z",
+      "side": 1,
+      "message": "Nit: let\u0027s spell out the name: adjust_os_scheduling_parameters",
+      "range": {
+        "startLine": 1241,
+        "startChar": 12,
+        "endLine": 1241,
+        "endChar": 35
+      },
+      "revId": "2af6c7b8a7097001ed248c0523878d12b2521c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
