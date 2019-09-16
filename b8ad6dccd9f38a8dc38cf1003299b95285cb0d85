@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d620a7b_fcec0c7e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3ce0c2_f605ef7e",
+      "range": {
+        "startLine": 2866,
+        "startChar": 4,
+        "endLine": 2867,
+        "endChar": 33
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43030ea4_2f099497",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 31
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "022279cb_bd32f5e6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 3450,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43030ea4_2f099497",
+      "range": {
+        "startLine": 3450,
+        "startChar": 19,
+        "endLine": 3450,
+        "endChar": 40
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3856cce3_9f5870b5",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 31
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-13T14:49:03Z",
       "side": 1,
       "message": "This should be no-op because the iteration above clears the set (the callback returns REMOVE_SLOT).",
+      "range": {
+        "startLine": 3451,
+        "startChar": 6,
+        "endLine": 3451,
+        "endChar": 42
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a8bd7a_cbe7072b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 3451,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "The slots are removed but the slot set isn\u0027t set to null. This used to be the case for OLD_TO_OLD in RememberedSet::Iterate. I removed this though to be able to share this code in RememberedSetOperations::Iterate.",
+      "parentUuid": "3856cce3_9f5870b5",
       "range": {
         "startLine": 3451,
         "startChar": 6,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "30a5d6ff_6688b451",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c7c7d53_bc067f9d",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aebbc54_57e7e9e0",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 31
@@ -114,6 +210,30 @@
       "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5de9fe_8bb9c7df",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aebbc54_57e7e9e0",
+      "range": {
+        "startLine": 158,
+        "startChar": 7,
+        "endLine": 158,
+        "endChar": 41
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "5ad8e1b8_adec2d4c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f7dfc0c_29d1b77c",
+      "range": {
+        "startLine": 861,
+        "startChar": 2,
+        "endLine": 861,
+        "endChar": 32
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c0257fd_dc4acce9",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 31
@@ -160,6 +304,30 @@
       "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8593553b_2e360bc6",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0257fd_dc4acce9",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 871,
+        "endChar": 73
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "f31cb48c_d908cf2a",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986d2fa9_f2385743",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 882,
+        "endChar": 31
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0b24ee6_f7a32559",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 31
@@ -206,6 +398,30 @@
       "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e515e30_8ef78e54",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Yes, I changed the comment now.",
+      "parentUuid": "d0b24ee6_f7a32559",
+      "range": {
+        "startLine": 1675,
+        "startChar": 2,
+        "endLine": 1677,
+        "endChar": 3
+      },
+      "revId": "b8ad6dccd9f38a8dc38cf1003299b95285cb0d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

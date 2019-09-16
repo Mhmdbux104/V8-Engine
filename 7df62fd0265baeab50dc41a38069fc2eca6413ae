@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d276ed7_cd0d2fc7",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "I guess this function should be moved to Heap?",
+      "revId": "7df62fd0265baeab50dc41a38069fc2eca6413ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e5a0002_10ae2005",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 7
@@ -19,6 +36,23 @@
         "endLine": 249,
         "endChar": 23
       },
+      "revId": "7df62fd0265baeab50dc41a38069fc2eca6413ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535a6e9b_d0a3b2dd",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-16T09:13:04Z",
+      "side": 1,
+      "message": "Might be expensive when calling this for each scavenge. I had to introduce this since ScavengePage might invoke RefillFreeList, which then merges old-to-new slots for the same page. That way we could miss some slots.",
       "revId": "7df62fd0265baeab50dc41a38069fc2eca6413ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
