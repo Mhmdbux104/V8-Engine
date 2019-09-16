@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "2affc86d_8edd2fe7",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-16T14:03:31Z",
+      "side": 1,
+      "message": "Just TNode.",
+      "range": {
+        "startLine": 1690,
+        "startChar": 2,
+        "endLine": 1690,
+        "endChar": 13
+      },
+      "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747e3dde_4ac1d624",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-16T14:03:31Z",
+      "side": 1,
+      "message": "TNode\u003cJSObject\u003e holder",
+      "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5b0c955_5e3aead5",
         "filename": "src/ic/accessor-assembler.h",
         "patchSetId": 1
@@ -19,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "129db780_2fddaf9d",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-16T14:03:31Z",
+      "side": 1,
+      "message": "Please use non-sloppy TNodes here and below.\nIn this case holder can be a String.",
+      "parentUuid": "a5b0c955_5e3aead5",
+      "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbd5ea86_d57f0238",
         "filename": "src/ic/accessor-assembler.h",
         "patchSetId": 1
@@ -30,6 +88,41 @@
       "writtenOn": "2019-09-16T09:02:50Z",
       "side": 1,
       "message": "Same as above about holder.",
+      "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a1c993_ee6d26dd",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-16T14:03:31Z",
+      "side": 1,
+      "message": "TNode\u003cJSObject\u003e",
+      "parentUuid": "dbd5ea86_d57f0238",
+      "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a91881e_0ac25203",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-16T14:03:31Z",
+      "side": 1,
+      "message": "TNode\u003cJSObject\u003e holder",
       "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
