@@ -16,6 +16,23 @@
       "revId": "c2da95afcda1e4f11b95fe62d723d8a3ff7b45dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8b9e97_77b9d928",
+        "filename": "src/codegen/arm64/register-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-09-16T14:13:21Z",
+      "side": 1,
+      "message": "Did you consider moving `PopLowestIndex()` to `assembler-arm64-inl.h` instead of introducing `PopLowestIndexAsCode()`? I would assume it would have the same effect on generated code, have you tried it already?",
+      "revId": "c2da95afcda1e4f11b95fe62d723d8a3ff7b45dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
