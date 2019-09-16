@@ -196,6 +196,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1138e70a_0ee52615",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T13:32:51Z",
+      "side": 0,
+      "message": "\u003e Sounds great, thanks much!\n\u003e \n\u003e Plan in bug sgtm.\n\u003e \n\u003e One question: I agree that cross-bitness cross builds aren\u0027t needed to disable snapshots, but I\u0027m wondering if x64/linux-\u003ex86/win would be hard to do -- x64/win-\u003ex86/win does work, right? (I\u0027m just asking out of curiosity; as I said I don\u0027t think it\u0027s necessary to make x64/lin-\u003ex86/win work)\n\nGood question; x64-\u003eia32 on host platforms that support 32-bit binary execution (-\u003e not macOS) might be rather easy.",
+      "parentUuid": "a31ea116_41076844",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
