@@ -22,6 +22,30 @@
       "revId": "7493e7342a30cab2ccd3bf4aa2f30e9655b4b0e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc80884_4e650c48",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T14:33:04Z",
+      "side": 1,
+      "message": "The nice thing is that {memmove} can handle overlapping ranges, while {std::copy_n} cannot. Without this fallback, we run into the DCHECK below.\n\nAn alternative would be to use either {std::copy} or {std::copy_backward}, with a dynamic check to choose which one is safe to use. I considered this, but thought that the compiler might not be able to remove the overlap check if it\u0027s not needed. So {memmove} might be faster. What\u0027s your opinion here?",
+      "parentUuid": "98e7f26a_88fb1dcf",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 11
+      },
+      "revId": "7493e7342a30cab2ccd3bf4aa2f30e9655b4b0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
