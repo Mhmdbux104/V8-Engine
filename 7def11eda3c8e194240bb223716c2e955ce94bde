@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43910007_676fd4de",
+        "filename": "src/compiler/persistent-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T12:45:14Z",
+      "side": 1,
+      "message": "\u003e nit: All the other accessors use upper-case names.\n\nAck. I wasn\u0027t sure which naming conventions to follow and fell back to STL behavior. Can certainly switch to camel-case if you prefer.\n\n\u003e I think this method might be confusing, since it is different from the semantics of STL collections: Inserting the default element will still not make the map contain it. A different name could avoid this confusion, but I think just doing the comparison to the default value in client code is both clearer and not much more verbose.\n\nI think I disagree: in the semantics of this data structure, default-value means \u0027not present\u0027, right? If so, convenience helpers are IMO nice to have.  `x.Contains(y)` is way more readable to me than `x.Get(y) !\u003d kDefaultValue`. (That\u0027s one of the reasons I\u0027m looking forward to C++20, which will add `contains` to STL data structures :)\n\nPersonally, I find it confusing that `Set(key, kDefaultValue)` is equivalent to `Delete(key)`. I\u0027d assume that many future readers would have the same bump in their thought process.\n\nWould it help to disallow passing the default-value to Set(), and add a separate Delete() method?\n\nAnyway, lmk what you think!",
+      "parentUuid": "c9961770_fa05e134",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25e5ce72_d781ac18",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-13T09:10:49Z",
       "side": 1,
       "message": "Why not just use PersistentMap\u003cKeyT, bool\u003e? Then the default value is false automatically, it behaves like a set, and .Get() gives you membership right away.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e930a462_76925262",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T12:45:14Z",
+      "side": 1,
+      "message": "Sure we can switch to bool to make \u0027Get\u0027 used as \u0027Contains\u0027 more ergonomic (although I still think a real Contains method would be more readable).",
+      "parentUuid": "25e5ce72_d781ac18",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7044d977_f7dc9811",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T12:45:14Z",
+      "side": 1,
+      "message": "Just to double-check, the iterator\u0027s operator++ does not ensure `*it \u003c\u003d *(++it)`? \n\nGood catch, changing this.",
+      "parentUuid": "f24d0ef2_0184f0ba",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13cc57bf_bbf4bafe",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-13T09:10:49Z",
       "side": 1,
       "message": "Why not\n\n  for (auto obs : *set()) {\n\nas before?",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54689ca6_70ec1f4b",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T12:45:14Z",
+      "side": 1,
+      "message": "clang wasn\u0027t satisfied with the iterator definition; I can look up the exact error in a bit.",
+      "parentUuid": "13cc57bf_bbf4bafe",
       "range": {
         "startLine": 494,
         "startChar": 2,
