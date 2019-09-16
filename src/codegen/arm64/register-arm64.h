@@ -638,6 +638,15 @@ class V8_EXPORT_PRIVATE CPURegList {
   void Align();
 
   CPURegister PopLowestIndex();
+inline int PopLowestIndexAsCode() {
+  if (list_ == 0) {
+    return 0;
+  }
+  int index = base::bits::CountTrailingZeros64(list_);
+  list_ &= ~(1ULL << code);
+  return index;
+}
+
   CPURegister PopHighestIndex();
 
   // AAPCS64 callee-saved registers.
