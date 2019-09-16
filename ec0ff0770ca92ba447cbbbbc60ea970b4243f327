@@ -22,6 +22,30 @@
       "revId": "ec0ff0770ca92ba447cbbbbc60ea970b4243f327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f9b698_1ba1f1ac",
+        "filename": "src/base/file-utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T11:34:33Z",
+      "side": 1,
+      "message": "Yeah, that would be good. It\u0027s not my code though, I am only trying to fix compiler warnings here :/\n\nComparing the old version to the new one, you should see that it really does the same. {path_separator} is definitely \u003c\u003d {strlen(exec_path)}, and {name_length} is exactly {strlen(name)}. So we know exactly how many characters to copy (which is exactly what gcc complained about). Hence memcpy is identical to strncat (but more effient (which really does not matter here)).",
+      "parentUuid": "d1db0d97_329846e5",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "ec0ff0770ca92ba447cbbbbc60ea970b4243f327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
