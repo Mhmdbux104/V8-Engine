@@ -1127,14 +1127,52 @@ class ThreadImpl {
     Activation(uint32_t fp, sp_t sp) : fp(fp), sp(sp) {}
   };
 
+ private:
+  // The {ReferenceStackScope} sets up the reference stack in the interpreter.
+  // The handle to the reference stack has to be re-initialized everytime we
+  // call into the interpreter because there is no HandleScope that could
+  // contain that handle. A global handle is not an option because it can lead
+  // to a memory leak if a reference to the {WasmInstanceObject} is put onto the
+  // reference stack and thereby transitively keeps the interpreter alive.
+  class ReferenceStackScope {
+   public:
+    explicit ReferenceStackScope(ThreadImpl* impl)
+        : impl_(impl), scope_(impl_->isolate_) {
+      // The reference stack is already initialized, we don't have to do
+      // anything.
+      if (!impl_->reference_stack_cell_.is_null()) return;
+
+      Handle<WasmDebugInfo> debug_info(impl_->instance_object_->debug_info(),
+                                       impl_->isolate_);
+      impl_->reference_stack_cell_ =
+          handle(debug_info->interpreter_reference_stack(), impl_->isolate_);
+      // We initialized the reference stack, so we also have to reset it later.
+      do_reset_stack_ = true;
+    }
+
+    template <typename T>
+    Handle<T> CloseAndEscape(Handle<T> handle_value) {
+      return scope_.CloseAndEscape(handle_value);
+    }
+
+    ~ReferenceStackScope() {
+      if (do_reset_stack_) {
+        impl_->reference_stack_cell_ = Handle<Cell>();
+      }
+    }
+
+   private:
+    ThreadImpl* impl_;
+    HandleScope scope_;
+    bool do_reset_stack_ = false;
+  };
+
  public:
   ThreadImpl(Zone* zone, CodeMap* codemap,
-             Handle<WasmInstanceObject> instance_object,
-             Handle<Cell> reference_stack_cell)
+             Handle<WasmInstanceObject> instance_object)
       : codemap_(codemap),
         isolate_(instance_object->GetIsolate()),
         instance_object_(instance_object),
-        reference_stack_cell_(reference_stack_cell),
         frames_(zone),
         activations_(zone) {}
 
@@ -1148,9 +1186,12 @@ class ThreadImpl {
     DCHECK_EQ(current_activation().fp, frames_.size());
     InterpreterCode* code = codemap()->GetCode(function);
     size_t num_params = function->sig->parameter_count();
-    EnsureStackSpace(num_params);
-    Push(args, num_params);
-    PushFrame(code);
+    {
+      ReferenceStackScope reference_stack_scope(this);
+      EnsureStackSpace(num_params);
+      Push(args, num_params);
+      PushFrame(code);
+    }
   }
 
   WasmInterpreter::State Run(int num_steps = -1) {
@@ -1165,7 +1206,10 @@ class ThreadImpl {
       TRACE("  => Run(%d)\n", num_steps);
     }
     state_ = WasmInterpreter::RUNNING;
-    Execute(frames_.back().code, frames_.back().pc, num_steps);
+    {
+      ReferenceStackScope reference_stack_scope(this);
+      Execute(frames_.back().code, frames_.back().pc, num_steps);
+    }
     // If state_ is STOPPED, the current activation must be fully unwound.
     DCHECK_IMPLIES(state_ == WasmInterpreter::STOPPED,
                    current_activation().fp == frames_.size());
@@ -1194,7 +1238,17 @@ class ThreadImpl {
     Activation act = current_activation();
     // Current activation must be finished.
     DCHECK_EQ(act.fp, frames_.size());
-    return GetStackValue(act.sp + index);
+    Handle<Object> outer_handle;
+    {
+      ReferenceStackScope reference_stack_scope(this);
+      WasmValue inner_result = GetStackValue(act.sp + index);
+      if (!ValueTypes::IsReferenceType(inner_result.type())) {
+        return inner_result;
+      }
+      Handle<Object> inner_handle = inner_result.to_anyref();
+      outer_handle = reference_stack_scope.CloseAndEscape(inner_handle);
+    }
+    return WasmValue(outer_handle);
   }
 
   WasmValue GetStackValue(sp_t index) {
@@ -1383,17 +1437,12 @@ class ThreadImpl {
       thread->reference_stack().FillWithHoles(ref_index, ref_index + count);
     }
 
-    static bool IsClearedValue(ThreadImpl* thread, sp_t index) {
-      int ref_index = static_cast<int>(index);
-      Isolate* isolate = thread->isolate_;
-      return thread->reference_stack().is_the_hole(isolate, ref_index);
-    }
-
    private:
     WasmValue value_;
   };
 
   friend class InterpretedFrameImpl;
+  friend class ReferenceStackScope;
 
   CodeMap* codemap_;
   Isolate* isolate_;
@@ -3559,6 +3608,7 @@ class ThreadImpl {
     DCHECK_GT(frames_.size(), 0);
     // Check that we don't pop into locals.
     DCHECK_GE(StackHeight() - n, frames_.back().llimit());
+    ReferenceStackScope reference_stack_scope(this);
     StackValue::ClearValues(this, StackHeight() - n, n);
     sp_ -= n;
   }
@@ -3569,10 +3619,18 @@ class ThreadImpl {
     return Pop();
   }
 
+#if defined(DEBUG)
+  bool IsClearedValue(ThreadImpl* thread, sp_t index) {
+    int ref_index = static_cast<int>(index);
+    Isolate* isolate = thread->isolate_;
+    return thread->reference_stack().is_the_hole(isolate, ref_index);
+  }
+#endif
+
   void Push(WasmValue val) {
     DCHECK_NE(kWasmStmt, val.type());
     DCHECK_LE(1, stack_limit_ - sp_);
-    DCHECK(StackValue::IsClearedValue(this, StackHeight()));
+    DCHECK(IsClearedValue(this, StackHeight()));
     StackValue stack_value(val, this, StackHeight());
     // Note that {StackHeight} depends on the current {sp} value, hence this
     // operation is split into two statements to ensure proper evaluation order.
@@ -3590,6 +3648,7 @@ class ThreadImpl {
   void ResetStack(sp_t new_height) {
     DCHECK_LE(new_height, StackHeight());  // Only allowed to shrink.
     int count = static_cast<int>(StackHeight() - new_height);
+    ReferenceStackScope reference_stack_scope(this);
     StackValue::ClearValues(this, new_height, count);
     sp_ = stack_.get() + new_height;
   }
@@ -4031,16 +4090,10 @@ class WasmInterpreterInternals : public ZoneObject {
       : module_bytes_(wire_bytes.start(), wire_bytes.end(), zone),
         codemap_(module, module_bytes_.data(), zone),
         threads_(zone) {
-    Isolate* isolate = instance_object->GetIsolate();
-    Handle<Cell> reference_stack = isolate->global_handles()->Create(
-        *isolate->factory()->NewCell(isolate->factory()->empty_fixed_array()));
-    threads_.emplace_back(zone, &codemap_, instance_object, reference_stack);
+    threads_.emplace_back(zone, &codemap_, instance_object);
   }
 
-  ~WasmInterpreterInternals() {
-    DCHECK_EQ(1, threads_.size());
-    GlobalHandles::Destroy(threads_[0].reference_stack_cell().location());
-  }
+  void Destroy() { DCHECK_EQ(1, threads_.size()); }
 };
 
 namespace {
@@ -4071,7 +4124,7 @@ WasmInterpreter::WasmInterpreter(Isolate* isolate, const WasmModule* module,
       internals_(new (&zone_) WasmInterpreterInternals(
           &zone_, module, wire_bytes, MakeWeak(isolate, instance_object))) {}
 
-WasmInterpreter::~WasmInterpreter() { internals_->~WasmInterpreterInternals(); }
+WasmInterpreter::~WasmInterpreter() { internals_->Destroy(); }
 
 void WasmInterpreter::Run() { internals_->threads_[0].Run(); }
 
