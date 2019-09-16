@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5b0c955_5e3aead5",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-16T09:02:50Z",
+      "side": 1,
+      "message": "I think holder could actually be a JSObject but I am not so sure. Let me know if we need to change this.",
+      "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd5ea86_d57f0238",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-16T09:02:50Z",
+      "side": 1,
+      "message": "Same as above about holder.",
+      "revId": "314c9d8fdaac03d9620beb002a5adb6886a6a9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
