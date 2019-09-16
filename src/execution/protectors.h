@@ -21,8 +21,14 @@ class Protectors : public AllStatic {
 #define DECLARED_PROTECTORS_ON_ISOLATE(V)                                     \
   V(ArraySpeciesLookupChain, ArraySpeciesProtector, array_species_protector)  \
   V(ArrayConstructor, ArrayConstructorProtector, array_constructor_protector) \
+  V(ArrayIteratorLookupChain, ArrayIteratorProtector,                         \
+    array_iterator_protector)                                                 \
+  V(MapIteratorLookupChain, MapIteratorProtector, map_iterator_protector)     \
   V(PromiseSpeciesLookupChain, PromiseSpeciesProtector,                       \
     promise_species_protector)                                                \
+  V(SetIteratorLookupChain, SetIteratorProtector, set_iterator_protector)     \
+  V(StringIteratorLookupChain, StringIteratorProtector,                       \
+    string_iterator_protector)                                                \
   V(TypedArraySpeciesLookupChain, TypedArraySpeciesProtector,                 \
     typed_array_species_protector)
 
