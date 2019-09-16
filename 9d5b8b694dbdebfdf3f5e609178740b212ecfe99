@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "b3cdca23_14936858",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-16T07:33:27Z",
+      "side": 1,
+      "message": "Some builtin implementations (like this one) have spec steps as comments. \u00272.\u0027 means this is spec step 2. IMO the comment is useful in this case to explain why the spec step is being skipped.",
+      "parentUuid": "df1f461c_4369a4a5",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "9d5b8b694dbdebfdf3f5e609178740b212ecfe99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf75a71e_108fe633",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 2
