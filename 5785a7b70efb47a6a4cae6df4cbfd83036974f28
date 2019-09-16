@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704ad42e_5ecaf79d",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-09-16T19:47:58Z",
+      "side": 1,
+      "message": "Why does operand2 need to be a register?",
+      "revId": "5785a7b70efb47a6a4cae6df4cbfd83036974f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
