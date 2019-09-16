@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d491acd_3160b289",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T12:26:25Z",
+      "side": 1,
+      "message": "Yes and also there is a CHECK that the representation is kTagged, and making this TVARIABLE(Name, ..) gives it kTaggedPointer - and if I change that DCHECK the other callers fail the DCHECK. I\u0027ll update them all together instead.",
+      "parentUuid": "511e1c72_4b9c065e",
+      "range": {
+        "startLine": 388,
+        "startChar": 36,
+        "endLine": 388,
+        "endChar": 66
+      },
+      "revId": "a0e457cb84381dd87d10b20086c6174ab2074e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80288571_ff12fee4",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a0e457cb84381dd87d10b20086c6174ab2074e1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93637e9a_1aa53095",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T12:26:25Z",
+      "side": 1,
+      "message": "Yup.",
+      "parentUuid": "80288571_ff12fee4",
+      "range": {
+        "startLine": 1378,
+        "startChar": 34,
+        "endLine": 1378,
+        "endChar": 62
+      },
+      "revId": "a0e457cb84381dd87d10b20086c6174ab2074e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "844fb082_7c50c9b8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T12:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f31314f9_9de464ea",
+      "range": {
+        "startLine": 1211,
+        "startChar": 6,
+        "endLine": 1211,
+        "endChar": 11
+      },
+      "revId": "a0e457cb84381dd87d10b20086c6174ab2074e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "515928af_05e5e913",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "a0e457cb84381dd87d10b20086c6174ab2074e1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf502fa7_ddb1b774",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9721,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-16T12:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "515928af_05e5e913",
+      "range": {
+        "startLine": 9721,
+        "startChar": 6,
+        "endLine": 9721,
+        "endChar": 11
+      },
+      "revId": "a0e457cb84381dd87d10b20086c6174ab2074e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
