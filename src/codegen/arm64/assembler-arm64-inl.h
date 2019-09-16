@@ -92,6 +92,17 @@ inline void CPURegList::Remove(int code) {
   list_ &= ~(1ULL << code);
 }
 
+inline int CPURegList::PopLowestIndexAsCode() {
+  if (IsEmpty()) {
+    return 0;
+  }
+  int index = base::bits::CountTrailingZeros64(list_);
+  DCHECK((1LL << index) & list_);
+  Remove(index);
+
+  return index;
+}
+
 inline Register Register::XRegFromCode(unsigned code) {
   if (code == kSPRegInternalCode) {
     return sp;

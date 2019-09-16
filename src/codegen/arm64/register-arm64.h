@@ -636,6 +636,7 @@ class V8_EXPORT_PRIVATE CPURegList {
   void Align();
 
   CPURegister PopLowestIndex();
+  int PopLowestIndexAsCode();
   CPURegister PopHighestIndex();
 
   // AAPCS64 callee-saved registers.
