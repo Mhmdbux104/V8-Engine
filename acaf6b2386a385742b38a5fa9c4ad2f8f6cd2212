@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87958106_92020bf9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "Let\u0027s call this FunctionalSet.\n\nThere should be no inheritance, or the inheritance should be private, such that a user cannot break the uniqueness invariant.",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 16
+      },
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f99400d_26a4db66",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "Just \"Add\" is fine then.",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 16
+      },
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "083da61a_3cf8eebf",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "Are you sure this doesn\u0027t create a copy? I\u0027d have written \"auto\u0026\" or \"auto const\u0026\" but I\u0027m not sure myself. Same below.",
+      "range": {
+        "startLine": 238,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 15
+      },
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b696628_661f698e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "I\u0027d expect this to be be \"this \u003e\u003d other\" but you implemented \"other \u003e\u003d this\".",
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc0393f_d6aeaaca",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "return std:all_of(other.begin(), other.end(), [\u0026](T const\u0026 other_elem) {\n  return std::any_of(this-\u003ebegin(), this-\u003eend(), [\u0026](T const\u0026 this_elem) {\n    return equal_to(this_elem, other_elem);\n  };\n});\n\n(Note that I\u0027m swapping the direction here.)",
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da85575a_a4525681",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "IsEmpty",
+      "range": {
+        "startLine": 258,
+        "startChar": 7,
+        "endLine": 258,
+        "endChar": 12
+      },
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49d5954_4d691af4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "Clear",
+      "range": {
+        "startLine": 260,
+        "startChar": 7,
+        "endLine": 260,
+        "endChar": 12
+      },
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31e4343_727d5b4e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "This has linear complexity but all we need to do is reset elements_ to nullptr. Please add a method for that to function-list.h.",
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad341cd3_5d94cbc7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "This is not needed anymore.",
+      "range": {
+        "startLine": 580,
+        "startChar": 13,
+        "endLine": 580,
+        "endChar": 23
+      },
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603bb300_c7bdb736",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-16T12:22:06Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "acaf6b2386a385742b38a5fa9c4ad2f8f6cd2212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
