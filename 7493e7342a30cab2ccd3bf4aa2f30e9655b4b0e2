@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98e7f26a_88fb1dcf",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-09-16T14:12:10Z",
+      "side": 1,
+      "message": "looking at the libc++ implementation of copy_n, I don\u0027t think this is necessary, it seems to switch to memmove when SrcType and DstType are the same (should be after the make_unsigned) and trivially_copy_assignable.",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 11
+      },
+      "revId": "7493e7342a30cab2ccd3bf4aa2f30e9655b4b0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
