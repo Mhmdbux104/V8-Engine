@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "375101a5_c0119483",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-16T12:40:34Z",
+      "side": 0,
+      "message": "is it guaranteed that the padding is smaller than the region?",
+      "revId": "4a2d10586903e7a40cff1d308c2b8c90a8676fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
