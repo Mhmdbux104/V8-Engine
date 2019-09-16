@@ -39,6 +39,7 @@ class RememberedSetOperations {
     }
   }
 
+  template <AccessMode access_mode>
   static void RemoveRange(SlotSet* slot_set, MemoryChunk* chunk, Address start,
                           Address end, SlotSet::EmptyBucketMode mode) {
     if (slot_set != nullptr) {
@@ -84,7 +85,7 @@ class RememberedSet : public AllStatic {
  public:
   // Given a page and a slot in that page, this function adds the slot to the
   // remembered set.
-  template <AccessMode access_mode = AccessMode::ATOMIC>
+  template <AccessMode access_mode>
   static void Insert(MemoryChunk* chunk, Address slot_addr) {
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type, access_mode>();
@@ -121,10 +122,12 @@ class RememberedSet : public AllStatic {
 
   // Given a page and a range of slots in that page, this function removes the
   // slots from the remembered set.
+  template <AccessMode access_mode>
   static void RemoveRange(MemoryChunk* chunk, Address start, Address end,
                           SlotSet::EmptyBucketMode mode) {
     SlotSet* slot_set = chunk->slot_set<type>();
-    RememberedSetOperations::RemoveRange(slot_set, chunk, start, end, mode);
+    RememberedSetOperations::RemoveRange<access_mode>(slot_set, chunk, start,
+                                                      end, mode);
   }
 
   // Iterates and filters the remembered set with the given callback.
@@ -368,7 +371,7 @@ class UpdateTypedSlotHelper {
 
 class RememberedSetSweeping {
  public:
-  template <AccessMode access_mode = AccessMode::ATOMIC>
+  template <AccessMode access_mode>
   static void Insert(MemoryChunk* chunk, Address slot_addr) {
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->sweeping_slot_set<access_mode>();
@@ -380,11 +383,13 @@ class RememberedSetSweeping {
 
   // Given a page and a range of slots in that page, this function removes the
   // slots from the remembered set.
+  template <AccessMode access_mode>
   static void RemoveRange(MemoryChunk* chunk, Address start, Address end,
                           SlotSet::EmptyBucketMode mode) {
     DCHECK(!chunk->SweepingDone());
     SlotSet* slot_set = chunk->sweeping_slot_set();
-    RememberedSetOperations::RemoveRange(slot_set, chunk, start, end, mode);
+    RememberedSetOperations::RemoveRange<access_mode>(slot_set, chunk, start,
+                                                      end, mode);
   }
 
   // Iterates and filters the remembered set in the given memory chunk with

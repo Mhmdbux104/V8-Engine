@@ -5578,8 +5578,8 @@ void Heap::ClearRecordedSlotRange(Address start, Address end) {
 
     if (!page->SweepingDone()) {
       store_buffer()->MoveAllEntriesToRememberedSet();
-      RememberedSet<OLD_TO_NEW>::RemoveRange(page, start, end,
-                                             SlotSet::KEEP_EMPTY_BUCKETS);
+      RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+          page, start, end, SlotSet::KEEP_EMPTY_BUCKETS);
     }
   }
 #endif

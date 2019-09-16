@@ -870,7 +870,7 @@ void Page::MergeOldToNewRememberedSets() {
       this,
       [this](MaybeObjectSlot slot) {
         Address address = slot.address();
-        RememberedSetSweeping::Insert(this, address);
+        RememberedSetSweeping::Insert<AccessMode::NON_ATOMIC>(this, address);
         return KEEP_SLOT;
       },
       SlotSet::KEEP_EMPTY_BUCKETS);
@@ -3971,10 +3971,10 @@ Address LargePage::GetAddressToShrink(Address object_address,
 }
 
 void LargePage::ClearOutOfLiveRangeSlots(Address free_start) {
-  RememberedSet<OLD_TO_NEW>::RemoveRange(this, free_start, area_end(),
-                                         SlotSet::FREE_EMPTY_BUCKETS);
-  RememberedSet<OLD_TO_OLD>::RemoveRange(this, free_start, area_end(),
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW>::RemoveRange<AccessMode::ATOMIC>(
+      this, free_start, area_end(), SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_OLD>::RemoveRange<AccessMode::ATOMIC>(
+      this, free_start, area_end(), SlotSet::FREE_EMPTY_BUCKETS);
   RememberedSet<OLD_TO_NEW>::RemoveRangeTyped(this, free_start, area_end());
   RememberedSet<OLD_TO_OLD>::RemoveRangeTyped(this, free_start, area_end());
 }
