@@ -379,6 +379,8 @@ bool SourceTextModule::RunInitializationCode(Isolate* isolate,
   }
   DCHECK_EQ(*function, Handle<JSGeneratorObject>::cast(generator)->function());
   module->set_code(JSGeneratorObject::cast(*generator));
+  module->set_async(
+      IsAsyncModule(function->shared().scope_info().function_kind()));
   return true;
 }
 
