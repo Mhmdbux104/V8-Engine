@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "52ae9b82_b64dd5a4",
+        "filename": "src/compiler/persistent-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-16T14:21:10Z",
+      "side": 1,
+      "message": "The intention was for PersistentMap to represent maps/functions in the mathematical sense, that is, not even to have a concept of \"containing\". The default-constructed PersistentMap therefore represents the function that maps everything to the default value. This was a conscious decision: in compiler optimizations, we are often interested in equality of a map to compute a fixed point, and in this case it can be confusing to distinguish between mapping to the default value and not containing a key when it doesn\u0027t make sense semantically. When we need a concept of \"containing\", we can always use PersistentMap\u003cKey, base::Optional\u003cValue\u003e\u003e, which is equivalent to std::map\u003cKey, Value\u003e.\n\nFor sets, I agree that Contains() and Add() is more intuitive than Set(_, true) and Get(). How about adding a new template\n\ntemplate \u003cclass Key, class Value, class Hasher \u003d base::hash\u003cKey\u003e\u003e\nclass PersistentSet : public PersistentMap\u003cKey, bool, Hasher\u003e {\n\nbool Contains(...\nvoid Add(...\n...\n\nThis should probably also override Zip to produce an iterator dropping the value (which is guaranteed to be true in this case).\n\nWe could also define something like PersistentPartialMap\u003cK,V\u003e that desugars to PersistentMap\u003cK, base::Optional\u003cV\u003e\u003e and offers Delete and Contains methods. I\u0027d just like the existence of Delete and Contains to be aligned with the underlying semantics.",
+      "parentUuid": "43910007_676fd4de",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25e5ce72_d781ac18",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "9b443007_5442f34f",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-16T14:21:10Z",
+      "side": 1,
+      "message": "It\u0027s not an ordered data-structure, so similar to std::unordered_set, it doesn\u0027t. But it has a deterministic order, which is what the Zip exploits to achieve linear complexity.",
+      "parentUuid": "7044d977_f7dc9811",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13cc57bf_bbf4bafe",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "clang wasn\u0027t satisfied with the iterator definition; I can look up the exact error in a bit.",
       "parentUuid": "13cc57bf_bbf4bafe",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646fce44_7459aede",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-09-16T14:21:10Z",
+      "side": 1,
+      "message": "That would be interesting, since we do use it already in escape-analysis.cc:414.",
+      "parentUuid": "54689ca6_70ec1f4b",
       "range": {
         "startLine": 494,
         "startChar": 2,
