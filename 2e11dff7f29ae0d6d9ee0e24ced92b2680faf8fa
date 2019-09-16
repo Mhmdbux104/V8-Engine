@@ -142,6 +142,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253ebfa0_8541bbd4",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-09-16T12:09:19Z",
+      "side": 0,
+      "message": "I\u0027d say $person_uses_cross_build and $person_works_on_wasm are independent variables. Since most web sites don\u0027t use wasm, I\u0027d guess nobody would notice that for a while. So I think that\u0027s fine.",
+      "parentUuid": "c2ef3366_d3fd71af",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
