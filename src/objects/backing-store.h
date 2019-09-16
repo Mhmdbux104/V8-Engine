@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "include/v8-internal.h"
 #include "src/handles/handles.h"
 
 namespace v8 {
@@ -34,7 +35,7 @@ struct SharedWasmMemoryData;
 // and the destructor frees the memory (and page allocation if necessary).
 // Backing stores can also *wrap* embedder-allocated memory. In this case,
 // they do not own the memory, and upon destruction, they do not deallocate it.
-class V8_EXPORT_PRIVATE BackingStore {
+class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
  public:
   ~BackingStore();
 

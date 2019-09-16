@@ -206,20 +206,27 @@ i::wasm::ModuleWireBytes GetFirstArgumentAsBytes(
   if (source->IsArrayBuffer()) {
     // A raw array buffer was passed.
     Local<ArrayBuffer> buffer = Local<ArrayBuffer>::Cast(source);
-    ArrayBuffer::Contents contents = buffer->GetContents();
-
-    start = reinterpret_cast<const uint8_t*>(contents.Data());
-    length = contents.ByteLength();
+    auto backing_store = buffer->GetBackingStore();
+    if (backing_store) {
+      start = reinterpret_cast<const uint8_t*>(backing_store->Data());
+      length = backing_store->ByteLength();
+      CHECK_EQ(buffer->ByteLength(), length);
+    } else {
+      start = nullptr;
+      length = 0;
+    }
     *is_shared = buffer->IsSharedArrayBuffer();
   } else if (source->IsTypedArray()) {
     // A TypedArray was passed.
     Local<TypedArray> array = Local<TypedArray>::Cast(source);
     Local<ArrayBuffer> buffer = array->Buffer();
 
-    ArrayBuffer::Contents contents = buffer->GetContents();
+    auto backing_store = buffer->GetBackingStore();
 
-    start =
-        reinterpret_cast<const uint8_t*>(contents.Data()) + array->ByteOffset();
+    start = backing_store
+                ? reinterpret_cast<const uint8_t*>(backing_store->Data()) +
+                      array->ByteOffset()
+                : nullptr;
     length = array->ByteLength();
     *is_shared = buffer->IsSharedArrayBuffer();
   } else {
