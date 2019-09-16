@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7a6093eb_7c9b3565",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T12:16:46Z",
+      "side": 1,
+      "message": "Oh, looking at this again, adding another parameter does not make sense. The function {FarJumpSlotIndexToOffset} is used for both runtime stub slots, and function slots. Both are part of the same index space. So the distinction has to happen at the call site. Adding another function also does not prevent users from forgetting to add the runtime stub count. Thus leaving this as is.",
+      "parentUuid": "e322ff3f_e2681813",
+      "range": {
+        "startLine": 1169,
+        "startChar": 6,
+        "endLine": 1169,
+        "endChar": 36
+      },
+      "revId": "03a24fd567fd357864eaa63bf31db91c8493b58c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32ef36d5_178154e2",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
@@ -141,6 +165,30 @@
       "revId": "03a24fd567fd357864eaa63bf31db91c8493b58c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3fc33d_887d0cfb",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T12:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b0cd2e2_e716236d",
+      "range": {
+        "startLine": 1172,
+        "startChar": 2,
+        "endLine": 1177,
+        "endChar": 25
+      },
+      "revId": "03a24fd567fd357864eaa63bf31db91c8493b58c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
