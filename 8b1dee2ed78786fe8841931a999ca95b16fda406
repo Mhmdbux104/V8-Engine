@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a22cb2_f3c417ef",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-16T12:24:46Z",
+      "side": 1,
+      "message": "Note: I discussed this with Michi, and he was fine with adding this include in src/utils.",
+      "revId": "8b1dee2ed78786fe8841931a999ca95b16fda406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
