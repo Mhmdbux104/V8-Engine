@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3032476c_3a0a2fff",
+        "filename": "test/intl/general/supported-locales-of.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T09:50:21Z",
+      "side": 1,
+      "message": "nit: useless assignment (cf. line 80). Again below.\n\nYou can make these even more concise by using arrow functions:\n\n  assertThrows(() \u003d\u003e service.supportedLocalesOf(\"x-twain\"), RangeError);",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "79357a324d89c766163b2fe01e161edb42dfc60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c539144_7f34b39d",
+        "filename": "test/intl/list-format/resolved-options.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T09:50:21Z",
+      "side": 1,
+      "message": "Isn\u0027t this now equivalent to the \u0027xyz\u0027 test right above?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 66
+      },
+      "revId": "79357a324d89c766163b2fe01e161edb42dfc60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae1fcaa_42ee3df2",
+        "filename": "test/intl/relative-time-format/resolved-options.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-09-16T09:50:21Z",
+      "side": 1,
+      "message": "Isn\u0027t this now equivalent to the \u0027xyz\u0027 test in line 146ff.?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 74
+      },
+      "revId": "79357a324d89c766163b2fe01e161edb42dfc60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
