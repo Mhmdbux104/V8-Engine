@@ -46,6 +46,30 @@
       "revId": "ec0ff0770ca92ba447cbbbbc60ea970b4243f327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b6fb42_ded4f596",
+        "filename": "src/base/file-utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-16T12:18:44Z",
+      "side": 1,
+      "message": "Yeah strncat does seem kind of pointless here. Also path_separator should really be called path_separator_index... ok I\u0027m going to stop looking at the code now :D.\n\nAgreed there\u0027s no need to add tests for fixing compiler warnings",
+      "parentUuid": "77f9b698_1ba1f1ac",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "ec0ff0770ca92ba447cbbbbc60ea970b4243f327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
