@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19f04f37_93c1e18e",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-17T10:25:11Z",
+      "side": 1,
+      "message": "You should be able to use the DISALLOW_COPY_AND_ASSIGN macro for this.",
+      "revId": "ce53641f35ea1a1a9fa72041a5c56b111f47449e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
