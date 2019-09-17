@@ -601,6 +601,20 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
     __ cmovq(zero, dst, tmp1);                   \
   } while (false)
 
+#define ASSEMBLE_FMA(opcode, no_fma_opcode)                           \
+  do {                                                                \
+    if (CpuFeatures::IsSupported(FMA3)) {                             \
+      CpuFeatureScope fma3_scope(tasm(), FMA3);                       \
+      __ opcode(i.OutputSimd128Register(), i.InputSimd128Register(1), \
+                i.InputSimd128Register(2));                           \
+    } else {                                                          \
+      XMMRegister tmp = i.TempSimd128Register(0);                     \
+      __ movapd(tmp, i.InputSimd128Register(2));                      \
+      __ mulpd(tmp, i.InputSimd128Register(1));                       \
+      __ no_fma_opcode(i.OutputSimd128Register(), tmp);               \
+    }                                                                 \
+  } while (false)
+
 void CodeGenerator::AssembleDeconstructFrame() {
   unwinding_info_writer_.MarkFrameDeconstructed(__ pc_offset());
   __ movq(rsp, rbp);
@@ -2371,6 +2385,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ cmplepd(i.OutputSimd128Register(), i.InputSimd128Register(1));
       break;
     }
+    case kX64F64x2Qfma:
+      ASSEMBLE_FMA(vfmadd231pd, addpd);
+      break;
+    case kX64F64x2Qfms:
+      ASSEMBLE_FMA(vfnmadd231pd, subpd);
+      break;
     // TODO(gdeepti): Get rid of redundant moves for F32x4Splat/Extract below
     case kX64F32x4Splat: {
       XMMRegister dst = i.OutputSimd128Register();
@@ -2543,6 +2563,32 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kX64F32x4Le: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
       __ cmpleps(i.OutputSimd128Register(), i.InputSimd128Register(1));
+      break;
+    }
+    case kX64F32x4Qfma: {
+      if (CpuFeatures::IsSupported(FMA3)) {
+        CpuFeatureScope fma3_scope(tasm(), FMA3);
+        __ vfmadd231ps(i.OutputSimd128Register(), i.InputSimd128Register(1),
+                       i.InputSimd128Register(2));
+      } else {
+        XMMRegister tmp = i.TempSimd128Register(0);
+        __ movaps(tmp, i.InputSimd128Register(2));
+        __ mulps(tmp, i.InputSimd128Register(1));
+        __ addps(i.OutputSimd128Register(), tmp);
+      }
+      break;
+    }
+    case kX64F32x4Qfms: {
+      if (CpuFeatures::IsSupported(FMA3)) {
+        CpuFeatureScope fma3_scope(tasm(), FMA3);
+        __ vfnmadd231ps(i.OutputSimd128Register(), i.InputSimd128Register(1),
+                        i.InputSimd128Register(2));
+      } else {
+        XMMRegister tmp = i.TempSimd128Register(0);
+        __ movaps(tmp, i.InputSimd128Register(2));
+        __ mulps(tmp, i.InputSimd128Register(1));
+        __ subps(i.OutputSimd128Register(), tmp);
+      }
       break;
     }
     case kX64I64x2Splat: {
@@ -3998,6 +4044,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #undef ASSEMBLE_SIMD_PUNPCK_SHUFFLE
 #undef ASSEMBLE_SIMD_IMM_SHUFFLE
 #undef ASSEMBLE_SIMD_ALL_TRUE
+#undef ASSEMBLE_FMA
 
 namespace {
 
