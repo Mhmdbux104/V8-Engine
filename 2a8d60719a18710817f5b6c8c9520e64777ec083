@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e610009_0a561d62",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-17T11:24:09Z",
+      "side": 1,
+      "message": "FYI: Torque generates properly typed field accessors for classes defined in Torque. See TorqueGeneratedExportedMacrosAssembler::LoadCellValue() for example.",
+      "revId": "2a8d60719a18710817f5b6c8c9520e64777ec083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
