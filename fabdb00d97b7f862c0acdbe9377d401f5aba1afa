@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "91617adc_7993ad1b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-17T14:53:33Z",
+      "side": 1,
+      "message": "Yes this is intentional since key isn\u0027t a Name at this point, it will be set in TryToName below.",
+      "parentUuid": "2533aeb2_1447a6db",
+      "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f33ddb7f_db612cfe",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-17T13:00:31Z",
       "side": 1,
       "message": "Are we sure this would be a Name at this point? Does TryInternalizeString only work with Strings?",
+      "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536f4b58_a8f04edc",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-17T14:53:33Z",
+      "side": 1,
+      "message": "Yes TryInternalizeString only works with strings, and if we get to if_notunique then it is a string (otherwise we would TryToName would have jumped to slow).",
+      "parentUuid": "f33ddb7f_db612cfe",
       "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -71,6 +107,30 @@
       "side": 1,
       "message": "Yup seems like it should, removing this.",
       "parentUuid": "15792695_9a162f16",
+      "range": {
+        "startLine": 3005,
+        "startChar": 5,
+        "endLine": 3005,
+        "endChar": 24
+      },
+      "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd98714c_117feb0c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-17T14:53:33Z",
+      "side": 1,
+      "message": "Turns out this is needed since TryToName only overwrites it if it is unique. I\u0027ve reworked this with a var_name which is set here and passed to TryInternalizeString if TryToName finds the name is not unique.",
+      "parentUuid": "f1de6019_06decb33",
       "range": {
         "startLine": 3005,
         "startChar": 5,
