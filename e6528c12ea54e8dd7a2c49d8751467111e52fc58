@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea3102b7_33f509b4",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-17T07:09:25Z",
+      "side": 1,
+      "message": "I\u0027d prefer to add a flag indicating that we\u0027re coming from the debugger to GetFunctionFromEval and skipping LookupEval and PutEval directly there with a check that makes it clear that it\u0027s for the debugger. E.g.,\n\nenum class EvalOrigin { kJavaScript, kDebugger }\nif (origin !\u003d EvalOrigin::kDebugger) { ... }",
+      "revId": "e6528c12ea54e8dd7a2c49d8751467111e52fc58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
