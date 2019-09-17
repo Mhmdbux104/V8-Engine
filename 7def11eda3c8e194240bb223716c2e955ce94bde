@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0a8c62a3_28176833",
+        "filename": "src/compiler/persistent-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T06:38:20Z",
+      "side": 1,
+      "message": "Thanks for elaborating, makes sense. I like the PersistentSet idea, but as a separate CL. For this one, I\u0027ll just switch over to bool values and remove contains() and empty().",
+      "parentUuid": "52ae9b82_b64dd5a4",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25e5ce72_d781ac18",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
@@ -117,6 +141,30 @@
       "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a8006d_6f4b9f74",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T06:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e930a462_76925262",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "It\u0027s not an ordered data-structure, so similar to std::unordered_set, it doesn\u0027t. But it has a deterministic order, which is what the Zip exploits to achieve linear complexity.",
       "parentUuid": "7044d977_f7dc9811",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "832b4c55_a45c4756",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T06:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b443007_5442f34f",
       "range": {
         "startLine": 450,
         "startChar": 0,
@@ -259,6 +331,30 @@
       "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf440bb4_5cd09165",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T06:38:20Z",
+      "side": 1,
+      "message": "Huh, double-checked and you\u0027re right, it works. The iterator error I saw back then must\u0027ve been elsewhere.. Done.",
+      "parentUuid": "646fce44_7459aede",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
