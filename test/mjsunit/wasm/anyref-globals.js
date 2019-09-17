@@ -580,6 +580,16 @@ function dummy_func() {
       instance.exports.get_anyfunc_global());
 })();
 
+(function TestInvalidRefFuncGlobal() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  const g_func = builder.addGlobal(kWasmAnyFunc, true);
+  // We set an invalid function index. this should cause a compilation error.
+  g_func.function_index = 6;
+
+  assertThrows(() => builder.instantiate(), WebAssembly.CompileError);
+})();
+
 (function TestRefFuncGlobalInitWithImport() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
