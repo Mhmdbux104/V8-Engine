@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a60cfe9_a240b7df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-17T15:51:45Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "0bea5b6e25126b9652b709d3dea36ee4e7f1feeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a217c9fd_8f00552d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-17T15:51:45Z",
+      "side": 1,
+      "message": "Honest question: Does it make sense to use a union type here?\nIt was introduced to Torque in https://crrev.com/c/1076132.",
+      "revId": "0bea5b6e25126b9652b709d3dea36ee4e7f1feeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
