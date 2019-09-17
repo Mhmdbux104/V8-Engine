@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9bb38d2_7d6c8c40",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-17T09:32:07Z",
+      "side": 1,
+      "message": "Nit: context.equals(other.context)",
+      "revId": "b30967343cd2cb2f12d87fa56ce9af78329bc0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6308279d_e67757ef",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-17T09:32:07Z",
+      "side": 1,
+      "message": "As discussed this isn\u0027t true in general. Please remove.",
+      "revId": "b30967343cd2cb2f12d87fa56ce9af78329bc0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bec1d7f_cef70d74",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-17T09:32:07Z",
+      "side": 1,
+      "message": "feedback_vector_.equals(other.feedback_vector_)",
+      "revId": "b30967343cd2cb2f12d87fa56ce9af78329bc0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
