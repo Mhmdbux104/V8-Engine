@@ -122,7 +122,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
   TNode<Map> microtask_map = LoadMap(microtask);
   TNode<Uint16T> microtask_type = LoadMapInstanceType(microtask_map);
 
-  VARIABLE(var_exception, MachineRepresentation::kTagged, TheHoleConstant());
+  TVARIABLE(HeapObject, var_exception, TheHoleConstant());
   Label if_exception(this, Label::kDeferred);
   Label is_callable(this), is_callback(this),
       is_promise_fulfill_reaction_job(this),
@@ -314,7 +314,8 @@ void MicrotaskQueueBuiltinsAssembler::SetCurrentContext(
 
 TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetEnteredContextCount() {
   auto ref = ExternalReference::handle_scope_implementer_address(isolate());
-  Node* hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
+  TNode<RawPtrT> hsi = UncheckedCast<RawPtrT>(
+      Load(MachineType::Pointer(), ExternalConstant(ref)));
 
   using ContextStack = DetachableVector<Context>;
   TNode<IntPtrT> size_offset =
@@ -330,7 +331,8 @@ void MicrotaskQueueBuiltinsAssembler::EnterMicrotaskContext(
   CSA_ASSERT(this, IsNativeContext(native_context));
 
   auto ref = ExternalReference::handle_scope_implementer_address(isolate());
-  Node* hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
+  TNode<RawPtrT> hsi = UncheckedCast<RawPtrT>(
+      Load(MachineType::Pointer(), ExternalConstant(ref)));
 
   using ContextStack = DetachableVector<Context>;
   TNode<IntPtrT> capacity_offset =
@@ -352,7 +354,8 @@ void MicrotaskQueueBuiltinsAssembler::EnterMicrotaskContext(
     TNode<IntPtrT> data_offset =
         IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
                        ContextStack::kDataOffset);
-    Node* data = Load(MachineType::Pointer(), hsi, data_offset);
+    TNode<RawPtrT> data =
+        UncheckedCast<RawPtrT>(Load(MachineType::Pointer(), hsi, data_offset));
     StoreFullTaggedNoWriteBarrier(data, TimesSystemPointerSize(size),
                                   native_context);
 
@@ -364,7 +367,8 @@ void MicrotaskQueueBuiltinsAssembler::EnterMicrotaskContext(
     TNode<IntPtrT> flag_data_offset =
         IntPtrConstant(HandleScopeImplementer::kIsMicrotaskContextOffset +
                        FlagStack::kDataOffset);
-    Node* flag_data = Load(MachineType::Pointer(), hsi, flag_data_offset);
+    TNode<RawPtrT> flag_data = UncheckedCast<RawPtrT>(
+        Load(MachineType::Pointer(), hsi, flag_data_offset));
     StoreNoWriteBarrier(MachineRepresentation::kWord8, flag_data, size,
                         BoolConstant(true));
     StoreNoWriteBarrier(
@@ -393,7 +397,8 @@ void MicrotaskQueueBuiltinsAssembler::EnterMicrotaskContext(
 void MicrotaskQueueBuiltinsAssembler::RewindEnteredContext(
     TNode<IntPtrT> saved_entered_context_count) {
   auto ref = ExternalReference::handle_scope_implementer_address(isolate());
-  Node* hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
+  TNode<RawPtrT> hsi = UncheckedCast<RawPtrT>(
+      Load(MachineType::Pointer(), ExternalConstant(ref)));
 
   using ContextStack = DetachableVector<Context>;
   TNode<IntPtrT> size_offset =
