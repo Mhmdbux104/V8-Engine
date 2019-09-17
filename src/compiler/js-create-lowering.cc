@@ -1073,55 +1073,57 @@ Reduction JSCreateLowering::ReduceJSCreateLiteralArrayOrObject(Node* node) {
   CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
-
-  FeedbackVectorRef feedback_vector(broker(), p.feedback().vector);
-  ObjectRef feedback = feedback_vector.get(p.feedback().slot);
-  // TODO(turbofan):  we should consider creating a ProcessedFeedback for
-  // allocation sites/boiler plates so that we use GetFeedback here. Then
-  // we can eventually get rid of the additional copy of feedback slots that
-  // we currently have in FeedbackVectorData.
-  if (feedback.IsAllocationSite()) {
-    AllocationSiteRef site = feedback.AsAllocationSite();
-    if (site.IsFastLiteral()) {
-      AllocationType allocation = AllocationType::kYoung;
-      if (FLAG_allocation_site_pretenuring) {
-        allocation = dependencies()->DependOnPretenureMode(site);
+  FeedbackSource source(p.feedback());
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForLiteral(source);
+  if (!feedback.IsInsufficient()) {
+    base::Optional<HeapObjectRef> optional_feedback =
+        feedback.AsLiteral().value();
+    if (optional_feedback.has_value() &&
+        optional_feedback.value().IsAllocationSite()) {
+      AllocationSiteRef site = optional_feedback.value().AsAllocationSite();
+      if (site.IsFastLiteral()) {
+        AllocationType allocation = AllocationType::kYoung;
+        if (FLAG_allocation_site_pretenuring) {
+          allocation = dependencies()->DependOnPretenureMode(site);
+        }
+        dependencies()->DependOnElementsKinds(site);
+        JSObjectRef boilerplate = site.boilerplate().value();
+        Node* value = effect =
+            AllocateFastLiteral(effect, control, boilerplate, allocation);
+        ReplaceWithValue(node, value, effect, control);
+        return Replace(value);
       }
-      dependencies()->DependOnElementsKinds(site);
-      JSObjectRef boilerplate = site.boilerplate().value();
-      Node* value = effect =
-          AllocateFastLiteral(effect, control, boilerplate, allocation);
-      ReplaceWithValue(node, value, effect, control);
-      return Replace(value);
     }
   }
+
   return NoChange();
 }
 
 Reduction JSCreateLowering::ReduceJSCreateEmptyLiteralArray(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCreateEmptyLiteralArray, node->opcode());
   FeedbackParameter const& p = FeedbackParameterOf(node->op());
-  FeedbackVectorRef fv(broker(), p.feedback().vector);
-  ObjectRef feedback = fv.get(p.feedback().slot);
-  // TODO(turbofan):  we should consider creating a ProcessedFeedback for
-  // allocation sites/boiler plates so that we use GetFeedback here. Then
-  // we can eventually get rid of the additional copy of feedback slots that
-  // we currently have in FeedbackVectorData.
-  if (feedback.IsAllocationSite()) {
-    AllocationSiteRef site = feedback.AsAllocationSite();
-    DCHECK(!site.PointsToLiteral());
-    MapRef initial_map =
-        native_context().GetInitialJSArrayMap(site.GetElementsKind());
-    AllocationType const allocation =
-        dependencies()->DependOnPretenureMode(site);
-    dependencies()->DependOnElementsKind(site);
-    Node* length = jsgraph()->ZeroConstant();
-    DCHECK(!initial_map.IsInobjectSlackTrackingInProgress());
-    SlackTrackingPrediction slack_tracking_prediction(
-        initial_map, initial_map.instance_size());
-    return ReduceNewArray(node, length, 0, initial_map,
-                          initial_map.elements_kind(), allocation,
-                          slack_tracking_prediction);
+  FeedbackSource source(p.feedback());
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForLiteral(source);
+  if (!feedback.IsInsufficient()) {
+    base::Optional<HeapObjectRef> optional_feedback =
+        feedback.AsLiteral().value();
+    if (optional_feedback.has_value() &&
+        optional_feedback.value().IsAllocationSite()) {
+      AllocationSiteRef site = optional_feedback.value().AsAllocationSite();
+      DCHECK(!site.PointsToLiteral());
+      MapRef initial_map =
+          native_context().GetInitialJSArrayMap(site.GetElementsKind());
+      AllocationType const allocation =
+          dependencies()->DependOnPretenureMode(site);
+      dependencies()->DependOnElementsKind(site);
+      Node* length = jsgraph()->ZeroConstant();
+      DCHECK(!initial_map.IsInobjectSlackTrackingInProgress());
+      SlackTrackingPrediction slack_tracking_prediction(
+          initial_map, initial_map.instance_size());
+      return ReduceNewArray(node, length, 0, initial_map,
+                            initial_map.elements_kind(), allocation,
+                            slack_tracking_prediction);
+    }
   }
   return NoChange();
 }
@@ -1162,18 +1164,17 @@ Reduction JSCreateLowering::ReduceJSCreateLiteralRegExp(Node* node) {
   CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
-
-  FeedbackVectorRef feedback_vector(broker(), p.feedback().vector);
-  ObjectRef feedback = feedback_vector.get(p.feedback().slot);
-  // TODO(turbofan):  we should consider creating a ProcessedFeedback for
-  // allocation sites/boiler plates so that we use GetFeedback here. Then
-  // we can eventually get rid of the additional copy of feedback slots that
-  // we currently have in FeedbackVectorData.
-  if (feedback.IsJSRegExp()) {
-    JSRegExpRef boilerplate = feedback.AsJSRegExp();
-    Node* value = effect = AllocateLiteralRegExp(effect, control, boilerplate);
-    ReplaceWithValue(node, value, effect, control);
-    return Replace(value);
+  FeedbackSource source(p.feedback());
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForLiteral(source);
+  if (!feedback.IsInsufficient()) {
+    base::Optional<HeapObjectRef> optional_boilerplate =
+        feedback.AsLiteral().value();
+    if (optional_boilerplate.has_value()) {
+      JSRegExpRef literal = optional_boilerplate.value().AsJSRegExp();
+      Node* value = effect = AllocateLiteralRegExp(effect, control, literal);
+      ReplaceWithValue(node, value, effect, control);
+      return Replace(value);
+    }
   }
   return NoChange();
 }
