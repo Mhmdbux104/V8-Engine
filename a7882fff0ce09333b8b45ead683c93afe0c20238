@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62b44d74_59b11385",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-09-17T23:19:24Z",
+      "side": 1,
+      "message": "How could we be running microtasks already? I\u0027d think that given the call stack (SourceGroup::Execute -\u003e Shell::ExecuteModule) this should never be re-entrant.",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb3db3ba_55a5b236",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-09-17T23:19:24Z",
+      "side": 1,
+      "message": "Why is this call necessary? Are there other threads that we\u0027re waiting for as well?",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8d29db4_1f452fca",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-09-17T23:19:24Z",
+      "side": 1,
+      "message": "I know we talked about this offline, but as I look at in code it makes me scratch my head a little bit.\n\nIs the problem that we need to have the return value available to our caller so that d8 can exit with an appropriate return code? Would it work instead (maybe not in this CL but in the fullness of time) to integrate with the v8::Platform\u0027s message loop somehow, and queue the rest of the work here as a task on that message loop?",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
