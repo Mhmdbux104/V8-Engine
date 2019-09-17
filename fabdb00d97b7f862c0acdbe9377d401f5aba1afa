@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "2533aeb2_1447a6db",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-17T13:00:31Z",
+      "side": 1,
+      "message": "initial value for var_unique is missing here. Was this intentional?",
+      "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f33ddb7f_db612cfe",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-17T13:00:31Z",
+      "side": 1,
+      "message": "Are we sure this would be a Name at this point? Does TryInternalizeString only work with Strings?",
+      "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15792695_9a162f16",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
