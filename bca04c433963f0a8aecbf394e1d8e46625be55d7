@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7239018d_6094d678",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-17T09:35:50Z",
+      "side": 1,
+      "message": "It seem this entire method is dead. Should we drop it (and the declaration in the \"macro-assembler-arm64.h\" file)?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 0,
+        "endLine": 1465,
+        "endChar": 1
+      },
+      "revId": "bca04c433963f0a8aecbf394e1d8e46625be55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
