@@ -70,6 +70,30 @@
       "revId": "6449210b7c240ae7db947103f0968b4366e52eed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cefd3442_25cdbc19",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-17T11:29:26Z",
+      "side": 1,
+      "message": "That seems plausible.",
+      "parentUuid": "d1c40e52_a254d59b",
+      "range": {
+        "startLine": 1537,
+        "startChar": 2,
+        "endLine": 1537,
+        "endChar": 43
+      },
+      "revId": "6449210b7c240ae7db947103f0968b4366e52eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
