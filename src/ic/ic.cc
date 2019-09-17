@@ -1541,17 +1541,18 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
 
     case LookupIterator::INTERCEPTOR: {
       Handle<JSObject> holder = lookup->GetHolder<JSObject>();
-      Handle<Smi> smi_handler = StoreHandler::StoreInterceptor(isolate());
       InterceptorInfo info = holder->GetNamedInterceptor();
 
-      if (!info.getter().IsUndefined(isolate()) ||
-          !info.query().IsUndefined(isolate()) || info.non_masking()) {
-        smi_handler = StoreHandler::StoreSlow(isolate());
+      // If we have a regular store interceptor, return a simple smi handler.
+      if (receiver_map().is_identical_to(holder) && !info.non_masking() &&
+          !info.setter().IsUndefined()) {
+        return MaybeObjectHandle(StoreHandler::StoreInterceptor(isolate()));
       }
 
-      if (receiver_map().is_identical_to(holder) &&
-          !info.setter().IsUndefined(isolate()) && !info.non_masking()) {
-        DCHECK(!holder->GetNamedInterceptor().setter().IsUndefined(isolate()));
+      // Otherwise install an invalidatable store handler
+      Handle<Smi> smi_handler = StoreHandler::StoreSlow(isolate());
+      if (receiver_map().is_identical_to(holder) && !info.non_masking()) {
+        DCHECK(!info.getter().IsUndefined() || !info.query().IsUndefined());
         return MaybeObjectHandle(smi_handler);
       }
 
