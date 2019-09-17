@@ -2594,9 +2594,11 @@ JSNativeContextSpecialization::BuildElementAccess(
       // Load the (known) base and external pointer for the {receiver}. The
       // {external_pointer} might be invalid if the {buffer} was detached, so
       // we need to make sure that any access is properly guarded.
+      DCHECK(!typed_array->is_on_heap());
       base_pointer = jsgraph()->ZeroConstant();
-      external_pointer =
-          jsgraph()->PointerConstant(typed_array->external_pointer());
+      Address external_pointer_value =
+          reinterpret_cast<Address>(typed_array->external_pointer_off_heap());
+      external_pointer = jsgraph()->PointerConstant(external_pointer_value);
     } else {
       // Load the {receiver}s length.
       length = effect = graph()->NewNode(
@@ -2608,8 +2610,17 @@ JSNativeContextSpecialization::BuildElementAccess(
       // for Chrome. Node and Electron both set this limit to 0. Setting
       // the base to Smi zero here allows the EffectControlLinearizer to
       // optimize away the tricky part of the access later.
-      if (JSTypedArray::kMaxSizeInHeap == 0) {
+      if (JSTypedArray::kMaxSizeInHeap == 0 &&
+          JSTypedArray::external_pointer_off_heap_bias(isolate()) == 0) {
+        // This means that we are accessing off-heap typed arrays and external
+        // pointer bias is equal to zero.
         base_pointer = jsgraph()->ZeroConstant();
+        // if (JSTypedArray::kMaxSizeInHeap == 0) {
+        //   // This means that we are accessing off-heap typed arrays.
+        //   Address off_heap_bias =
+        //       JSTypedArray::external_pointer_off_heap_bias(isolate());
+        //   base_pointer = jsgraph()->PointerConstant(off_heap_bias);
+
       } else {
         base_pointer = effect =
             graph()->NewNode(simplified()->LoadField(

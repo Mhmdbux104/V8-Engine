@@ -3252,7 +3252,8 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
       Handle<JSTypedArray>::cast(NewJSArrayBufferView(
           map, empty_byte_array(), buffer, byte_offset, byte_length));
   typed_array->set_length(length);
-  typed_array->set_external_pointer(
+  typed_array->set_external_pointer_off_heap(
+      isolate(),
       reinterpret_cast<byte*>(buffer->backing_store()) + byte_offset);
   typed_array->set_base_pointer(Smi::kZero);
   return typed_array;

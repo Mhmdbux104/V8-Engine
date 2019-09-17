@@ -2252,6 +2252,19 @@ TNode<IntPtrT> CodeStubAssembler::LoadPropertyArrayLength(
   return Signed(DecodeWord<PropertyArray::LengthField>(value));
 }
 
+TNode<RawPtrT> CodeStubAssembler::ExternalPointerForOffHeapArray(
+    TNode<RawPtrT> external_pointer) {
+  if (COMPRESS_POINTERS_BOOL) {
+    TNode<TaggedT> compressed_smi_zero =
+        BitcastWord32ToCompressedSigned(Int32Constant(0));
+    TNode<WordT> smi_decompression_offset = Signed(
+        BitcastTaggedToWord(ChangeCompressedToTagged(compressed_smi_zero)));
+    external_pointer = UncheckedCast<RawPtrT>(
+        IntPtrSub(external_pointer, smi_decompression_offset));
+  }
+  return external_pointer;
+}
+
 TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayBackingStore(
     TNode<JSTypedArray> typed_array) {
   // Backing store = external_pointer + base_pointer.

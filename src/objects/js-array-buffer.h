@@ -178,7 +178,19 @@ class JSTypedArray : public JSArrayBufferView {
   DECL_PRIMITIVE_ACCESSORS(length, size_t)
 
   // [external_pointer]: TODO(v8:4153)
-  DECL_PRIMITIVE_ACCESSORS(external_pointer, void*)
+  inline Address external_pointer_on_heap() const;
+  inline void set_external_pointer_on_heap(Address offset);
+  inline void* external_pointer_off_heap(Isolate* isolate) const;
+  inline void set_external_pointer_off_heap(Isolate* isolate, void* value);
+
+  // Off-heap typed arrays contain Smi value in |base_pointer| field which after
+  // decompression may become non-zero value. This external pointer adjustment
+  // ensures that the |external_pointer| field contains value that takes this
+  // decompression side effect into account and therefore the data pointer
+  // computation can be implemented as a simple addition of |base_pointer|.ptr()
+  // and |external_pointer| for both on-heap and off-heap typed arrays.
+  // See JSTypedArray::DataPtr() for details.
+  static inline Address external_pointer_off_heap_bias(Isolate* isolate);
 
   // [base_pointer]: TODO(v8:4153)
   DECL_ACCESSORS(base_pointer, Object)
@@ -240,6 +252,8 @@ class JSTypedArray : public JSArrayBufferView {
 #endif
 
  private:
+  DECL_PRIMITIVE_ACCESSORS(external_pointer_raw, Address)
+
   OBJECT_CONSTRUCTORS(JSTypedArray, JSArrayBufferView);
 };
 

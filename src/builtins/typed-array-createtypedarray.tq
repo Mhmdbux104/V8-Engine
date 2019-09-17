@@ -50,6 +50,7 @@ namespace typed_array_createtypedarray {
       assert(
           IsMockArrayBufferAllocatorFlag() ||
           Convert<uintptr>(externalPointer) >= Convert<uintptr>(backingStore));
+      externalPointer = ExternalPointerForOffHeapArray(externalPointer);
 
       elements = kEmptyByteArray;
     }
