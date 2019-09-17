@@ -372,21 +372,23 @@ void Serializer::ObjectSerializer::SerializeJSTypedArray() {
       int32_t byte_length = static_cast<int32_t>(buffer.byte_length());
       int32_t byte_offset = static_cast<int32_t>(typed_array.byte_offset());
 
+      Address external_pointer = reinterpret_cast<Address>(
+          typed_array.external_pointer_off_heap(serializer_->isolate()));
+
       // We need to calculate the backing store from the external pointer
       // because the ArrayBuffer may already have been serialized.
-      void* backing_store = reinterpret_cast<void*>(
-          reinterpret_cast<intptr_t>(typed_array.external_pointer()) -
-          byte_offset);
+      void* backing_store =
+          reinterpret_cast<void*>(external_pointer - byte_offset);
       int32_t ref = SerializeBackingStore(backing_store, byte_length);
 
       // The external_pointer is the backing_store + typed_array->byte_offset.
-      // To properly share the buffer, we set the backing store ref here. On
-      // deserialization we re-add the byte_offset to external_pointer.
-      typed_array.set_external_pointer(
-          reinterpret_cast<void*>(Smi::FromInt(ref).ptr()));
+      // To properly share the buffer, we set the backing store ref as an
+      // on-heap offset here. On deserialization we re-add the byte_offset to
+      // external_pointer.
+      typed_array.set_external_pointer_on_heap(ref);
     }
   } else {
-    typed_array.set_external_pointer(nullptr);
+    typed_array.set_external_pointer_on_heap(0);
   }
   SerializeObject();
 }
