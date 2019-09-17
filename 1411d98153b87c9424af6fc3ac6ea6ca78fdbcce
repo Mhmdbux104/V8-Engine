@@ -22,6 +22,30 @@
       "revId": "1411d98153b87c9424af6fc3ac6ea6ca78fdbcce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e3bce7_2e44dd60",
+        "filename": "include/v8config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-17T13:02:57Z",
+      "side": 1,
+      "message": "I agree that that syntax is nicer (I think just putting it behind the parameter in the standard location is fine).\nThat syntax would only be supported by clang though. Do you think it\u0027s worth dropping gcc support here for the slightly better syntax? I don\u0027t expect many functions using this attribute long-term.",
+      "parentUuid": "514dc4cb_3d93a02a",
+      "range": {
+        "startLine": 317,
+        "startChar": 5,
+        "endLine": 317,
+        "endChar": 76
+      },
+      "revId": "1411d98153b87c9424af6fc3ac6ea6ca78fdbcce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
