@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecc9ddc5_eeeb3c17",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-17T08:48:21Z",
+      "side": 1,
+      "message": "if (!receiver.IsJSObject()) return false;\nif (JSObject::cast(receiver).HasEnumerableElements()) return false;\n\n...",
+      "revId": "6e5af2127fdc29c19b0729c3be01d038d718e7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
