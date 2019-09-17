@@ -22,6 +22,30 @@
       "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1de6019_06decb33",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-17T12:43:38Z",
+      "side": 1,
+      "message": "Yup seems like it should, removing this.",
+      "parentUuid": "15792695_9a162f16",
+      "range": {
+        "startLine": 3005,
+        "startChar": 5,
+        "endLine": 3005,
+        "endChar": 24
+      },
+      "revId": "fabdb00d97b7f862c0acdbe9377d401f5aba1afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
