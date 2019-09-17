@@ -1331,6 +1331,7 @@ const kString: constexpr PrimitiveType
 
 const kExternalPointerForOnHeapArray: constexpr RawPtr
     generates 'JSTypedArray::ExternalPointerForOnHeapArray()';
+extern macro ExternalPointerForOffHeapArray(RawPtr): RawPtr;
 
 const kNameDictionaryInitialCapacity:
     constexpr int32 generates 'NameDictionary::kInitialCapacity';
