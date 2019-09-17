@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbfbeee7_f8a20e6b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-17T08:14:36Z",
+      "side": 1,
+      "message": "What about folding eval_origin !\u003d EvalOrigin::kDebugEvaluate into allow_eval_cache?",
+      "revId": "f9fd3a097984a9c5e46367b1b2607403fbbee735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
