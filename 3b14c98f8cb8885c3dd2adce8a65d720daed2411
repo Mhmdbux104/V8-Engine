@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7fe6073_28a71eaf",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-17T09:05:44Z",
+      "side": 1,
+      "message": "Should we log TRACE_BROKER_MISSING message in the \"else\" case?",
+      "range": {
+        "startLine": 1078,
+        "startChar": 6,
+        "endLine": 1078,
+        "endChar": 32
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40559e0e_ecd68c99",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-17T09:05:44Z",
+      "side": 1,
+      "message": "\u0026\u0026 optional_boilerplate.value().IsJSRegExp()",
+      "range": {
+        "startLine": 1172,
+        "startChar": 8,
+        "endLine": 1172,
+        "endChar": 40
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "755f0545_ff99d010",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4410,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-17T09:05:44Z",
+      "side": 1,
+      "message": "Could we have other case here? If not, we could add\nelse {\n  UNREACHABLE();\n}",
+      "range": {
+        "startLine": 4410,
+        "startChar": 4,
+        "endLine": 4410,
+        "endChar": 5
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
