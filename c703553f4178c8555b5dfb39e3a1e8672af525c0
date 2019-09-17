@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1b94540_b2cd813b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3887,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-17T13:41:10Z",
+      "side": 0,
+      "message": "Is it okay to just drop this? To preserve the old behavior you\u0027d have to create ProcessedFeedback for this and consult it in BytecodeGraphBuilder::VisitGetTemplateObject.",
+      "revId": "c703553f4178c8555b5dfb39e3a1e8672af525c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
