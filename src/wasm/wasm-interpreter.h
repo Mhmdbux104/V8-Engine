@@ -175,6 +175,12 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
   WasmInterpreter(Isolate* isolate, const WasmModule* module,
                   const ModuleWireBytes& wire_bytes,
                   Handle<WasmInstanceObject> instance);
+
+  // The move constructor and operator are needed because the owning
+  // InterpreterHandle has {MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR}.
+  WasmInterpreter(WasmInterpreter&& other) V8_NOEXCEPT = default;
+  WasmInterpreter& operator=(WasmInterpreter&& other) V8_NOEXCEPT = default;
+
   ~WasmInterpreter();
 
   //==========================================================================
@@ -216,7 +222,7 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
 
  private:
   Zone zone_;
-  WasmInterpreterInternals* internals_;
+  std::unique_ptr<WasmInterpreterInternals> internals_;
 };
 
 }  // namespace wasm
