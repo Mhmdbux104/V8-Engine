@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c99deddc_9437e4b6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-17T09:28:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure TerminateExecution has an effect here. It simply schedules an exception for the next time we return to control back to V8, which then tears down all stack frames as soon as possible. In this case however we already exit early without waiting for that to happen.\n\nIt seems to me that what should be done instead is to call TerminateExecution, set a flag, return control back to V8, then later when V8 has torn down all stack frames, check that flag and signal that we need to exit with the exit code.",
+      "range": {
+        "startLine": 1537,
+        "startChar": 2,
+        "endLine": 1537,
+        "endChar": 43
+      },
+      "revId": "6449210b7c240ae7db947103f0968b4366e52eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
