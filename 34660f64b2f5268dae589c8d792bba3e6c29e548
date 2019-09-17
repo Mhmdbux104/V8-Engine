@@ -1,0 +1,378 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35940f3d_d9380cfd",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "nit: \u0027.\u0027\n\nAnd for consistency/simplicity, why not omit this line (and generate FIRST/LAST_HEAP_OBJECT_TYPE), and either update all use-sites or define `FIRST_TYPE \u003d FIRST_HEAP_OBJECT_TYPE` somewhere in C++? Just a suggestion, not very important.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c783da82_809d71d9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Are we really planning to support this at some point? \n\n class V8_EXPORT_PRIVATE EphemeronHashTable\n     : public ObjectHashTableBase\u003cEphemeronHashTable, EphemeronHashTableShape\u003e\n\nIf not, please point that out here.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a294ad_f1bc5df9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Same here. I wonder if @instanceTypeName is necessary at all, if we refactor all current mismatches to either use the new consistent type name and/or manually define things like FIRST_TYPE in C++.\n\nEdit: Okay, for FUNCTION_TYPE the annotation does make sense. It might still be nice to minimize its uses though.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a9bf17_be88c407",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "This is due to use in the API? Please document the connection here. Is API use the only reason to ever use @instanceTypeValue? If so, we could reflect that in the annotation name.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba60bea4_96dde4f9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Hm now that I read this, maybe it\u0027d be nice to make the name more explicit, for example \u0027@reserveBitsInInstanceType(6)\u0027. Opinions?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be95727a_e0ac8994",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Also here and elsewhere.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840f370c_5469603c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "The comment in instance-type.h implies that JS_PROXY_TYPE is assumed to be the FIRST_JS_RECEIVER_TYPE. Not sure if we currently use this assumption anywhere.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2ad84e_03616b9e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Are we correctly preserving range constraints for this? See LAST_CUSTOM_ELEMENTS_RECEIVER.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5e4767_04f0dedb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Suggestion: move this and the other HashTable subtype up, next to the others.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b92b2a_11276071",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Namespace; what is \u0027JSModuleNamepaceExact\u0027 anyways?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd379cb_6e20f527",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "q: Is the \u0027generates\u0027 part still needed?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8703efe9_a579fbcf",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Are we correctly preserving range constraints for this? See LAST_SPECIAL_RECEIVER_TYPE.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafbb2b2_ed161159",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Is this done implicitly somehow?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b1b53d_2b687008",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Not sure I understand the significance of \u0027superclasses\u0027 here; isn\u0027t the point just to enable `type \u003e\u003d FIRST_FUNCTION_TYPE`?\n\nAlso, looking at uses of this, I\u0027m not sure this is needed at all. The two uses don\u0027t look perf-sensitive enough to warrant not just doing two-sided checks, am I missing something?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01bfc4e_477eac92",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "So currently these are only preserved due to the order of declarations in base.tq, right? Seems very easy to break, and hard to figure out what\u0027s wrong unless you know details of how instance types are assigned.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60dae677_2ed88b59",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "static assert? (see PrimitiveHeapObject)",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a446993_c2e2964b",
+        "filename": "src/objects/object-list-macros.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "q: Just wondering what these are used for. Does it matter that they don\u0027t have a dedicated instance type?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4fdbea_29d80d97",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "More interesting assumptions here and in the second note below. \n\nGiven all these assumptions that are currently scattered around the codebase as comments, WDYT of moving all of them into one spot (e.g. here) and adding STATIC_ASSERTs + comments to document them?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96740530_7a23523e",
+        "filename": "src/objects/primitive-heap-object.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "s/much/any/?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e3356d_06e92624",
+        "filename": "src/objects/primitive-heap-object.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Perhaps add a static assert here that the header size equals HeapObject::kHeaderSize, just to make it harder to accidentally add something here :)",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e25cd580_3bbc766c",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Suggestion: define constants for all these names. Maybe as potential follow-up work since old code also currently uses string literals.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3837376d_efb6438f",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T08:26:24Z",
+      "side": 1,
+      "message": "Does this still match the failure output below? It looks like we were testing that the STRUCT_LIST types were consecutive and ascending?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
