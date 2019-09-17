@@ -16,6 +16,24 @@
       "revId": "5d8c4890002e3e80a8145d7505e1966f7c0daaee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f9d59e_afa57809",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-17T19:49:29Z",
+      "side": 0,
+      "message": "They\u0027re both static_asserted to be equal to LAST_TYPE in various places (nearby where we make use of one-sided range checks).",
+      "parentUuid": "1df667cd_658f120d",
+      "revId": "5d8c4890002e3e80a8145d7505e1966f7c0daaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

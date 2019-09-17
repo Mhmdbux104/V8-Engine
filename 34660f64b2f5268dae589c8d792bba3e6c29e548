@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "12e88e6a_a913468b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-17T19:49:29Z",
+      "side": 1,
+      "message": "Great point! I was trying to keep the generated instance type names consistent with the current naming, but I agree that we can simplify and get rid of this annotation in most cases, which also grants the benefit of more simple/obvious naming elsewhere.",
+      "parentUuid": "76a294ad_f1bc5df9",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49a9bf17_be88c407",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -115,6 +133,24 @@
       "writtenOn": "2019-09-17T08:26:24Z",
       "side": 1,
       "message": "The comment in instance-type.h implies that JS_PROXY_TYPE is assumed to be the FIRST_JS_RECEIVER_TYPE. Not sure if we currently use this assumption anywhere.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944e99d9_282a3a7f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-17T19:49:29Z",
+      "side": 1,
+      "message": "There\u0027s a static assertion to that effect in code-stub-assembler.cc, so we would get a compilation failure if we violated it.",
+      "parentUuid": "840f370c_5469603c",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -223,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "c3f612b5_e7d98cc6",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-17T19:49:29Z",
+      "side": 1,
+      "message": "This comment is super confusing, thanks for pointing that out. I meant that we use @instanceTypeValue to put all of the relevant types together, and the instance type assignment logic puts all other subclasses of JSObject after JS_OBJECT_TYPE itself.",
+      "parentUuid": "aafbb2b2_ed161159",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9b1b53d_2b687008",
         "filename": "src/objects/instance-type.h",
         "patchSetId": 25
@@ -240,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "b9ddcc5b_bc0fce25",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-17T19:49:29Z",
+      "side": 1,
+      "message": "I\u0027ll rewrite and clarify, thanks. If JSFunction is last, then anything in its inheritance hierarchy could use one-sided range checks, like `type \u003e\u003d FIRST_JS_OBJECT_TYPE` for JSObject or `type \u003e\u003d FIRST_JS_RECEIVER_TYPE` for JSReceiver. Even if HeapObject::IsFunction isn\u0027t hot enough to matter, there is a lot of code that checks for JSReceiver (CodeStubAssembler::IsJSReceiverInstanceType, JSTypedLowering::ReduceJSHasInPrototypeChain, various platform-specific builtins, etc.) where I imagine performance might be more noticeable.",
+      "parentUuid": "a9b1b53d_2b687008",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a01bfc4e_477eac92",
         "filename": "src/objects/instance-type.h",
         "patchSetId": 25
@@ -251,6 +323,24 @@
       "writtenOn": "2019-09-17T08:26:24Z",
       "side": 1,
       "message": "So currently these are only preserved due to the order of declarations in base.tq, right? Seems very easy to break, and hard to figure out what\u0027s wrong unless you know details of how instance types are assigned.",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee22b80_52e746a4",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-17T19:49:29Z",
+      "side": 1,
+      "message": "They\u0027re preserved by the @instanceTypeValue annotations in base.tq, along with the rule that the instance type for any class goes before its subclasses by default (meaning subclasses of JSObject won\u0027t jump before JS_OBJECT_TYPE itself, unless forced to by an @instanceTypeValue annotation). A different option I mentioned in comments on the design doc would be a new annotation for specifying group membership, like @memberOfInstanceTypeRange(SPECIAL_RECEIVER) or something. It complicates the logic for assigning instance types, but maybe that complexity is worthwhile if it gives us cleaner semantics for writing class definitions in *.tq.\n\nAnother alternative I just thought of, which is still a bit hand-wavy but I could explore further if you think it might work, would be to get rid of @instanceTypeValue and @instanceTypeFlags altogether, and instead introduce a new header file which would contain a macro list of all the instance types we\u0027d rather not move around, and all of the ranges in which Torque shouldn\u0027t assign instance types (including these special object ranges and 0-63 for strings). In this CL, when a type in Torque says @instanceTypeValue(0x401) it\u0027s hard to see the context of why that number was chosen, which was abundantly clear in the manual InstanceType enum definition. I think a new header file could show this info nicely bundled together, without having to repeat everything in the world like the existing instance-type.h.",
+      "parentUuid": "a01bfc4e_477eac92",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
