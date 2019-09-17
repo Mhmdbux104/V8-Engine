@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "829326e4_e3d5b9d5",
+        "filename": "src/compiler/persistent-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-17T06:39:14Z",
+      "side": 1,
+      "message": "Opened https://crbug.com/v8/9743.",
+      "parentUuid": "0a8c62a3_28176833",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "7def11eda3c8e194240bb223716c2e955ce94bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25e5ce72_d781ac18",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
