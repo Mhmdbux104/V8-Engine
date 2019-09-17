@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7f8da4e_2207c5d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-17T10:09:02Z",
+      "side": 1,
+      "message": "Please change for the link https://chromium-review.googlesource.com/c/v8/v8/+/1601151",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "87e7ee548c6d3b7d6e7575eccf9e0495e0f6c736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
