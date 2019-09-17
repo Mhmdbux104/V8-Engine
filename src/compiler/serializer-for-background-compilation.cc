@@ -11,6 +11,7 @@
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-heap-broker.h"
+#include "src/compiler/zone-stats.h"
 #include "src/handles/handles-inl.h"
 #include "src/ic/call-optimization.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -274,6 +275,9 @@ class Hints {
   void AddVirtualContext(VirtualContext virtual_context);
 
   void Add(const Hints& other);
+  void AddFromDifferentZone(const Hints& other);
+
+  Zone* zone() const;
 
   void Clear();
   bool IsEmpty() const;
@@ -303,6 +307,7 @@ class FunctionBlueprint {
   Handle<SharedFunctionInfo> shared() const { return shared_; }
   Handle<FeedbackVector> feedback_vector() const { return feedback_vector_; }
   const Hints& context_hints() const { return context_hints_; }
+  Zone* zone() const { return context_hints_.zone(); }
 
   bool operator<(const FunctionBlueprint& other) const {
     // A feedback vector is never used for more than one SFI, so it can
@@ -342,18 +347,18 @@ class CompilationSubject {
 class SerializerForBackgroundCompilation {
  public:
   SerializerForBackgroundCompilation(
-      JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-      Handle<JSFunction> closure, SerializerForBackgroundCompilationFlags flags,
-      BailoutId osr_offset);
+      ZoneStats* zone_stats, JSHeapBroker* broker,
+      CompilationDependencies* dependencies, Handle<JSFunction> closure,
+      SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset);
   Hints Run();  // NOTE: Returns empty for an already-serialized function.
 
   class Environment;
 
  private:
   SerializerForBackgroundCompilation(
-      JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-      CompilationSubject function, base::Optional<Hints> new_target,
-      const HintsVector& arguments,
+      ZoneStats* zone_stats, JSHeapBroker* broker,
+      CompilationDependencies* dependencies, CompilationSubject function,
+      base::Optional<Hints> new_target, const HintsVector& arguments,
       SerializerForBackgroundCompilationFlags flags);
 
   bool BailoutOnUninitialized(ProcessedFeedback const& feedback);
@@ -475,14 +480,15 @@ class SerializerForBackgroundCompilation {
 
   JSHeapBroker* broker() const { return broker_; }
   CompilationDependencies* dependencies() const { return dependencies_; }
-  Zone* zone() const { return zone_; }
+  Zone* zone() { return zone_scope_.zone(); }
   Environment* environment() const { return environment_; }
   SerializerForBackgroundCompilationFlags flags() const { return flags_; }
   BailoutId osr_offset() const { return osr_offset_; }
 
   JSHeapBroker* const broker_;
   CompilationDependencies* const dependencies_;
-  Zone* const zone_;
+  ZoneStats* zone_stats_;
+  ZoneStats::Scope zone_scope_;
   Environment* const environment_;
   ZoneUnorderedMap<int, Environment*> jump_target_environments_;
   SerializerForBackgroundCompilationFlags const flags_;
@@ -490,11 +496,11 @@ class SerializerForBackgroundCompilation {
 };
 
 void RunSerializerForBackgroundCompilation(
-    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-    Handle<JSFunction> closure, SerializerForBackgroundCompilationFlags flags,
-    BailoutId osr_offset) {
-  SerializerForBackgroundCompilation serializer(broker, dependencies, zone,
-                                                closure, flags, osr_offset);
+    ZoneStats* zone_stats, JSHeapBroker* broker,
+    CompilationDependencies* dependencies, Handle<JSFunction> closure,
+    SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset) {
+  SerializerForBackgroundCompilation serializer(
+      zone_stats, broker, dependencies, closure, flags, osr_offset);
   serializer.Run();
 }
 
@@ -505,13 +511,16 @@ FunctionBlueprint::FunctionBlueprint(Handle<SharedFunctionInfo> shared,
                                      const Hints& context_hints)
     : shared_(shared),
       feedback_vector_(feedback_vector),
-      context_hints_(context_hints) {}
+      context_hints_(context_hints) {
+  CHECK(context_hints_.function_blueprints().empty());
+}
 
 FunctionBlueprint::FunctionBlueprint(Handle<JSFunction> function,
                                      Isolate* isolate, Zone* zone)
     : shared_(handle(function->shared(), isolate)),
       feedback_vector_(handle(function->feedback_vector(), isolate)),
       context_hints_(zone) {
+  CHECK(context_hints_.function_blueprints().empty());
   context_hints_.AddConstant(handle(function->context(), isolate));
 }
 
@@ -585,6 +594,27 @@ void Hints::Add(const Hints& other) {
   for (auto x : other.virtual_contexts()) AddVirtualContext(x);
 }
 
+void Hints::AddFromDifferentZone(const Hints& other) {
+  DCHECK_NE(zone(), other.zone());
+  for (auto x : other.constants()) AddConstant(x);
+  for (auto x : other.maps()) AddMap(x);
+
+  // Function blueprints contain zone-allocated data, and must be
+  // re-created in this zone.
+  for (auto x : other.function_blueprints()) {
+    // Since a function blueprint contains zone allocated data, we
+    // need to copy out this information to the current zone.
+    Hints new_blueprint_hints(zone());
+    new_blueprint_hints.AddFromDifferentZone(x.context_hints());
+    FunctionBlueprint new_blueprint(x.shared(), x.feedback_vector(),
+                                    new_blueprint_hints);
+    DCHECK_EQ(zone(), new_blueprint.zone());
+    AddFunctionBlueprint(new_blueprint);
+  }
+
+  for (auto x : other.virtual_contexts()) AddVirtualContext(x);
+}
+
 bool Hints::IsEmpty() const {
   return constants().empty() && maps().empty() &&
          function_blueprints().empty() && virtual_contexts().empty();
@@ -622,6 +652,13 @@ std::ostream& operator<<(std::ostream& out, const Hints& hints) {
     out << "  virtual context " << virtual_context << std::endl;
   }
   return out;
+}
+
+Zone* Hints::zone() const {
+  // We can retrieve the zone from any of the containers. They are
+  // all initialized from the single zone in the constructor, so
+  // we know they are the same.
+  return constants_.get_allocator().zone();
 }
 
 void Hints::Clear() {
@@ -844,31 +881,37 @@ int SerializerForBackgroundCompilation::Environment::RegisterToLocalIndex(
   }
 }
 
+static constexpr char kTopLevelSerializerZoneName[] = "serializer-zone";
+static constexpr char kChildSerializerZoneName[] = "child-serializer-zone";
+
 SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
-    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-    Handle<JSFunction> closure, SerializerForBackgroundCompilationFlags flags,
-    BailoutId osr_offset)
+    ZoneStats* zone_stats, JSHeapBroker* broker,
+    CompilationDependencies* dependencies, Handle<JSFunction> closure,
+    SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset)
     : broker_(broker),
       dependencies_(dependencies),
-      zone_(zone),
-      environment_(new (zone) Environment(
-          zone, CompilationSubject(closure, broker_->isolate(), zone))),
-      jump_target_environments_(zone),
+      zone_stats_(zone_stats),
+      zone_scope_(zone_stats, kTopLevelSerializerZoneName),
+      environment_(new (zone()) Environment(
+          zone(), CompilationSubject(closure, broker_->isolate(), zone()))),
+      jump_target_environments_(zone()),
       flags_(flags),
       osr_offset_(osr_offset) {
   JSFunctionRef(broker, closure).Serialize();
 }
 
 SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
-    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
-    CompilationSubject function, base::Optional<Hints> new_target,
-    const HintsVector& arguments, SerializerForBackgroundCompilationFlags flags)
+    ZoneStats* zone_stats, JSHeapBroker* broker,
+    CompilationDependencies* dependencies, CompilationSubject function,
+    base::Optional<Hints> new_target, const HintsVector& arguments,
+    SerializerForBackgroundCompilationFlags flags)
     : broker_(broker),
       dependencies_(dependencies),
-      zone_(zone),
-      environment_(new (zone) Environment(zone, broker_->isolate(), function,
-                                          new_target, arguments)),
-      jump_target_environments_(zone),
+      zone_stats_(zone_stats),
+      zone_scope_(zone_stats, kChildSerializerZoneName),
+      environment_(new (zone()) Environment(zone(), broker_->isolate(),
+                                            function, new_target, arguments)),
+      jump_target_environments_(zone()),
       flags_(flags),
       osr_offset_(BailoutId::None()) {
   TraceScope tracer(
@@ -1701,10 +1744,17 @@ Hints SerializerForBackgroundCompilation::RunChildSerializer(
     return RunChildSerializer(function, new_target, padded, false);
   }
 
-  SerializerForBackgroundCompilation child_serializer(
-      broker(), dependencies(), zone(), function, new_target, arguments,
-      flags());
-  return child_serializer.Run();
+  Hints hints(zone());
+  {
+    // The Hints returned by the call to Run are allocated in the zone
+    // created by the child serializer. Adding those hints to a hints
+    // object created in our zone will preserve the information.
+    SerializerForBackgroundCompilation child_serializer(
+        zone_stats_, broker(), dependencies(), function, new_target, arguments,
+        flags());
+    hints.AddFromDifferentZone(child_serializer.Run());
+  }
+  return hints;
 }
 
 bool SerializerForBackgroundCompilation::ProcessSFIForCallOrConstruct(
