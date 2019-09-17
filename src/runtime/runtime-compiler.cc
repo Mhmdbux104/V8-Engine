@@ -313,11 +313,12 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
   return Object();
 }
 
-static Object CompileGlobalEval(Isolate* isolate,
-                                Handle<i::Object> source_object,
-                                Handle<SharedFunctionInfo> outer_info,
-                                LanguageMode language_mode,
-                                int eval_scope_position, int eval_position) {
+namespace {
+
+Object CompileGlobalEval(Isolate* isolate, Handle<i::Object> source_object,
+                         Handle<SharedFunctionInfo> outer_info,
+                         LanguageMode language_mode, int eval_scope_position,
+                         int eval_position) {
   Handle<Context> context(isolate->context(), isolate);
   Handle<Context> native_context(context->native_context(), isolate);
 
@@ -349,10 +350,13 @@ static Object CompileGlobalEval(Isolate* isolate,
       isolate, compiled,
       Compiler::GetFunctionFromEval(
           source.ToHandleChecked(), outer_info, context, language_mode,
-          restriction, kNoSourcePosition, eval_scope_position, eval_position),
+          restriction, kNoSourcePosition, eval_scope_position, eval_position,
+          Compiler::EvalOrigin::kJavaScript),
       ReadOnlyRoots(isolate).exception());
   return *compiled;
 }
+
+}  // namespace
 
 RUNTIME_FUNCTION(Runtime_ResolvePossiblyDirectEval) {
   HandleScope scope(isolate);

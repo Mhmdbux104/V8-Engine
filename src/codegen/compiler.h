@@ -104,12 +104,17 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   // need to call Factory::NewFunctionFromSharedFunctionInfo before you have a
   // real function with a context.
 
+  // A call to {GetFunctionFromEval} can either originate from an `eval` in
+  // user JavaScript code, or from DebugEvaluate (triggered via the inspector
+  // protocol).
+  enum class EvalOrigin { kJavaScript, kDebugEvaluate };
+
   // Create a (bound) function for a String source within a context for eval.
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSFunction> GetFunctionFromEval(
       Handle<String> source, Handle<SharedFunctionInfo> outer_info,
       Handle<Context> context, LanguageMode language_mode,
       ParseRestriction restriction, int parameters_end_pos,
-      int eval_scope_position, int eval_position);
+      int eval_scope_position, int eval_position, EvalOrigin eval_origin);
 
   struct ScriptDetails {
     ScriptDetails() : line_offset(0), column_offset(0) {}

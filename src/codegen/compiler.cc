@@ -1495,7 +1495,7 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     Handle<String> source, Handle<SharedFunctionInfo> outer_info,
     Handle<Context> context, LanguageMode language_mode,
     ParseRestriction restriction, int parameters_end_pos,
-    int eval_scope_position, int eval_position) {
+    int eval_scope_position, int eval_position, EvalOrigin eval_origin) {
   Isolate* isolate = context->GetIsolate();
   int source_length = source->length();
   isolate->counters()->total_eval_size()->Increment(source_length);
@@ -1517,8 +1517,14 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     eval_scope_position = -parameters_end_pos;
   }
   CompilationCache* compilation_cache = isolate->compilation_cache();
-  InfoCellPair eval_result = compilation_cache->LookupEval(
-      source, outer_info, context, language_mode, eval_scope_position);
+  InfoCellPair eval_result;
+  if (eval_origin != EvalOrigin::kDebugEvaluate) {
+    // Skip the compilation cache in case of debug-evaluate.
+    eval_result = compilation_cache->LookupEval(
+        source, outer_info, context, language_mode, eval_scope_position);
+  } else {
+    DCHECK_EQ(eval_scope_position, kNoSourcePosition);
+  }
   Handle<FeedbackCell> feedback_cell;
   if (eval_result.has_feedback_cell()) {
     feedback_cell = handle(eval_result.feedback_cell(), isolate);
@@ -1573,7 +1579,8 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
              .ToHandle(&shared_info)) {
       return MaybeHandle<JSFunction>();
     }
-    allow_eval_cache = parse_info.allow_eval_cache();
+    allow_eval_cache = parse_info.allow_eval_cache() &&
+                       eval_origin != EvalOrigin::kDebugEvaluate;
   }
 
   // If caller is strict mode, the result must be in strict mode as well.
@@ -1589,7 +1596,8 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
           shared_info, context, AllocationType::kYoung);
       JSFunction::InitializeFeedbackCell(result);
       if (allow_eval_cache) {
-        // Make sure to cache this result.
+        // Make sure to cache this result, unless it originates from
+        // debug-evaluate, in which case we always skip the cache.
         Handle<FeedbackCell> new_feedback_cell(result->raw_feedback_cell(),
                                                isolate);
         compilation_cache->PutEval(source, outer_info, context, shared_info,
@@ -1602,7 +1610,8 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     JSFunction::InitializeFeedbackCell(result);
     if (allow_eval_cache) {
       // Add the SharedFunctionInfo and the LiteralsArray to the eval cache if
-      // we didn't retrieve from there.
+      // we didn't retrieve from there, and it didn't originate from
+      // debug-evaluate, in which case we always skip the cache.
       Handle<FeedbackCell> new_feedback_cell(result->raw_feedback_cell(),
                                              isolate);
       compilation_cache->PutEval(source, outer_info, context, shared_info,
@@ -1724,10 +1733,10 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromValidatedString(
   int eval_position = kNoSourcePosition;
   Handle<SharedFunctionInfo> outer_info(
       native_context->empty_function().shared(), isolate);
-  return Compiler::GetFunctionFromEval(source.ToHandleChecked(), outer_info,
-                                       native_context, LanguageMode::kSloppy,
-                                       restriction, parameters_end_pos,
-                                       eval_scope_position, eval_position);
+  return GetFunctionFromEval(source.ToHandleChecked(), outer_info,
+                             native_context, LanguageMode::kSloppy, restriction,
+                             parameters_end_pos, eval_scope_position,
+                             eval_position, EvalOrigin::kJavaScript);
 }
 
 MaybeHandle<JSFunction> Compiler::GetFunctionFromString(
