@@ -1457,7 +1457,6 @@ void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
 }
 
 void MacroAssembler::LoadObject(Register result, Handle<Object> object) {
-  AllowDeferredHandleDereference heap_object_check;
   if (object->IsHeapObject()) {
     Mov(result, Handle<HeapObject>::cast(object));
   } else {
