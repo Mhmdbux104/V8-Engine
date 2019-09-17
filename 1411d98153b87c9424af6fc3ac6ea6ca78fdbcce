@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "514dc4cb_3d93a02a",
+        "filename": "include/v8config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-09-17T12:48:42Z",
+      "side": 1,
+      "message": "can you instead please use the form that attaches to the parameter directly? As listed on the clang attributes page:\n\n    extern void * my_memcpy (void *dest __attribute__((nonnull)),\n                             const void *src __attribute__((nonnull)), size_t len);\n\nwhich here could be \n\n    int add(int* x V8_NONNULL, int y, int* z V8_NONNULL)\n\nor even\n\n    int add(V8_NONNULL(int* x), int y, V8_NONNULL(int* z))\n\nAlso, putting it in front seems to work, so it could be \n\n    int add(V8_NONNULL int* x, int y,  V8_NONNULL int* z)",
+      "range": {
+        "startLine": 317,
+        "startChar": 5,
+        "endLine": 317,
+        "endChar": 76
+      },
+      "revId": "1411d98153b87c9424af6fc3ac6ea6ca78fdbcce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
