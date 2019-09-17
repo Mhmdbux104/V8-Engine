@@ -16,6 +16,24 @@
       "revId": "ce53641f35ea1a1a9fa72041a5c56b111f47449e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7686759e_1f2b668a",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-17T11:56:01Z",
+      "side": 1,
+      "message": "Ah, thanks, I was trying to find a macro like that in the codebase but found a bunch of classes that also do this manually and thought that\u0027s the way.",
+      "parentUuid": "19f04f37_93c1e18e",
+      "revId": "ce53641f35ea1a1a9fa72041a5c56b111f47449e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
