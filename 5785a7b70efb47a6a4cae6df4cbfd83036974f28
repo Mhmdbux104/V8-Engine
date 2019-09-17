@@ -35,6 +35,24 @@
       "revId": "5785a7b70efb47a6a4cae6df4cbfd83036974f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d78ac9_51f4daaf",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-09-17T22:15:51Z",
+      "side": 1,
+      "message": "As the operands are indexed into memory, you would actually be able to increment and pick the next offset into memory for the 2nd 32-bit float, so it\u0027s not required to be a register. It\u0027s not intuitive, but something like what we do for the AtomicPairStore instruction below - https://cs.chromium.org/chromium/src/v8/src/compiler/backend/ia32/code-generator-ia32.cc?q\u003dcode-generator-ia\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d3815. So the NextMemoryOperand should you the next 32-bit float value. \n\nOk to not do this now and update the comment to a TODO, but wanted to point out that a need for a register was not strictly necessary.",
+      "parentUuid": "4375d093_c141bfdb",
+      "revId": "5785a7b70efb47a6a4cae6df4cbfd83036974f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
