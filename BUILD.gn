@@ -368,6 +368,9 @@ config("features") {
 
   configs = [ ":v8_header_features" ]
 
+  # TODO.
+  defines += [ "V8_TARGET_OS_WIN" ]
+
   if (v8_embedder_string != "") {
     defines += [ "V8_EMBEDDER_STRING=\"$v8_embedder_string\"" ]
   }
