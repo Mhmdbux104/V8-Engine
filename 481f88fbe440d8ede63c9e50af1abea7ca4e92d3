@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "0c6de46b_a5a32125",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5026,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T15:03:02Z",
+      "side": 1,
+      "message": "Please grep for \u0027external.pointer\u0027 and update all those comments.",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7b7ade9_1157cd50",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 7
