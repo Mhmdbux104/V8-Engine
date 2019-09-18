@@ -22,6 +22,30 @@
       "revId": "432ea4f49e1060cb2562d2d92b892653091468cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9652b33_90deaee7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-09-18T12:37:37Z",
+      "side": 1,
+      "message": "The related spec proposal has not landed yet, so I am reluctant to set the behavior in stone just yet. I also expect the we will add relevant test262 test cases, that actually cover this behavior.",
+      "parentUuid": "675d6280_a9184d8c",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "432ea4f49e1060cb2562d2d92b892653091468cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
