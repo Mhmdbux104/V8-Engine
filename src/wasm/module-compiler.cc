@@ -2680,8 +2680,12 @@ WasmCode* CompileImportWrapper(
 Handle<Script> CreateWasmScript(Isolate* isolate,
                                 const ModuleWireBytes& wire_bytes,
                                 const std::string& source_map_url) {
-  Handle<Script> script =
-      isolate->factory()->NewScript(isolate->factory()->empty_string());
+  Handle<Script> script = isolate->factory()->NewScript(
+      source_map_url.empty()
+          ? isolate->factory()
+                ->NewStringFromOneByte(wire_bytes.module_bytes())
+                .ToHandleChecked()
+          : isolate->factory()->empty_string());
   script->set_context_data(isolate->native_context()->debug_context_id());
   script->set_type(Script::TYPE_WASM);
 

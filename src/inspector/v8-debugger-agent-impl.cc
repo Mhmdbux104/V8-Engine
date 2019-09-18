@@ -350,9 +350,11 @@ void V8DebuggerAgentImpl::enableImpl() {
 }
 
 Response V8DebuggerAgentImpl::enable(Maybe<double> maxScriptsCacheSize,
+                                     Maybe<bool> supportsRawWasm,
                                      String16* outDebuggerId) {
   m_maxScriptCacheSize = v8::base::saturated_cast<size_t>(
       maxScriptsCacheSize.fromMaybe(std::numeric_limits<double>::max()));
+  m_supportsRawWasm = supportsRawWasm.fromMaybe(false);
   *outDebuggerId = debuggerIdToString(
       m_debugger->debuggerIdFor(m_session->contextGroupId()));
   if (enabled()) return Response::OK();
