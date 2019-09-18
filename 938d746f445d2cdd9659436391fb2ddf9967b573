@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe2b8071_01fff555",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-18T12:14:57Z",
+      "side": 1,
+      "message": "Please make it consistent with the other code around it, i.e. either don\u0027t use {} to change the existing code to use {}.",
+      "range": {
+        "startLine": 870,
+        "startChar": 2,
+        "endLine": 872,
+        "endChar": 58
+      },
+      "revId": "938d746f445d2cdd9659436391fb2ddf9967b573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d5d843_5e557bbb",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-18T12:14:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 893,
+        "endChar": 3
+      },
+      "revId": "938d746f445d2cdd9659436391fb2ddf9967b573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c00a7f_6c711f80",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-18T12:14:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 908,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 3
+      },
+      "revId": "938d746f445d2cdd9659436391fb2ddf9967b573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
