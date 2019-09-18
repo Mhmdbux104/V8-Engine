@@ -383,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "abfae502_8a9cc809",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T05:35:27Z",
+      "side": 1,
+      "message": "Hmm.. You\u0027ve added a few artificial types in this CL (PrimitiveHeapObject), would some more of those + a @firstOfItsName annotation (\u003d assigned the first range of instance types of its parent) help?",
+      "parentUuid": "0ee22b80_52e746a4",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60dae677_2ed88b59",
         "filename": "src/objects/js-objects.h",
         "patchSetId": 25
