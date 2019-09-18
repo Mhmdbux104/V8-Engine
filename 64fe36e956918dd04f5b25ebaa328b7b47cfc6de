@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db075007_9e9fff16",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-18T12:54:36Z",
+      "side": 1,
+      "message": "The sweeping state is also interesting.",
+      "range": {
+        "startLine": 3432,
+        "startChar": 14,
+        "endLine": 3432,
+        "endChar": 54
+      },
+      "revId": "64fe36e956918dd04f5b25ebaa328b7b47cfc6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62e3c873_65980a87",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3444,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-18T12:54:36Z",
+      "side": 1,
+      "message": "Do you mean heap_-\u003emap_space()-\u003eContainsSlow()?\n\n|Contains| will check the page flags and is unsafe.",
+      "range": {
+        "startLine": 3444,
+        "startChar": 29,
+        "endLine": 3444,
+        "endChar": 37
+      },
+      "revId": "64fe36e956918dd04f5b25ebaa328b7b47cfc6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225ed510_119cff76",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-18T12:54:36Z",
+      "side": 1,
+      "message": "bitfields of the map would be also interesting.",
+      "range": {
+        "startLine": 3460,
+        "startChar": 15,
+        "endLine": 3460,
+        "endChar": 66
+      },
+      "revId": "64fe36e956918dd04f5b25ebaa328b7b47cfc6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73664aca_ab706219",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3476,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-18T12:54:36Z",
+      "side": 1,
+      "message": "Maybe move this line 3438 and snapshot words from slot_address - 128 to slot_address + 128?\n\nLet\u0027s use uintptr_t so that this works for 32 and 64 bit.",
+      "range": {
+        "startLine": 3463,
+        "startChar": 16,
+        "endLine": 3476,
+        "endChar": 0
+      },
+      "revId": "64fe36e956918dd04f5b25ebaa328b7b47cfc6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
