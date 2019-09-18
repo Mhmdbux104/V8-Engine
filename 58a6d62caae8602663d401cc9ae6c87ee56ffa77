@@ -16,6 +16,24 @@
       "revId": "58a6d62caae8602663d401cc9ae6c87ee56ffa77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9e6e6d_dcf486e5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T11:53:02Z",
+      "side": 0,
+      "message": "jgruber@ and I spoke offline, we do not really know the reasons for this code, but all tests pass and the original author is no longer around. The cl which added this code is here:\nhttps://codereview.chromium.org/1409123003\n\nBut it is not clear why this behavior is different between release and debug. For now I am removing.",
+      "parentUuid": "cc60ea3f_17db5558",
+      "revId": "58a6d62caae8602663d401cc9ae6c87ee56ffa77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
