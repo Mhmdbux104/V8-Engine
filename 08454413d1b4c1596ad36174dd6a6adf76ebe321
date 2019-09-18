@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcccc537_321412dd",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T10:42:58Z",
+      "side": 0,
+      "message": "Got a quick link to the spec step, that also doesn\u0027t check HasProperty? Do you remember why we added this in the first place?",
+      "revId": "08454413d1b4c1596ad36174dd6a6adf76ebe321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
