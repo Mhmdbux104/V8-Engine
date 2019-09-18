@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "1828ca04_b6f539f2",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T09:56:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb648fed_b0b48f29",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "868347fa_6a24d253",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -218,6 +236,24 @@
       "side": 1,
       "message": "With TLA, Module::Evaluate always returns a promise, so we cannot rely on the presence or absence of a value to indicate an exception has been thrown.",
       "parentUuid": "5712506c_21ee43f6",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "739b29f1_cd7925d0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T09:56:47Z",
+      "side": 1,
+      "message": "I know that internally we throw and \"unthrow\" an exception, my question is whether this becomes observable through the try_catch (and if that is desired).",
+      "parentUuid": "980968a9_639841e7",
       "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
