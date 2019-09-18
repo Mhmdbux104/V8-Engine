@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "109a7ad4_83d1b99c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "No, because FunctionBlueprint needs to have a zone identity to create the most readable/understandable code around the step to cross zones, which it gets from it\u0027s hints member.",
+      "parentUuid": "8f0def9e_d962897f",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6aa1ea71_db8cba32",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443de178_456a2de1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aa1ea71_db8cba32",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7bf393f3_1bef237a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed77533_fc511a4a",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b61f760_091a7ab1",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3c7485_f07b0458",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b61f760_091a7ab1",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "69c51296_9f73579f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16c9a7b1_8410f7d9",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24448105_c5d351e6",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -101,6 +191,24 @@
       "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c9dabe_3f3feee4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24448105_c5d351e6",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "778d34a9_e4bf596a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll just use the typical ZONE_NAME macro which tells us where the zone is defined.",
+      "parentUuid": "999175d2_9fd7e278",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a809ad0_b3d79c19",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -135,6 +261,24 @@
       "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbeef772_4119c20d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-18T13:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a809ad0_b3d79c19",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
