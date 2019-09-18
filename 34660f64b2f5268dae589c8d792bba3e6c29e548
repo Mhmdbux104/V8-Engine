@@ -277,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "61d90b1b_e690bca4",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T05:32:24Z",
+      "side": 1,
+      "message": "What I was unclear on: how do you preserve the order of \u0027the first few types in JSObject\u0027?\n\nMy understanding: currently, we sometimes assign fixed instance types, sometimes it\u0027s done implicitly due to Torque visitation order.\n\nIf that\u0027s correct, I see both aspects as problematic: \n\n1. Fixed instance types. Take JSGlobalObject as an example which is assigned instance type 0x401. How do we guarantee that, due to shifts elsewhere (e.g. new, unrelated classes being added in base.tq) 0x401 remains the first JSObject instance type? Same for other positional relations, e.g. that JS_GLOBAL_PROXY_TYPE comes after JS_GLOBAL_OBJECT_TYPE. Another point here is, we should not have to manually update 0x401 (and all other manually-assigned types) when a new type is inserted that would shift everything down by one.\n2.  Implicit assignment due to visitation order: Here I\u0027m concerned about unintended shifts due to (possibly unrelated) classes being defined elsewhere.",
+      "parentUuid": "c3f612b5_e7d98cc6",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9b1b53d_2b687008",
         "filename": "src/objects/instance-type.h",
         "patchSetId": 25
@@ -309,6 +327,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacffdc1_b60e121a",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T05:32:24Z",
+      "side": 1,
+      "message": "Ah yes of course, makes sense.",
+      "parentUuid": "b9ddcc5b_bc0fce25",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
