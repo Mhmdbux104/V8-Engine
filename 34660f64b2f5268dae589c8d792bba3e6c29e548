@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "64af56e8_b55da35b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "I like that, thanks.",
+      "parentUuid": "ba60bea4_96dde4f9",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be95727a_e0ac8994",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -208,6 +226,24 @@
     },
     {
       "key": {
+        "uuid": "97d60988_b27c628b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "Good catch on the typo. This is an ugly hack which I needed when JSModuleNamespace wasn\u0027t using @generateCppClass, but now that it is, I think we can use @dirtyInstantiatedAbstractClass instead. Basically we were using @abstract to make Torque generate kHeaderSize and not kSize (and defining kSize to something else in C++), which also had the unfortunate effect of making Torque not assign an instance type for JSModuleNamespace. @dirtyInstantiatedAbstractClass makes Torque generate both kSize and an instance type. Now that @generateCppClass is used, the generated kSize value is in a base template class which can be hidden by a new definition in the real class. Long story short, I\u0027ll get rid of this, thanks :).",
+      "parentUuid": "c9b92b2a_11276071",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccd379cb_6e20f527",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -239,6 +275,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aed9dbf_5536473e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "Yes, but in an ungainly way. More discussion is in another thread; resolving this one as cleanup.",
+      "parentUuid": "8703efe9_a579fbcf",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +343,24 @@
       "side": 1,
       "message": "What I was unclear on: how do you preserve the order of \u0027the first few types in JSObject\u0027?\n\nMy understanding: currently, we sometimes assign fixed instance types, sometimes it\u0027s done implicitly due to Torque visitation order.\n\nIf that\u0027s correct, I see both aspects as problematic: \n\n1. Fixed instance types. Take JSGlobalObject as an example which is assigned instance type 0x401. How do we guarantee that, due to shifts elsewhere (e.g. new, unrelated classes being added in base.tq) 0x401 remains the first JSObject instance type? Same for other positional relations, e.g. that JS_GLOBAL_PROXY_TYPE comes after JS_GLOBAL_OBJECT_TYPE. Another point here is, we should not have to manually update 0x401 (and all other manually-assigned types) when a new type is inserted that would shift everything down by one.\n2.  Implicit assignment due to visitation order: Here I\u0027m concerned about unintended shifts due to (possibly unrelated) classes being defined elsewhere.",
       "parentUuid": "c3f612b5_e7d98cc6",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e5b8b6e_f940a4f3",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "This CL currently uses fixed instance types for everything within the special receiver range:\n\n0x400\u003dJS_PROXY_TYPE              (\u003dFIRST_JS_RECEIVER_TYPE)\n0x401\u003dJS_GLOBAL_OBJECT_TYPE      (\u003dFIRST_JS_OBJECT_TYPE)\n0x402\u003dJS_GLOBAL_PROXY_TYPE\n0x403\u003dJS_MODULE_NAMESPACE_TYPE\n0x410\u003dJS_SPECIAL_API_OBJECT_TYPE (\u003dLAST_SPECIAL_RECEIVER_TYPE)\n0x411\u003dJS_PRIMITIVE_WRAPPER_TYPE  (\u003dLAST_CUSTOM_ELEMENTS_RECEIVER)\n0x420\u003dJS_API_OBJECT_TYPE\n0x421\u003dJS_OBJECT_TYPE\nOther subclasses of JSObject go after this point due to Torque visitation order.\n\nAs well as the problems you enumerated, this level of specificity has another problem: the class definitions look as if we care about some things that we don\u0027t. For example, you mentioned making sure that JS_GLOBAL_PROXY_TYPE and JS_GLOBAL_OBJECT_TYPE maintain their order, but I see no code that makes use of that order. I believe we care about maintaining the following facts:\n- everything from FIRST_JS_RECEIVER_TYPE to LAST_SPECIAL_RECEIVER_TYPE is a special receiver\n- everything from FIRST_JS_RECEIVER_TYPE to LAST_CUSTOM_ELEMENTS_RECEIVER_TYPE is a custom elements receiver\n- JS_OBJECT_TYPE \u003d\u003d Internals::kJSObjectType\n- JS_API_OBJECT_TYPE \u003d\u003d Internals::kJSApiObjectType\n- JS_SPECIAL_API_OBJECT_TYPE \u003d\u003d Internals::kJSSpecialApiObjectType\n\nI like your idea (from another comment thread) to introduce a couple of new classes JSSpecialObjectType and JSCustomElementsReceiverType along with an annotation that they must be at the beginning of the JSObject range. With that, we would still need a static assertion that all types from FIRST_JS_RECEIVER_TYPE to FIRST_JS_OBJECT_TYPE are things that should be treated as both special and custom-elements, but it would cut out a lot of this clutter. Thanks a lot!",
+      "parentUuid": "61d90b1b_e690bca4",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -435,6 +507,24 @@
     },
     {
       "key": {
+        "uuid": "890aa8c6_2fcb995e",
+        "filename": "src/objects/object-list-macros.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "There\u0027s a pretty good variety of things in this list, including those that don\u0027t have their own instance type, such as Struct, and those that don\u0027t have a C++ class definition, such as JSError. They\u0027re used in the code-assembler\u0027s ObjectType enum, a switch statement and set of struct template specializations using that enum, and various Is##Type() functions.",
+      "parentUuid": "8a446993_c2e2964b",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce4fdbea_29d80d97",
         "filename": "src/objects/objects-definitions.h",
         "patchSetId": 25
@@ -446,6 +536,24 @@
       "writtenOn": "2019-09-17T08:26:24Z",
       "side": 1,
       "message": "More interesting assumptions here and in the second note below. \n\nGiven all these assumptions that are currently scattered around the codebase as comments, WDYT of moving all of them into one spot (e.g. here) and adding STATIC_ASSERTs + comments to document them?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8b3171_88a59f61",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "Good point, thanks. We can certainly add a static assertion that string types are less than FIRST_NON_STRING_TYPE and other types are greater-or-equal. The second note seems to be not true anymore; I\u0027d prefer to just remove it. It was written when JS_PRIMITIVE_WRAPPER_TYPE used to be called JS_VALUE_TYPE and JS_VALUE_TYPE was equal to FIRST_JS_OBJECT_TYPE. There are a lot more than four things with typeof \"object\" now (and more than one with typeof \"function\" too).\n\nRegarding the more general notion of moving such assumptions here, I would prefer to keep static assertions near wherever we are making use of the fact that was asserted, even if it means duplicating the same assertion many times. As an example, this code makes me feel happy and safe:\n\n    STATIC_ASSERT(LAST_JS_RECEIVER_TYPE \u003d\u003d LAST_TYPE);\n    __ CmpObjectType(rax, FIRST_JS_RECEIVER_TYPE, rcx);",
+      "parentUuid": "ce4fdbea_29d80d97",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -469,6 +577,24 @@
     },
     {
       "key": {
+        "uuid": "e33a2b37_2385296a",
+        "filename": "src/objects/primitive-heap-object.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "yeah :)",
+      "parentUuid": "96740530_7a23523e",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38e3356d_06e92624",
         "filename": "src/objects/primitive-heap-object.h",
         "patchSetId": 25
@@ -480,6 +606,24 @@
       "writtenOn": "2019-09-17T08:26:24Z",
       "side": 1,
       "message": "Perhaps add a static assert here that the header size equals HeapObject::kHeaderSize, just to make it harder to accidentally add something here :)",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d830e6_2d7a6ca6",
+        "filename": "src/objects/primitive-heap-object.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "Good idea, thanks.",
+      "parentUuid": "38e3356d_06e92624",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -514,6 +658,24 @@
       "writtenOn": "2019-09-17T08:26:24Z",
       "side": 1,
       "message": "Does this still match the failure output below? It looks like we were testing that the STRUCT_LIST types were consecutive and ascending?",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1192a6ca_c5d6067d",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-18T21:53:21Z",
+      "side": 1,
+      "message": "It still matches the error message below because the error message didn\u0027t mention the values being consecutive. They\u0027re no longer consecutive with the Torque-assigned values because there are some Struct subclasses that are not represented in STRUCT_LIST (DataHandler, FeedbackCell, AllocationSite, and some others I\u0027m forgetting right now, where multiple Map instances correspond to a single class and InstanceType value).",
+      "parentUuid": "3837376d_efb6438f",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
