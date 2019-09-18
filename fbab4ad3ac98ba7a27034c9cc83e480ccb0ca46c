@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd787278_8e388003",
+        "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "nit: I assume that the implementation will follow in a subsequent CL, can we leave a brief TODO in this regard?",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 18
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1cabd14_63b6e8f6",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "nit: I assume that the implementation will follow in a subsequent CL, can we leave a brief TODO in this regard?",
+      "range": {
+        "startLine": 1174,
+        "startChar": 0,
+        "endLine": 1174,
+        "endChar": 18
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d275b98d_4f25c65b",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "Looking at this CL this {GraphAssembler} method is never used. Is there a plan to use it in a subsequent CL? Otherwise I\u0027d vote to drop this method.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49423bf2_997cbf26",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "Looking at this CL this {RawMachineAssembler} method is never used. Is there a plan to use it in a subsequent CL? Otherwise I\u0027d vote to drop this method.",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 3
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6318c1ac_7a69ea6b",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "nit: s/isFloat/is_float/",
+      "range": {
+        "startLine": 946,
+        "startChar": 11,
+        "endLine": 946,
+        "endChar": 18
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a450065a_e06910f1",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "nit: replacements_[node-\u003eid()].type \u003d isFloat ? SimdType::kFloat32x4 : SimdType::kInt32x4;",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 7
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c756b8_e3913f1e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "nit: Block no longer needed.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 15,
+        "endLine": 1269,
+        "endChar": 16
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ec40d8_4ff37bcd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T14:00:22Z",
+      "side": 1,
+      "message": "nit: Block no longer needed.",
+      "range": {
+        "startLine": 1391,
+        "startChar": 15,
+        "endLine": 1391,
+        "endChar": 16
+      },
+      "revId": "fbab4ad3ac98ba7a27034c9cc83e480ccb0ca46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
