@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "389ba6dd_11168cca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3ab76b_1034317e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5eb3f213_120c12b1",
         "filename": "PRESUBMIT.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd280ee_d119279d",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb3f213_120c12b1",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4f704cf0_d58f05ee",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb87e18_78f874eb",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7b7fac_ef4c7902",
         "filename": "PRESUBMIT.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ead223a_02a32245",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7b7fac_ef4c7902",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "79873cc6_0f883d3b",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a8c0150_dd87ab3b",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 11
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32cdde06_5812fb47",
         "filename": "PRESUBMIT.py",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b2fe3f_02f181bf",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "As mentioned in out discussion, imput_api.os_path \u003d\u003d os.path",
+      "parentUuid": "32cdde06_5812fb47",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "f1d7390e_7d125d2a",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af49bc49_e4088aab",
+      "range": {
+        "startLine": 183,
+        "startChar": 9,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15871c85_f304636c",
         "filename": "PRESUBMIT.py",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b2c3a9_4a4add19",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15871c85_f304636c",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "0860fc45_ef875db2",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "For some reason just replacing the walk with AllFiles did not work for me. I will investigate further if important",
+      "parentUuid": "ab104a59_e433a5cf",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 44
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7879b557_829e589b",
         "filename": "PRESUBMIT.py",
         "patchSetId": 1
@@ -229,6 +445,30 @@
       "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8025ad_ed8f92c4",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-09-18T15:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7879b557_829e589b",
+      "range": {
+        "startLine": 190,
+        "startChar": 20,
+        "endLine": 190,
+        "endChar": 44
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
