@@ -36,6 +36,97 @@
     },
     {
       "key": {
+        "uuid": "bcc3b7d1_2463fb49",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T08:52:05Z",
+      "side": 1,
+      "message": "This name confused me a lot. It doesn\u0027t make sense, right? Should be just called result or something like that.",
+      "range": {
+        "startLine": 905,
+        "startChar": 15,
+        "endLine": 905,
+        "endChar": 21
+      },
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c279e4c4_f1b0a1fb",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T08:52:05Z",
+      "side": 1,
+      "message": "In the TLA case this should never happen, right? Could you add a DCHECK for that?",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868347fa_6a24d253",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T08:52:05Z",
+      "side": 1,
+      "message": "We generally try to avoid cryptic abbreviations as variable names. How about\n\nauto module_resolution_data \u003d\n    new ModuleResolutionData(isolate, module_namespace, resolver);",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5712506c_21ee43f6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T08:52:05Z",
+      "side": 1,
+      "message": "Does this not hold in the then-branch?",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648d6cef_7b394cef",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T08:52:05Z",
+      "side": 1,
+      "message": "See comment about a DCHECK above.",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8d29db4_1f452fca",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -47,6 +138,23 @@
       "writtenOn": "2019-09-17T23:19:24Z",
       "side": 1,
       "message": "I know we talked about this offline, but as I look at in code it makes me scratch my head a little bit.\n\nIs the problem that we need to have the return value available to our caller so that d8 can exit with an appropriate return code? Would it work instead (maybe not in this CL but in the fullness of time) to integrate with the v8::Platform\u0027s message loop somehow, and queue the rest of the work here as a task on that message loop?",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10223c97_572210e2",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T08:52:05Z",
+      "side": 1,
+      "message": "Please add a short comment to the test itself that explains that/why it doesn\u0027t work with TLA.",
       "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
