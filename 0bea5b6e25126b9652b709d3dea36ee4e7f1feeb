@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "263042c2_fa9146ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T08:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a60cfe9_a240b7df",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "0bea5b6e25126b9652b709d3dea36ee4e7f1feeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a217c9fd_8f00552d",
         "filename": "src/builtins/base.tq",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "0bea5b6e25126b9652b709d3dea36ee4e7f1feeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1eadb16_a48370cf",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-18T08:26:06Z",
+      "side": 1,
+      "message": "Done. I switched the type to {Smi | Foreign} now. We cannot yet express {Managed\u003cwasm::NativeModule\u003e} and have to stick with {Foreign}. But I left the comment to indicate the true type.",
+      "parentUuid": "a217c9fd_8f00552d",
+      "revId": "0bea5b6e25126b9652b709d3dea36ee4e7f1feeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
