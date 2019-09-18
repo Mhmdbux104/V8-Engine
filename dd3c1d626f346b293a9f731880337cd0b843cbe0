@@ -22,6 +22,30 @@
       "revId": "dd3c1d626f346b293a9f731880337cd0b843cbe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19200273_5d12c66f",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-18T10:46:55Z",
+      "side": 1,
+      "message": "This Combine function can produce an invalid CPURegList. That\u0027s why I kept the DCHECK. I wrote about the other Combine function in the CL description.",
+      "parentUuid": "5542e824_a8a2a30b",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "dd3c1d626f346b293a9f731880337cd0b843cbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
