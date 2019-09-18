@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f0def9e_d962897f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "Can we make this private?",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa1ea71_db8cba32",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "Maybe add a comment that this invariant/limitation rules out recursion and thus avoids complexity.",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed77533_fc511a4a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "Please add DCHECK_EQ(zone(), function_blueprint.zone())",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b61f760_091a7ab1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "One of the comments is redundant.",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c9a7b1_8410f7d9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "You can remove this if you follow my suggestion above.",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24448105_c5d351e6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "Maybe move this up to the other simple cases.",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999175d2_9fd7e278",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure this will be useful since there will be many child serializers.",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a809ad0_b3d79c19",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T11:02:28Z",
+      "side": 1,
+      "message": "I think you need to rebase.",
+      "revId": "00e54d3c1720f6b19be6576b79044139bcd8a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
