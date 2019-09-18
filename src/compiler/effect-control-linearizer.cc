@@ -5017,9 +5017,15 @@ Node* EffectControlLinearizer::LowerLoadTypedElement(Node* node) {
   // Compute the effective storage pointer, handling the case where the
   // {external} pointer is the effective storage pointer (i.e. the {base}
   // is Smi zero).
-  Node* storage = IntPtrMatcher(base).Is(0)
-                      ? external
-                      : __ UnsafePointerAdd(base, external);
+  Node* storage;
+  if (IntPtrMatcher(base).Is(0)) {
+    storage = external;
+  } else {
+    if (COMPRESS_POINTERS_BOOL) {
+      base = ChangeInt32ToIntPtr(base);
+    }
+    storage = __ UnsafePointerAdd(base, external);
+  }
 
   // Perform the actual typed element access.
   return __ LoadElement(AccessBuilder::ForTypedArrayElement(
@@ -5042,9 +5048,15 @@ void EffectControlLinearizer::LowerStoreTypedElement(Node* node) {
   // Compute the effective storage pointer, handling the case where the
   // {external} pointer is the effective storage pointer (i.e. the {base}
   // is Smi zero).
-  Node* storage = IntPtrMatcher(base).Is(0)
-                      ? external
-                      : __ UnsafePointerAdd(base, external);
+  Node* storage;
+  if (IntPtrMatcher(base).Is(0)) {
+    storage = external;
+  } else {
+    if (COMPRESS_POINTERS_BOOL) {
+      base = ChangeInt32ToIntPtr(base);
+    }
+    storage = __ UnsafePointerAdd(base, external);
+  }
 
   // Perform the actual typed element access.
   __ StoreElement(AccessBuilder::ForTypedArrayElement(array_type, true),

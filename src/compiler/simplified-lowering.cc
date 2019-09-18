@@ -3021,7 +3021,7 @@ class RepresentationSelector {
         MachineRepresentation const rep =
             MachineRepresentationFromArrayType(ExternalArrayTypeOf(node->op()));
         ProcessInput(node, 0, UseInfo::AnyTagged());  // buffer
-        ProcessInput(node, 1, UseInfo::AnyTagged());  // base pointer
+        ProcessInput(node, 1, UseInfo::TaggedWord());  // base pointer
         ProcessInput(node, 2, UseInfo::Word());       // external pointer
         ProcessInput(node, 3, UseInfo::Word());       // index
         ProcessRemainingInputs(node, 4);
@@ -3043,7 +3043,7 @@ class RepresentationSelector {
         MachineRepresentation const rep =
             MachineRepresentationFromArrayType(ExternalArrayTypeOf(node->op()));
         ProcessInput(node, 0, UseInfo::AnyTagged());  // buffer
-        ProcessInput(node, 1, UseInfo::AnyTagged());  // base pointer
+        ProcessInput(node, 1, UseInfo::TaggedWord());  // base pointer
         ProcessInput(node, 2, UseInfo::Word());       // external pointer
         ProcessInput(node, 3, UseInfo::Word());       // index
         ProcessInput(node, 4,

@@ -184,8 +184,14 @@ class UseInfo {
   static UseInfo Word64() {
     return UseInfo(MachineRepresentation::kWord64, Truncation::Any());
   }
+  static UseInfo Word32() {
+    return UseInfo(MachineRepresentation::kWord32, Truncation::Any());
+  }
   static UseInfo Word() {
     return UseInfo(MachineType::PointerRepresentation(), Truncation::Any());
+  }
+  static UseInfo TaggedWord() {
+    return UseInfo(MachineType::TaggedRepresentation(), Truncation::Any());
   }
   static UseInfo Bool() {
     return UseInfo(MachineRepresentation::kBit, Truncation::Bool());
