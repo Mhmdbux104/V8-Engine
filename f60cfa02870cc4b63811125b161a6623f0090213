@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e40d38c_59f67bb4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-18T08:06:33Z",
+      "side": 1,
+      "message": "IsUndefined(isolate()) is a little bit better especially for ptr-compr.",
+      "revId": "f60cfa02870cc4b63811125b161a6623f0090213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
