@@ -3960,6 +3960,10 @@ bool Bootstrapper::CompileExtraBuiltin(Isolate* isolate, int index) {
   Handle<Object> binding = isolate->extras_binding_object();
   Handle<Object> extras_utils = isolate->extras_utils_object();
   Handle<Object> args[] = {global, binding, extras_utils};
+  if (std::strncmp(name.begin(), "native dummy.js", strlen("native dummy.js")) == 0) {
+    // TODO: Special case in js2c.py.
+    return true;
+  }
   return Bootstrapper::CompileNative(isolate, name, source_code,
                                      arraysize(args), args, EXTENSION_CODE);
 }
