@@ -154,6 +154,9 @@ Handle<Code> JSEntry(Isolate* isolate, Execution::Target execution_target,
 
 V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
                                                  const InvokeParams& params) {
+#if defined(V8_TARGET_OS_WIN) && !defined(V8_OS_WIN)
+  FATAL("JS execution not possible during cross-compilation.");
+#else  // defined(V8_TARGET_OS_WIN) && !defined(V8_OS_WIN)
   RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kInvoke);
   DCHECK(!params.receiver->IsJSGlobalObject());
   DCHECK_LE(params.argc, FixedArray::kMaxLength);
@@ -302,6 +305,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
   }
 
   return Handle<Object>(value, isolate);
+#endif  // defined(V8_TARGET_OS_WIN) && !defined(V8_OS_WIN)
 }
 
 MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
