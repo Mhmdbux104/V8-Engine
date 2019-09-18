@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "489d9ce4_0006057e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b44d74_59b11385",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb3db3ba_55a5b236",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2bbed96_a958f35e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb3db3ba_55a5b236",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1c021679_41fe2c8b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc3b7d1_2463fb49",
+      "range": {
+        "startLine": 905,
+        "startChar": 15,
+        "endLine": 905,
+        "endChar": 21
+      },
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c279e4c4_f1b0a1fb",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb648fed_b0b48f29",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "Unfortunately, it can happen if instantiate fails. I have added a CHECK_IMPLIES though.",
+      "parentUuid": "c279e4c4_f1b0a1fb",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "1ba9ae18_1f30aeb4",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868347fa_6a24d253",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5712506c_21ee43f6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -107,6 +203,24 @@
       "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980968a9_639841e7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "With TLA, Module::Evaluate always returns a promise, so we cannot rely on the presence or absence of a value to indicate an exception has been thrown.",
+      "parentUuid": "5712506c_21ee43f6",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "f96aa328_3a6bf602",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "Added the CHECK_IMPLIES.",
+      "parentUuid": "648d6cef_7b394cef",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8d29db4_1f452fca",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "e26e6a6e_3243f336",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "I may not fully understand D8, so there may be other ways to do what we need to do here.\n\nWith Top Level Await, we call Module::Evaluate, but its possible nothing actually happens and instead V8 just returns a promise. I assumed that ExecuteModule needed to wait for module execution to actually occur before returning. Thus we wait here.\n\nWe can talk about this offline if that explanation does not make sense.",
+      "parentUuid": "f8d29db4_1f452fca",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10223c97_572210e2",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 7
@@ -158,6 +308,24 @@
       "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c54a3434_34a37539",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-18T09:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10223c97_572210e2",
+      "revId": "a7882fff0ce09333b8b45ead683c93afe0c20238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
