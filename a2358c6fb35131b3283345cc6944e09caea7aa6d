@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd3ab76b_1034317e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "Think about the action this change does for the title, e.g.:\n[presubmit] Process DEPS changes in checkdeps",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eb3f213_120c12b1",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "nit: alpha sort",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb87e18_78f874eb",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "maybe wrap with \"set\" to ensure checking every file just once?",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7b7fac_ef4c7902",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "nit: Maybe call all_files to not confuse this with dirs?",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8c0150_dd87ab3b",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "nit: deps_files - since it\u0027s the path to the file not the basedir.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 11
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32cdde06_5812fb47",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "Try using input_api.os_path similar to https://cs.chromium.org/chromium/src/PRESUBMIT.py?q\u003dsrc/PRE\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1276\n\nI think it might be used to enable platform independent testing. There is also input_api.os_walk - then you don\u0027t need to include os:\nhttps://cs.chromium.org/chromium/tools/depot_tools/presubmit_canned_checks.py?q\u003dcanned_che\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d788",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af49bc49_e4088aab",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "Maybe also set-wrap? With nested DEPS files we might end up parsing some subtrees twice.",
+      "range": {
+        "startLine": 183,
+        "startChar": 9,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15871c85_f304636c",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "Future optimization to keep in mind if this turns out to be slow:\nWe could parse the DEPS file before and after the change and check if include_rules have changed. We could then ignore other DEPS changes.",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab104a59_e433a5cf",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "Here is maybe an api function that does part of this:\ninput_api.change.AllFiles(directory)\nhttps://cs.chromium.org/chromium/tools/depot_tools/presubmit_canned_checks.py?q\u003dcanned_che\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d682",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 44
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7879b557_829e589b",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-18T09:21:59Z",
+      "side": 1,
+      "message": "Which files can be affected? Maybe filter .cc and .h files?",
+      "range": {
+        "startLine": 190,
+        "startChar": 20,
+        "endLine": 190,
+        "endChar": 44
+      },
+      "revId": "a2358c6fb35131b3283345cc6944e09caea7aa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
