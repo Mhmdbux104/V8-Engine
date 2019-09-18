@@ -16,6 +16,41 @@
       "revId": "f3f342c05a35bef38223c649e5d7e5c6f20149ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c113d94_a8ed6e6a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-18T16:04:47Z",
+      "side": 1,
+      "message": "ok, let it be size_t.",
+      "parentUuid": "0addbbe3_ea5c70cd",
+      "revId": "f3f342c05a35bef38223c649e5d7e5c6f20149ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bddd421b_e00d0c9a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-18T16:04:47Z",
+      "side": 1,
+      "message": "There\u0027s also no point in using Smi-encoding here.",
+      "revId": "f3f342c05a35bef38223c649e5d7e5c6f20149ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

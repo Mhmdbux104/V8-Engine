@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "caed7a6a_4fe3007d",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-18T16:04:47Z",
+      "side": 1,
+      "message": "Ack. I\u0027d use buffer.backing_store in the assert below directly but we don\u0027t have comparison operators for RawPtr types yet.",
+      "parentUuid": "814531cc_97c842cb",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c6de46b_a5a32125",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa882556_f90eabd5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5026,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-18T16:04:47Z",
+      "side": 1,
+      "message": "I updated references which actually meant JSTypedArray::DataPtr(). But here we refer to |external_pointer| field of JSTypedArray.",
+      "parentUuid": "0c6de46b_a5a32125",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "91899217_62018948",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-18T16:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b7ade9_1157cd50",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c141ad7e_42513eaa",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0927410_b01f416e",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-18T16:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c141ad7e_42513eaa",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
