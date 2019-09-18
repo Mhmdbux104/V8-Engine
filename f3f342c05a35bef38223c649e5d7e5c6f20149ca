@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0addbbe3_ea5c70cd",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T13:35:15Z",
+      "side": 1,
+      "message": "q: Does it make sense for this to be an Address? It\u0027s used as an index in the next line.",
+      "revId": "f3f342c05a35bef38223c649e5d7e5c6f20149ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

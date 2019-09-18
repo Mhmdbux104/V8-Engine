@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "814531cc_97c842cb",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T13:35:15Z",
+      "side": 1,
+      "message": "fyi feel free to skip the type decl if it\u0027s obvious, e.g. from a Convert\u003c\u003e call.",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b7ade9_1157cd50",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T13:35:15Z",
+      "side": 1,
+      "message": "The connection between comment \u0026 code is lost, which now references DataPtr (not external_pointer). Please update :)",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c141ad7e_42513eaa",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-18T13:35:15Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
