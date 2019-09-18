@@ -22,6 +22,30 @@
       "revId": "9d7b45620dfdccd56594d822a4b26a01665a4bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d091df_c68a2501",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-18T15:19:45Z",
+      "side": 0,
+      "message": "Detachment concerns the connection between global proxy and global object. The highlighted code checks if the global proxy in question belongs to the given native context.",
+      "parentUuid": "3fd6b51b_6b284c23",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "9d7b45620dfdccd56594d822a4b26a01665a4bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
