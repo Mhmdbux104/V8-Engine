@@ -8,6 +8,7 @@
 #include "src/common/globals.h"
 #include "src/execution/thread-id.h"
 #include "src/objects/contexts.h"
+#include "src/objects/shared-function-info.h"
 #include "src/utils/utils.h"
 
 namespace v8 {
@@ -26,7 +27,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 24 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 26 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -93,6 +94,8 @@ class ThreadLocalTop {
   // meantime, assert that the memory layout is the same.
   STATIC_ASSERT(sizeof(Context) == kSystemPointerSize);
   Context context_;
+  Context saved_repl_context_;
+  SharedFunctionInfo saved_sfi_;
   ThreadId thread_id_ = ThreadId::Invalid();
   Object pending_exception_;
 
