@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d838341_18be438b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-19T23:07:25Z",
+      "side": 1,
+      "message": "@instanceTypeName is gone now :)",
+      "parentUuid": "35940f3d_d9380cfd",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c783da82_809d71d9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -68,6 +86,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "973abc7f_784e1fae",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-19T23:07:25Z",
+      "side": 1,
+      "message": "I removed @instanceTypeName in patchset 26, and realized it added a huge amount of clutter to this CL, so I moved all of the renaming of instance types out into a separate CL. Starting in patchset 27, this CL now depends on that other one.",
+      "parentUuid": "12e88e6a_a913468b",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
