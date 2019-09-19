@@ -525,6 +525,24 @@
     },
     {
       "key": {
+        "uuid": "6ee7a1fc_5aac6014",
+        "filename": "src/objects/object-list-macros.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T08:24:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "890aa8c6_2fcb995e",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce4fdbea_29d80d97",
         "filename": "src/objects/objects-definitions.h",
         "patchSetId": 25
@@ -554,6 +572,24 @@
       "side": 1,
       "message": "Good point, thanks. We can certainly add a static assertion that string types are less than FIRST_NON_STRING_TYPE and other types are greater-or-equal. The second note seems to be not true anymore; I\u0027d prefer to just remove it. It was written when JS_PRIMITIVE_WRAPPER_TYPE used to be called JS_VALUE_TYPE and JS_VALUE_TYPE was equal to FIRST_JS_OBJECT_TYPE. There are a lot more than four things with typeof \"object\" now (and more than one with typeof \"function\" too).\n\nRegarding the more general notion of moving such assumptions here, I would prefer to keep static assertions near wherever we are making use of the fact that was asserted, even if it means duplicating the same assertion many times. As an example, this code makes me feel happy and safe:\n\n    STATIC_ASSERT(LAST_JS_RECEIVER_TYPE \u003d\u003d LAST_TYPE);\n    __ CmpObjectType(rax, FIRST_JS_RECEIVER_TYPE, rcx);",
       "parentUuid": "ce4fdbea_29d80d97",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480abf40_0d7b5fe0",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T08:24:18Z",
+      "side": 1,
+      "message": "Yes agreed, we can certainly duplicate assertions wherever they are relied on.",
+      "parentUuid": "ae8b3171_88a59f61",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
