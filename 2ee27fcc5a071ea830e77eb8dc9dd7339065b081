@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0511f40f_fa433286",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T13:03:22Z",
+      "side": 1,
+      "message": "Done. I was following the documentation of target_os which doesn\u0027t list fuchsia:\n\n $ gn help target_os\n [...]\n Possible values\n\n  - \"android\"\n  - \"chromeos\"\n  - \"ios\"\n  - \"linux\"\n  - \"nacl\"\n  - \"mac\"\n  - \"win\"",
+      "parentUuid": "f668578f_6a6fe4da",
+      "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d3ad149_3aec985f",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 4
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "e43ab1dc_934c8765",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T13:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e170af_02017978",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb713cd9_df55de57",
         "filename": "src/execution/execution.cc",
         "patchSetId": 4
@@ -86,6 +128,30 @@
       "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf95146_4440fb88",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T13:03:22Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "fb713cd9_df55de57",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 61
+      },
+      "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
