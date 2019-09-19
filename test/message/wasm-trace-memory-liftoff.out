@@ -7,3 +7,5 @@ liftoff     func:     2+0x3     load from 00000002 val: f32:68169720922112.00000
 liftoff     func:     4+0x5      store to 00000004 val:  i8:171 / ab
 liftoff     func:     0+0x3     load from 00000002 val: i32:1454047232 / 56ab0000
 liftoff     func:     2+0x3     load from 00000002 val: f32:94008244174848.000000 / 56ab0000
+turbofan    func:     6+0x7      store to 00000000 val: s128:42 42 42 42 / 0000002a 0000002a 0000002a 0000002a
+turbofan    func:     5+0x3     load from 00000000 val: s128:42 42 42 42 / 0000002a 0000002a 0000002a 0000002a
