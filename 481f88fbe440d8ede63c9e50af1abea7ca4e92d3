@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "47330eb9_ce7bd2b0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5026,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-19T15:06:33Z",
+      "side": 1,
+      "message": "You\u0027ve renamed the field to external_pointer_raw.",
+      "parentUuid": "aa882556_f90eabd5",
+      "revId": "481f88fbe440d8ede63c9e50af1abea7ca4e92d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7b7ade9_1157cd50",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 7
