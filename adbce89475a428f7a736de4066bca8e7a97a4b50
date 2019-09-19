@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f50b47c_7f650c42",
+        "filename": "src/builtins/builtins-promise-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-19T09:06:47Z",
+      "side": 1,
+      "message": "TNode\u003cNativeContext\u003e",
+      "revId": "adbce89475a428f7a736de4066bca8e7a97a4b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151013ef_9b22336d",
+        "filename": "src/builtins/builtins-promise-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-19T09:06:47Z",
+      "side": 1,
+      "message": "TNode\u003cNativeContext\u003e",
+      "revId": "adbce89475a428f7a736de4066bca8e7a97a4b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c0ef9f7_803f8c10",
+        "filename": "src/builtins/builtins-promise-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-19T09:06:47Z",
+      "side": 1,
+      "message": "From the name, may be this can be NativeContext. We do store this in the native_context field here: https://cs.chromium.org/chromium/src/v8/src/codegen/code-stub-assembler.cc?type\u003dcs\u0026g\u003d0\u0026l\u003d14075",
+      "revId": "adbce89475a428f7a736de4066bca8e7a97a4b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
