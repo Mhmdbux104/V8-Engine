@@ -211,7 +211,14 @@ bool IsValidTypeName(const std::string& s) {
   return IsUpperCamelCase(s);
 }
 
-std::string CapifyStringWithUnderscores(const std::string& camellified_string) {
+std::string CapifyStringWithUnderscores(std::string camellified_string) {
+  // Special case: JSAbc yields JS_ABC, not JSABC, for any Abc.
+  size_t position = camellified_string.find("JS");
+  if (position != std::string::npos) {
+    camellified_string = camellified_string.substr(0, position) + "Js" +
+                         camellified_string.substr(position + strlen("JS"));
+  }
+
   std::string result;
   bool previousWasLower = false;
   for (auto current : camellified_string) {
@@ -224,7 +231,7 @@ std::string CapifyStringWithUnderscores(const std::string& camellified_string) {
       continue;
     }
     result += toupper(current);
-    previousWasLower = (islower(current));
+    previousWasLower = islower(current) || isdigit(current);
   }
   return result;
 }
