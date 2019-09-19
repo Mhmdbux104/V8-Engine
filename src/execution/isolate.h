@@ -600,6 +600,12 @@ class Isolate final : private HiddenFactory {
 
   Address get_address_from_id(IsolateAddressId id);
 
+  void save_repl_context(Context context);
+  Handle<Context> saved_repl_context();
+
+  void save_sfi(SharedFunctionInfo sfi);
+  Handle<SharedFunctionInfo> saved_sfi();
+
   // Access to top context (where the current function object was created).
   Context context() { return thread_local_top()->context_; }
   inline void set_context(Context context);
@@ -624,6 +630,8 @@ class Isolate final : private HiddenFactory {
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_constant_pool)
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_fp)
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_sp)
+
+  THREAD_LOCAL_TOP_ADDRESS(Context, saved_repl_context)
 
   THREAD_LOCAL_TOP_ACCESSOR(bool, external_caught_exception)
 
