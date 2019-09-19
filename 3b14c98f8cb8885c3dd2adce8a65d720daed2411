@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd2b530a_5ad384d2",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fddeecca_27e96265",
+      "range": {
+        "startLine": 1076,
+        "startChar": 17,
+        "endLine": 1076,
+        "endChar": 23
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7fe6073_28a71eaf",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 3
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "4d8640d9_101d80ab",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ae4767_1f5027e9",
+      "range": {
+        "startLine": 1079,
+        "startChar": 34,
+        "endLine": 1079,
+        "endChar": 51
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "622c1a55_ec7852c6",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 3
@@ -139,6 +187,30 @@
       "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a4be10_57742826",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 1,
+      "message": "I got rid of the \"optional\", and yes, we can expect that we have an allocation site. But I think we need to preserve that we might not have a fast literal.",
+      "parentUuid": "622c1a55_ec7852c6",
+      "range": {
+        "startLine": 1082,
+        "startChar": 25,
+        "endLine": 1082,
+        "endChar": 33
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "6a00b854_051d2feb",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 1,
+      "message": "Indeed, no need to type check because if you\u0027ve managed to create a JSCreateLiteralRegExp node, then you found a JSRegExp in the feedback before.",
+      "parentUuid": "9bc6f908_3271691c",
+      "range": {
+        "startLine": 1172,
+        "startChar": 8,
+        "endLine": 1172,
+        "endChar": 40
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2588b250_7f0cd388",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -209,6 +305,30 @@
       "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7851051d_afc50ec1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4398,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 1,
+      "message": "I restructured this block, getting rid of maybe_object.",
+      "parentUuid": "2588b250_7f0cd388",
+      "range": {
+        "startLine": 4398,
+        "startChar": 14,
+        "endLine": 4398,
+        "endChar": 26
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "a95fb76e_7bdb3a2f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4410,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 1,
+      "message": "Great idea, done.",
+      "parentUuid": "ca64e673_b6eb9a01",
+      "range": {
+        "startLine": 4410,
+        "startChar": 4,
+        "endLine": 4410,
+        "endChar": 5
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcee4a39_91397ed7",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -279,6 +423,30 @@
       "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8291681d_efe43b6a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4413,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcee4a39_91397ed7",
+      "range": {
+        "startLine": 4413,
+        "startChar": 27,
+        "endLine": 4413,
+        "endChar": 35
+      },
+      "revId": "3b14c98f8cb8885c3dd2adce8a65d720daed2411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

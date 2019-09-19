@@ -16,6 +16,24 @@
       "revId": "c703553f4178c8555b5dfb39e3a1e8672af525c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a20df4_c36e4031",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3887,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-19T08:52:57Z",
+      "side": 0,
+      "message": "I think it\u0027s okay to drop it. In fact, you suggested this before, when advising to go the direction to store the template object on the shared function info.",
+      "parentUuid": "d1b94540_b2cd813b",
+      "revId": "c703553f4178c8555b5dfb39e3a1e8672af525c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
