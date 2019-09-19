@@ -92,7 +92,7 @@ template <class... Args>
   Error(std::forward<Args>(args)...).Throw();
 }
 
-std::string CapifyStringWithUnderscores(const std::string& camellified_string);
+std::string CapifyStringWithUnderscores(std::string camellified_string);
 std::string CamelifyString(const std::string& underscore_string);
 std::string SnakeifyString(const std::string& camel_string);
 std::string DashifyString(const std::string& underscore_string);
