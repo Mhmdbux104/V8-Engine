@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1186e27_35aca023",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-09-19T04:09:39Z",
+      "side": 1,
+      "message": "Since, StoreGlobalIC also calls HandleStoreICHandlerCase, I added the check here, instead.",
+      "revId": "5da427a24eb4498893ce0a7d15f93659554d98be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
