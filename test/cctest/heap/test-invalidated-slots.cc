@@ -49,14 +49,6 @@ Page* HeapTester::AllocateByteArraysOnPage(
   return page;
 }
 
-// Fill new space with objects that become garbage immediately. This ensures
-// that the next Scavenge has work to do but after it there is still available
-// new space.
-static void SimulateReclaimableFullNewSpace(Isolate* isolate) {
-  HandleScope scope_temp(isolate);
-  heap::SimulateFullSpace(isolate->heap()->new_space());
-}
-
 HEAP_TEST(StoreBuffer_CreateFromOldToYoung) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -92,7 +84,6 @@ HEAP_TEST(StoreBuffer_CreateFromOldToYoung) {
   }
 
   // The old to new refs serve as roots during scavenge.
-  SimulateReclaimableFullNewSpace(isolate);
   CcTest::CollectGarbage(i::NEW_SPACE);
   CHECK(old->get(0).IsHeapNumber());
 
@@ -129,7 +120,6 @@ HEAP_TEST(StoreBuffer_NotUsedOnAgingObjectWithRefsToYounger) {
   Handle<FixedArray> arr = factory->NewFixedArray(n);
 
   // Transition the array into the older new tier.
-  SimulateReclaimableFullNewSpace(isolate);
   CcTest::CollectGarbage(i::NEW_SPACE);
   CHECK(Heap::InYoungGeneration(*arr));
 
@@ -148,12 +138,40 @@ HEAP_TEST(StoreBuffer_NotUsedOnAgingObjectWithRefsToYounger) {
 
   // Promote the array into old, its elements are still in new, the old to new
   // refs are inserted directly into the remembered sets during GC.
-  SimulateReclaimableFullNewSpace(isolate);
   CcTest::CollectGarbage(i::NEW_SPACE);
 
   CHECK(!Heap::InYoungGeneration(*arr));
   CHECK(Heap::InYoungGeneration(arr->get(n / 2)));
   CHECK(heap->store_buffer()->Empty());
+}
+
+HEAP_TEST(RememberedSet_LargePages) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  Factory* factory = isolate->factory();
+  Heap* heap = isolate->heap();
+
+  // Flush the store buffer into corresponding remembered sets.
+  CcTest::CollectGarbage(i::NEW_SPACE);
+
+  const int count = Max(FixedArray::kMaxRegularLength + 1, 128 * KB);
+
+  v8::HandleScope scope(CcTest::isolate());
+  Handle<FixedArray> arr = factory->NewFixedArray(count, AllocationType::kOld);
+  CHECK(heap->lo_space()->Contains(*arr));
+
+  {
+    v8::HandleScope short_lived(CcTest::isolate());
+    const auto prev_top = *(heap->store_buffer_top_address());
+    Handle<Object> number = factory->NewHeapNumber(42);
+    arr->set(0, *number);
+    arr->set(count - 1, *number);
+    CHECK_EQ(prev_top + 2 * kTaggedSize, *(heap->store_buffer_top_address()));
+  }
+  CcTest::CollectAllGarbage();
+  CHECK(heap->store_buffer()->Empty());
+  CHECK(Heap::InYoungGeneration(arr->get(0)));
+  CHECK(Heap::InYoungGeneration(arr->get(count - 1)));
 }
 
 HEAP_TEST(InvalidatedSlotsNoInvalidatedRanges) {
