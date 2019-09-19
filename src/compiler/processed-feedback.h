@@ -19,6 +19,7 @@ class ForInFeedback;
 class GlobalAccessFeedback;
 class InstanceOfFeedback;
 class NamedAccessFeedback;
+class LiteralFeedback;
 
 class ProcessedFeedback : public ZoneObject {
  public:
@@ -32,6 +33,7 @@ class ProcessedFeedback : public ZoneObject {
     kGlobalAccess,
     kInstanceOf,
     kNamedAccess,
+    kLiteral,
   };
   Kind kind() const { return kind_; }
 
@@ -46,6 +48,7 @@ class ProcessedFeedback : public ZoneObject {
   GlobalAccessFeedback const& AsGlobalAccess() const;
   InstanceOfFeedback const& AsInstanceOf() const;
   NamedAccessFeedback const& AsNamedAccess() const;
+  LiteralFeedback const& AsLiteral() const;
 
  protected:
   ProcessedFeedback(Kind kind, FeedbackSlotKind slot_kind);
@@ -187,7 +190,8 @@ class SingleValueFeedback : public ProcessedFeedback {
         (K == kBinaryOperation && slot_kind == FeedbackSlotKind::kBinaryOp) ||
         (K == kCompareOperation && slot_kind == FeedbackSlotKind::kCompareOp) ||
         (K == kForIn && slot_kind == FeedbackSlotKind::kForIn) ||
-        (K == kInstanceOf && slot_kind == FeedbackSlotKind::kInstanceOf));
+        (K == kInstanceOf && slot_kind == FeedbackSlotKind::kInstanceOf) ||
+        (K == kLiteral && slot_kind == FeedbackSlotKind::kLiteral));
   }
 
   T value() const { return value_; }
@@ -199,6 +203,11 @@ class SingleValueFeedback : public ProcessedFeedback {
 class InstanceOfFeedback
     : public SingleValueFeedback<base::Optional<JSObjectRef>,
                                  ProcessedFeedback::kInstanceOf> {
+  using SingleValueFeedback::SingleValueFeedback;
+};
+
+class LiteralFeedback
+    : public SingleValueFeedback<HeapObjectRef, ProcessedFeedback::kLiteral> {
   using SingleValueFeedback::SingleValueFeedback;
 };
 
