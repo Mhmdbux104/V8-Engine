@@ -34,6 +34,25 @@ void TraceMemoryOperation(ExecutionTier tier, const MemoryTracingInfo* info,
     TRACE_TYPE(kFloat32, "f32", "%f / %08x", float, uint32_t)
     TRACE_TYPE(kFloat64, "f64", "%f / %016" PRIx64, double, uint64_t)
 #undef TRACE_TYPE
+    case MachineRepresentation::kSimd128:
+      SNPrintF(value, "v128(32x4)" ":" "%d %d %d %d / %08x %08x %08x %08x",
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address),
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address + 4),
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address + 8),
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address + 12),
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address),
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address + 4),
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address + 8),
+               base::ReadLittleEndianValue<uint32_t>(
+                   reinterpret_cast<Address>(mem_start) + info->address + 12));
+      break;
     default:
       SNPrintF(value, "???");
   }
