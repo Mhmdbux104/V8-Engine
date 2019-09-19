@@ -167,8 +167,9 @@ Reduction DecompressionElimination::ReduceTypedStateValues(Node* node) {
   return any_change ? Changed(node) : NoChange();
 }
 
-Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
-  DCHECK_EQ(node->opcode(), IrOpcode::kWord64Equal);
+Reduction DecompressionElimination::ReduceTaggedEqual(Node* node) {
+  DCHECK(node->opcode() == IrOpcode::kWord64Equal ||
+         node->opcode() == IrOpcode::kWord32Equal);
 
   DCHECK_EQ(node->InputCount(), 2);
   Node* lhs = node->InputAt(0);
@@ -220,8 +221,9 @@ Reduction DecompressionElimination::Reduce(Node* node) {
       return ReducePhi(node);
     case IrOpcode::kTypedStateValues:
       return ReduceTypedStateValues(node);
+    case IrOpcode::kWord32Equal:
     case IrOpcode::kWord64Equal:
-      return ReduceWord64Equal(node);
+      return ReduceTaggedEqual(node);
     default:
       break;
   }

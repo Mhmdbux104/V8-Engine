@@ -58,12 +58,12 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   // Replaces TypedStateValues's input decompressions with their input node.
   Reduction ReduceTypedStateValues(Node* node);
 
-  // Replaces a Word64Equal with a Word32Equal if both of its inputs are
+  // Replaces a Word[32|64]Equal with a Word32Equal if both of its inputs are
   // Decompress nodes, or if one is a Decompress node and the other a constant.
   // In the case of two decompresses, it uses the original inputs before they
   // are decompressed. In the case of having a constant, it uses the compressed
   // value of that constant.
-  Reduction ReduceWord64Equal(Node* node);
+  Reduction ReduceTaggedEqual(Node* node);
 
   Graph* graph() const { return graph_; }
   MachineOperatorBuilder* machine() const { return machine_; }
