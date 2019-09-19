@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f668578f_6a6fe4da",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-19T11:14:10Z",
+      "side": 1,
+      "message": "Maybe add fuchsia to the list for completeness?",
+      "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d3ad149_3aec985f",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 4
