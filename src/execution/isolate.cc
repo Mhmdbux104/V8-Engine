@@ -391,6 +391,9 @@ void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
                       FullObjectSlot(&thread->pending_message_obj_));
   v->VisitRootPointer(Root::kTop, nullptr, FullObjectSlot(&thread->context_));
   v->VisitRootPointer(Root::kTop, nullptr,
+                      FullObjectSlot(&thread->saved_repl_context_));
+  v->VisitRootPointer(Root::kTop, nullptr, FullObjectSlot(&thread->saved_sfi_));
+  v->VisitRootPointer(Root::kTop, nullptr,
                       FullObjectSlot(&thread->scheduled_exception_));
 
   for (v8::TryCatch* block = thread->try_catch_handler_; block != nullptr;
@@ -4708,6 +4711,22 @@ SaveAndSwitchContext::SaveAndSwitchContext(Isolate* isolate,
                                            Context new_context)
     : SaveContext(isolate) {
   isolate->set_context(new_context);
+}
+
+void Isolate::save_repl_context(Context context) {
+  thread_local_top()->saved_repl_context_ = context;
+}
+
+Handle<Context> Isolate::saved_repl_context() {
+  return handle(thread_local_top()->saved_repl_context_, this);
+}
+
+void Isolate::save_sfi(SharedFunctionInfo sfi) {
+  thread_local_top()->saved_sfi_ = sfi;
+}
+
+Handle<SharedFunctionInfo> Isolate::saved_sfi() {
+  return handle(thread_local_top()->saved_sfi_, this);
 }
 
 #ifdef DEBUG

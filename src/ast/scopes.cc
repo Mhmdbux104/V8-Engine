@@ -2108,14 +2108,15 @@ bool Scope::MustAllocateInContext(Variable* var) {
   // always context-allocated.
   VariableMode mode = var->mode();
   if (mode == VariableMode::kTemporary) return false;
-  if (is_catch_scope()) return true;
-  if (is_script_scope() || is_eval_scope()) {
-    if (IsLexicalVariableMode(mode) ||
-        IsPrivateMethodOrAccessorVariableMode(mode)) {
-      return true;
-    }
-  }
-  return var->has_forced_context_allocation() || inner_scope_calls_eval_;
+  return true;
+  // if (is_catch_scope()) return true;
+  // if (is_script_scope() || is_eval_scope()) {
+  //   if (IsLexicalVariableMode(mode) ||
+  //       IsPrivateMethodOrAccessorVariableMode(mode)) {
+  //     return true;
+  //   }
+  // }
+  // return var->has_forced_context_allocation() || inner_scope_calls_eval_;
 }
 
 

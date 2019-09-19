@@ -12294,6 +12294,17 @@ THREADED_TEST(InterceptorShouldThrowOnError) {
 
 static void EmptyHandler(const v8::FunctionCallbackInfo<v8::Value>& args) {}
 
+TEST(Blockchain) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  LocalContext context;
+
+  printf("before 1\n");
+  v8::debug::EvaluateGlobal(isolate, v8_str("let x = 7;"), false);
+  printf("before 2\n");
+  v8::debug::EvaluateGlobal(isolate, v8_str("let x = 9;"), false);
+}
+
 TEST(CallHandlerHasNoSideEffect) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);

@@ -684,6 +684,8 @@ RUNTIME_FUNCTION(Runtime_NewScriptContext) {
   Handle<ScriptContextTable> new_script_context_table =
       ScriptContextTable::Extend(script_context_table, result);
   native_context->set_script_context_table(*new_script_context_table);
+  // printf("New Script Context!\n");
+  isolate->save_repl_context(*result);
   return *result;
 }
 
