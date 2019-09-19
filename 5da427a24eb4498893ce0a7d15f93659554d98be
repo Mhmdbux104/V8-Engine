@@ -33,6 +33,24 @@
       "revId": "5da427a24eb4498893ce0a7d15f93659554d98be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59206e84_52383c5f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-09-19T15:26:37Z",
+      "side": 1,
+      "message": "I Don\u0027t think we need it for StoreGlobalIC,\nThe only class that uses the slow_stub() as of now is StoreInArrayLiteralIC. \n\nShould I go ahead and add support for that as well? then I think we can get rid of these custom builtin calls.\nWDYT?",
+      "parentUuid": "25d4f10f_6baefb20",
+      "revId": "5da427a24eb4498893ce0a7d15f93659554d98be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
