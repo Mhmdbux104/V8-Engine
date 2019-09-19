@@ -1793,6 +1793,31 @@ InstructionCode TryNarrowOpcodeSize(InstructionCode opcode, Node* left,
 void VisitWordCompare(InstructionSelector* selector, Node* node,
                       InstructionCode opcode, FlagsContinuation* cont) {
   X64OperandGenerator g(selector);
+  if ((opcode == kX64Cmp || (COMPRESS_POINTERS_BOOL && opcode == kX64Cmp32)) &&
+      selector->CanUseRootsRegister()) {
+    const RootsTable& roots_table = selector->isolate()->roots_table();
+    RootIndex root_index;
+    HeapObjectBinopMatcher m(node);
+    if (m.right().HasValue() &&
+        roots_table.IsRootHandle(m.right().Value(), &root_index)) {
+      if (!node->op()->HasProperty(Operator::kCommutative)) cont->Commute();
+      opcode |= AddressingModeField::encode(kMode_Root);
+      return VisitCompare(
+          selector, opcode,
+          g.TempImmediate(
+              TurboAssemblerBase::RootRegisterOffsetForRootIndex(root_index)),
+          g.UseRegister(m.left().node()), cont);
+    } else if (m.left().HasValue() &&
+               roots_table.IsRootHandle(m.left().Value(), &root_index)) {
+      opcode |= AddressingModeField::encode(kMode_Root);
+      return VisitCompare(
+          selector, opcode,
+          g.TempImmediate(
+              TurboAssemblerBase::RootRegisterOffsetForRootIndex(root_index)),
+          g.UseRegister(m.right().node()), cont);
+    }
+  }
+
   Node* left = node->InputAt(0);
   Node* right = node->InputAt(1);
 
@@ -1850,32 +1875,6 @@ void VisitWordCompare(InstructionSelector* selector, Node* node,
 // Shared routine for 64-bit word comparison operations.
 void VisitWord64Compare(InstructionSelector* selector, Node* node,
                         FlagsContinuation* cont) {
-  X64OperandGenerator g(selector);
-  if (selector->CanUseRootsRegister()) {
-    const RootsTable& roots_table = selector->isolate()->roots_table();
-    RootIndex root_index;
-    HeapObjectBinopMatcher m(node);
-    if (m.right().HasValue() &&
-        roots_table.IsRootHandle(m.right().Value(), &root_index)) {
-      if (!node->op()->HasProperty(Operator::kCommutative)) cont->Commute();
-      InstructionCode opcode =
-          kX64Cmp | AddressingModeField::encode(kMode_Root);
-      return VisitCompare(
-          selector, opcode,
-          g.TempImmediate(
-              TurboAssemblerBase::RootRegisterOffsetForRootIndex(root_index)),
-          g.UseRegister(m.left().node()), cont);
-    } else if (m.left().HasValue() &&
-               roots_table.IsRootHandle(m.left().Value(), &root_index)) {
-      InstructionCode opcode =
-          kX64Cmp | AddressingModeField::encode(kMode_Root);
-      return VisitCompare(
-          selector, opcode,
-          g.TempImmediate(
-              TurboAssemblerBase::RootRegisterOffsetForRootIndex(root_index)),
-          g.UseRegister(m.right().node()), cont);
-    }
-  }
   VisitWordCompare(selector, node, kX64Cmp, cont);
 }
 

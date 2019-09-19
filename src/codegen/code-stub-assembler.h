@@ -510,9 +510,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   uintptr_t ConstexprWordNot(uintptr_t a) { return ~a; }
 
   TNode<BoolT> TaggedEqual(TNode<AnyTaggedT> a, TNode<AnyTaggedT> b) {
-    // In pointer-compressed architectures, the instruction selector will narrow
-    // this comparison to a 32-bit one.
-    return WordEqual(ReinterpretCast<WordT>(a), ReinterpretCast<WordT>(b));
+    if (COMPRESS_POINTERS_BOOL) {
+      // We use very sketchy looking ReinterpretCasts here to avoid adding bit
+      // casts (which mess with GVN since they introduce themselves into the
+      // effect chain). It happens to be safe here, but don't try this at home!
+      // These casts will also truncate under pointer compression.
+      return Word32Equal(ReinterpretCast<Word32T>(a),
+                         ReinterpretCast<Word32T>(b));
+    } else {
+      return WordEqual(ReinterpretCast<WordT>(a), ReinterpretCast<WordT>(b));
+    }
   }
 
   TNode<BoolT> TaggedNotEqual(TNode<AnyTaggedT> a, TNode<AnyTaggedT> b) {
