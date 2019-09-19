@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5506b71_2e3b0c15",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Did you consider ZoneVector for this as well? It\u0027ll be slightly faster than mallocing.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076d3ed0_92717b3b",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Just label_position_fixups_(zone)? Same below.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a538f51_b3c6171e",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Please briefly explain how fixups work; what do we store during iteration? How are fixups done afterwards?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b876ac_1400e48e",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Maybe TryOptimizeSequence?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b36fb6_27b015da",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "nit: Prefer an explicit \u0027\u003e 0\u0027",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0be233_2a503391",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Worth briefly mentioning the trie structure here.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6a2e7b_0df6caf7",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "ZoneLinkedList?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94430ca_83eaf0cd",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Is there a reason not to pass in bytecode and length to the constructor, maybe due to tests?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd56907_cca7170d",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Does this need to be behind DEBUG? It\u0027s behind the --trace-... flag anyways.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725d83e7_957f4472",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "nit: All of these (except whatever contains AllStatic and perhaps Handle) could be forward-declared and the include moved to the .cc file, right?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a60f1c_dc7e1fd1",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Here would be a nice place to put documentation. Is there anything complex worth explaining going on?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cdb6f2_95b74b05",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T19:17:43Z",
+      "side": 1,
+      "message": "Thanks for documenting :) Please also preserve the previous \u0027bc8 pad24 addr32\u0027 syntax just for consistency with other bytecodes that are not yet documented.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
