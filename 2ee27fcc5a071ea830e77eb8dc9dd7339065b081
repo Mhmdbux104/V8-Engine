@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d3ad149_3aec985f",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-19T10:57:25Z",
+      "side": 1,
+      "message": "question: Shouldn\u0027t this part already be covered by the {V8_TARGET_ARCH_X64} we checked five lines above?",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb713cd9_df55de57",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-19T10:57:25Z",
+      "side": 1,
+      "message": "nit: There is another path to generated code via {Execution::CallWasm} and via {NativeRegExpMacroAssembler::Execute} as well. Should we rather move this guard into {GeneratedCode::Call} and {GeneratedCode::CallIrregexp} instead?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 61
+      },
+      "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
