@@ -100,6 +100,11 @@ class V8_EXPORT_PRIVATE RegExpBytecodeGenerator : public RegExpMacroAssembler {
   int advance_current_offset_;
   int advance_current_end_;
 
+  // Maps label position to jump target.
+  ZoneMap<int, int> label_positions_;
+  // Maps jump target to count referenced.
+  ZoneMap<int, int> jump_targets_;
+
   Isolate* isolate_;
 
   static const int kInvalidPC = -1;
