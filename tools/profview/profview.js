@@ -216,6 +216,10 @@ const bucketDescriptors =
         color : "#64dd17",
         backgroundColor : "#80e27e",
         text : "JS Optimized" },
+      { kinds : [ "JSBASELINE" ],
+        color : "#d8ff6b",
+        backgroundColor : "#a6c452",
+        text : "JS Baseline" },
       { kinds : [ "JSUNOPT", "BC" ],
         color : "#dd2c00",
         backgroundColor : "#ff9e80",
@@ -308,6 +312,8 @@ function codeTypeToText(type) {
       return "RegExp";
     case "JSOPT":
       return "JS opt";
+    case "JSBASELINE":
+      return "JS baseline";
     case "JSUNOPT":
       return "JS unopt";
   }

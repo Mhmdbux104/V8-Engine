@@ -73,7 +73,8 @@ Profile.Operation = {
 Profile.CodeState = {
   COMPILED: 0,
   OPTIMIZABLE: 1,
-  OPTIMIZED: 2
+  OPTIMIZED: 2,
+  BASELINED: 3
 };
 
 
@@ -521,7 +522,7 @@ Profile.DynamicFuncCodeEntry = function(size, type, func, state) {
   this.state = state;
 };
 
-Profile.DynamicFuncCodeEntry.STATE_PREFIX = ["", "~", "*"];
+Profile.DynamicFuncCodeEntry.STATE_PREFIX = ["", "~", "*", "^"];
 
 /**
  * Returns state.
@@ -955,6 +956,8 @@ JsonProfile.prototype.addFuncCode = function(
       kind = "Unopt";
     } else if (state === 2) {
       kind = "Opt";
+    } else if (state === 3) {
+      kind = "Baseline";
     }
 
     this.codeEntries_.push({

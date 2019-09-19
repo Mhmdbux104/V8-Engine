@@ -19,7 +19,8 @@ let codeKinds = [
     "BUILTIN",
     "REGEXP",
     "JSOPT",
-    "JSUNOPT"
+    "JSUNOPT",
+    "JSBASELINE"
 ];
 
 function resolveCodeKind(code) {
@@ -53,6 +54,8 @@ function resolveCodeKind(code) {
       return "JSUNOPT";
     } else if (code.kind === "Opt") {
       return "JSOPT";
+    } else if (code.kind === "Baseline") {
+      return "JSBASELINE";
     } else if (code.kind === "Unopt") {
       return "JSUNOPT";
     }
@@ -264,6 +267,7 @@ function buildCategoryTreeAndLookup() {
     root.children.push(n);
   }
   addCategory("JS Optimized", [ "JSOPT" ]);
+  addCategory("JS Baselined", [ "JSBASELINE" ]);
   addCategory("JS Unoptimized", [ "JSUNOPT", "BC" ]);
   addCategory("IC", [ "IC" ]);
   addCategory("RegExp", [ "REGEXP" ]);

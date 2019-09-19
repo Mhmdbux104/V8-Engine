@@ -77,6 +77,7 @@ function parseState(s) {
   switch (s) {
   case "": return Profile.CodeState.COMPILED;
   case "~": return Profile.CodeState.OPTIMIZABLE;
+  case "^": return Profile.CodeState.BASELINED;
   case "*": return Profile.CodeState.OPTIMIZED;
   }
   throw new Error("unknown code state: " + s);
@@ -719,10 +720,14 @@ inherits(UnixCppEntriesProvider, CppEntriesProvider);
 
 UnixCppEntriesProvider.prototype.loadSymbols = function(libName) {
   this.parsePos = 0;
+
   if (this.apkEmbeddedLibrary && libName.endsWith('.apk')) {
     libName = this.apkEmbeddedLibrary;
   }
-  libName = this.targetRootFS + libName;
+  if (this.targetRootFS) {
+    libName = libName.substring(libName.lastIndexOf('/') + 1);
+    libName = this.targetRootFS + libName;
+  }
   try {
     this.symbols = [
       os.system(this.nmExec, ['-C', '-n', '-S', libName], -1, -1),
