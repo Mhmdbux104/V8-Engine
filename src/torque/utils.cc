@@ -211,7 +211,21 @@ bool IsValidTypeName(const std::string& s) {
   return IsUpperCamelCase(s);
 }
 
-std::string CapifyStringWithUnderscores(const std::string& camellified_string) {
+std::string CapifyStringWithUnderscores(std::string camellified_string) {
+  // Two special cases:
+  // 1. RegExp yields REGEXP, not REG_EXP
+  // 2. JSAbc yields JS_ABC, not JSABC for any Abc
+  constexpr std::array<std::pair<const char*, const char*>, 2> replacements = {
+      {{"JS", "Js"}, {"RegExp", "Regexp"}}};
+  for (const auto& pair : replacements) {
+    size_t position = camellified_string.find(pair.first);
+    if (position != std::string::npos) {
+      camellified_string =
+          camellified_string.substr(0, position) + pair.second +
+          camellified_string.substr(position + strlen(pair.first));
+    }
+  }
+
   std::string result;
   bool previousWasLower = false;
   for (auto current : camellified_string) {
@@ -224,7 +238,7 @@ std::string CapifyStringWithUnderscores(const std::string& camellified_string) {
       continue;
     }
     result += toupper(current);
-    previousWasLower = (islower(current));
+    previousWasLower = islower(current) || isdigit(current);
   }
   return result;
 }
