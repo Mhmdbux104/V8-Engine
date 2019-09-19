@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49e170af_02017978",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-19T11:07:26Z",
+      "side": 1,
+      "message": "Ah, yes of course. I\u0027ll remove the trailing bit.",
+      "parentUuid": "7d3ad149_3aec985f",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "2ee27fcc5a071ea830e77eb8dc9dd7339065b081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb713cd9_df55de57",
         "filename": "src/execution/execution.cc",
         "patchSetId": 4
