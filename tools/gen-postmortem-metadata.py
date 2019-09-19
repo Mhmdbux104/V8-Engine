@@ -444,11 +444,6 @@ def load_objects_from_file(objfilename, checktypes):
         #
         for type in types:
                 #
-                # REGEXP behaves like REG_EXP, as in JS_REGEXP_TYPE => JSRegExp.
-                #
-                usetype = re.sub('_REGEXP_', '_REG_EXP_', type);
-
-                #
                 # Remove the "_TYPE" suffix and then convert to camel case,
                 # except that a "JS" prefix remains uppercase (as in
                 # "JS_FUNCTION_TYPE" => "JSFunction").
