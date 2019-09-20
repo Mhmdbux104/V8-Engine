@@ -865,6 +865,13 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     return IsClassMembersInitializerFunction(function_kind());
   }
 
+  void set_is_async_module() {
+    // We do this const cast to avoid having to parse AsyncModules twice.
+    DCHECK(IsModule(function_kind_));
+    FunctionKind* fk = const_cast<FunctionKind*>(&function_kind_);
+    *fk = kAsyncModule;
+  }
+
   void DeclareThis(AstValueFactory* ast_value_factory);
   void DeclareArguments(AstValueFactory* ast_value_factory);
   void DeclareDefaultFunctionVariables(AstValueFactory* ast_value_factory);
