@@ -53,6 +53,24 @@
       "revId": "5785a7b70efb47a6a4cae6df4cbfd83036974f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc19c7a_b75a077c",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-09-20T21:57:03Z",
+      "side": 1,
+      "message": "I added a TODO to look into fixing this, since I would like to take more time to look at how this NextMemoryOperand would work.\nMy first look at it, it will require us to make some changes to the opcode encoding for F64x2Splat, since NextMemoryOperand will decode the address mode [0]. I don\u0027t understanding what\u0027s going on yet :)\n\n[0] https://cs.chromium.org/chromium/src/v8/src/compiler/backend/ia32/code-generator-ia32.cc?l\u003d195\u0026rcl\u003daa1b7640ac872a78a7e62a07fef61bb50b1333c1",
+      "parentUuid": "e5d78ac9_51f4daaf",
+      "revId": "5785a7b70efb47a6a4cae6df4cbfd83036974f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
