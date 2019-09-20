@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a6250d_ddf40396",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-09-20T22:22:02Z",
+      "side": 1,
+      "message": "As discussed offline, I think the better thing to do would be to just stop making function_kind_ const.",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8039d715_4c3db4be",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-09-20T22:22:02Z",
+      "side": 1,
+      "message": "Nit: drop this explicit namespace unless it\u0027s necessary for some reason.",
+      "range": {
+        "startLine": 1054,
+        "startChar": 13,
+        "endLine": 1054,
+        "endChar": 27
+      },
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095163d3_d8c97ef3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-09-20T22:22:02Z",
+      "side": 1,
+      "message": "For Parser code we generally try to avoid accessing flags directly, since this code can run concurrently with things that could modify the flag. See for example how harmony_dynamic_import is handled.",
+      "range": {
+        "startLine": 3067,
+        "startChar": 8,
+        "endLine": 3067,
+        "endChar": 36
+      },
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
