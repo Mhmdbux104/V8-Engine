@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c18a43e_6dbb3afa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "nit: [... cycle] in [the object graph ...]",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c828333_c7410c65",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "Lets move this allocation up three lines so that we avoid triggering a GC in the middle of the initialization sequence of the {WasmDebugInfo} object. Otherwise heap verifiers might get unhappy.",
+      "range": {
+        "startLine": 508,
+        "startChar": 2,
+        "endLine": 508,
+        "endChar": 75
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e3db2b_f81d2af7",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "nit: Lets use {impl_-\u003einstance_object_-\u003edebug_info()} directly here, to avoid having a handle to the {WasmDebugInfo} hanging around in every scope.",
+      "range": {
+        "startLine": 1148,
+        "startChar": 17,
+        "endLine": 1148,
+        "endChar": 27
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f284f4c7_1ccbd00c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "I am not sure this scope should open its own HandleScope. I think it would be OK to have the handle to the reference stack allocated by this scope be part of any parent handle scope. AFAICT all callers of external APIs will have an open HandleScope anyways.",
+      "range": {
+        "startLine": 1166,
+        "startChar": 4,
+        "endLine": 1166,
+        "endChar": 23
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76787e7_4b882d55",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "With addressing my comment above about {ReferenceStackScope} not embedding a {HandleScope}, this will get much simpler and more uniform. Also the {ReferenceStackScope::CloseAndEscpae} method won\u0027t be needed.",
+      "range": {
+        "startLine": 1247,
+        "startChar": 0,
+        "endLine": 1255,
+        "endChar": 5
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81bfe07f_680d7a6a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why this scope is needed. This doesn\u0027t look like an entry point that could be called from an external API of the interpreter, it should only be used internally. Could you elaborate why this is needed?",
+      "range": {
+        "startLine": 3612,
+        "startChar": 4,
+        "endLine": 3612,
+        "endChar": 52
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de04ed6_6b467c29",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "question: Why this change? The reason I had the function on the {StackValue} class is because this class is where the fact that \"cleared\" values are encoded as \"the hole\" is implemented/encapsulated.",
+      "range": {
+        "startLine": 3623,
+        "startChar": 0,
+        "endLine": 3629,
+        "endChar": 6
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f03df2_00caf939",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3652,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-20T10:13:09Z",
+      "side": 1,
+      "message": "Likewise, I am unclear why this is needed since {ResetStack} is not called from an external API. I feel this should be moved to {ThrwadImpl::Reset} instead.",
+      "range": {
+        "startLine": 3652,
+        "startChar": 4,
+        "endLine": 3652,
+        "endChar": 52
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
