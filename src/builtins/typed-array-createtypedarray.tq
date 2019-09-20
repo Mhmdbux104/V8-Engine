@@ -200,7 +200,8 @@ namespace typed_array_createtypedarray {
     // typed array use the ArrayBuffer constructor, not the species constructor.
     // See https://tc39.github.io/ecma262/#sec-typedarray-typedarray.
     if (!IsSharedArrayBuffer(srcBuffer)) {
-      bufferConstructor = SpeciesConstructor(srcBuffer, bufferConstructor);
+      bufferConstructor =
+          SpeciesConstructor(context, srcBuffer, bufferConstructor);
       // TODO(petermarshall): Throw on detached typedArray.
       if (IsDetachedBuffer(srcBuffer)) length = 0;
     }
@@ -380,8 +381,8 @@ namespace typed_array_createtypedarray {
       return typedArray;
     }
     label IfSlow deferred {
-      const constructor =
-          Cast<Constructor>(SpeciesConstructor(exemplar, defaultConstructor))
+      const constructor = Cast<Constructor>(
+          SpeciesConstructor(context, exemplar, defaultConstructor))
           otherwise unreachable;
 
       // TODO(pwong): Simplify and remove numArgs when varargs are supported in
