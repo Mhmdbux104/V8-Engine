@@ -22,6 +22,30 @@
       "revId": "97c89ebbe2159c1aacbc1fb6fd3098e7296bb455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6723954_3457be3b",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-20T13:53:00Z",
+      "side": 0,
+      "message": "That is a great question. I want to, but the comment at https://cs.chromium.org/chromium/src/v8/src/d8/d8.cc?rcl\u003d3c70b7fb663a7e9acb9491c74ada279d4d8d1f16\u0026l\u003d1763\n\nseems to indicate that emscripten may also have this issue. Thoughts? Anyway, I can do it as a follow on.",
+      "parentUuid": "af208b07_d991b7f4",
+      "range": {
+        "startLine": 176,
+        "startChar": 40,
+        "endLine": 176,
+        "endChar": 41
+      },
+      "revId": "97c89ebbe2159c1aacbc1fb6fd3098e7296bb455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
