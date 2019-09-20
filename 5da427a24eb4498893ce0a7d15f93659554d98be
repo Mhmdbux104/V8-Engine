@@ -51,6 +51,24 @@
       "revId": "5da427a24eb4498893ce0a7d15f93659554d98be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d461d0_d2a7c081",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-20T07:00:00Z",
+      "side": 1,
+      "message": "Yup, that sounds like a nice cleanup.",
+      "parentUuid": "59206e84_52383c5f",
+      "revId": "5da427a24eb4498893ce0a7d15f93659554d98be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
