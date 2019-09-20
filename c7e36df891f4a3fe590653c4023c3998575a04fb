@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d07e8a6_cb09112a",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-20T10:54:14Z",
+      "side": 1,
+      "message": "wrap with set() to make the in-check below efficient",
+      "range": {
+        "startLine": 190,
+        "startChar": 17,
+        "endLine": 190,
+        "endChar": 60
+      },
+      "revId": "c7e36df891f4a3fe590653c4023c3998575a04fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
