@@ -34,6 +34,24 @@
       "revId": "5d8c4890002e3e80a8145d7505e1966f7c0daaee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f05583_1b1b497d",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 0,
+      "message": "Marking as resolved because I believe the existing assertions are sufficient; please let me know if that\u0027s wrong.",
+      "parentUuid": "10f9d59e_afa57809",
+      "revId": "5d8c4890002e3e80a8145d7505e1966f7c0daaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

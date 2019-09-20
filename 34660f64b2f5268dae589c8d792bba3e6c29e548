@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bc8c7440_a6ec384c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c783da82_809d71d9",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76a294ad_f1bc5df9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -124,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "15ba63cc_74a6aaf6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a9bf17_be88c407",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba60bea4_96dde4f9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -159,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "b3401277_e559a966",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64af56e8_b55da35b",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be95727a_e0ac8994",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -173,6 +227,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2203a7c6_fbfc9d0d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be95727a_e0ac8994",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "d90fae8b_6e2d1f13",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Marking as resolved because I believe the existing assertion is sufficient; please let me know if that\u0027s wrong.",
+      "parentUuid": "944e99d9_282a3a7f",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e2ad84e_03616b9e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -228,6 +318,24 @@
     },
     {
       "key": {
+        "uuid": "344f950e_360eb168",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e2ad84e_03616b9e",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a5e4767_04f0dedb",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -242,6 +350,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6419cd9a_1efba86b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5e4767_04f0dedb",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +406,24 @@
     },
     {
       "key": {
+        "uuid": "7ba8ec1c_19475ac2",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d60988_b27c628b",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccd379cb_6e20f527",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -294,6 +438,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a0aab6_aed1d777",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Yes, for things declared with \"type\" rather than \"class\".",
+      "parentUuid": "ccd379cb_6e20f527",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -403,6 +565,24 @@
     },
     {
       "key": {
+        "uuid": "160c1f8f_5557a51d",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5b8b6e_f940a4f3",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9b1b53d_2b687008",
         "filename": "src/objects/instance-type.h",
         "patchSetId": 25
@@ -509,6 +689,24 @@
     },
     {
       "key": {
+        "uuid": "a47d7d13_cd819dba",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Added those abstract classes and a bit more detail to this comment. I think that this static assertion is still necessary (for instance, if someone adds a new kind of JSReceiver that isn\u0027t a JSObject, they should be very aware that it will be treated as a special receiver), but I feel a lot better about this not causing lots of confusion. Thanks a lot!",
+      "parentUuid": "abfae502_8a9cc809",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60dae677_2ed88b59",
         "filename": "src/objects/js-objects.h",
         "patchSetId": 25
@@ -523,6 +721,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0852b217_5724bce6",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60dae677_2ed88b59",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -632,6 +848,24 @@
     },
     {
       "key": {
+        "uuid": "3d2176dd_0a485148",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "As it turns out, this isn\u0027t a very convenient place for static assertions because it doesn\u0027t include instance-type.h so it doesn\u0027t actually have access to the values defined in the InstanceType enum. I added the string range assertions in instance-type.h because it already has a bunch of static assertions.",
+      "parentUuid": "480abf40_0d7b5fe0",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96740530_7a23523e",
         "filename": "src/objects/primitive-heap-object.h",
         "patchSetId": 25
@@ -664,6 +898,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6b18ad_ca868540",
+        "filename": "src/objects/primitive-heap-object.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e33a2b37_2385296a",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -702,6 +954,24 @@
     },
     {
       "key": {
+        "uuid": "979676b5_73b34436",
+        "filename": "src/objects/primitive-heap-object.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d830e6_2d7a6ca6",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e25cd580_3bbc766c",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 25
@@ -716,6 +986,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a822b642_163c5d16",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e25cd580_3bbc766c",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -751,6 +1039,24 @@
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34527f5_dac51b29",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-20T17:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1192a6ca_c5d6067d",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
