@@ -1556,8 +1556,6 @@ void MemoryChunk::InvalidateRecordedSlots(HeapObject object) {
     RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object);
   }
 
-  heap()->MoveStoreBufferEntriesToRememberedSet();
-
   if (slot_set_[OLD_TO_NEW] != nullptr) {
     RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(object);
   }
@@ -1667,12 +1665,6 @@ void PagedSpace::RefillFreeList() {
   DCHECK(!IsDetached());
   MarkCompactCollector* collector = heap()->mark_compact_collector();
   size_t added = 0;
-
-  // Avoid races with concurrent store buffer processing when merging
-  // old-to-new remembered sets later.
-  if (!is_local()) {
-    heap()->MoveStoreBufferEntriesToRememberedSet();
-  }
 
   {
     Page* p = nullptr;
