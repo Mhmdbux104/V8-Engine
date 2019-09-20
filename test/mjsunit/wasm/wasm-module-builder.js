@@ -163,6 +163,9 @@ let kSig_a_v = makeSig([], [kWasmAnyFunc]);
 let kSig_a_i = makeSig([kWasmI32], [kWasmAnyFunc]);
 let kSig_e_v = makeSig([], [kWasmExnRef]);
 
+let kSig_s_i = makeSig([kWasmI32], []);
+let kSig_s_is = makeSig([kWasmI32, kWasmS128], []);
+
 function makeSig(params, results) {
   return {params: params, results: results};
 }
@@ -465,6 +468,9 @@ let kExprI64AtomicCompareExchange16U = 0x4d;
 let kExprI64AtomicCompareExchange32U = 0x4e;
 
 // Simd opcodes.
+let kExprS128LoadMem = 0x00;
+let kExprS128StoreMem = 0x01;
+let kExprI32x4Splat = 0x0c;
 let kExprF32x4Min = 0x9e;
 
 // Compilation hint constants.
