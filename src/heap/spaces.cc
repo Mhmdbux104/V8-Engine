@@ -870,7 +870,7 @@ void Page::MergeOldToNewRememberedSets() {
       this,
       [this](MaybeObjectSlot slot) {
         Address address = slot.address();
-        RememberedSetSweeping::Insert(this, address);
+        RememberedSetSweeping::Insert<AccessMode::NON_ATOMIC>(this, address);
         return KEEP_SLOT;
       },
       SlotSet::KEEP_EMPTY_BUCKETS);
