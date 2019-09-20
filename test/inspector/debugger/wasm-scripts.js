@@ -13,6 +13,8 @@ let sessions = [
   // Extra session to verify that all inspectors get same messages.
   // See https://bugs.chromium.org/p/v8/issues/detail?id=9725.
   trackScripts(),
+  // Another session to check how raw Wasm is reported.
+  trackScripts({ supportsWasmDwarf: true }),
 ];
 
 utils.load('test/mjsunit/wasm/wasm-module-builder.js');
@@ -24,6 +26,7 @@ builder.addFunction('nopFunction', kSig_v_v).addBody([kExprNop]);
 builder.addFunction('main', kSig_v_v)
     .addBody([kExprBlock, kWasmStmt, kExprI32Const, 2, kExprDrop, kExprEnd])
     .exportAs('main');
+builder.addCustomSection('.debug_info', []);
 var module_bytes = builder.toArray();
 
 function testFunction(bytes) {
@@ -48,30 +51,41 @@ sessions[0].Protocol.Runtime
       Promise.all(sessions.map(session => session.getScripts()))
     ))
     .catch(err => {
-      InspectorTest.log("FAIL: " + err.message);
+      InspectorTest.log(err.stack);
     })
     .then(() => InspectorTest.completeTest());
 
-function trackScripts() {
+function trackScripts(debuggerParams) {
   let {id: sessionId, Protocol} = contextGroup.connect();
   let scripts = [];
 
-  Protocol.Debugger.enable();
+  Protocol.Debugger.enable(debuggerParams);
   Protocol.Debugger.onScriptParsed(handleScriptParsed);
 
-  async function getScript({url, scriptId}) {
+  async function getScript({url, scriptId}, raw) {
+    InspectorTest.log(`Session #${sessionId}: Script #${scripts.length} parsed. URL: ${url}`);
     let {result: {scriptSource}} = await Protocol.Debugger.getScriptSource({scriptId});
     InspectorTest.log(`Session #${sessionId}: Source for ${url}:`);
+    if (raw) {
+      // Check that it can be parsed back to a WebAssembly module.
+      scriptSource = Uint8Array.from(scriptSource, c => c.charCodeAt(0));
+      let module = new WebAssembly.Module(scriptSource);
+      scriptSource = `
+Raw: ${Array.from(scriptSource, b => ('0' + b.toString(16)).slice(-2)).join(' ')}
+Imports: [${WebAssembly.Module.imports(module).map(i => `${i.name}: ${i.kind} from "${i.module}"`).join(', ')}]
+Exports: [${WebAssembly.Module.exports(module).map(e => `${e.name}: ${e.kind}`).join(', ')}]
+      `.trim();
+    }
     InspectorTest.log(scriptSource);
     return {url, scriptSource};
   }
 
   function handleScriptParsed({params}) {
-    let {url} = params;
-    if (!url.startsWith("wasm://")) return;
-
-    InspectorTest.log(`Session #${sessionId}: Script #${scripts.length} parsed. URL: ${url}`);
-    scripts.push(getScript(params));
+    if (params.sourceMapURL === "wasm://debug") {
+      scripts.push(getScript(params, true));
+    } else if (params.url.startsWith("wasm://")) {
+      scripts.push(getScript(params));
+    }
   }
 
   return {
