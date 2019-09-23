@@ -166,6 +166,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17dd2b06_59c0605d",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-23T15:31:05Z",
+      "side": 1,
+      "message": "\u003e DevTools protocol is not standardized precisely because we cannot maintain compatibility with other frontends nor backends.\nHmm, okay. I was told differently when making changes to inspector in the past.\n\n\u003e It also only affects cases where the bytecode includes a dwarf section. \nWhich probably would be most of Wasm modules (C / C++ / Rust / ...) when developers have built and are debugging them locally.\n\n--\n\nAnyway, I was quite wary of showing empty sources in between (when V8 change is shipped, but devtools frontend is not yet), but if you think it\u0027s okay, then I can remove this extra flag.",
+      "parentUuid": "d112053a_1914a9ea",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
