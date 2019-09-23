@@ -16,6 +16,24 @@
       "revId": "0426258f4be30dc598eea3b0f90b7e41aed4fd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1753d7b3_9d340773",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T18:01:39Z",
+      "side": 1,
+      "message": "I don\u0027t really have strong feelings on this. I put it here because logically it is rewriting the body of the module. It also needs access to the outer scope. Marking as resolved, but feel free to unresolve.",
+      "parentUuid": "427d3255_9e2df04f",
+      "revId": "0426258f4be30dc598eea3b0f90b7e41aed4fd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
