@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e7c12d9_55342f38",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-23T15:50:28Z",
+      "side": 1,
+      "message": "Why is this change necessary?",
+      "range": {
+        "startLine": 1303,
+        "startChar": 39,
+        "endLine": 1303,
+        "endChar": 46
+      },
+      "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
