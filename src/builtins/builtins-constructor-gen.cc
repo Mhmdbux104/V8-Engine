@@ -268,6 +268,14 @@ TNode<Context> ConstructorBuiltinsAssembler::EmitFastNewFunctionContext(
         StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
       },
       kTaggedSize, IndexAdvanceMode::kPost);
+
+  if (scope_type == EVAL_SCOPE) {
+    // Print("Create new EVAL Function Context!\n");
+    TNode<ExternalReference> saved_context_address =
+        ExternalConstant(ExternalReference::Create(
+            IsolateAddressId::kSavedReplContextAddress, isolate()));
+    StoreFullTaggedNoWriteBarrier(saved_context_address, function_context);
+  }
   return function_context;
 }
 

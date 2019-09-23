@@ -50,6 +50,64 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
   return result;
 }
 
+MaybeHandle<Object> DebugEvaluate::GlobalREPL(Isolate* isolate,
+                                              Handle<String> source) {
+  Handle<Context> context = isolate->native_context();
+
+  Handle<Context> repl_context;
+  if (isolate->saved_sfi()->ptr()) {
+    repl_context = isolate->saved_repl_context();
+    // printf("Saved REPL context available\n");
+  } else {
+    repl_context = context;
+    // printf("No saved REPL context :(\n");
+  }
+
+  if (isolate->saved_sfi()->ptr()) {
+    Handle<JSFunction> eval_fun;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, eval_fun,
+        Compiler::GetFunctionFromEval(source, isolate->saved_sfi(),
+                                      repl_context, LanguageMode::kSloppy,
+                                      NO_PARSE_RESTRICTION, 11, 22, 33),
+        Object);
+
+    Handle<Object> result;
+    bool success = false;
+    success =
+        Execution::Call(isolate, eval_fun,
+                        Handle<JSObject>(context->global_proxy(), isolate), 0,
+                        nullptr)
+            .ToHandle(&result);
+    if (!success) DCHECK(isolate->has_pending_exception());
+
+    isolate->save_sfi(eval_fun->shared());
+    return result;
+  } else {
+    ScriptOriginOptions origin_options(false, true);
+    MaybeHandle<SharedFunctionInfo> maybe_function_info =
+        Compiler::GetSharedFunctionInfoForScript(
+            isolate, source,
+            Compiler::ScriptDetails(isolate->factory()->empty_string()),
+            origin_options, nullptr, nullptr, ScriptCompiler::kNoCompileOptions,
+            ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE);
+
+    Handle<SharedFunctionInfo> shared_info;
+    if (!maybe_function_info.ToHandle(&shared_info))
+      return MaybeHandle<Object>();
+
+    isolate->save_sfi(*shared_info);
+
+    Handle<JSFunction> fun =
+        isolate->factory()->NewFunctionFromSharedFunctionInfo(shared_info,
+                                                              context);
+    MaybeHandle<Object> result = Execution::Call(
+        isolate, fun, Handle<JSObject>(context->global_proxy(), isolate), 0,
+        nullptr);
+    return result;
+  }
+}
+
 MaybeHandle<Object> DebugEvaluate::Local(Isolate* isolate,
                                          StackFrameId frame_id,
                                          int inlined_jsframe_index,
