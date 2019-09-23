@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90010154_992d3096",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4d0d1b_3f938c0b",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "902385b5_4ca45d26",
         "filename": "src/builtins/regexp-match-all.tq",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-23T08:12:07Z",
       "side": 1,
       "message": "transitioning",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d7ee41_4da2abe7",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "I got this error if I change this to transitioning\n\nTorque Error: use of type FastJSRegExp is made invalid by transitioning callable invocation at src/builtins/regexp-match-all.tq:47:19\n\nNot sure there is something wrong with typeswitch with transient type?",
+      "parentUuid": "902385b5_4ca45d26",
       "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "dbd805f6_55f4db4f",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdc0b27_36e9f166",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "538c895e_fa5ea8f6",
         "filename": "src/builtins/regexp-match-all.tq",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a63c877_26761750",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "538c895e_fa5ea8f6",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8ce624b9_01bae814",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54109f5_7b7f29e7",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cab5a124_ed2c36f9",
         "filename": "src/builtins/regexp-match-all.tq",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "349b5c70_aec76205",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cab5a124_ed2c36f9",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "fa9392a6_2d26948d",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de97e4ce_a535472d",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a309b13b_7068533c",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 3
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "fc7025c0_c0137f5f",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "pls see below comment",
+      "parentUuid": "a309b13b_7068533c",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15ad625a_979143ae",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 3
@@ -149,6 +293,24 @@
       "writtenOn": "2019-09-23T08:12:07Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94020e03_bd33ca8b",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-09-23T16:04:32Z",
+      "side": 1,
+      "message": "pls see below comment",
+      "parentUuid": "15ad625a_979143ae",
       "revId": "57ef066ebc0226e97df7c1c3713c5f743be30f9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
