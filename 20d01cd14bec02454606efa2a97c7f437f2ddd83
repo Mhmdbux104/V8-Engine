@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0b7fdedf_1d6ddcd8",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a6250d_ddf40396",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8039d715_4c3db4be",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 20
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ad087970_90342772",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "I can drop the v8::, but for reasons that are not entirely clear to me just IsModule will not compile.",
+      "parentUuid": "8039d715_4c3db4be",
+      "range": {
+        "startLine": 1054,
+        "startChar": 13,
+        "endLine": 1054,
+        "endChar": 27
+      },
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa60c756_19c05619",
         "filename": "src/objects/source-text-module.cc",
         "patchSetId": 20
@@ -56,6 +98,24 @@
       "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f761045a_de7d8ac3",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa60c756_19c05619",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "16256e4b_6dbaada9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095163d3_d8c97ef3",
+      "range": {
+        "startLine": 3067,
+        "startChar": 8,
+        "endLine": 3067,
+        "endChar": 36
+      },
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8980985_df7ee8bf",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 20
@@ -93,6 +177,24 @@
       "writtenOn": "2019-09-23T11:39:28Z",
       "side": 1,
       "message": "Am I missing something? Why is this not simply:\n\nStatementListT statements(pointer_buffer());\nParseModuleItemList(\u0026statements);\nif (function_state.suspend_count() \u003e 1) {\n  scope-\u003eset_is_async_module();\n  BlockT block \u003d factory()-\u003eNewBlock(true, statements);\n  impl()-\u003eRewriteAsyncFunctionBody(\n      \u0026body, block, factory()-\u003eNewUndefinedLiteral(kNoSourcePosition));\n} else {\n  statements.MergeInto(\u0026body);\n}",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a57e42_d9f038e5",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "I admit I might be doing something wrong. If I call RewriteAsyncFunctionBody while \u0027statements\u0027 is in scope, then a debug check fires in the zone, buffer_.size() \u003d\u003d end. Thoughts?",
+      "parentUuid": "a8980985_df7ee8bf",
       "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -113,6 +215,24 @@
       "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c70ca2_e355c665",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8c3de4_76d9bdf9",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "0641e0c0_ddf5ce06",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a5978f_74c87b5f",
+      "range": {
+        "startLine": 533,
+        "startChar": 31,
+        "endLine": 533,
+        "endChar": 38
+      },
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2be2ff79_d378062e",
         "filename": "test/message/fail/modules-import-top-level-await-fail-1.out",
         "patchSetId": 20
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "55b846a6_21fa9f7b",
+        "filename": "test/message/fail/modules-import-top-level-await-fail-1.out",
+        "patchSetId": 20
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "Yea, I am not exactly sure what is going on here. I see this problem with other reference errors. Created v8:9772, https://bugs.chromium.org/p/v8/issues/detail?id\u003d9772, to track.",
+      "parentUuid": "2be2ff79_d378062e",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d858f1a_932829bc",
         "filename": "test/mjsunit/harmony/modules-import-15-top-level-await.mjs",
         "patchSetId": 20
@@ -170,6 +332,24 @@
       "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "766f4d3b_16888726",
+        "filename": "test/mjsunit/harmony/modules-import-15-top-level-await.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-09-23T16:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d858f1a_932829bc",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
