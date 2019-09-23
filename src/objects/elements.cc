@@ -3499,7 +3499,7 @@ class TypedElementsAccessor
       return true;
     }
 
-    return !isolate->IsNoElementsProtectorIntact(context);
+    return !isolate->IsNoElementsProtectorIntact();
   }
 
   static bool TryCopyElementsFastNumber(Context context, JSArray source,
