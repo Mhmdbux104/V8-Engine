@@ -46,6 +46,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a6fed1_bd9a722d",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-23T13:22:57Z",
+      "side": 1,
+      "message": "+1 on migrating to something that does not overload existing JS debugging semantics.\n\nWould it make sense to create a new event in the debugger domain, e.g. Debugger.wasmCompiled, which fires once per wasm bytecode, and keep the current Debugger.scriptParsed semantics?",
+      "parentUuid": "a2def511_5ce57940",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
