@@ -5553,6 +5553,10 @@ void* v8::Object::SlowGetAlignedPointerFromInternalField(int index) {
   const char* location = "v8::Object::GetAlignedPointerFromInternalField()";
   if (!InternalFieldOK(obj, index, location)) return nullptr;
   void* result;
+  if (!i::EmbedderDataSlot(i::JSObject::cast(*obj), index)
+           .ToAlignedPointer(&result)) {
+    i::JSObject::cast(*obj)->Print();
+  }
   Utils::ApiCheck(i::EmbedderDataSlot(i::JSObject::cast(*obj), index)
                       .ToAlignedPointer(&result),
                   location, "Unaligned pointer");
