@@ -22,6 +22,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2def511_5ce57940",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-23T10:31:10Z",
+      "side": 1,
+      "message": "\u003e The advantage is that both can co-exist, and we do not have to set a global flag when starting the debugger.\n\nThat flag is set not so much for Debugger.getScriptSource, as for Debugger.scriptParsed events. Problem is, without it, engine doesn\u0027t know whether to split each Wasm into separate fake \"scripts\" per each function, or to create just one debugger script per whole Wasm module.\n\nHence, even if we separate this into a separate command, that would only complicate current implementation further rather than simplify it, because we still need to keep a separate flag until we create separate parsing events and so on.\n\nI think a more promising approach would be to keep current state as-is, and then eventually remove one-to-many disassembling from the engine, and instead let frontend take care of disassembling as well. Then backend will know to always send binary Wasm to the frontend, we won\u0027t need a flag, and the frontend will be fully in control of how Wasm is displayed based on its contents.\n\nWhat do you think?",
+      "parentUuid": "d9c22286_a1937fd2",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
