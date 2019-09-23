@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f250ed3_79efd97d",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b7835b_9d0080a2",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd22f57e_504c2087",
         "filename": "src/regexp/regexp-bytecode-generator.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-23T11:44:01Z",
       "side": 1,
       "message": "Both key and values are offsets into the bytecode array? Please also mention where this is needed.\n\nIn general I find the naming a bit confusing; `label_positions_` really collects jump edges, right? And `jump_targets_` counts the # of times an offset is the target of a jump.\n\nI still don\u0027t have a full understanding of how exactly these data structures are used; do you think it\u0027s possible to simplify by having only a single map here that associates `jump_position` with `jump_target`, where `jump_target` is a struct that holds the target bytecode offset + use count + whatever else is needed by the peephole optimizer?\n\nAnd a second question, could we build jump_targets_ inside the peephole optimizer by iterating over label_positions_?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94fc6f97_4d883dd4",
+        "filename": "src/regexp/regexp-bytecode-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "We could just store the positions in a ZoneUnorderedSet here and then build the rest from this info and the bytecode array inside the peephole optimization.\nThis would also enable to structure the data better (mentioned in other comments; e.g. the \"1 in LSB trick\").\nWould like to discuss this alternative approach offline and leave all other comments referring these two maps untouched until then.",
+      "parentUuid": "fd22f57e_504c2087",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +112,48 @@
     },
     {
       "key": {
+        "uuid": "d6d1b193_d869040d",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Comments added for arguments.\nLength can be arbitrary. For example arguments packed with the bytecode have length 3. The bit table in BC_CHECK_BIT_IN_TABLE has length 16.",
+      "parentUuid": "a0c53379_e1da2da4",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62968fa_e1b27d75",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "You are right. Those methods grew in complexity from the first version shouldn\u0027t be marked as inline anymore. I forgot to re-check on that after I was \"done\".\nRemoved inlining from most methods.",
+      "parentUuid": "f4ecb7ec_3798b6f2",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 8
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7634816e_942d09b1",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -96,6 +174,30 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b03a33_d1fa8809",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7634816e_942d09b1",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 8
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "8ee16e62_07614acb",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Renamed to optimized_bytecode_buffer_",
+      "parentUuid": "2d5b2f06_580efc28",
+      "range": {
+        "startLine": 209,
+        "startChar": 15,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26ec4bbc_4c4d9543",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -136,6 +262,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3849cef5_21cae042",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done.\nReason behind it was just that we use the member variables only for about 1/4 of the node objects.",
+      "parentUuid": "26ec4bbc_4c4d9543",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "0e01f985_73a1f7b4",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "My reasoning was: The buffer can potentially (although rarely) grow. As far as I understand it, the Vector memory will be released immediately, thus increasing memory just by the size the buffer was grown.\nWhereas with ZoneVector the memory will be released just when the zone gets deallocated, thus when the vector grows the overhead will be old_size + new_size instead of new_size - old_size?\n\nEdit: After offline discussion with Peter changed to ZoneVector",
+      "parentUuid": "e5506b71_2e3b0c15",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "076d3ed0_92717b3b",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -170,6 +332,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d13aa662_8b0629e4",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076d3ed0_92717b3b",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "d125f91a_39bae403",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "I agree that your suggestion makes sense.\nHowever the current structure is somehow defined by the underlying data structure (of course this is not nice either, but simplifies things a lot).\nInformation like the optimized bytecode and the argument mapping need to be stored in \"leaf\" nodes of the trie.\nThe whole fluid interface style would not be possible if we want to change the order.",
+      "parentUuid": "d8d0e1c5_0b7964a8",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0c99128_8ba7973a",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -218,6 +416,24 @@
       "writtenOn": "2019-09-23T12:40:06Z",
       "side": 1,
       "message": "Another q/suggestion: does it make sense to create the arg mappings after specifying the source bytecode? Or do you think it\u0027s easier to read this way?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71950b7c_8ed19ccb",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Related to the above answer: Mappings need to be stored on the \"leaf\" node. We can\u0027t store this information on the inner node as the mapping is driven by the optimized bytecode. By the nature of a trie we can\u0027t store anything on the inner nodes that is not common to all prefixes the node represents.",
+      "parentUuid": "a0c99128_8ba7973a",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -275,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "696ebecd_01dc47bf",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b876ac_1400e48e",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78b36fb6_27b015da",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -289,6 +523,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0696f17_34fbfd2a",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b36fb6_27b015da",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -315,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "51554f12_7f444b76",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce14eff6_85f95eb2",
+      "range": {
+        "startLine": 576,
+        "startChar": 6,
+        "endLine": 576,
+        "endChar": 15
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0be233_2a503391",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -332,6 +608,24 @@
     },
     {
       "key": {
+        "uuid": "84fbbfa0_823c3220",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0be233_2a503391",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f6a2e7b_0df6caf7",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -343,6 +637,24 @@
       "writtenOn": "2019-09-19T19:17:43Z",
       "side": 1,
       "message": "ZoneLinkedList?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70d42d1_2177425a",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "delete_labels is very short lived. From my understanding ZoneLinkedList will be kept around for the whole duration the Zone is alive, thus wasting (some) memory?\n\nAfter offline discussion: Changed to ZoneLinkedList now. Initially we discussed offline to change this into a normal array. For consistency (as all objects are Zone objects now) I think ZoneLinkedList is now the best fit. Thoughts?",
+      "parentUuid": "6f6a2e7b_0df6caf7",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -401,6 +713,24 @@
     },
     {
       "key": {
+        "uuid": "7fa7f636_1f40f69a",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "After offline Discussion with Peter: Changed to ZoneVector but without automatic growth (to still be able to copy chunks and fixed sized integers without the need to know the target endienness) and instead use reserve() to grow the underlying buffer.",
+      "parentUuid": "bd2e27ac_dd17b1ed",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c74a19f6_ebb49176",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -448,6 +778,30 @@
     },
     {
       "key": {
+        "uuid": "12f7ca61_ce6cc2dd",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Called it in the constructor initially.\nI was not sure how to interpret the style guide here (https://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Doing_Work_in_Constructors)\n\nSo in this case it is OK to do stuff in the constructor as a failure in this method (no memory, dcheck failure) will abort the whole program anyways right?",
+      "parentUuid": "4bffde5e_9439708a",
+      "range": {
+        "startLine": 887,
+        "startChar": 11,
+        "endLine": 887,
+        "endChar": 26
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b94430ca_83eaf0cd",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -459,6 +813,24 @@
       "writtenOn": "2019-09-19T19:17:43Z",
       "side": 1,
       "message": "Is there a reason not to pass in bytecode and length to the constructor, maybe due to tests?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57f6e53_00b7bfcd",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "No functional reason. It was just not necessary that the bytecode and its length are part of the state. Do you prefer making it part of the state?",
+      "parentUuid": "b94430ca_83eaf0cd",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -500,6 +872,24 @@
     },
     {
       "key": {
+        "uuid": "0e5dda85_8a10414f",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Just minor performance considerations. It is dead code in release builds but I don\u0027t think the compiler can detect this.\n\nEdit in response to Peter: All regexp trace flags are currently defined as debug only flags. I thought this is the intended behavior. Is it not?",
+      "parentUuid": "dfd56907_cca7170d",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "725d83e7_957f4472",
         "filename": "src/regexp/regexp-bytecode-peephole.h",
         "patchSetId": 4
@@ -511,6 +901,24 @@
       "writtenOn": "2019-09-19T19:17:43Z",
       "side": 1,
       "message": "nit: All of these (except whatever contains AllStatic and perhaps Handle) could be forward-declared and the include moved to the .cc file, right?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ecdd86_93cd1d89",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Question: What is a good \"base\" header file to include?",
+      "parentUuid": "725d83e7_957f4472",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -552,6 +960,24 @@
     },
     {
       "key": {
+        "uuid": "b54b4ec0_68be78df",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3e55cf_01cb2fa3",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65cdb6f2_95b74b05",
         "filename": "src/regexp/regexp-bytecodes.h",
         "patchSetId": 4
@@ -566,6 +992,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a063b82_12a5c485",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cdb6f2_95b74b05",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -586,6 +1030,24 @@
     },
     {
       "key": {
+        "uuid": "d1d2683a_39c7e737",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a6b650_e3ceff9f",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb3d7c7_9cb90ac7",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -597,6 +1059,24 @@
       "writtenOn": "2019-09-23T12:40:06Z",
       "side": 1,
       "message": "Please leave a TODO somewhere refactor this s.t. argument offsets are defined in one place (e.g. the BYTECODE_ITERATOR).",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e24370_454bb7bd",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "You mean something like RegExpBytecodeArgumentOffset(BC_SKIP_UNTIL_CHAR, \u003cargnum\u003e)?",
+      "parentUuid": "0eb3d7c7_9cb90ac7",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -637,6 +1117,24 @@
     },
     {
       "key": {
+        "uuid": "b0f7e4c3_eb1874e2",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "Oh gee yes you are right! I totally overlooked this. I have to think about a good way to solve this. Currently I can only think of the negated check of the loop afterwards around the dispatch or some variable we set if next address is already set. Don\u0027t really like any of those..",
+      "parentUuid": "e685abde_1be3d0ba",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b920aae8_080d5afa",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -648,6 +1146,24 @@
       "writtenOn": "2019-09-23T12:40:06Z",
       "side": 1,
       "message": "I don\u0027t fully understand arg mappings; where does eats_at_least come from? CHECK_CURRENT_POSITION would check load_offset, no?",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd56370a_31cc9950",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "LOAD_CHARACTER checks load_offset.\nMaybe the variable name here is a little misleading, as it is load_offset + eats_eat_least (that argument is checked by CHECK_CURRENT_POSITION).",
+      "parentUuid": "b920aae8_080d5afa",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -722,6 +1238,24 @@
     },
     {
       "key": {
+        "uuid": "898c1fa8_a5771bdb",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "They are intentional. \nThe proposed version was also in the initial upload but then I figured out that the register allocator somehow does weird stuff, resulting in a slowdown up to 10% on some RexBench benchmarks.\nI added a comment at this spot.\nAnd yes it totally sucks that such minor details can influence the performance. Especially if you just add a new bytecode you can regress everything. Unfortunately I think I can\u0027t come up with a solution to this in my remaining time here.",
+      "parentUuid": "8592b2dc_164d9b1c",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4e9db5f_f1818bea",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -745,6 +1279,30 @@
     },
     {
       "key": {
+        "uuid": "4cb281ef_3392b1f0",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "See comment above.",
+      "parentUuid": "b4e9db5f_f1818bea",
+      "range": {
+        "startLine": 891,
+        "startChar": 8,
+        "endLine": 898,
+        "endChar": 9
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f98abcb_d596e8eb",
         "filename": "test/cctest/test-regexp.cc",
         "patchSetId": 4
@@ -756,6 +1314,24 @@
       "writtenOn": "2019-09-23T14:33:26Z",
       "side": 1,
       "message": "Could you also add an end-to-end test that verifies we hit our intended peephole optimizations for certain regexp patterns? Just to ensure we don\u0027t slightly change the emitted bytecode sequence and accidentally disable an optimization.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d58f3d_e902d409",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-23T18:09:24Z",
+      "side": 1,
+      "message": "You mean JavaScript Tests? I have that on my list of things I can hopefully still squeeze in somehow.\nHave to find good short patterns to trigger them though.",
+      "parentUuid": "7f98abcb_d596e8eb",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
