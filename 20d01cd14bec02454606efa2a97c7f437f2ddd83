@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "aa60c756_19c05619",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-23T11:39:28Z",
+      "side": 1,
+      "message": "Please do that in Factory::NewSourceTextModule.",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "095163d3_d8c97ef3",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 20
@@ -59,6 +76,97 @@
         "endLine": 3067,
         "endChar": 36
       },
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8980985_df7ee8bf",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-23T11:39:28Z",
+      "side": 1,
+      "message": "Am I missing something? Why is this not simply:\n\nStatementListT statements(pointer_buffer());\nParseModuleItemList(\u0026statements);\nif (function_state.suspend_count() \u003e 1) {\n  scope-\u003eset_is_async_module();\n  BlockT block \u003d factory()-\u003eNewBlock(true, statements);\n  impl()-\u003eRewriteAsyncFunctionBody(\n      \u0026body, block, factory()-\u003eNewUndefinedLiteral(kNoSourcePosition));\n} else {\n  statements.MergeInto(\u0026body);\n}",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8c3de4_76d9bdf9",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-23T11:39:28Z",
+      "side": 1,
+      "message": "Nit: remove empty line",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a5978f_74c87b5f",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-23T11:39:28Z",
+      "side": 1,
+      "message": "Nit: Enable",
+      "range": {
+        "startLine": 533,
+        "startChar": 31,
+        "endLine": 533,
+        "endChar": 38
+      },
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be2ff79_d378062e",
+        "filename": "test/message/fail/modules-import-top-level-await-fail-1.out",
+        "patchSetId": 20
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-23T11:39:28Z",
+      "side": 1,
+      "message": "Hmm this is pointing at the wrong position.",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d858f1a_932829bc",
+        "filename": "test/mjsunit/harmony/modules-import-15-top-level-await.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-23T11:39:28Z",
+      "side": 1,
+      "message": "Please add a separate line.",
       "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
