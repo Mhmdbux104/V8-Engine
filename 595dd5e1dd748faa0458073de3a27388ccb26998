@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad78b2a5_fc9f7b5a",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-23T11:37:25Z",
+      "side": 1,
+      "message": "Is this comment valid for non-pointer compression too? If so a nit: can you move it outside above the if?\nThe comment about truncation I\u0027m fine with keeping it inside.",
+      "range": {
+        "startLine": 514,
+        "startChar": 6,
+        "endLine": 516,
+        "endChar": 79
+      },
+      "revId": "595dd5e1dd748faa0458073de3a27388ccb26998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba5a228_b2daf6f0",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-23T11:37:25Z",
+      "side": 1,
+      "message": "Can you add a (maybe brief) comment explaining what the code below does?",
+      "range": {
+        "startLine": 1796,
+        "startChar": 0,
+        "endLine": 1796,
+        "endChar": 79
+      },
+      "revId": "595dd5e1dd748faa0458073de3a27388ccb26998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293db91a_e65de568",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 2
@@ -39,6 +85,29 @@
       "revId": "595dd5e1dd748faa0458073de3a27388ccb26998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713e28e5_d237bb7b",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-23T11:37:25Z",
+      "side": 1,
+      "message": "Not for this CL but we need a better version of these checks. We have CheckValueInputIsCompressed, CheckValueInputForInt32Op, CheckValueInputIsTagged, but we have to copy paste to combine them. There\u0027s also CheckValueIsCompressedOrInt32 which is a subset of this check.\nWe are duplicating code that has to be maintained and could be prone to errors.",
+      "range": {
+        "startLine": 899,
+        "startChar": 0,
+        "endLine": 899,
+        "endChar": 75
+      },
+      "revId": "595dd5e1dd748faa0458073de3a27388ccb26998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
