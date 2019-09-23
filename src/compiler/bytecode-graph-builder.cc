@@ -2090,11 +2090,12 @@ void BytecodeGraphBuilder::VisitCloneObject() {
 
 void BytecodeGraphBuilder::VisitGetTemplateObject() {
   DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
-  FeedbackSlot slot = bytecode_iterator().GetSlotOperand(1);
+  FeedbackSource source =
+      CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
   ObjectRef description(
       broker(), bytecode_iterator().GetConstantForIndexOperand(0, isolate()));
   JSArrayRef template_object =
-      shared_info().GetTemplateObject(description, feedback_vector(), slot);
+      shared_info().GetTemplateObject(description, source);
   environment()->BindAccumulator(jsgraph()->Constant(template_object));
 }
 
