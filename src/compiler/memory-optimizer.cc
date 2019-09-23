@@ -11,27 +11,23 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/node.h"
-#include "src/compiler/simplified-operator.h"
 #include "src/roots/roots-inl.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
 
-MemoryOptimizer::MemoryOptimizer(JSGraph* jsgraph, Zone* zone,
-                                 PoisoningMitigationLevel poisoning_level,
-                                 AllocationFolding allocation_folding,
-                                 const char* function_debug_name,
-                                 TickCounter* tick_counter)
-    : jsgraph_(jsgraph),
+MemoryOptimizer::MemoryOptimizer(
+    JSGraph* jsgraph, Zone* zone, PoisoningMitigationLevel poisoning_level,
+    MemoryLowering::AllocationFolding allocation_folding,
+    const char* function_debug_name, TickCounter* tick_counter)
+    : memory_lowering_(jsgraph, zone, poisoning_level, allocation_folding,
+                       WriteBarrierAssertFailed, function_debug_name),
+      jsgraph_(jsgraph),
       empty_state_(AllocationState::Empty(zone)),
       pending_(zone),
       tokens_(zone),
       zone_(zone),
-      graph_assembler_(jsgraph, nullptr, nullptr, zone),
-      poisoning_level_(poisoning_level),
-      allocation_folding_(allocation_folding),
-      function_debug_name_(function_debug_name),
       tick_counter_(tick_counter) {}
 
 void MemoryOptimizer::Optimize() {
@@ -45,25 +41,25 @@ void MemoryOptimizer::Optimize() {
   DCHECK(tokens_.empty());
 }
 
-MemoryOptimizer::AllocationGroup::AllocationGroup(Node* node,
-                                                  AllocationType allocation,
-                                                  Zone* zone)
+MemoryLowering::AllocationGroup::AllocationGroup(Node* node,
+                                                 AllocationType allocation,
+                                                 Zone* zone)
     : node_ids_(zone), allocation_(allocation), size_(nullptr) {
   node_ids_.insert(node->id());
 }
 
-MemoryOptimizer::AllocationGroup::AllocationGroup(Node* node,
-                                                  AllocationType allocation,
-                                                  Node* size, Zone* zone)
+MemoryLowering::AllocationGroup::AllocationGroup(Node* node,
+                                                 AllocationType allocation,
+                                                 Node* size, Zone* zone)
     : node_ids_(zone), allocation_(allocation), size_(size) {
   node_ids_.insert(node->id());
 }
 
-void MemoryOptimizer::AllocationGroup::Add(Node* node) {
+void MemoryLowering::AllocationGroup::Add(Node* node) {
   node_ids_.insert(node->id());
 }
 
-bool MemoryOptimizer::AllocationGroup::Contains(Node* node) const {
+bool MemoryLowering::AllocationGroup::Contains(Node* node) const {
   // Additions should stay within the same allocated object, so it's safe to
   // ignore them.
   while (node_ids_.find(node->id()) == node_ids_.end()) {
@@ -81,17 +77,25 @@ bool MemoryOptimizer::AllocationGroup::Contains(Node* node) const {
   return true;
 }
 
-MemoryOptimizer::AllocationState::AllocationState()
-    : group_(nullptr), size_(std::numeric_limits<int>::max()), top_(nullptr) {}
+MemoryLowering::AllocationState::AllocationState()
+    : group_(nullptr),
+      size_(std::numeric_limits<int>::max()),
+      top_(nullptr),
+      effect_(nullptr) {}
 
-MemoryOptimizer::AllocationState::AllocationState(AllocationGroup* group)
-    : group_(group), size_(std::numeric_limits<int>::max()), top_(nullptr) {}
+MemoryLowering::AllocationState::AllocationState(AllocationGroup* group,
+                                                 Node* effect)
+    : group_(group),
+      size_(std::numeric_limits<int>::max()),
+      top_(nullptr),
+      effect_(effect) {}
 
-MemoryOptimizer::AllocationState::AllocationState(AllocationGroup* group,
-                                                  intptr_t size, Node* top)
-    : group_(group), size_(size), top_(top) {}
+MemoryLowering::AllocationState::AllocationState(AllocationGroup* group,
+                                                 intptr_t size, Node* top,
+                                                 Node* effect)
+    : group_(group), size_(size), top_(top), effect_(effect) {}
 
-bool MemoryOptimizer::AllocationState::IsYoungGenerationAllocation() const {
+bool MemoryLowering::AllocationState::IsYoungGenerationAllocation() const {
   return group() && group()->IsYoungGenerationAllocation();
 }
 
@@ -259,8 +263,6 @@ void MemoryOptimizer::VisitNode(Node* node, AllocationState const* state) {
   DCHECK_EQ(0, node->op()->EffectOutputCount());
 }
 
-#define __ gasm()->
-
 bool MemoryOptimizer::AllocationTypeNeedsUpdateToOld(Node* const node,
                                                      const Edge edge) {
   if (COMPRESS_POINTERS_BOOL && IrOpcode::IsCompressOpcode(node->opcode())) {
@@ -293,13 +295,6 @@ bool MemoryOptimizer::AllocationTypeNeedsUpdateToOld(Node* const node,
 void MemoryOptimizer::VisitAllocateRaw(Node* node,
                                        AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kAllocateRaw, node->opcode());
-  Node* value;
-  Node* size = node->InputAt(0);
-  Node* effect = node->InputAt(1);
-  Node* control = node->InputAt(2);
-
-  gasm()->Reset(effect, control);
-
   const AllocateParameters& allocation = AllocateParametersOf(node->op());
   AllocationType allocation_type = allocation.allocation_type();
 
@@ -310,7 +305,6 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
   if (allocation_type == AllocationType::kOld) {
     for (Edge const edge : node->use_edges()) {
       Node* const user = edge.from();
-
       if (user->opcode() == IrOpcode::kStoreField && edge.index() == 0) {
         Node* child = user->InputAt(1);
         // In Pointer Compression we might have a Compress node between an
@@ -339,15 +333,81 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
     }
   }
 
+  memory_lowering()->ReduceAllocateRaw(
+      node, allocation_type, allocation.allow_large_objects(), &state);
+  EnqueueUses(state->effect(), state);
+}
+
+void MemoryOptimizer::VisitLoadFromObject(Node* node,
+                                          AllocationState const* state) {
+  DCHECK_EQ(IrOpcode::kLoadFromObject, node->opcode());
+  memory_lowering()->ReduceLoadFromObject(node);
+  EnqueueUses(node, state);
+}
+
+void MemoryOptimizer::VisitStoreToObject(Node* node,
+                                         AllocationState const* state) {
+  DCHECK_EQ(IrOpcode::kStoreToObject, node->opcode());
+  memory_lowering()->ReduceStoreToObject(node, state);
+  EnqueueUses(node, state);
+}
+
+void MemoryOptimizer::VisitLoadElement(Node* node,
+                                       AllocationState const* state) {
+  DCHECK_EQ(IrOpcode::kLoadElement, node->opcode());
+  memory_lowering()->ReduceLoadElement(node);
+  EnqueueUses(node, state);
+}
+
+void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
+  DCHECK_EQ(IrOpcode::kLoadField, node->opcode());
+  memory_lowering()->ReduceLoadField(node);
+  EnqueueUses(node, state);
+}
+
+void MemoryOptimizer::VisitStoreElement(Node* node,
+                                        AllocationState const* state) {
+  DCHECK_EQ(IrOpcode::kStoreElement, node->opcode());
+  memory_lowering()->ReduceStoreElement(node, state);
+  EnqueueUses(node, state);
+}
+
+void MemoryOptimizer::VisitStoreField(Node* node,
+                                      AllocationState const* state) {
+  DCHECK_EQ(IrOpcode::kStoreField, node->opcode());
+  memory_lowering()->ReduceStoreField(node, state);
+  EnqueueUses(node, state);
+}
+void MemoryOptimizer::VisitStore(Node* node, AllocationState const* state) {
+  DCHECK_EQ(IrOpcode::kStore, node->opcode());
+  memory_lowering()->ReduceStore(node, state);
+  EnqueueUses(node, state);
+}
+
+#define __ gasm()->
+
+Reduction MemoryLowering::ReduceAllocateRaw(
+    Node* node, AllocationType allocation_type,
+    AllowLargeObjects allow_large_objects, AllocationState const** state_ptr) {
+  DCHECK_EQ(IrOpcode::kAllocateRaw, node->opcode());
+  DCHECK_IMPLIES(allocation_folding_ == AllocationFolding::kDoAllocationFolding,
+                 state_ptr != nullptr);
+  Node* value;
+  Node* size = node->InputAt(0);
+  Node* effect = node->InputAt(1);
+  Node* control = node->InputAt(2);
+
+  gasm()->Reset(effect, control);
+
   Node* allocate_builtin;
   if (allocation_type == AllocationType::kYoung) {
-    if (allocation.allow_large_objects() == AllowLargeObjects::kTrue) {
+    if (allow_large_objects == AllowLargeObjects::kTrue) {
       allocate_builtin = __ AllocateInYoungGenerationStubConstant();
     } else {
       allocate_builtin = __ AllocateRegularInYoungGenerationStubConstant();
     }
   } else {
-    if (allocation.allow_large_objects() == AllowLargeObjects::kTrue) {
+    if (allow_large_objects == AllowLargeObjects::kTrue) {
       allocate_builtin = __ AllocateInOldGenerationStubConstant();
     } else {
       allocate_builtin = __ AllocateRegularInOldGenerationStubConstant();
@@ -367,10 +427,11 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
   // Check if we can fold this allocation into a previous allocation represented
   // by the incoming {state}.
   IntPtrMatcher m(size);
-  if (m.IsInRange(0, kMaxRegularHeapObjectSize) && FLAG_inline_new) {
+  if (m.IsInRange(0, kMaxRegularHeapObjectSize) && FLAG_inline_new &&
+      allocation_folding_ == AllocationFolding::kDoAllocationFolding) {
     intptr_t const object_size = m.Value();
-    if (allocation_folding_ == AllocationFolding::kDoAllocationFolding &&
-        state->size() <= kMaxRegularHeapObjectSize - object_size &&
+    AllocationState const* state = *state_ptr;
+    if (state->size() <= kMaxRegularHeapObjectSize - object_size &&
         state->group()->allocation() == allocation_type) {
       // We can fold this Allocate {node} into the allocation {group}
       // represented by the given {state}. Compute the upper bound for
@@ -402,10 +463,13 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
       // Compute the effective inner allocated address.
       value = __ BitcastWordToTagged(
           __ IntAdd(state->top(), __ IntPtrConstant(kHeapObjectTag)));
+      effect = __ ExtractCurrentEffect();
+      control = __ ExtractCurrentControl();
 
       // Extend the allocation {group}.
       group->Add(value);
-      state = AllocationState::Open(group, state_size, top, zone());
+      *state_ptr =
+          AllocationState::Open(group, state_size, top, effect, zone());
     } else {
       auto call_runtime = __ MakeDeferredLabel();
       auto done = __ MakeLabel(MachineType::PointerRepresentation());
@@ -453,11 +517,14 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
       // Compute the initial object address.
       value = __ BitcastWordToTagged(
           __ IntAdd(done.PhiAt(0), __ IntPtrConstant(kHeapObjectTag)));
+      effect = __ ExtractCurrentEffect();
+      control = __ ExtractCurrentControl();
 
       // Start a new allocation group.
       AllocationGroup* group =
           new (zone()) AllocationGroup(value, allocation_type, size, zone());
-      state = AllocationState::Open(group, object_size, top, zone());
+      *state_ptr =
+          AllocationState::Open(group, object_size, top, effect, zone());
     }
   } else {
     auto call_runtime = __ MakeDeferredLabel();
@@ -475,7 +542,7 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
     // Check if we can do bump pointer allocation here.
     Node* check = __ UintLessThan(new_top, limit);
     __ GotoIfNot(check, &call_runtime);
-    if (allocation.allow_large_objects() == AllowLargeObjects::kTrue) {
+    if (allow_large_objects == AllowLargeObjects::kTrue) {
       __ GotoIfNot(
           __ UintLessThan(size, __ IntPtrConstant(kMaxRegularHeapObjectSize)),
           &call_runtime);
@@ -498,22 +565,21 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
 
     __ Bind(&done);
     value = done.PhiAt(0);
+    effect = __ ExtractCurrentEffect();
+    control = __ ExtractCurrentControl();
 
-    // Create an unfoldable allocation group.
-    AllocationGroup* group =
-        new (zone()) AllocationGroup(value, allocation_type, zone());
-    state = AllocationState::Closed(group, zone());
+    if (state_ptr) {
+      // Create an unfoldable allocation group.
+      AllocationGroup* group =
+          new (zone()) AllocationGroup(value, allocation_type, zone());
+      *state_ptr = AllocationState::Closed(group, effect, zone());
+    }
   }
 
-  effect = __ ExtractCurrentEffect();
-  control = __ ExtractCurrentControl();
-
-  // Replace all effect uses of {node} with the {effect}, enqueue the
-  // effect uses for further processing, and replace all value uses of
-  // {node} with the {value}.
+  // Replace all effect uses of {node} with the {effect} and replace
+  // all value uses of {node} with the {value}.
   for (Edge edge : node->use_edges()) {
     if (NodeProperties::IsEffectEdge(edge)) {
-      EnqueueUse(edge.from(), edge.index(), state);
       edge.UpdateTo(effect);
     } else if (NodeProperties::IsValueEdge(edge)) {
       edge.UpdateTo(value);
@@ -525,18 +591,19 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
 
   // Kill the {node} to make sure we don't leave dangling dead uses.
   node->Kill();
+
+  return Replace(value);
 }
 
-void MemoryOptimizer::VisitLoadFromObject(Node* node,
-                                          AllocationState const* state) {
+Reduction MemoryLowering::ReduceLoadFromObject(Node* node) {
   DCHECK_EQ(IrOpcode::kLoadFromObject, node->opcode());
   ObjectAccess const& access = ObjectAccessOf(node->op());
   NodeProperties::ChangeOp(node, machine()->Load(access.machine_type));
-  EnqueueUses(node, state);
+  return Changed(node);
 }
 
-void MemoryOptimizer::VisitStoreToObject(Node* node,
-                                         AllocationState const* state) {
+Reduction MemoryLowering::ReduceStoreToObject(Node* node,
+                                              AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStoreToObject, node->opcode());
   ObjectAccess const& access = ObjectAccessOf(node->op());
   Node* object = node->InputAt(0);
@@ -546,10 +613,8 @@ void MemoryOptimizer::VisitStoreToObject(Node* node,
   NodeProperties::ChangeOp(
       node, machine()->Store(StoreRepresentation(
                 access.machine_type.representation(), write_barrier_kind)));
-  EnqueueUses(node, state);
+  return Changed(node);
 }
-
-#undef __
 
 void MemoryOptimizer::VisitCall(Node* node, AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kCall, node->opcode());
@@ -560,8 +625,7 @@ void MemoryOptimizer::VisitCall(Node* node, AllocationState const* state) {
   EnqueueUses(node, state);
 }
 
-void MemoryOptimizer::VisitLoadElement(Node* node,
-                                       AllocationState const* state) {
+Reduction MemoryLowering::ReduceLoadElement(Node* node) {
   DCHECK_EQ(IrOpcode::kLoadElement, node->opcode());
   ElementAccess const& access = ElementAccessOf(node->op());
   Node* index = node->InputAt(1);
@@ -572,10 +636,10 @@ void MemoryOptimizer::VisitLoadElement(Node* node,
   } else {
     NodeProperties::ChangeOp(node, machine()->Load(type));
   }
-  EnqueueUses(node, state);
+  return Changed(node);
 }
 
-void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
+Reduction MemoryLowering::ReduceLoadField(Node* node) {
   DCHECK_EQ(IrOpcode::kLoadField, node->opcode());
   FieldAccess const& access = FieldAccessOf(node->op());
   Node* offset = jsgraph()->IntPtrConstant(access.offset - access.tag());
@@ -586,27 +650,27 @@ void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
   } else {
     NodeProperties::ChangeOp(node, machine()->Load(type));
   }
-  EnqueueUses(node, state);
+  return Changed(node);
 }
 
-void MemoryOptimizer::VisitStoreElement(Node* node,
-                                        AllocationState const* state) {
+Reduction MemoryLowering::ReduceStoreElement(Node* node,
+                                             AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStoreElement, node->opcode());
   ElementAccess const& access = ElementAccessOf(node->op());
   Node* object = node->InputAt(0);
   Node* index = node->InputAt(1);
   Node* value = node->InputAt(2);
+  node->ReplaceInput(1, ComputeIndex(access, index));
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
       node, object, value, state, access.write_barrier_kind);
-  node->ReplaceInput(1, ComputeIndex(access, index));
   NodeProperties::ChangeOp(
       node, machine()->Store(StoreRepresentation(
                 access.machine_type.representation(), write_barrier_kind)));
-  EnqueueUses(node, state);
+  return Changed(node);
 }
 
-void MemoryOptimizer::VisitStoreField(Node* node,
-                                      AllocationState const* state) {
+Reduction MemoryLowering::ReduceStoreField(Node* node,
+                                           AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStoreField, node->opcode());
   FieldAccess const& access = FieldAccessOf(node->op());
   Node* object = node->InputAt(0);
@@ -618,10 +682,11 @@ void MemoryOptimizer::VisitStoreField(Node* node,
   NodeProperties::ChangeOp(
       node, machine()->Store(StoreRepresentation(
                 access.machine_type.representation(), write_barrier_kind)));
-  EnqueueUses(node, state);
+  return Changed(node);
 }
 
-void MemoryOptimizer::VisitStore(Node* node, AllocationState const* state) {
+Reduction MemoryLowering::ReduceStore(Node* node,
+                                      AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStore, node->opcode());
   StoreRepresentation representation = StoreRepresentationOf(node->op());
   Node* object = node->InputAt(0);
@@ -632,8 +697,9 @@ void MemoryOptimizer::VisitStore(Node* node, AllocationState const* state) {
     NodeProperties::ChangeOp(
         node, machine()->Store(StoreRepresentation(
                   representation.representation(), write_barrier_kind)));
+    return Changed(node);
   }
-  EnqueueUses(node, state);
+  return NoChange();
 }
 
 void MemoryOptimizer::VisitOtherEffect(Node* node,
@@ -641,20 +707,20 @@ void MemoryOptimizer::VisitOtherEffect(Node* node,
   EnqueueUses(node, state);
 }
 
-Node* MemoryOptimizer::ComputeIndex(ElementAccess const& access, Node* index) {
+Node* MemoryLowering::ComputeIndex(ElementAccess const& access, Node* index) {
   int const element_size_shift =
       ElementSizeLog2Of(access.machine_type.representation());
   if (element_size_shift) {
-    index = graph()->NewNode(machine()->WordShl(), index,
-                             jsgraph()->IntPtrConstant(element_size_shift));
+    index = __ WordShl(index, __ IntPtrConstant(element_size_shift));
   }
   int const fixed_offset = access.header_size - access.tag();
   if (fixed_offset) {
-    index = graph()->NewNode(machine()->IntAdd(), index,
-                             jsgraph()->IntPtrConstant(fixed_offset));
+    index = __ IntAdd(index, __ IntPtrConstant(fixed_offset));
   }
   return index;
 }
+
+#undef __
 
 namespace {
 
@@ -722,10 +788,10 @@ void WriteBarrierAssertFailed(Node* node, Node* object, const char* name,
 
 }  // namespace
 
-WriteBarrierKind MemoryOptimizer::ComputeWriteBarrierKind(
+WriteBarrierKind MemoryLowering::ComputeWriteBarrierKind(
     Node* node, Node* object, Node* value, AllocationState const* state,
     WriteBarrierKind write_barrier_kind) {
-  if (state->IsYoungGenerationAllocation() &&
+  if (state && state->IsYoungGenerationAllocation() &&
       state->group()->Contains(object)) {
     write_barrier_kind = kNoWriteBarrier;
   }
@@ -733,7 +799,7 @@ WriteBarrierKind MemoryOptimizer::ComputeWriteBarrierKind(
     write_barrier_kind = kNoWriteBarrier;
   }
   if (write_barrier_kind == WriteBarrierKind::kAssertNoWriteBarrier) {
-    WriteBarrierAssertFailed(node, object, function_debug_name_, zone());
+    write_barrier_assert_failed_(node, object, function_debug_name_, zone());
   }
   return write_barrier_kind;
 }
@@ -743,7 +809,7 @@ MemoryOptimizer::AllocationState const* MemoryOptimizer::MergeStates(
   // Check if all states are the same; or at least if all allocation
   // states belong to the same allocation group.
   AllocationState const* state = states.front();
-  AllocationGroup* group = state->group();
+  MemoryLowering::AllocationGroup* group = state->group();
   for (size_t i = 1; i < states.size(); ++i) {
     if (states[i] != state) state = nullptr;
     if (states[i]->group() != group) group = nullptr;
@@ -755,7 +821,7 @@ MemoryOptimizer::AllocationState const* MemoryOptimizer::MergeStates(
       // TODO(bmeurer): We could potentially just create a Phi here to merge
       // the various tops; but we need to pay special attention not to create
       // an unschedulable graph.
-      state = AllocationState::Closed(group, zone());
+      state = AllocationState::Closed(group, nullptr, zone());
     } else {
       // The states are from different allocation groups.
       state = empty_state();
@@ -830,17 +896,17 @@ void MemoryOptimizer::EnqueueUse(Node* node, int index,
 
 Graph* MemoryOptimizer::graph() const { return jsgraph()->graph(); }
 
-Isolate* MemoryOptimizer::isolate() const { return jsgraph()->isolate(); }
+Isolate* MemoryLowering::isolate() const { return jsgraph()->isolate(); }
 
-CommonOperatorBuilder* MemoryOptimizer::common() const {
+CommonOperatorBuilder* MemoryLowering::common() const {
   return jsgraph()->common();
 }
 
-MachineOperatorBuilder* MemoryOptimizer::machine() const {
+MachineOperatorBuilder* MemoryLowering::machine() const {
   return jsgraph()->machine();
 }
 
-bool MemoryOptimizer::NeedsPoisoning(LoadSensitivity load_sensitivity) const {
+bool MemoryLowering::NeedsPoisoning(LoadSensitivity load_sensitivity) const {
   // Safe loads do not need poisoning.
   if (load_sensitivity == LoadSensitivity::kSafe) return false;
 
