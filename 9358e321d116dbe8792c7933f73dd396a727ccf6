@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a201ae40_0de96289",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-23T14:50:41Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "parentUuid": "08ebd2c3_1fc67d42",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd9a71a7_98f8cbb7",
         "filename": "src/torque/utils.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7f86b5a8_e36b7681",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-23T14:50:41Z",
+      "side": 1,
+      "message": "This was so I could assign camellified_string a new value within the function. Updated to a different implementation that doesn\u0027t require the extra copy.",
+      "parentUuid": "cd9a71a7_98f8cbb7",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec751974_974783aa",
         "filename": "src/torque/utils.cc",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2019-09-23T06:53:19Z",
       "side": 1,
       "message": "Do we need to update when JS is not at the start of the string?",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac93acfd_8a7e5e58",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-23T14:50:41Z",
+      "side": 1,
+      "message": "Yes, for WASM_JS_FUNCTION_DATA_TYPE.",
+      "parentUuid": "ec751974_974783aa",
       "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "28c3ad2d_ecca779f",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-23T14:50:41Z",
+      "side": 1,
+      "message": "Did something a little different to support \"JS\" at positions other than the start; let me know what you think.",
+      "parentUuid": "3c4f194e_951f13a8",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8fa8f5d0_abb1e10a",
         "filename": "src/torque/utils.cc",
         "patchSetId": 7
@@ -84,6 +156,24 @@
       "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa88e4dc_16986ae9",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-23T14:50:41Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "8fa8f5d0_abb1e10a",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
