@@ -94,6 +94,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ab1c71_649c4667",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-23T14:29:26Z",
+      "side": 1,
+      "message": "I\u0027m hesitant to change the protocol for a temporary API that we would remove anyways. Would it be possible to omit this change and simply assume it to be true, i.e. not split into fake sources for wasm bytecode that comes with dwarf?",
+      "parentUuid": "aac15965_507129a4",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
