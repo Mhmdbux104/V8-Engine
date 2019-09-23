@@ -742,6 +742,23 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f98abcb_d596e8eb",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T14:33:26Z",
+      "side": 1,
+      "message": "Could you also add an end-to-end test that verifies we hit our intended peephole optimizations for certain regexp patterns? Just to ensure we don\u0027t slightly change the emitted bytecode sequence and accidentally disable an optimization.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
