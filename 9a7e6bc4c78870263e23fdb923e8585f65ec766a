@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f401281_00407acb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 29
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "Can this be combined with @highestInstanceTypeWithinParentClassRange? That would match the static assert in access-info.cc.",
+      "revId": "9a7e6bc4c78870263e23fdb923e8585f65ec766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554f1ab6_776ac3a7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 29
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "There\u0027s now a strong correspondance to @lowestInstanceTypeWithinParentClassRange, should we update this name to \u0027@highestInstanceTypeWithinParentClassRange\u0027?",
+      "revId": "9a7e6bc4c78870263e23fdb923e8585f65ec766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a493c6b4_4f11eadd",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "👍 Thanks, looks much better with these updates!",
+      "parentUuid": "8d838341_18be438b",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c783da82_809d71d9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "I removed @instanceTypeName in patchset 26, and realized it added a huge amount of clutter to this CL, so I moved all of the renaming of instance types out into a separate CL. Starting in patchset 27, this CL now depends on that other one.",
       "parentUuid": "12e88e6a_a913468b",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a563118_0fe5c2bf",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "973abc7f_784e1fae",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -301,6 +337,24 @@
     },
     {
       "key": {
+        "uuid": "8007f9d5_4d29f353",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d90fae8b_6e2d1f13",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e2ad84e_03616b9e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -459,6 +513,24 @@
     },
     {
       "key": {
+        "uuid": "8d5fce23_50a40aef",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4a0aab6_aed1d777",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8703efe9_a579fbcf",
         "filename": "src/builtins/base.tq",
         "patchSetId": 25
@@ -488,6 +560,24 @@
       "side": 1,
       "message": "Yes, but in an ungainly way. More discussion is in another thread; resolving this one as cleanup.",
       "parentUuid": "8703efe9_a579fbcf",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35c5e22c_de59bd10",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3aed9dbf_5536473e",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -860,6 +950,24 @@
       "side": 1,
       "message": "As it turns out, this isn\u0027t a very convenient place for static assertions because it doesn\u0027t include instance-type.h so it doesn\u0027t actually have access to the values defined in the InstanceType enum. I added the string range assertions in instance-type.h because it already has a bunch of static assertions.",
       "parentUuid": "480abf40_0d7b5fe0",
+      "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35f1dc04_5db459a7",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T07:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d2176dd_0a485148",
       "revId": "34660f64b2f5268dae589c8d792bba3e6c29e548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
