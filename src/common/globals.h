@@ -250,6 +250,9 @@ using AtomicTagged_t = base::AtomicWord;
 constexpr bool kUseBranchlessPtrDecompressionInRuntime = false;
 constexpr bool kUseBranchlessPtrDecompressionInGeneratedCode = false;
 
+// Defines whether we use the DecompressionElimination reducer in the pipeline.
+constexpr bool kUseDecompressionElimination = true;
+
 STATIC_ASSERT(kTaggedSize == (1 << kTaggedSizeLog2));
 STATIC_ASSERT((kTaggedSize == 8) == TAGGED_SIZE_8_BYTES);
 

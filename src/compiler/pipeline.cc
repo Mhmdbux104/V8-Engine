@@ -1753,9 +1753,11 @@ struct LateOptimizationPhase {
     SelectLowering select_lowering(data->jsgraph()->graph(),
                                    data->jsgraph()->common());
 #ifdef V8_COMPRESS_POINTERS
-    DecompressionElimination decompression_elimination(
-        &graph_reducer, data->graph(), data->machine(), data->common());
-    AddReducer(data, &graph_reducer, &decompression_elimination);
+    if (kUseDecompressionElimination) {
+      DecompressionElimination decompression_elimination(
+          &graph_reducer, data->graph(), data->machine(), data->common());
+      AddReducer(data, &graph_reducer, &decompression_elimination);
+    }
 #endif
     AddReducer(data, &graph_reducer, &branch_condition_elimination);
     AddReducer(data, &graph_reducer, &dead_code_elimination);
@@ -1825,9 +1827,11 @@ struct CsaOptimizationPhase {
                                          data->broker(), data->common(),
                                          data->machine(), temp_zone);
 #ifdef V8_COMPRESS_POINTERS
-    DecompressionElimination decompression_elimination(
-        &graph_reducer, data->graph(), data->machine(), data->common());
-    AddReducer(data, &graph_reducer, &decompression_elimination);
+    if (kUseDecompressionElimination) {
+      DecompressionElimination decompression_elimination(
+          &graph_reducer, data->graph(), data->machine(), data->common());
+      AddReducer(data, &graph_reducer, &decompression_elimination);
+    }
 #endif
     AddReducer(data, &graph_reducer, &branch_condition_elimination);
     AddReducer(data, &graph_reducer, &dead_code_elimination);
