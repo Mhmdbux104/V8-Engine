@@ -36,10 +36,10 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
 
   // Returns true if the constant opcode is a reducible one in decompression
   // elimination.
-  bool IsReducibleConstantOpcode(IrOpcode::Value opcode);
+  bool IsReducibleToCompressedNode(Node* node, bool for_comparison_case);
 
   // Get the new 32 bit node constant given the 64 bit one.
-  Node* GetCompressedConstant(Node* constant);
+  Node* GetCompressedNode(Node* constant, bool for_comparison_case);
 
   // Removes direct Decompressions & Compressions, going from
   //     Parent <- Decompression <- Compression <- Child
@@ -64,6 +64,7 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   // are decompressed. In the case of having a constant, it uses the compressed
   // value of that constant.
   Reduction ReduceWord64Equal(Node* node);
+  Reduction ReduceWord32Equal(Node* node);
 
   Graph* graph() const { return graph_; }
   MachineOperatorBuilder* machine() const { return machine_; }

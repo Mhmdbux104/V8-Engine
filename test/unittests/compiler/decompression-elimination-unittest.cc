@@ -218,7 +218,10 @@ TEST_F(DecompressionEliminationTest, CompressionAfterInt64Constant) {
       // Reduce.
       Reduction r = Reduce(change_to_compressed);
       ASSERT_TRUE(r.Changed());
-      EXPECT_EQ(r.replacement()->opcode(), IrOpcode::kInt32Constant);
+      EXPECT_EQ(r.replacement()->opcode(),
+                IrOpcode::kBitcastWord32ToCompressedSigned);
+      EXPECT_EQ(r.replacement()->InputAt(0)->opcode(),
+                IrOpcode::kInt32Constant);
     }
   }
 }

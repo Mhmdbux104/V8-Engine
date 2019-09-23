@@ -473,13 +473,6 @@ class MachineRepresentationChecker {
               CheckValueInputForInt64Op(node, 1);
             }
             break;
-          case IrOpcode::kInt64LessThan:
-          case IrOpcode::kInt64LessThanOrEqual:
-          case IrOpcode::kUint64LessThan:
-          case IrOpcode::kUint64LessThanOrEqual:
-            CheckValueInputForInt64Op(node, 0);
-            CheckValueInputForInt64Op(node, 1);
-            break;
           case IrOpcode::kI32x4ExtractLane:
           case IrOpcode::kI16x8ExtractLane:
           case IrOpcode::kI8x16ExtractLane:
@@ -525,10 +518,14 @@ class MachineRepresentationChecker {
           case IrOpcode::kUint32LessThan:
           case IrOpcode::kUint32LessThanOrEqual:
             MACHINE_BINOP_32_LIST(LABEL) {
-              CheckValueInputForInt32Op(node, 0);
-              CheckValueInputForInt32Op(node, 1);
+              CheckValueIsCompressedOrInt32(node, 0);
+              CheckValueIsCompressedOrInt32(node, 1);
             }
             break;
+          case IrOpcode::kInt64LessThan:
+          case IrOpcode::kInt64LessThanOrEqual:
+          case IrOpcode::kUint64LessThan:
+          case IrOpcode::kUint64LessThanOrEqual:
             MACHINE_BINOP_64_LIST(LABEL) {
               CheckValueInputForInt64Op(node, 0);
               CheckValueInputForInt64Op(node, 1);

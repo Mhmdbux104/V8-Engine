@@ -17,14 +17,44 @@ DecompressionElimination::DecompressionElimination(
       machine_(machine),
       common_(common) {}
 
-bool DecompressionElimination::IsReducibleConstantOpcode(
-    IrOpcode::Value opcode) {
-  switch (opcode) {
-    case IrOpcode::kInt64Constant:
-    case IrOpcode::kHeapConstant:
-      return true;
-    default:
-      return false;
+bool DecompressionElimination::IsReducibleToCompressedNode(
+    Node* node, bool for_comparison_case) {
+  while (true) {
+    switch (node->opcode()) {
+      case IrOpcode::kInt32Constant:
+      case IrOpcode::kCompressedHeapConstant:
+        // For non-comparison case there's nothing to reduce for these nodes.
+        return true;
+
+      case IrOpcode::kInt64Constant:
+      case IrOpcode::kHeapConstant:
+      case IrOpcode::kChangeCompressedToTagged:
+      case IrOpcode::kChangeCompressedSignedToTaggedSigned:
+      case IrOpcode::kChangeCompressedPointerToTaggedPointer:
+        return true;
+
+      case IrOpcode::kBitcastTaggedToWord:
+      case IrOpcode::kBitcastTaggedToWordForTagAndSmiBits:
+        node = node->InputAt(0);
+        continue;
+
+      case IrOpcode::kChangeTaggedToCompressed:
+      case IrOpcode::kChangeTaggedSignedToCompressedSigned:
+      case IrOpcode::kChangeTaggedPointerToCompressedPointer:
+      case IrOpcode::kBitcastWordToTagged:
+      case IrOpcode::kBitcastWordToTaggedSigned:
+      case IrOpcode::kTruncateInt64ToInt32:
+      case IrOpcode::kBitcastWord32ToCompressedSigned:
+        if (for_comparison_case) {
+          // For the comparison case we can go deeper through the operations
+          // that don't change lower 32-bits of a value.
+          node = node->InputAt(0);
+          continue;
+        }
+        V8_FALLTHROUGH;
+      default:
+        return false;
+    }
   }
 }
 
@@ -46,17 +76,53 @@ bool DecompressionElimination::IsValidDecompress(
   }
 }
 
-Node* DecompressionElimination::GetCompressedConstant(Node* constant) {
-  switch (constant->opcode()) {
-    case IrOpcode::kInt64Constant:
-      return graph()->NewNode(common()->Int32Constant(
-          static_cast<int32_t>(OpParameter<int64_t>(constant->op()))));
-      break;
-    case IrOpcode::kHeapConstant:
-      return graph()->NewNode(
-          common()->CompressedHeapConstant(HeapConstantOf(constant->op())));
-    default:
-      UNREACHABLE();
+Node* DecompressionElimination::GetCompressedNode(Node* node,
+                                                  bool for_comparison_case) {
+  while (true) {
+    switch (node->opcode()) {
+      case IrOpcode::kInt32Constant:
+      case IrOpcode::kCompressedHeapConstant:
+        return node;
+
+      case IrOpcode::kInt64Constant: {
+        Node* int32constant = graph()->NewNode(common()->Int32Constant(
+            static_cast<int32_t>(OpParameter<int64_t>(node->op()))));
+        if (for_comparison_case) return int32constant;
+        return graph()->NewNode(machine()->BitcastWord32ToCompressedSigned(),
+                                int32constant);
+      }
+
+      case IrOpcode::kHeapConstant:
+        return graph()->NewNode(
+            common()->CompressedHeapConstant(HeapConstantOf(node->op())));
+
+      case IrOpcode::kBitcastTaggedToWord:
+      case IrOpcode::kBitcastTaggedToWordForTagAndSmiBits:
+        node = node->InputAt(0);
+        continue;
+
+      case IrOpcode::kChangeCompressedToTagged:
+      case IrOpcode::kChangeCompressedSignedToTaggedSigned:
+      case IrOpcode::kChangeCompressedPointerToTaggedPointer:
+        return node->InputAt(0);
+
+      case IrOpcode::kChangeTaggedToCompressed:
+      case IrOpcode::kChangeTaggedSignedToCompressedSigned:
+      case IrOpcode::kChangeTaggedPointerToCompressedPointer:
+      case IrOpcode::kBitcastWordToTagged:
+      case IrOpcode::kBitcastWordToTaggedSigned:
+      case IrOpcode::kTruncateInt64ToInt32:
+      case IrOpcode::kBitcastWord32ToCompressedSigned:
+        if (for_comparison_case) {
+          // For the comparison case we can go deeped through the operations
+          // that don't change lower 32-bits of a value.
+          node = node->InputAt(0);
+          continue;
+        }
+        V8_FALLTHROUGH;
+      default:
+        UNREACHABLE();
+    }
   }
 }
 
@@ -65,13 +131,8 @@ Reduction DecompressionElimination::ReduceCompress(Node* node) {
 
   DCHECK_EQ(node->InputCount(), 1);
   Node* input_node = node->InputAt(0);
-  IrOpcode::Value input_opcode = input_node->opcode();
-  if (IrOpcode::IsDecompressOpcode(input_opcode)) {
-    DCHECK(IsValidDecompress(node->opcode(), input_opcode));
-    DCHECK_EQ(input_node->InputCount(), 1);
-    return Replace(input_node->InputAt(0));
-  } else if (IsReducibleConstantOpcode(input_opcode)) {
-    return Replace(GetCompressedConstant(input_node));
+  if (IsReducibleToCompressedNode(input_node, false)) {
+    return Replace(GetCompressedNode(input_node, false));
   } else {
     return NoChange();
   }
@@ -174,33 +235,33 @@ Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
   Node* lhs = node->InputAt(0);
   Node* rhs = node->InputAt(1);
 
-  bool lhs_is_decompress = IrOpcode::IsDecompressOpcode(lhs->opcode());
-  bool rhs_is_decompress = IrOpcode::IsDecompressOpcode(rhs->opcode());
-
-  // Case where both of its inputs are Decompress nodes.
-  if (lhs_is_decompress && rhs_is_decompress) {
-    DCHECK_EQ(lhs->InputCount(), 1);
-    node->ReplaceInput(0, lhs->InputAt(0));
-    DCHECK_EQ(rhs->InputCount(), 1);
-    node->ReplaceInput(1, rhs->InputAt(0));
+  if (IsReducibleToCompressedNode(lhs, true) &&
+      IsReducibleToCompressedNode(rhs, true)) {
+    node->ReplaceInput(0, GetCompressedNode(lhs, true));
+    node->ReplaceInput(1, GetCompressedNode(rhs, true));
     NodeProperties::ChangeOp(node, machine()->Word32Equal());
     return Changed(node);
   }
+  return NoChange();
+}
 
-  bool lhs_is_constant = IsReducibleConstantOpcode(lhs->opcode());
-  bool rhs_is_constant = IsReducibleConstantOpcode(rhs->opcode());
+Reduction DecompressionElimination::ReduceWord32Equal(Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kWord32Equal);
 
-  // Case where one input is a Decompress node and the other a constant.
-  if ((lhs_is_decompress && rhs_is_constant) ||
-      (lhs_is_constant && rhs_is_decompress)) {
-    node->ReplaceInput(
-        0, lhs_is_decompress ? lhs->InputAt(0) : GetCompressedConstant(lhs));
-    node->ReplaceInput(
-        1, lhs_is_decompress ? GetCompressedConstant(rhs) : rhs->InputAt(0));
-    NodeProperties::ChangeOp(node, machine()->Word32Equal());
-    return Changed(node);
+  DCHECK_EQ(node->InputCount(), 2);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  bool changed = false;
+  if (IsReducibleToCompressedNode(lhs, true)) {
+    node->ReplaceInput(0, GetCompressedNode(lhs, true));
+    changed = true;
   }
-
+  if (IsReducibleToCompressedNode(rhs, true)) {
+    node->ReplaceInput(1, GetCompressedNode(rhs, true));
+    changed = true;
+  }
+  if (changed) return Changed(node);
   return NoChange();
 }
 
@@ -220,6 +281,8 @@ Reduction DecompressionElimination::Reduce(Node* node) {
       return ReducePhi(node);
     case IrOpcode::kTypedStateValues:
       return ReduceTypedStateValues(node);
+    case IrOpcode::kWord32Equal:
+      return ReduceWord32Equal(node);
     case IrOpcode::kWord64Equal:
       return ReduceWord64Equal(node);
     default:
