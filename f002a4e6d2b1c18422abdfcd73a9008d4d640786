@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d105d7e0_020c6554",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-23T09:47:00Z",
+      "side": 1,
+      "message": "We cannot do this from DeoptimizeMarkedCode as it is called from SealedHandleScope when handling interrupts.",
+      "revId": "f002a4e6d2b1c18422abdfcd73a9008d4d640786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
