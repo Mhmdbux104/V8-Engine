@@ -70,6 +70,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac15965_507129a4",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-23T13:53:24Z",
+      "side": 1,
+      "message": "It\u0027s possible, just complicates things even further: on top of current changes, it would require adding separate mapping for wasm IDs -\u003e wasm modules (since script IDs won\u0027t match them anymore in case of decompiled fake scripts), one more event for wasmCompiled and one more command for getWasmBytecode. Oh, and then you need to teach inspector to ignore scriptParsed events when wasmCompiled for same scripts was already fired and supported, so that same Wasm wouldn\u0027t show up in different forms in the tree.\n\nTBH it feels like part of larger Wasm script refactoring that shouldn\u0027t be done as part of this CL.",
+      "parentUuid": "a4a6fed1_bd9a722d",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
