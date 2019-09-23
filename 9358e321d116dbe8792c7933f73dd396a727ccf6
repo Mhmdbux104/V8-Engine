@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08ebd2c3_1fc67d42",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T06:53:19Z",
+      "side": 1,
+      "message": "If you happen to make another pass, please remove this TODO. There is a regexp type now :)",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd9a71a7_98f8cbb7",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T06:53:19Z",
+      "side": 1,
+      "message": "Why remove the const ref?",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec751974_974783aa",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T06:53:19Z",
+      "side": 1,
+      "message": "Do we need to update when JS is not at the start of the string?",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4f194e_951f13a8",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T06:53:19Z",
+      "side": 1,
+      "message": "Instead of this, what about converting the loop below to be index-based and updating the start index to strlen(\"JS\") if JS was found?",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa8f5d0_abb1e10a",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T06:53:19Z",
+      "side": 1,
+      "message": "Please update `previousWasLower` to something meaningful encompassing the added isdigit.",
+      "revId": "9358e321d116dbe8792c7933f73dd396a727ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
