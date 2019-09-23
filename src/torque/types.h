@@ -106,11 +106,11 @@ class V8_EXPORT_PRIVATE Type : public TypeBase {
   virtual std::vector<std::string> GetRuntimeTypes() const { return {}; }
   static const Type* CommonSupertype(const Type* a, const Type* b);
   void AddAlias(std::string alias) const { aliases_.insert(std::move(alias)); }
+  const Type* parent() const { return parent_; }
 
  protected:
   Type(TypeBase::Kind kind, const Type* parent)
       : TypeBase(kind), parent_(parent) {}
-  const Type* parent() const { return parent_; }
   void set_parent(const Type* t) { parent_ = t; }
   int Depth() const;
   virtual std::string ToExplicitString() const = 0;
@@ -227,16 +227,39 @@ class AbstractType final : public Type {
 
   std::vector<std::string> GetRuntimeTypes() const override { return {name()}; }
 
+  bool IsAbstract() const { return flags_ & AbstractTypeFlag::kAbstractClass; }
+  bool HasSameInstanceTypeAsParent() const {
+    return flags_ & AbstractTypeFlag::kHasSameInstanceTypeAsParent;
+  }
+  bool IsInstantiatedAbstractClass() const {
+    return flags_ & AbstractTypeFlag::kInstantiatedAbstractClass;
+  }
+  bool IsHighestInstanceTypeWithinParent() const {
+    return flags_ & AbstractTypeFlag::kHighestInstanceTypeWithinParent;
+  }
+  bool IsLowestInstanceTypeWithinParent() const {
+    return flags_ & AbstractTypeFlag::kLowestInstanceTypeWithinParent;
+  }
+  const InstanceTypeConstraints& GetInstanceTypeConstraints() const {
+    return instance_type_constraints_;
+  }
+
+  bool IsTransient() const override {
+    return flags_ & AbstractTypeFlag::kTransient;
+  }
+
  private:
   friend class TypeOracle;
-  AbstractType(const Type* parent, bool transient, const std::string& name,
+  AbstractType(const Type* parent, const std::string& name,
                const std::string& generated_type,
-               const Type* non_constexpr_version)
+               const Type* non_constexpr_version, AbstractTypeFlags flags,
+               InstanceTypeConstraints instance_type_constraints)
       : Type(Kind::kAbstractType, parent),
-        transient_(transient),
+        flags_(flags),
         name_(name),
         generated_type_(generated_type),
-        non_constexpr_version_(non_constexpr_version) {
+        non_constexpr_version_(non_constexpr_version),
+        instance_type_constraints_(std::move(instance_type_constraints)) {
     if (parent) DCHECK(parent->IsConstexpr() == IsConstexpr());
     DCHECK_EQ(!IsConstexprName(name), non_constexpr_version == nullptr);
     DCHECK_IMPLIES(IsConstexprName(name),
@@ -248,13 +271,12 @@ class AbstractType final : public Type {
     constexpr_version_ = type;
   }
 
-  bool IsTransient() const override { return transient_; }
-
-  bool transient_;
+  AbstractTypeFlags flags_;
   const std::string name_;
   const std::string generated_type_;
   const Type* non_constexpr_version_;
   mutable const AbstractType* constexpr_version_ = nullptr;
+  InstanceTypeConstraints instance_type_constraints_;
 };
 
 // For now, builtin pointers are restricted to Torque-defined builtins.
@@ -547,6 +569,16 @@ class ClassType final : public AggregateType {
   void Finalize() const override;
 
   std::vector<Field> ComputeAllFields() const;
+
+  const InstanceTypeConstraints& GetInstanceTypeConstraints() const {
+    return decl_->instance_type_constraints;
+  }
+  bool IsHighestInstanceTypeWithinParent() const {
+    return flags_ & ClassFlag::kHighestInstanceTypeWithinParent;
+  }
+  bool IsLowestInstanceTypeWithinParent() const {
+    return flags_ & ClassFlag::kLowestInstanceTypeWithinParent;
+  }
 
  private:
   friend class TypeOracle;

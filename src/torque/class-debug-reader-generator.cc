@@ -15,7 +15,7 @@ void GenerateClassDebugReader(const ClassType& type, std::ostream& h_contents,
                               std::ostream& cc_contents, std::ostream& visitor,
                               std::unordered_set<const ClassType*>* done) {
   // Make sure each class only gets generated once.
-  if (!type.IsExtern() || !done->insert(&type).second) return;
+  if (!done->insert(&type).second) return;
   const ClassType* super_type = type.GetSuperClass();
 
   // We must emit the classes in dependency order. If the super class hasn't
@@ -190,6 +190,11 @@ void ImplementationVisitor::GenerateClassDebugReaders(
     h_contents << "#include <vector>\n";
     h_contents
         << "\n#include \"tools/debug_helper/debug-helper-internal.h\"\n\n";
+
+    h_contents << "// Unset a windgi.h macro that causes conflicts.\n";
+    h_contents << "#ifdef GetBValue\n";
+    h_contents << "#undef GetBValue\n";
+    h_contents << "#endif\n\n";
 
     cc_contents << "#include \"torque-generated/" << file_name << ".h\"\n";
     cc_contents << "#include \"include/v8-internal.h\"\n\n";
