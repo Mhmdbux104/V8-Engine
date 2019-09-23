@@ -118,6 +118,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67670cb7_dcac8c3e",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-23T14:35:44Z",
+      "side": 1,
+      "message": "It\u0027s possible, but in this case a frontend that doesn\u0027t have DWARF support will just show empty sources.\n\nAs far as I remember, V8 strives to be backwards-compatible with older frontends too, and removing a flag will not only break older frontends, but also any stable frontend that doesn\u0027t have DWARF support yet.\n\nI tried to preserve compatibility so that existing scenarios with disassembled Wasm would continue to work as they did before.",
+      "parentUuid": "24ab1c71_649c4667",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
