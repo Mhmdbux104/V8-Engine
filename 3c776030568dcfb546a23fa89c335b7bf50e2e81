@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c22286_a1937fd2",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-23T06:41:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer to have a separate command, e.g. Debugger.getWasmBytecode. Its return value may already split the binary sections.\n\nI don\u0027t think overloading Debugger.getScriptSource is helpful. Rather than depending on whether DWARF info exists or whether source maps exist, we\u0027d be very explicit. The advantage is that both can co-exist, and we do not have to set a global flag when starting the debugger.\n\nAnd I think going forward we should avoid mapping wasm-related functionality to existing JS-related functionality where it makes sense.",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
