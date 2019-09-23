@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2c64d852_86584264",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 29
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-23T15:14:32Z",
+      "side": 1,
+      "message": "Great idea, thanks!",
+      "parentUuid": "5f401281_00407acb",
+      "revId": "9a7e6bc4c78870263e23fdb923e8585f65ec766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "554f1ab6_776ac3a7",
         "filename": "src/builtins/base.tq",
         "patchSetId": 29
@@ -33,6 +51,24 @@
       "revId": "9a7e6bc4c78870263e23fdb923e8585f65ec766a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e3828f_91dd4d1b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 29
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-23T15:14:32Z",
+      "side": 1,
+      "message": "Yeah, that seems simplest to read. It means we need a few more annotations (on JSReceiver, JSObject, and JSFunctionOrBoundFunction), but I think it\u0027s worthwhile to add them.",
+      "parentUuid": "554f1ab6_776ac3a7",
+      "revId": "9a7e6bc4c78870263e23fdb923e8585f65ec766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
