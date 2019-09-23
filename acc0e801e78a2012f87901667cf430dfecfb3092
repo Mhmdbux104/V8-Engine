@@ -36,6 +36,75 @@
     },
     {
       "key": {
+        "uuid": "f4ecb7ec_3798b6f2",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "What is the motivation for marking everything in this class inline? e.g. for this function it is called 5 times in one function and is ~7 lines of non-trivial code so I\u0027m unsure if the compiler even listens to inline, or if it does, if it\u0027s beneficial in this case. I would err on the side of letting the compiler do what it wants, and only changing something if its vital for performance (even then, taking into account that binary size might be affected).",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 8
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7634816e_942d09b1",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "Same comment as above re. inline in this class",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 8
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5b2f06_580efc28",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "You\u0027ve triggered my banned variable names list :D What about output_buffer_ at least?",
+      "range": {
+        "startLine": 209,
+        "startChar": 15,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26ec4bbc_4c4d9543",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -172,6 +241,29 @@
     },
     {
       "key": {
+        "uuid": "ce14eff6_85f95eb2",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "I think renaming this to CopyRangeToOutput would be clearer.",
+      "range": {
+        "startLine": 576,
+        "startChar": 6,
+        "endLine": 576,
+        "endChar": 15
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe0be233_2a503391",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -240,6 +332,47 @@
     },
     {
       "key": {
+        "uuid": "bd2e27ac_dd17b1ed",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "I also prefer to use some existing growth mechanism to avoid re-implementing this. If you go with a Zone object, consider that ZoneVector wastes space when growing (the old copy is never deleted until the zone is deleted). ZoneChunkList is basically a deque which has nice properties for Zone allocation. But you don\u0027t get O(1) random access with the ZoneChunkList.",
+      "parentUuid": "e8e01811_91989687",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c74a19f6_ebb49176",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "Given that the sequences aren\u0027t passed into this method, I think it makes more sense to have DefineSequences() as a private method called by the constructor of RegExpBytecodePeephole. This way it\u0027s possible to hold it wrong by forgetting to call DefineSequences().",
+      "range": {
+        "startLine": 887,
+        "startChar": 11,
+        "endLine": 887,
+        "endChar": 26
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b94430ca_83eaf0cd",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -268,6 +401,24 @@
       "writtenOn": "2019-09-19T19:17:43Z",
       "side": 1,
       "message": "Does this need to be behind DEBUG? It\u0027s behind the --trace-... flag anyways.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8799744c_1255fbfa",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "Generally trace flags work in release mode too",
+      "parentUuid": "dfd56907_cca7170d",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -337,6 +488,29 @@
       "writtenOn": "2019-09-19T19:17:43Z",
       "side": 1,
       "message": "Thanks for documenting :) Please also preserve the previous \u0027bc8 pad24 addr32\u0027 syntax just for consistency with other bytecodes that are not yet documented.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e9db5f_f1818bea",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-23T12:38:46Z",
+      "side": 1,
+      "message": "I guess you want two dispatch sites to improve branch prediction? Otherwise these could be combined.",
+      "range": {
+        "startLine": 891,
+        "startChar": 8,
+        "endLine": 898,
+        "endChar": 9
+      },
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
