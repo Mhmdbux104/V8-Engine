@@ -424,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "4bffde5e_9439708a",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-23T12:59:45Z",
+      "side": 1,
+      "message": "+1, could also be named DefineStandardSequences or so.",
+      "parentUuid": "c74a19f6_ebb49176",
+      "range": {
+        "startLine": 887,
+        "startChar": 11,
+        "endLine": 887,
+        "endChar": 26
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b94430ca_83eaf0cd",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
