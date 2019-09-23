@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa48419e_a8e471c0",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-23T14:21:07Z",
+      "side": 1,
+      "message": "I\u0027m wondering a bit why this function even compiles. After the kExprDrop the stack should be empty, should it not? so what value gets returned here?\n\nI would imagine that kSig_v_i is the right signature here, as no value should be returned.",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763baddd_ecef3beb",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-23T14:21:07Z",
+      "side": 1,
+      "message": "I think it would be better to use a constant here, and then check that the tracing prints the right memory location.",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d371aeb2_0ac53188",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-23T14:21:07Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f585087_6af1aa6f",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-23T14:21:07Z",
+      "side": 1,
+      "message": "This constant is where the other tests use the parameter. I think both is okay, using a constant here or using the parameter. I don\u0027t think we should use the parameter as the address in just these two functions.",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631b6f88_ea603c53",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-23T14:21:07Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
