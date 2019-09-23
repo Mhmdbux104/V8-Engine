@@ -131,17 +131,16 @@ namespace regexp {
         'RegExp.prototype.unicode');
   }
 
-  extern transitioning macro
+  extern macro
   RegExpBuiltinsAssembler::FlagsGetter(implicit context: Context)(
       Object, constexpr bool): String;
 
-  transitioning macro
+  macro
   FastFlagsGetter(implicit context: Context)(receiver: FastJSRegExp): String {
     return FlagsGetter(receiver, true);
   }
 
-  transitioning macro SlowFlagsGetter(implicit context:
-                                          Context)(receiver: JSAny): String {
+  macro SlowFlagsGetter(implicit context: Context)(receiver: JSAny): String {
     return FlagsGetter(receiver, false);
   }
 
@@ -161,4 +160,15 @@ namespace regexp {
         otherwise return SlowFlagsGetter(receiver);
     return FastFlagsGetter(fastRegexp);
   }
+
+  extern transitioning macro RegExpBuiltinsAssembler::SlowLoadLastIndex(
+      implicit context: Context)(JSAny): JSAny;
+  extern transitioning macro RegExpBuiltinsAssembler::SlowStoreLastIndex(
+      implicit context: Context)(JSAny, JSAny): void;
+
+  extern macro RegExpBuiltinsAssembler::FastLoadLastIndex(JSRegExp): Smi;
+  extern macro RegExpBuiltinsAssembler::FastStoreLastIndex(JSRegExp, Smi): void;
+
+  extern builtin
+  StringIndexOf(implicit context: Context)(String, String, Smi): Smi;
 }
