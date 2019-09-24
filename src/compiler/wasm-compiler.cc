@@ -372,6 +372,8 @@ void WasmGraphBuilder::StackCheck(wasm::WasmCodePosition position,
 
 Node* WasmGraphBuilder::InsertDecompressionIfNeeded(MachineType type,
                                                     Node* value) {
+  // TODO(solanes): This ones doesn't seem to be needed since we are not having
+  // compressed representations
   if (COMPRESS_POINTERS_BOOL) {
     switch (type.representation()) {
       case MachineRepresentation::kCompressedPointer:
@@ -397,6 +399,8 @@ Node* WasmGraphBuilder::InsertDecompressionIfNeeded(MachineType type,
 
 Node* WasmGraphBuilder::InsertCompressionIfNeeded(MachineRepresentation rep,
                                                   Node* value) {
+  // TODO(solanes): This ones doesn't seem to be needed since we are not having
+  // compressed representations
   if (COMPRESS_POINTERS_BOOL) {
     switch (rep) {
       case MachineRepresentation::kCompressedPointer:
@@ -3647,6 +3651,7 @@ const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
                                                       wasm::ValueType type) {
   int alignment = offset % (wasm::ValueTypes::ElementSizeInBytes(type));
   MachineType mach_type = wasm::ValueTypes::MachineTypeFor(type);
+  // TODO(solanes): This one doesn't seem to be needing to change.
   if (COMPRESS_POINTERS_BOOL && mach_type.IsTagged()) {
     // We are loading tagged value from off-heap location, so we need to load
     // it as a full word otherwise we will not be able to decompress it.
@@ -3663,6 +3668,7 @@ const Operator* WasmGraphBuilder::GetSafeStoreOperator(int offset,
                                                        wasm::ValueType type) {
   int alignment = offset % (wasm::ValueTypes::ElementSizeInBytes(type));
   MachineRepresentation rep = wasm::ValueTypes::MachineRepresentationFor(type);
+  // TODO(solanes): This one doesn't seem to be needing to change.
   if (COMPRESS_POINTERS_BOOL && IsAnyTagged(rep)) {
     // We are storing tagged value to off-heap location, so we need to store
     // it as a full word otherwise we will not be able to decompress it.

@@ -302,7 +302,7 @@ Node* GraphAssembler::ExtractCurrentEffect() {
 
 Node* GraphAssembler::InsertDecompressionIfNeeded(MachineRepresentation rep,
                                                   Node* value) {
-  if (COMPRESS_POINTERS_BOOL) {
+  if (COMPRESS_POINTERS_BOOL && kUseDecompressionElimination) {
     switch (rep) {
       case MachineRepresentation::kCompressedPointer:
         value = graph()->NewNode(
@@ -324,7 +324,7 @@ Node* GraphAssembler::InsertDecompressionIfNeeded(MachineRepresentation rep,
 
 Node* GraphAssembler::InsertCompressionIfNeeded(MachineRepresentation rep,
                                                 Node* value) {
-  if (COMPRESS_POINTERS_BOOL) {
+  if (COMPRESS_POINTERS_BOOL && kUseDecompressionElimination) {
     switch (rep) {
       case MachineRepresentation::kCompressedPointer:
         value = graph()->NewNode(

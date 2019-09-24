@@ -5038,6 +5038,7 @@ Node* EffectControlLinearizer::BuildTypedArrayDataPointer(Node* base,
   if (IntPtrMatcher(base).Is(0)) {
     return external;
   } else {
+    // TODO(solanes): This one?
     if (COMPRESS_POINTERS_BOOL) {
       // TurboFan does not support loading of compressed fields without
       // decompression so we add the following operations to workaround that.
