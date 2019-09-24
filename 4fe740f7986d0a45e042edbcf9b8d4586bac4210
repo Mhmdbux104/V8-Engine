@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cc78df4_18a3a4a0",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-24T14:26:56Z",
+      "side": 1,
+      "message": "nit: See comment below, I somehow feel we should keep this outside this function.",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 3
+      },
+      "revId": "4fe740f7986d0a45e042edbcf9b8d4586bac4210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77706b11_9e67b8a7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-24T14:26:56Z",
+      "side": 1,
+      "message": "nit: It\u0027s a bit confusing to pass the {can_request_more_memory_} flag in here, since if we reach this point in the function we are guaranteed that this flags is true. Would it be cleaner to keep the check for this flag outside in {WasmCodeManager::NewNativeModule} as before? WDYT?",
+      "range": {
+        "startLine": 576,
+        "startChar": 8,
+        "endLine": 576,
+        "endChar": 32
+      },
+      "revId": "4fe740f7986d0a45e042edbcf9b8d4586bac4210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
