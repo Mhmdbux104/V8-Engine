@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddabc934_f837ab6a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-24T14:39:34Z",
+      "side": 1,
+      "message": "As discussed offline, lets add a TODO here to move this into  EvictMarkedCode once the code in DeoptimizeMarkedCodeForContext is handlified and we can do the compressing there.",
+      "revId": "8d877041a7c234c07cb04a33b27ddfa090582913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f906c2e_6c625d54",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-24T14:39:34Z",
+      "side": 1,
+      "message": "will enable us to compress the",
+      "range": {
+        "startLine": 60,
+        "startChar": 69,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "8d877041a7c234c07cb04a33b27ddfa090582913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2597dab_79d02e55",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-24T14:39:34Z",
+      "side": 1,
+      "message": "I don\u0027t think the SealHandleScope is the reason we need to avoid GC here (we can always create a nested HandleScope to temporaily allocate handles), the real reason is that code that calls this isn\u0027t Handlified so we can\u0027t GC here. Could you update the comment please?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 73
+      },
+      "revId": "8d877041a7c234c07cb04a33b27ddfa090582913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde95e14_e59c0303",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-24T14:39:34Z",
+      "side": 1,
+      "message": "nit - CapacityForLength",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 39
+      },
+      "revId": "8d877041a7c234c07cb04a33b27ddfa090582913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec18de0_713694ee",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-24T14:39:34Z",
+      "side": 1,
+      "message": "This seems like an implementation detail that doesn\u0027t need to be in the header",
+      "range": {
+        "startLine": 37,
+        "startChar": 50,
+        "endLine": 38,
+        "endChar": 53
+      },
+      "revId": "8d877041a7c234c07cb04a33b27ddfa090582913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
