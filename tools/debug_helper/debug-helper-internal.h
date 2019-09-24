@@ -64,10 +64,9 @@ class ObjectProperty {
 };
 
 class ObjectPropertiesResult;
-using ObjectPropertiesResultInternal = ObjectPropertiesResult;
-
 struct ObjectPropertiesResultExtended : public d::ObjectPropertiesResult {
-  ObjectPropertiesResultInternal* base;  // Back reference for cleanup
+  // Back reference for cleanup.
+  v8_debug_helper_internal::ObjectPropertiesResult* base;
 };
 
 // Internal version of API class v8::debug_helper::ObjectPropertiesResult.
@@ -119,6 +118,27 @@ class ObjectPropertiesResult {
   std::vector<const char*> guessed_types_raw_;
 };
 
+class ClassList;
+struct ClassListExtended : public d::ClassList {
+  v8_debug_helper_internal::ClassList* base;  // Back reference for cleanup.
+};
+
+// Internal version of API class v8::debug_helper::ClassList.
+class ClassList {
+ public:
+  explicit ClassList(std::vector<const char*> list) : list_(std::move(list)) {}
+  d::ClassList* GetPublicView() {
+    public_view_.num_class_names = list_.size();
+    public_view_.class_names = list_.data();
+    public_view_.base = this;
+    return &public_view_;
+  }
+
+ private:
+  std::vector<const char*> list_;
+  ClassListExtended public_view_;
+};
+
 class TqObjectVisitor;
 
 // Base class representing a V8 object in the debuggee's address space.
@@ -150,6 +170,10 @@ uintptr_t EnsureDecompressed(uintptr_t address,
 // Converts the MemoryAccessResult from attempting to read an array's length
 // into the corresponding PropertyKind for the array.
 d::PropertyKind GetArrayKind(d::MemoryAccessResult mem_result);
+
+// Get a list of fully-qualified names for every Object subtype. This function
+// is generated based on Torque class definitions.
+std::vector<const char*> ListObjectClasses();
 
 }  // namespace v8_debug_helper_internal
 

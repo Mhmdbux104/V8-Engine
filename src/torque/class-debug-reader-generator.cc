@@ -21,6 +21,7 @@ const char* tq_object_override_decls =
 namespace {
 void GenerateClassDebugReader(const ClassType& type, std::ostream& h_contents,
                               std::ostream& cc_contents, std::ostream& visitor,
+                              std::ostream& class_names,
                               std::unordered_set<const ClassType*>* done) {
   // Make sure each class only gets generated once.
   if (!type.IsExtern() || !done->insert(&type).second) return;
@@ -30,7 +31,7 @@ void GenerateClassDebugReader(const ClassType& type, std::ostream& h_contents,
   // been emitted yet, go handle it first.
   if (super_type != nullptr) {
     GenerateClassDebugReader(*super_type, h_contents, cc_contents, visitor,
-                             done);
+                             class_names, done);
   }
 
   const std::string name = type.name();
@@ -62,6 +63,8 @@ void GenerateClassDebugReader(const ClassType& type, std::ostream& h_contents,
           << "* object) {\n";
   visitor << "    Visit" << super_name << "(object);\n";
   visitor << "  }\n";
+
+  class_names << "    \"v8::internal::" << name << "\",\n";
 
   std::stringstream get_props_impl;
 
@@ -216,14 +219,23 @@ void ImplementationVisitor::GenerateClassDebugReaders(
     visitor << " public:\n";
     visitor << "  virtual void VisitObject(const TqObject* object) {}\n";
 
+    std::stringstream class_names;
+
     std::unordered_set<const ClassType*> done;
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
-      GenerateClassDebugReader(*type, h_contents, cc_contents, visitor, &done);
+      GenerateClassDebugReader(*type, h_contents, cc_contents, visitor,
+                               class_names, &done);
     }
 
     visitor << "};\n";
     h_contents << visitor.str();
+
+    cc_contents << "\nstd::vector<const char*> ListObjectClasses() {\n";
+    cc_contents << "  return {\n";
+    cc_contents << class_names.str();
+    cc_contents << "  };\n";
+    cc_contents << "}\n";
   }
   WriteFile(output_directory + "/" + file_name + ".h", h_contents.str());
   WriteFile(output_directory + "/" + file_name + ".cc", cc_contents.str());
