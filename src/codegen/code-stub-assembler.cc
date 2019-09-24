@@ -9387,25 +9387,56 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
   // AccessorPair case.
   {
     if (mode == kCallJSGetter) {
+      Label if_callable(this), if_function_template_info(this);
       Node* accessor_pair = value;
       TNode<HeapObject> getter =
           CAST(LoadObjectField(accessor_pair, AccessorPair::kGetterOffset));
       TNode<Map> getter_map = LoadMap(getter);
-      TNode<Uint16T> instance_type = LoadMapInstanceType(getter_map);
-      // FunctionTemplateInfo getters are not supported yet.
-      GotoIf(InstanceTypeEqual(instance_type, FUNCTION_TEMPLATE_INFO_TYPE),
-             if_bailout);
+
+      GotoIf(IsFunctionTemplateInfoMap(getter_map), &if_function_template_info);
+      GotoIf(IsCallableMap(getter_map), &if_callable);
 
       // Return undefined if the {getter} is not callable.
       var_value.Bind(UndefinedConstant());
-      GotoIfNot(IsCallableMap(getter_map), &done);
+      Goto(&done);
 
-      // Call the accessor.
-      Callable callable = CodeFactory::Call(isolate());
-      Node* result = CallJS(callable, context, getter, receiver);
-      var_value.Bind(result);
+      BIND(&if_callable);
+      {
+        // Call the accessor.
+        Callable callable = CodeFactory::Call(isolate());
+        Node* result = CallJS(callable, context, getter, receiver);
+        var_value.Bind(result);
+        Goto(&done);
+      }
+
+      BIND(&if_function_template_info);
+      {
+        Label call_function_template_info(this);
+
+        TNode<HeapObject> cached_property_name = LoadObjectField<HeapObject>(
+            getter, FunctionTemplateInfo::kCachedPropertyNameOffset);
+        GotoIfNot(IsTheHole(cached_property_name), if_bailout);
+
+        TNode<HeapObject> shared_function_info = LoadObjectField<HeapObject>(
+            getter, FunctionTemplateInfo::kSharedFunctionInfoOffset);
+        GotoIf(IsUndefined(shared_function_info), &call_function_template_info);
+        CSA_ASSERT(this, IsSharedFunctionInfo(shared_function_info));
+        TNode<HeapObject> script_or_debug_info = LoadObjectField<HeapObject>(
+            shared_function_info, SharedFunctionInfo::kScriptOrDebugInfoOffset);
+        Branch(IsDebugInfo(script_or_debug_info), if_bailout,
+               &call_function_template_info);
+
+        BIND(&call_function_template_info);
+        {
+          var_value.Bind(CallBuiltin(
+              Builtins::kCallFunctionTemplate_CheckAccessAndCompatibleReceiver,
+              context, getter, IntPtrConstant(0), receiver));
+          Goto(&done);
+        }
+      }
+    } else {
+      Goto(&done);
     }
-    Goto(&done);
   }
 
   // AccessorInfo case.
