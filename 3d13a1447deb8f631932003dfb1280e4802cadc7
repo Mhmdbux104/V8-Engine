@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c1d9131_ef41781b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-24T11:32:03Z",
+      "side": 1,
+      "message": "The variable will only be cleared when it\u0027s being initialized AND only the first time. So in your example \"b\" is only initialized once. The expression \"a\u003db\u003d1\" will result in \"a\"-\u003emaybe_assigned \u003d false, but not for \"b\".\n\nNow you could attempt to initialize the same variable twice:\n\n({x: b \u003d 0}, ..., {x: b \u003d 1}) \u003d\u003e ...\n\nFirst this is illegal as it\u0027s an arrow function, but if it wasn\u0027t (e.g. if if it was a normal function declaration), maybe_assigned would not be cleared because of the initializer_postiion check.\n\nI\u0027ll add some comments to try and make the logic clearer and will add some tests to test-parsing/MaybeAssignedParameters",
+      "range": {
+        "startLine": 3597,
+        "startChar": 4,
+        "endLine": 3600,
+        "endChar": 51
+      },
+      "revId": "3d13a1447deb8f631932003dfb1280e4802cadc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
