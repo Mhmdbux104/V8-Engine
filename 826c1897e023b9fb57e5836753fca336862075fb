@@ -238,6 +238,54 @@
       "revId": "826c1897e023b9fb57e5836753fca336862075fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6cf91cd_4827d2e0",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-09-24T16:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "631b6f88_ea603c53",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e490f08a_bfbadae7",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-09-24T16:28:24Z",
+      "side": 1,
+      "message": "Good idea, changed it to use local[0] for the address, and local[1] for the value to splat and store. We know store to mem[4] and load from mem[2], similar to the other calls here.",
+      "parentUuid": "2ca1b7f4_1f6395cc",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
