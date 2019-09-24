@@ -748,6 +748,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* BitcastWordToTaggedSigned(Node* a) {
       return AddNode(machine()->BitcastWordToTaggedSigned(), a);
   }
+  Node* BitcastWord32ToCompressedSigned(Node* a) {
+    return AddNode(machine()->BitcastWord32ToCompressedSigned(), a);
+  }
   Node* TruncateFloat64ToWord32(Node* a) {
     return AddNode(machine()->TruncateFloat64ToWord32(), a);
   }
