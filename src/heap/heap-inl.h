@@ -596,46 +596,40 @@ AlwaysAllocateScope::~AlwaysAllocateScope() {
 
 CodeSpaceMemoryModificationScope::CodeSpaceMemoryModificationScope(Heap* heap)
     : heap_(heap) {
-  if (heap_->write_protect_code_memory()) {
-    heap_->increment_code_space_memory_modification_scope_depth();
-    heap_->code_space()->SetReadAndWritable();
-    LargePage* page = heap_->code_lo_space()->first_page();
-    while (page != nullptr) {
-      DCHECK(page->IsFlagSet(MemoryChunk::IS_EXECUTABLE));
-      CHECK(heap_->memory_allocator()->IsMemoryChunkExecutable(page));
-      page->SetReadAndWritable();
-      page = page->next_page();
-    }
+  heap_->increment_code_space_memory_modification_scope_depth();
+  heap_->code_space()->SetReadAndWritable();
+  LargePage* page = heap_->code_lo_space()->first_page();
+  while (page != nullptr) {
+    DCHECK(page->IsFlagSet(MemoryChunk::IS_EXECUTABLE));
+    CHECK(heap_->memory_allocator()->IsMemoryChunkExecutable(page));
+    page->SetReadAndWritable();
+    page = page->next_page();
   }
 }
 
 CodeSpaceMemoryModificationScope::~CodeSpaceMemoryModificationScope() {
-  if (heap_->write_protect_code_memory()) {
-    heap_->decrement_code_space_memory_modification_scope_depth();
-    heap_->code_space()->SetDefaultCodePermissions();
-    LargePage* page = heap_->code_lo_space()->first_page();
-    while (page != nullptr) {
-      DCHECK(page->IsFlagSet(MemoryChunk::IS_EXECUTABLE));
-      CHECK(heap_->memory_allocator()->IsMemoryChunkExecutable(page));
-      page->SetDefaultCodePermissions();
-      page = page->next_page();
-    }
+  heap_->decrement_code_space_memory_modification_scope_depth();
+  heap_->code_space()->SetDefaultCodePermissions();
+  LargePage* page = heap_->code_lo_space()->first_page();
+  while (page != nullptr) {
+    DCHECK(page->IsFlagSet(MemoryChunk::IS_EXECUTABLE));
+    CHECK(heap_->memory_allocator()->IsMemoryChunkExecutable(page));
+    page->SetDefaultCodePermissions();
+    page = page->next_page();
   }
 }
 
 CodePageCollectionMemoryModificationScope::
     CodePageCollectionMemoryModificationScope(Heap* heap)
     : heap_(heap) {
-  if (heap_->write_protect_code_memory() &&
-      !heap_->code_space_memory_modification_scope_depth()) {
+  if (!heap_->code_space_memory_modification_scope_depth()) {
     heap_->EnableUnprotectedMemoryChunksRegistry();
   }
 }
 
 CodePageCollectionMemoryModificationScope::
     ~CodePageCollectionMemoryModificationScope() {
-  if (heap_->write_protect_code_memory() &&
-      !heap_->code_space_memory_modification_scope_depth()) {
+  if (!heap_->code_space_memory_modification_scope_depth()) {
     heap_->ProtectUnprotectedMemoryChunks();
     heap_->DisableUnprotectedMemoryChunksRegistry();
   }
@@ -644,8 +638,7 @@ CodePageCollectionMemoryModificationScope::
 CodePageMemoryModificationScope::CodePageMemoryModificationScope(
     MemoryChunk* chunk)
     : chunk_(chunk),
-      scope_active_(chunk_->heap()->write_protect_code_memory() &&
-                    chunk_->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
+      scope_active_(chunk_->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
   if (scope_active_) {
     DCHECK(chunk_->owner_identity() == CODE_SPACE ||
            (chunk_->owner_identity() == CODE_LO_SPACE));

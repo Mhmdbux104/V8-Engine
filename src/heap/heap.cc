@@ -5109,8 +5109,6 @@ void Heap::SetUpSpaces() {
     stress_scavenge_observer_ = new StressScavengeObserver(this);
     new_space()->AddAllocationObserver(stress_scavenge_observer_);
   }
-
-  write_protect_code_memory_ = FLAG_write_protect_code_memory;
 }
 
 void Heap::InitializeHashSeed() {

@@ -676,15 +676,6 @@ Address CodeObjectRegistry::GetCodeObjectStartFromInnerAddress(
                                                       : newly_allocated_set_;
 }
 
-namespace {
-
-PageAllocator::Permission DefaultWritableCodePermissions() {
-  return FLAG_jitless ? PageAllocator::kReadWrite
-                      : PageAllocator::kReadWriteExecute;
-}
-
-}  // namespace
-
 MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
                                      Address area_start, Address area_end,
                                      Executability executable, Space* owner,
@@ -736,16 +727,8 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
 
   if (executable == EXECUTABLE) {
     chunk->SetFlag(IS_EXECUTABLE);
-    if (heap->write_protect_code_memory()) {
-      chunk->write_unprotect_counter_ =
-          heap->code_space_memory_modification_scope_depth();
-    } else {
-      size_t page_size = MemoryAllocator::GetCommitPageSize();
-      DCHECK(IsAligned(area_start, page_size));
-      size_t area_size = RoundUp(area_end - area_start, page_size);
-      CHECK(reservation.SetPermissions(area_start, area_size,
-                                       DefaultWritableCodePermissions()));
-    }
+    chunk->write_unprotect_counter_ =
+        heap->code_space_memory_modification_scope_depth();
   }
 
   chunk->reservation_ = std::move(reservation);
