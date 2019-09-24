@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ef34826_980a7313",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "That\u0027s because the cache is on the native context, right? I feel this should be part of the explanation. How about:\n\n// Determine whether to specialize the code for the function\u0027s context.\n// We can\u0027t do this in the case of OSR, because we want to cache the\n// generated code on the native context.",
+      "range": {
+        "startLine": 983,
+        "startChar": 70,
+        "endLine": 984,
+        "endChar": 58
+      },
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64affb27_825caf0c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "Would doing this before DeoptimizeMarkedCodeForContext avoid some work?",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77599ad_e19a3adf",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eafaa9af_d68a46b8",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "length() may now be larger than kMaxLength, perhaps kMaxLength should be renamed or GrowOSRCache should respect kMaxLength.",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83db0af9_92666013",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "and/but?",
+      "range": {
+        "startLine": 40,
+        "startChar": 30,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c192680_d39c8340",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "I think this comment can be dropped.",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f4a057_64578c6f",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "Maybe also DCHECK_EQ(index % kEntryLength, 0);",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d519ae2_af0b0d3a",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "Nit: since you define an enum, there\u0027s no need for the rhs\u0027s.",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8495d61c_45abbc5b",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:37:00Z",
+      "side": 1,
+      "message": "Nit: remove empty line",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
