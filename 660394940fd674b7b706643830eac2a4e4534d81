@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3a5ad186_043347b6",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c828333_c7410c65",
+      "range": {
+        "startLine": 508,
+        "startChar": 2,
+        "endLine": 508,
+        "endChar": 75
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65e3db2b_f81d2af7",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 9
@@ -68,6 +92,30 @@
       "revId": "660394940fd674b7b706643830eac2a4e4534d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "610aaef0_bc60580c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e3db2b_f81d2af7",
+      "range": {
+        "startLine": 1148,
+        "startChar": 17,
+        "endLine": 1148,
+        "endChar": 27
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "79d1edf2_387329b0",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f284f4c7_1ccbd00c",
+      "range": {
+        "startLine": 1166,
+        "startChar": 4,
+        "endLine": 1166,
+        "endChar": 23
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76787e7_4b882d55",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 9
@@ -114,6 +186,30 @@
       "revId": "660394940fd674b7b706643830eac2a4e4534d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36c6684_5a6e6924",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76787e7_4b882d55",
+      "range": {
+        "startLine": 1247,
+        "startChar": 0,
+        "endLine": 1255,
+        "endChar": 5
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "5c63da4f_826cc380",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:35:38Z",
+      "side": 1,
+      "message": "By moving the scopes to the entry points I don\u0027t need this anymore.",
+      "parentUuid": "81bfe07f_680d7a6a",
+      "range": {
+        "startLine": 3612,
+        "startChar": 4,
+        "endLine": 3612,
+        "endChar": 52
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6de04ed6_6b467c29",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 9
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "8e28b3fe_77ef108b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:35:38Z",
+      "side": 1,
+      "message": "I reverted this change again.",
+      "parentUuid": "6de04ed6_6b467c29",
+      "range": {
+        "startLine": 3623,
+        "startChar": 0,
+        "endLine": 3629,
+        "endChar": 6
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8f03df2_00caf939",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 9
@@ -183,6 +327,30 @@
       "revId": "660394940fd674b7b706643830eac2a4e4534d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef8774f_6cdd4932",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3652,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:35:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8f03df2_00caf939",
+      "range": {
+        "startLine": 3652,
+        "startChar": 4,
+        "endLine": 3652,
+        "endChar": 52
+      },
+      "revId": "660394940fd674b7b706643830eac2a4e4534d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
