@@ -16,6 +16,24 @@
       "revId": "919f1d00a8e77c900d0070cf70a791805d3e7600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86bc2ac2_d45a079c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5985,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T12:51:21Z",
+      "side": 1,
+      "message": "Ack I\u0027ll revert the extras binding object changes.",
+      "parentUuid": "12bc79a3_a00ac642",
+      "revId": "919f1d00a8e77c900d0070cf70a791805d3e7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
