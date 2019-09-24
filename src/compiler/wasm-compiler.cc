@@ -372,7 +372,7 @@ void WasmGraphBuilder::StackCheck(wasm::WasmCodePosition position,
 
 Node* WasmGraphBuilder::InsertDecompressionIfNeeded(MachineType type,
                                                     Node* value) {
-  if (COMPRESS_POINTERS_BOOL) {
+  if (COMPRESS_POINTERS_BOOL && kUseDecompressionElimination) {
     switch (type.representation()) {
       case MachineRepresentation::kCompressedPointer:
         value = graph()->NewNode(
@@ -397,7 +397,7 @@ Node* WasmGraphBuilder::InsertDecompressionIfNeeded(MachineType type,
 
 Node* WasmGraphBuilder::InsertCompressionIfNeeded(MachineRepresentation rep,
                                                   Node* value) {
-  if (COMPRESS_POINTERS_BOOL) {
+  if (COMPRESS_POINTERS_BOOL && kUseDecompressionElimination) {
     switch (rep) {
       case MachineRepresentation::kCompressedPointer:
         value = graph()->NewNode(
@@ -3647,7 +3647,8 @@ const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
                                                       wasm::ValueType type) {
   int alignment = offset % (wasm::ValueTypes::ElementSizeInBytes(type));
   MachineType mach_type = wasm::ValueTypes::MachineTypeFor(type);
-  if (COMPRESS_POINTERS_BOOL && mach_type.IsTagged()) {
+  if (COMPRESS_POINTERS_BOOL && kUseDecompressionElimination &&
+      mach_type.IsTagged()) {
     // We are loading tagged value from off-heap location, so we need to load
     // it as a full word otherwise we will not be able to decompress it.
     mach_type = MachineType::Pointer();
@@ -3663,7 +3664,8 @@ const Operator* WasmGraphBuilder::GetSafeStoreOperator(int offset,
                                                        wasm::ValueType type) {
   int alignment = offset % (wasm::ValueTypes::ElementSizeInBytes(type));
   MachineRepresentation rep = wasm::ValueTypes::MachineRepresentationFor(type);
-  if (COMPRESS_POINTERS_BOOL && IsAnyTagged(rep)) {
+  if (COMPRESS_POINTERS_BOOL && kUseDecompressionElimination &&
+      IsAnyTagged(rep)) {
     // We are storing tagged value to off-heap location, so we need to store
     // it as a full word otherwise we will not be able to decompress it.
     rep = MachineType::PointerRepresentation();
