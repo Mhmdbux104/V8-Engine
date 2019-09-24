@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12bc79a3_a00ac642",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5985,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-24T12:48:58Z",
+      "side": 1,
+      "message": "We still use this to export functionality to Node.js. In particular, `isTraceCategoryEnabled` and `trace` that are installed in boostrapper.cc",
+      "revId": "919f1d00a8e77c900d0070cf70a791805d3e7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
