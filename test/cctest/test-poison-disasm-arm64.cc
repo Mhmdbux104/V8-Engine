@@ -43,14 +43,20 @@ TEST(DisasmPoisonMonomorphicLoad) {
   // poisoning.
 #if defined(V8_COMPRESS_POINTERS)
   std::vector<std::string> patterns_array = {
-      "ldur <<Map:w[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
-      "ldr <<ExpMap:w[0-9]+>>, pc",                        // load expected map
-      "cmp <<Map>>, <<ExpMap>>",                           // compare maps
-      "b.ne",                                              // deopt if different
-      "csel " + kPReg + ", xzr, " + kPReg + ", ne",        // update the poison
-      "csdb",                                              // spec. barrier
-      "ldursw <<Field:x[0-9]+>>, \\[<<Obj>>, #[0-9]+\\]",  // load the field
-      "and <<Field>>, <<Field>>, " + kPReg,                // apply the poison
+#if kUseDecompressionElimination
+    "ldur <<Map:w[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
+    "ldr <<ExpMap:w[0-9]+>>, pc",                        // load expected map
+#else
+    "ldursw <<Map:x[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
+    "add <<Map>>, x26, <<Map>>",                           // add root
+    "ldr <<ExpMap:x[0-9]+>>, pc",                          // load expected map
+#endif
+    "cmp <<Map>>, <<ExpMap>>",                           // compare maps
+    "b.ne",                                              // deopt if different
+    "csel " + kPReg + ", xzr, " + kPReg + ", ne",        // update the poison
+    "csdb",                                              // spec. barrier
+    "ldursw <<Field:x[0-9]+>>, \\[<<Obj>>, #[0-9]+\\]",  // load the field
+    "and <<Field>>, <<Field>>, " + kPReg,                // apply the poison
   };
 #else
   std::vector<std::string> patterns_array = {
@@ -93,6 +99,7 @@ TEST(DisasmPoisonPolymorphicLoad) {
   // Matches that the property access sequence is instrumented with
   // poisoning.
 #if defined(V8_COMPRESS_POINTERS)
+#if kUseDecompressionElimination
   std::vector<std::string> patterns_array = {
       "ldur <<Map0:w[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
       "ldr <<ExpMap:w[0-9]+>>, pc",                         // load map const #1
@@ -121,6 +128,38 @@ TEST(DisasmPoisonPolymorphicLoad) {
       "and x<<Prop>>, x<<Prop>>, " + kPReg,              // apply the poison
                                                          // Ldone:
   };
+#else
+  std::vector<std::string> patterns_array = {
+      "ldursw <<Map0:x[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
+      "add <<Map0>>, x26, <<Map0>>",                          // add root
+      "ldr <<ExpMap:x[0-9]+>>, pc",                        // load map const #1
+      "cmp <<Map0>>, <<ExpMap>>",                          // compare maps
+      "b.eq",                                              // ? go to the load
+      "csel " + kPReg + ", xzr, " + kPReg + ", eq",        // update the poison
+      "csdb",                                              // spec. barrier
+      "ldursw <<Map1:x[0-9]+>>, \\[<<Obj>>, #-1\\]",       // load map
+      "add <<Map1>>, x26, <<Map1>>",                       // add root
+      "ldr <<ExpMap1:x[0-9]+>>, pc",                       // load map const #2
+      "cmp <<Map1>>, <<ExpMap1>>",                         // compare maps
+      "b.ne",                                              // deopt if different
+      "csel " + kPReg + ", xzr, " + kPReg + ", ne",        // update the poison
+      "csdb",                                              // spec. barrier
+      "ldursw x<<Field:[0-9]+>>, \\[<<Obj>>, #[0-9]+\\]",  // load the field
+      "and x<<Field>>, x<<Field>>, " + kPReg,              // apply the poison
+      "asr w[0-9]+, w<<Field>>, #1",                       // untag
+      "b",                                                 // goto merge point
+      // Lcase1:
+      "csel " + kPReg + ", xzr, " + kPReg + ", ne",      // update the poison
+      "csdb",                                            // spec. barrier
+      "ldursw x<<BSt:[0-9]+>>, \\[<<Obj>>, #[0-9]+\\]",  // load backing store
+                                                         // branchful decompress
+      "add x<<BSt>>, x26, x<<BSt>>",                     // Add root to ref
+      "and x<<BSt>>, x<<BSt>>, " + kPReg,                // apply the poison
+      "ldursw <<Prop:x[0-9]+>>, \\[x<<BSt>>, #[0-9]+\\]",  // load the property
+      "and <<Prop>>, <<Prop>>, " + kPReg,                  // apply the poison
+                                                           // Ldone:
+  };
+#endif  // kUseDecompressionElimination
 #else
   std::vector<std::string> patterns_array = {
       "ldur <<Map0:x[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
@@ -179,18 +218,24 @@ TEST(DisasmPoisonMonomorphicLoadFloat64) {
   // poisoning.
 #if defined(V8_COMPRESS_POINTERS)
   std::vector<std::string> patterns_array = {
-      "ldur <<Map:w[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
-      "ldr <<ExpMap:w[0-9]+>>, pc",                        // load expected map
-      "cmp <<Map>>, <<ExpMap>>",                           // compare maps
-      "b.ne",                                              // deopt if differ
-      "csel " + kPReg + ", xzr, " + kPReg + ", ne",        // update the poison
-      "csdb",                                              // spec. barrier
-      "ldursw <<F1:x[0-9]+>>, \\[<<Obj>>, #11\\]",         // load field
-      "add <<F1>>, x26, <<F1>>",                           // Decompress ref
-      "and <<F1>>, <<F1>>, " + kPReg,                      // apply the poison
-      "add <<Addr:x[0-9]+>>, <<F1>>, #0x[0-9a-f]+",        // addr. calculation
-      "and <<Addr>>, <<Addr>>, " + kPReg,                  // apply the poison
-      "ldr d[0-9]+, \\[<<Addr>>\\]",                       // load Float64
+#if kUseDecompressionElimination
+    "ldur <<Map:w[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
+    "ldr <<ExpMap:w[0-9]+>>, pc",                        // load expected map
+#else
+    "ldursw <<Map:x[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
+    "add <<Map>>, x26, <<Map>>",                           // add root
+    "ldr <<ExpMap:x[0-9]+>>, pc",                          // load expected map
+#endif
+    "cmp <<Map>>, <<ExpMap>>",                     // compare maps
+    "b.ne",                                        // deopt if differ
+    "csel " + kPReg + ", xzr, " + kPReg + ", ne",  // update the poison
+    "csdb",                                        // spec. barrier
+    "ldursw <<F1:x[0-9]+>>, \\[<<Obj>>, #11\\]",   // load field
+    "add <<F1>>, x26, <<F1>>",                     // Decompress ref
+    "and <<F1>>, <<F1>>, " + kPReg,                // apply the poison
+    "add <<Addr:x[0-9]+>>, <<F1>>, #0x[0-9a-f]+",  // addr. calculation
+    "and <<Addr>>, <<Addr>>, " + kPReg,            // apply the poison
+    "ldr d[0-9]+, \\[<<Addr>>\\]",                 // load Float64
   };
 #else
   std::vector<std::string> patterns_array = {
