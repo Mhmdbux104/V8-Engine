@@ -94,6 +94,30 @@
       "revId": "9d7b45620dfdccd56594d822a4b26a01665a4bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea2889a_624a1e74",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-24T10:51:30Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "712c1078_4875db05",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "9d7b45620dfdccd56594d822a4b26a01665a4bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

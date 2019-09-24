@@ -94,6 +94,30 @@
       "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd359fee_732b5843",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-24T10:51:30Z",
+      "side": 1,
+      "message": "It\u0027s shorter indeed, thanks for the input!",
+      "parentUuid": "0278b815_fc7f2b62",
+      "range": {
+        "startLine": 1303,
+        "startChar": 39,
+        "endLine": 1303,
+        "endChar": 46
+      },
+      "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
