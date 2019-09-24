@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "91f22426_a8785b46",
+        "filename": "src/regexp/regexp-bytecode-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "jump_edges (new name) are now stored in a ZoneUnorderedMap in RegExpBytecodeGenerator.\nInside RegExpBytecodePeepholeOptimization this edges are iterated and the internal structures (similar to before) are created. Those internal structures are renamed and the \"LSB trick\" is replaced by an extra map storing just new jump sources.",
+      "parentUuid": "94fc6f97_4d883dd4",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4ecb7ec_3798b6f2",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -336,6 +354,24 @@
     },
     {
       "key": {
+        "uuid": "57e8ffc5_4c66ccc3",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Changed to ZoneVector with automatic growth now.",
+      "parentUuid": "50d21a34_bbc59dc5",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "076d3ed0_92717b3b",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -385,6 +421,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff9b34e_fd64970c",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9831e6_3c7345bf",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -494,6 +548,24 @@
     },
     {
       "key": {
+        "uuid": "6eccc17a_2d8ed79c",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7cb289cc_da75cf04",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9478788_27629b9b",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -505,6 +577,24 @@
       "writtenOn": "2019-09-23T11:44:01Z",
       "side": 1,
       "message": "A general comment, also discussed offline: the logic around fixing up jump targets is very complex and not that easy to understand. A few suggestions to improve readability:\n\n- Constants (e.g. instead of the `| 1` trick, or to clarify what .first and .second mean).\n- Descriptively-named helper methods (e.g. to replace `AddLabelPositionFixup(0, -1)` - what\u0027s 0? what\u0027s -1?).\n- If possible, use structs/classes to avoid things like the `| 1` trick, and make the switch between a relative and fixed offset more explicit.\n- For cases that are still tricky, add ASCII diagrams + verbose explanations.",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeee8d3d_060bc337",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "ASCII diagrams missing. Hope rest is easier to understand/read now.",
+      "parentUuid": "e9478788_27629b9b",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -525,6 +615,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54853404_fb464a30",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a538f51_b3c6171e",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -821,6 +929,24 @@
     },
     {
       "key": {
+        "uuid": "fe5d8cd0_c4a36684",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Chaned to automatic growth of ZoneVector now.",
+      "parentUuid": "7d8a7251_04c8866e",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c74a19f6_ebb49176",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -916,6 +1042,30 @@
     },
     {
       "key": {
+        "uuid": "cb390a69_a13cd95f",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "No all tests are currently build around standard sequences (so we don\u0027t have to expose the method). I couldn\u0027t think of a test that we are not able to cover with standard sequences.",
+      "parentUuid": "0f7fef18_10326230",
+      "range": {
+        "startLine": 887,
+        "startChar": 11,
+        "endLine": 887,
+        "endChar": 26
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b94430ca_83eaf0cd",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -966,6 +1116,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e731161_d7a32855",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Will leave as is then.",
+      "parentUuid": "fa58891a_da2cf4f2",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1040,6 +1208,24 @@
     },
     {
       "key": {
+        "uuid": "9e185905_973e5819",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb8ddfc_7cf6c54b",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "725d83e7_957f4472",
         "filename": "src/regexp/regexp-bytecode-peephole.h",
         "patchSetId": 4
@@ -1090,6 +1276,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b31af8_68ea2058",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "used common/globals.h and kept zone-containers.h (because templates with default arguments)",
+      "parentUuid": "49773a88_09559a57",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1269,6 +1473,24 @@
     },
     {
       "key": {
+        "uuid": "7da73ad3_bffee585",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Yes I already thought that something like this would be nice as well.\nAdded TODO to regexp-bytecodes.h",
+      "parentUuid": "9eae9e78_71c962b7",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75beb251_d584b178",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -1283,6 +1505,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d795db7c_2523185f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75beb251_d584b178",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1339,6 +1579,24 @@
     },
     {
       "key": {
+        "uuid": "d94ded1d_5d304ebe",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Changed this now to have a label at the end of the dispatch loop for the switch-based variant.\nInstead of the break, DISPATCH now jumps to this label.",
+      "parentUuid": "02570e11_79b569b3",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b920aae8_080d5afa",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -1374,6 +1632,24 @@
     },
     {
       "key": {
+        "uuid": "796652a8_f9de3044",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Changed name to maximum_offset now.",
+      "parentUuid": "cd56370a_31cc9950",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d37e5837_e9afe684",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -1388,6 +1664,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d96d6b_91058ce4",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d37e5837_e9afe684",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1408,6 +1702,24 @@
     },
     {
       "key": {
+        "uuid": "ec68938c_1626414f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa253b9a_98bc78ea",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39ad89a7_27effd04",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -1422,6 +1734,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4255750_f6e3b825",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39ad89a7_27effd04",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1475,6 +1805,24 @@
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8434e086_999019fd",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-24T14:18:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46ac4940_3ecc1d6c",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
