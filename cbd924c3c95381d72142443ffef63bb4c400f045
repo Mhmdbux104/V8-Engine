@@ -46,6 +46,30 @@
       "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cb55a9_df05f2b4",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-24T09:13:47Z",
+      "side": 1,
+      "message": "After offline discussion, we would want to rename the Context::global_proxy getter to global_proxy_object and replaces its usages (42 of them). This will prevent further naming confusion and can be done in a separate CL. Two things to keep in mind:\n1. Context::global_proxy_object shouldn\u0027t shadow NativeContext::global_proxy_object, i.e. the function shouldn\u0027t be recursive;\n2. The native context returns itself when the Context::native_context getter is called on it.",
+      "parentUuid": "4b65d81f_7e912da3",
+      "range": {
+        "startLine": 1303,
+        "startChar": 39,
+        "endLine": 1303,
+        "endChar": 46
+      },
+      "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
