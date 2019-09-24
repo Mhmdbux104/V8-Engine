@@ -517,18 +517,27 @@ size_t OverheadPerCodeSpace(uint32_t num_declared_functions) {
   return overhead;
 }
 
-size_t ReservationSize(size_t code_size_estimate, int num_declared_functions,
-                       size_t total_reserved) {
+size_t ReservationSize(bool can_request_more, size_t code_size_estimate,
+                       int num_declared_functions, size_t total_reserved) {
+  // If we cannot add code space later, reserve enough address space up front.
+  if (!can_request_more) {
+    DCHECK_EQ(0, total_reserved);
+    return kMaxWasmCodeSpaceSize;
+  }
+
   size_t overhead = OverheadPerCodeSpace(num_declared_functions);
 
   // Reserve a power of two at least as big as any of
   //   a) needed size + overhead (this is the minimum needed)
   //   b) 2 * overhead (to not waste too much space by overhead)
   //   c) 1/4 of current total reservation size (to grow exponentially)
-  return base::bits::RoundUpToPowerOfTwo(
+  size_t reserve_size = base::bits::RoundUpToPowerOfTwo(
       std::max(std::max(RoundUp<kCodeAlignment>(code_size_estimate) + overhead,
                         2 * overhead),
                total_reserved / 4));
+
+  // Limit by the maximum supported code space size.
+  return std::min(kMaxWasmCodeSpaceSize, reserve_size);
 }
 
 }  // namespace
@@ -564,7 +573,8 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
     size_t total_reserved = 0;
     for (auto& vmem : owned_code_space_) total_reserved += vmem.size();
     size_t reserve_size = ReservationSize(
-        size, native_module->module()->num_declared_functions, total_reserved);
+        can_request_more_memory_, size,
+        native_module->module()->num_declared_functions, total_reserved);
     VirtualMemory new_mem =
         code_manager_->TryAllocate(reserve_size, reinterpret_cast<void*>(hint));
     if (!new_mem.IsReserved()) {
@@ -1560,10 +1570,8 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   }
 
   // If we cannot add code space later, reserve enough address space up front.
-  size_t code_vmem_size =
-      can_request_more ? ReservationSize(code_size_estimate,
-                                         module->num_declared_functions, 0)
-                       : kMaxWasmCodeMemory;
+  size_t code_vmem_size = ReservationSize(can_request_more, code_size_estimate,
+                                          module->num_declared_functions, 0);
 
   // The '--wasm-max-code-space-reservation' testing flag can be used to reduce
   // the maximum size of the initial code space reservation (in MB).
