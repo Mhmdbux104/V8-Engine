@@ -71,6 +71,24 @@
       "revId": "5785a7b70efb47a6a4cae6df4cbfd83036974f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5e36b8_4ae2e463",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-09-24T22:16:47Z",
+      "side": 1,
+      "message": "Sounds good, thanks!",
+      "parentUuid": "0bc19c7a_b75a077c",
+      "revId": "5785a7b70efb47a6a4cae6df4cbfd83036974f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
