@@ -3582,6 +3582,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ xorps(dst, i.InputSimd128Register(2));
       break;
     }
+    case kX64S8x16Swizzle: {
+      CpuFeatureScope sse_scope(tasm(), SSSE3);
+      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister mask = i.TempSimd128Register(0);
+      Register tmp = i.TempRegister(1);
+
+      // Out-of-range indices should return 0, add 112 so that any value > 16
+      // saturates to 128 (top bit set), so pshufb will zero that lane.
+      __ movq(tmp, 0x7070707070707070);
+      __ movq(mask, tmp);
+      __ pshufd(mask, mask, 0x0);
+      __ paddusb(mask, i.InputSimd128Register(1));
+      __ pshufb(dst, mask);
+      break;
+    }
     case kX64S8x16Shuffle: {
       XMMRegister dst = i.OutputSimd128Register();
       Register tmp = i.TempRegister(0);
