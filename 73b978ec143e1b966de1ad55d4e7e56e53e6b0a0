@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32210821_94660129",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T08:54:54Z",
+      "side": 1,
+      "message": "Torque is preventing this read in line 53 due to the transitioning call between. We need to be careful here; if there\u0027s any way that RegExpCreate can end up modifying `fastRegExp` (e.g. by calling into user JS somehow, maybe a proxy, a getter, a setter, ToString, ToLength.. all of these are potential candidates) it would be a spec violation to read `fastRegExp.lastIndex` here.\n\nOTOH it would be a bug to read `fastRegExp.lastIndex` if it is accessible to user JS between the FastJSRegExp cast and the lastIndex access.\n\nFor now: could you revert to previous behavior and read lastIndex in the proper spec order (\u003d in line 53), and do an unsafe cast to FastJSRegExp just prior to that?",
+      "revId": "73b978ec143e1b966de1ad55d4e7e56e53e6b0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
