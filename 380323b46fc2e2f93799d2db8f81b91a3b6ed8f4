@@ -16,6 +16,24 @@
       "revId": "380323b46fc2e2f93799d2db8f81b91a3b6ed8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20cc07fb_49abae70",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T11:52:36Z",
+      "side": 1,
+      "message": "ReduceGlobalAccess inserts the map check.\n\nDo you mean stability dependency? Would it be correct to rely on a stability dependency instead of doing a map check? We don\u0027t do that for the global proxy at the moment.",
+      "parentUuid": "882d9c0f_fd5740d6",
+      "revId": "380323b46fc2e2f93799d2db8f81b91a3b6ed8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
