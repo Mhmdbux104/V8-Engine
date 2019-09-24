@@ -66,8 +66,7 @@ void Load(const char* blob_file, v8::StartupData* startup_data,
   }
 }
 
-void LoadFromFiles(const char* natives_blob, const char* snapshot_blob) {
-  Load(natives_blob, &g_natives, v8::V8::SetNativesDataBlob);
+void LoadFromFiles(const char* snapshot_blob) {
   Load(snapshot_blob, &g_snapshot, v8::V8::SetSnapshotDataBlob);
 
   atexit(&FreeStartupData);
@@ -78,7 +77,6 @@ void LoadFromFiles(const char* natives_blob, const char* snapshot_blob) {
 
 void InitializeExternalStartupData(const char* directory_path) {
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
-  char* natives;
   char* snapshot;
   const char* snapshot_name = "snapshot_blob.bin";
 #ifdef V8_MULTI_SNAPSHOTS
@@ -87,17 +85,14 @@ void InitializeExternalStartupData(const char* directory_path) {
   }
 #endif
   LoadFromFiles(
-      base::RelativePath(&natives, directory_path, "natives_blob.bin"),
       base::RelativePath(&snapshot, directory_path, snapshot_name));
-  free(natives);
   free(snapshot);
 #endif  // V8_USE_EXTERNAL_STARTUP_DATA
 }
 
-void InitializeExternalStartupData(const char* natives_blob,
-                                   const char* snapshot_blob) {
+void InitializeExternalStartupDataFromFile(const char* snapshot_blob) {
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
-  LoadFromFiles(natives_blob, snapshot_blob);
+  LoadFromFiles(snapshot_blob);
 #endif  // V8_USE_EXTERNAL_STARTUP_DATA
 }
 

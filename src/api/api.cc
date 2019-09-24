@@ -93,7 +93,6 @@
 #include "src/profiler/tick-sample.h"
 #include "src/runtime/runtime.h"
 #include "src/snapshot/code-serializer.h"
-#include "src/snapshot/natives.h"
 #include "src/snapshot/partial-serializer.h"
 #include "src/snapshot/read-only-serializer.h"
 #include "src/snapshot/snapshot.h"
@@ -511,7 +510,7 @@ static inline bool IsExecutionTerminatingCheck(i::Isolate* isolate) {
 }
 
 void V8::SetNativesDataBlob(StartupData* natives_blob) {
-  i::V8::SetNativesBlob(natives_blob);
+  FATAL("V8::SetNativesDataBlob is no longer supported.");
 }
 
 void V8::SetSnapshotDataBlob(StartupData* snapshot_blob) {
@@ -5607,9 +5606,6 @@ void v8::V8::ShutdownPlatform() { i::V8::ShutdownPlatform(); }
 
 bool v8::V8::Initialize() {
   i::V8::Initialize();
-#ifdef V8_USE_EXTERNAL_STARTUP_DATA
-  i::ReadNatives();
-#endif
   return true;
 }
 
@@ -5665,9 +5661,6 @@ void v8::V8::SetReturnAddressLocationResolver(
 
 bool v8::V8::Dispose() {
   i::V8::TearDown();
-#ifdef V8_USE_EXTERNAL_STARTUP_DATA
-  i::DisposeNatives();
-#endif
   return true;
 }
 
@@ -5718,7 +5711,11 @@ void v8::V8::InitializeExternalStartupData(const char* directory_path) {
 
 void v8::V8::InitializeExternalStartupData(const char* natives_blob,
                                            const char* snapshot_blob) {
-  i::InitializeExternalStartupData(natives_blob, snapshot_blob);
+  InitializeExternalStartupDataFromFile(snapshot_blob);
+}
+
+void v8::V8::InitializeExternalStartupDataFromFile(const char* snapshot_blob) {
+  i::InitializeExternalStartupDataFromFile(snapshot_blob);
 }
 
 const char* v8::V8::GetVersion() { return i::Version::GetVersion(); }
@@ -5986,10 +5983,7 @@ void Context::DetachGlobal() {
 }
 
 Local<v8::Object> Context::GetExtrasBindingObject() {
-  i::Handle<i::Context> context = Utils::OpenHandle(this);
-  i::Isolate* isolate = context->GetIsolate();
-  i::Handle<i::JSObject> binding(context->extras_binding_object(), isolate);
-  return Utils::ToLocal(binding);
+  FATAL("Context::GetExtrasBindingObject is no longer supported.");
 }
 
 void Context::AllowCodeGenerationFromStrings(bool allow) {
