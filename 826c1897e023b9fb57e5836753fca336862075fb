@@ -214,6 +214,30 @@
       "revId": "826c1897e023b9fb57e5836753fca336862075fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca1b7f4_1f6395cc",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-24T13:44:45Z",
+      "side": 1,
+      "message": "Ah, sorry, my bad. I misread it.\nDo you also want to use parameter 0 as the address, and parameter 1 as the value? Also value \u00270\u0027 can hide errors because it\u0027s the default value.",
+      "parentUuid": "136ba4fc_8c490e74",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "826c1897e023b9fb57e5836753fca336862075fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
