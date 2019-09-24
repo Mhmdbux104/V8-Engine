@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0211378c_8b3849c5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3800,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T08:40:06Z",
+      "side": 1,
+      "message": "Did you mean this function and below? If it\u0027s not too much trouble I\u0027d prefer removing the trivial ones (InvalidatePromiseHookProtector,IsNoElementsProtectorIntact) and inlining their contents at callsites.",
+      "revId": "49980d3234c1aea0803b5e6ed9c41a8b64b5b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691bf808_d0a83c4c",
+        "filename": "src/execution/protectors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T08:40:06Z",
+      "side": 1,
+      "message": "anonymous namespace please",
+      "revId": "49980d3234c1aea0803b5e6ed9c41a8b64b5b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7208a974_f0f68bf4",
+        "filename": "src/execution/protectors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T08:40:06Z",
+      "side": 1,
+      "message": "I intentionally had this check outside the method to avoid the call if the flag is unset. The change may be fine, just fyi for context.",
+      "revId": "49980d3234c1aea0803b5e6ed9c41a8b64b5b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590a229a_71202d1d",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T08:40:06Z",
+      "side": 1,
+      "message": "Why not Protectors::IsNoElementsIntact(isolate)?",
+      "revId": "49980d3234c1aea0803b5e6ed9c41a8b64b5b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
