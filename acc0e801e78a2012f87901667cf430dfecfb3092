@@ -318,6 +318,24 @@
     },
     {
       "key": {
+        "uuid": "50d21a34_bbc59dc5",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Yeah - these limitations of zone allocations are unfortunate but well-known by now. I think we should initially tend towards simplicity first (alloc everything up-front and in the zone) and later optimize if necessary. Note there\u0027s also the RecyclingZoneAllocator that tries to reuse free\u0027d zone memory.",
+      "parentUuid": "0e01f985_73a1f7b4",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "076d3ed0_92717b3b",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -405,6 +423,24 @@
     },
     {
       "key": {
+        "uuid": "11c938f4_cf4405fe",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d125f91a_39bae403",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0c99128_8ba7973a",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -434,6 +470,24 @@
       "side": 1,
       "message": "Related to the above answer: Mappings need to be stored on the \"leaf\" node. We can\u0027t store this information on the inner node as the mapping is driven by the optimized bytecode. By the nature of a trie we can\u0027t store anything on the inner nodes that is not common to all prefixes the node represents.",
       "parentUuid": "a0c99128_8ba7973a",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb289cc_da75cf04",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "I guess it would be possible with a factory class that only constructs nodes in a Build() method at the end? But given the limited time this week the current way is fine for me.",
+      "parentUuid": "71950b7c_8ed19ccb",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -661,6 +715,24 @@
     },
     {
       "key": {
+        "uuid": "365936e7_ea215a59",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Since we could specify a (low) maximum size, stack allocation would be an option, or using a ZoneVector with initial_size \u003d max_size. Both probably preferable over the ZoneLinkedList, but no strong opinion.",
+      "parentUuid": "e70d42d1_2177425a",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b119aa86_b2c750da",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -725,6 +797,24 @@
       "side": 1,
       "message": "After offline Discussion with Peter: Changed to ZoneVector but without automatic growth (to still be able to copy chunks and fixed sized integers without the need to know the target endienness) and instead use reserve() to grow the underlying buffer.",
       "parentUuid": "bd2e27ac_dd17b1ed",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8a7251_04c8866e",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "\u003e copy chunks and fixed sized integers without the need to know the target endienness\n\nNot sure I understand this limitation, let\u0027s chat offline :)",
+      "parentUuid": "7fa7f636_1f40f69a",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -802,6 +892,30 @@
     },
     {
       "key": {
+        "uuid": "0f7fef18_10326230",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Don\u0027t tests rely on the ability to define custom sequences (and not define standard sequences)?",
+      "parentUuid": "12f7ca61_ce6cc2dd",
+      "range": {
+        "startLine": 887,
+        "startChar": 11,
+        "endLine": 887,
+        "endChar": 26
+      },
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b94430ca_83eaf0cd",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 4
@@ -831,6 +945,24 @@
       "side": 1,
       "message": "No functional reason. It was just not necessary that the bytecode and its length are part of the state. Do you prefer making it part of the state?",
       "parentUuid": "b94430ca_83eaf0cd",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa58891a_da2cf4f2",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "As you like.",
+      "parentUuid": "c57f6e53_00b7bfcd",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -890,6 +1022,24 @@
     },
     {
       "key": {
+        "uuid": "eeb8ddfc_7cf6c54b",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "\u003e Edit in response to Peter: All regexp trace flags are currently defined as debug only flags. I thought this is the intended behavior. Is it not?\n\nAgree with Peter, please enable for all build kinds. TBH I was kinda surprised to see regexp bytecode tracing be debug-only. At least the new --print-regexp-bytecodes works in all modes.",
+      "parentUuid": "0e5dda85_8a10414f",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "725d83e7_957f4472",
         "filename": "src/regexp/regexp-bytecode-peephole.h",
         "patchSetId": 4
@@ -919,6 +1069,24 @@
       "side": 1,
       "message": "Question: What is a good \"base\" header file to include?",
       "parentUuid": "725d83e7_957f4472",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49773a88_09559a57",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Depends on what you need :) If it\u0027s just AllStatic then src/common/globals.h.",
+      "parentUuid": "39ecdd86_93cd1d89",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1083,6 +1251,24 @@
     },
     {
       "key": {
+        "uuid": "9eae9e78_71c962b7",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Yes, possibly. Or a named BC_SKIP_UNTIL_CHAR_ARG_ADVANCE.",
+      "parentUuid": "02e24370_454bb7bd",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75beb251_d584b178",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -1129,6 +1315,24 @@
       "side": 1,
       "message": "Oh gee yes you are right! I totally overlooked this. I have to think about a good way to solve this. Currently I can only think of the negated check of the loop afterwards around the dispatch or some variable we set if next address is already set. Don\u0027t really like any of those..",
       "parentUuid": "e685abde_1be3d0ba",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02570e11_79b569b3",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "(Please don\u0027t forget about filing the bug :)\n\nWe could have only a single SET_PC.. \u0026\u0026 DISPATCH spot inside the bytecode and e.g. keep a variable with the location of the target offset. It\u0027d initially be\n\n target_offset \u003d pc + 12;\n\nand if the char matches set it to\n\n target_offset \u003d pc + 8;\n\nthen \n\n SET_PC_FROM_OFFSET(Load32Aligned(target_offset));",
+      "parentUuid": "b0f7e4c3_eb1874e2",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1256,6 +1460,24 @@
     },
     {
       "key": {
+        "uuid": "46ac4940_3ecc1d6c",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Ack. The explanatory comment sounds good for now.",
+      "parentUuid": "898c1fa8_a5771bdb",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4e9db5f_f1818bea",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -1332,6 +1554,24 @@
       "side": 1,
       "message": "You mean JavaScript Tests? I have that on my list of things I can hopefully still squeeze in somehow.\nHave to find good short patterns to trigger them though.",
       "parentUuid": "7f98abcb_d596e8eb",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd8f93c_f9d8cf42",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-24T06:23:40Z",
+      "side": 1,
+      "message": "Not necessarily, I mean something that compiles a given pattern, and checks that the intended optimized bytecodes are actually produced. Doesn\u0027t have to be in JS.",
+      "parentUuid": "f0d58f3d_e902d409",
       "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
