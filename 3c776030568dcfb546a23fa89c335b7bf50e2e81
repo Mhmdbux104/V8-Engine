@@ -214,6 +214,29 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9b466f4_229dec9c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-24T15:02:57Z",
+      "side": 1,
+      "message": "Are we guaranteed not to exceed the maximum string length? The maximum module size is 1GB, but I am not entirely sure what the maximum string length in V8 is. I do feel it is lower though. This also becomes relevant if we ever switch to base64 encoding. Please double-check this and leave a comment with your findings (either a TODO if the limit is lower, or an explanation/reasoning if the limits works out). Ideally we would even have {STATIC_ASSERT(kV8MaxWasmModuleSize \u003c String::kMaxLength)} or similar here.",
+      "range": {
+        "startLine": 2687,
+        "startChar": 0,
+        "endLine": 2688,
+        "endChar": 34
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
