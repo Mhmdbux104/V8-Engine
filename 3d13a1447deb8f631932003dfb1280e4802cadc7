@@ -70,6 +70,30 @@
       "revId": "3d13a1447deb8f631932003dfb1280e4802cadc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b03da3e_762ab7e0",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-24T13:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b01120_e7a313a2",
+      "range": {
+        "startLine": 3597,
+        "startChar": 4,
+        "endLine": 3600,
+        "endChar": 51
+      },
+      "revId": "3d13a1447deb8f631932003dfb1280e4802cadc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
