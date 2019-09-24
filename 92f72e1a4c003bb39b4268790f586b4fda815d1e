@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18355bd5_4c83fe7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-09-24T13:32:27Z",
+      "side": 1,
+      "message": "s/array/exotic integer/ ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 49,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "92f72e1a4c003bb39b4268790f586b4fda815d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13708d6c_e876cbae",
+        "filename": "src/objects/name.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-09-24T13:32:27Z",
+      "side": 1,
+      "message": "Why size_t? For integer indices we know that 2^53-1 is the maximum number we care about?",
+      "revId": "92f72e1a4c003bb39b4268790f586b4fda815d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae0ce45_41bdce10",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-09-24T13:32:27Z",
+      "side": 1,
+      "message": "Does it make sense to first check is_integer_index\u003d\u003d0 here to avoid the TryAddIndexChar in the common case of a regular string?",
+      "revId": "92f72e1a4c003bb39b4268790f586b4fda815d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
