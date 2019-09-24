@@ -1616,8 +1616,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArmVst1S128: {
-      __ vst1(Neon8, NeonListOperand(i.InputSimd128Register(0)),
-              i.NeonInputOperand(1));
+      // We do not use vst1 because it adds the index to the base *after*
+      // accessing base address, and also updates the base register. What we
+      // intend is to access the memory location base + index, and not change
+      // the value of any registers.
+      UseScratchRegisterScope temps(tasm());
+      Register base = temps.Acquire();
+      __ add(base, i.InputRegister(1), i.InputRegister(2));
+      __ vstm(ia_w, base, i.InputSimd128Register(0).low(),
+              i.InputSimd128Register(0).high());
       break;
     }
     case kArmVldrF64: {
