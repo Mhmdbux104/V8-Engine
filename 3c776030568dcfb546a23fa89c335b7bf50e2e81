@@ -217,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "4dead3b3_803149f3",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-24T18:31:27Z",
+      "side": 1,
+      "message": "For now I went ahead and implemented separate `Debugger.getWasmBytecode` command as suggested above, but kept the flag for disassembling. I still think it\u0027s valuable as a temporary flag (hence `experimental`) until we implement the frontend side, and after that we can remove it.",
+      "parentUuid": "066b6198_f9568821",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9b466f4_229dec9c",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -237,6 +261,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45164795_835705d6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-24T18:31:27Z",
+      "side": 1,
+      "message": "I actually decided to go ahead and implemented a dedicated Debugger.getWasmBytecode command which returns wire bytes as proper binary (which is automatically encoded to base64 for JSON or left as-is for CBOR). So this change was reverted.",
+      "parentUuid": "f9b466f4_229dec9c",
+      "range": {
+        "startLine": 2687,
+        "startChar": 0,
+        "endLine": 2688,
+        "endChar": 34
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

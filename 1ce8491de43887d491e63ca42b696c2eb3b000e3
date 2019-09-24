@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d33322f_48d276a8",
+        "filename": "src/inspector/string-util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-09-24T18:31:27Z",
+      "side": 1,
+      "message": "Yang, do you know if it\u0027s going to cause any issue that these base64 methods are not implemented? Even though I left these unimplemented, they don\u0027t seem to be currently called when running tests (encoding.cc takes care of base64 instead), and in Chromium they seem to be overridden anyway, but I\u0027m not sure why they are still needed in the first place instead of letting encoding.cc take care of everything...\n\nI find current interaction between Values_cpp template and encoding.cc rather confusing, so any clarification helps.",
+      "revId": "1ce8491de43887d491e63ca42b696c2eb3b000e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
