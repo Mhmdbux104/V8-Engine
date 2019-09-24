@@ -201,6 +201,24 @@
     },
     {
       "key": {
+        "uuid": "afbd007b_69fdd32a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T09:29:30Z",
+      "side": 1,
+      "message": "I see, I wasn\u0027t aware of the ScopedList machinery.",
+      "parentUuid": "43a57e42_d9f038e5",
+      "revId": "20d01cd14bec02454606efa2a97c7f437f2ddd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c8c3de4_76d9bdf9",
         "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
         "patchSetId": 20
