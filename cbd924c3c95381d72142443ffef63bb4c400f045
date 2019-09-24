@@ -70,6 +70,30 @@
       "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0278b815_fc7f2b62",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-24T10:29:10Z",
+      "side": 1,
+      "message": "I\u0027d actually rather have the native context field be renamed from global_proxy_object to global_proxy.",
+      "parentUuid": "68cb55a9_df05f2b4",
+      "range": {
+        "startLine": 1303,
+        "startChar": 39,
+        "endLine": 1303,
+        "endChar": 46
+      },
+      "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

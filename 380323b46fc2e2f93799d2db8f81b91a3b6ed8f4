@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "882d9c0f_fd5740d6",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-24T10:29:10Z",
+      "side": 1,
+      "message": "Don\u0027t you need to include a CheckMaps to avoid the map changing later? (It\u0027ll hopefully automatically turn into a stability check on the global proxy.)",
+      "revId": "380323b46fc2e2f93799d2db8f81b91a3b6ed8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
