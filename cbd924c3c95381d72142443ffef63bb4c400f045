@@ -22,6 +22,30 @@
       "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b65d81f_7e912da3",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-24T08:39:37Z",
+      "side": 1,
+      "message": "It\u0027s a cosmetic change for consistency with the setter call below.",
+      "parentUuid": "5e7c12d9_55342f38",
+      "range": {
+        "startLine": 1303,
+        "startChar": 39,
+        "endLine": 1303,
+        "endChar": 46
+      },
+      "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
