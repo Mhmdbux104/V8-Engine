@@ -22,6 +22,30 @@
       "revId": "3d13a1447deb8f631932003dfb1280e4802cadc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8fd8ca0_a913df3e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-24T12:21:04Z",
+      "side": 1,
+      "message": "After having typed a lot of text with wrong assumptions, I think I finally understand... :) Iiuc you are relying on the fact that only declarations cause the underlying variable to be immediately marked as maybe_assigned. Any other *reference* that is the target of assignment is a VariableProxy that only copies it flag to the underlying flag during scope resolution. Hence even something like\n\n({x:b\u003d0,y:c\u003db\u003d5})\u003d\u003e\n\nworks because b\u003d0 and c\u003d\u003cb\u003d5\u003e mark the first b and c as maybe assigned, but \"b\u003d5\" marks the VariableProxy(b) as maybe_assigned. With your code you clear the flags, but scope resolution will later restore the flag from \"b\u003d5\" when it resolves VariableProxy(b) to the Variable(b).\n\nI think this needs a comment :)",
+      "parentUuid": "6c1d9131_ef41781b",
+      "range": {
+        "startLine": 3597,
+        "startChar": 4,
+        "endLine": 3600,
+        "endChar": 51
+      },
+      "revId": "3d13a1447deb8f631932003dfb1280e4802cadc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
