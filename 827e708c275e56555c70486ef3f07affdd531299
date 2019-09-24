@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6c377b8_98b0352e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done. I think if we key them using JSFunction we could still context specialize them. For the benchmarks I think keying on JSFunction would be sufficient. I will land this as is for now and if this causes any regressions, I will change it to key on JSFunction.",
+      "parentUuid": "4ef34826_980a7313",
+      "range": {
+        "startLine": 983,
+        "startChar": 70,
+        "endLine": 984,
+        "endChar": 58
+      },
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64affb27_825caf0c",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 12
@@ -39,6 +63,24 @@
       "revId": "827e708c275e56555c70486ef3f07affdd531299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522328b8_5b4863fe",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done. Yes, good point. Moved it before DeoptimizeMarkedCodeForContext.",
+      "parentUuid": "64affb27_825caf0c",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "debb12e4_96e9a306",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77599ad_e19a3adf",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eafaa9af_d68a46b8",
         "filename": "src/objects/osr-optimized-code-cache.cc",
         "patchSetId": 12
@@ -73,6 +133,24 @@
       "revId": "827e708c275e56555c70486ef3f07affdd531299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808817e9_b8a2685a",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eafaa9af_d68a46b8",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "dfe9bf3f_47429877",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83db0af9_92666013",
+      "range": {
+        "startLine": 40,
+        "startChar": 30,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c192680_d39c8340",
         "filename": "src/objects/osr-optimized-code-cache.cc",
         "patchSetId": 12
@@ -113,6 +215,24 @@
       "revId": "827e708c275e56555c70486ef3f07affdd531299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94282f08_04e477ce",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c192680_d39c8340",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "2786df7d_a28eb2af",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f4a057_64578c6f",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d519ae2_af0b0d3a",
         "filename": "src/objects/osr-optimized-code-cache.h",
         "patchSetId": 12
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "beece170_76648ea3",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d519ae2_af0b0d3a",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8495d61c_45abbc5b",
         "filename": "src/objects/osr-optimized-code-cache.h",
         "patchSetId": 12
@@ -164,6 +320,24 @@
       "revId": "827e708c275e56555c70486ef3f07affdd531299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a703c82_a90129e3",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-24T13:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8495d61c_45abbc5b",
+      "revId": "827e708c275e56555c70486ef3f07affdd531299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
