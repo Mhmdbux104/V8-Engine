@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d53c1a5_58ea8328",
+        "filename": "test/mjsunit/regress/wasm/regress-9759.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-24T12:01:17Z",
+      "side": 1,
+      "message": "Interesting that the spread works for this huge array. Maybe it\u0027s better to use Array.prototype.concat (or something else) directly anyway to avoid future problems with this?",
+      "revId": "23224edf375b8520786ca546257dc207700f9424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
