@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29099260_4c99f50b",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-24T19:08:25Z",
+      "side": 1,
+      "message": "nit: this should have been kArm64StrCompressTagged before. It\u0027s the same as the kArm64StrW but it adds a Comment stating that we are storing a Tagged value.",
+      "range": {
+        "startLine": 727,
+        "startChar": 17,
+        "endLine": 727,
+        "endChar": 40
+      },
+      "revId": "e000ebc3b6425e4bcac7737fa0443091bdce0038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
