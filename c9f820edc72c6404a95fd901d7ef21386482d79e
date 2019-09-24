@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d2a6cbd_53d1d9da",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-24T14:36:43Z",
+      "side": 1,
+      "message": "nit: I think this \"public:\" label is redundant here.",
+      "range": {
+        "startLine": 1161,
+        "startChar": 1,
+        "endLine": 1161,
+        "endChar": 8
+      },
+      "revId": "c9f820edc72c6404a95fd901d7ef21386482d79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b35de8_303389bb",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3946,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-24T14:36:43Z",
+      "side": 1,
+      "message": "nit: I feel this method also needs a {ReferenceStackScope} because it is called from an external API.",
+      "range": {
+        "startLine": 3946,
+        "startChar": 12,
+        "endLine": 3946,
+        "endChar": 25
+      },
+      "revId": "c9f820edc72c6404a95fd901d7ef21386482d79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
