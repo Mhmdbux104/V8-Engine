@@ -46,6 +46,30 @@
       "revId": "3d13a1447deb8f631932003dfb1280e4802cadc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b01120_e7a313a2",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-24T12:56:21Z",
+      "side": 1,
+      "message": "LOL. I actually thought it was down to the order in which the SetMaybeAssigneds/clear_maybe_assigneds were called, and was actually unsure of why it marked b as assigned in this code:\nfunction f({x:b \u003d (b\u003d2)})\n\nYour comment clears that up for me and makes me even more confident this is the right change.",
+      "parentUuid": "e8fd8ca0_a913df3e",
+      "range": {
+        "startLine": 3597,
+        "startChar": 4,
+        "endLine": 3600,
+        "endChar": 51
+      },
+      "revId": "3d13a1447deb8f631932003dfb1280e4802cadc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
