@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "519db48b_c358201e",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T10:12:47Z",
+      "side": 1,
+      "message": "I see, thanks. (I assume you mean _down_ the effect chain.)",
+      "parentUuid": "f8e6733a_5c61c8d2",
+      "revId": "d3626919620eb3539c69497a151764d08244dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32b6c578_b9f7b103",
         "filename": "src/compiler/memory-optimizer.cc",
         "patchSetId": 9
@@ -69,6 +87,24 @@
       "revId": "d3626919620eb3539c69497a151764d08244dd6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bef9802_9ae1f777",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T10:12:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "253d59b9_b9f77c58",
+      "revId": "d3626919620eb3539c69497a151764d08244dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
