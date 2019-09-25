@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b701ec0_461c82eb",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-25T09:39:25Z",
+      "side": 1,
+      "message": "this isn\u0027t ideal, but while Code::PrintCode doesn\u0027t take an Isolate this will be necessary. The Isolate parameter is only used when there are relocations which won\u0027t happen for RO_SPACE Code objects (since those trampolines will have empty executable payloads), so it\u0027s not a problem.",
+      "range": {
+        "startLine": 674,
+        "startChar": 2,
+        "endLine": 674,
+        "endChar": 49
+      },
+      "revId": "c032c40a11b4a37b40a3c409415a22ba0b4ded58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
