@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95037de1_1621bebc",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T09:56:05Z",
+      "side": 1,
+      "message": "DCHECK that the store buffer is empty (if it is not too hard).",
+      "range": {
+        "startLine": 866,
+        "startChar": 11,
+        "endLine": 866,
+        "endChar": 38
+      },
+      "revId": "78e5e2e680dea29ea38f1d136c608feb25a9f0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15c61fb_8a0cb265",
+        "filename": "src/heap/store-buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T09:56:05Z",
+      "side": 1,
+      "message": "To check my understanding:\n\nThis can be potentially running in the concurrent store-buffer flushing task.\n\nThat is fine because:\n1) when GC is not running, then the mutator inserts new slots only to the store buffer (not directly to RememberedSet)\n2) when GC is not running, iteration of the OLD_TO_NEW set is done only when the store buffer is empty.\n2) when GC is running, the store buffer is empty.",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 77
+      },
+      "revId": "78e5e2e680dea29ea38f1d136c608feb25a9f0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
