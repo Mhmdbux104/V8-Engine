@@ -51,6 +51,24 @@
       "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa7cef8_f56e1b5a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9433,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-25T14:55:01Z",
+      "side": 1,
+      "message": "Indeed, lazy accessor pairs need to be called with the CreationContext of the holder. That unfortunately won\u0027t be super fast if you don\u0027t have an IC or inlined call.",
+      "parentUuid": "078175fb_159b0959",
+      "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
