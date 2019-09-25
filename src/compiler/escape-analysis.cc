@@ -105,7 +105,7 @@ class VariableTracker {
       CHECK(var != Variable::Invalid());
       return map_.Get(var);
     }
-    void Set(Variable var, Node* node) {
+    bool Set(Variable var, Node* node) {
       CHECK(var != Variable::Invalid());
       return map_.Set(var, node);
     }
