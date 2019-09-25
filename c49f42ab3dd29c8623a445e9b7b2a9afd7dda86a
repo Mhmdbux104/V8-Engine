@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8649c6f_53a7f082",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:08:58Z",
+      "side": 1,
+      "message": "Please add a sentence about what the change actually does.",
+      "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff72a51_9400de9a",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:08:58Z",
+      "side": 1,
+      "message": "Please add parentheses to make the precedence obvious.",
+      "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
