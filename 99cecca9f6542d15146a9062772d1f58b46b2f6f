@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d755591_362ee090",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-25T19:41:07Z",
+      "side": 1,
+      "message": "The Poly case had more differences. It was easier on the eyes to copy paste it rather than intertwine the #if guards.",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

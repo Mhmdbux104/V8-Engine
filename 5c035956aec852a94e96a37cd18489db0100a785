@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f7ba1f6_37f9947a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-25T19:41:07Z",
+      "side": 1,
+      "message": "Also passes CQ when it\u0027s false. See https://chromium-review.googlesource.com/c/v8/v8/+/1822638",
+      "range": {
+        "startLine": 1518,
+        "startChar": 52,
+        "endLine": 1518,
+        "endChar": 56
+      },
+      "revId": "5c035956aec852a94e96a37cd18489db0100a785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
