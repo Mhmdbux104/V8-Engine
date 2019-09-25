@@ -1109,7 +1109,11 @@ Register TurboAssembler::GetSmiConstant(Smi source) {
     xorl(kScratchRegister, kScratchRegister);
     return kScratchRegister;
   }
-  Move(kScratchRegister, source);
+  if (SmiValuesAre32Bits()) {
+    Move(kScratchRegister, source);
+  } else {
+    movl(kScratchRegister, Immediate(source));
+  }
   return kScratchRegister;
 }
 
@@ -1135,20 +1139,32 @@ void TurboAssembler::Move(Register dst, ExternalReference ext) {
 
 void MacroAssembler::SmiTag(Register dst, Register src) {
   STATIC_ASSERT(kSmiTag == 0);
+  DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
+#ifdef V8_COMPRESS_POINTERS
+  if (dst != src) {
+    movl(dst, src);
+  }
+  shll(dst, Immediate(kSmiShift));
+#else
   if (dst != src) {
     movq(dst, src);
   }
-  DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
   shlq(dst, Immediate(kSmiShift));
+#endif
 }
 
 void TurboAssembler::SmiUntag(Register dst, Register src) {
   STATIC_ASSERT(kSmiTag == 0);
+  DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
+#ifdef V8_COMPRESS_POINTERS
+  movsxlq(dst, src);
+  sarq(dst, Immediate(kSmiShift));
+#else
   if (dst != src) {
     movq(dst, src);
   }
-  DCHECK(SmiValuesAre32Bits() || SmiValuesAre31Bits());
   sarq(dst, Immediate(kSmiShift));
+#endif
 }
 
 void TurboAssembler::SmiUntag(Register dst, Operand src) {
@@ -1160,10 +1176,11 @@ void TurboAssembler::SmiUntag(Register dst, Operand src) {
     DCHECK(SmiValuesAre31Bits());
 #ifdef V8_COMPRESS_POINTERS
     movsxlq(dst, src);
+    sarq(dst, Immediate(kSmiShift));
 #else
     movq(dst, src);
-#endif
     sarq(dst, Immediate(kSmiShift));
+#endif
   }
 }
 
@@ -1283,12 +1300,9 @@ SmiIndex MacroAssembler::SmiToIndex(Register dst, Register src, int shift) {
     return SmiIndex(dst, times_1);
   } else {
     DCHECK(SmiValuesAre31Bits());
-    if (dst != src) {
-      mov_tagged(dst, src);
-    }
     // We have to sign extend the index register to 64-bit as the SMI might
     // be negative.
-    movsxlq(dst, dst);
+    movsxlq(dst, src);
     if (shift < kSmiShift) {
       sarq(dst, Immediate(kSmiShift - shift));
     } else if (shift != kSmiShift) {
