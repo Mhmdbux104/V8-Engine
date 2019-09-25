@@ -94,6 +94,8 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
       return ReduceJSResolvePromise(node);
     case IrOpcode::kJSLoadContext:
       return ReduceJSLoadContext(node);
+    case IrOpcode::kJSGetTemplateObject:
+      return ReduceJSGetTemplateObject(node);
     case IrOpcode::kJSLoadGlobal:
       return ReduceJSLoadGlobal(node);
     case IrOpcode::kJSStoreGlobal:
@@ -756,6 +758,21 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadContext(Node* node) {
     return Replace(value);
   }
   return NoChange();
+}
+
+Reduction JSNativeContextSpecialization::ReduceJSGetTemplateObject(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSGetTemplateObject, node->opcode());
+  GetTemplateObjectParameters const& parameters =
+      GetTemplateObjectParametersOf(node->op());
+  CHECK(parameters.feedback().IsValid());
+  SharedFunctionInfoRef shared(broker(), parameters.shared());
+  JSArrayRef template_object = shared.GetTemplateObject(
+      ObjectRef(broker(), parameters.description()),
+      FeedbackVectorRef(broker(), parameters.feedback().vector),
+      parameters.feedback().slot);
+  Node* value = jsgraph()->Constant(template_object);
+  ReplaceWithValue(node, value);
+  return Replace(value);
 }
 
 namespace {

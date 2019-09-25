@@ -93,6 +93,13 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
       FeedbackVectorRef(broker(), p.feedback().vector).Serialize();
       break;
     }
+    case IrOpcode::kJSGetTemplateObject: {
+      GetTemplateObjectParameters const& p =
+          GetTemplateObjectParametersOf(node->op());
+      FeedbackVectorRef(broker(), p.feedback().vector).Serialize();
+      // TODO(mvstanton): here, should I call shared().GetTemplateObject()?
+      break;
+    }
     case IrOpcode::kJSCreateWithContext: {
       ScopeInfoRef(broker(), ScopeInfoOf(node->op()));
       break;
