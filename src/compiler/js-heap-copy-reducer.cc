@@ -73,7 +73,9 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     }
     case IrOpcode::kJSCreateEmptyLiteralArray: {
       FeedbackParameter const& p = FeedbackParameterOf(node->op());
-      FeedbackVectorRef(broker(), p.feedback().vector).Serialize();
+      if (p.feedback().IsValid()) {
+        broker()->ProcessFeedbackForLiteral(p.feedback());
+      }
       break;
     }
     case IrOpcode::kJSCreateFunctionContext: {
@@ -85,12 +87,25 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     case IrOpcode::kJSCreateLiteralArray:
     case IrOpcode::kJSCreateLiteralObject: {
       CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
-      FeedbackVectorRef(broker(), p.feedback().vector).Serialize();
+      if (p.feedback().IsValid()) {
+        broker()->ProcessFeedbackForLiteral(p.feedback());
+      }
       break;
     }
     case IrOpcode::kJSCreateLiteralRegExp: {
       CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
-      FeedbackVectorRef(broker(), p.feedback().vector).Serialize();
+      if (p.feedback().IsValid()) {
+        broker()->ProcessFeedbackForRegExpLiteral(p.feedback());
+      }
+      break;
+    }
+    case IrOpcode::kJSGetTemplateObject: {
+      GetTemplateObjectParameters const& p =
+          GetTemplateObjectParametersOf(node->op());
+      SharedFunctionInfoRef shared(broker(), p.shared());
+      ObjectRef description(broker(), p.description());
+      shared.GetTemplateObject(description, p.feedback(),
+                               SerializationPolicy::kSerializeIfNeeded);
       break;
     }
     case IrOpcode::kJSCreateWithContext: {
