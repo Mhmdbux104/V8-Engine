@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f52c028_ec0f4575",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T17:57:53Z",
+      "side": 1,
+      "message": "Nit: InsertIntoRememberedSetAndGotoSlow?",
+      "range": {
+        "startLine": 322,
+        "startChar": 7,
+        "endLine": 322,
+        "endChar": 42
+      },
+      "revId": "b01f3d61ebb446d91bb7cd72b8a832d0d6b9e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7023fc_8d8c30e0",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T17:57:53Z",
+      "side": 1,
+      "message": "Nit: SetBitInCell?",
+      "range": {
+        "startLine": 350,
+        "startChar": 4,
+        "endLine": 350,
+        "endChar": 14
+      },
+      "revId": "b01f3d61ebb446d91bb7cd72b8a832d0d6b9e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd7ee08_11ffb93a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T17:57:53Z",
+      "side": 1,
+      "message": "In future it might be worthwhile to tune the size to be power of two (if possible).\nThat would allow use to merge Shr and Mul",
+      "range": {
+        "startLine": 373,
+        "startChar": 59,
+        "endLine": 373,
+        "endChar": 74
+      },
+      "revId": "b01f3d61ebb446d91bb7cd72b8a832d0d6b9e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48ece66_4b382c8f",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T17:57:53Z",
+      "side": 1,
+      "message": "If we compute cell_offset instead of index, then I think we can merge this Shl with the Shr in  WordAnd(WordShr(slot_index, SlotSet::kBitsPerCellLog2) above",
+      "range": {
+        "startLine": 392,
+        "startChar": 12,
+        "endLine": 392,
+        "endChar": 60
+      },
+      "revId": "b01f3d61ebb446d91bb7cd72b8a832d0d6b9e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
