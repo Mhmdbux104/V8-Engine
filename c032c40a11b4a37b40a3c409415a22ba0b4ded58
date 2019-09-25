@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee40fd32_1085c85f",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-25T10:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6abcf3ee_e008d278",
+      "revId": "c032c40a11b4a37b40a3c409415a22ba0b4ded58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b701ec0_461c82eb",
         "filename": "src/objects/code.cc",
         "patchSetId": 2
@@ -63,6 +81,30 @@
       "revId": "c032c40a11b4a37b40a3c409415a22ba0b4ded58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a190b202_c6a960f8",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-25T10:05:24Z",
+      "side": 1,
+      "message": "Sounds good. I\u0027ll leave the comment out for now since RO_SPACE Code objects still aren\u0027t allowed as of this patch, but I\u0027ll add the comments in the change that makes that possible.",
+      "parentUuid": "5410cf60_6d86f21e",
+      "range": {
+        "startLine": 674,
+        "startChar": 2,
+        "endLine": 674,
+        "endChar": 49
+      },
+      "revId": "c032c40a11b4a37b40a3c409415a22ba0b4ded58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
