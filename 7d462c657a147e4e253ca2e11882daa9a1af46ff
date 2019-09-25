@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6349f441_4ec2d910",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-09-25T21:13:39Z",
+      "side": 1,
+      "message": "Could you reuse the existing opcodes here as the instruction selection, and code gen is the same instead of adding new backend opcodes?",
+      "revId": "7d462c657a147e4e253ca2e11882daa9a1af46ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
