@@ -39,7 +39,7 @@ void CodeDesc::Initialize(CodeDesc* desc, Assembler* assembler,
 
   desc->origin = assembler;
 
-  CodeDesc::Verify(desc);
+  // CodeDesc::Verify(desc);
 }
 
 #ifdef DEBUG
