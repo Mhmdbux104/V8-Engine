@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fedc4c5_f0ed49cf",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T09:47:40Z",
+      "side": 0,
+      "message": "Maybe add InvalidateRecordedSlots::kYes to make it clear that the slots are invalidated.",
+      "range": {
+        "startLine": 164,
+        "startChar": 21,
+        "endLine": 164,
+        "endChar": 45
+      },
+      "revId": "9cf9e82a2af10827c3ff3e0faf0a2be101b52b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978a3dfb_aea58f82",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T09:47:40Z",
+      "side": 0,
+      "message": "ditto",
+      "range": {
+        "startLine": 238,
+        "startChar": 21,
+        "endLine": 238,
+        "endChar": 45
+      },
+      "revId": "9cf9e82a2af10827c3ff3e0faf0a2be101b52b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
