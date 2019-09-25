@@ -90,6 +90,7 @@ void Object::Print(std::ostream& os) const {  // NOLINT
     os << "Smi: " << std::hex << "0x" << Smi::ToInt(*this);
     os << std::dec << " (" << Smi::ToInt(*this) << ")\n";
   } else {
+    AllowHandleDereference allow;
     HeapObject::cast(*this).HeapObjectPrint(os);
   }
 }
