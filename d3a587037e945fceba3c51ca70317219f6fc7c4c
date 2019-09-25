@@ -69,6 +69,24 @@
       "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004a3779_84620d57",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9433,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-09-25T15:19:03Z",
+      "side": 1,
+      "message": "This might be a radical approach: But why don\u0027t we just turn the lazy accessor into a proper JSFunction the first time it\u0027s called? This way we could not only simplify this code, but also the IC code and TurboFan, and we get the same effect as an IC, but \"globally\". \n\nWDYT?",
+      "parentUuid": "baa7cef8_f56e1b5a",
+      "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
