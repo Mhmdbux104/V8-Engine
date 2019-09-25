@@ -211,6 +211,7 @@ void SimdScalarLowering::LowerGraph() {
   V(I8x16LeS)                     \
   V(I8x16LtU)                     \
   V(I8x16LeU)                     \
+  V(S8x16Swizzle)                 \
   V(S8x16Shuffle)
 
 MachineType SimdScalarLowering::MachineTypeFrom(SimdType simdType) {
@@ -1390,6 +1391,43 @@ void SimdScalarLowering::LowerNode(Node* node) {
             graph()->NewNode(machine()->Word32Xor(), rep_right[i], tmp2);
       }
       ReplaceNode(node, rep_node, num_lanes);
+      break;
+    }
+    case IrOpcode::kS8x16Swizzle: {
+      DCHECK_EQ(2, node->InputCount());
+      Node** rep_left = GetReplacementsWithType(node->InputAt(0), rep_type);
+      Node** rep_right = GetReplacementsWithType(node->InputAt(1), rep_type);
+      Node** rep_node = zone()->NewArray<Node*>(16);
+
+      // Push all 16 values into stack slot.
+      const Operator* store_op = machine()->Store(
+          StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier));
+      Node* stack_slot =
+          graph()->NewNode(machine()->StackSlot(MachineRepresentation::kWord8));
+      Node** st_nodes = zone()->NewArray<Node*>(16);
+      for (int i = 0; i < 16; i++) {
+        Node* st =
+            graph()->NewNode(store_op, stack_slot, mcgraph_->Int32Constant(i),
+                             rep_left[i], graph()->start(), graph()->start());
+        st_nodes[i] = st;
+        if (i > 0) {
+          // We want all the stores to happen first before any of the loads
+          // below, so connect them via effect edge from i-1 to i.
+          st_nodes[i - 1]->ReplaceInput(3, st);
+        }
+
+        // Only select lane when index is < 16, otherwise write 0 to lane.
+        Diamond d(graph(), common(),
+                  graph()->NewNode(machine()->Int32LessThan(), rep_right[i],
+                                   mcgraph_->Int32Constant(16)));
+        rep_node[i] = d.Phi(
+            MachineRepresentation::kWord8,
+            graph()->NewNode(machine()->Load(LoadRepresentation::Uint8()),
+                             stack_slot, rep_right[i], st, graph()->start()),
+            mcgraph_->Int32Constant(0));
+      }
+
+      ReplaceNode(node, rep_node, 16);
       break;
     }
     case IrOpcode::kS8x16Shuffle: {
