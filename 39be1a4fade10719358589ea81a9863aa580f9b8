@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35248573_791f2c3a",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-09-25T20:57:44Z",
+      "side": 1,
+      "message": "Nit: Are there operations that use more than one temp that need a generic helper function? If we don\u0027t anticipate having that can this be renamed to VisitROWithTemp instead?",
+      "revId": "39be1a4fade10719358589ea81a9863aa580f9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
