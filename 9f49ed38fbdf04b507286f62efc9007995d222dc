@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2291d766_a196546a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3424,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-09-25T20:08:06Z",
+      "side": 1,
+      "message": "Named it smi_handler, to make it more consistent with HandleStoreICHandlerCase,",
+      "range": {
+        "startLine": 3424,
+        "startChar": 12,
+        "endLine": 3424,
+        "endChar": 26
+      },
+      "revId": "9f49ed38fbdf04b507286f62efc9007995d222dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22bd3029_b401ddc6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-09-25T20:08:06Z",
+      "side": 1,
+      "message": "Should we add support for this case as well?\nAs this seems to be the only case that uses the builtin StoreInArrayLiteralIC_Slow.\nsupporting this, can help us get rid of the builtins StoreInArrayLiteralIC_Slow_Standard, StoreInArrayLiteralIC_Slow_GrowNoTransitionHandleCOW, and similar.",
+      "range": {
+        "startLine": 1880,
+        "startChar": 7,
+        "endLine": 1880,
+        "endChar": 78
+      },
+      "revId": "9f49ed38fbdf04b507286f62efc9007995d222dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
