@@ -285,6 +285,30 @@
       "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "022e6a21_98439bc5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-25T08:18:00Z",
+      "side": 1,
+      "message": "Ack. Thanks! That sounds preferable from my side as well.",
+      "parentUuid": "45164795_835705d6",
+      "range": {
+        "startLine": 2687,
+        "startChar": 0,
+        "endLine": 2688,
+        "endChar": 34
+      },
+      "revId": "3c776030568dcfb546a23fa89c335b7bf50e2e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
