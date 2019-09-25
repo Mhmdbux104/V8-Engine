@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a09d4aba_ed3ff862",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "nit: it\u0027s",
+      "range": {
+        "startLine": 57,
+        "startChar": 69,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b82161_46c4b190",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "nit: sets",
+      "range": {
+        "startLine": 64,
+        "startChar": 37,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad1b52a_010884b3",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "nit: double first?\n\nThe arguments to this function aren\u0027t fully explained here but you could say something like (see above for argument desriptions) as I read this function first and didn\u0027t see the descriptions above",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f701468_8b833441",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "Nit: whether",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6513beea_1bdfc52b",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "I think this should say \u0027the child\u0027 given this is a trie and there can only be one matching child or no matching child.\n\nAlso \u0027if no such child is found\u0027 below",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1614624c_727654cb",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "Could you add an inline comment each time you call this function? I think that would make its purpose clearer and also save the reader having to go and look up the bytecode in another file to figure out what offset 4 is. Plus it expresses the intention explicitly (here, only replace this sequence if the final GOTO points to the start of the sequence).",
+      "range": {
+        "startLine": 475,
+        "startChar": 7,
+        "endLine": 475,
+        "endChar": 29
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91aa81e6_11438b75",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "beginning",
+      "range": {
+        "startLine": 572,
+        "startChar": 24,
+        "endLine": 572,
+        "endChar": 29
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c919758_b52019d8",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "This is only used in the else so you could push it down there?",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 30
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102fff21_6f9f5577",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "It is kind of strange that in the function you modify pc (an input argument) but have to save it here in sequence_start because you need the original again later. Could you create a new variable e.g. current_pc and modify that instead? You could call the input start_pc instead of current_pc if that reduces confusion. Or something like that.",
+      "range": {
+        "startLine": 622,
+        "startChar": 23,
+        "endLine": 622,
+        "endChar": 25
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5261dbea_d5bd4aee",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "If I\u0027m understanding this correctly then valid_seq_end-\u003eSequenceLength() should \u003d\u003d pc at this point. You could DHCECK that (modulo changes requested above).",
+      "range": {
+        "startLine": 638,
+        "startChar": 11,
+        "endLine": 638,
+        "endChar": 43
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a793e5_9ac6717f",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "Please add { to these single line ifs, it\u0027s strong preference in V8 (even though our style guide doesn\u0027t require it)",
+      "range": {
+        "startLine": 767,
+        "startChar": 51,
+        "endLine": 767,
+        "endChar": 52
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e9ad76_4e31c298",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-25T15:39:38Z",
+      "side": 1,
+      "message": "Suggestion: use a range based for loop for readability?\n\n    for (auto jump_pair : jump_edges)\n\nor\n\n    for (std::pair\u003cint, int\u003e source_destination_pair : jump_edges)",
+      "range": {
+        "startLine": 789,
+        "startChar": 7,
+        "endLine": 790,
+        "endChar": 18
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
