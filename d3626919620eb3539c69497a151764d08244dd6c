@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f8e6733a_5c61c8d2",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-25T10:00:09Z",
+      "side": 1,
+      "message": "Yes because we want to continue walking up effect chain and optimize other unrelated memory operations (e.g., we even do EnqueueUses for VisitOtherEffect which definitely doesn\u0027t do anything for to the node, but is there to ensure we walk the whole effect chain).",
+      "parentUuid": "eb11c5a8_1b4f7627",
+      "revId": "d3626919620eb3539c69497a151764d08244dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32b6c578_b9f7b103",
         "filename": "src/compiler/memory-optimizer.cc",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-25T09:55:43Z",
       "side": 1,
       "message": "Here you\u0027re changing the control flow for the case where allocation_folding_ is not kDoAllocationFolding. Could you explain why that\u0027s okay?",
+      "revId": "d3626919620eb3539c69497a151764d08244dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253d59b9_b9f77c58",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-09-25T10:00:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure why it was like it was previously, but if we aren\u0027t doing allocation folding we don\u0027t need to create an open AllocationState since we for sure aren\u0027t going to fold anything else into it. We would actually have been creating slightly less efficient code with allocation folding off (emitting a few extra nodes to potentially allow patching of the allocation later even though we would never do that), but now we just do the normal non-folded allocation logic.",
+      "parentUuid": "32b6c578_b9f7b103",
       "revId": "d3626919620eb3539c69497a151764d08244dd6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
