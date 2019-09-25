@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c68cb4_9639fbf7",
+        "filename": "src/regexp/regexp-bytecode-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "What is the key, what is the value?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042744a6_e323ead0",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "What\u0027s the key/value for all these?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1405fe5c_e9427ebc",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "q: the order of these calls is not important, is it? Why not initialize jump_source_fixups_ with these sentinel values (also the trailing sentinel) to make this method cleaner?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4de423_7d6df3f2",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "Let\u0027s at least leave a TODO to replace this with a stack-allocated data structure :)",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9efd0b46_414d56a4",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "q: is this ever not equal to optimized_bytecode_buffer_.end()?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e65964_72347c3a",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "\u0027Overwrite\u0027?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6006aea0_b34b4a33",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "Same here, end()?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2748cc64_6a849c9c",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda31737_e9f7bff5",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "nit: bytecode",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202a5ed9_93fd2c6a",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "Oh let\u0027s please be extra-explicit here and static_cast\u003cuintptr_t\u003e both sides, also the other spots.",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5363bc_bcfa5b9f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "The other way around, \u0027between the switch statement and this label\u0027, right? \n\nWdyt of calling the label switch_continuation or so?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb6bcaf_3a0cf346",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T13:01:53Z",
+      "side": 1,
+      "message": "Is the \u0027{}\u0027 needed?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
