@@ -73,7 +73,8 @@ class PersistentMap {
   }
 
   // Add or overwrite an existing key-value pair.
-  void Set(Key key, Value value);
+  // Returns {true} if a value was added.
+  bool Set(Key key, Value value);
 
   bool operator==(const PersistentMap& other) const {
     if (tree_ == other.tree_) return true;
@@ -375,13 +376,13 @@ class PersistentMap<Key, Value, Hasher>::double_iterator {
 };
 
 template <class Key, class Value, class Hasher>
-void PersistentMap<Key, Value, Hasher>::Set(Key key, Value value) {
+bool PersistentMap<Key, Value, Hasher>::Set(Key key, Value value) {
   HashValue key_hash = HashValue(Hasher()(key));
   std::array<const FocusedTree*, kHashBits> path;
   int length = 0;
   const FocusedTree* old = FindHash(key_hash, &path, &length);
   ZoneMap<Key, Value>* more = nullptr;
-  if (!(GetFocusedValue(old, key) != value)) return;
+  if (!(GetFocusedValue(old, key) != value)) return false;
   if (old && !(old->more == nullptr && old->key_value.key() == key)) {
     more = new (zone_->New(sizeof(*more))) ZoneMap<Key, Value>(zone_);
     if (old->more) {
@@ -403,6 +404,7 @@ void PersistentMap<Key, Value, Hasher>::Set(Key key, Value value) {
     tree->path(i) = path[i];
   }
   *this = PersistentMap(tree, zone_, def_value_);
+  return true;
 }
 
 template <class Key, class Value, class Hasher>
