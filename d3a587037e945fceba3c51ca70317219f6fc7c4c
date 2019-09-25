@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4bb84ae7_950a232e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9426,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-09-25T13:51:02Z",
+      "side": 1,
+      "message": "Also I don\u0027t think you need the debug info bailout anymore, since all lazy accessorpairs will be forcibly materialized (i.e. turned into pairs of JSFunctions) when API breakpoints are set.",
+      "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80d9ff52_a2391100",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2019-09-25T10:07:18Z",
       "side": 1,
       "message": "I don\u0027t remember why I stopped working on this back then, but I think the context here is wrong, and needs to be the creation context.",
+      "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078175fb_159b0959",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9433,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-09-25T13:51:02Z",
+      "side": 1,
+      "message": "Thinking more about this, I think you need to thread through the holder where the property was found to this place, and get the creation context from the holder.",
+      "parentUuid": "80d9ff52_a2391100",
       "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
