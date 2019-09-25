@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0d71a15_2a0efb8d",
+        "filename": "tools/debug_helper/debug-helper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-09-25T22:29:31Z",
+      "side": 1,
+      "message": "Is having a size prefix in a struct preferable to just having the char** list terminate with a null pointer?",
+      "revId": "11a479799fa8eafa85480860e18788868b2030e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
