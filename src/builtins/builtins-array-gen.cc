@@ -2101,6 +2101,7 @@ void ArrayBuiltinsAssembler::GenerateConstructor(
 
     BIND(&small_smi_size);
     {
+      array_size_smi = NormalizeSmiIndex(array_size_smi);
       TNode<JSArray> array = AllocateJSArray(
           elements_kind, array_map, array_size_smi, array_size_smi,
           mode == DONT_TRACK_ALLOCATION_SITE ? TNode<AllocationSite>()
