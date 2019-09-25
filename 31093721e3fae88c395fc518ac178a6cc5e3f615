@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eadc1669_aa893398",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a09d4aba_ed3ff862",
+      "range": {
+        "startLine": 57,
+        "startChar": 69,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6b82161_46c4b190",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc29329_481e7513",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b82161_46c4b190",
+      "range": {
+        "startLine": 64,
+        "startChar": 37,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e8b9d644_84c3493e",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "I added explicit comments describing the arguments.",
+      "parentUuid": "3ad1b52a_010884b3",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f701468_8b833441",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c219ee_b8861736",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f701468_8b833441",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3677d11c_3c044897",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6513beea_1bdfc52b",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1614624c_727654cb",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a068e743_d5389f7e",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1614624c_727654cb",
+      "range": {
+        "startLine": 475,
+        "startChar": 7,
+        "endLine": 475,
+        "endChar": 29
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8134db6d_fbf2e647",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91aa81e6_11438b75",
+      "range": {
+        "startLine": 572,
+        "startChar": 24,
+        "endLine": 572,
+        "endChar": 29
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c919758_b52019d8",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 8
@@ -183,6 +351,30 @@
       "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625a714f_e377e993",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c919758_b52019d8",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 30
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6e01530c_3c45db4f",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102fff21_6f9f5577",
+      "range": {
+        "startLine": 622,
+        "startChar": 23,
+        "endLine": 622,
+        "endChar": 25
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5261dbea_d5bd4aee",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 8
@@ -220,6 +436,30 @@
       "writtenOn": "2019-09-25T15:39:38Z",
       "side": 1,
       "message": "If I\u0027m understanding this correctly then valid_seq_end-\u003eSequenceLength() should \u003d\u003d pc at this point. You could DHCECK that (modulo changes requested above).",
+      "range": {
+        "startLine": 638,
+        "startChar": 11,
+        "endLine": 638,
+        "endChar": 43
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17458ad4_675b7142",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "No not really. I think you mean valid_seq_end-\u003eSequenceLength() \u003d\u003d current_pc - start_pc, but that also doesn\u0027t hold.\nExample:\nYou have 2 sequences defined:\nA -\u003e B -\u003e C and A -\u003e B -\u003e C -\u003e D -\u003e E (with some argument check on E).\nAnd assume the argument check on E fails.\nThen the longest VALID sequence is A -\u003e B -\u003e C but current_pc points to E. Does this make sense?",
+      "parentUuid": "5261dbea_d5bd4aee",
       "range": {
         "startLine": 638,
         "startChar": 11,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "7a2256f9_e1f3a9f0",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a793e5_9ac6717f",
+      "range": {
+        "startLine": 767,
+        "startChar": 51,
+        "endLine": 767,
+        "endChar": 52
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e9ad76_4e31c298",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 8
@@ -275,6 +539,30 @@
       "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c6d89c_cfba2fc7",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "I\u0027m feeling so 2003 now :/",
+      "parentUuid": "b4e9ad76_4e31c298",
+      "range": {
+        "startLine": 789,
+        "startChar": 7,
+        "endLine": 790,
+        "endChar": 18
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

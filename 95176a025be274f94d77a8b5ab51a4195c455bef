@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1bdc598f_95bf5e3b",
+        "filename": "src/regexp/regexp-bytecode-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c68cb4_9639fbf7",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "042744a6_e323ead0",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76773102_dddc7b19",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Added comments",
+      "parentUuid": "042744a6_e323ead0",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "dcdecd26_45cb5e1f",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "In general, the order is important (As the fixup is added to the previous fixup). In the special case of sentinels it is not important, so moved this to the constructor.\nThis way I was also able to change the ifs into DCHECKs in AddJumpSourceFixup() and AddJumpDestinationFixup()",
+      "parentUuid": "1405fe5c_e9427ebc",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f4de423_7d6df3f2",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c56532_1d02078a",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4de423_7d6df3f2",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5683e778_99758667",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efd0b46_414d56a4",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55e65964_72347c3a",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd63982_852399d3",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e65964_72347c3a",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "64f0d1ed_6685d9c6",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6006aea0_b34b4a33",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2748cc64_6a849c9c",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 7
@@ -135,6 +261,24 @@
       "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a512e3af_33e3944a",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2748cc64_6a849c9c",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "749ec1de_b9503fb9",
+        "filename": "src/regexp/regexp-bytecode-peephole.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda31737_e9f7bff5",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "202a5ed9_93fd2c6a",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 7
@@ -169,6 +331,24 @@
       "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5596dca_cf81470e",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "202a5ed9_93fd2c6a",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "9f31936b_a4cd8b89",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Actually both... instructions before will never ever be executed and instructions after only in switch based dispatch in a DO..WHILE manner.. I think both should be avoided.\n\nrenamed to switch_dispatch_continuation",
+      "parentUuid": "ca5363bc_bcfa5b9f",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fb6bcaf_3a0cf346",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 7
@@ -200,6 +398,24 @@
       "writtenOn": "2019-09-25T13:01:53Z",
       "side": 1,
       "message": "Is the \u0027{}\u0027 needed?",
+      "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59157d46_fe8b8ac5",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-09-25T18:10:02Z",
+      "side": 1,
+      "message": "Unfortunately yes.. A \"statement\" is required after a label (empty statement is OK). I initially had a semicolon here, but clang-format only accepts {}.",
+      "parentUuid": "4fb6bcaf_3a0cf346",
       "revId": "95176a025be274f94d77a8b5ab51a4195c455bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
