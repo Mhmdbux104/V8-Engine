@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb11c5a8_1b4f7627",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T09:55:43Z",
+      "side": 1,
+      "message": "In all these methods, do we need to call EnqueueUses even when nothing changed?",
+      "revId": "d3626919620eb3539c69497a151764d08244dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b6c578_b9f7b103",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T09:55:43Z",
+      "side": 1,
+      "message": "Here you\u0027re changing the control flow for the case where allocation_folding_ is not kDoAllocationFolding. Could you explain why that\u0027s okay?",
+      "revId": "d3626919620eb3539c69497a151764d08244dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
