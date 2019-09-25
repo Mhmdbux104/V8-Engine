@@ -4890,6 +4890,13 @@ class V8_EXPORT ArrayBuffer : public Object {
                                 std::shared_ptr<BackingStore> backing_store);
 
   /**
+   * Returns a new standalone backing store that is allocated using the array
+   * buffer allocator and can be later passed to ArrayBuffer::New.
+   */
+  static std::unique_ptr<BackingStore> NewBackingStore(Isolate* isolate,
+                                                       size_t byte_length);
+
+  /**
    * Returns true if ArrayBuffer is externalized, that is, does not
    * own its memory block.
    */
@@ -5338,6 +5345,13 @@ class V8_EXPORT SharedArrayBuffer : public Object {
    */
   static Local<SharedArrayBuffer> New(
       Isolate* isolate, std::shared_ptr<BackingStore> backing_store);
+
+  /**
+   * Returns a new standalone backing store that is allocated using the array
+   * buffer allocator and can be later passed to SharedArrayBuffer::New.
+   */
+  static std::unique_ptr<BackingStore> NewBackingStore(Isolate* isolate,
+                                                       size_t byte_length);
 
   /**
    * Create a new SharedArrayBuffer over an existing memory block. Propagate
