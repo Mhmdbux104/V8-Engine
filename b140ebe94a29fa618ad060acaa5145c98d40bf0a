@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7452f71_855bdbb2",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-25T10:18:54Z",
+      "side": 1,
+      "message": "suggestion: We could add a message text here and then check against that in line 402 below (i.e. third parameter to assertThrows).",
+      "range": {
+        "startLine": 367,
+        "startChar": 26,
+        "endLine": 367,
+        "endChar": 28
+      },
+      "revId": "b140ebe94a29fa618ad060acaa5145c98d40bf0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
