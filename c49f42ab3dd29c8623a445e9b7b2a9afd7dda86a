@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0242aeb_2071ad83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-25T14:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8649c6f_53a7f082",
+      "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f16df6e4_27817eef",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c755e9e_b8ea667c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-25T14:25:02Z",
+      "side": 1,
+      "message": "Sorry for noise. This was an unfinished attempt to hoist smi index normalization from CSA::ElementOffsetFromIndex().",
+      "parentUuid": "f16df6e4_27817eef",
+      "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "21eced9b_d8b538b3",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-25T14:25:02Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "7242c807_3a936308",
+      "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ff72a51_9400de9a",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750836e3_9a9087cb",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-25T14:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff72a51_9400de9a",
+      "revId": "c49f42ab3dd29c8623a445e9b7b2a9afd7dda86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
