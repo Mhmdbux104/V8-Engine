@@ -22,6 +22,30 @@
       "revId": "c5738ad2281dbcc6e5be28cc7707c4cafb8f3714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31878620_6488bb94",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-25T12:24:49Z",
+      "side": 1,
+      "message": "Deprecation: https://crrev.com/c/1824944/1/include/v8.h\n\nI\u0027ll put this CL on hold until the next branch point.",
+      "parentUuid": "3ce95847_c77acd38",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 58
+      },
+      "revId": "c5738ad2281dbcc6e5be28cc7707c4cafb8f3714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
