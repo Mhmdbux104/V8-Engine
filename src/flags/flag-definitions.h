@@ -1515,7 +1515,7 @@ DEFINE_BOOL(interpreted_frames_native_stack, false,
             "profilers).")
 #endif
 
-DEFINE_BOOL_READONLY(use_decompression_elimination, true,
+DEFINE_BOOL_READONLY(use_decompression_elimination, false,
                      "enable the decompression elimination system when "
                      "pointer compression is enabled.")
 
