@@ -2671,6 +2671,38 @@ WASM_SIMD_TEST(S8x16Concat) {
   }
 }
 
+#ifdef V8_TARGET_ARCH_X64
+WASM_SIMD_TEST(S8x16Swizzle) {
+  // RunBinaryLaneOpTest set up the two globals to be consecutive integers,
+  // [0-15] and [16-31]. Using [0-15] as the indices will not sufficiently test
+  // swizzle since the expected result is a no-op, using [16-31] will result in
+  // all 0s. So we set up our own inputs here. The input vector is [15-0], and
+  // the indcies will select all the even lanes from [0-32], only [0-14] are
+  // valid, the rest are out of range and thus 0.
+  WasmRunner<int32_t> r(execution_tier, lower_simd);
+  uint8_t* src0 = r.builder().AddGlobal<uint8_t>(kWasmS128);
+  uint8_t* src1 = r.builder().AddGlobal<uint8_t>(kWasmS128);
+  static const int kElems = kSimd128Size / sizeof(uint8_t);
+  for (int i = 0; i < kElems; i++) {
+    WriteLittleEndianValue<uint8_t>(&src0[i], kElems - i - 1);
+    WriteLittleEndianValue<uint8_t>(&src1[i], 2 * i);
+  }
+  BUILD(
+      r,
+      WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(kExprS8x16Swizzle, WASM_GET_GLOBAL(0),
+                                         WASM_GET_GLOBAL(1))),
+      WASM_ONE);
+
+  const std::array<uint8_t, 16> expected = {15, 13, 11, 9, 7, 5, 3, 1,
+                                            0,  0,  0,  0, 0, 0, 0, 0};
+
+  CHECK_EQ(1, r.Call());
+  for (size_t i = 0; i < expected.size(); i++) {
+    CHECK_EQ(ReadLittleEndianValue<uint8_t>(&src0[i]), expected[i]);
+  }
+}
+#endif  // V8_TARGET_ARCH_X64
+
 // Combine 3 shuffles a, b, and c by applying both a and b and then applying c
 // to those two results.
 Shuffle Combine(const Shuffle& a, const Shuffle& b, const Shuffle& c) {
