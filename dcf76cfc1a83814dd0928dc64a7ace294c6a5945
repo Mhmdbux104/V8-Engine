@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef8bae7e_9fe877d1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "Just use Handle\u003cObject\u003e here.",
+      "range": {
+        "startLine": 2095,
+        "startChar": 2,
+        "endLine": 2095,
+        "endChar": 11
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3fa1d8_11146a3d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 794,
+        "startChar": 29,
+        "endLine": 794,
+        "endChar": 43
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39c414b_3947a597",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "This is already a FeedbackSource.",
+      "range": {
+        "startLine": 1160,
+        "startChar": 44,
+        "endLine": 1160,
+        "endChar": 58
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "addd87cb_af1dcdb1",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "We already have this as DCHECK in GetFeedback. Can you please also add it to HasFeedback? One of the two is guaranteed to get called, so we can then remove the CHECK here.",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90176aba_9c2c1263",
+        "filename": "src/compiler/js-create-lowering.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "Please move to after all the JSCreate ops.",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baaeea06_ed2a94b4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "I think we should make {description} have type TemplateObjectDescriptionRef (you\u0027ll have to add a that).",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf991296_caac0074",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4420,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "I\u0027d like to avoid using the low-level GetOrCreateData. You can do:\n\nAllocationSiteRef site(handle(isolate(), object)));\nif (site.IsFastLiteral()) { ... }\n\nSimilarly below.\n\nIf one of the Serialize methods is available on the Data but not on the Ref, just add it there too.",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de0c37d_3776e192",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "I don\u0027t like this one, because it\u0027s unclear from the name how it relates to the other two. How about ...ForArrayOrObjectLiteral? (Assuming that\u0027s what it is.)",
+      "range": {
+        "startLine": 151,
+        "startChar": 27,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcdac769_304b9f5d",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "TemplateObjectDescription",
+      "range": {
+        "startLine": 603,
+        "startChar": 37,
+        "endLine": 603,
+        "endChar": 43
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3e6534_d2571cb1",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "TemplateObjectDescription",
+      "range": {
+        "startLine": 608,
+        "startChar": 9,
+        "endLine": 608,
+        "endChar": 15
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cefdc54e_a41e4385",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "TemplateObjectDescription",
+      "range": {
+        "startLine": 613,
+        "startChar": 9,
+        "endLine": 613,
+        "endChar": 15
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "757e4e2e_a2e05763",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "Please move this down a little.",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c725264_97dc8edf",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-25T13:05:15Z",
+      "side": 1,
+      "message": "Please keep sorted.",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
