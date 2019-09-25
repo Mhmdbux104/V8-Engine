@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ce95847_c77acd38",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-09-25T12:04:06Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s have one release of V8 that has the function marked as deprecated but fully functional: https://v8.dev/docs/api",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 58
+      },
+      "revId": "c5738ad2281dbcc6e5be28cc7707c4cafb8f3714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
