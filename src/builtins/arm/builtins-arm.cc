@@ -1177,9 +1177,10 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // Get bytecode array and bytecode offset from the stack frame.
   __ ldr(kInterpreterBytecodeArrayRegister,
          MemOperand(fp, InterpreterFrameConstants::kBytecodeArrayFromFp));
+  // Untag while loading.
   __ ldr(kInterpreterBytecodeOffsetRegister,
-         MemOperand(fp, InterpreterFrameConstants::kBytecodeOffsetFromFp));
-  __ SmiUntag(kInterpreterBytecodeOffsetRegister);
+         MemOperand(fp, InterpreterFrameConstants::kBytecodeOffsetFromFp, ASR,
+                    kSmiTagSize));
 
   // Either return, or advance to the next bytecode and dispatch.
   Label do_return;
