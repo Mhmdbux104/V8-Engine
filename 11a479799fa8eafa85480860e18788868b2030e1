@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc253a1a_e3f0282f",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:25:29Z",
+      "side": 1,
+      "message": "Nit: could you make this `const char* const` or even `constexpr char[]`?",
+      "revId": "11a479799fa8eafa85480860e18788868b2030e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0d71a15_2a0efb8d",
         "filename": "tools/debug_helper/debug-helper.h",
         "patchSetId": 4
