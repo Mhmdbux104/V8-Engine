@@ -1597,6 +1597,24 @@
     },
     {
       "key": {
+        "uuid": "4ad81742_7a835f55",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:47:22Z",
+      "side": 1,
+      "message": "So just to close the loop, we currently already test this config on the msvc bot. Could you still file a bug to potentially create a dedicated bot for this, IIRC there was talk about removing MSVC builds at some point.",
+      "parentUuid": "d94ded1d_5d304ebe",
+      "revId": "acc0e801e78a2012f87901667cf430dfecfb3092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b920aae8_080d5afa",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
