@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "350cbaab_b12e68a2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T10:57:19Z",
+      "side": 1,
+      "message": "\u003e Regarding use, the intention is to allow Santiago to work on the new reducer (which will be enabled when this flag is disabled) then once that is ready flip the implementation in one go by flipping the flag. It won\u0027t be independently tested on the bots till we flip the flag, but since this is temporary it should be ok.\n\nIs there an estimate how long it\u0027ll take until this flag is flipped and removed? If it\u0027s longer than a 2 weeks or so, did you consider bot coverage to make sure neither configuration breaks during the transition?",
+      "parentUuid": "d932f766_79349268",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f27a6579_91fd2084",
         "filename": "test/cctest/test-poison-disasm-arm64.cc",
         "patchSetId": 7
