@@ -472,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "a7a1c765_8c952927",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-26T13:38:44Z",
+      "side": 1,
+      "message": "Ah ok that makes sense. I didn\u0027t think about the case where you have overlapping valid sequences like that",
+      "parentUuid": "17458ad4_675b7142",
+      "range": {
+        "startLine": 638,
+        "startChar": 11,
+        "endLine": 638,
+        "endChar": 43
+      },
+      "revId": "31093721e3fae88c395fc518ac178a6cc5e3f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58a793e5_9ac6717f",
         "filename": "src/regexp/regexp-bytecode-peephole.cc",
         "patchSetId": 8
