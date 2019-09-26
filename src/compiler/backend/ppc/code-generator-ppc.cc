@@ -1019,11 +1019,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #endif
       break;
     case kArchCallCFunction: {
-      int const num_parameters = MiscField::decode(instr->opcode());
+      int num_parameters = MiscField::decode(instr->opcode());
+      bool hasFunctionDescriptor = false;
       Label start_call;
       bool isWasmCapiFunction =
           linkage()->GetIncomingDescriptor()->IsWasmCapiFunction();
 #if defined(_AIX)
+      // on AIX the least significant bit of MiscField is used to indicate if
+      // CFunction has a function descriptor or not.
+      num_parameters >>= 1;
+      hasFunctionDescriptor = MiscField::decode(instr->opcode()) % 2;
       // AIX/PPC64BE Linux uses a function descriptor
       // and emits 2 extra Load instrcutions under CallCFunctionHelper.
       constexpr int offset = 11 * kInstrSize;
@@ -1041,10 +1046,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       if (instr->InputAt(0)->IsImmediate()) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_parameters);
+        __ CallCFunction(ref, num_parameters, hasFunctionDescriptor);
       } else {
         Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_parameters);
+        __ CallCFunction(func, num_parameters, hasFunctionDescriptor);
       }
       // TODO(miladfar): In the above block, kScratchReg must be populated with
       // the strictly-correct PC, which is the return address at this spot. The
