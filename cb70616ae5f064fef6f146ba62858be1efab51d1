@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f66e9a_d42ad761",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3929,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-26T12:59:35Z",
+      "side": 1,
+      "message": "Just for my information - so the only possible data missing from a (serialized) function when it shows up as a candidate for inlining is the bytecode array?",
+      "range": {
+        "startLine": 3929,
+        "startChar": 58,
+        "endLine": 3929,
+        "endChar": 74
+      },
+      "revId": "cb70616ae5f064fef6f146ba62858be1efab51d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef190cb2_4f590a0a",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-26T12:59:35Z",
+      "side": 1,
+      "message": "My bad for omitting this ref initially. How heavy is the Ref copying?",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "cb70616ae5f064fef6f146ba62858be1efab51d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9858002e_dee2c227",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-26T12:59:35Z",
+      "side": 1,
+      "message": "Nit: this message doesn\u0027t add much information IMHO. Should we simplify it to \"not serialized\" instead or simply remove the additional description?",
+      "range": {
+        "startLine": 47,
+        "startChar": 46,
+        "endLine": 47,
+        "endChar": 74
+      },
+      "revId": "cb70616ae5f064fef6f146ba62858be1efab51d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff6925a_f9b88f25",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-09-26T12:59:35Z",
+      "side": 1,
+      "message": "As discussed offline, please move this to a separate CL.",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 67
+      },
+      "revId": "cb70616ae5f064fef6f146ba62858be1efab51d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
