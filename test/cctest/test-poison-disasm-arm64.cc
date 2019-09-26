@@ -22,6 +22,10 @@ const std::string kPReg =  // NOLINT(runtime/string)
 }  // namespace
 
 TEST(DisasmPoisonMonomorphicLoad) {
+  // Skip if we are using the smi-corrupting version of pointer compression.
+  // TODO(v8:7703, solanes): remove this when smi-corrupting becomes the norm.
+  if (!FLAG_turbo_decompression_elimination) return;
+
 #ifdef ENABLE_DISASSEMBLER
   if (i::FLAG_always_opt || !i::FLAG_opt) return;
 
@@ -69,6 +73,10 @@ TEST(DisasmPoisonMonomorphicLoad) {
 }
 
 TEST(DisasmPoisonPolymorphicLoad) {
+  // Skip if we are using the smi-corrupting version of pointer compression.
+  // TODO(v8:7703, solanes): remove this when smi-corrupting becomes the norm.
+  if (!FLAG_turbo_decompression_elimination) return;
+
 #ifdef ENABLE_DISASSEMBLER
   if (i::FLAG_always_opt || !i::FLAG_opt) return;
 
@@ -158,6 +166,10 @@ TEST(DisasmPoisonPolymorphicLoad) {
 }
 
 TEST(DisasmPoisonMonomorphicLoadFloat64) {
+  // Skip if we are using the smi-corrupting version of pointer compression.
+  // TODO(v8:7703, solanes): remove this when smi-corrupting becomes the norm.
+  if (!FLAG_turbo_decompression_elimination) return;
+
 #ifdef ENABLE_DISASSEMBLER
   if (i::FLAG_always_opt || !i::FLAG_opt) return;
 
