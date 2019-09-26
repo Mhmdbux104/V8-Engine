@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43b38773_11e66621",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-26T15:50:44Z",
+      "side": 1,
+      "message": "You could take advantage of conditional flags on any instruction to avoid the branches. This would become\n\n\n  // Update table to the wide scaled table.\n  __ add(bytecode_size_table, bytecode_size_table,\n         Operand(kIntSize * interpreter::Bytecodes::kBytecodeCount));\n  // Conditionally update table to the extra wide scaled table.\n  __ add(bytecode_size_table, bytecode_size_table,\n         Operand(kIntSize * interpreter::Bytecodes::kBytecodeCount), LeaveCC, ne);\n\nPrototype for add: https://cs.chromium.org/chromium/src/v8/src/codegen/arm/assembler-arm.h?sq\u003dpackage:chromium\u0026dr\u0026g\u003d0\u0026l\u003d435. This would save you 2 branch instructions.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 2,
+        "endLine": 1023,
+        "endChar": 49
+      },
+      "revId": "298ff685e4ca27fbf62e50623dd1234df592f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
