@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0871c345_fd22214f",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-26T11:22:49Z",
+      "side": 1,
+      "message": "jgruber: does this seem reasonable? This is needed for custom snapshots.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "fff69099ac6d8c79bc61de83cee7e60bb5805f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d74b82b_f7ec1d02",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-09-26T11:22:49Z",
+      "side": 1,
+      "message": "Does it make sense to keep this test?\n\nStringRepeat is not callable as it doesn\u0027t have JS linkage. Should this be changed to a JS linkage builtin?",
+      "range": {
+        "startLine": 3559,
+        "startChar": 0,
+        "endLine": 3559,
+        "endChar": 44
+      },
+      "revId": "fff69099ac6d8c79bc61de83cee7e60bb5805f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
