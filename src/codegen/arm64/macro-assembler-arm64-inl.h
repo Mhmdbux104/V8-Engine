@@ -1025,7 +1025,7 @@ void TurboAssembler::SmiUntag(Register dst, const MemOperand& src) {
   } else {
     DCHECK(SmiValuesAre31Bits());
     if (COMPRESS_POINTERS_BOOL) {
-      Ldrsw(dst, src);
+      Ldr(dst.W(), src);
     } else {
       Ldr(dst, src);
     }
