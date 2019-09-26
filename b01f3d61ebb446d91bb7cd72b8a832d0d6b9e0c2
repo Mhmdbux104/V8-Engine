@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06c917b6_0e0a6850",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-26T09:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f52c028_ec0f4575",
+      "range": {
+        "startLine": 322,
+        "startChar": 7,
+        "endLine": 322,
+        "endChar": 42
+      },
+      "revId": "b01f3d61ebb446d91bb7cd72b8a832d0d6b9e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc7023fc_8d8c30e0",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "71a3c0fd_ec3993d6",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-26T09:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7023fc_8d8c30e0",
+      "range": {
+        "startLine": 350,
+        "startChar": 4,
+        "endLine": 350,
+        "endChar": 14
+      },
+      "revId": "b01f3d61ebb446d91bb7cd72b8a832d0d6b9e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcd7ee08_11ffb93a",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-25T17:57:53Z",
       "side": 1,
       "message": "In future it might be worthwhile to tune the size to be power of two (if possible).\nThat would allow use to merge Shr and Mul",
+      "range": {
+        "startLine": 373,
+        "startChar": 59,
+        "endLine": 373,
+        "endChar": 74
+      },
+      "revId": "b01f3d61ebb446d91bb7cd72b8a832d0d6b9e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e37280_282b506c",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-26T09:52:07Z",
+      "side": 1,
+      "message": "I think we could probably get rid of the multiplication when we change our MemoryChunk to store a pointer to a Bucket-array instead of the SlotSet-array.",
+      "parentUuid": "dcd7ee08_11ffb93a",
       "range": {
         "startLine": 373,
         "startChar": 59,
