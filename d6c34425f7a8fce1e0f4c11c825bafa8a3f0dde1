@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f79f3625_3a9bbc66",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-09-26T15:27:17Z",
+      "side": 1,
+      "message": "How about a `DCHECK(IsImmediate())` here? Just to make it clear that a plain register is the same a shifted (by zero) register so we only have immediates left to handle.",
+      "revId": "d6c34425f7a8fce1e0f4c11c825bafa8a3f0dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3373a78c_5047e84b",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-09-26T15:27:17Z",
+      "side": 1,
+      "message": "Do we need `operand.ToW()` here?",
+      "revId": "d6c34425f7a8fce1e0f4c11c825bafa8a3f0dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dfcb128_374d20c4",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-09-26T15:27:17Z",
+      "side": 1,
+      "message": "Should it be `rhs.ToW()`?",
+      "revId": "d6c34425f7a8fce1e0f4c11c825bafa8a3f0dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
