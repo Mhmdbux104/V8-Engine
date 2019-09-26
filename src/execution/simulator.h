@@ -155,7 +155,7 @@ class GeneratedCode {
 #if defined(V8_TARGET_OS_WIN) && !defined(V8_OS_WIN)
     FATAL("Generated code execution not possible during cross-compilation.");
 #endif  // defined(V8_TARGET_OS_WIN) && !defined(V8_OS_WIN)
-    return fn_ptr_(args...);
+    return Call(args...);
   }
 #endif  // USE_SIMULATOR
 
