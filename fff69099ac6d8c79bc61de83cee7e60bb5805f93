@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9798973e_3a55cb1b",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T11:44:32Z",
+      "side": 1,
+      "message": "Don\u0027t know offhand unfortunately, will check back next week.",
+      "parentUuid": "0871c345_fd22214f",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "fff69099ac6d8c79bc61de83cee7e60bb5805f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d74b82b_f7ec1d02",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-26T11:22:49Z",
       "side": 1,
       "message": "Does it make sense to keep this test?\n\nStringRepeat is not callable as it doesn\u0027t have JS linkage. Should this be changed to a JS linkage builtin?",
+      "range": {
+        "startLine": 3559,
+        "startChar": 0,
+        "endLine": 3559,
+        "endChar": 44
+      },
+      "revId": "fff69099ac6d8c79bc61de83cee7e60bb5805f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba59335_10fca6e6",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T11:44:32Z",
+      "side": 1,
+      "message": "This test doesn\u0027t rely on JS linkage though, it uses CallStub. It verifies that the \n\n  options.inline_offheap_trampolines \u003d false;\n  options.use_pc_relative_calls_and_jumps \u003d false;\n  options.isolate_independent_code \u003d true;\n\nworks. As to whether the test still makes sense, I have to think about that, will check back next week.",
+      "parentUuid": "7d74b82b_f7ec1d02",
       "range": {
         "startLine": 3559,
         "startChar": 0,
