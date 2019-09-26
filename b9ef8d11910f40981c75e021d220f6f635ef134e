@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86bdcacd_c44920c5",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-09-26T14:16:50Z",
+      "side": 1,
+      "message": "This DCHECK is wrong. \n1. When function gets OSRed, function-\u003ecode() still points to interpreter entry trampoline. \n2. Even when the function has optimized code, it might not be running the optimized code and then get OSRed. The DCHECK is incorrect in this case as well.",
+      "revId": "b9ef8d11910f40981c75e021d220f6f635ef134e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
