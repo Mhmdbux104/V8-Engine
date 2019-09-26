@@ -16,6 +16,23 @@
       "revId": "19b30ae1315fe8a79bda2c8dacb47c74217e8276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0990159c_114b7d7b",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:37:19Z",
+      "side": 0,
+      "message": "The other parts of the system depend on FLAG_use_decompression_elimination, is it okay for this not to?",
+      "revId": "19b30ae1315fe8a79bda2c8dacb47c74217e8276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

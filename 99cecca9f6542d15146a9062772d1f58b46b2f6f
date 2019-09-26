@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce1402f7_1737b21f",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:37:19Z",
+      "side": 1,
+      "message": "What is this for? Would `#include \"src/flags/flags.h\"` help?",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a238f099_44bc89b0",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:37:19Z",
+      "side": 1,
+      "message": "So just for my understanding, the desired end state is to remove all these compressed representations, and kTagged* will represent both uncompressed\u0026compressed pointers?",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb02b63_bc0a8681",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:37:19Z",
+      "side": 1,
+      "message": "nit: as a turbofan flag, wdyt about \u0027turbo_decompression_elimination\u0027?\n\nAnd a question since the flag is read-only, how is this flag intended to be used? Just as a way to separate decomp-related code out from everything else?",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27a6579_91fd2084",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:37:19Z",
+      "side": 1,
+      "message": "Huh, `#if defined` on a constexpr bool? That doesn\u0027t seem right, does it?",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d755591_362ee090",
         "filename": "test/cctest/test-poison-disasm-arm64.cc",
         "patchSetId": 7
@@ -22,6 +90,23 @@
       "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9db108af_36131c6d",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-09-26T05:37:19Z",
+      "side": 1,
+      "message": "Did these instruction sequences exist somewhere previously? Could you link to the CL that removed them to make reviewing easier?",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
