@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "48d851c7_f4fe003d",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T14:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cacc5c55_7c846ebb",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a238f099_44bc89b0",
         "filename": "src/codegen/machine-type.h",
         "patchSetId": 7
@@ -69,6 +87,24 @@
       "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0946b0a4_a2f39b86",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T14:03:09Z",
+      "side": 1,
+      "message": "+1 to Ross\u0027 comment.",
+      "parentUuid": "ebe04213_aac6ed91",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "2d6986cc_d2c3a958",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T14:03:09Z",
+      "side": 1,
+      "message": "Updated the name.\n\nRegarding the flag on the bots, this would be a temporary compile time flag. If we go that route, keep in mind that we would need to create a new bot configuration as well.",
+      "parentUuid": "350cbaab_b12e68a2",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f27a6579_91fd2084",
         "filename": "test/cctest/test-poison-disasm-arm64.cc",
         "patchSetId": 7
@@ -157,6 +211,24 @@
       "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2e2e30_d91de199",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T14:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633a4ca9_e8093feb",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +279,30 @@
     },
     {
       "key": {
+        "uuid": "00888d9c_e77ca076",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T14:03:09Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. Done.",
+      "parentUuid": "f4e8107d_082e5948",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9db108af_36131c6d",
         "filename": "test/cctest/test-poison-disasm-arm64.cc",
         "patchSetId": 7
@@ -221,6 +317,24 @@
       "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e56e9230_e79f66a0",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T14:03:09Z",
+      "side": 1,
+      "message": "This test was added recently (https://chromium-review.googlesource.com/c/v8/v8/+/1645913) so we have no history to when pointer compression was enabled without the Compressed representations.",
+      "parentUuid": "9db108af_36131c6d",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
