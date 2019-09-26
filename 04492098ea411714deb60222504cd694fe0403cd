@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd47b21d_ef8b42cf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-26T18:55:07Z",
+      "side": 1,
+      "message": "nit: else-after-return is discouraged by the style guide",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73fc2d8c_c90dd832",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-26T18:55:07Z",
+      "side": 1,
+      "message": "nit: else-after-return is discouraged by the style guide",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd55d52_2a9e5d0d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-26T18:55:07Z",
+      "side": 1,
+      "message": "Just a question for understanding this better: does this already generate more efficient code than the other path? instead of a right-shift on word size we now take the 32-bit half, shift that, and sign-extend to 64 bits, right? Or can the sign-extension be optimized away for some reason?",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf4c835_7a3843ab",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3095,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-26T18:55:07Z",
+      "side": 1,
+      "message": "nit: stray newline",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
