@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b89dd6_ff5abefa",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-26T13:52:07Z",
+      "side": 1,
+      "message": "nit: Lets move this down two lines so that the \"ToList\" versions stick together.",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 47
+      },
+      "revId": "d17e6b14efeb65f86bffe204e1d58f72df7d0acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb8af1c7_2fe928eb",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-26T13:52:07Z",
+      "side": 1,
+      "message": "suggestion: Should we call this \"kExpectedLength\" instead for clarity?",
+      "range": {
+        "startLine": 247,
+        "startChar": 49,
+        "endLine": 247,
+        "endChar": 56
+      },
+      "revId": "d17e6b14efeb65f86bffe204e1d58f72df7d0acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c46220_a908467b",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-26T13:52:07Z",
+      "side": 1,
+      "message": "nit: Lets use a new message here that specifically says \"length mismatch\" instead of \"signature mismatch\". Also, if this message is specific to WebAssembly, then I think we should make that explicit in the builtin name by e.g. calling it \"IterableToFixedArrayForWasm\" instead.",
+      "range": {
+        "startLine": 271,
+        "startChar": 50,
+        "endLine": 271,
+        "endChar": 74
+      },
+      "revId": "d17e6b14efeb65f86bffe204e1d58f72df7d0acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2d3562_b5aab093",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-26T13:52:07Z",
+      "side": 1,
+      "message": "nit: Lets check part of the message of the TypeError. Using a regexp similar to {assertThrows(() \u003d\u003e ..., TypeError, /interesting part/)} as the third parameter allows to only look for a part of the message. Same applies to all uses of assertThrows below.",
+      "range": {
+        "startLine": 413,
+        "startChar": 2,
+        "endLine": 413,
+        "endChar": 61
+      },
+      "revId": "d17e6b14efeb65f86bffe204e1d58f72df7d0acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
