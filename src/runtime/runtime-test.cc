@@ -1051,8 +1051,8 @@ RUNTIME_FUNCTION(Runtime_GetWasmExceptionId) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, exception, 0);
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 1);
-  Handle<Object> tag =
-      WasmExceptionPackage::GetExceptionTag(isolate, exception);
+  Handle<Object> tag = WasmExceptionPackage::GetExceptionTag(
+      isolate, Handle<WasmExceptionPackage>::cast(exception));
   if (tag->IsWasmExceptionTag()) {
     Handle<FixedArray> exceptions_table(instance->exceptions_table(), isolate);
     for (int index = 0; index < exceptions_table->length(); ++index) {
@@ -1066,8 +1066,8 @@ RUNTIME_FUNCTION(Runtime_GetWasmExceptionValues) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, exception, 0);
-  Handle<Object> values_obj =
-      WasmExceptionPackage::GetExceptionValues(isolate, exception);
+  Handle<Object> values_obj = WasmExceptionPackage::GetExceptionValues(
+      isolate, Handle<WasmExceptionPackage>::cast(exception));
   CHECK(values_obj->IsFixedArray());  // Only called with correct input.
   Handle<FixedArray> values = Handle<FixedArray>::cast(values_obj);
   return *isolate->factory()->NewJSArrayWithElements(values);
