@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb8cd086_bb929a84",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-09-26T12:38:43Z",
+      "side": 1,
+      "message": "What about naming this something like BitcastTaggedToDataWord or BitcastTaggedToRawWord?",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "934535f0_b273471c",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
