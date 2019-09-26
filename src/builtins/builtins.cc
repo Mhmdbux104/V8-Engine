@@ -350,18 +350,29 @@ constexpr int OffHeapTrampolineGenerator::kBufferSize;
 }  // namespace
 
 // static
-Handle<Code> Builtins::GenerateOffHeapTrampolineFor(
-    Isolate* isolate, Address off_heap_entry, int32_t kind_specfic_flags) {
+Handle<Code> Builtins::GenerateOffHeapTrampolineFor(Isolate* isolate,
+                                                    Address off_heap_entry,
+                                                    int32_t kind_specfic_flags,
+                                                    bool read_only_code) {
   DCHECK_NOT_NULL(isolate->embedded_blob());
   DCHECK_NE(0, isolate->embedded_blob_size());
 
-  OffHeapTrampolineGenerator generator(isolate);
-  CodeDesc desc = generator.Generate(off_heap_entry);
+  if (read_only_code) {
+    CodeDesc desc;
 
-  return Factory::CodeBuilder(isolate, desc, Code::BUILTIN)
-      .set_self_reference(generator.CodeObject())
-      .set_read_only_data_container(kind_specfic_flags)
-      .Build();
+    return Factory::CodeBuilder(isolate, desc, Code::BUILTIN)
+        .set_read_only_data_container(kind_specfic_flags)
+        .set_read_only(true)
+        .Build();
+  } else {
+    OffHeapTrampolineGenerator generator(isolate);
+    CodeDesc desc = generator.Generate(off_heap_entry);
+
+    return Factory::CodeBuilder(isolate, desc, Code::BUILTIN)
+        .set_self_reference(generator.CodeObject())
+        .set_read_only_data_container(kind_specfic_flags)
+        .Build();
+  }
 }
 
 // static
@@ -417,6 +428,47 @@ bool Builtins::AllowDynamicFunction(Isolate* isolate, Handle<JSFunction> target,
   }
   if (*responsible_context == target->context()) return true;
   return isolate->MayAccess(responsible_context, target_global_proxy);
+}
+
+// static
+bool Builtins::TrampolineIsCallable(int builtin_index) {
+  if (Builtins::KindOf(builtin_index) == Builtins::TFJ) return true;
+  switch (builtin_index) {
+    case Builtins::kInterpreterEntryTrampoline:
+    case Builtins::kToNumber:
+    case Builtins::kI64ToBigInt:
+    case Builtins::kBigIntToI64:
+    case Builtins::kCompileLazy:
+    case Builtins::kCompileLazyDeoptimizedCode:
+    case Builtins::kAllocateHeapNumber:
+    case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
+    case Builtins::kCEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
+    case Builtins::kCEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtins::kCallFunction_ReceiverIsNullOrUndefined:
+    case Builtins::kCallFunction_ReceiverIsNotNullOrUndefined:
+    case Builtins::kCallFunction_ReceiverIsAny:
+    case Builtins::kCallBoundFunction:
+    case Builtins::kCall_ReceiverIsNullOrUndefined:
+    case Builtins::kCall_ReceiverIsNotNullOrUndefined:
+    case Builtins::kCall_ReceiverIsAny:
+    case Builtins::kArgumentsAdaptorTrampoline:
+    case Builtins::kHandleApiCall:
+    case Builtins::kInstantiateAsmJs:
+
+      // required for ia32
+    case Builtins::kI32PairToBigInt:
+    case Builtins::kBigIntToI32Pair:
+      return true;
+    default:
+      return false;
+  }
 }
 
 Builtins::Name ExampleBuiltinForTorqueFunctionPointerType(
