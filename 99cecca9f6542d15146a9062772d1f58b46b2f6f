@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "633a4ca9_e8093feb",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:20:58Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f27a6579_91fd2084",
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d755591_362ee090",
         "filename": "test/cctest/test-poison-disasm-arm64.cc",
         "patchSetId": 7
@@ -162,6 +180,30 @@
       "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4e8107d_082e5948",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:20:58Z",
+      "side": 1,
+      "message": "How about just disabling these tests for the new mode? This will avoid the churn of updating this test while you are improving the new mode.",
+      "parentUuid": "3d755591_362ee090",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "99cecca9f6542d15146a9062772d1f58b46b2f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
