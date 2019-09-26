@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99024eec_4ce293bc",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T17:45:03Z",
+      "side": 1,
+      "message": "Changed the if clause from is_immediate to is_reg to keep it consistent with the other arm version.",
+      "range": {
+        "startLine": 2219,
+        "startChar": 15,
+        "endLine": 2219,
+        "endChar": 21
+      },
+      "revId": "45206fb319b9225366c199d8667ab596c636e3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
