@@ -3646,13 +3646,13 @@ void JSFunctionRef::Serialize() {
 }
 
 bool JSBoundFunctionRef::serialized() const {
-  CHECK_NE(broker()->mode(), JSHeapBroker::kDisabled);
-  return data()->AsJSBoundFunction()->serialized();
+  return broker()->mode() == JSHeapBroker::kDisabled ||
+         data()->AsJSBoundFunction()->serialized();
 }
 
 bool JSFunctionRef::serialized() const {
-  CHECK_NE(broker()->mode(), JSHeapBroker::kDisabled);
-  return data()->AsJSFunction()->serialized();
+  return broker()->mode() == JSHeapBroker::kDisabled ||
+         data()->AsJSFunction()->serialized();
 }
 
 bool JSFunctionRef::IsSerializedForCompilation() const {
