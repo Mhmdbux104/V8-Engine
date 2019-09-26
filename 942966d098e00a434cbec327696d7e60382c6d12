@@ -70,6 +70,30 @@
       "revId": "942966d098e00a434cbec327696d7e60382c6d12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cc9945f_dd3759f7",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T17:59:23Z",
+      "side": 1,
+      "message": "I don\u0027t think we can remove it. intptr must contain properly sign-extended value. Those use cases that don\u0027t care about the upper 32 bits should use (not yet existing) SmiToInt32.",
+      "parentUuid": "2f91e686_ead31c4a",
+      "range": {
+        "startLine": 1162,
+        "startChar": 0,
+        "endLine": 1162,
+        "endChar": 22
+      },
+      "revId": "942966d098e00a434cbec327696d7e60382c6d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
