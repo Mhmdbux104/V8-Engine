@@ -22,6 +22,30 @@
       "revId": "b4820d0cc6d6b637568b14af6a01b8dd1e568a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22436ac_a111f7f5",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-09-26T15:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7fd157f_69d1cf7f",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 34
+      },
+      "revId": "b4820d0cc6d6b637568b14af6a01b8dd1e568a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
