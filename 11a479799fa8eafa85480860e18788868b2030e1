@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1babb376_81f10c59",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-26T23:15:39Z",
+      "side": 1,
+      "message": "Good idea, thanks! I often forget to use constexpr.",
+      "parentUuid": "dc253a1a_e3f0282f",
+      "revId": "11a479799fa8eafa85480860e18788868b2030e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0d71a15_2a0efb8d",
         "filename": "tools/debug_helper/debug-helper.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-25T22:29:31Z",
       "side": 1,
       "message": "Is having a size prefix in a struct preferable to just having the char** list terminate with a null pointer?",
+      "revId": "11a479799fa8eafa85480860e18788868b2030e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafabcfb_da0319eb",
+        "filename": "tools/debug_helper/debug-helper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-09-26T23:15:39Z",
+      "side": 1,
+      "message": "I have a slight preference toward having a separate length (it should look familiar to anyone who has written a main() function), but more importantly, I\u0027d like to keep this consistent with the style of ObjectPropertiesResult above.",
+      "parentUuid": "f0d71a15_2a0efb8d",
       "revId": "11a479799fa8eafa85480860e18788868b2030e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
