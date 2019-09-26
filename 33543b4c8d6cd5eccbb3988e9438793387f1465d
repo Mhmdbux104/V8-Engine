@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f90def7c_08d8f6ca",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934535f0_b273471c",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d988e483_c2a330e1",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762f3f41_b5e2aecc",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a Smi that will be used as an index in array accesses. I added a comment.",
+      "parentUuid": "d988e483_c2a330e1",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8ddc9ebb_bfc479f2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "It means sign-extend, although there must be no accesses by negative indices in the wild.\nHopefully the comments will help to avoid the confusion.",
+      "parentUuid": "0d7f5e2c_bc5ee97b",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b0d420a_26233515",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01496eb4_c58827a7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "I renamed the functions and added more comments.",
+      "parentUuid": "3b0d420a_26233515",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fff558fd_9556c810",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "TaggedEqual accepts both AnyTaggedT which is a union of MaybeObject and Object. There are no WordEqual overloads accepting MaybeObject and Object.\n\nThere were only 4 usages. Let\u0027s just replace them with TaggedEqual() to avoid confusion.",
+      "parentUuid": "312e9d04_0db35d7f",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3abae32e_12fefb24",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ebf2285_58073bbb",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3abae32e_12fefb24",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "37fd7a70_dcd3b533",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3753,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "Such a cleanup is orthogonal to this CL, I added a TODO to v8-internal.h.",
+      "parentUuid": "2430f8cb_0d5dcfd2",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49e51dd6_f6eaf828",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 4
@@ -135,6 +261,24 @@
       "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b22056_d4c2dfa9",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3772,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 1,
+      "message": "It\u0027s a private section. \n\nBased on your suggestions I renamed them to IsWeakReferenceTo() and IsWeakReferenceToObject() and dropped the templated version above.",
+      "parentUuid": "49e51dd6_f6eaf828",
+      "revId": "33543b4c8d6cd5eccbb3988e9438793387f1465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

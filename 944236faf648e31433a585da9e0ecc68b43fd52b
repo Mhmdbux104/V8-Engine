@@ -16,6 +16,24 @@
       "revId": "944236faf648e31433a585da9e0ecc68b43fd52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb2b812_86c1e9e2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-26T11:14:27Z",
+      "side": 0,
+      "message": "Exactly. And on 32-bit architectures its fine to just use WordAnd/Or operations.",
+      "parentUuid": "a3a63d54_dc617e12",
+      "revId": "944236faf648e31433a585da9e0ecc68b43fd52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
