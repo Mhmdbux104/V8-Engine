@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c78a8ad5_fc0a9e35",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7481,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-26T08:10:04Z",
+      "side": 1,
+      "message": "q: Why do we not already call FatalProcessOutOfMemory within BackingStore::Allocate? I saw that in some cases we throw RangeErrors instead. Is it possible that we recover from a failed allocation here?",
+      "range": {
+        "startLine": 7479,
+        "startChar": 2,
+        "endLine": 7481,
+        "endChar": 3
+      },
+      "revId": "340ef805e30637d2e2d18762acb0c5f03eff38fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
