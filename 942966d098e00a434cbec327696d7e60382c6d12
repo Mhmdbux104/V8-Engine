@@ -22,6 +22,30 @@
       "revId": "942966d098e00a434cbec327696d7e60382c6d12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc62c67_320a0e8a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T17:46:35Z",
+      "side": 1,
+      "message": "Can we do a sarl in pointer compression? Then we wouldn\u0027t need this mov, right?",
+      "parentUuid": "2f91e686_ead31c4a",
+      "range": {
+        "startLine": 1162,
+        "startChar": 0,
+        "endLine": 1162,
+        "endChar": 22
+      },
+      "revId": "942966d098e00a434cbec327696d7e60382c6d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
