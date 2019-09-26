@@ -16,6 +16,24 @@
       "revId": "4f6d2d02470ced72efffdea771bbcc916e289f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67fc3a3e_cdf78eca",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-26T19:24:21Z",
+      "side": 1,
+      "message": "Answering here all the comments, since they are related.\nOkay, I will revert to the version with the mov and sarq. Let\u0027s add a TODO and investigate further. Removing that extra mov seems like it could make some impact.",
+      "parentUuid": "aa091fba_322a2756",
+      "revId": "4f6d2d02470ced72efffdea771bbcc916e289f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
