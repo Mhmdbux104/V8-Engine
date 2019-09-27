@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6a01ba1a_b031e137",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-27T15:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8c7af4_d3c98538",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "c2baf68b484f851d540e639656a59c50c25c10cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26d77399_080cba85",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -69,6 +93,30 @@
       "revId": "c2baf68b484f851d540e639656a59c50c25c10cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd85fc22_39d09b64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-09-27T15:15:00Z",
+      "side": 1,
+      "message": "Ack. In x64 looks that they are two instructions nonetheless.",
+      "parentUuid": "26d77399_080cba85",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "c2baf68b484f851d540e639656a59c50c25c10cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
