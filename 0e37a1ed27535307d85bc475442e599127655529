@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83a7a69d_0a8f1f32",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-27T11:23:35Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment to say that this implies disableBreaks.",
+      "range": {
+        "startLine": 1255,
+        "startChar": 7,
+        "endLine": 1255,
+        "endChar": 91
+      },
+      "revId": "0e37a1ed27535307d85bc475442e599127655529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012f64f9_3819af4a",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-27T11:23:35Z",
+      "side": 1,
+      "message": "Let\u0027s use braces.",
+      "range": {
+        "startLine": 49,
+        "startChar": 75,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "0e37a1ed27535307d85bc475442e599127655529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b0cf84_70821758",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-09-27T11:23:35Z",
+      "side": 1,
+      "message": "And here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 75,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "0e37a1ed27535307d85bc475442e599127655529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
