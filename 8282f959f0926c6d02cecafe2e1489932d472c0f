@@ -16,6 +16,24 @@
       "revId": "8282f959f0926c6d02cecafe2e1489932d472c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55da23fa_e3d56b47",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-09-27T21:52:39Z",
+      "side": 1,
+      "message": "You\u0027re very right about kArmVst1F64, I was thinking to put up a similar fix to kArmVst1F64 after this is merged.\nHowever, while investigating another bug (https://crbug.com/v8/9746) I found that this change is not needed, and the root cause is different: load/store to simd registers were not being marked as not supporting unaligned access.\n\nThis is where alignment requirements are set [0], and curiously simd is missing from this list, however in VisitUnalignedLoad [1], we have a case for kFloat64 and kSimd128.\n\nSo I think the real fix for both issues, is to add SIMD to the list of MachineRepresentation that do not support unaligned loads and stores. (uploaded https://crrev.com/c/1829173 as a WIP)\n\nARM engineers/Martyn, does this make sense?\n\n(Also note how in the instruction-selector-arm case for kSimd128, it does the add that we are were doing there).\n\n[0] https://cs.chromium.org/chromium/src/v8/src/compiler/backend/arm/instruction-selector-arm.cc?l\u003d2739-2745\u0026rcl\u003dd033cf119f93f2fe742ea7970d3394a060cffb3c \n[1] https://cs.chromium.org/chromium/src/v8/src/compiler/backend/arm/instruction-selector-arm.cc?l\u003d580\u0026rcl\u003dd033cf119f93f2fe742ea7970d3394a060cffb3c",
+      "parentUuid": "06b1b730_d3bbef08",
+      "revId": "8282f959f0926c6d02cecafe2e1489932d472c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
