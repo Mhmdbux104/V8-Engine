@@ -225,6 +225,8 @@ class WasmGraphBuilder {
   Node* GetExceptionTag(Node* except_obj);
   Vector<Node*> GetExceptionValues(Node* except_obj,
                                    const wasm::WasmException* exception);
+  Node* BuildMultiReturnFixedArrayFromIterable(const wasm::FunctionSig* sig,
+                                               Node* iterable, Node* context);
   bool IsPhiWithMerge(Node* phi, Node* merge);
   bool ThrowsException(Node* node, Node** if_success, Node** if_exception);
   void AppendToMerge(Node* merge, Node* from);

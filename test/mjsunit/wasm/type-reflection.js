@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-type-reflection --expose-gc
+// Flags: --experimental-wasm-type-reflection --expose-gc --experimental-wasm-mv
 
 load('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -487,9 +487,9 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
     { params: { sig: ["i32"],
                 val: [23.5],
                 exp: [23], },
-      result: { sig: ["i32"],
-                val: 42.7,
-                exp: 42, },
+      result: { sig: ["i32", "f32"],
+                val: [42.7, "xyz"],
+                exp: [42, NaN] },
     },
     { params: { sig: ["i32", "f32", "f64"],
                 val: [obj1,  obj2,  "789"],
