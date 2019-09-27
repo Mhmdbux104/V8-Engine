@@ -1256,6 +1256,8 @@ domain Runtime
       experimental optional boolean throwOnSideEffect
       # Terminate execution after timing out (number of milliseconds).
       experimental optional TimeDelta timeout
+      # Disable breakpoints during execution.
+      experimental optional boolean disableBreaks
     returns
       # Evaluation result.
       RemoteObject result
