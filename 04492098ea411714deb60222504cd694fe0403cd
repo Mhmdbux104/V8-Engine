@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "454ade5c_fd713600",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-27T09:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd47b21d_ef8b42cf",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73fc2d8c_c90dd832",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "04492098ea411714deb60222504cd694fe0403cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8db5de2_a6d16e4a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-27T09:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73fc2d8c_c90dd832",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "aaca19f8_821fa231",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-27T09:36:34Z",
+      "side": 1,
+      "message": "It\u0027s not about performance it\u0027s about correctness: smi-corrupting decompression means that the upper 32 bits of a smi can be anything and therefore we can\u0027t just shift right the full word because it will pull a bit from the undefined upper 32 bits.",
+      "parentUuid": "3cd55d52_2a9e5d0d",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf4c835_7a3843ab",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "04492098ea411714deb60222504cd694fe0403cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31833e22_96320b62",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3095,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-09-27T09:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf4c835_7a3843ab",
+      "revId": "04492098ea411714deb60222504cd694fe0403cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
