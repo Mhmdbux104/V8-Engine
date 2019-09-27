@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10e6f4fb_724ea70e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T11:06:30Z",
+      "side": 1,
+      "message": "I need the Ref in order to avoid a cast which would dereference the Handle\u003cObject\u003e returned by GetConstantForIndexOperand.",
+      "parentUuid": "67d0041e_580097b7",
+      "range": {
+        "startLine": 2095,
+        "startChar": 2,
+        "endLine": 2095,
+        "endChar": 30
+      },
+      "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0c4302c_9af926da",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 8
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1f1e940f_cb946938",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T11:06:30Z",
+      "side": 1,
+      "message": "Compile error instantiating TemplateObjectDescriptionRef (../../src/compiler/heap-refs.h:857:3: note: candidate constructor not viable: no known conversion from \u0027Handle\u003cv8::internal::TemplateObjectDescription\u003e\u0027 to \u0027Handle\u003cv8:│··\n:internal::Object\u003e\u0027 for 2nd argument                                                                                                                                   │··\n  DEFINE_REF_CONSTRUCTOR(TemplateObjectDescription, HeapObjectRef))",
+      "parentUuid": "f0c4302c_9af926da",
+      "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fdc1f27_9150db38",
         "filename": "src/compiler/js-heap-copy-reducer.cc",
         "patchSetId": 8
@@ -56,6 +98,24 @@
       "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10cbcdd_ff319435",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T11:06:30Z",
+      "side": 1,
+      "message": "The TemplateObjectDescriptionRef constructor needs to know that TemplateObjectDescription is derived from Object.",
+      "parentUuid": "4fdc1f27_9150db38",
+      "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
