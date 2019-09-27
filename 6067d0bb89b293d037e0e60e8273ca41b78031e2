@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57f84ee1_fcdcd436",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-27T13:27:53Z",
+      "side": 1,
+      "message": "nit: It should be possible to move this down into the \"protected\" section I think.",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 46
+      },
+      "revId": "6067d0bb89b293d037e0e60e8273ca41b78031e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b695786c_df7a6a16",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-09-27T13:27:53Z",
+      "side": 1,
+      "message": "I know this sounds like overkill, but could we add a new type-reflection-mv.js file which has the two flags and leave this file unmodified? We did the same for anyref and other feature combinations. This way feature combinations are clearly separated out. Feel free to copy the {TestFunctionConstructedCoercions} test case to the new file and extend it there at will.",
+      "range": {
+        "startLine": 5,
+        "startChar": 58,
+        "endLine": 5,
+        "endChar": 80
+      },
+      "revId": "6067d0bb89b293d037e0e60e8273ca41b78031e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
