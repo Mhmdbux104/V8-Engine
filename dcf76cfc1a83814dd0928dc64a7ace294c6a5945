@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b86dcd7_98cd7537",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef8bae7e_9fe877d1",
+      "range": {
+        "startLine": 2095,
+        "startChar": 2,
+        "endLine": 2095,
+        "endChar": 11
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3fa1d8_11146a3d",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d10b26_6689cc4a",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3fa1d8_11146a3d",
+      "range": {
+        "startLine": 794,
+        "startChar": 29,
+        "endLine": 794,
+        "endChar": 43
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b2864b01_f079213d",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39c414b_3947a597",
+      "range": {
+        "startLine": 1160,
+        "startChar": 44,
+        "endLine": 1160,
+        "endChar": 58
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "addd87cb_af1dcdb1",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 6
@@ -85,6 +157,24 @@
       "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3dff70_eca43aa5",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "addd87cb_af1dcdb1",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "2718f783_18e74611",
+        "filename": "src/compiler/js-create-lowering.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90176aba_9c2c1263",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baaeea06_ed2a94b4",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 6
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "002c8ddf_f2640998",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baaeea06_ed2a94b4",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf991296_caac0074",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 6
@@ -136,6 +262,24 @@
       "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529a4826_5b15991d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4420,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf991296_caac0074",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -159,6 +303,30 @@
       "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958a0d94_f9b145ec",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Indeed, it\u0027s for array and object literals. I\u0027ve made the appropriate name changes, good idea.",
+      "parentUuid": "3de0c37d_3776e192",
+      "range": {
+        "startLine": 151,
+        "startChar": 27,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -262,6 +430,24 @@
       "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a390ad1_2cc1c87f",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-09-27T08:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c725264_97dc8edf",
+      "revId": "dcf76cfc1a83814dd0928dc64a7ace294c6a5945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
