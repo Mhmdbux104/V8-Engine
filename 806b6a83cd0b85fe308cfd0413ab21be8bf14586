@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67d0041e_580097b7",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-27T09:41:54Z",
+      "side": 1,
+      "message": "Just use Handle\u003c...\u003e here. No need for a Ref.",
+      "range": {
+        "startLine": 2095,
+        "startChar": 2,
+        "endLine": 2095,
+        "endChar": 30
+      },
+      "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c4302c_9af926da",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-27T09:41:54Z",
+      "side": 1,
+      "message": "Why is this needed now?",
+      "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fdc1f27_9150db38",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-27T09:41:54Z",
+      "side": 1,
+      "message": "Why is this needed now?",
+      "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b650b5e_235fbf57",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-27T09:41:54Z",
+      "side": 1,
+      "message": "forward decl is not enough?",
+      "revId": "806b6a83cd0b85fe308cfd0413ab21be8bf14586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
