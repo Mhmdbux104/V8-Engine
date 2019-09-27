@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b1b730_d3bbef08",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-09-27T18:42:33Z",
+      "side": 1,
+      "message": "A few questions, shouldn\u0027t this also be fixed for the kArmVst1F64 case? If not, why not? \nIt\u0027s also possible that the intent may have been to use a Neon store here, so may be useful to evaluate if the sub after is better? Or to avoid the additional add/temp register would it be better to use the S128 + offset version of the regular Str instruction?",
+      "revId": "8282f959f0926c6d02cecafe2e1489932d472c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
