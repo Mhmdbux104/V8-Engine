@@ -518,6 +518,16 @@ void V8::SetSnapshotDataBlob(StartupData* snapshot_blob) {
   i::V8::SetSnapshotBlob(snapshot_blob);
 }
 
+void V8::BillPrint(Local<Value> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
+void V8::BillPrint(Local<Context> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
 namespace {
 
 class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
@@ -8624,6 +8634,40 @@ void Isolate::SetJitCodeEventHandler(JitCodeEventOptions options,
   // Ensure that logging is initialized for our isolate.
   isolate->InitializeLoggingAndCounters();
   isolate->logger()->SetCodeEventHandler(options, event_handler);
+}
+
+void Isolate::SetHostCallResolver(HostCallResolver resolver) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->set_host_call_resolver(resolver);
+}
+
+WasmCallbackInfo::WasmCallbackInfo(uintptr_t frame)
+    : frame_(frame),
+      isolate_(reinterpret_cast<Isolate*>(
+          i::Isolate::FromRoot(GetFrameRef(frame_, kIsolateOffset)))),
+      handle_scope_(isolate_),
+      memory_(0),
+      param_(frame + kParameterOffset),
+      return_(frame + kParameterOffset) {}
+
+uintptr_t WasmCallbackInfo::GetMemory() {
+  if (!memory_) {
+    i::Handle<i::Object> obj = Utils::OpenHandle(*GetInstance());
+    i::WasmInstanceObject instance = i::WasmInstanceObject::cast(*obj);
+    memory_ = reinterpret_cast<uintptr_t>(instance.memory_start());
+  }
+  return memory_;
+}
+
+Local<Value> WasmCallbackInfo::ConvertAnyRefToValue(uintptr_t anyRef) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(isolate_);
+  i::HandleScope scope(isolate);
+  i::Handle<i::Object> result(i::Object(anyRef), isolate);
+  return Utils::ToLocal(scope.CloseAndEscape(result));
+}
+
+uintptr_t WasmCallbackInfo::ConvertValueToAnyRef(Local<Value> value) {
+  return Utils::OpenHandle(*value)->ptr();
 }
 
 void Isolate::SetStackLimit(uintptr_t stack_limit) {

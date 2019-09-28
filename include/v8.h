@@ -4050,7 +4050,6 @@ class FunctionCallbackInfo {
   int length_;
 };
 
-
 /**
  * The information passed to a property callback about the context
  * of the property access.
@@ -7305,6 +7304,13 @@ enum JitCodeEventOptions {
 typedef void (*JitCodeEventHandler)(const JitCodeEvent* event);
 
 /**
+ * Callback function passed to SetHostCallResolver.
+ *
+ * \param function_name Name of imported host function.
+ */
+typedef void* (*HostCallResolver)(Local<String> module, Local<String> function);
+
+/**
  * Callback function passed to SetUnhandledExceptionCallback.
  */
 #if defined(V8_OS_WIN)
@@ -7592,6 +7598,12 @@ class V8_EXPORT Isolate {
      * notified each time code is added, moved or removed.
      */
     JitCodeEventHandler code_event_handler;
+
+    /**
+     * Allows the host application to provide the address of a function that is
+     * imported by a WebAssembly module.
+     */
+    HostCallResolver host_call_resolver;
 
     /**
      * ResourceConstraints to use for the new Isolate.
@@ -8617,6 +8629,8 @@ class V8_EXPORT Isolate {
   void SetJitCodeEventHandler(JitCodeEventOptions options,
                               JitCodeEventHandler event_handler);
 
+  void SetHostCallResolver(HostCallResolver resolver);
+
   /**
    * Modifies the stack limit for this Isolate.
    *
@@ -8864,6 +8878,75 @@ class V8_EXPORT StartupData {
   int raw_size;
 };
 
+class WasmCallbackInfo {
+ public:
+  explicit WasmCallbackInfo(uintptr_t frame);
+
+  V8_INLINE Isolate* isolate() const { return isolate_; }
+
+  uintptr_t GetMemory();
+
+  template <typename T>
+  V8_INLINE T* ToWasmPtr(uint32_t offset) {
+    return reinterpret_cast<T*>(GetMemory() + offset);
+  }
+
+  template <typename T>
+  V8_INLINE T GetParam() {
+    T* ptr = reinterpret_cast<T*>(param_);
+    constexpr size_t kSlotSize = (sizeof(T) + 3) & 0xc;
+    param_ += kSlotSize;
+    return *ptr;
+  }
+
+  template <>
+  V8_INLINE Local<Value> GetParam() {
+    return ConvertAnyRefToValue(GetParam<uintptr_t>());
+  }
+
+  template <typename T>
+  V8_INLINE T* GetPtrParam() {
+    return ToWasmPtr<T>(GetParam<uint32_t>());
+  }
+
+  template <typename T>
+  V8_INLINE void SetReturn(T value) {
+    *(reinterpret_cast<T*>(return_)) = value;
+    constexpr size_t kSlotSize = (sizeof(T) + 3) & 0xc;
+    return_ += kSlotSize;
+  }
+  template <>
+  V8_INLINE void SetReturn(Local<Value> value) {
+    SetReturn(ConvertValueToAnyRef(value));
+  }
+
+ private:
+  static const size_t kIsolateOffset = 0;
+  static const size_t kInstanceOffset = sizeof(uintptr_t);
+  static const size_t kParameterOffset = kInstanceOffset + sizeof(uintptr_t);
+
+  static uintptr_t GetFrameRef(uintptr_t frame, size_t offset = 0) {
+    return *reinterpret_cast<uintptr_t*>(frame + offset);
+  }
+
+  V8_INLINE Local<Value> GetInstance() {
+    if (instance_.IsEmpty())
+      instance_ = ConvertAnyRefToValue(GetFrameRef(frame_, kInstanceOffset));
+    return instance_;
+  }
+
+  Local<Value> ConvertAnyRefToValue(uintptr_t any_ref);
+  uintptr_t ConvertValueToAnyRef(Local<Value> value);
+
+  uintptr_t frame_;
+  Isolate* isolate_;
+  HandleScope handle_scope_;
+
+  Local<Value> instance_;  // Lazily initialized.
+  uintptr_t memory_;       // Lazily initialized.
+  uintptr_t param_;
+  uintptr_t return_;
+};
 
 /**
  * EntropySource is used as a callback function when v8 needs a source
@@ -8914,6 +8997,8 @@ class V8_EXPORT V8 {
   /** Set the callback to invoke in case of Dcheck failures. */
   static void SetDcheckErrorHandler(DcheckErrorCallback that);
 
+  static void BillPrint(Local<Value> val, Isolate* isolate);
+  static void BillPrint(Local<Context> val, Isolate* isolate);
 
   /**
    * Sets V8 flags from a string.
