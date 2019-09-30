@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d588ce03_2fbf4303",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-09-30T12:58:49Z",
+      "side": 1,
+      "message": "Hello, is \"\u003celf_quxv_t*\u003e\" a typo and meant to be \"\u003celf_auxv_t*\u003e\"?\nWe are getting this error on our native test bots:\n\ncpu.cc:618:45: error: \u0027elf_quxv_t\u0027 does not name a type",
+      "revId": "f5bee002746876d9afad1d21ae612fc0de03139e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
