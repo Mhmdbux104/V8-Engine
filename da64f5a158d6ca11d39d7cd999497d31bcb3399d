@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d541b1b_bc428fd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-30T12:38:38Z",
+      "side": 1,
+      "message": "This description is not precise. Iterators where defined before. Maybe \"Specify iterator types on SmallVector\" or something in that direction?",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe90fdfc_ee0818e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-30T12:38:38Z",
+      "side": 1,
+      "message": "Please avoid such abbreviations (NFC is near field communication for most people).\nAlso, please mention why this change is needed. Is there a follow-up CL that uses this? Is it needed for spec compliance / interoperability with the standard library? Does it maybe even improve performance?",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e67faf_9af5c321",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-09-30T12:38:38Z",
+      "side": 1,
+      "message": "Would it make sense to inherit from base::iterator instead? It defines some other types as well, but does not define {const_,}reverse_iterator. Who needs that typedef anyway?",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
