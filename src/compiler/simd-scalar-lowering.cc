@@ -384,7 +384,11 @@ void SimdScalarLowering::LowerLoadOp(Node* node, SimdType type) {
       load_op = machine()->Load(MachineTypeFrom(type));
       break;
     case IrOpcode::kUnalignedLoad:
-      load_op = machine()->UnalignedLoad(MachineTypeFrom(type));
+      if (CanChangeUnalignAccess(rep, type)) {
+        load_op = machine()->Load(MachineTypeFrom(type));
+      } else {
+        load_op = machine()->UnalignedLoad(MachineTypeFrom(type));
+      }
       break;
     case IrOpcode::kProtectedLoad:
       load_op = machine()->ProtectedLoad(MachineTypeFrom(type));
@@ -442,8 +446,13 @@ void SimdScalarLowering::LowerStoreOp(Node* node) {
     }
     case IrOpcode::kUnalignedStore: {
       rep = UnalignedStoreRepresentationOf(node->op());
-      store_op =
-          machine()->UnalignedStore(MachineTypeFrom(rep_type).representation());
+      if (CanChangeUnalignAccess(rep, rep_type)) {
+        store_op = machine()->Store(StoreRepresentation(
+            MachineTypeFrom(rep_type).representation(), kNoWriteBarrier));
+      } else {
+        store_op = machine()->UnalignedStore(
+            MachineTypeFrom(rep_type).representation());
+      }
       break;
     }
     case IrOpcode::kProtectedStore: {
@@ -490,6 +499,17 @@ void SimdScalarLowering::LowerStoreOp(Node* node) {
   } else {
     DefaultLowering(node);
   }
+}
+
+// An unaligned load/store of Simd128 can be lowered into various load/store of
+// int/float depending on rep_type. The lowered accesses do not have to be
+// necessary have to be treated as unaligned. For example, on arm, an unaligned
+// load of Simd128 is lowered into 4 loads of int32, which can be normal loads.
+bool SimdScalarLowering::CanChangeUnalignAccess(MachineRepresentation rep,
+                                                SimdType rep_type) {
+  return (rep == MachineRepresentation::kSimd128 &&
+          machine()->UnalignedStoreSupported(
+              MachineTypeFrom(rep_type).representation()));
 }
 
 void SimdScalarLowering::LowerBinaryOp(Node* node, SimdType input_rep_type,
