@@ -267,9 +267,15 @@ class Intl {
       Isolate* isolate, Handle<JSReceiver> options, const char* method,
       std::unique_ptr<char[]>* result);
 
-  // Check the calendar is valid or not for that locale.
+  // Check the calendar is valid.
   static bool IsValidCalendar(const icu::Locale& locale,
                               const std::string& value);
+
+  // Check the numberingSystem is valid.
+  static bool IsValidNumberingSystem(const std::string& value);
+
+  // Check the calendar is well formed.
+  static bool IsWellFormedCalendar(const std::string& value);
 
   struct ResolvedLocale {
     std::string locale;
