@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4da3060_52f1b7e8",
+        "filename": "include/v8.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 8899,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-30T14:30:46Z",
+      "side": 1,
+      "message": "I think you should use ReadUnalignedValue\u003cT\u003e here.",
+      "range": {
+        "startLine": 8899,
+        "startChar": 11,
+        "endLine": 8899,
+        "endChar": 15
+      },
+      "revId": "49c737bb9ab5ec987888b990b95bd15a422aeefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c54f3b_463f404c",
+        "filename": "include/v8.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 8925,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-30T14:30:46Z",
+      "side": 1,
+      "message": "Could you use `ofsetof` here? https://en.cppreference.com/w/cpp/types/offsetof",
+      "range": {
+        "startLine": 8925,
+        "startChar": 40,
+        "endLine": 8925,
+        "endChar": 57
+      },
+      "revId": "49c737bb9ab5ec987888b990b95bd15a422aeefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5a3398_78d87a16",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 6052,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-09-30T14:30:46Z",
+      "side": 1,
+      "message": "If I understand you correctly, you want to put these values into memory in a way so that on the receiver side you can cast it directly to a struct. In that case, you could use `offsetof` here to calculate the correct offsets into the struct.",
+      "range": {
+        "startLine": 6052,
+        "startChar": 32,
+        "endLine": 6052,
+        "endChar": 50
+      },
+      "revId": "49c737bb9ab5ec987888b990b95bd15a422aeefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
