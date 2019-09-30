@@ -172,6 +172,11 @@ Node* GraphAssembler::Unreachable() {
                                             current_effect_, current_control_);
 }
 
+Node* GraphAssembler::Throw() {
+  return current_control_ = graph()->NewNode(common()->Throw(), current_effect_,
+                                             current_control_);
+}
+
 Node* GraphAssembler::Store(StoreRepresentation rep, Node* object, Node* offset,
                             Node* value) {
   value = InsertCompressionIfNeeded(rep.representation(), value);

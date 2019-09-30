@@ -224,6 +224,8 @@ class GraphAssembler {
 
   Node* Unreachable();
 
+  Node* Throw();
+
   Node* IntPtrEqual(Node* left, Node* right);
   Node* TaggedEqual(Node* left, Node* right);
 
