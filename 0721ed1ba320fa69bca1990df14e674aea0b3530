@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f04ea7f4_ec628967",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-09-30T13:16:44Z",
+      "side": 1,
+      "message": "Can you clarify in the description that you moved the logic into the\ncaller so that it also applies to the unaccounted for path? Without\nlooking in detail my first reaction is, wait, we are removing this\nfrom the function entirely. But it just moves to the caller which\nmakes sense.",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "0721ed1ba320fa69bca1990df14e674aea0b3530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
