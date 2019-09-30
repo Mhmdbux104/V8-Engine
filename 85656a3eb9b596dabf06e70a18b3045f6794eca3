@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1d64ea1_1af9374f",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-30T13:22:30Z",
+      "side": 1,
+      "message": "This looks a bit hacky for my taste, but I couldn\u0027t find another way to figure out the current toolchain name. It\u0027s also not possible to just set a gn arg in the toolchain definition.",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 70
+      },
+      "revId": "85656a3eb9b596dabf06e70a18b3045f6794eca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43898b6_fbd0fe12",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-30T13:22:30Z",
+      "side": 1,
+      "message": "Random expectation change, because we hook up the production distribution list, which we changed in this CL.",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "85656a3eb9b596dabf06e70a18b3045f6794eca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

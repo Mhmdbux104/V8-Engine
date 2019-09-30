@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a88b13cc_3f14671f",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-30T13:22:30Z",
+      "side": 0,
+      "message": "Arch can now be equal, e.g. we compare now x64 with x64, but the d8 paths differ, which is enough.",
+      "range": {
+        "startLine": 221,
+        "startChar": 14,
+        "endLine": 221,
+        "endChar": 24
+      },
+      "revId": "8de672cbe8bed2e13efff3cc291823b105df8ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1bfaa5_bd279575",
+        "filename": "tools/clusterfuzz/v8_fuzz_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-09-30T13:22:30Z",
+      "side": 0,
+      "message": "Scraping off 9% from existing experiments. There is a test that ensures this adds up to 100%.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "8de672cbe8bed2e13efff3cc291823b105df8ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
