@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e02c1091_662daad8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-09-30T11:13:09Z",
+      "side": 1,
+      "message": "Would it make sense to move this into PipelineRunScope?",
+      "revId": "90ffa5bcdece2b97dc7f0d85a14059f1c06a27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
