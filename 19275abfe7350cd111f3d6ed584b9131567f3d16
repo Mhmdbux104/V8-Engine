@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d090aa4c_d101f36e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-01T08:42:02Z",
+      "side": 1,
+      "message": "Please wrap this description according to the style guide.\nhttp://go/chromium-commit-messages",
+      "revId": "19275abfe7350cd111f3d6ed584b9131567f3d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

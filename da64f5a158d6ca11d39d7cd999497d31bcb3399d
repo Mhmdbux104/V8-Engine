@@ -140,6 +140,41 @@
       "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd34bd4b_e72a6d74",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-01T08:42:02Z",
+      "side": 1,
+      "message": "Oh, you are right. I thought it sets up these typedefs. Sorry for the confusion.",
+      "parentUuid": "7dfe5532_a365419f",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d757121d_28ad6d76",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-01T08:42:02Z",
+      "side": 1,
+      "message": "What\u0027s the intended use of these? I don\u0027t see an {rbegin} or {rend} method. Do you plan to add it? Otherwise I vote for dropping the {reverse_iterator} and {const_reverse_iterator} typedefs.",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
