@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1421e215_4d8d4c18",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-01T15:50:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2d088ec2_a3665d97",
+      "revId": "3f5192ae9e2403763c214338d26cb2d190c8a3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c64db6a9_6c8fd1bb",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "3f5192ae9e2403763c214338d26cb2d190c8a3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06db086c_a9fcd50a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-01T15:50:50Z",
+      "side": 1,
+      "message": "Done. \n\nActually the whole branch is unecessary since this function is only ever called with effect-\u003eopcode() \u003d\u003d IrOpcode::kUnreachable.",
+      "parentUuid": "c64db6a9_6c8fd1bb",
+      "range": {
+        "startLine": 1340,
+        "startChar": 4,
+        "endLine": 1340,
+        "endChar": 13
+      },
+      "revId": "3f5192ae9e2403763c214338d26cb2d190c8a3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
