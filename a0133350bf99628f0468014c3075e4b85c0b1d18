@@ -16,6 +16,24 @@
       "revId": "a0133350bf99628f0468014c3075e4b85c0b1d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313852c1_306d40c9",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-10-01T05:50:45Z",
+      "side": 1,
+      "message": "U+017F is kind of special.\nIt\u0027s upper case is ASCII \u0027S\u0027 but itself is not in ASCII range.\nIn the \"i\" mode, we cannot expand it\u0027s case equivalency to it\u0027s uppercase, which is a special case.",
+      "parentUuid": "ca6ff0f5_ff3fdfde",
+      "revId": "a0133350bf99628f0468014c3075e4b85c0b1d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
