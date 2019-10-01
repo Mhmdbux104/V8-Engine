@@ -69,6 +69,30 @@
       "revId": "8de672cbe8bed2e13efff3cc291823b105df8ecc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "160ca3c6_7d07ee29",
+        "filename": "tools/clusterfuzz/v8_fuzz_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-01T08:09:42Z",
+      "side": 0,
+      "message": "This maps the percentage of the overall resources we get for each experiment. The keys add up to 100%. When adding new experiments that get a portion of the total I scrape some parts of existing experiments.\n\nI\u0027ll simplify this in a follow up into 3 fixed values, like large/medium/small.",
+      "parentUuid": "dded77e8_7322749d",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "8de672cbe8bed2e13efff3cc291823b105df8ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
