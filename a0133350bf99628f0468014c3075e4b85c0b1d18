@@ -34,6 +34,24 @@
       "revId": "a0133350bf99628f0468014c3075e4b85c0b1d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640f8dc2_e3e3d384",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:25:25Z",
+      "side": 1,
+      "message": "\u003e U+017F is kind of special.\n\u003e It\u0027s upper case is ASCII \u0027S\u0027 but itself is not in ASCII range.\n\nSo we know this is the only such special case? And do we have a way to future-proof against new such additions?\n\n\u003e In the \"i\" mode, we cannot expand it\u0027s case equivalency to it\u0027s uppercase, which is a special case.\n\nSorry, I still don\u0027t completely understand. In case-insensitive mode, \u0027S\u0027 and U+017F are equivalent. But we only return U+017F from GetCaseIndependentLetters, not \u0027S\u0027?\n\nAnd where exactly do things go wrong before? Does `set.closeOver` not return `[\u0027S\u0027, U+017F]`? Or is it in the loop starting in L738?\n\nIMO since this is such a special case, it\u0027d be good to explain in detail in a comment.",
+      "parentUuid": "313852c1_306d40c9",
+      "revId": "a0133350bf99628f0468014c3075e4b85c0b1d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
