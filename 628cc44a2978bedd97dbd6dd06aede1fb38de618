@@ -16,6 +16,24 @@
       "revId": "628cc44a2978bedd97dbd6dd06aede1fb38de618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1de23c6_e0950a01",
+        "filename": "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-01T19:26:47Z",
+      "side": 0,
+      "message": "I have now removed function_descriptor from the assembler.",
+      "parentUuid": "e016dce0_68779016",
+      "revId": "628cc44a2978bedd97dbd6dd06aede1fb38de618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
