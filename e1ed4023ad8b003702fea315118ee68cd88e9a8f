@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "5d80ebe4_7b0ce296",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-01T14:41:16Z",
+      "side": 1,
+      "message": "I\u0027d rather not. With padding on 64-bit this will increase the size from 64 bytes to 72 bytes, which negates a fair bit of the memory savings.\n\nWe can add DCHECKs to check for empty instruction areas in CODE_SPACE, but the memory protection alone seems quite sufficient.\n\nWe could perhaps rework this to create a new NonExecutableCode object (with its own Map) and a fake subclass BuiltinCode, but I think it\u0027s quite a lot of work for not much benefit.",
+      "parentUuid": "ca7fe28c_b59d55b6",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b004888e_2ba9e7e1",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 14
