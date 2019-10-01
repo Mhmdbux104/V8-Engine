@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb4f43a8_73dbe8e5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T12:43:27Z",
+      "side": 1,
+      "message": "Paolo, do you remember if there was a reason not to register here (instead of L1607 below)?",
+      "revId": "e62fb1834ff72bcfa45997f6a041d86cb93eec82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
