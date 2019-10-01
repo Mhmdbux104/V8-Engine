@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e016dce0_68779016",
+        "filename": "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 0,
+      "message": "Was this the last callsite / can we remove function_descriptor()?",
+      "revId": "628cc44a2978bedd97dbd6dd06aede1fb38de618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

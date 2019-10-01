@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64dcf42b_bc82bf48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "\u0027CFunctions\u0027\n\nPlease add more information in the CL description. What\u0027s a  function descriptor? Why do we need the new version? How does it work?",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0df242_b50bd01a",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "On https://crbug.com/v8/9766 we discussed another solution based on kCallBuiltinPointer, out of curiosity why did you end up taking this path?\n\nAnd another question, I suppose it is okay for target code called with `CallCFunctionWithoutFunctionDescriptor` to have a function descriptor?",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0daeb2d_f604a5c9",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "q: This is needed due to Generate_RegExpInterpreterTrampoline, right? Was this not used anywhere previously?",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f477a1_ab90166f",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "Please extract this and the LoadP sequence below to a helper that is used from both spots.",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc998f60_1ccba02c",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "Nit: Full sentence-style please, capitalize the first word and end with a \u0027.\u0027",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bee11ce_d6398214",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "Ideally we\u0027d be able to do this without _AIX ifdefs. Could we make this encoding explicit (-\u003e define constants for the \u0027HasFunctionDescriptor\u0027 bit, etc) and use it on all architectures? I\u0027d suggest putting that in the highest bit and leaving parameter count in the lowest bits.",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747028fc_f5badace",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "nit: has_function_descriptor",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eda020b3_fbe3c0e3",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "The enum (see below) would also be used here.",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dddc3ea_7136d945",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "If we stick with this solution I\u0027d prefer an enum passed into the constructor as for caller_saved_regs above.",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968f10c2_1903a300",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T09:17:56Z",
+      "side": 1,
+      "message": "So is CallIrregexp still needed?",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
