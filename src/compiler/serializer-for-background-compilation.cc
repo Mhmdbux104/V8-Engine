@@ -362,6 +362,11 @@ class CompilationSubject {
   const FunctionBlueprint& blueprint() const { return blueprint_; }
   MaybeHandle<JSFunction> closure() const { return closure_; }
 
+  bool HasFeedbackVector() const {
+    Handle<JSFunction> function;
+    return closure().ToHandle(&function) && function->has_feedback_vector();
+  }
+
  private:
   FunctionBlueprint blueprint_;
   MaybeHandle<JSFunction> closure_;
@@ -398,13 +403,16 @@ class SerializerForBackgroundCompilation {
 
   // Returns whether the callee with the given SFI should be processed further,
   // i.e. whether it's inlineable.
-  bool ProcessSFIForCallOrConstruct(Handle<SharedFunctionInfo> shared,
+  void ProcessSFIForCallOrConstruct(CompilationSubject subject,
+                                    base::Optional<Hints> new_target,
                                     const HintsVector& arguments,
-                                    SpeculationMode speculation_mode);
-  // Returns whether {function} should be serialized for compilation.
-  bool ProcessCalleeForCallOrConstruct(Handle<JSFunction> function,
+                                    SpeculationMode speculation_mode,
+                                    bool with_spread);
+  void ProcessCalleeForCallOrConstruct(Handle<Object> callee,
+                                       base::Optional<Hints> new_target,
                                        const HintsVector& arguments,
-                                       SpeculationMode speculation_mode);
+                                       SpeculationMode speculation_mode,
+                                       bool with_spread = false);
   void ProcessCallOrConstruct(Hints callee, base::Optional<Hints> new_target,
                               const HintsVector& arguments, FeedbackSlot slot,
                               bool with_spread = false);
@@ -417,15 +425,16 @@ class SerializerForBackgroundCompilation {
   void ProcessReceiverMapForApiCall(FunctionTemplateInfoRef target,
                                     Handle<Map> receiver);
   void ProcessBuiltinCall(Handle<SharedFunctionInfo> target,
+                          base::Optional<Hints> new_target,
                           const HintsVector& arguments,
-                          SpeculationMode speculation_mode);
+                          SpeculationMode speculation_mode, bool with_spread);
 
   void ProcessJump(interpreter::BytecodeArrayIterator* iterator);
 
   void ProcessKeyedPropertyAccess(Hints const& receiver, Hints const& key,
                                   FeedbackSlot slot, AccessMode access_mode,
                                   bool honor_bailout_on_uninitialized);
-  void ProcessNamedPropertyAccess(Hints receiver, NameRef const& name,
+  void ProcessNamedPropertyAccess(Hints const& receiver, NameRef const& name,
                                   FeedbackSlot slot, AccessMode access_mode);
   void ProcessNamedAccess(Hints receiver, NamedAccessFeedback const& feedback,
                           AccessMode access_mode, Hints* new_accumulator_hints);
@@ -544,7 +553,9 @@ FunctionBlueprint::FunctionBlueprint(Handle<SharedFunctionInfo> shared,
 FunctionBlueprint::FunctionBlueprint(Handle<JSFunction> function,
                                      Isolate* isolate, Zone* zone)
     : shared_(handle(function->shared(), isolate)),
-      feedback_vector_(handle(function->feedback_vector(), isolate)),
+      feedback_vector_(function->has_feedback_vector()
+                           ? handle(function->feedback_vector(), isolate)
+                           : Handle<FeedbackVector>()),
       context_hints_() {
   // The checked invariant rules out recursion and thus avoids complexity.
   CHECK(context_hints_.function_blueprints().IsEmpty());
@@ -554,7 +565,7 @@ FunctionBlueprint::FunctionBlueprint(Handle<JSFunction> function,
 CompilationSubject::CompilationSubject(Handle<JSFunction> closure,
                                        Isolate* isolate, Zone* zone)
     : blueprint_(closure, isolate, zone), closure_(closure) {
-  CHECK(closure->has_feedback_vector());
+  // CHECK(closure->has_feedback_vector());  XXX
 }
 
 #ifdef ENABLE_SLOW_DCHECKS
@@ -1077,7 +1088,7 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
 
 void SerializerForBackgroundCompilation::VisitGetIterator(
     BytecodeArrayIterator* iterator) {
-  Hints const& receiver =
+  Hints& receiver =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   Handle<Name> name = broker()->isolate()->factory()->iterator_symbol();
   FeedbackSlot load_slot = iterator->GetSlotOperand(1);
@@ -1761,37 +1772,32 @@ Hints SerializerForBackgroundCompilation::RunChildSerializer(
   return hints;
 }
 
-bool SerializerForBackgroundCompilation::ProcessSFIForCallOrConstruct(
-    Handle<SharedFunctionInfo> shared, const HintsVector& arguments,
-    SpeculationMode speculation_mode) {
+void SerializerForBackgroundCompilation::ProcessSFIForCallOrConstruct(
+    CompilationSubject subject, base::Optional<Hints> new_target,
+    const HintsVector& arguments, SpeculationMode speculation_mode,
+    bool with_spread) {
+  Handle<SharedFunctionInfo> shared = subject.blueprint().shared();
   if (shared->IsApiFunction()) {
     ProcessApiCall(shared, arguments);
     DCHECK(!shared->IsInlineable());
   } else if (shared->HasBuiltinId()) {
-    ProcessBuiltinCall(shared, arguments, speculation_mode);
+    ProcessBuiltinCall(shared, new_target, arguments, speculation_mode,
+                       with_spread);
     DCHECK(!shared->IsInlineable());
+  } else if (shared->IsInlineable() && subject.HasFeedbackVector()) {
+    environment()->accumulator_hints().Add(
+        RunChildSerializer(subject, new_target, arguments, with_spread),
+        zone());
   }
-  return shared->IsInlineable();
-}
-
-bool SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
-    Handle<JSFunction> function, const HintsVector& arguments,
-    SpeculationMode speculation_mode) {
-  JSFunctionRef(broker(), function).Serialize();
-
-  Handle<SharedFunctionInfo> shared(function->shared(), broker()->isolate());
-
-  return ProcessSFIForCallOrConstruct(shared, arguments, speculation_mode) &&
-         function->has_feedback_vector();
 }
 
 namespace {
-// Returns the innermost bound target, if it's a JSFunction and inserts
-// all bound arguments and {original_arguments} into {expanded_arguments}
-// in the appropriate order.
-MaybeHandle<JSFunction> UnrollBoundFunction(
-    JSBoundFunctionRef const& bound_function, JSHeapBroker* broker,
-    const HintsVector& original_arguments, HintsVector* expanded_arguments) {
+// Returns the innermost bound target and inserts all bound arguments and
+// {original_arguments} into {expanded_arguments} in the appropriate order.
+JSReceiverRef UnrollBoundFunction(JSBoundFunctionRef const& bound_function,
+                                  JSHeapBroker* broker,
+                                  const HintsVector& original_arguments,
+                                  HintsVector* expanded_arguments) {
   DCHECK(expanded_arguments->empty());
 
   JSReceiverRef target = bound_function.AsJSReceiver();
@@ -1810,8 +1816,6 @@ MaybeHandle<JSFunction> UnrollBoundFunction(
     reversed_bound_arguments.push_back(arg);
   }
 
-  if (!target.IsJSFunction()) return MaybeHandle<JSFunction>();
-
   expanded_arguments->insert(expanded_arguments->end(),
                              reversed_bound_arguments.rbegin(),
                              reversed_bound_arguments.rend());
@@ -1819,9 +1823,37 @@ MaybeHandle<JSFunction> UnrollBoundFunction(
                              original_arguments.begin(),
                              original_arguments.end());
 
-  return target.AsJSFunction().object();
+  return target;
 }
 }  // namespace
+
+// TODO(neis): Might need something like a FunctionBlueprint but for creating
+// bound functions rather than creating closures.
+
+void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
+    Handle<Object> callee, base::Optional<Hints> new_target,
+    const HintsVector& arguments, SpeculationMode speculation_mode,
+    bool with_spread) {
+  const HintsVector* actual_arguments = &arguments;
+  HintsVector expanded_arguments(zone());
+  if (callee->IsJSBoundFunction()) {
+    JSBoundFunctionRef bound_function(broker(),
+                                      Handle<JSBoundFunction>::cast(callee));
+    bound_function.Serialize();
+    callee = UnrollBoundFunction(bound_function, broker(), arguments,
+                                 &expanded_arguments)
+                 .object();
+    actual_arguments = &expanded_arguments;
+  }
+
+  if (!callee->IsJSFunction()) return;
+  JSFunctionRef function(broker(), Handle<JSFunction>::cast(callee));
+  function.Serialize();
+
+  CompilationSubject subject(function.object(), broker()->isolate(), zone());
+  ProcessSFIForCallOrConstruct(subject, new_target, *actual_arguments,
+                               speculation_mode, with_spread);
+}
 
 void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     Hints callee, base::Optional<Hints> new_target,
@@ -1855,47 +1887,15 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
   environment()->accumulator_hints().Clear();
 
   // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
-  for (auto hint : callee.constants()) {
-    const HintsVector* actual_arguments = &arguments;
-    Handle<JSFunction> function;
-    HintsVector expanded_arguments(zone());
-    if (hint->IsJSBoundFunction()) {
-      JSBoundFunctionRef bound_function(broker(),
-                                        Handle<JSBoundFunction>::cast(hint));
-      bound_function.Serialize();
-
-      MaybeHandle<JSFunction> maybe_function = UnrollBoundFunction(
-          bound_function, broker(), arguments, &expanded_arguments);
-      if (maybe_function.is_null()) continue;
-      function = maybe_function.ToHandleChecked();
-      actual_arguments = &expanded_arguments;
-    } else if (hint->IsJSFunction()) {
-      function = Handle<JSFunction>::cast(hint);
-    } else {
-      continue;
-    }
-
-    if (ProcessCalleeForCallOrConstruct(function, *actual_arguments,
-                                        speculation_mode)) {
-      environment()->accumulator_hints().Add(
-          RunChildSerializer(
-              CompilationSubject(function, broker()->isolate(), zone()),
-              new_target, *actual_arguments, with_spread),
-          zone());
-    }
+  for (auto constant : callee.constants()) {
+    ProcessCalleeForCallOrConstruct(constant, new_target, arguments,
+                                    speculation_mode, with_spread);
   }
 
   // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
   for (auto hint : callee.function_blueprints()) {
-    Handle<SharedFunctionInfo> shared = hint.shared();
-    if (!ProcessSFIForCallOrConstruct(shared, arguments, speculation_mode)) {
-      continue;
-    }
-
-    environment()->accumulator_hints().Add(
-        RunChildSerializer(CompilationSubject(hint), new_target, arguments,
-                           with_spread),
-        zone());
+    ProcessSFIForCallOrConstruct(CompilationSubject(hint), new_target,
+                                 arguments, speculation_mode, with_spread);
   }
 }
 
@@ -1984,8 +1984,9 @@ void SerializerForBackgroundCompilation::ProcessHintsForObjectCreate(
 }
 
 void SerializerForBackgroundCompilation::ProcessBuiltinCall(
-    Handle<SharedFunctionInfo> target, const HintsVector& arguments,
-    SpeculationMode speculation_mode) {
+    Handle<SharedFunctionInfo> target, base::Optional<Hints> new_target,
+    const HintsVector& arguments, SpeculationMode speculation_mode,
+    bool with_spread) {
   DCHECK(target->HasBuiltinId());
   const int builtin_id = target->builtin_id();
   const char* name = Builtins::name(builtin_id);
@@ -2027,7 +2028,6 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
     case Builtins::kPromiseResolveTrampoline:
       // For JSCallReducer::ReducePromiseInternalResolve and
       // JSNativeContextSpecialization::ReduceJSResolvePromise.
-      // TODO(mslekova): Check if this condition is redundant.
       if (arguments.size() >= 1) {
         Hints const& resolution_hints =
             arguments.size() >= 2
@@ -2088,7 +2088,13 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       // from the feedback. (Also applies to Reflect.apply and
       // Reflect.construct.)
       if (arguments.size() >= 1) {
-        ProcessHintsForFunctionCall(arguments[0]);
+        HintsVector new_arguments(arguments.begin() + 1, arguments.end(),
+                                  zone());
+        for (auto constant : arguments[0].constants()) {
+          ProcessCalleeForCallOrConstruct(constant, new_target, new_arguments,
+                                          SpeculationMode::kDisallowSpeculation,
+                                          with_spread);
+        }
       }
       break;
     case Builtins::kReflectApply:
@@ -2676,7 +2682,7 @@ void SerializerForBackgroundCompilation::ProcessKeyedPropertyAccess(
 }
 
 void SerializerForBackgroundCompilation::ProcessNamedPropertyAccess(
-    Hints receiver, NameRef const& name, FeedbackSlot slot,
+    Hints const& receiver, NameRef const& name, FeedbackSlot slot,
     AccessMode access_mode) {
   if (slot.IsInvalid() || feedback_vector().is_null()) return;
   FeedbackSource source(feedback_vector(), slot);
@@ -2686,11 +2692,15 @@ void SerializerForBackgroundCompilation::ProcessNamedPropertyAccess(
 
   Hints new_accumulator_hints;
   switch (feedback.kind()) {
-    case ProcessedFeedback::kNamedAccess:
+    case ProcessedFeedback::kNamedAccess: {
       DCHECK(name.equals(feedback.AsNamedAccess().name()));
       ProcessNamedAccess(receiver, feedback.AsNamedAccess(), access_mode,
                          &new_accumulator_hints);
+      //for (auto map : feedback.AsNamedAccess().maps()) {
+      //  receiver.AddMap(map, zone());
+      //}
       break;
+    }
     case ProcessedFeedback::kInsufficient:
       break;
     default:
@@ -2809,7 +2819,7 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
 
 void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
     BytecodeArrayIterator* iterator) {
-  Hints const& receiver =
+  Hints& receiver =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   NameRef name(broker(),
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));
@@ -2827,7 +2837,7 @@ void SerializerForBackgroundCompilation::VisitLdaNamedPropertyNoFeedback(
 
 void SerializerForBackgroundCompilation::VisitStaNamedProperty(
     BytecodeArrayIterator* iterator) {
-  Hints const& receiver =
+  Hints& receiver =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   NameRef name(broker(),
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));
@@ -2843,7 +2853,7 @@ void SerializerForBackgroundCompilation::VisitStaNamedPropertyNoFeedback(
 
 void SerializerForBackgroundCompilation::VisitStaNamedOwnProperty(
     BytecodeArrayIterator* iterator) {
-  Hints const& receiver =
+  Hints& receiver =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   NameRef name(broker(),
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));

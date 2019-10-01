@@ -4643,6 +4643,9 @@ std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
     // If the broker is disabled we cannot be in a background thread so it's
     // safe to read the heap.
     return os << ref.data() << " {" << ref.object() << "}";
+  } else if (!FLAG_concurrent_recompilation) {
+    AllowHandleDereference allow_handle_dereference;
+    return os << ref.data() << " {" << ref.object() << "}";
   } else {
     return os << ref.data();
   }
