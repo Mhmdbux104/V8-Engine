@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b5f8bd2_f6a9cf8a",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-10-01T07:07:38Z",
+      "side": 1,
+      "message": ":(",
+      "parentUuid": "d1d64ea1_1af9374f",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 70
+      },
+      "revId": "85656a3eb9b596dabf06e70a18b3045f6794eca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b43898b6_fbd0fe12",
         "filename": "tools/clusterfuzz/v8_foozzie_test.py",
         "patchSetId": 6
