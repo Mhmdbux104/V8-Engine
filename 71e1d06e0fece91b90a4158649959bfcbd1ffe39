@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ebd3a96b_a08975f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-01T14:37:48Z",
+      "side": 1,
+      "message": "Right. I updated the description.",
+      "parentUuid": "53fd69d4_9b3492e7",
+      "revId": "71e1d06e0fece91b90a4158649959bfcbd1ffe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15401a31_e83daa8b",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "541f68e6_5814abdf",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3538,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-01T14:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15401a31_e83daa8b",
+      "revId": "71e1d06e0fece91b90a4158649959bfcbd1ffe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fed2a410_946ab8f3",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "71e1d06e0fece91b90a4158649959bfcbd1ffe39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689059b1_653bae3c",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-01T14:37:48Z",
+      "side": 1,
+      "message": "This is the only use case TaggedEqual at this level. The GraphAssembler used by EffectControlLinearizer has such a helper method. I\u0027m not sure if we need such a bottleneck for this case.",
+      "parentUuid": "fed2a410_946ab8f3",
+      "revId": "71e1d06e0fece91b90a4158649959bfcbd1ffe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
