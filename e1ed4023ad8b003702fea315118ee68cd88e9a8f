@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58b6a9a4_0ed91d09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "some a small?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58b7c15_ac6ac248",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "Nit: it\u0027s not just gdb, basically anything in runtime that uses Code objects.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d37eae2_5d5fdb3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "\u0027in the snapshot\u0027 ?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca7fe28c_b59d55b6",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "For discussion: wdyt about emitting an int3 instead? That\u0027d have a few benefits:\n\n- if we somehow mess up and the code objects end up callable and executable, int3 would at least catch that and not try to execute whatever follows the code object.\n- we wouldn\u0027t have the (new) special case of Code objects with an empty instruction area.\n- likewise the empty CodeDesc, I don\u0027t think we currently expect empty CodeDesc\u0027s anywhere and they just kinda work by accident (e.g. in CopyFromNoFlush).\n- you could remove this if/else and keep the single execution path here.\n- small (okay, we\u0027d still need to pad the int3 byte)",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b004888e_2ba9e7e1",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "Please explain the significance of this condition + the whitelist below in a comment. The requirement is that we can never generate calls directly to these Code objects, right? \n\nWhere do such calls come from? How can we update this list in the future? How can we prevent bugs from showing up due to this whitelist?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9328565_eba4ef13",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "nit: This should be called `generate_jump_to_instruction_stream`, or pass in the builtin_index and call `TrampolineIsCallable` inside (I prefer the latter).\n\nIn fact, without the trampoline instruction sequence, the name \u0027trampoline\u0027 doesn\u0027t fit any more. Please leave a TODO to find a better name for all of these functions. For example, GenerateCodeObjectFor.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a016c0f_3e36af69",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "Please add a comment (why are some callable, some not), and rename to CodeObjectIsExecutable or so. \u0027Callable\u0027 is already very overloaded in V8.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14af5f89_828afbdf",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "This condition change was needed only for our test suite, right? Do you remember which tests failed?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2944e10c_1265b783",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "A suggestion, since there likely never will be other non-callable code objects: Add a new Builtins::CodeObjectIsNonExecutable and call that instead. Non-builtin Code objects will have kNoBuiltinId as their code-\u003ebuiltin_index().\n\nAlso, what about arm/arm64?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b67b35f_100455e7",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "Should we also base this on Builtins::CodeObjectIsExecutable?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9e0498_d8443081",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "q: Why is this needed, what happens without it?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2311228f_318f1715",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "If we can, let\u0027s please make this decision based on Builtins::TrampolineIsCallable(builtin_index) instead and remove the read_only_ flag.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0309dd_237abf71",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "A general question, should this function ever see objects in RO space? The normal use afaik is to pass in pc values, and we will never have a pc pointing into RO space.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cffda5_285a7383",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "Nit: please use the Contains(Address) overload instead.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe33576_9691003b",
+        "filename": "src/objects/code.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "Reminder: this can be removed if we use the Builtins method proposed in another comment.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5f0396_bcd032b5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "nit: DCHECK(space \u003d\u003d RO || space \u003d\u003d CODE)",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7177e589_330e21cc",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T14:16:49Z",
+      "side": 1,
+      "message": "What was the problem here?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
