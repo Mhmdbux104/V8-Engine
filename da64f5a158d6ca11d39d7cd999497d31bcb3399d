@@ -175,6 +175,24 @@
       "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32518e7_ccf20d9f",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2019-10-01T12:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d757121d_28ad6d76",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
