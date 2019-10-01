@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d088ec2_a3665d97",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-01T11:42:59Z",
+      "side": 1,
+      "message": "Just inline this below.",
+      "revId": "3f5192ae9e2403763c214338d26cb2d190c8a3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64db6a9_6c8fd1bb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-01T11:42:59Z",
+      "side": 1,
+      "message": "This seems unnecessary.",
+      "range": {
+        "startLine": 1340,
+        "startChar": 4,
+        "endLine": 1340,
+        "endChar": 13
+      },
+      "revId": "3f5192ae9e2403763c214338d26cb2d190c8a3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
