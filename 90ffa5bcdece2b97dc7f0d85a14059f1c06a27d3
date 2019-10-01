@@ -16,6 +16,47 @@
       "revId": "90ffa5bcdece2b97dc7f0d85a14059f1c06a27d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c833e5f1_aef96fb5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-01T08:48:04Z",
+      "side": 1,
+      "message": "Sounds reasonable to me.",
+      "parentUuid": "e02c1091_662daad8",
+      "revId": "90ffa5bcdece2b97dc7f0d85a14059f1c06a27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5324de73_007c3d7a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-01T08:48:04Z",
+      "side": 1,
+      "message": "Great, I was missing this bit in my original fix.",
+      "range": {
+        "startLine": 3131,
+        "startChar": 8,
+        "endLine": 3131,
+        "endChar": 22
+      },
+      "revId": "90ffa5bcdece2b97dc7f0d85a14059f1c06a27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
