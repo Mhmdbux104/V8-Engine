@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8920769_9479535c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9137,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-01T13:39:37Z",
+      "side": 1,
+      "message": "I presume callable is more common than IsFunctionTemplate; what about switching these conditions?",
+      "revId": "653be3d334620623fdbb72a3eabaacfa4a8e392a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
