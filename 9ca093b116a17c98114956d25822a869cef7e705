@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "179fa201_779c53dd",
+        "filename": "test/benchmarks/benchmarks.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-01T12:07:29Z",
+      "side": 1,
+      "message": "lgtm if this only affects non-shipping testing configs. If the default gets slower, chromeperf will tell you I guess...",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "9ca093b116a17c98114956d25822a869cef7e705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
