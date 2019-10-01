@@ -2810,10 +2810,16 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   // Select the appropriate opcode based on the call type.
   InstructionCode opcode = kArchNop;
   switch (call_descriptor->kind()) {
-    case CallDescriptor::kCallAddress:
-      opcode = kArchCallCFunction | MiscField::encode(static_cast<int>(
-                                        call_descriptor->ParameterCount()));
+    case CallDescriptor::kCallAddress: {
+      // FunctionDescriptorField is used on AIX to indicate if a CFunction call
+      // has function descriptors or not.
+      opcode = kArchCallCFunction |
+               MiscField::encode(
+                   static_cast<int>(call_descriptor->ParameterCount())) |
+               FunctionDescriptorField::encode(
+                   call_descriptor->HasFunctionDescriptor());
       break;
+    }
     case CallDescriptor::kCallCodeObject:
       opcode = kArchCallCodeObject | MiscField::encode(flags);
       break;
