@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84878b91_c0af9b59",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9426,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-01T13:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb84ae7_950a232e",
+      "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80d9ff52_a2391100",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -141,6 +159,24 @@
       "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b87053_91dcdd8c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9433,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-01T13:59:47Z",
+      "side": 1,
+      "message": "\u003e As far as memory is concerned you might get that back from simplifying the ICs, which no longer need to hold on to additional data for FTIs. I imagine most web apps will only use a certain subset of accessors, but they are used all over the place.\n\nAgreed, I\u0027m going to look into this separately from this CL -- doesn\u0027t necessarily have to be coupled with this CL as this is just trying to fix the regression from lazy feedback allocation.\n\n\u003e We could also simply store the actual data handler in the AccessorPair object to keep the memory exactly the same as we have now; and only turn it into a JSFunction when we need to.\n\nLooking into this more, the FunctionTemplateInfo contains another indirection with the CallHandlerInfo which makes it tricky to just replace the FunctionTemplate with the DataHandler.\n\nAfter some offline discussion, I\u0027ve decided to just stick with porting the CreationContext to CSA for now as it\u0027s not too slow for prototypes (which are majority of the cases we see with Blink accessors)",
+      "parentUuid": "d678a5aa_c039d2be",
+      "revId": "d3a587037e945fceba3c51ca70317219f6fc7c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
