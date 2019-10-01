@@ -298,7 +298,8 @@ class V8_EXPORT V8Inspector {
   // API methods.
   virtual std::unique_ptr<V8StackTrace> createStackTrace(
       v8::Local<v8::StackTrace>) = 0;
-  virtual std::unique_ptr<V8StackTrace> captureStackTrace(bool fullStack) = 0;
+  virtual std::unique_ptr<V8StackTrace> captureStackTrace(
+      bool fullStack, bool sourcePositions) = 0;
 };
 
 }  // namespace v8_inspector

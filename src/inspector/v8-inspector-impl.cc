@@ -289,8 +289,8 @@ void V8InspectorImpl::exceptionRevoked(v8::Local<v8::Context> context,
 }
 
 std::unique_ptr<V8StackTrace> V8InspectorImpl::captureStackTrace(
-    bool fullStack) {
-  return m_debugger->captureStackTrace(fullStack);
+    bool fullStack, bool sourcePositions) {
+  return m_debugger->captureStackTrace(fullStack, sourcePositions);
 }
 
 V8StackTraceId V8InspectorImpl::storeCurrentStackTrace(

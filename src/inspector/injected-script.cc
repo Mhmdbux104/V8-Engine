@@ -210,7 +210,7 @@ class InjectedScript::ProtocolPromiseHandler {
       }
     }
     if (!stack) {
-      stack = m_inspector->debugger()->captureStackTrace(true);
+      stack = m_inspector->debugger()->captureStackTrace(true, true);
     }
     std::unique_ptr<protocol::Runtime::ExceptionDetails> exceptionDetails =
         protocol::Runtime::ExceptionDetails::create()

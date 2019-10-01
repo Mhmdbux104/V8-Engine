@@ -98,7 +98,7 @@ class ConsoleHelper {
             m_context, m_contextId, m_groupId, m_inspector,
             m_inspector->client()->currentTimeMS(), type, arguments,
             consoleContextToString(m_isolate, m_consoleContext),
-            m_inspector->debugger()->captureStackTrace(false));
+            m_inspector->debugger()->captureStackTrace(false, true));
     consoleMessageStorage()->addMessage(std::move(message));
   }
 
@@ -290,8 +290,8 @@ static String16 identifierFromTitleOrStackTrace(
     V8InspectorImpl* inspector) {
   String16 identifier;
   if (title.isEmpty()) {
-    std::unique_ptr<V8StackTraceImpl> stackTrace =
-        V8StackTraceImpl::capture(inspector->debugger(), helper.groupId(), 1);
+    std::unique_ptr<V8StackTraceImpl> stackTrace = V8StackTraceImpl::capture(
+        inspector->debugger(), helper.groupId(), 1, true);
     if (stackTrace && !stackTrace->isEmpty()) {
       identifier = toString16(stackTrace->topSourceURL()) + ":" +
                    String16::fromInteger(stackTrace->topLineNumber());

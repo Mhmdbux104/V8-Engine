@@ -380,7 +380,7 @@ Response V8Debugger::continueToLocation(
     m_continueToLocationTargetCallFrames = targetCallFrames;
     if (m_continueToLocationTargetCallFrames !=
         protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any) {
-      m_continueToLocationStack = captureStackTrace(true);
+      m_continueToLocationStack = captureStackTrace(true, true);
       DCHECK(m_continueToLocationStack);
     }
     continueProgram(targetContextGroupId);
@@ -396,7 +396,8 @@ bool V8Debugger::shouldContinueToCurrentLocation() {
       protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any) {
     return true;
   }
-  std::unique_ptr<V8StackTraceImpl> currentStack = captureStackTrace(true);
+  std::unique_ptr<V8StackTraceImpl> currentStack =
+      captureStackTrace(true, true);
   if (m_continueToLocationTargetCallFrames ==
       protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Current) {
     return m_continueToLocationStack->isEqualIgnoringTopFrame(
@@ -801,7 +802,8 @@ v8::Local<v8::Array> V8Debugger::queryObjects(v8::Local<v8::Context> context,
 std::unique_ptr<V8StackTraceImpl> V8Debugger::createStackTrace(
     v8::Local<v8::StackTrace> v8StackTrace) {
   return V8StackTraceImpl::create(this, currentContextGroupId(), v8StackTrace,
-                                  V8StackTraceImpl::maxCallStackSizeToCapture);
+                                  V8StackTraceImpl::maxCallStackSizeToCapture,
+                                  true);
 }
 
 void V8Debugger::setAsyncCallStackDepth(V8DebuggerAgentImpl* agent, int depth) {
@@ -1029,7 +1031,7 @@ void V8Debugger::unmuteScriptParsedEvents() {
 }
 
 std::unique_ptr<V8StackTraceImpl> V8Debugger::captureStackTrace(
-    bool fullStack) {
+    bool fullStack, bool sourcePositions) {
   if (!m_isolate->InContext()) return nullptr;
 
   v8::HandleScope handles(m_isolate);
@@ -1046,7 +1048,8 @@ std::unique_ptr<V8StackTraceImpl> V8Debugger::captureStackTrace(
             stackSize = V8StackTraceImpl::maxCallStackSizeToCapture;
         });
   }
-  return V8StackTraceImpl::capture(this, contextGroupId, stackSize);
+  return V8StackTraceImpl::capture(this, contextGroupId, stackSize,
+                                   sourcePositions);
 }
 
 int V8Debugger::currentContextGroupId() {
@@ -1076,7 +1079,7 @@ void V8Debugger::collectOldAsyncStacksIfNeeded() {
 }
 
 std::shared_ptr<StackFrame> V8Debugger::symbolize(
-    v8::Local<v8::StackFrame> v8Frame) {
+    v8::Local<v8::StackFrame> v8Frame, bool sourcePositions) {
   auto it = m_framesCache.end();
   int frameId = 0;
   if (m_maxAsyncCallStackDepth) {
@@ -1086,7 +1089,8 @@ std::shared_ptr<StackFrame> V8Debugger::symbolize(
   if (it != m_framesCache.end() && !it->second.expired()) {
     return std::shared_ptr<StackFrame>(it->second);
   }
-  std::shared_ptr<StackFrame> frame(new StackFrame(isolate(), v8Frame));
+  std::shared_ptr<StackFrame> frame(
+      new StackFrame(isolate(), v8Frame, sourcePositions));
   // TODO(clemensb): Figure out a way to do this translation only right before
   // sending the stack trace over wire.
   if (v8Frame->IsWasm()) frame->translate(&m_wasmTranslation);
