@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53fd69d4_9b3492e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T13:40:45Z",
+      "side": 1,
+      "message": "Please explain a bit more, this doesn\u0027t \u0027add support\u0027 but instead fixes a few remaining spots that do not yet handle corrupting decompression properly, right?",
+      "revId": "71e1d06e0fece91b90a4158649959bfcbd1ffe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15401a31_e83daa8b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3538,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T13:40:45Z",
+      "side": 1,
+      "message": "Please briefly explain the contents of kContextOrFrameTypeOffset here (esp the pseudo-smi).",
+      "revId": "71e1d06e0fece91b90a4158649959bfcbd1ffe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed2a410_946ab8f3",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T13:40:45Z",
+      "side": 1,
+      "message": "q: For all these WordEqual vs. Word32Equal spots, why not introduce a TaggedEqual helper function that contains the `COMPRESS_POINTERS_BOOL \u0026\u0026 kUseSmiCorruptingPtrDecompression` check?",
+      "revId": "71e1d06e0fece91b90a4158649959bfcbd1ffe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
