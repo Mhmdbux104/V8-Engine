@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca6ff0f5_ff3fdfde",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-01T04:58:08Z",
+      "side": 1,
+      "message": "For my understanding, why is this not handled properly in the normal logic below? Is U+017F the only exception that will be needed?",
+      "revId": "a0133350bf99628f0468014c3075e4b85c0b1d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
