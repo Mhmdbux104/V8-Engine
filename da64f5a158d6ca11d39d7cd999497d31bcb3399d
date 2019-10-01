@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "543822fe_5588905e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2019-10-01T07:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d541b1b_bc428fd9",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe90fdfc_ee0818e8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "589ee9e9_9f163214",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2019-10-01T07:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe90fdfc_ee0818e8",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "Please take a look at src/base/iterator.h.\nbase::iterator is just a convenient way to set these typedefs, similar to std::iterator.\nIf we decide to follow the standard library (which deprecated std::iterator), then we should add a comment to our base::iterator class that mentions that new code should not use it but just declare the typedefs explicitly.",
       "parentUuid": "9dce258b_cd0d366b",
+      "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dfe5532_a365419f",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2019-10-01T07:37:28Z",
+      "side": 1,
+      "message": "base::iterator sets up typedefs for your own iterator type to get the type traits in going.\n\nI didn\u0027t make my own iterator type, and it\u0027s not necessary for T*, which on its own satisfies the type trait requirements.",
+      "parentUuid": "a0c2c929_7f7bd7f6",
       "revId": "da64f5a158d6ca11d39d7cd999497d31bcb3399d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
