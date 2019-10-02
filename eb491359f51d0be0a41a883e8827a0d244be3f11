@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "0636e54c_18361fa7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-02T15:24:32Z",
+      "side": 1,
+      "message": "Not sure what \"matching\" means here. A CompilationSubject is either a blueprint or a closure, depending on what it was created from, right?",
+      "range": {
+        "startLine": 355,
+        "startChar": 66,
+        "endLine": 355,
+        "endChar": 74
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a1dea8_22930803",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-02T15:24:32Z",
+      "side": 1,
+      "message": "How is this class different than a CompilationSubject?",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 376,
+        "endChar": 12
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66d2aa21_99a1f5d2",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
