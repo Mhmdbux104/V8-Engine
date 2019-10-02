@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e847a134_ab1579f9",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T14:02:26Z",
+      "side": 1,
+      "message": "So this could regress things due to bigger offsets to access things in IsolateData. I\u0027ve seen fairly large perf impact in the past related to distance from the root register.\n\nIMO we should be aware of that and have some idea of how large the regression is of this change.",
+      "revId": "7f5f6e83987bf70da3d7a625b5b745b9f5aff443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
