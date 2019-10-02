@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd5f3950_7d308d50",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6313,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T15:54:51Z",
+      "side": 1,
+      "message": "It would be nice to add new methods fully TNodified instead of sloppily. This would also avoid the need to add this assert.",
+      "revId": "3385e6917911c774baf3e8895af5f2cef18c21ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a785e4_de4e5b4d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8763,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T15:54:51Z",
+      "side": 1,
+      "message": "TNode\u003cMap\u003e function_map \u003d",
+      "revId": "3385e6917911c774baf3e8895af5f2cef18c21ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "498460f9_154ad57f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8782,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T15:54:51Z",
+      "side": 1,
+      "message": "Alternative approach:\n \u003d LoadJSGeneratorObjectFunction(CAST(receiver));",
+      "revId": "3385e6917911c774baf3e8895af5f2cef18c21ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c9ff31_230ca17c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8788,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T15:54:51Z",
+      "side": 1,
+      "message": "\u003d LoadJSFunctionContext(var_function.value());",
+      "revId": "3385e6917911c774baf3e8895af5f2cef18c21ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
