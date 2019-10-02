@@ -1421,31 +1421,34 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       bool can_be_interpreted = RegExp::CanGenerateBytecode();
 
       FixedArray arr = FixedArray::cast(data());
+      Object trampoline_data = arr.get(JSRegExp::kIrregexpTrampolineIndex);
+      // Smi: Not compiled yet (-1).
+      // Code: Trampoline to the compiled irregexp code or to the interpreter
+      // bytecode.
+      CHECK(trampoline_data.IsSmi() || trampoline_data.IsCode());
       Object one_byte_data = arr.get(JSRegExp::kIrregexpLatin1CodeIndex);
       // Smi : Not compiled yet (-1).
-      // Code: Compiled irregexp code or trampoline to the interpreter.
+      // Code: Compiled irregexp code or bytecode.
       CHECK((one_byte_data.IsSmi() &&
              Smi::ToInt(one_byte_data) == JSRegExp::kUninitializedValue) ||
-            one_byte_data.IsCode());
+            one_byte_data.IsCode() ||
+            (can_be_interpreted && one_byte_data.IsByteArray()));
       Object uc16_data = arr.get(JSRegExp::kIrregexpUC16CodeIndex);
       CHECK((uc16_data.IsSmi() &&
              Smi::ToInt(uc16_data) == JSRegExp::kUninitializedValue) ||
-            uc16_data.IsCode());
+            uc16_data.IsCode() ||
+            (can_be_interpreted && uc16_data.IsByteArray()));
 
-      Object one_byte_bytecode =
-          arr.get(JSRegExp::kIrregexpLatin1BytecodeIndex);
-      // Smi : Not compiled yet (-1).
-      // ByteArray: Bytecode to interpret regexp.
-      CHECK((one_byte_bytecode.IsSmi() &&
-             Smi::ToInt(one_byte_bytecode) == JSRegExp::kUninitializedValue) ||
-            (can_be_interpreted && one_byte_bytecode.IsByteArray()));
-      Object uc16_bytecode = arr.get(JSRegExp::kIrregexpUC16BytecodeIndex);
-      CHECK((uc16_bytecode.IsSmi() &&
-             Smi::ToInt(uc16_bytecode) == JSRegExp::kUninitializedValue) ||
-            (can_be_interpreted && uc16_bytecode.IsByteArray()));
+      CHECK_IMPLIES(trampoline_data.IsSmi(), one_byte_data.IsSmi());
+      CHECK_IMPLIES(trampoline_data.IsSmi(), uc16_data.IsSmi());
 
-      CHECK_IMPLIES(one_byte_data.IsSmi(), one_byte_bytecode.IsSmi());
-      CHECK_IMPLIES(uc16_data.IsSmi(), uc16_bytecode.IsSmi());
+      if (trampoline_data.IsCode()) {
+        auto trampoline = Code::cast(trampoline_data);
+        CHECK_IMPLIES(trampoline.is_regexp_interpreter_trampoline_builtin(),
+                      one_byte_data.IsByteArray() || uc16_data.IsByteArray());
+        CHECK_IMPLIES(trampoline.is_regexp_native_trampoline_builtin(),
+                      one_byte_data.IsCode() || uc16_data.IsCode());
+      }
 
       CHECK(arr.get(JSRegExp::kIrregexpCaptureCountIndex).IsSmi());
       CHECK(arr.get(JSRegExp::kIrregexpMaxRegisterCountIndex).IsSmi());

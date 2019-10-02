@@ -114,6 +114,7 @@ RegExpMacroAssemblerX64::RegExpMacroAssemblerX64(Isolate* isolate, Zone* zone,
   DCHECK_EQ(0, registers_to_save % 2);
   __ jmp(&entry_label_);   // We'll write the entry code when we know more.
   __ bind(&start_label_);  // And then continue from here.
+  __ RecordComment("start_label_: Actual regexp code");
 }
 
 RegExpMacroAssemblerX64::~RegExpMacroAssemblerX64() {
@@ -666,6 +667,58 @@ void RegExpMacroAssemblerX64::Fail() {
   __ jmp(&exit_label_);
 }
 
+void Builtins::Generate_RegExpNativeTrampoline(MacroAssembler* masm) {
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated.
+  FrameScope scope(masm, StackFrame::MANUAL);
+  // Actually emit code to start a new stack frame.
+  masm->pushq(rbp);
+  masm->movq(rbp, rsp);
+
+  masm->movq(kScratchRegister,
+             Operand(rbp, RegExpMacroAssemblerX64::kRegexpObject));
+  masm->LoadTaggedPointerField(
+      kScratchRegister, FieldOperand(kScratchRegister, JSRegExp::kDataOffset));
+  masm->Push(kScratchRegister);
+
+  Label two_byte_code;
+  Label done;
+
+#ifdef _WIN64
+  masm->LoadTaggedPointerField(
+      kScratchRegister, FieldOperand(rcx, HeapObject::kMapOffset));  // load map
+#else
+  masm->LoadTaggedPointerField(
+      kScratchRegister, FieldOperand(rdi, HeapObject::kMapOffset));  // load map
+#endif
+  masm->movw(kScratchRegister,
+             FieldOperand(kScratchRegister,
+                          Map::kInstanceTypeOffset));  // load instance type
+  STATIC_ASSERT(kTwoByteStringTag == 0);
+  masm->testw(kScratchRegister,
+              Immediate(kStringEncodingMask));  // type & kStringEncodingMask
+  masm->j(zero, &two_byte_code);
+
+  masm->Pop(kScratchRegister);
+  masm->LoadTaggedPointerField(
+      kScratchRegister,
+      FieldOperand(kScratchRegister, FixedArray::OffsetOfElementAt(
+                                         JSRegExp::kIrregexpLatin1CodeIndex)));
+  masm->jmp(&done);
+
+  masm->bind(&two_byte_code);
+  masm->Pop(kScratchRegister);
+  masm->LoadTaggedPointerField(
+      kScratchRegister,
+      FieldOperand(kScratchRegister, FixedArray::OffsetOfElementAt(
+                                         JSRegExp::kIrregexpUC16CodeIndex)));
+
+  masm->bind(&done);
+  masm->addq(kScratchRegister, Immediate(Code::kHeaderSize - kHeapObjectTag));
+
+  masm->RecordComment("End of trampoline");
+  masm->jmp(kScratchRegister);
+}
 
 Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   Label return_rax;
@@ -674,16 +727,13 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   // Entry code:
   __ bind(&entry_label_);
 
-  // Tell the system that we have a stack frame.  Because the type is MANUAL, no
-  // is generated.
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated.
   FrameScope scope(&masm_, StackFrame::MANUAL);
-
-  // Actually emit code to start a new stack frame.
-  __ pushq(rbp);
-  __ movq(rbp, rsp);
-  // Save parameters and callee-save registers. Order here should correspond
+  // Save parameters and callee-save registers. Order here should
+  // correspond
   //  to order of kBackup_ebx etc.
-#ifdef V8_TARGET_OS_WIN
+#ifdef _WIN64
   // MSVC passes arguments in rcx, rdx, r8, r9, with backing stack slots.
   // Store register parameters in pre-allocated stack slots,
   __ movq(Operand(rbp, kInputString), rcx);
@@ -695,7 +745,8 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ pushq(rdi);
   __ pushq(rbx);
 #else
-  // GCC passes arguments in rdi, rsi, rdx, rcx, r8, r9 (and then on stack).
+  // GCC passes arguments in rdi, rsi, rdx, rcx, r8, r9 (and then on
+  // stack).
   // Push register parameters on stack for reference.
   DCHECK_EQ(kInputString, -1 * kSystemPointerSize);
   DCHECK_EQ(kStartIndex, -2 * kSystemPointerSize);
@@ -713,13 +764,15 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ pushq(rbx);  // Callee-save
 #endif
 
-  __ Push(Immediate(0));  // Number of successful matches in a global regexp.
+  __ Push(Immediate(0));  // Number of successful matches in a global
+  // regexp.
   __ Push(Immediate(0));  // Make room for "string start - 1" constant.
 
   // Check if we have space on the stack for registers.
   Label stack_limit_hit;
   Label stack_ok;
 
+  __ RecordComment("GetCode() Check JS stack limit");
   ExternalReference stack_limit =
       ExternalReference::address_of_jslimit(isolate());
   __ movq(rcx, rsp);
@@ -727,15 +780,19 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ subq(rcx, Operand(kScratchRegister, 0));
   // Handle it if the stack pointer is already below the stack limit.
   __ j(below_equal, &stack_limit_hit);
+
+  __ RecordComment("GetCode() check registers fit on stack");
   // Check if there is room for the variable number of registers above
   // the stack limit.
   __ cmpq(rcx, Immediate(num_registers_ * kSystemPointerSize));
   __ j(above_equal, &stack_ok);
   // Exit with OutOfMemory exception. There is not enough space on the stack
   // for our working registers.
+  __ RecordComment("GetCode() OOM - registers don't fit");
   __ Set(rax, EXCEPTION);
   __ jmp(&return_rax);
 
+  __ RecordComment("GetCode() stack_limit_hit");
   __ bind(&stack_limit_hit);
   __ Move(code_object_pointer(), masm_.CodeObject());
   CallCheckStackGuardState();  // Preserves no registers beside rbp and rsp.
@@ -743,6 +800,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   // If returned value is non-zero, we exit with the returned value as result.
   __ j(not_zero, &return_rax);
 
+  __ RecordComment("GetCode() stack_ok, set up registers");
   __ bind(&stack_ok);
 
   // Allocate space on stack for registers.
@@ -770,6 +828,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ Move(code_object_pointer(), masm_.CodeObject());
 
   Label load_char_start_regexp, start_regexp;
+  __ RecordComment("GetCode() set current character");
   // Load newline if index is at start, previous character otherwise.
   __ cmpl(Operand(rbp, kStartIndex), Immediate(0));
   __ j(not_equal, &load_char_start_regexp, Label::kNear);
@@ -781,8 +840,10 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   // Load previous char as initial value of current character register.
   LoadCurrentCharacterUnchecked(-1, 1);
   __ bind(&start_regexp);
+  __ RecordComment("GetCode() start_regexp");
 
   // Initialize on-stack registers.
+  __ RecordComment("GetCode() Initialize on-stack registers");
   if (num_saved_registers_ > 0) {
     // Fill saved registers with initial value = start offset - 1
     // Fill in stack push order, to avoid accessing across an unwritten
@@ -804,8 +865,10 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   }
 
   // Initialize backtrack stack pointer.
+  __ RecordComment("GetCode() Initialize backtrack stack pointer");
   __ movq(backtrack_stackpointer(), Operand(rbp, kStackHighEnd));
 
+  __ RecordComment("GetCode() Jump to actual regexp code");
   __ jmp(&start_label_);
 
   // Exit code:
@@ -814,6 +877,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     __ bind(&success_label_);
     if (num_saved_registers_ > 0) {
       // copy captures to output
+      __ RecordComment("GetCode() copy captures to output");
       __ movq(rdx, Operand(rbp, kStartIndex));
       __ movq(rbx, Operand(rbp, kRegisterOutput));
       __ movq(rcx, Operand(rbp, kInputEnd));
@@ -838,6 +902,9 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     }
 
     if (global()) {
+      __ RecordComment(
+          "GetCode() Restart matching if the regular expression is flagged as "
+          "global");
       // Restart matching if the regular expression is flagged as global.
       // Increment success counter.
       __ incq(Operand(rbp, kSuccessfulCaptures));
@@ -884,13 +951,14 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   }
 
   __ bind(&exit_label_);
+  __ RecordComment("GetCode() exit_label_");
   if (global()) {
     // Return the number of successful captures.
     __ movq(rax, Operand(rbp, kSuccessfulCaptures));
   }
 
   __ bind(&return_rax);
-#ifdef V8_TARGET_OS_WIN
+#ifdef _WIN64
   // Restore callee save registers.
   __ leaq(rsp, Operand(rbp, kLastCalleeSaveRegister));
   __ popq(rbx);
@@ -910,6 +978,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   // Backtrack code (branch target for conditional backtracks).
   if (backtrack_label_.is_linked()) {
     __ bind(&backtrack_label_);
+    __ RecordComment("BackTrack()");
     Backtrack();
   }
 
@@ -917,33 +986,40 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
 
   // Preempt-code
   if (check_preempt_label_.is_linked()) {
+    __ RecordComment("Preempt: SafeCallTarget()");
     SafeCallTarget(&check_preempt_label_);
 
+    __ RecordComment("Preempt: save regs");
     __ pushq(backtrack_stackpointer());
     __ pushq(rdi);
 
+    __ RecordComment("Preempt: CallCheckStackGuardState");
     CallCheckStackGuardState();
     __ testq(rax, rax);
     // If returning non-zero, we should end execution with the given
     // result as return value.
     __ j(not_zero, &return_rax);
 
+    __ RecordComment("Preempt: Restore registers");
     // Restore registers.
     __ Move(code_object_pointer(), masm_.CodeObject());
     __ popq(rdi);
     __ popq(backtrack_stackpointer());
     // String might have moved: Reload esi from frame.
     __ movq(rsi, Operand(rbp, kInputEnd));
+    __ RecordComment("Preempt: SafeReturn()");
     SafeReturn();
   }
 
   // Backtrack stack overflow code.
   if (stack_overflow_label_.is_linked()) {
+    __ RecordComment("stack overflow: SafeCallTarget()");
     SafeCallTarget(&stack_overflow_label_);
     // Reached if the backtrack-stack limit has been hit.
 
+    __ RecordComment("stack overflow: save regs");
     // Save registers before calling C function
-#ifndef V8_TARGET_OS_WIN
+#ifndef _WIN64
     // Callee-save in Microsoft 64-bit ABI, but not in AMD64 ABI.
     __ pushq(rsi);
     __ pushq(rdi);
@@ -951,8 +1027,9 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
 
     // Call GrowStack(backtrack_stackpointer())
     static const int num_arguments = 3;
+    __ RecordComment("stack overflow: prepare call (3)");
     __ PrepareCallCFunction(num_arguments);
-#ifdef V8_TARGET_OS_WIN
+#ifdef _WIN64
     // Microsoft passes parameters in rcx, rdx, r8.
     // First argument, backtrack stackpointer, is already in rcx.
     __ leaq(rdx, Operand(rbp, kStackHighEnd));  // Second argument
@@ -965,19 +1042,24 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
 #endif
     ExternalReference grow_stack =
         ExternalReference::re_grow_stack(isolate());
+    __ RecordComment("stack overflow: call re_grow_stack");
     __ CallCFunction(grow_stack, num_arguments);
     // If return nullptr, we have failed to grow the stack, and
     // must exit with a stack-overflow exception.
+    __ RecordComment("stack overflow: check result");
     __ testq(rax, rax);
     __ j(equal, &exit_with_exception);
+
+    __ RecordComment("stack overflow: set pointers and recover");
     // Otherwise use return value as new stack pointer.
     __ movq(backtrack_stackpointer(), rax);
     // Restore saved registers and continue.
     __ Move(code_object_pointer(), masm_.CodeObject());
-#ifndef V8_TARGET_OS_WIN
+#ifndef _WIN64
     __ popq(rdi);
     __ popq(rsi);
 #endif
+    __ RecordComment("stack overflow: SafeReturn()");
     SafeReturn();
   }
 
@@ -1000,7 +1082,6 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   PROFILE(isolate, RegExpCodeCreateEvent(AbstractCode::cast(*code), *source));
   return Handle<HeapObject>::cast(code);
 }
-
 
 void RegExpMacroAssemblerX64::GoTo(Label* to) {
   BranchOrBacktrack(no_condition, to);
