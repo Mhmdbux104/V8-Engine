@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90d9bc83_5c5df94c",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T09:47:18Z",
+      "side": 1,
+      "message": "As discussed offline we don\u0027t need this and can return if IsProperty returns empty value.",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "7383e8c35b94c82a0db146a2929aa7d662cd06a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
