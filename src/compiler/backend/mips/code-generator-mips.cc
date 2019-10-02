@@ -778,7 +778,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       AssemblePrepareTailCall();
       break;
     case kArchCallCFunction: {
-      int const num_parameters = MiscField::decode(instr->opcode());
+      InstructionCode opcode_lower_bits = instr->opcode() & 0x7FFFFFFF;
+      int const num_parameters = MiscField::decode(opcode_lower_bits);
+      bool const has_function_descriptor =
+          FunctionDescriptorField::decode(instr->opcode());
+      USE(has_function_descriptor);
       Label start_call;
       bool isWasmCapiFunction =
           linkage()->GetIncomingDescriptor()->IsWasmCapiFunction();

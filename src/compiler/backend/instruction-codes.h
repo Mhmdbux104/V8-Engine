@@ -271,6 +271,8 @@ using AddressingModeField = BitField<AddressingMode, 9, 5>;
 using FlagsModeField = BitField<FlagsMode, 14, 3>;
 using FlagsConditionField = BitField<FlagsCondition, 17, 5>;
 using MiscField = BitField<int, 22, 10>;
+// Highest bit of MiscField will be used for FunctionDescriptorField
+using FunctionDescriptorField = BitField<int, 31, 1>;
 
 }  // namespace compiler
 }  // namespace internal
