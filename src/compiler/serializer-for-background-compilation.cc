@@ -341,6 +341,12 @@ class FunctionBlueprint {
     // be used for equality of blueprints.
     DCHECK_IMPLIES(feedback_vector_.equals(other.feedback_vector_),
                    shared_.equals(other.shared_));
+#ifdef ENABLE_SLOW_DCHECKS
+    // If the feedback vectors are equal, we expect the context hints to
+    // be equal as well.
+    SLOW_DCHECK(!feedback_vector_.equals(other.feedback_vector_) ||
+                context_hints_.Equals(other.context_hints_));
+#endif
     return feedback_vector_.equals(other.feedback_vector_);
   }
 
