@@ -25,6 +25,70 @@
     },
     {
       "key": {
+        "uuid": "4771b2d9_1c51587a",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T13:30:49Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this script and what kind info is available to it but one of the good hints about if we have a pointer compression enabled could be the alignment of the isolate pointer. If it\u0027s 4Gb aligned then most likely we have a pointer compression.",
+      "parentUuid": "d8cfc1eb_03074382",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 60
+      },
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e439068_79acebef",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T13:30:49Z",
+      "side": 1,
+      "message": "0xffffffff00000000 to be precise",
+      "range": {
+        "startLine": 371,
+        "startChar": 42,
+        "endLine": 371,
+        "endChar": 56
+      },
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7623238e_29e05491",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T13:30:49Z",
+      "side": 1,
+      "message": "Beware that we will change the decompression scheme during the next days and according to the new scheme the value must be treated as an uint32_t (see https://chromium-review.googlesource.com/c/v8/v8/+/1835548).",
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c91f673_c33364ac",
         "filename": "tools/windbg.js",
         "patchSetId": 3
