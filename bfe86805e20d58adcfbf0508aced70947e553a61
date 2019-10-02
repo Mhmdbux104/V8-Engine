@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f55975a5_b29b3f31",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "nit: {}",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08720581_05a03654",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Is this used only by the ported code? Could we move it over to tq as well?",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619921c9_f996e1c8",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Use the .length accessor on FastJSArray instead.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0064d402_8d6cfde3",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Could be `receiver.flags`.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c3da2f_c9a13b25",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "This comment no longer applies with the UnsafeCast below. I think we should change the type of iterating_reg_exp to JSReceiver on the JSRegExpStringIterator object.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53f152d2_9f85ba7c",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Likewise here, change the type in the class definition to String.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62dd177e_f9ff9aa2",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "This and if_global no longer exist, please update the comment.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4151c445_167b524a",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "This is no longer necessary with the initialization to false above.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb83160d_ed31efa6",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Please swap this around and handle the simple (non-global) case first to reduce nesting and move the branch condition to the branch blocks.\n\n if (!HasGlobalFlag(flags)) {\n   ...\n   return ...\n }\n\n assert(HasGlobalFlag(flags));\n ...",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3696e31_27c66dec",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "This assert can be removed now that torque contains bounds checks.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68057c7c_15d1075e",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Please restructure:\n\n if (matchStr \u003d\u003d kEmptyString) {\n   ...\n }\n // iii. Return ! CreateIterResultObject(match, false).\n return AllocateJSIteratorResult(match, False);",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7082ad_92be7bd8",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Please add assert(!isFastRegExp) here as a reminder of the branch condition.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b6f74e_3a17722c",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "just inline \u00270\u0027 below :)",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c252fb08_b1b5c4e8",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "Same here as above.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571d841b_d225effb",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T07:22:00Z",
+      "side": 1,
+      "message": "I\u0027d be okay with moving this AllocateJSIteratorResult call into both if- and else blocks. I think the structure would be slightly simpler that way.",
+      "revId": "bfe86805e20d58adcfbf0508aced70947e553a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
