@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e781895_cfbdca6a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4127,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "Can you assert that sweeping is done here?\n\nThis seems like a generic function that can be used in any place.",
+      "range": {
+        "startLine": 4127,
+        "startChar": 17,
+        "endLine": 4127,
+        "endChar": 35
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d421ec_38655f3e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "Please assert that the sweeping slot set is empty here.",
+      "range": {
+        "startLine": 2083,
+        "startChar": 1,
+        "endLine": 2083,
+        "endChar": 40
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec203e3b_dcef1ad9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2236,
+        "startChar": 2,
+        "endLine": 2236,
+        "endChar": 40
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1724ff56_5fb16936",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "Seems like a bug on TOT: we should remove the range from the sweeping slot set as well.",
+      "range": {
+        "startLine": 3790,
+        "startChar": 4,
+        "endLine": 3790,
+        "endChar": 42
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90ebb008_8fdced13",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -13,6 +105,47 @@
       "writtenOn": "2019-10-02T14:58:16Z",
       "side": 1,
       "message": "Shall we still do this? Seems expensive but not necessary for correctness. (We could try to remove this in a subsequent CL)",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5238d19_0438fe7c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4367,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "90ebb008_8fdced13",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a6a32e_d49ec835",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "I think we can eagerly free buckets in scavenger as well while iterating (maybe in another CL).",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 5
+      },
       "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +169,24 @@
     },
     {
       "key": {
+        "uuid": "dad8a93b_65efe5c9",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6211,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0f9ae724_cebd10c4",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc0ac475_72eb02a9",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 4
@@ -47,6 +198,24 @@
       "writtenOn": "2019-10-02T14:58:16Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5efd45d1_da7c6af4",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6233,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T16:12:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "cc0ac475_72eb02a9",
       "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
