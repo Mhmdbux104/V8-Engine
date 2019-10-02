@@ -235,6 +235,8 @@ namespace compiler {
 template <typename T, typename EqualTo>
 class FunctionalSet {
  public:
+  FunctionalSet() = default;
+
   void Add(T const& elem, Zone* zone) {
     for (auto const& l : data_) {
       if (equal_to(l, elem)) return;
@@ -271,6 +273,7 @@ struct VirtualContext {
   unsigned int distance;
   Handle<Context> context;
 
+  VirtualContext() : VirtualContext(1, Handle<Context>()) {}
   VirtualContext(unsigned int distance_in, Handle<Context> context_in)
       : distance(distance_in), context(context_in) {
     CHECK_GT(distance, 0);
@@ -290,7 +293,9 @@ using BlueprintsSet =
 
 class Hints {
  public:
-  Hints() = default;
+  Hints() : kind_(Kind::kNone) {}
+
+  enum class Kind { kNone, kConstants, kMaps, kBlueprints, kContexts };
 
   static Hints SingleConstant(Handle<Object> constant, Zone* zone);
 
@@ -316,11 +321,29 @@ class Hints {
 #endif
 
  private:
-  VirtualContextsSet virtual_contexts_;
-  ConstantsSet constants_;
-  MapsSet maps_;
-  BlueprintsSet function_blueprints_;
+  void FreeExisting();
+
+  union HintsData {
+    HintsData() : constants_(ConstantsSet()) {}
+
+    VirtualContextsSet virtual_contexts_;
+    ConstantsSet constants_;
+    MapsSet maps_;
+    BlueprintsSet function_blueprints_;
+  };
+  // TODO(mslekova): Think if we can work around the mutables.
+  mutable HintsData data_;
+  mutable Kind kind_;
+  static VirtualContextsSet empty_virtual_contexts_;
+  static ConstantsSet empty_constants_;
+  static MapsSet empty_maps_;
+  static BlueprintsSet empty_function_blueprints_;
 };
+
+VirtualContextsSet Hints::empty_virtual_contexts_ = VirtualContextsSet();
+ConstantsSet Hints::empty_constants_ = ConstantsSet();
+MapsSet Hints::empty_maps_ = MapsSet();
+BlueprintsSet Hints::empty_function_blueprints_ = BlueprintsSet();
 
 using HintsVector = ZoneVector<Hints>;
 
@@ -574,31 +597,104 @@ Hints Hints::SingleConstant(Handle<Object> constant, Zone* zone) {
   return result;
 }
 
-const ConstantsSet& Hints::constants() const { return constants_; }
+const ConstantsSet& Hints::constants() const {
+  if (kind_ == Kind::kNone) {
+    new (&data_.constants_) ConstantsSet();
+    kind_ = Kind::kConstants;
+  }
+  if (kind_ != Kind::kConstants) {
+    return empty_constants_;
+  }
+  return data_.constants_;
+}
 
-const MapsSet& Hints::maps() const { return maps_; }
+const MapsSet& Hints::maps() const {
+  if (kind_ == Kind::kNone) {
+    new (&data_.maps_) MapsSet();
+    kind_ = Kind::kMaps;
+  }
+  if (kind_ != Kind::kMaps) {
+    return empty_maps_;
+  }
+  return data_.maps_;
+}
 
 const BlueprintsSet& Hints::function_blueprints() const {
-  return function_blueprints_;
+  if (kind_ == Kind::kNone) {
+    new (&data_.function_blueprints_) BlueprintsSet();
+    kind_ = Kind::kBlueprints;
+  }
+  if (kind_ != Kind::kBlueprints) {
+    return empty_function_blueprints_;
+  }
+  return data_.function_blueprints_;
 }
 
 const VirtualContextsSet& Hints::virtual_contexts() const {
-  return virtual_contexts_;
+  if (kind_ == Kind::kNone) {
+    new (&data_.virtual_contexts_) VirtualContextsSet();
+    kind_ = Kind::kContexts;
+  }
+  if (kind_ != Kind::kContexts) {
+    return empty_virtual_contexts_;
+  }
+  return data_.virtual_contexts_;
 }
 
 void Hints::AddVirtualContext(VirtualContext virtual_context, Zone* zone) {
-  virtual_contexts_.Add(virtual_context, zone);
+  if (kind_ != Kind::kContexts) {
+    FreeExisting();
+    new (&data_.virtual_contexts_) VirtualContextsSet();
+  }
+  kind_ = Kind::kContexts;
+  data_.virtual_contexts_.Add(virtual_context, zone);
 }
 
 void Hints::AddConstant(Handle<Object> constant, Zone* zone) {
-  constants_.Add(constant, zone);
+  if (kind_ != Kind::kConstants) {
+    FreeExisting();
+    new (&data_.constants_) ConstantsSet();
+  }
+  kind_ = Kind::kConstants;
+  data_.constants_.Add(constant, zone);
 }
 
-void Hints::AddMap(Handle<Map> map, Zone* zone) { maps_.Add(map, zone); }
+void Hints::AddMap(Handle<Map> map, Zone* zone) {
+  if (kind_ != Kind::kMaps) {
+    FreeExisting();
+    new (&data_.maps_) MapsSet();
+  }
+  kind_ = Kind::kMaps;
+  data_.maps_.Add(map, zone);
+}
 
 void Hints::AddFunctionBlueprint(FunctionBlueprint function_blueprint,
                                  Zone* zone) {
-  function_blueprints_.Add(function_blueprint, zone);
+  if (kind_ != Kind::kBlueprints) {
+    FreeExisting();
+    new (&data_.function_blueprints_) BlueprintsSet();
+  }
+  kind_ = Kind::kBlueprints;
+  data_.function_blueprints_.Add(function_blueprint, zone);
+}
+
+void Hints::FreeExisting() {
+  switch (kind_) {
+    case Kind::kConstants:
+      data_.constants_.~ConstantsSet();
+      break;
+    case Kind::kMaps:
+      data_.maps_.~MapsSet();
+      break;
+    case Kind::kContexts:
+      data_.virtual_contexts_.~VirtualContextsSet();
+      break;
+    case Kind::kBlueprints:
+      data_.function_blueprints_.~BlueprintsSet();
+      break;
+    default:
+      break;
+  }
 }
 
 void Hints::Add(const Hints& other, Zone* zone) {
@@ -666,10 +762,10 @@ std::ostream& operator<<(std::ostream& out, const Hints& hints) {
 }
 
 void Hints::Clear() {
-  virtual_contexts_.Clear();
-  constants_.Clear();
-  maps_.Clear();
-  function_blueprints_.Clear();
+  data_.virtual_contexts_.Clear();
+  data_.constants_.Clear();
+  data_.maps_.Clear();
+  data_.function_blueprints_.Clear();
   DCHECK(IsEmpty());
 }
 
