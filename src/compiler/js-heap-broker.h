@@ -63,6 +63,13 @@ struct PropertyAccessTarget {
   };
 };
 
+using StatMap = std::map<const char*, int>;
+#define STAT_ENVIRONMENT_COUNT "environment count"
+#define STAT_MAX_VIRTUAL_CONTEXTS "max virtual contexts"
+#define STAT_MAX_CONSTANTS "max constants"
+#define STAT_MAX_BLUEPRINTS "max blueprints"
+#define STAT_MAX_MAPS "max maps"
+
 class V8_EXPORT_PRIVATE JSHeapBroker {
  public:
   JSHeapBroker(Isolate* isolate, Zone* broker_zone, bool tracing_enabled);
@@ -79,6 +86,9 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   Isolate* isolate() const { return isolate_; }
   Zone* zone() const { return current_zone_; }
   bool tracing_enabled() const { return tracing_enabled_; }
+  StatMap* stats() const { return stats_; }
+  void InitializeStats();
+  void PrintStats();
 
   enum BrokerMode { kDisabled, kSerializing, kSerialized, kRetired };
   BrokerMode mode() const { return mode_; }
@@ -217,6 +227,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       array_and_object_prototypes_;
   BrokerMode mode_ = kDisabled;
   bool const tracing_enabled_;
+  StatMap* stats_ = nullptr;
   StdoutStream trace_out_;
   unsigned trace_indentation_ = 0;
   PerIsolateCompilerCache* compiler_cache_ = nullptr;

@@ -189,6 +189,22 @@ CallHandlerInfoData::CallHandlerInfoData(JSHeapBroker* broker,
     : HeapObjectData(broker, storage, object),
       callback_(v8::ToCData<Address>(object->callback())) {}
 
+void JSHeapBroker::InitializeStats() {
+  CHECK_NOT_NULL(stats_);
+  stats_->clear();
+  stats_->insert({STAT_ENVIRONMENT_COUNT, 0});
+  stats_->insert({STAT_MAX_VIRTUAL_CONTEXTS, 0});
+  stats_->insert({STAT_MAX_CONSTANTS, 0});
+  stats_->insert({STAT_MAX_BLUEPRINTS, 0});
+  stats_->insert({STAT_MAX_MAPS, 0});
+}
+
+void JSHeapBroker::PrintStats() {
+  for (auto x : *stats_) {
+    PrintF("%s: %d\n", x.first, x.second);
+  }
+}
+
 void JSHeapBroker::IncrementTracingIndentation() { ++trace_indentation_; }
 
 void JSHeapBroker::DecrementTracingIndentation() { --trace_indentation_; }
@@ -2237,6 +2253,7 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
                 RefsMap(kMinimalRefsBucketCount, AddressMatcher(), zone())),
       array_and_object_prototypes_(zone()),
       tracing_enabled_(tracing_enabled),
+      stats_(new StatMap()),
       feedback_(zone()),
       bytecode_analyses_(zone()),
       property_access_infos_(zone()),
