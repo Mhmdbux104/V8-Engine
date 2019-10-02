@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62756760_c24a3c72",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-02T21:07:17Z",
+      "side": 1,
+      "message": "Any reason we can\u0027t fold lane into this expression as well?",
+      "revId": "13725238ce8d076bb186c9d36a49d4bf2290e80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1713415_d7da5d5d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2701,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-02T21:07:17Z",
+      "side": 1,
+      "message": "Can you add more test cases here? Programmatic or manual, for all cases to work (even if a no-op, or all 0s) as expected.",
+      "revId": "13725238ce8d076bb186c9d36a49d4bf2290e80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
