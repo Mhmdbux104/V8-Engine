@@ -21,6 +21,36 @@ namespace internal {
 
 enum SlotCallbackResult { KEEP_SLOT, REMOVE_SLOT };
 
+using Bucket = uint32_t*;
+
+class FreeBucketsQueue : public Malloced {
+  base::Mutex mutex_;
+  std::stack<Bucket> buckets_;
+
+ public:
+  ~FreeBucketsQueue() { FreeAll(); }
+
+  void Push(Bucket bucket) {
+    base::MutexGuard guard(&mutex_);
+    buckets_.push(bucket);
+  }
+
+  void FreeAll() {
+    base::MutexGuard guard(&mutex_);
+    while (!buckets_.empty()) {
+      Bucket top = buckets_.top();
+      buckets_.pop();
+      DeleteArray<uint32_t>(top);
+    }
+    DCHECK_EQ(0u, buckets_.size());
+  }
+
+  int Size() {
+    base::MutexGuard guard(&mutex_);
+    return static_cast<int>(buckets_.size());
+  }
+};
+
 // Data structure for maintaining a set of slots in a standard (non-large)
 // page. The base address of the page must be set with SetPageStart before any
 // operation.
@@ -38,6 +68,7 @@ class SlotSet : public Malloced {
   };
 
   SlotSet() {
+    to_be_freed_buckets_ = new FreeBucketsQueue();
     for (int i = 0; i < kBuckets; i++) {
       StoreBucket(&buckets_[i], nullptr);
     }
@@ -48,9 +79,8 @@ class SlotSet : public Malloced {
       ReleaseBucket(i);
     }
     FreeToBeFreedBuckets();
+    delete to_be_freed_buckets_;
   }
-
-  void SetPageStart(Address page_start) { page_start_ = page_start; }
 
   // The slot offset specifies a slot at address page_start_ + slot_offset.
   // AccessMode defines whether there can be concurrent access on the buckets
@@ -190,7 +220,7 @@ class SlotSet : public Malloced {
   //    else return REMOVE_SLOT;
   // });
   template <typename Callback>
-  int Iterate(Callback callback, EmptyBucketMode mode) {
+  int Iterate(Address page_start, Callback callback, EmptyBucketMode mode) {
     int new_count = 0;
     for (int bucket_index = 0; bucket_index < kBuckets; bucket_index++) {
       Bucket bucket = LoadBucket(&buckets_[bucket_index]);
@@ -206,7 +236,7 @@ class SlotSet : public Malloced {
               int bit_offset = base::bits::CountTrailingZeros(cell);
               uint32_t bit_mask = 1u << bit_offset;
               uint32_t slot = (cell_offset + bit_offset) << kTaggedSizeLog2;
-              if (callback(MaybeObjectSlot(page_start_ + slot)) == KEEP_SLOT) {
+              if (callback(MaybeObjectSlot(page_start + slot)) == KEEP_SLOT) {
                 ++in_bucket_count;
               } else {
                 mask |= bit_mask;
@@ -228,10 +258,7 @@ class SlotSet : public Malloced {
     return new_count;
   }
 
-  int NumberOfPreFreedEmptyBuckets() {
-    base::MutexGuard guard(&to_be_freed_buckets_mutex_);
-    return static_cast<int>(to_be_freed_buckets_.size());
-  }
+  int NumberOfPreFreedEmptyBuckets() { return to_be_freed_buckets_->Size(); }
 
   void PreFreeEmptyBuckets() {
     for (int bucket_index = 0; bucket_index < kBuckets; bucket_index++) {
@@ -255,18 +282,9 @@ class SlotSet : public Malloced {
     }
   }
 
-  void FreeToBeFreedBuckets() {
-    base::MutexGuard guard(&to_be_freed_buckets_mutex_);
-    while (!to_be_freed_buckets_.empty()) {
-      Bucket top = to_be_freed_buckets_.top();
-      to_be_freed_buckets_.pop();
-      DeleteArray<uint32_t>(top);
-    }
-    DCHECK_EQ(0u, to_be_freed_buckets_.size());
-  }
+  void FreeToBeFreedBuckets() { to_be_freed_buckets_->FreeAll(); }
 
  private:
-  using Bucket = uint32_t*;
   static const int kMaxSlots = (1 << kPageSizeBits) / kTaggedSize;
   static const int kCellsPerBucket = 32;
   static const int kCellsPerBucketLog2 = 5;
@@ -297,8 +315,7 @@ class SlotSet : public Malloced {
   void PreFreeEmptyBucket(int bucket_index) {
     Bucket bucket = LoadBucket(&buckets_[bucket_index]);
     if (bucket != nullptr) {
-      base::MutexGuard guard(&to_be_freed_buckets_mutex_);
-      to_be_freed_buckets_.push(bucket);
+      to_be_freed_buckets_->Push(bucket);
       StoreBucket(&buckets_[bucket_index], nullptr);
     }
   }
@@ -382,9 +399,7 @@ class SlotSet : public Malloced {
   }
 
   Bucket buckets_[kBuckets];
-  Address page_start_;
-  base::Mutex to_be_freed_buckets_mutex_;
-  std::stack<uint32_t*> to_be_freed_buckets_;
+  FreeBucketsQueue* to_be_freed_buckets_;
 };
 
 enum SlotType {
