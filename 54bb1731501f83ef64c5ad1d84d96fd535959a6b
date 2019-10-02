@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "19dca980_8ac9d748",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-10-02T21:04:58Z",
+      "side": 1,
+      "message": "Thanks! Using this now for automatic detection of pointer compression.",
+      "parentUuid": "4771b2d9_1c51587a",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 60
+      },
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36b63607_26ada017",
         "filename": "tools/windbg.js",
         "patchSetId": 3
@@ -63,6 +87,24 @@
       "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97522b23_08213662",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-10-02T21:04:58Z",
+      "side": 1,
+      "message": "Thank you! Simplified the script.",
+      "parentUuid": "36b63607_26ada017",
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "b8305a07_4b73ac87",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-10-02T21:04:58Z",
+      "side": 1,
+      "message": "Yes, but Chakra (used by WinDbg) doesn\u0027t have support for BigInt so the script does the best it can in hope that real addresses stay within the range :(",
+      "parentUuid": "4e439068_79acebef",
+      "range": {
+        "startLine": 371,
+        "startChar": 42,
+        "endLine": 371,
+        "endChar": 56
+      },
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7623238e_29e05491",
         "filename": "tools/windbg.js",
         "patchSetId": 3
@@ -100,6 +166,24 @@
       "writtenOn": "2019-10-02T13:30:49Z",
       "side": 1,
       "message": "Beware that we will change the decompression scheme during the next days and according to the new scheme the value must be treated as an uint32_t (see https://chromium-review.googlesource.com/c/v8/v8/+/1835548).",
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d964f670_0799cfd6",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-10-02T21:04:58Z",
+      "side": 1,
+      "message": "Thank you for the heads up!",
+      "parentUuid": "7623238e_29e05491",
       "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -126,6 +210,30 @@
       "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473d3853_b4726011",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-10-02T21:04:58Z",
+      "side": 1,
+      "message": "Yes! Done :)",
+      "parentUuid": "6c91f673_c33364ac",
+      "range": {
+        "startLine": 420,
+        "startChar": 17,
+        "endLine": 420,
+        "endChar": 53
+      },
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
