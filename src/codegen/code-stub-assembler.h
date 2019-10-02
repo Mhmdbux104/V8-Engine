@@ -2419,6 +2419,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> TaggedIsCallable(TNode<Object> object);
   TNode<BoolT> IsCell(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsCode(SloppyTNode<HeapObject> object);
+  TNode<BoolT> IsBytecode(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsConsStringInstanceType(SloppyTNode<Int32T> instance_type);
   TNode<BoolT> IsConstructorMap(SloppyTNode<Map> map);
   TNode<BoolT> IsConstructor(SloppyTNode<HeapObject> object);

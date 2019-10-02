@@ -666,6 +666,127 @@ void RegExpMacroAssemblerX64::Fail() {
   __ jmp(&exit_label_);
 }
 
+void Builtins::Generate_RegExpNativeLatin1Trampoline(MacroAssembler* masm) {
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated.
+  FrameScope scope(masm, StackFrame::MANUAL);
+  // Actually emit code to start a new stack frame.
+  masm->pushq(rbp);
+  masm->movq(rbp, rsp);
+
+  // Save parameters and callee-save registers. Order here should
+  // correspond
+  //  to order of kBackup_ebx etc.
+#ifdef _WIN64
+  // MSVC passes arguments in rcx, rdx, r8, r9, with backing stack slots.
+  // Store register parameters in pre-allocated stack slots,
+  masm->movq(Operand(rbp, kInputString), rcx);
+  masm->movq(Operand(rbp, kStartIndex), rdx);  // Passed as int32 in edx.
+  masm->movq(Operand(rbp, kInputStart), r8);
+  masm->movq(Operand(rbp, kInputEnd), r9);
+  // Callee-save on Win64.
+  masm->pushq(rsi);
+  masm->pushq(rdi);
+  masm->pushq(rbx);
+#else
+  // GCC passes arguments in rdi, rsi, rdx, rcx, r8, r9 (and then on
+  // stack).
+  // Push register parameters on stack for reference.
+  DCHECK_EQ(RegExpMacroAssemblerX64::kInputString, -1 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kStartIndex, -2 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kInputStart, -3 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kInputEnd, -4 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kRegisterOutput, -5 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kNumOutputRegisters,
+            -6 * kSystemPointerSize);
+  masm->pushq(rdi);
+  masm->pushq(rsi);
+  masm->pushq(rdx);
+  masm->pushq(rcx);
+  masm->pushq(r8);
+  masm->pushq(r9);
+
+  masm->pushq(rbx);  // Callee-save
+#endif
+
+  masm->Push(Immediate(0));  // Number of successful matches in a global
+  // regexp.
+  masm->Push(Immediate(0));  // Make room for "string start - 1" constant.
+
+  masm->movq(kScratchRegister,
+             Operand(rbp, RegExpMacroAssemblerX64::kRegexpObject));
+  masm->LoadTaggedPointerField(
+      kScratchRegister, FieldOperand(kScratchRegister, JSRegExp::kDataOffset));
+  masm->LoadTaggedPointerField(
+      kScratchRegister,
+      FieldOperand(kScratchRegister, FixedArray::OffsetOfElementAt(
+                                         JSRegExp::kIrregexpLatin1CodeIndex)));
+
+  masm->addq(kScratchRegister, Immediate(Code::kHeaderSize - kHeapObjectTag));
+
+  masm->jmp(kScratchRegister);
+}
+
+void Builtins::Generate_RegExpNativeUC16Trampoline(MacroAssembler* masm) {
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated.
+  FrameScope scope(masm, StackFrame::MANUAL);
+  // Actually emit code to start a new stack frame.
+  masm->pushq(rbp);
+  masm->movq(rbp, rsp);
+
+  // Save parameters and callee-save registers. Order here should
+  // correspond
+  //  to order of kBackup_ebx etc.
+#ifdef _WIN64
+  // MSVC passes arguments in rcx, rdx, r8, r9, with backing stack slots.
+  // Store register parameters in pre-allocated stack slots,
+  masm->movq(Operand(rbp, kInputString), rcx);
+  masm->movq(Operand(rbp, kStartIndex), rdx);  // Passed as int32 in edx.
+  masm->movq(Operand(rbp, kInputStart), r8);
+  masm->movq(Operand(rbp, kInputEnd), r9);
+  // Callee-save on Win64.
+  masm->pushq(rsi);
+  masm->pushq(rdi);
+  masm->pushq(rbx);
+#else
+  // GCC passes arguments in rdi, rsi, rdx, rcx, r8, r9 (and then on
+  // stack).
+  // Push register parameters on stack for reference.
+  DCHECK_EQ(RegExpMacroAssemblerX64::kInputString, -1 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kStartIndex, -2 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kInputStart, -3 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kInputEnd, -4 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kRegisterOutput, -5 * kSystemPointerSize);
+  DCHECK_EQ(RegExpMacroAssemblerX64::kNumOutputRegisters,
+            -6 * kSystemPointerSize);
+  masm->pushq(rdi);
+  masm->pushq(rsi);
+  masm->pushq(rdx);
+  masm->pushq(rcx);
+  masm->pushq(r8);
+  masm->pushq(r9);
+
+  masm->pushq(rbx);  // Callee-save
+#endif
+
+  masm->Push(Immediate(0));  // Number of successful matches in a global
+  // regexp.
+  masm->Push(Immediate(0));  // Make room for "string start - 1" constant.
+
+  masm->movq(kScratchRegister,
+             Operand(rbp, RegExpMacroAssemblerX64::kRegexpObject));
+  masm->LoadTaggedPointerField(
+      kScratchRegister, FieldOperand(kScratchRegister, JSRegExp::kDataOffset));
+  masm->LoadTaggedPointerField(
+      kScratchRegister,
+      FieldOperand(kScratchRegister, FixedArray::OffsetOfElementAt(
+                                         JSRegExp::kIrregexpUC16CodeIndex)));
+
+  masm->addq(kScratchRegister, Immediate(Code::kHeaderSize - kHeapObjectTag));
+
+  masm->jmp(kScratchRegister);
+}
 
 Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   Label return_rax;
@@ -674,47 +795,9 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   // Entry code:
   __ bind(&entry_label_);
 
-  // Tell the system that we have a stack frame.  Because the type is MANUAL, no
-  // is generated.
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated.
   FrameScope scope(&masm_, StackFrame::MANUAL);
-
-  // Actually emit code to start a new stack frame.
-  __ pushq(rbp);
-  __ movq(rbp, rsp);
-  // Save parameters and callee-save registers. Order here should correspond
-  //  to order of kBackup_ebx etc.
-#ifdef V8_TARGET_OS_WIN
-  // MSVC passes arguments in rcx, rdx, r8, r9, with backing stack slots.
-  // Store register parameters in pre-allocated stack slots,
-  __ movq(Operand(rbp, kInputString), rcx);
-  __ movq(Operand(rbp, kStartIndex), rdx);  // Passed as int32 in edx.
-  __ movq(Operand(rbp, kInputStart), r8);
-  __ movq(Operand(rbp, kInputEnd), r9);
-  // Callee-save on Win64.
-  __ pushq(rsi);
-  __ pushq(rdi);
-  __ pushq(rbx);
-#else
-  // GCC passes arguments in rdi, rsi, rdx, rcx, r8, r9 (and then on stack).
-  // Push register parameters on stack for reference.
-  DCHECK_EQ(kInputString, -1 * kSystemPointerSize);
-  DCHECK_EQ(kStartIndex, -2 * kSystemPointerSize);
-  DCHECK_EQ(kInputStart, -3 * kSystemPointerSize);
-  DCHECK_EQ(kInputEnd, -4 * kSystemPointerSize);
-  DCHECK_EQ(kRegisterOutput, -5 * kSystemPointerSize);
-  DCHECK_EQ(kNumOutputRegisters, -6 * kSystemPointerSize);
-  __ pushq(rdi);
-  __ pushq(rsi);
-  __ pushq(rdx);
-  __ pushq(rcx);
-  __ pushq(r8);
-  __ pushq(r9);
-
-  __ pushq(rbx);  // Callee-save
-#endif
-
-  __ Push(Immediate(0));  // Number of successful matches in a global regexp.
-  __ Push(Immediate(0));  // Make room for "string start - 1" constant.
 
   // Check if we have space on the stack for registers.
   Label stack_limit_hit;
@@ -727,6 +810,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ subq(rcx, Operand(kScratchRegister, 0));
   // Handle it if the stack pointer is already below the stack limit.
   __ j(below_equal, &stack_limit_hit);
+
   // Check if there is room for the variable number of registers above
   // the stack limit.
   __ cmpq(rcx, Immediate(num_registers_ * kSystemPointerSize));
@@ -890,7 +974,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   }
 
   __ bind(&return_rax);
-#ifdef V8_TARGET_OS_WIN
+#ifdef _WIN64
   // Restore callee save registers.
   __ leaq(rsp, Operand(rbp, kLastCalleeSaveRegister));
   __ popq(rbx);
@@ -943,7 +1027,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     // Reached if the backtrack-stack limit has been hit.
 
     // Save registers before calling C function
-#ifndef V8_TARGET_OS_WIN
+#ifndef _WIN64
     // Callee-save in Microsoft 64-bit ABI, but not in AMD64 ABI.
     __ pushq(rsi);
     __ pushq(rdi);
@@ -952,7 +1036,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     // Call GrowStack(backtrack_stackpointer())
     static const int num_arguments = 3;
     __ PrepareCallCFunction(num_arguments);
-#ifdef V8_TARGET_OS_WIN
+#ifdef _WIN64
     // Microsoft passes parameters in rcx, rdx, r8.
     // First argument, backtrack stackpointer, is already in rcx.
     __ leaq(rdx, Operand(rbp, kStackHighEnd));  // Second argument
@@ -970,11 +1054,12 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     // must exit with a stack-overflow exception.
     __ testq(rax, rax);
     __ j(equal, &exit_with_exception);
+
     // Otherwise use return value as new stack pointer.
     __ movq(backtrack_stackpointer(), rax);
     // Restore saved registers and continue.
     __ Move(code_object_pointer(), masm_.CodeObject());
-#ifndef V8_TARGET_OS_WIN
+#ifndef _WIN64
     __ popq(rdi);
     __ popq(rsi);
 #endif
@@ -1000,7 +1085,6 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   PROFILE(isolate, RegExpCodeCreateEvent(AbstractCode::cast(*code), *source));
   return Handle<HeapObject>::cast(code);
 }
-
 
 void RegExpMacroAssemblerX64::GoTo(Label* to) {
   BranchOrBacktrack(no_condition, to);

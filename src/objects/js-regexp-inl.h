@@ -87,26 +87,30 @@ bool JSRegExp::HasCompiledCode() const {
   if (TypeTag() != IRREGEXP) return false;
   Smi uninitialized = Smi::FromInt(kUninitializedValue);
 #ifdef DEBUG
+  DCHECK(DataAt(kIrregexpLatin1TrampolineIndex).IsCode() ||
+         DataAt(kIrregexpLatin1TrampolineIndex) == uninitialized);
+  DCHECK(DataAt(kIrregexpUC16TrampolineIndex).IsCode() ||
+         DataAt(kIrregexpUC16TrampolineIndex) == uninitialized);
   DCHECK(DataAt(kIrregexpLatin1CodeIndex).IsCode() ||
+         DataAt(kIrregexpLatin1CodeIndex).IsByteArray() ||
          DataAt(kIrregexpLatin1CodeIndex) == uninitialized);
   DCHECK(DataAt(kIrregexpUC16CodeIndex).IsCode() ||
+         DataAt(kIrregexpUC16CodeIndex).IsByteArray() ||
          DataAt(kIrregexpUC16CodeIndex) == uninitialized);
-  DCHECK(DataAt(kIrregexpLatin1BytecodeIndex).IsByteArray() ||
-         DataAt(kIrregexpLatin1BytecodeIndex) == uninitialized);
-  DCHECK(DataAt(kIrregexpUC16BytecodeIndex).IsByteArray() ||
-         DataAt(kIrregexpUC16BytecodeIndex) == uninitialized);
 #endif  // DEBUG
-  return (DataAt(kIrregexpLatin1CodeIndex) != uninitialized ||
-          DataAt(kIrregexpUC16CodeIndex) != uninitialized);
+  return ((DataAt(kIrregexpLatin1CodeIndex) != uninitialized &&
+           DataAt(kIrregexpLatin1TrampolineIndex) != uninitialized) ||
+          (DataAt(kIrregexpUC16CodeIndex) != uninitialized &&
+           DataAt(kIrregexpUC16TrampolineIndex) != uninitialized));
 }
 
 void JSRegExp::DiscardCompiledCodeForSerialization() {
   DCHECK(HasCompiledCode());
   Smi uninitialized = Smi::FromInt(kUninitializedValue);
+  SetDataAt(kIrregexpLatin1TrampolineIndex, uninitialized);
+  SetDataAt(kIrregexpUC16TrampolineIndex, uninitialized);
   SetDataAt(kIrregexpLatin1CodeIndex, uninitialized);
   SetDataAt(kIrregexpUC16CodeIndex, uninitialized);
-  SetDataAt(kIrregexpLatin1BytecodeIndex, uninitialized);
-  SetDataAt(kIrregexpUC16BytecodeIndex, uninitialized);
 }
 
 }  // namespace internal
