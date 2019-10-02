@@ -6,7 +6,7 @@
 
 #include "include/v8.h"
 #include "src/base/platform/platform.h"
-#include "src/execution/isolate.h"
+#include "src/execution/isolate-inl.h"
 #include "src/heap/heap.h"
 #include "src/tasks/cancelable-task.h"
 
@@ -22,16 +22,22 @@ struct GCOptions {
   ExecutionType execution;
 };
 
-bool IsProperty(v8::Isolate* isolate, v8::Local<v8::Context> ctx,
-                v8::Local<v8::Object> object, const char* key,
-                const char* value) {
+bool HasException(v8::Isolate* isolate) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  return i_isolate->has_pending_exception() ||
+         i_isolate->has_scheduled_exception();
+}
+
+Maybe<bool> IsProperty(v8::Isolate* isolate, v8::Local<v8::Context> ctx,
+                       v8::Local<v8::Object> object, const char* key,
+                       const char* value) {
   auto k = v8::String::NewFromUtf8(isolate, key).ToLocalChecked();
   // Get will return undefined for non-existing keys which will make
   // StrictEquals fail.
   auto maybe_property = object->Get(ctx, k);
-  if (maybe_property.IsEmpty()) return false;
-  return maybe_property.ToLocalChecked()->StrictEquals(
-      v8::String::NewFromUtf8(isolate, value).ToLocalChecked());
+  if (maybe_property.IsEmpty()) return Nothing<bool>();
+  return Just<bool>(maybe_property.ToLocalChecked()->StrictEquals(
+      v8::String::NewFromUtf8(isolate, value).ToLocalChecked()));
 }
 
 GCOptions Parse(v8::Isolate* isolate, v8::Local<v8::Context> ctx,
@@ -42,16 +48,23 @@ GCOptions Parse(v8::Isolate* isolate, v8::Local<v8::Context> ctx,
                 ExecutionType::kSync};
   bool found_options_object = false;
 
-  if (args[0]->IsObject() && !args[0]->IsProxy()) {
+  if (args[0]->IsObject()) {
     auto param = v8::Local<v8::Object>::Cast(args[0]);
-    if (IsProperty(isolate, ctx, param, "type", "minor")) {
-      found_options_object = true;
-      options.type =
-          v8::Isolate::GarbageCollectionType::kMinorGarbageCollection;
+    if (!HasException(isolate)) {
+      auto maybe_type = IsProperty(isolate, ctx, param, "type", "minor");
+      if (maybe_type.IsJust() && maybe_type.ToChecked()) {
+        found_options_object = true;
+        options.type =
+            v8::Isolate::GarbageCollectionType::kMinorGarbageCollection;
+      }
     }
-    if (IsProperty(isolate, ctx, param, "execution", "async")) {
-      found_options_object = true;
-      options.execution = ExecutionType::kAsync;
+    if (!HasException(isolate)) {
+      auto maybe_execution =
+          IsProperty(isolate, ctx, param, "execution", "async");
+      if (maybe_execution.IsJust() && maybe_execution.ToChecked()) {
+        found_options_object = true;
+        options.execution = ExecutionType::kAsync;
+      }
     }
   }
 
