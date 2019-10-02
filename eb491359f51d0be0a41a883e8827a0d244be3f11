@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d2aa21_99a1f5d2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-02T14:29:35Z",
+      "side": 1,
+      "message": "Maybe it should be called ProcessCalleeForCallOrConstruct.\nNow that we have a noun \"Callee\" in our world.\nAlso the SFI abbreviation grates a little bit, I\u0027d rather not have such an abbreviation.",
+      "range": {
+        "startLine": 1817,
+        "startChar": 41,
+        "endLine": 1817,
+        "endChar": 69
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a59f29_b194f8c7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-02T14:29:35Z",
+      "side": 1,
+      "message": "Ah, this is because we may well inline the callback right?",
+      "range": {
+        "startLine": 2122,
+        "startChar": 32,
+        "endLine": 2122,
+        "endChar": 37
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
