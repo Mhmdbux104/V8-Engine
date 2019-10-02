@@ -70,6 +70,30 @@
       "revId": "9ca093b116a17c98114956d25822a869cef7e705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9a0b8f_0b9c9b51",
+        "filename": "test/benchmarks/benchmarks.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-02T11:12:45Z",
+      "side": 1,
+      "message": "Thanks! I will leave it as is for now. As you say chromeperf should catch regressions in the regular case.",
+      "parentUuid": "2fe08e2f_ce3c4d74",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "9ca093b116a17c98114956d25822a869cef7e705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
