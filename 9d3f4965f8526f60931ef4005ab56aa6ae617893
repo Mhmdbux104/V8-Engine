@@ -50,6 +50,24 @@
       "revId": "9d3f4965f8526f60931ef4005ab56aa6ae617893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c7306d_9554b0bb",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-02T11:51:00Z",
+      "side": 1,
+      "message": "Re-thinking this I think it would be easier with 2 trampolines, yes.",
+      "parentUuid": "3d2e29b6_0f966bc2",
+      "revId": "9d3f4965f8526f60931ef4005ab56aa6ae617893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
