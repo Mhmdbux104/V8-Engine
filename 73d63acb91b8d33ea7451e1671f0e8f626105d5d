@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f39074e_6bda8f49",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T06:48:24Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s reasonable to steal one bit from the MiscField globally. I was thinking more along the lines of \u0027declare a helper function to decode the MiscField for this specific opcode\u0027.",
+      "revId": "73d63acb91b8d33ea7451e1671f0e8f626105d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

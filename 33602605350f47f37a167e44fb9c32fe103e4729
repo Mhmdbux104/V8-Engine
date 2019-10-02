@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "54e8e111_20d80193",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T06:48:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2582a072_f0efbed5",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0daeb2d_f604a5c9",
         "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
         "patchSetId": 7
@@ -139,6 +157,24 @@
       "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4aa1e5d_384f7c8e",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T06:48:24Z",
+      "side": 1,
+      "message": "Yes. A separate CL sgtm.",
+      "parentUuid": "2938d382_5b70bcb0",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -349,6 +385,24 @@
       "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a03cce5_80e08f23",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T06:48:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00334f23_d2029fe3",
+      "revId": "33602605350f47f37a167e44fb9c32fe103e4729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3db7ffe_30a57e9f",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T06:48:24Z",
+      "side": 0,
+      "message": "I see.. I wonder if there\u0027s anything that relies on \u003e\u003d 0. Michi? Intuitively the opcode should be an unsigned type.",
+      "parentUuid": "f059125c_429c08fe",
+      "revId": "628cc44a2978bedd97dbd6dd06aede1fb38de618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e016dce0_68779016",
         "filename": "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
         "patchSetId": 7
@@ -51,6 +69,24 @@
       "revId": "628cc44a2978bedd97dbd6dd06aede1fb38de618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebc3545_796ae544",
+        "filename": "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T06:48:24Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d1de23c6_e0950a01",
+      "revId": "628cc44a2978bedd97dbd6dd06aede1fb38de618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
