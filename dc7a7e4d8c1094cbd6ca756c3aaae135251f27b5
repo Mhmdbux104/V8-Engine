@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ebb008_8fdced13",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4367,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-02T14:58:16Z",
+      "side": 1,
+      "message": "Shall we still do this? Seems expensive but not necessary for correctness. (We could try to remove this in a subsequent CL)",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9ae724_cebd10c4",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6211,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-02T14:58:16Z",
+      "side": 1,
+      "message": "Not sure this test still provides much value. I think we could remove it.",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0ac475_72eb02a9",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6233,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-02T14:58:16Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
