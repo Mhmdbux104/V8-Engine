@@ -46,6 +46,30 @@
       "revId": "9ca093b116a17c98114956d25822a869cef7e705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe08e2f_ce3c4d74",
+        "filename": "test/benchmarks/benchmarks.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-02T06:15:30Z",
+      "side": 1,
+      "message": "You can\u0027t add variant checks here inside blocks. They only work on toplevel, like in line 42. You could just add another toplevel block, like the one in line 53, or just add the variant to the enumeration in line 42. Overestimating this SLOW marker for the sake of keeping these configs small is not a big deal I\u0027d say. It is totally arbitrary where we\u0027ve but the threshold for things starting to be slow.",
+      "parentUuid": "c312aaa7_e391c724",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "9ca093b116a17c98114956d25822a869cef7e705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
