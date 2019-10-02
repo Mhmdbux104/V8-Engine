@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "36b63607_26ada017",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-02T13:35:12Z",
+      "side": 1,
+      "message": "Actually, the isolate is already a compressed_ptr_base. See https://cs.chromium.org/chromium/src/v8/src/common/ptr-compr-inl.h?q\u003dptr-comp\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d37",
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e439068_79acebef",
         "filename": "tools/windbg.js",
         "patchSetId": 3
