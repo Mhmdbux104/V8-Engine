@@ -4114,7 +4114,7 @@ void CollectSlots(MemoryChunk* chunk, Address start, Address end,
         }
         return KEEP_SLOT;
       },
-      SlotSet::PREFREE_EMPTY_BUCKETS);
+      SlotSet::FREE_EMPTY_BUCKETS);
   if (direction == OLD_TO_NEW) {
     RememberedSetSweeping::Iterate(
         chunk,
@@ -4124,7 +4124,7 @@ void CollectSlots(MemoryChunk* chunk, Address start, Address end,
           }
           return KEEP_SLOT;
         },
-        SlotSet::PREFREE_EMPTY_BUCKETS);
+        SlotSet::FREE_EMPTY_BUCKETS);
   }
   RememberedSet<direction>::IterateTyped(
       chunk, [=](SlotType type, Address slot) {
