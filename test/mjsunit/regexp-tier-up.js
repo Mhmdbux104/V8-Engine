@@ -40,7 +40,9 @@ assertTrue(!%RegexpHasBytecode(re, kLatin1) &&
             %RegexpHasNativeCode(re,kLatin1));
 assertTrue(!%RegexpHasBytecode(re, kUnicode) &&
             %RegexpHasNativeCode(re,kUnicode));
+console.log("Before test(7)");
 re.test("7");
+console.log("Did you fail already?");
 assertTrue(!%RegexpHasBytecode(re, kLatin1) &&
             %RegexpHasNativeCode(re,kLatin1));
 assertTrue(!%RegexpHasBytecode(re, kUnicode) &&

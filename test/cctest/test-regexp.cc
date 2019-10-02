@@ -634,6 +634,7 @@ class ContextInitializer {
 // Create new JSRegExp object with only necessary fields (for this tests)
 // initialized.
 static Handle<JSRegExp> CreateJSRegExp(Handle<String> source, Handle<Code> code,
+                                       Handle<Code> trampoline,
                                        bool is_unicode = false) {
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
@@ -646,7 +647,7 @@ static Handle<JSRegExp> CreateJSRegExp(Handle<String> source, Handle<Code> code,
   regexp->SetDataAt(is_unicode ? JSRegExp::kIrregexpUC16CodeIndex
                                : JSRegExp::kIrregexpLatin1CodeIndex,
                     *code);
-
+  regexp->SetDataAt(JSRegExp::kIrregexpTrampolineIndex, *trampoline);
   return regexp;
 }
 
@@ -677,7 +678,8 @@ TEST(MacroAssemblerNativeSuccess) {
   Handle<String> source = factory->NewStringFromStaticChars("");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   int captures[4] = {42, 37, 87, 117};
   Handle<String> input = factory->NewStringFromStaticChars("foofoo");
@@ -727,7 +729,8 @@ TEST(MacroAssemblerNativeSimple) {
   Handle<String> source = factory->NewStringFromStaticChars("^foo");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   int captures[4] = {42, 37, 87, 117};
   Handle<String> input = factory->NewStringFromStaticChars("foofoo");
@@ -786,7 +789,8 @@ TEST(MacroAssemblerNativeSimpleUC16) {
   Handle<String> source = factory->NewStringFromStaticChars("^foo");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, true);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline, true);
 
   int captures[4] = {42, 37, 87, 117};
   const uc16 input_data[6] = {'f', 'o', 'o', 'f', 'o',
@@ -843,7 +847,8 @@ TEST(MacroAssemblerNativeBacktrack) {
   Handle<String> source = factory->NewStringFromStaticChars("..........");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   Handle<String> input = factory->NewStringFromStaticChars("foofoo");
   Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
@@ -884,7 +889,8 @@ TEST(MacroAssemblerNativeBackReferenceLATIN1) {
   Handle<String> source = factory->NewStringFromStaticChars("^(..)..\1");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   Handle<String> input = factory->NewStringFromStaticChars("fooofo");
   Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
@@ -930,7 +936,8 @@ TEST(MacroAssemblerNativeBackReferenceUC16) {
   Handle<String> source = factory->NewStringFromStaticChars("^(..)..\1");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, true);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline, true);
 
   const uc16 input_data[6] = {'f', 0x2028, 'o', 'o', 'f', 0x2028};
   Handle<String> input = factory->NewStringFromTwoByte(
@@ -985,7 +992,8 @@ TEST(MacroAssemblernativeAtStart) {
   Handle<String> source = factory->NewStringFromStaticChars("(^f|ob)");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   Handle<String> input = factory->NewStringFromStaticChars("foobar");
   Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
@@ -1039,7 +1047,8 @@ TEST(MacroAssemblerNativeBackRefNoCase) {
       factory->NewStringFromStaticChars("^(abc)\1\1(?!\1)...(?!\1)");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   Handle<String> input = factory->NewStringFromStaticChars("aBcAbCABCxYzab");
   Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
@@ -1135,7 +1144,8 @@ TEST(MacroAssemblerNativeRegisters) {
   Handle<String> source = factory->NewStringFromStaticChars("<loop test>");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   // String long enough for test (content doesn't matter).
   Handle<String> input = factory->NewStringFromStaticChars("foofoofoofoofoo");
@@ -1175,7 +1185,8 @@ TEST(MacroAssemblerStackOverflow) {
       factory->NewStringFromStaticChars("<stack overflow test>");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   // String long enough for test (content doesn't matter).
   Handle<String> input = factory->NewStringFromStaticChars("dummy");
@@ -1218,7 +1229,8 @@ TEST(MacroAssemblerNativeLotsOfRegisters) {
       factory->NewStringFromStaticChars("<huge register space test>");
   Handle<Object> code_object = m.GetCode(source);
   Handle<Code> code = Handle<Code>::cast(code_object);
-  Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
+  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpNativeTrampoline);
+  Handle<JSRegExp> regexp = CreateJSRegExp(source, code, trampoline);
 
   // String long enough for test (content doesn't matter).
   Handle<String> input = factory->NewStringFromStaticChars("sample text");

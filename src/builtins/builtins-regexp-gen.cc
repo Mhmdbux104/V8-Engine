@@ -457,7 +457,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
 
   // Unpack the string if possible.
 
-  to_direct.TryToDirect(&runtime);
+  TNode<String> flat_string = to_direct.TryToDirect(&runtime);
 
   // Load the irregexp code or bytecode object and offsets into the subject
   // string. Both depend on whether the string is one- or two-byte.
@@ -465,7 +465,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
   TVARIABLE(RawPtrT, var_string_start);
   TVARIABLE(RawPtrT, var_string_end);
   TVARIABLE(Object, var_code);
-  TVARIABLE(Object, var_bytecode);
+  TVARIABLE(Object, var_trampoline);
 
   {
     TNode<RawPtrT> direct_string_data = to_direct.PointerToData(&runtime);
@@ -481,8 +481,8 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
                         &var_string_start, &var_string_end);
       var_code =
           UnsafeLoadFixedArrayElement(data, JSRegExp::kIrregexpLatin1CodeIndex);
-      var_bytecode = UnsafeLoadFixedArrayElement(
-          data, JSRegExp::kIrregexpLatin1BytecodeIndex);
+      var_trampoline =
+          UnsafeLoadFixedArrayElement(data, JSRegExp::kIrregexpTrampolineIndex);
       Goto(&next);
     }
 
@@ -493,8 +493,8 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
                         &var_string_start, &var_string_end);
       var_code =
           UnsafeLoadFixedArrayElement(data, JSRegExp::kIrregexpUC16CodeIndex);
-      var_bytecode = UnsafeLoadFixedArrayElement(
-          data, JSRegExp::kIrregexpUC16BytecodeIndex);
+      var_trampoline =
+          UnsafeLoadFixedArrayElement(data, JSRegExp::kIrregexpTrampolineIndex);
       Goto(&next);
     }
 
@@ -516,15 +516,16 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
 #endif
 
   GotoIf(TaggedIsSmi(var_code.value()), &runtime);
-  TNode<Code> code = CAST(var_code.value());
+  TNode<Code> trampoline = CAST(var_trampoline.value());
 
   // Tier-up in runtime if ticks are zero and tier-up hasn't happened yet
   // and ensure that a RegExp stack is allocated when using compiled Irregexp.
   {
     Label next(this), check_tier_up(this);
-    GotoIfNot(TaggedIsSmi(var_bytecode.value()), &check_tier_up);
-    CSA_ASSERT(this, SmiEqual(CAST(var_bytecode.value()),
-                              SmiConstant(JSRegExp::kUninitializedValue)));
+
+    GotoIf(IsBytecode(UncheckedCast<HeapObject>(var_code.value())),
+           &check_tier_up);
+    CSA_ASSERT(this, IsCode(UncheckedCast<HeapObject>(var_code.value())));
 
     // Ensure RegExp stack is allocated.
     TNode<IntPtrT> stack_size = UncheckedCast<IntPtrT>(
@@ -557,7 +558,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
 
     // Argument 0: Original subject string.
     MachineType arg0_type = type_tagged;
-    TNode<String> arg0 = string;
+    TNode<String> arg0 = flat_string;
 
     // Argument 1: Previous index.
     MachineType arg1_type = type_int32;
@@ -607,12 +608,11 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
     MachineType arg8_type = type_ptr;
     TNode<ExternalReference> arg8 = isolate_address;
 
-    // Argument 9: Regular expression object. This argument is ignored in native
-    // irregexp code.
+    // Argument 9: Regular expression object.
     MachineType arg9_type = type_tagged;
     TNode<JSRegExp> arg9 = regexp;
 
-    TNode<RawPtrT> code_entry = LoadCodeObjectEntry(code);
+    TNode<RawPtrT> code_entry = LoadCodeObjectEntry(trampoline);
 
     TNode<Int32T> result = UncheckedCast<Int32T>(CallCFunction(
         code_entry, retval_type, std::make_pair(arg0_type, arg0),
