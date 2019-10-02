@@ -214,6 +214,24 @@
       "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e230ab0e_e737920b",
+        "filename": "gni/v8.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T10:07:41Z",
+      "side": 0,
+      "message": "Update: Linux-to-Windows snapshot cross builds now work (since the Streams JS implementation was removed a few hours ago), see https://crbug.com/803591#c51.",
+      "parentUuid": "1138e70a_0ee52615",
+      "revId": "2e11dff7f29ae0d6d9ee0e24ced92b2680faf8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
