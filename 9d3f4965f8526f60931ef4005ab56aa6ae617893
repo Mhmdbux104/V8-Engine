@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e99ae492_4e200f16",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T11:27:32Z",
+      "side": 1,
+      "message": "nit: __ instead of masm-\u003e",
+      "revId": "9d3f4965f8526f60931ef4005ab56aa6ae617893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "780b1961_3c4b0665",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T11:27:32Z",
+      "side": 1,
+      "message": "arg_reg_1 instead of the #ifdef",
+      "revId": "9d3f4965f8526f60931ef4005ab56aa6ae617893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2e29b6_0f966bc2",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-02T11:27:32Z",
+      "side": 1,
+      "message": "This suggests to me that it\u0027d be better to have two separate trampolines, one for one-byte strings, one for two-byte strings. There\u0027s significant, and I think unnecessary, complexity going on just to call the right code slot. \n\nDid that idea (of 2 trampolines) not work out for some reason?",
+      "revId": "9d3f4965f8526f60931ef4005ab56aa6ae617893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
