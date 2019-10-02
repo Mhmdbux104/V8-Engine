@@ -1063,9 +1063,8 @@ bool Page::contains_array_buffers() {
 
 size_t Page::AvailableInFreeList() {
   size_t sum = 0;
-  ForAllFreeListCategories([&sum](FreeListCategory* category) {
-    sum += category->available();
-  });
+  ForAllFreeListCategories(
+      [&sum](FreeListCategory* category) { sum += category->available(); });
   return sum;
 }
 
@@ -1387,7 +1386,6 @@ bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
   return false;
 }
 
-
 // -----------------------------------------------------------------------------
 // MemoryChunk implementation
 
@@ -1431,9 +1429,6 @@ static SlotSet* AllocateAndInitializeSlotSet(size_t size, Address page_start) {
   size_t pages = (size + Page::kPageSize - 1) / Page::kPageSize;
   DCHECK_LT(0, pages);
   SlotSet* slot_set = new SlotSet[pages];
-  for (size_t i = 0; i < pages; i++) {
-    slot_set[i].SetPageStart(page_start + i * Page::kPageSize);
-  }
   return slot_set;
 }
 
@@ -1747,7 +1742,6 @@ void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
   DCHECK_EQ(0u, other->Capacity());
 }
 
-
 size_t PagedSpace::CommittedPhysicalMemory() {
   if (!base::OS::HasLazyCommits()) return CommittedMemory();
   MemoryChunk::UpdateHighWaterMark(allocation_info_.top());
@@ -1865,7 +1859,6 @@ bool PagedSpace::Expand() {
   heap()->NotifyOldGenerationExpansion();
   return true;
 }
-
 
 int PagedSpace::CountTotalPages() {
   int count = 0;
@@ -2273,7 +2266,6 @@ void NewSpace::TearDown() {
 
 void NewSpace::Flip() { SemiSpace::Swap(&from_space_, &to_space_); }
 
-
 void NewSpace::Grow() {
   // Double the semispace size but only up to maximum capacity.
   DCHECK(TotalCapacity() < MaximumCapacity());
@@ -2294,7 +2286,6 @@ void NewSpace::Grow() {
   }
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 }
-
 
 void NewSpace::Shrink() {
   size_t new_capacity = Max(InitialTotalCapacity(), 2 * Size());
@@ -2478,12 +2469,10 @@ bool NewSpace::AddFreshPage() {
   return true;
 }
 
-
 bool NewSpace::AddFreshPageSynchronized() {
   base::MutexGuard guard(&mutex_);
   return AddFreshPage();
 }
-
 
 bool NewSpace::EnsureAllocation(int size_in_bytes,
                                 AllocationAlignment alignment) {
@@ -2681,7 +2670,6 @@ void SemiSpace::SetUp(size_t initial_capacity, size_t maximum_capacity) {
   committed_ = false;
 }
 
-
 void SemiSpace::TearDown() {
   // Properly uncommit memory to keep the allocator counters in sync.
   if (is_committed()) {
@@ -2689,7 +2677,6 @@ void SemiSpace::TearDown() {
   }
   current_capacity_ = maximum_capacity_ = 0;
 }
-
 
 bool SemiSpace::Commit() {
   DCHECK(!is_committed());
@@ -2717,7 +2704,6 @@ bool SemiSpace::Commit() {
   return true;
 }
 
-
 bool SemiSpace::Uncommit() {
   DCHECK(is_committed());
   while (!memory_chunk_list_.Empty()) {
@@ -2731,7 +2717,6 @@ bool SemiSpace::Uncommit() {
   heap()->memory_allocator()->unmapper()->FreeQueuedChunks();
   return true;
 }
-
 
 size_t SemiSpace::CommittedPhysicalMemory() {
   if (!is_committed()) return 0;
@@ -2818,7 +2803,6 @@ void SemiSpace::FixPagesFlags(intptr_t flags, intptr_t mask) {
     DCHECK(page->InYoungGeneration());
   }
 }
-
 
 void SemiSpace::Reset() {
   DCHECK(first_page());
@@ -2977,7 +2961,6 @@ size_t NewSpace::CommittedPhysicalMemory() {
   }
   return size;
 }
-
 
 // -----------------------------------------------------------------------------
 // Free lists for old object spaces implementation
@@ -3667,7 +3650,6 @@ bool FreeList::IsVeryLong() {
   return false;
 }
 
-
 // This can take a very long time because it is linear in the number of entries
 // on the free list, so it should not be called if FreeListLength returns
 // kVeryLongFreeList.
@@ -3678,7 +3660,6 @@ size_t FreeList::SumFreeLists() {
   return sum;
 }
 #endif
-
 
 // -----------------------------------------------------------------------------
 // OldSpace implementation
@@ -4052,7 +4033,6 @@ LargePage* LargeObjectSpace::AllocateLargePage(int object_size,
                                ClearRecordedSlots::kNo);
   return page;
 }
-
 
 size_t LargeObjectSpace::CommittedPhysicalMemory() {
   // On a platform that provides lazy committing of memory, we over-account
