@@ -6407,6 +6407,10 @@ TNode<BoolT> CodeStubAssembler::IsCode(SloppyTNode<HeapObject> object) {
   return HasInstanceType(object, CODE_TYPE);
 }
 
+TNode<BoolT> CodeStubAssembler::IsBytecode(SloppyTNode<HeapObject> object) {
+  return HasInstanceType(object, BYTE_ARRAY_TYPE);
+}
+
 TNode<BoolT> CodeStubAssembler::IsConstructorMap(SloppyTNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::IsConstructorBit>(LoadMapBitField(map));

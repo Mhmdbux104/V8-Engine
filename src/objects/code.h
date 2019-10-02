@@ -114,6 +114,12 @@ class Code : public HeapObject {
   // Testers for interpreter builtins.
   inline bool is_interpreter_trampoline_builtin() const;
 
+  inline bool is_regexp_interpreter_trampoline_builtin() const;
+
+  inline bool is_regexp_native_latin1_trampoline_builtin() const;
+
+  inline bool is_regexp_native_uc16_trampoline_builtin() const;
+
   // Tells whether the code checks the optimization marker in the function's
   // feedback vector.
   inline bool checks_optimization_marker() const;
