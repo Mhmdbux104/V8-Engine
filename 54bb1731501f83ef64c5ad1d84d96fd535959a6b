@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8cfc1eb_03074382",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T10:06:23Z",
+      "side": 1,
+      "message": "Deferring this question to ishell@",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 60
+      },
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c91f673_c33364ac",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-02T10:06:23Z",
+      "side": 1,
+      "message": "Maybe introduce a tagged_size() function that does this check?",
+      "range": {
+        "startLine": 420,
+        "startChar": 17,
+        "endLine": 420,
+        "endChar": 53
+      },
+      "revId": "54bb1731501f83ef64c5ad1d84d96fd535959a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
