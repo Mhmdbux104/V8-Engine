@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12dec11a_bdd8d78b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-02T12:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18355bd5_4c83fe7e",
+      "range": {
+        "startLine": 11,
+        "startChar": 49,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "92f72e1a4c003bb39b4268790f586b4fda815d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13708d6c_e876cbae",
         "filename": "src/objects/name.h",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ff3e0184_61eddc59",
+        "filename": "src/objects/name.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-02T12:09:40Z",
+      "side": 1,
+      "message": "I think we could go either way here. I decided for full size_t, because that widens the fast path: Per spec, 2^53-1 is the maximum supported TypedArray *length*, but for an indexed access, the property name is checked for being a \"canonical numeric index string\" and for being an integer; after that it\u0027s compared to the array length and out-of-bounds accesses return {undefined} or are ignored (in case of stores). It doesn\u0027t matter whether an oob key is in the range of 2^53, 2^63, or even 2^500. So any key that we annotate as \"not an index\" even though it is a canonical numeric index string will take the slow path unnecessarily; so I tried to minimize those cases by maximizing the number of keys we categorize as integer indices. Added a comment to sum up the reasoning.",
+      "parentUuid": "13708d6c_e876cbae",
+      "revId": "92f72e1a4c003bb39b4268790f586b4fda815d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae0ce45_41bdce10",
         "filename": "src/strings/string-hasher-inl.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "92f72e1a4c003bb39b4268790f586b4fda815d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa7ec44e_2827da97",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-02T12:09:40Z",
+      "side": 1,
+      "message": "Done. (To be fair, this is only affects strings that begin with a decimal digit (line 47) and then later have several non-digits, which shouldn\u0027t be a particularly common case.)",
+      "parentUuid": "5ae0ce45_41bdce10",
+      "revId": "92f72e1a4c003bb39b4268790f586b4fda815d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
