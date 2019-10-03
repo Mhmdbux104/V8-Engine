@@ -1071,9 +1071,11 @@ class PreParser : public ParserBase<PreParser> {
 
   V8_INLINE void DeclareLabel(ZonePtrList<const AstRawString>** labels,
                               ZonePtrList<const AstRawString>** own_labels,
-                              const PreParserExpression& expr) {
+                              const PreParserExpression& expr, int position) {
     DCHECK(!parsing_module_ || !expr.AsIdentifier().IsAwait());
     DCHECK(IsIdentifier(expr));
+    scope()->DeleteUnresolved(GetRawNameFromIdentifier(expr.AsIdentifier()),
+                              position);
   }
 
   // TODO(nikolaos): The preparser currently does not keep track of labels.
