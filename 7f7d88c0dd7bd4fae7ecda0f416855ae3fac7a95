@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5da892ab_07e5634c",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-03T00:28:00Z",
+      "side": 1,
+      "message": "This name can be changed if it seems too long, \"CallIrregexp\" as an alternative.",
+      "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0763b33f_bd61a7fc",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-03T00:28:00Z",
+      "side": 1,
+      "message": "I am using the most significant bit of MiscField as my FunctionDescriptorField which is only used under kArchCallCFunction.",
+      "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
