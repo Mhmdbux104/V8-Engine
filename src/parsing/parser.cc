@@ -1523,8 +1523,9 @@ Statement* Parser::DeclareNative(const AstRawString* name, int pos) {
 
 void Parser::DeclareLabel(ZonePtrList<const AstRawString>** labels,
                           ZonePtrList<const AstRawString>** own_labels,
-                          VariableProxy* var) {
+                          VariableProxy* var, int position) {
   DCHECK(IsIdentifier(var));
+  DCHECK(var->position() == position);
   const AstRawString* label = var->raw_name();
 
   // TODO(1240780): We don't check for redeclaration of labels

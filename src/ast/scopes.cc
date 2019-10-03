@@ -1077,6 +1077,16 @@ void Scope::DeleteUnresolved(VariableProxy* var) {
   var->mark_removed_from_unresolved();
 }
 
+void Scope::DeleteUnresolved(int proxy_position) {
+  for (VariableProxy* proxy : unresolved_list_) {
+    if (proxy->position() == proxy_position) {
+      DeleteUnresolved(proxy);
+      return;
+    }
+  }
+  UNREACHABLE();
+}
+
 Variable* Scope::NewTemporary(const AstRawString* name) {
   return NewTemporary(name, kMaybeAssigned);
 }
@@ -1402,6 +1412,7 @@ void Scope::AnalyzePartially(DeclarationScope* max_outer_scope,
 
     for (VariableProxy* proxy = scope->unresolved_list_.first();
          proxy != nullptr; proxy = proxy->next_unresolved()) {
+      if (proxy->is_removed_from_unresolved()) continue;
       DCHECK(!proxy->is_resolved());
       Variable* var =
           Lookup<kParsedScope>(proxy, scope, max_outer_scope->outer_scope());
