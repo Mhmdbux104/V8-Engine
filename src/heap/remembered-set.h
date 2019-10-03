@@ -35,8 +35,10 @@ class RememberedSetOperations {
                       SlotSet::EmptyBucketMode mode) {
     if (slots != nullptr) {
       size_t pages = (chunk->size() + Page::kPageSize - 1) / Page::kPageSize;
-      for (size_t page = 0; page < pages; page++) {
-        slots[page].Iterate(callback, mode);
+      Address page_start = chunk->address();
+      for (size_t page = 0; page < pages;
+           page++, page_start += Page::kPageSize) {
+        slots[page].Iterate(page_start, callback, mode);
       }
     }
   }
