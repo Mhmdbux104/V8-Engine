@@ -1418,6 +1418,9 @@ class Isolate final : private HiddenFactory {
   bool HasPrepareStackTraceCallback() const;
 
   void SetAddCrashKeyCallback(AddCrashKeyCallback callback);
+  AddCrashKeyCallback add_crash_key_callback() {
+    return add_crash_key_callback_;
+  }
 
   void SetRAILMode(RAILMode rail_mode);
 
