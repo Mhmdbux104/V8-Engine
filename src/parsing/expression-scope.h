@@ -548,6 +548,14 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
     return end;
   }
 
+  void DeclareLabel(ZonePtrList<const AstRawString>** labels,
+                    ZonePtrList<const AstRawString>** own_labels) {
+    DCHECK_GT(variable_list_.length(), 0);
+    this->parser()->DeclareLabel(
+        labels, own_labels,
+        variable_list_.at(variable_list_.length() - 1).first);
+  }
+
  protected:
   bool is_verified() const {
 #ifdef DEBUG
