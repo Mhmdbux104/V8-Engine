@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88f4cd94_88b11966",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-03T22:57:34Z",
+      "side": 1,
+      "message": "Does this require \"Flags: --experimental-wasm-simd\"?",
+      "revId": "c65d48b5ffeb4719753967f1eba17aff0f4185ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
