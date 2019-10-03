@@ -986,6 +986,13 @@ class PreParser : public ParserBase<PreParser> {
     return &preparse_data_builder_buffer_;
   }
 
+  V8_INLINE void DeclareLabel(ZonePtrList<const AstRawString>** labels,
+                              ZonePtrList<const AstRawString>** own_labels,
+                              VariableProxy* label) {
+    DCHECK(!parsing_module_);
+    scope()->DeleteUnresolved(label);
+  }
+
  private:
   friend class i::ExpressionScope<ParserTypes<PreParser>>;
   friend class i::VariableDeclarationParsingScope<ParserTypes<PreParser>>;
@@ -1068,13 +1075,6 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void RewriteAsyncFunctionBody(
       const PreParserScopedStatementList* body, PreParserStatement block,
       const PreParserExpression& return_value) {}
-
-  V8_INLINE void DeclareLabel(ZonePtrList<const AstRawString>** labels,
-                              ZonePtrList<const AstRawString>** own_labels,
-                              const PreParserExpression& expr) {
-    DCHECK(!parsing_module_ || !expr.AsIdentifier().IsAwait());
-    DCHECK(IsIdentifier(expr));
-  }
 
   // TODO(nikolaos): The preparser currently does not keep track of labels.
   V8_INLINE bool ContainsLabel(ZonePtrList<const AstRawString>* labels,
