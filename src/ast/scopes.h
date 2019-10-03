@@ -246,6 +246,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // up being allocated globally as a "ghost" variable. DeleteUnresolved removes
   // such a variable again if it was added; otherwise this is a no-op.
   void DeleteUnresolved(VariableProxy* var);
+  void DeleteUnresolved(const AstRawString* name, int position);
 
   // Creates a new temporary variable in this scope's TemporaryScope.  The
   // name is only used for printing and cannot be used to find the variable.
