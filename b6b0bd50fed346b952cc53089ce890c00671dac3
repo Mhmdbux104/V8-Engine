@@ -16,6 +16,24 @@
       "revId": "b6b0bd50fed346b952cc53089ce890c00671dac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "587ccdec_8e2158b2",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-03T16:26:34Z",
+      "side": 1,
+      "message": "Thanks for picking this up, I was inconsistent in removing the decode. Initially I thought that I would need decode, but then realized the opcode shouldn\u0027t have been messed with, so no decoding is necessary.",
+      "parentUuid": "5c11380c_82249001",
+      "revId": "b6b0bd50fed346b952cc53089ce890c00671dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
