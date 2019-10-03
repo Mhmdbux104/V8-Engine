@@ -55,6 +55,7 @@ TEST(SlotSet, Iterate) {
   }
 
   set.Iterate(
+      kNullAddress,
       [](MaybeObjectSlot slot) {
         if (slot.address() % 3 == 0) {
           return KEEP_SLOT;
