@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e4360b6_e19fdd6b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5152,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-03T19:16:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to couple the DeclareLabel logic inside the ExpressionParsingScope.\n\nI think impl()-\u003eIsIdentifier(expr) means that there can only be one variable in this scope otherwise it\u0027d be a syntax error. \n\nWDYT about just doing something like:\n \n  DCHECK_EQ(expression_scope.variable_list()-\u003elength(), 1);\n  VariableProxy* label \u003d expression_scope.variable_list().first;\n \n  // Remove the \"ghost\" variable that turned out to be a label\n  // from the top scope. This way, we don\u0027t try to resolve it\n  // during the scope processing.\n  scope()-\u003eDeleteUnresolved(label);\n  \n  impl()-\u003eDeclareLabel(\u0026labels, \u0026own_labels, label-\u003ename());",
+      "revId": "1f096b2f04ed36464da0145032563912857ee6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
