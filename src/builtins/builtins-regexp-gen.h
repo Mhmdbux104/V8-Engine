@@ -186,6 +186,11 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
     return CAST(AdvanceStringIndex(string, index, is_unicode, true));
   }
 
+  TNode<Smi> AdvanceStringIndexSlow(TNode<String> string, TNode<Number> index,
+                                    TNode<BoolT> is_unicode) {
+    return CAST(AdvanceStringIndex(string, index, is_unicode, false));
+  }
+
   TNode<Object> RegExpPrototypeMatchBody(TNode<Context> context,
                                          TNode<Object> regexp,
                                          TNode<String> const string,
@@ -207,6 +212,18 @@ class RegExpMatchAllAssembler : public RegExpBuiltinsAssembler {
                                            TNode<String> string,
                                            TNode<BoolT> global,
                                            TNode<BoolT> full_unicode);
+};
+
+class RegExpStringIteratorAssembler : public RegExpBuiltinsAssembler {
+ public:
+  explicit RegExpStringIteratorAssembler(compiler::CodeAssemblerState* state)
+      : RegExpBuiltinsAssembler(state) {}
+
+  TNode<BoolT> HasDoneFlag(TNode<Smi> flags);
+  TNode<BoolT> HasGlobalFlag(TNode<Smi> flags);
+
+  TNode<BoolT> HasUnicodeFlag(TNode<Smi> flags);
+  void SetDoneFlag(TNode<HeapObject> iterator, TNode<Smi> flags);
 };
 
 }  // namespace internal
