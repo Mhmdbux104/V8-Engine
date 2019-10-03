@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c11380c_82249001",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-03T10:52:29Z",
+      "side": 1,
+      "message": "Is there a reason you don\u0027t decode here, but do above?",
+      "revId": "b6b0bd50fed346b952cc53089ce890c00671dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
