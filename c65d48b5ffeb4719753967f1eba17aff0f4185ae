@@ -16,6 +16,24 @@
       "revId": "c65d48b5ffeb4719753967f1eba17aff0f4185ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ac23ce_61b66cab",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-03T23:02:57Z",
+      "side": 1,
+      "message": "Oops, yes. Done.",
+      "parentUuid": "88f4cd94_88b11966",
+      "revId": "c65d48b5ffeb4719753967f1eba17aff0f4185ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
