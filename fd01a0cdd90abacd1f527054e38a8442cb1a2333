@@ -94,6 +94,30 @@
       "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44f0e4cc_8fb1c065",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-10-04T16:55:44Z",
+      "side": 1,
+      "message": "Ah, get it now. Will do that. But first need to add default case on chromium side to avoid the build breaks.",
+      "parentUuid": "30419cc9_7cf0ce61",
+      "range": {
+        "startLine": 1421,
+        "startChar": 22,
+        "endLine": 1421,
+        "endChar": 44
+      },
+      "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
