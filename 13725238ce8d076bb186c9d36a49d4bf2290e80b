@@ -56,6 +56,24 @@
     },
     {
       "key": {
+        "uuid": "6370831d_d7210e2a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-04T20:26:11Z",
+      "side": 1,
+      "message": "lane is used twice, for the check that lane is \u003c kSimd128Size, and to retrieve the value from v1m, so i think it\u0027s clearer to name it.",
+      "parentUuid": "c4ab11f5_d3d09ab9",
+      "revId": "13725238ce8d076bb186c9d36a49d4bf2290e80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1713415_d7da5d5d",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 5
