@@ -3557,7 +3557,7 @@ TEST(TestCallBuiltinInlineTrampoline) {
                        Handle<String>::cast(result.ToHandleChecked())));
 }
 
-TEST(TestCallBuiltinIndirectLoad) {
+DISABLED_TEST(TestCallBuiltinIndirectLoad) {
   if (!i::FLAG_embedded_builtins) return;
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 1;
