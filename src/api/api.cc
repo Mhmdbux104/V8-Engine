@@ -10600,11 +10600,12 @@ void EmbedderHeapTracer::DecreaseAllocatedSize(size_t bytes) {
 }
 
 void EmbedderHeapTracer::RegisterEmbedderReference(
-    const TracedGlobal<v8::Value>& ref) {
+    const TracedGlobalBase<v8::Value>& ref) {
   if (ref.IsEmpty()) return;
 
   i::Heap* const heap = reinterpret_cast<i::Isolate*>(isolate_)->heap();
-  heap->RegisterExternallyReferencedObject(reinterpret_cast<i::Address*>(*ref));
+  heap->RegisterExternallyReferencedObject(
+      reinterpret_cast<i::Address*>(ref.val_));
 }
 
 void EmbedderHeapTracer::IterateTracedGlobalHandles(
@@ -10612,6 +10613,53 @@ void EmbedderHeapTracer::IterateTracedGlobalHandles(
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(isolate_);
   i::DisallowHeapAllocation no_allocation;
   isolate->global_handles()->IterateTracedNodes(visitor);
+}
+
+bool EmbedderHeapTracer::IsRootForNonTracingGC(
+    const v8::TracedGlobalBase<v8::Value>& handle) {
+  if (handle.HasDestructor()) {
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated"
+#endif
+    bool is_root = IsRootForNonTracingGC(
+        reinterpret_cast<const v8::TracedGlobal<v8::Value>&>(handle));
+#if __clang__
+#pragma clang diagnostic pop
+#endif
+    return is_root;
+  }
+  return true;
+}
+
+void EmbedderHeapTracer::ResetHandleInNonTracingGC(
+    const v8::TracedGlobalBase<v8::Value>& handle) {
+  if (handle.HasDestructor()) {
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated"
+#endif
+    ResetHandleInNonTracingGC(
+        reinterpret_cast<const v8::TracedGlobal<v8::Value>&>(handle));
+#if __clang__
+#pragma clang diagnostic pop
+#endif
+  }
+}
+
+void EmbedderHeapTracer::TracedGlobalHandleVisitor::VisitTracedGlobalHandle(
+    const TracedGlobalBase<Value>& handle) {
+  if (handle.HasDestructor()) {
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated"
+#endif
+    VisitTracedGlobalHandle(
+        reinterpret_cast<const TracedGlobal<Value>&>(handle));
+#if __clang__
+#pragma clang diagnostic pop
+#endif
+  }
 }
 
 namespace internal {
