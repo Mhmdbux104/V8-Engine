@@ -43,8 +43,8 @@ void Module::PrintStatusTransition(Status new_status) {
 
 void Module::SetStatus(Status new_status) {
   DisallowHeapAllocation no_alloc;
-  DCHECK_LE(status(), new_status);
-  DCHECK_NE(new_status, Module::kErrored);
+  CHECK_LE(status(), new_status);
+  CHECK_NE(new_status, Module::kErrored);
 #ifdef DEBUG
   PrintStatusTransition(new_status);
 #endif  // DEBUG
@@ -57,8 +57,8 @@ void Module::RecordErrorUsingPendingException(Isolate* isolate) {
 }
 
 void Module::RecordError(Isolate* isolate, Handle<Object> error) {
-  DCHECK(exception().IsTheHole(isolate));
-  DCHECK(!error->IsTheHole(isolate));
+  CHECK(exception().IsTheHole(isolate));
+  CHECK(!error->IsTheHole(isolate));
   if (this->IsSourceTextModule()) {
     Handle<SourceTextModule> self(SourceTextModule::cast(*this), GetIsolate());
     self->set_code(self->info());
@@ -71,8 +71,8 @@ void Module::RecordError(Isolate* isolate, Handle<Object> error) {
 }
 
 void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
-  DCHECK_NE(module->status(), kInstantiating);
-  DCHECK_NE(module->status(), kEvaluating);
+  CHECK_NE(module->status(), kInstantiating);
+  CHECK_NE(module->status(), kEvaluating);
   if (module->status() != kPreInstantiating) return;
 
   Handle<FixedArray> requested_modules =
@@ -98,13 +98,13 @@ void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
 }
 
 void Module::Reset(Isolate* isolate, Handle<Module> module) {
-  DCHECK(module->status() == kPreInstantiating ||
-         module->status() == kInstantiating);
-  DCHECK(module->exception().IsTheHole(isolate));
+  CHECK(module->status() == kPreInstantiating ||
+        module->status() == kInstantiating);
+  CHECK(module->exception().IsTheHole(isolate));
   // The namespace object cannot exist, because it would have been created
   // by RunInitializationCode, which is called only after this module's SCC
   // succeeds instantiation.
-  DCHECK(!module->module_namespace().IsJSModuleNamespace());
+  CHECK(!module->module_namespace().IsJSModuleNamespace());
 
 #ifdef DEBUG
   module->PrintStatusTransition(kUninstantiated);
@@ -128,8 +128,8 @@ void Module::Reset(Isolate* isolate, Handle<Module> module) {
 
 Object Module::GetException() {
   DisallowHeapAllocation no_alloc;
-  DCHECK_EQ(status(), Module::kErrored);
-  DCHECK(!exception().IsTheHole());
+  CHECK_EQ(status(), Module::kErrored);
+  CHECK(!exception().IsTheHole());
   return exception();
 }
 
@@ -138,8 +138,8 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
                                         Handle<String> export_name,
                                         MessageLocation loc, bool must_resolve,
                                         Module::ResolveSet* resolve_set) {
-  DCHECK_GE(module->status(), kPreInstantiating);
-  DCHECK_NE(module->status(), kEvaluating);
+  CHECK_GE(module->status(), kPreInstantiating);
+  CHECK_NE(module->status(), kEvaluating);
 
   if (module->IsSourceTextModule()) {
     return SourceTextModule::ResolveExport(
@@ -184,20 +184,20 @@ bool Module::Instantiate(Isolate* isolate, Handle<Module> module,
     for (auto& descendant : stack) {
       Reset(isolate, descendant);
     }
-    DCHECK_EQ(module->status(), kUninstantiated);
+    CHECK_EQ(module->status(), kUninstantiated);
     return false;
   }
-  DCHECK(module->status() == kInstantiated || module->status() == kEvaluated ||
-         module->status() == kErrored);
-  DCHECK(stack.empty());
+  CHECK(module->status() == kInstantiated || module->status() == kEvaluated ||
+        module->status() == kErrored);
+  CHECK(stack.empty());
   return true;
 }
 
 bool Module::PrepareInstantiate(Isolate* isolate, Handle<Module> module,
                                 v8::Local<v8::Context> context,
                                 v8::Module::ResolveCallback callback) {
-  DCHECK_NE(module->status(), kEvaluating);
-  DCHECK_NE(module->status(), kInstantiating);
+  CHECK_NE(module->status(), kEvaluating);
+  CHECK_NE(module->status(), kInstantiating);
   if (module->status() >= kPreInstantiating) return true;
   module->SetStatus(kPreInstantiating);
   STACK_CHECK(isolate, false);
@@ -214,9 +214,9 @@ bool Module::PrepareInstantiate(Isolate* isolate, Handle<Module> module,
 bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
                                ZoneForwardList<Handle<SourceTextModule>>* stack,
                                unsigned* dfs_index, Zone* zone) {
-  DCHECK_NE(module->status(), kEvaluating);
+  CHECK_NE(module->status(), kEvaluating);
   if (module->status() >= kInstantiating) return true;
-  DCHECK_EQ(module->status(), kPreInstantiating);
+  CHECK_EQ(module->status(), kPreInstantiating);
   STACK_CHECK(isolate, false);
 
   if (module->IsSourceTextModule()) {

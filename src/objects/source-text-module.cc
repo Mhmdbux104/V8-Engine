@@ -359,13 +359,13 @@ bool SourceTextModule::PrepareInstantiate(
                          entry);
   }
 
-  DCHECK_EQ(module->status(), kPreInstantiating);
+  CHECK_EQ(module->status(), kPreInstantiating);
   return true;
 }
 
 bool SourceTextModule::RunInitializationCode(Isolate* isolate,
                                              Handle<SourceTextModule> module) {
-  DCHECK_EQ(module->status(), kInstantiating);
+  CHECK_EQ(module->status(), kInstantiating);
   Handle<JSFunction> function(JSFunction::cast(module->code()), isolate);
   DCHECK_EQ(MODULE_SCOPE, function->shared().scope_info().scope_type());
   Handle<Object> receiver = isolate->factory()->undefined_value();
@@ -385,7 +385,7 @@ bool SourceTextModule::RunInitializationCode(Isolate* isolate,
 bool SourceTextModule::MaybeTransitionComponent(
     Isolate* isolate, Handle<SourceTextModule> module,
     ZoneForwardList<Handle<SourceTextModule>>* stack, Status new_status) {
-  DCHECK(new_status == kInstantiated || new_status == kEvaluated);
+  CHECK(new_status == kInstantiated || new_status == kEvaluated);
   SLOW_DCHECK(
       // {module} is on the {stack}.
       std::count_if(stack->begin(), stack->end(),
@@ -397,8 +397,8 @@ bool SourceTextModule::MaybeTransitionComponent(
     do {
       ancestor = stack->front();
       stack->pop_front();
-      DCHECK_EQ(ancestor->status(),
-                new_status == kInstantiated ? kInstantiating : kEvaluating);
+      CHECK_EQ(ancestor->status(),
+               new_status == kInstantiated ? kInstantiating : kEvaluating);
       if (new_status == kInstantiated) {
         if (!SourceTextModule::RunInitializationCode(isolate, ancestor))
           return false;
@@ -437,8 +437,8 @@ bool SourceTextModule::FinishInstantiate(
       return false;
     }
 
-    DCHECK_NE(requested_module->status(), kEvaluating);
-    DCHECK_GE(requested_module->status(), kInstantiating);
+    CHECK_NE(requested_module->status(), kEvaluating);
+    CHECK_GE(requested_module->status(), kInstantiating);
     SLOW_DCHECK(
         // {requested_module} is instantiating iff it's on the {stack}.
         (requested_module->status() == kInstantiating) ==
@@ -499,7 +499,7 @@ void SourceTextModule::FetchStarExports(Isolate* isolate,
                                         Handle<SourceTextModule> module,
                                         Zone* zone,
                                         UnorderedModuleSet* visited) {
-  DCHECK_GE(module->status(), Module::kInstantiating);
+  CHECK_GE(module->status(), Module::kInstantiating);
 
   if (module->module_namespace().IsJSModuleNamespace()) return;  // Shortcut.
 
@@ -588,8 +588,8 @@ MaybeHandle<Object> SourceTextModule::EvaluateMaybeAsync(
     if (module->top_level_capability().IsJSPromise()) {
       Handle<JSPromise> top_level_capability(
           JSPromise::cast(module->top_level_capability()), isolate);
-      DCHECK(top_level_capability->status() == Promise::kRejected &&
-             top_level_capability->result() == module->exception());
+      CHECK(top_level_capability->status() == Promise::kRejected &&
+            top_level_capability->result() == module->exception());
       return top_level_capability;
     }
     Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
@@ -612,14 +612,14 @@ MaybeHandle<Object> SourceTextModule::EvaluateMaybeAsync(
   if (module->top_level_capability().IsJSPromise()) {
     return handle(JSPromise::cast(module->top_level_capability()), isolate);
   }
-  DCHECK(module->top_level_capability().IsUndefined());
+  CHECK(module->top_level_capability().IsUndefined());
 
   // 6. Let capability be ! NewPromiseCapability(%Promise%).
   Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
 
   // 7. Set module.[[TopLevelCapability]] to capability.
   module->set_top_level_capability(*capability);
-  DCHECK(module->top_level_capability().IsJSPromise());
+  CHECK(module->top_level_capability().IsJSPromise());
 
   // 9. If result is an abrupt completion, then
   Handle<Object> unused_result;
@@ -669,11 +669,11 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
       // iii. Set m.[[EvaluationError]] to result.
       descendant->RecordErrorUsingPendingException(isolate);
     }
-    DCHECK_EQ(module->exception(), isolate->pending_exception());
+    CHECK_EQ(module->exception(), isolate->pending_exception());
   } else {
     // 10. Otherwise,
     //  c. Assert: stack is empty.
-    DCHECK(stack.empty());
+    CHECK(stack.empty());
   }
   return result;
 }
@@ -716,7 +716,7 @@ void SourceTextModule::AsyncModuleExecutionFulfilled(
     //     undefined, then
     if (!m->HasPendingAsyncDependencies() && m->status() == kEvaluated) {
       //   i. Assert: m.[[AsyncEvaluating]] is true.
-      DCHECK(m->async_evaluating());
+      CHECK(m->async_evaluating());
 
       //  ii. Let cycleRoot be ! GetAsyncCycleRoot(m).
       auto cycle_root = GetAsyncCycleRoot(isolate, m);
@@ -824,7 +824,7 @@ void SourceTextModule::ExecuteAsyncModule(Isolate* isolate,
   CHECK(module->status() == kEvaluating || module->status() == kEvaluated);
 
   // 2. Assert: module.[[Async]] is true.
-  DCHECK(module->async());
+  CHECK(module->async());
 
   // 3. Set module.[[AsyncEvaluating]] to true.
   module->set_async_evaluating(true);
@@ -941,7 +941,7 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
   module->set_dfs_ancestor_index(*dfs_index);
 
   // 8. Set module.[[PendingAsyncDependencies]] to 0.
-  DCHECK(!module->HasPendingAsyncDependencies());
+  CHECK(!module->HasPendingAsyncDependencies());
 
   // 9. Set module.[[AsyncParentModules]] to a new empty List.
   Handle<ArrayList> async_parent_modules = ArrayList::New(isolate, 0);
@@ -1096,7 +1096,7 @@ void SourceTextModule::Reset(Isolate* isolate,
                              Handle<SourceTextModule> module) {
   Factory* factory = isolate->factory();
 
-  DCHECK(module->import_meta().IsTheHole(isolate));
+  CHECK(module->import_meta().IsTheHole(isolate));
 
   Handle<FixedArray> regular_exports =
       factory->NewFixedArray(module->regular_exports().length());
