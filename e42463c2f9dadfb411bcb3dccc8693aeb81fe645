@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "0575c0c5_70cb91e7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-04T10:58:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea3d25e_6f7e6270",
+      "revId": "e42463c2f9dadfb411bcb3dccc8693aeb81fe645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1af58d06_29e93004",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -50,6 +68,24 @@
       "revId": "e42463c2f9dadfb411bcb3dccc8693aeb81fe645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8740d9_78dcf01e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-04T10:58:26Z",
+      "side": 1,
+      "message": "Well, I can\u0027t really improve on that. Copy/paste.",
+      "parentUuid": "1af58d06_29e93004",
+      "revId": "e42463c2f9dadfb411bcb3dccc8693aeb81fe645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
