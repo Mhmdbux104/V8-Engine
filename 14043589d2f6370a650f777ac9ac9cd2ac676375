@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "752fb7a9_38a02b5c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-04T12:08:31Z",
+      "side": 1,
+      "message": "nit - put the label above the cmp to keep cmp and branch together.",
+      "revId": "14043589d2f6370a650f777ac9ac9cd2ac676375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
