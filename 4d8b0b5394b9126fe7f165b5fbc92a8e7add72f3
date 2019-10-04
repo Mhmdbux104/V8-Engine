@@ -22,6 +22,30 @@
       "revId": "4d8b0b5394b9126fe7f165b5fbc92a8e7add72f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969c31ce_52a223c2",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 34
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-04T16:10:47Z",
+      "side": 1,
+      "message": "Sounds good, I like the idea of using the \u0027class\u0027 keyword for things that need instance types. I think it would also clean up the Torque internals a bit with less duplication of functionality between ClassType and AbstractType. Thanks!",
+      "parentUuid": "795e16ea_71632a4d",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 28
+      },
+      "revId": "4d8b0b5394b9126fe7f165b5fbc92a8e7add72f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
