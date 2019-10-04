@@ -22,6 +22,30 @@
       "revId": "f059ff5e5a252320ed4c15f72339408f42a0619e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f479bd9_51cab296",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7511,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-04T15:03:26Z",
+      "side": 1,
+      "message": "This is going to break embedders that do not override this method.\nIf there could be such embedders, the I would provide the default impl.",
+      "parentUuid": "2b5bac00_227fcdb0",
+      "range": {
+        "startLine": 7511,
+        "startChar": 48,
+        "endLine": 7511,
+        "endChar": 49
+      },
+      "revId": "f059ff5e5a252320ed4c15f72339408f42a0619e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
