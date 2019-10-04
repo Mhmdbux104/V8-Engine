@@ -902,7 +902,7 @@ void GlobalHandles::IdentifyWeakUnmodifiedObjects(
       if (is_unmodified(node->location())) {
         v8::Value* value = ToApi<v8::Value>(node->handle());
         node->set_root(tracer->IsRootForNonTracingGC(
-            *reinterpret_cast<v8::TracedGlobal<v8::Value>*>(&value)));
+            *reinterpret_cast<v8::TracedGlobalBase<v8::Value>*>(&value)));
       }
     }
   }
@@ -990,7 +990,7 @@ void GlobalHandles::IterateYoungWeakUnmodifiedRootsForPhantomHandles(
         } else {
           v8::Value* value = ToApi<v8::Value>(node->handle());
           tracer->ResetHandleInNonTracingGC(
-              *reinterpret_cast<v8::TracedGlobal<v8::Value>*>(&value));
+              *reinterpret_cast<v8::TracedGlobalBase<v8::Value>*>(&value));
           DCHECK(!node->IsInUse());
         }
 
