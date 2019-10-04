@@ -71,6 +71,53 @@
     },
     {
       "key": {
+        "uuid": "476620d4_b8310b47",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-04T06:46:56Z",
+      "side": 1,
+      "message": "We already have ProcessCalleeForCallOrConstruct a little down, and this one is really only taking care of the SharedFunctionInfo. I agree the name is not ideal, what about then simply calling it ProcessSharedFunctionInfoForCall?",
+      "parentUuid": "66d2aa21_99a1f5d2",
+      "range": {
+        "startLine": 1817,
+        "startChar": 41,
+        "endLine": 1817,
+        "endChar": 69
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d7c7ff_34a23ff5",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-04T06:46:56Z",
+      "side": 1,
+      "message": "Why do we hardcode the no-speculation mode here and below?",
+      "range": {
+        "startLine": 2118,
+        "startChar": 31,
+        "endLine": 2118,
+        "endChar": 51
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63a59f29_b194f8c7",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -87,6 +134,29 @@
         "startChar": 32,
         "endLine": 2122,
         "endChar": 37
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22669435_7a5a8582",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-04T06:46:56Z",
+      "side": 1,
+      "message": "Is it impossible to extract hints for the arguments in the {kFunctionPrototypeApply} case as well, as we do for {kFunctionPrototypeCall} below?",
+      "range": {
+        "startLine": 2130,
+        "startChar": 39,
+        "endLine": 2130,
+        "endChar": 58
       },
       "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
