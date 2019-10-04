@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fe7973e4_551a8062",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-04T09:04:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8ceafae_a4a55020",
+      "range": {
+        "startLine": 355,
+        "startChar": 66,
+        "endLine": 355,
+        "endChar": 74
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33a1dea8_22930803",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Even if you don\u0027t understand \"matching\", I think it\u0027s clear from the two descriptions that CompilationSubject always contains a FunctionBlueprint, whereas Callee doesn\u0027t always (if it doesn\u0027t, then it has a JSFunction instead, and from that JSFunction you may or may not obtain a FunctionBlueprint depending on whether it has a feedback vector).",
       "parentUuid": "33a1dea8_22930803",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 376,
+        "endChar": 12
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2b62a1_d24dd29c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-04T09:04:06Z",
+      "side": 1,
+      "message": "I see now. Sounds like it\u0027s worth mentioning that this mutual exclusiveness is the difference with CompilationSubject, just to make sure if the reader sees this class first, they won\u0027t get lost in the similar notions, WDYT?",
+      "parentUuid": "064c2580_007a72ea",
       "range": {
         "startLine": 376,
         "startChar": 6,
@@ -214,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "b4aa9531_2574fc87",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-04T09:04:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36caa9b8_fd06b29d",
+      "range": {
+        "startLine": 2118,
+        "startChar": 31,
+        "endLine": 2118,
+        "endChar": 51
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63a59f29_b194f8c7",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -305,6 +377,30 @@
       "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4692d67d_e19c744b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-04T09:04:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "02eb5b4d_454e9207",
+      "range": {
+        "startLine": 2130,
+        "startChar": 39,
+        "endLine": 2130,
+        "endChar": 58
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
