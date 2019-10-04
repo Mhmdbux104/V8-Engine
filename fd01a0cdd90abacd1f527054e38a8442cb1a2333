@@ -46,6 +46,30 @@
       "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e1e7260_e10d8995",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-10-04T16:37:53Z",
+      "side": 1,
+      "message": "I\u0027ll go with Ulan\u0027s suggestion. This is the first example when we need to set a key outside the isolate but there likely will be others in the future so I\u0027d rather not limit it to this specific key.\n\nBTW, collecting the \"first pages\" keys works! Am seeing entries like these in the recent dumps:\nv8_isolate_address\u003d0x1cd8edc80a0\nv8_code_space_firstpage_address\u003d0x54649d40000\nv8_map_space_firstpage_address\u003d0x760fad380000\nv8_ro_space_firstpage_address\u003d0x5472d5c0000",
+      "parentUuid": "8e3af9a0_4daf3d22",
+      "range": {
+        "startLine": 1421,
+        "startChar": 22,
+        "endLine": 1421,
+        "endChar": 44
+      },
+      "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
