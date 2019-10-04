@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8ceafae_a4a55020",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T08:06:40Z",
+      "side": 1,
+      "message": "No. As the comment and the types say, a CompilationSubject always has a FunctionBlueprint. Sometimes it has a JSFunction too.\n\n\"Matching\" means that the JSFunction is an instance of the Blueprint, i.e. that they have the same SFI and FeedbackVector. I\u0027ll try to make that a little clearer, but it becomes obvious when you look at the constructor.",
+      "parentUuid": "0636e54c_18361fa7",
+      "range": {
+        "startLine": 355,
+        "startChar": 66,
+        "endLine": 355,
+        "endChar": 74
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33a1dea8_22930803",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-02T15:24:32Z",
       "side": 1,
       "message": "How is this class different than a CompilationSubject?",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 376,
+        "endChar": 12
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "064c2580_007a72ea",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T08:06:40Z",
+      "side": 1,
+      "message": "Even if you don\u0027t understand \"matching\", I think it\u0027s clear from the two descriptions that CompilationSubject always contains a FunctionBlueprint, whereas Callee doesn\u0027t always (if it doesn\u0027t, then it has a JSFunction instead, and from that JSFunction you may or may not obtain a FunctionBlueprint depending on whether it has a feedback vector).",
+      "parentUuid": "33a1dea8_22930803",
       "range": {
         "startLine": 376,
         "startChar": 6,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "a18d3f88_31ce896a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T08:06:40Z",
+      "side": 1,
+      "message": "It\u0027s not only \"calls\" but also \"constructs\", so then we\u0027d be at ProcessSharedFunctionInfoForCallOrConstruct, which is the same as it\u0027s now just longer.",
+      "parentUuid": "476620d4_b8310b47",
+      "range": {
+        "startLine": 1817,
+        "startChar": 41,
+        "endLine": 1817,
+        "endChar": 69
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3d7c7ff_34a23ff5",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -106,6 +178,30 @@
       "writtenOn": "2019-10-04T06:46:56Z",
       "side": 1,
       "message": "Why do we hardcode the no-speculation mode here and below?",
+      "range": {
+        "startLine": 2118,
+        "startChar": 31,
+        "endLine": 2118,
+        "endChar": 51
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36caa9b8_fd06b29d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T08:06:40Z",
+      "side": 1,
+      "message": "We mirror JSCallReducer (Nico is working now on allowing speculation recursively there).",
+      "parentUuid": "b3d7c7ff_34a23ff5",
       "range": {
         "startLine": 2118,
         "startChar": 31,
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "b8655cc6_a0f8ff22",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T08:06:40Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "63a59f29_b194f8c7",
+      "range": {
+        "startLine": 2122,
+        "startChar": 32,
+        "endLine": 2122,
+        "endChar": 37
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22669435_7a5a8582",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -152,6 +272,30 @@
       "writtenOn": "2019-10-04T06:46:56Z",
       "side": 1,
       "message": "Is it impossible to extract hints for the arguments in the {kFunctionPrototypeApply} case as well, as we do for {kFunctionPrototypeCall} below?",
+      "range": {
+        "startLine": 2130,
+        "startChar": 39,
+        "endLine": 2130,
+        "endChar": 58
+      },
+      "revId": "eb491359f51d0be0a41a883e8827a0d244be3f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02eb5b4d_454e9207",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T08:06:40Z",
+      "side": 1,
+      "message": "Basically yes, as they are given in the form of an iterable. Same for Reflect.apply/construct.",
+      "parentUuid": "22669435_7a5a8582",
       "range": {
         "startLine": 2130,
         "startChar": 39,
