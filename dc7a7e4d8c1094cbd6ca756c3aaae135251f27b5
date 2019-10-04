@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46bf5813_ea2faaa6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4127,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e781895_cfbdca6a",
+      "range": {
+        "startLine": 4127,
+        "startChar": 17,
+        "endLine": 4127,
+        "endChar": 35
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02d421ec_38655f3e",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a852ba5b_41b24cb1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d421ec_38655f3e",
+      "range": {
+        "startLine": 2083,
+        "startChar": 1,
+        "endLine": 2083,
+        "endChar": 40
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "67005943_2152f143",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec203e3b_dcef1ad9",
+      "range": {
+        "startLine": 2236,
+        "startChar": 2,
+        "endLine": 2236,
+        "endChar": 40
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1724ff56_5fb16936",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-10-02T16:12:38Z",
       "side": 1,
       "message": "Seems like a bug on TOT: we should remove the range from the sweeping slot set as well.",
+      "range": {
+        "startLine": 3790,
+        "startChar": 4,
+        "endLine": 3790,
+        "endChar": 42
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d59dd13_6f8ade16",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Awesome catch! I will open a separate CL for that.",
+      "parentUuid": "1724ff56_5fb16936",
       "range": {
         "startLine": 3790,
         "startChar": 4,
@@ -129,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "3412b1f0_dee67605",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4367,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5238d19_0438fe7c",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73a6a32e_d49ec835",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 4
@@ -149,6 +263,30 @@
       "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6387ef40_da2fe18b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a6a32e_d49ec835",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 5
+      },
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +325,24 @@
     },
     {
       "key": {
+        "uuid": "fb3e6e0b_50d76bfb",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6211,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad8a93b_65efe5c9",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc0ac475_72eb02a9",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 4
@@ -219,6 +375,24 @@
       "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e8456c_3d42470c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6233,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-04T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5efd45d1_da7c6af4",
+      "revId": "dc7a7e4d8c1094cbd6ca756c3aaae135251f27b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
