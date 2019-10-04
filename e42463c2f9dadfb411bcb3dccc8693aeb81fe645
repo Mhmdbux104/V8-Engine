@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f832f77e_d3c1f62d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T07:46:42Z",
+      "side": 1,
+      "message": "How about a more expressive title like \"Add DCHECK to Blueprint equality\" for those who don\u0027t see or look at the full commit message.",
+      "revId": "e42463c2f9dadfb411bcb3dccc8693aeb81fe645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea3d25e_6f7e6270",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T07:46:42Z",
+      "side": 1,
+      "message": "That\u0027s redundant when you use SLOW_DCHECK.",
+      "revId": "e42463c2f9dadfb411bcb3dccc8693aeb81fe645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af58d06_29e93004",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T07:46:42Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t do more than read the code out loud. I\u0027d rather say something about why this implication holds. We also need to connect to the first comment at the top of the function. Here\u0027s a suggestion:\n\n// A feedback vector is never used for more than one SFI. Moreover, we can\n// never have two blueprints with identical feedback vector (and SFI) but\n// different hints, because:\n// (1) A blueprint originates either (i) from the data associated with a\n//     CreateClosure bytecode, in which case two different CreateClosure\n//     bytecodes never have the same feedback vector, or (ii) from a\n//     JSFunction, in which case the hints are determined by the closure.\n// (2) We never extend a blueprint\u0027s hints after construction.\n//\n// It is therefore sufficient to look at the feedback vector in order to\n// decide equality.\n\nDCHECK_IMPLIES(feedback_vector_.equals(other.feedback_vector_),\n                   shared_.equals(other.shared_));\nSLOW_DCHECK(!feedback_vector_.equals(other.feedback_vector_) ||\n                context_hints_.Equals(other.context_hints_));",
+      "revId": "e42463c2f9dadfb411bcb3dccc8693aeb81fe645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
