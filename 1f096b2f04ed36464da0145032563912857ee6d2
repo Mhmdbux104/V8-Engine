@@ -16,6 +16,24 @@
       "revId": "1f096b2f04ed36464da0145032563912857ee6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc989e8_b3543989",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5152,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T09:13:05Z",
+      "side": 1,
+      "message": "It does mean exposing variable_list() which is currently protected, which was why I created the DeclareLabel method to limit the exposure, but I\u0027m happy if you are.\n\nDone.",
+      "parentUuid": "4e4360b6_e19fdd6b",
+      "revId": "1f096b2f04ed36464da0145032563912857ee6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
