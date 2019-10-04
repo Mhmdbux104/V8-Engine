@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "795e16ea_71632a4d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 34
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-04T14:13:10Z",
+      "side": 1,
+      "message": "Abstract types were intended to be abstract in the sense that Torque doesn\u0027t make any assumptions about them. Having them generate instance types by default violates this assumption. I would be OK with having an annotation to make such abstract types emit an instance type, but I think eventually types with instance type should all become class types. Perhaps we could make the fields section of a class declaration optional, that is, omitting the part with the curly braces, and make sure that Torque doesn\u0027t assume anything about the fields. Especially, it shouldn\u0027t generate a constructor or allow subclassing with known fields.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 28
+      },
+      "revId": "4d8b0b5394b9126fe7f165b5fbc92a8e7add72f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
