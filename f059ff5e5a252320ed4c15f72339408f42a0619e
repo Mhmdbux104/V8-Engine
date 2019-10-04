@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b5bac00_227fcdb0",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7511,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-10-04T14:35:16Z",
+      "side": 1,
+      "message": "Should we provide default implementations for non-crucial methods? I have been toggling this one multiple times now :)",
+      "range": {
+        "startLine": 7511,
+        "startChar": 48,
+        "endLine": 7511,
+        "endChar": 49
+      },
+      "revId": "f059ff5e5a252320ed4c15f72339408f42a0619e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
