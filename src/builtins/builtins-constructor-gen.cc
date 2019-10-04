@@ -253,7 +253,7 @@ TNode<Context> ConstructorBuiltinsAssembler::EmitFastNewFunctionContext(
   StoreObjectFieldNoWriteBarrier(function_context, Context::kPreviousOffset,
                                  context);
   StoreObjectFieldNoWriteBarrier(function_context, Context::kExtensionOffset,
-                                 TheHoleConstant());
+                                 SmiConstant(0));
   TNode<NativeContext> native_context = LoadNativeContext(context);
   StoreObjectFieldNoWriteBarrier(function_context,
                                  Context::kNativeContextOffset, native_context);

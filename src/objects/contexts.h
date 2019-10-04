@@ -561,7 +561,7 @@ class Context : public HeapObject {
 
   inline bool has_extension();
   inline HeapObject extension();
-  inline void set_extension(HeapObject object);
+  inline void set_extension(Object object);
   JSObject extension_object();
   JSReceiver extension_receiver();
   V8_EXPORT_PRIVATE ScopeInfo scope_info();
@@ -583,6 +583,8 @@ class Context : public HeapObject {
 
   // Get the JSGlobalObject object.
   V8_EXPORT_PRIVATE JSGlobalObject global_object();
+
+  inline void set_detached();
 
   // Get the script context by traversing the context chain.
   Context script_context();
