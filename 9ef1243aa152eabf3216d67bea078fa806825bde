@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e631244_bbc68fb3",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-10-04T14:34:24Z",
+      "side": 1,
+      "message": "Since this one was not working properly, I do not know how to deprecate it. I guess, we can just remove after removing the Blink use?",
+      "range": {
+        "startLine": 810,
+        "startChar": 7,
+        "endLine": 810,
+        "endChar": 24
+      },
+      "revId": "9ef1243aa152eabf3216d67bea078fa806825bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef70825d_5aea9ab4",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-10-04T14:34:24Z",
+      "side": 1,
+      "message": "I am open for better naming suggestions.\n\nE.g., TracedGlobalYouBetterKnowWhatYouAreDoing :)",
+      "range": {
+        "startLine": 1051,
+        "startChar": 6,
+        "endLine": 1051,
+        "endChar": 35
+      },
+      "revId": "9ef1243aa152eabf3216d67bea078fa806825bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
