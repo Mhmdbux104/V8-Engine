@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fdef449_d6503623",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-04T14:27:34Z",
+      "side": 0,
+      "message": "This branch is never taken because HeapObjectBinopMatcher already puts constant to m.right().",
+      "revId": "da8bc4a0a843bc57ba8e5a92f2172a65e2b214ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
