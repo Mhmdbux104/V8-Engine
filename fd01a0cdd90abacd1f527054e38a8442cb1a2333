@@ -70,6 +70,30 @@
       "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30419cc9_7cf0ce61",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-04T16:52:24Z",
+      "side": 1,
+      "message": "I wasn\u0027t suggesting limiting it to a specific key, my suggested AddCrashKey API still takes the key and value as arguments so doesn\u0027t limit any future use of the API. I wanted to move the logic about this being a callback function that is potentially null out of the caller (where it doesn\u0027t belong) to the function here (which should be implemented in the cc file since it\u0027s no longer a getter). \n\nI would much prefer this change to be made unless Ulan objects.",
+      "parentUuid": "3e1e7260_e10d8995",
+      "range": {
+        "startLine": 1421,
+        "startChar": 22,
+        "endLine": 1421,
+        "endChar": 44
+      },
+      "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
