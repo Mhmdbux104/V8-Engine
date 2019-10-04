@@ -9,9 +9,9 @@
 
 #include "src/codegen/code-desc.h"
 
-#if !defined(V8_TARGET_ARCH_X64) && !defined(V8_TARGET_ARCH_ARM) && \
-    !defined(V8_TARGET_ARCH_ARM64)
-
+#if !defined(V8_TARGET_ARCH_S390) && !defined(V8_TARGET_ARCH_X64) &&  \
+    !defined(V8_TARGET_ARCH_ARM) && !defined(V8_TARGET_ARCH_ARM64) && \
+    !defined(V8_TARGET_ARCH_PPC) && !defined(V8_TARGET_ARCH_PPC64)
 // Placeholders for unsupported architectures.
 
 namespace v8 {
@@ -80,6 +80,7 @@ EhFrameWriter::EhFrameWriter(Zone* zone)
       eh_frame_buffer_(zone) {}
 
 void EhFrameWriter::Initialize() {
+  fprintf(stderr, "hihihi\n");
   DCHECK_EQ(writer_state_, InternalState::kUndefined);
   eh_frame_buffer_.reserve(128);
   writer_state_ = InternalState::kInitialized;
@@ -312,7 +313,7 @@ void EhFrameWriter::RecordRegisterSavedToStack(int register_code, int offset) {
     WriteByte((EhFrameConstants::kSavedRegisterTag
                << EhFrameConstants::kSavedRegisterMaskSize) |
               (register_code & EhFrameConstants::kSavedRegisterMask));
-    WriteULeb128(factored_offset);
+    WriteULeb128(factored_offset);  //跳了多少个data
   } else {
     WriteOpcode(EhFrameConstants::DwarfOpcodes::kOffsetExtendedSf);
     WriteULeb128(register_code);
@@ -376,11 +377,14 @@ void EhFrameWriter::WriteULeb128(uint32_t value) {
   } while (value != 0);
 }
 
+//检查drawfcode的状态
+// 0000000 >>= 7 就是-1
 void EhFrameWriter::WriteSLeb128(int32_t value) {
-  static const int kSignBitMask = 0x40;
+  static const int kSignBitMask = 0x40;  // 1000000
   bool done;
   do {
-    byte chunk = value & 0x7F;
+    byte chunk = value & 0x7F;  // 1111111
+    //为什么shift7位?
     value >>= 7;
     done = ((value == 0) && ((chunk & kSignBitMask) == 0)) ||
            ((value == -1) && ((chunk & kSignBitMask) != 0));
