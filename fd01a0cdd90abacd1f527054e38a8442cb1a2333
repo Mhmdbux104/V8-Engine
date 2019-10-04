@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8b9e383_7fe74abb",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-04T08:55:10Z",
+      "side": 1,
+      "message": "Nit: let\u0027s name it GetAddCrashKeyCallback to be consistent with the setter and also to avoid ambiguity with \"add\" prefix.",
+      "range": {
+        "startLine": 1421,
+        "startChar": 22,
+        "endLine": 1421,
+        "endChar": 44
+      },
+      "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
