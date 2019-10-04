@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3e6c028_fb575d66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b6a9a4_0ed91d09",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a58b7c15_ac6ac248",
         "filename": "/COMMIT_MSG",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5bf5ca_22ba077b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58b7c15_ac6ac248",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "627ffeb0_b43ffc4f",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "Some of these are here because I think of bugs, where the trampoline is being used unnecessarily, for instance the number conversion builtins. \n\nMost I think do need to be here and they\u0027re usually ASM builtins. For instance the InterpreterEntryTrampoline can be used as the optimized code entry on a SharedFunctionInfo to indicate that there isn\u0027t optimized code.\n\nAdded some comments",
+      "parentUuid": "b004888e_2ba9e7e1",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9328565_eba4ef13",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 14
@@ -119,6 +173,24 @@
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1a407f_0f39ee01",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9328565_eba4ef13",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "34e00c74_ae94be82",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a016c0f_3e36af69",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14af5f89_828afbdf",
         "filename": "src/codegen/assembler.cc",
         "patchSetId": 14
@@ -150,6 +240,24 @@
       "writtenOn": "2019-10-01T14:16:49Z",
       "side": 1,
       "message": "This condition change was needed only for our test suite, right? Do you remember which tests failed?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32780c01_f988f744",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "It\u0027s for custom snapshots. In such a case serializer will be true while generating_embedded_builtins will be false. This is only at snapshot creation time, and then the optimized code will be discarded before serialization I think, so I don\u0027t this matters.\n\nHere\u0027s an example test failure without this change:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8901445595437648208/+/steps/Check/0/logs/step-snapshot/0",
+      "parentUuid": "14af5f89_828afbdf",
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "54645e33_cf3c9788",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "I did it this way to push the longer \"Builtins::CodeObjectIsNonExecutable(code-\u003ebuiltin_index())\" into a common place rather than replicating it across all the ports.\n\nI didn\u0027t do arm/arm64 as I was looking assembler-(arm|arm64).cc. The arm assemblers do everything in TurboAssembler::Call, so I\u0027ll put the DCHECK there.",
+      "parentUuid": "2944e10c_1265b783",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b67b35f_100455e7",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 14
@@ -184,6 +310,24 @@
       "writtenOn": "2019-10-01T14:16:49Z",
       "side": 1,
       "message": "Should we also base this on Builtins::CodeObjectIsExecutable?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be70b09_e4b9f72f",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "This is tricky: \nIf I use the Code::IsExecutable method, then I need to first change builtin generation to pass in the builtin index (easy to do) and also set the trampoline flag on the object, because if I don\u0027t the CodeVerify running at the end of the CodeBuilder::Build() method will fail.\n\nBut even with that it fails because of  CHECK_LE(code_comments_offset(), InstructionSize());\n\nThis happens because InstructionSize is based on the trampoline flag. So basically now I\u0027m verifying a half-constructed inconsistent Code object.\n\nSo for now I\u0027d like to leave this alone as the churn it causes is worse than the problem it\u0027s trying to solve.",
+      "parentUuid": "7b67b35f_100455e7",
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -207,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "156e6786_8d89c021",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "I intended it to stop the GC visiting the Code object since it was read-only. The reason it was needed was the line:\nDCHECK(holder.GetHeap()-\u003eGcSafeCodeContains(holder, pc));\n\nwhich fails for RO_SPACE objects, but it seems we could solve that problem by just checking with ReadOnlyHeap::Contains first. I\u0027m not sure of the implications of this method not setting pc and constant_pool_address for RO_SPACE objects, so I\u0027m happy to make this change for now.",
+      "parentUuid": "ca9e0498_d8443081",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2311228f_318f1715",
         "filename": "src/heap/factory.cc",
         "patchSetId": 14
@@ -218,6 +380,24 @@
       "writtenOn": "2019-10-01T14:16:49Z",
       "side": 1,
       "message": "If we can, let\u0027s please make this decision based on Builtins::TrampolineIsCallable(builtin_index) instead and remove the read_only_ flag.",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16646619_a616c262",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "I can\u0027t just use that alone as then it when it attempts to build the original Builtin, we want it to put it in code_space.\n\nI guess, I could combine it with read_only_data_container_ (and maybe rename that to building_trampoline_). The problem with this approach is then you want to do thing like set the trampoline flag on the Code object here but that will cause massive problems with the object being in an inconsistent state leading to CodeVerify failing.",
+      "parentUuid": "2311228f_318f1715",
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -241,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "574ece70_f44fc4d6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6197,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "Ah I see because line 6177 would handle the embedded builtins. I suspect this is a holdover from a previous iteration of the patch is no longer necessary due to other changes. The previous DCHECK for code_space should be sufficient.",
+      "parentUuid": "1c0309dd_237abf71",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89cffda5_285a7383",
         "filename": "src/heap/heap.cc",
         "patchSetId": 14
@@ -255,6 +453,24 @@
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af03d93c_9fbb352b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6198,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89cffda5_285a7383",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -275,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "0297036e_c763c757",
+        "filename": "src/objects/code.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it to IsExecutable. I find this more concise and simpler to use than the Builtins method.",
+      "parentUuid": "4fe33576_9691003b",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c5f0396_bcd032b5",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 14
@@ -292,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "5e65739f_d3b61e39",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "The problem then is that doesn\u0027t print the space in the message, but I guess it won\u0027t ever be violated so it doesn\u0027t matter too much.\n\nDone",
+      "parentUuid": "9c5f0396_bcd032b5",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7177e589_330e21cc",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 14
@@ -303,6 +555,24 @@
       "writtenOn": "2019-10-01T14:16:49Z",
       "side": 1,
       "message": "What was the problem here?",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb1cf44_686124ef",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-04T14:22:36Z",
+      "side": 1,
+      "message": "StringRepeat is now in RO_SPACE, so disabling inlining the offheap trampoline forces it to try and call the Code object directly which fails for obvious reasons.\n\nAt: https://chromium-review.googlesource.com/c/v8/v8/+/1795358/11/test/cctest/test-code-stub-assembler.cc#3559, you said:\n\n\u003e This test doesn\u0027t rely on JS linkage though, it uses CallStub. It verifies that the \n\u003e\n\u003e  options.inline_offheap_trampolines \u003d false;\n\u003e  options.use_pc_relative_calls_and_jumps \u003d false;\n\u003e  options.isolate_independent_code \u003d true;\n\u003e works. As to whether the test still makes sense, I have to think about that, will check back next week.\n\nSo as I see it, there are several possibilities in generated code:\na) Calling a Code object that may or may not be a builtin\nb) Calling a known builtin\n\nIn (a), if it\u0027s a builtin it must have JS linkage so calling the Code object\u0027s instruction stream is fine.\nIn (b), you know where the real instruction stream is. You can either embed a Call to offheap address directly or load it from the builtins table and then call it.\n\nHowever options.inline_offheap_trampolines prevents this from happening. With my change to AssemblerOptions::Default, inline_offheap_trampolines will always be enabled when embedded builtins are enabled (but not while generating them). So the question is, does this test matter?",
+      "parentUuid": "7177e589_330e21cc",
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
