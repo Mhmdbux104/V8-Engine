@@ -22,6 +22,30 @@
       "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e3af9a0_4daf3d22",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-04T10:16:58Z",
+      "side": 1,
+      "message": "Actually, how about just having this called AddCrashKey(v8::CrashKeyId id, std:string value), and having it do:\n if (add_crash_key_callback_) {\n    add_crash_key_callback_(v8::CrashKeyId::kDumpType, \"heap\");\n  }\nhere rather than having that logic in scavenger.cc",
+      "parentUuid": "c8b9e383_7fe74abb",
+      "range": {
+        "startLine": 1421,
+        "startChar": 22,
+        "endLine": 1421,
+        "endChar": 44
+      },
+      "revId": "fd01a0cdd90abacd1f527054e38a8442cb1a2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
