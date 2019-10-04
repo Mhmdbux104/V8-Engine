@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f732e424_86ce96f1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-04T10:43:20Z",
+      "side": 0,
+      "message": "Fantastic to eliminate this complex case!",
+      "range": {
+        "startLine": 1482,
+        "startChar": 36,
+        "endLine": 1482,
+        "endChar": 51
+      },
+      "revId": "1697b20f379db54339ff0b23e54d87d4a43ccb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
