@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16895f19_fe685253",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-04T11:14:17Z",
+      "side": 1,
+      "message": "Please remove the comment above and move the DCHECK_IMPLIES down.",
+      "revId": "cafcf9aa2d2f49ef621fbf156e28e074832499d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
