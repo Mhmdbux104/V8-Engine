@@ -2292,6 +2292,15 @@ bool Debug::PerformSideEffectCheckForCallback(
       if (FLAG_trace_side_effect_free_debug_evaluate) {
         PrintF("[debug-evaluate] API CallHandlerInfo may cause side effect.\n");
       }
+    } else if (callback_info->IsFunctionTemplateInfo()) {
+      FunctionTemplateInfo info = FunctionTemplateInfo::cast(*callback_info);
+      if (callback_info.NextCallHasNoSideEffect()) return true;
+      if (callback_info.is_side_effect_free()) return true;
+      if (FLAG_trace_side_effect_free_debug_evaluate) {
+        PrintF(
+            "[debug-evaluate] API FunctionTemplateInfo may cause side "
+            "effect.\n");
+      }
     }
   }
   side_effect_check_failed_ = true;

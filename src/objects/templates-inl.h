@@ -79,6 +79,28 @@ bool FunctionTemplateInfo::instantiated() {
   return shared_function_info().IsSharedFunctionInfo();
 }
 
+bool FunctionTemplateInfo::NextCallHasNoSideEffect() {
+  SideEffectInfo info = SideEffectInfo::decode(flags());
+  if (info == SideEffectInfo::kNextCallSideEffectFree) {
+    set_flags(SideEffectInfo::update(flags(), kSideEffectCall));
+  }
+  return val;
+}
+
+  bool FunctionTemplateInfo::SetIsSideEffectFreeCall(bool val) {
+    if (val) {
+    }
+  }
+bool FunctionTemplateInfo::IsSideEffectCall() {
+  SideEffectInfo info = SideEffectInfo::decode(flags());
+  return info == SideEffectInfo::kSideEffect;
+}
+
+bool FunctionTemplateInfo::IsSideEffectFreeCall() {
+  SideEffectInfo info = SideEffectInfo::decode(flags());
+  return info == SideEffectInfo::kSideEffectFree;
+}
+
 bool FunctionTemplateInfo::BreakAtEntry() {
   Object maybe_shared = shared_function_info();
   if (maybe_shared.IsSharedFunctionInfo()) {

@@ -1543,15 +1543,12 @@ void FunctionTemplate::SetCallHandler(FunctionCallback callback,
   i::Isolate* isolate = info->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScope scope(isolate);
-  i::Handle<i::CallHandlerInfo> obj = isolate->factory()->NewCallHandlerInfo(
-      side_effect_type == SideEffectType::kHasNoSideEffect);
-  SET_FIELD_WRAPPED(isolate, obj, set_callback, callback);
-  SET_FIELD_WRAPPED(isolate, obj, set_js_callback, obj->redirected_callback());
+  SET_FIELD_WRAPPED(isolate, info, set_callback, callback);
+  SET_FIELD_WRAPPED(isolate, info, set_js_callback, obj->redirected_callback());
   if (data.IsEmpty()) {
     data = v8::Undefined(reinterpret_cast<v8::Isolate*>(isolate));
   }
-  obj->set_data(*Utils::OpenHandle(*data));
-  info->set_call_code(*obj);
+  info->set_data(*Utils::OpenHandle(*data));
 }
 
 namespace {
@@ -4827,13 +4824,10 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
   if (should_set_has_no_side_effect) {
     CHECK(self->IsJSFunction() &&
           i::JSFunction::cast(*self).shared().IsApiFunction());
-    i::Object obj =
-        i::JSFunction::cast(*self).shared().get_api_func_data().call_code();
-    if (obj.IsCallHandlerInfo()) {
-      i::CallHandlerInfo handler_info = i::CallHandlerInfo::cast(obj);
-      if (!handler_info.IsSideEffectFreeCallHandlerInfo()) {
-        handler_info.SetNextCallHasNoSideEffect();
-      }
+    i::FunctionTemplateInfo info =
+        i::JSFunction::cast(*self).shared().get_api_func_data();
+    if (!info->callback().IsUndefined() && !info->is_side_effect_free()) {
+      handler_info.set_next_call_has_no_side_effect();
     }
   }
   i::Handle<i::Object>* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
@@ -4841,17 +4835,15 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
   has_pending_exception = !ToLocal<Object>(
       i::Execution::New(isolate, self, self, argc, args), &result);
   if (should_set_has_no_side_effect) {
-    i::Object obj =
-        i::JSFunction::cast(*self).shared().get_api_func_data().call_code();
-    if (obj.IsCallHandlerInfo()) {
-      i::CallHandlerInfo handler_info = i::CallHandlerInfo::cast(obj);
-      if (has_pending_exception) {
-        // Restore the map if an exception prevented restoration.
-        handler_info.NextCallHasNoSideEffect();
-      } else {
-        DCHECK(handler_info.IsSideEffectCallHandlerInfo() ||
-               handler_info.IsSideEffectFreeCallHandlerInfo());
-      }
+    i::FunctionTemplateInfo info =
+        i::JSFunction::cast(*self).shared().get_api_func_data();
+    if (has_pending_exception) {
+      // Restore the map if an exception prevented restoration.
+      info.NextCallHasNoSideEffect();
+    } else {
+      DCHECK(handler_info.IsSideEffectCallHandlerInfo() ||
+             handler_info.IsSideEffectFreeCallHandlerInfo());
+    }
     }
   }
   RETURN_ON_FAILED_EXECUTION(Object);

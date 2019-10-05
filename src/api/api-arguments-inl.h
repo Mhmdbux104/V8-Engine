@@ -139,17 +139,16 @@ FOR_EACH_CALLBACK(CREATE_INDEXED_CALLBACK)
 #undef FOR_EACH_CALLBACK
 #undef CREATE_INDEXED_CALLBACK
 
-Handle<Object> FunctionCallbackArguments::Call(CallHandlerInfo handler) {
+Handle<Object> FunctionCallbackArguments::Call(
+    Handle<FunctionTemplateInfo> info) {
   Isolate* isolate = this->isolate();
   LOG(isolate, ApiObjectAccess("call", holder()));
   RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kFunctionCallback);
-  v8::FunctionCallback f =
-      v8::ToCData<v8::FunctionCallback>(handler.callback());
+  v8::FunctionCallback f = v8::ToCData<v8::FunctionCallback>(info->callback());
   Handle<Object> receiver_check_unsupported;
   if (isolate->debug_execution_mode() == DebugInfo::kSideEffects &&
       !isolate->debug()->PerformSideEffectCheckForCallback(
-          handle(handler, isolate), receiver_check_unsupported,
-          Debug::kNotAccessor)) {
+          info, receiver_check_unsupported, Debug::kNotAccessor)) {
     return Handle<Object>();
   }
   VMState<EXTERNAL> state(isolate);

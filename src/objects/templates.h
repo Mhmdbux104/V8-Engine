@@ -110,6 +110,7 @@ class FunctionTemplateInfo
 
   // If not set an access may be performed on calling the associated JSFunction.
   DECL_BOOLEAN_ACCESSORS(accept_any_receiver)
+
   // End flag bits ---------------------
 
   // Dispatched behavior.
@@ -129,6 +130,11 @@ class FunctionTemplateInfo
 
   inline bool BreakAtEntry();
 
+  inline bool SetNextCallHasNoSideEffect();
+  inline bool NextCallHasNoSideEffect();
+  inline bool IsSideEffectCall();
+  inline bool IsSideEffectFreeCall();
+
   // Helper function for cached accessors.
   static MaybeHandle<Name> TryGetCachedPropertyName(Isolate* isolate,
                                                     Handle<Object> getter);
@@ -140,6 +146,15 @@ class FunctionTemplateInfo
   static const int kRemovePrototypeBit = 3;
   static const int kDoNotCacheBit = 4;
   static const int kAcceptAnyReceiver = 5;
+
+  using SideEffectInfoBits =
+      BitField<int, kAcceptAnyReceiver + 1, 2, SideEffectInfo>;
+
+  enum class SideEffectInfo {
+    kSideEffectFree,
+    kSideEffect,
+    kNextCallHasSideEffectFree
+  };
 
  private:
   static inline FunctionTemplateRareData EnsureFunctionTemplateRareData(

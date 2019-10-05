@@ -910,9 +910,9 @@ extern class FunctionTemplateRareData extends Struct {
 
 @generateCppClass
 extern class FunctionTemplateInfo extends TemplateInfo {
-  // Handler invoked when calling an instance of this FunctionTemplateInfo.
-  // Either CallInfoHandler or Undefined.
-  call_code: Object;
+  callback: NonNullForeign | Undefined | Zero;
+  js_callback: NonNullForeign | Undefined | Zero;
+  data: Object;
   class_name: Object;
   // If the signature is a FunctionTemplateInfo it is used to check whether the
   // receiver calling the associated JSFunction is a compatible receiver, i.e.
