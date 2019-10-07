@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb0c267d_527b8140",
+        "filename": "test/mjsunit/wasm/type-reflection-with-mv.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-07T12:02:16Z",
+      "side": 1,
+      "message": "nit: Lets use \"() \u003d\u003e val\", which is shorter.",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "845e2ec31440abd711ed15aef84c1b5fb511d548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b11862_82c1325f",
+        "filename": "test/mjsunit/wasm/type-reflection-with-mv.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-07T12:02:16Z",
+      "side": 1,
+      "message": "nit: If we don\u0027t need to pass any var-arg parameters, then we can use use \"() \u003d\u003e fun()\" and to call the function normally, instead via the reflective Function#apply helper.",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "845e2ec31440abd711ed15aef84c1b5fb511d548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
