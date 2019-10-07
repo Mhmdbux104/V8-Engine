@@ -69,6 +69,24 @@
       "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1b407f_f72c9756",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T12:23:58Z",
+      "side": 1,
+      "message": "Just something like\n\n constexpr int kHasFunctionDescriptorBitShift \u003d X;\n constexpr int kHasFunctionDescriptorBitMask \u003d 1 \u003c\u003c kHasFunctionDescriptorBitShift;\n\nIf possible, in a ppc-specific file.",
+      "parentUuid": "2b9fef29_a4397a38",
+      "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
