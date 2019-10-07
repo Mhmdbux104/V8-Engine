@@ -41,18 +41,15 @@ IsolateAllocator::~IsolateAllocator() {
 Address IsolateAllocator::InitReservation() {
   v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
 
-  // Reserve a 4Gb region so that the middle is 4Gb aligned.
-  // The VirtualMemory API does not support such an constraint so we have to
-  // implement it manually here.
-  size_t reservation_size = kPtrComprHeapReservationSize;
-  size_t base_alignment = kPtrComprIsolateRootAlignment;
+  // Reserve a 4Gb region at 4Gb aligned address.
+  const size_t reservation_size = kPtrComprHeapReservationSize;
+  const size_t base_alignment = kPtrComprIsolateRootAlignment;
 
   const int kMaxAttempts = 4;
   for (int attempt = 0; attempt < kMaxAttempts; ++attempt) {
-    Address hint = RoundDown(reinterpret_cast<Address>(
-                                 platform_page_allocator->GetRandomMmapAddr()),
-                             base_alignment) +
-                   kPtrComprIsolateRootBias;
+    Address hint = RoundDown(
+        reinterpret_cast<Address>(platform_page_allocator->GetRandomMmapAddr()),
+        base_alignment);
 
     // Within this reservation there will be a sub-region with proper alignment.
     VirtualMemory padded_reservation(platform_page_allocator,
@@ -60,12 +57,8 @@ Address IsolateAllocator::InitReservation() {
                                      reinterpret_cast<void*>(hint));
     if (!padded_reservation.IsReserved()) break;
 
-    // Find such a sub-region inside the reservation that it's middle is
-    // |base_alignment|-aligned.
-    Address address =
-        RoundUp(padded_reservation.address() + kPtrComprIsolateRootBias,
-                base_alignment) -
-        kPtrComprIsolateRootBias;
+    // Find |base_alignment|-aligned sub-region inside the reservation.
+    Address address = RoundUp(padded_reservation.address(), base_alignment);
     CHECK(padded_reservation.InVM(address, reservation_size));
 
 #if defined(V8_OS_FUCHSIA)
@@ -99,10 +92,7 @@ Address IsolateAllocator::InitReservation() {
 
       // The reservation could still be somewhere else but we can accept it
       // if the reservation has the required alignment.
-      Address aligned_address =
-          RoundUp(reservation.address() + kPtrComprIsolateRootBias,
-                  base_alignment) -
-          kPtrComprIsolateRootBias;
+      Address aligned_address = RoundUp(reservation.address(), base_alignment);
 
       if (reservation.address() == aligned_address) {
         reservation_ = std::move(reservation);
@@ -119,7 +109,7 @@ Address IsolateAllocator::InitReservation() {
 void IsolateAllocator::CommitPagesForIsolate(Address heap_address) {
   CHECK(reservation_.InVM(heap_address, kPtrComprHeapReservationSize));
 
-  Address isolate_root = heap_address + kPtrComprIsolateRootBias;
+  Address isolate_root = heap_address;
   CHECK(IsAligned(isolate_root, kPtrComprIsolateRootAlignment));
 
   v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
