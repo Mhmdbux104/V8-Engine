@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04e73905_36f3a7b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-07T09:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fdfda28_78570fc7",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b522105a_c12310dd",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e680b10_f2c60a75",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-07T09:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b522105a_c12310dd",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -68,6 +104,24 @@
       "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b2125c_b5fb492a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-07T09:50:33Z",
+      "side": 1,
+      "message": "Keep in mind we are using kX64MovqCompressTagged for both Compressed and Tagged (see a couple of lines above). WDYT about kX64MovCompressTagged (removing the q)?\n\nHowever, mov_tagged is already a different thing https://cs.chromium.org/chromium/src/v8/src/codegen/x64/macro-assembler-x64.cc?q\u003dmacro-assembler-x64.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d224\n\nHistorically moving a tagged used to be a compression and then a Store. Now we just avoid the compressions since they were no-ops.",
+      "parentUuid": "74969c25_e76327ef",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
