@@ -649,7 +649,8 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     // current offset is kFramePointerOffset which includes bad_frame_pointer
     // saved below plus kFramePointerOffsetInPushCalleeSavedRegisters.
     const int kFramePointerOffset =
-        kFramePointerOffsetInPushCalleeSavedRegisters + kSystemPointerSize;
+        EntryFrameConstants::kFramePointerOffsetInPushCalleeSavedRegisters +
+        kSystemPointerSize;
     win64_unwindinfo::XdataEncoder* xdata_encoder = masm->GetXdataEncoder();
     if (xdata_encoder) {
       xdata_encoder->onFramePointerAdjustment(kFramePointerOffset);
