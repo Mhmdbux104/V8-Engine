@@ -56,6 +56,8 @@ FEATURE_FLAGS = {
   'host-gc-required': '--expose-gc-as=v8GC',
   'optional-chaining': '--harmony-optional-chaining',
   'top-level-await': '--harmony-top-level-await',
+  'regexp-match-indices': '--harmony-regexp-match-indices',
+  'regexp-named-groups': '--harmony-regexp-match-indices',
 }
 
 SKIPPED_FEATURES = set(['class-methods-private',
