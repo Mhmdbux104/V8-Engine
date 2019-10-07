@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c599602_de2b1ebd",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-07T09:38:41Z",
+      "side": 1,
+      "message": "I moved this check to before DeprecatedMap check and add DeprecatedMap check in the LoadIC_NoFeedback builtin. This lets us cleanup the LoadIC_Miss runtime function to always expect a feedback vector. Currently we assume that the ic kind is LoadNamedProperty when there is no feedback vector. It is safe to do but not very clean.",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e990805a_9ba3f402",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-07T09:38:41Z",
+      "side": 1,
+      "message": "Do we need a SMI check for name?",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae08488_a6b82e9a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-07T09:38:41Z",
+      "side": 1,
+      "message": "I think simple pointer check is sufficient here since name would be internalized string. Do we need a check here? I copied the logic from here: https://cs.chromium.org/chromium/src/v8/src/objects/scope-info.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d795",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
