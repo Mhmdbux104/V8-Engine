@@ -22,6 +22,30 @@
       "revId": "33b744255039c0a4359357c4761c94f834f082eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefcd252_4d9b641a",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-07T15:01:31Z",
+      "side": 1,
+      "message": "Agreed, would be nice to have compaction.",
+      "parentUuid": "720678f6_344f4c24",
+      "range": {
+        "startLine": 419,
+        "startChar": 6,
+        "endLine": 419,
+        "endChar": 45
+      },
+      "revId": "33b744255039c0a4359357c4761c94f834f082eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
