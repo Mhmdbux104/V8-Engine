@@ -489,13 +489,13 @@
   #
   # These tests require exception handling support which is currently
   #  blocked on landing https://chromium-review.googlesource.com/c/v8/v8/+/1655655
-  # 'built-ins/FinalizationGroup/FinalizationGroupCleanupIteratorPrototype/next-job-not-active-throws': [FAIL],
-  # 'built-ins/FinalizationGroup/prototype/cleanupSome/poisoned-callback-throws': [FAIL],
+  'built-ins/FinalizationGroup/FinalizationGroupCleanupIteratorPrototype/next-job-not-active-throws': [FAIL],
+  'built-ins/FinalizationGroup/prototype/cleanupSome/poisoned-callback-throws': [FAIL],
   # 'built-ins/FinalizationGroup/prototype/cleanupSome/poisoned-cleanup-callback-throws': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=8179
   #
-  # The spec should be changed to make target === holding throw and then we should change these tests.
+  # The spec should be changed to make target': [FAIL], holding throw and then we should change these tests.
   'built-ins/FinalizationGroup/prototype/register/unregisterToken-same-as-holdings-and-target': [FAIL],
   'built-ins/FinalizationGroup/prototype/register/holdings-same-as-target': [FAIL],
   'built-ins/FinalizationGroup/prototype/register/return-undefined-register-itself': [FAIL],
@@ -503,7 +503,7 @@
   # https://bugs.chromium.org/p/v8/issues/detail?id=8179
   # Temporarily removed pending https://github.com/tc39/test262/issues/2339
   #
-  # This test has target === holdings which throws, changing holdings to
+  # This test has target': [FAIL], holdings which throws, changing holdings to
   #  { y } makes the test pass.
   # 'built-ins/FinalizationGroup/prototype/cleanupSome/cleanup-prevented-with-reference': [FAIL],
 
@@ -527,9 +527,6 @@
   # https://bugs.chromium.org/p/v8/issues/detail?id=9612
   'intl402/DateTimeFormat/prototype/formatRange/fractionalSecondDigits': [FAIL],
 
-  # https://bugs.chromium.org/p/v8/issues/detail?id=9282
-  'intl402/DateTimeFormat/constructor-options-throwing-getters-quarter': [FAIL],
-
   # https://bugs.chromium.org/p/v8/issues/detail?id=9613
   'intl402/Intl/getCanonicalLocales/canonicalized-tags': [FAIL],
   'intl402/Intl/getCanonicalLocales/grandfathered': [FAIL],
@@ -547,6 +544,45 @@
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=9741
   'intl402/Locale/constructor-tag': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=9816
+  'built-ins/RegExp/match-indices/indices-array': [FAIL],
+  'built-ins/RegExp/match-indices/indices-array-properties': [FAIL],
+  'built-ins/RegExp/match-indices/indices-array-non-unicode-match': [FAIL],
+  'built-ins/RegExp/match-indices/indices-groups-object-undefined': [FAIL],
+  'built-ins/RegExp/match-indices/indices-array-unicode-property-names': [FAIL],
+  'built-ins/RegExp/match-indices/indices-array-unmatched': [FAIL],
+  'built-ins/RegExp/match-indices/indices-array-unicode-match': [FAIL],
+  'built-ins/RegExp/match-indices/indices-groups-object-unmatched': [FAIL],
+  'built-ins/RegExp/match-indices/indices-property': [FAIL],
+  'built-ins/RegExp/match-indices/indices-groups-object': [FAIL],
+  'built-ins/RegExp/match-indices/indices-groups-properties': [FAIL],
+  'built-ins/RegExp/match-indices/indices-array-matched': [FAIL],
+  'built-ins/RegExp/match-indices/indices-array-element': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=9800
+  'built-ins/String/prototype/matchAll/flags-undefined-throws': [FAIL],
+  'built-ins/String/prototype/matchAll/flags-nonglobal-throws': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=9817
+  'language/module-code/top-level-await/syntax/for-await-await-expr-array-literal': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-func-expression': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-literal-string': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-identifier': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-literal-number': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-null': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-nested': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-obj-literal': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-regexp': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-new-expr': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-this': [FAIL],
+  'language/module-code/top-level-await/syntax/for-await-await-expr-template-literal': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=9818
+  'built-ins/AsyncFunction/proto-from-ctor-realm': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=9819
+  'built-ins/Array/prototype/flatMap/array-like-objects-nested': [FAIL],
 
   ######################## NEEDS INVESTIGATION ###########################
 
