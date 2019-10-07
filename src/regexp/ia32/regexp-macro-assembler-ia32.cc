@@ -657,29 +657,54 @@ void RegExpMacroAssemblerIA32::Fail() {
   __ jmp(&exit_label_);
 }
 
+void RegExpMacroAssemblerIA32::Generate_RegExpNativeTrampoline(
+    MacroAssembler* masm, bool is_one_byte) {
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated.
+  FrameScope scope(masm, StackFrame::MANUAL);
+  // Actually emit code to start a new stack frame.
+  masm->push(ebp);
+  masm->mov(ebp, esp);
+
+  // Save callee-saved registers. Order here should correspond to order of
+  // kBackup_ebx etc.
+  masm->push(esi);
+  masm->push(edi);
+  masm->push(ebx);           // Callee-saved on MacOS.
+  masm->push(Immediate(0));  // Number of successful matches in a global regexp.
+  masm->push(Immediate(0));  // Make room for "string start - 1" constant.
+
+  // Load and call the generated regexp code.
+  const Register scratch = edi;
+  masm->mov(scratch, Operand(ebp, kRegexpObject));
+  masm->mov(scratch, FieldOperand(scratch, JSRegExp::kDataOffset));
+
+  const int code_index = is_one_byte ? JSRegExp::kIrregexpLatin1CodeIndex
+                                     : JSRegExp::kIrregexpUC16CodeIndex;
+  masm->mov(scratch,
+            FieldOperand(scratch, FixedArray::OffsetOfElementAt(code_index)));
+  masm->add(scratch, Immediate(Code::kHeaderSize - kHeapObjectTag));
+  masm->jmp(scratch);
+}
+
+void Builtins::Generate_RegExpNativeLatin1Trampoline(MacroAssembler* masm) {
+  RegExpMacroAssemblerIA32::Generate_RegExpNativeTrampoline(masm, true);
+}
+
+void Builtins::Generate_RegExpNativeUC16Trampoline(MacroAssembler* masm) {
+  RegExpMacroAssemblerIA32::Generate_RegExpNativeTrampoline(masm, false);
+}
 
 Handle<HeapObject> RegExpMacroAssemblerIA32::GetCode(Handle<String> source) {
   Label return_eax;
   // Finalize code - write the entry point code now we know how many
   // registers we need.
-
   // Entry code:
   __ bind(&entry_label_);
 
   // Tell the system that we have a stack frame.  Because the type is MANUAL, no
-  // code is generated.
+  // code is generated. The frame was set up in RegExpNativeTrampoline.
   FrameScope scope(masm_, StackFrame::MANUAL);
-
-  // Actually emit code to start a new stack frame.
-  __ push(ebp);
-  __ mov(ebp, esp);
-  // Save callee-save registers. Order here should correspond to order of
-  // kBackup_ebx etc.
-  __ push(esi);
-  __ push(edi);
-  __ push(ebx);  // Callee-save on MacOS.
-  __ push(Immediate(0));  // Number of successful matches in a global regexp.
-  __ push(Immediate(0));  // Make room for "string start - 1" constant.
 
   // Check if we have space on the stack for registers.
   Label stack_limit_hit;

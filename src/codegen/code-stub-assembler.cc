@@ -6683,6 +6683,10 @@ TNode<BoolT> CodeStubAssembler::IsBoolean(SloppyTNode<HeapObject> object) {
   return IsBooleanMap(LoadMap(object));
 }
 
+TNode<BoolT> CodeStubAssembler::IsByteArray(TNode<HeapObject> object) {
+  return HasInstanceType(object, BYTE_ARRAY_TYPE);
+}
+
 TNode<BoolT> CodeStubAssembler::IsPropertyCell(SloppyTNode<HeapObject> object) {
   return IsPropertyCellMap(LoadMap(object));
 }
