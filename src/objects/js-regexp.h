@@ -118,10 +118,14 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
     return is_latin1 ? kIrregexpLatin1CodeIndex : kIrregexpUC16CodeIndex;
   }
 
-  static constexpr int bytecode_index(bool is_latin1) {
-    return is_latin1 ? kIrregexpLatin1BytecodeIndex
-                     : kIrregexpUC16BytecodeIndex;
+  static constexpr int trampoline_index(bool is_latin1) {
+    return is_latin1 ? kIrregexpLatin1TrampolineIndex
+                     : kIrregexpUC16TrampolineIndex;
   }
+
+  // This could be a Smi kUnitializedValue or Code (trampoline to native code or
+  // bytecode).
+  Object Trampoline(bool is_latin1) const;
 
   // This could be a Smi kUninitializedValue or Code.
   Object Code(bool is_latin1) const;
@@ -151,24 +155,28 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
 
   static const int kAtomDataSize = kAtomPatternIndex + 1;
 
-  // Irregexp compiled code or trampoline to interpreter for Latin1. If
-  // compilation fails, this fields hold an exception object that should be
-  // thrown if the regexp is used again.
-  static const int kIrregexpLatin1CodeIndex = kDataIndex;
-  // Irregexp compiled code or trampoline to interpreter for UC16.  If
-  // compilation fails, this fields hold an exception object that should be
-  // thrown if the regexp is used again.
-  static const int kIrregexpUC16CodeIndex = kDataIndex + 1;
-  // Bytecode to interpret the regexp for Latin1. Contains kUninitializedValue
-  // if we haven't compiled the regexp yet, regexp are always compiled or if
-  // tier-up has happened (i.e. when kIrregexpLatin1CodeIndex contains native
-  // irregexp code).
-  static const int kIrregexpLatin1BytecodeIndex = kDataIndex + 2;
-  // Bytecode to interpret the regexp for UC16. Contains kUninitializedValue if
-  // we haven't compiled the regxp yet, regexp are always compiled or if tier-up
-  // has happened (i.e. when kIrregexpUC16CodeIndex contains native irregexp
-  // code).
-  static const int kIrregexpUC16BytecodeIndex = kDataIndex + 3;
+  // Irregexp native or interpreter trampoline for Latin1. Contains
+  // kUnitializedValue if we haven't compiled the regexp yet. If the trampoline
+  // is an interpreter trampoline, then the corresponding code field contains
+  // the compiled bytecode, similar for native machine code.
+  static const int kIrregexpLatin1TrampolineIndex = kDataIndex;
+
+  // Irregexp native or interpreter trampoline for UC16. Contains
+  // kUnitializedValue if we haven't compiled the regexp yet. If the trampoline
+  // is an interpreter trampoline, then the corresponding code field contains
+  // the compiled bytecode, similar for native machine code.
+  static const int kIrregexpUC16TrampolineIndex = kDataIndex + 1;
+
+  // Irregexp compiled code or bytecode to interpret for Latin1. Contains
+  // kUnitializedValue if we haven't compiled regexp yet. If compilation fails,
+  // this fields hold an exception object that should be thrown if the regexp
+  // is used again.
+  static const int kIrregexpLatin1CodeIndex = kDataIndex + 2;
+  // Irregexp compiled code or bytecode to interpret for UC16. Contains
+  // kUnitializedValue if we haven't compiled regexp yet. If compilation fails,
+  // this fields hold an exception object that should be thrown if the regexp
+  // is used again.
+  static const int kIrregexpUC16CodeIndex = kDataIndex + 3;
   // Maximal number of registers used by either Latin1 or UC16.
   // Only used to check that there is enough stack space
   static const int kIrregexpMaxRegisterCountIndex = kDataIndex + 4;

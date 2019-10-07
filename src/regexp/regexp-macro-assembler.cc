@@ -279,7 +279,7 @@ int NativeRegExpMacroAssembler::Execute(
   Address stack_base = stack_scope.stack()->stack_base();
 
   bool is_one_byte = String::IsOneByteRepresentationUnderneath(input);
-  Code code = Code::cast(regexp.Code(is_one_byte));
+  Code trampoline = Code::cast(regexp.Trampoline(is_one_byte));
   RegExp::CallOrigin call_origin = RegExp::CallOrigin::kFromRuntime;
 
   using RegexpMatcherSig = int(
@@ -288,7 +288,7 @@ int NativeRegExpMacroAssembler::Execute(
       int output_size, Address stack_base, int call_origin, Isolate* isolate,
       Address regexp);
 
-  auto fn = GeneratedCode<RegexpMatcherSig>::FromCode(code);
+  auto fn = GeneratedCode<RegexpMatcherSig>::FromCode(trampoline);
   int result = fn.CallIrregexp(input.ptr(), start_offset, input_start,
                                input_end, output, output_size, stack_base,
                                call_origin, isolate, regexp.ptr());
