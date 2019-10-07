@@ -22,6 +22,30 @@
       "revId": "d5476ee517da33f483baa17a9737cd4f11ad7a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef722ae_9c64d4a9",
+        "filename": "test/inspector/debugger/wasm-scripts-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-10-07T13:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b9a219_34e78d4b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "d5476ee517da33f483baa17a9737cd4f11ad7a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
