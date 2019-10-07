@@ -38,10 +38,20 @@ void* GetReturnAddressFromFP(void* fp) {
            i::CommonFrameConstants::kCallerPCOffset));
 }
 
-void* GetCallerFPFromFP(void* fp) {
-  return reinterpret_cast<void*>(
-      Load(reinterpret_cast<i::Address>(fp) +
-           i::CommonFrameConstants::kCallerFPOffset));
+void* GetCallerFPFromFP(void* fp, void* next_pc,
+                        const v8::JSEntryStub& js_entry_stub) {
+  i::Address next_fp = Load(reinterpret_cast<i::Address>(fp) +
+                            i::CommonFrameConstants::kCallerFPOffset);
+#ifdef V8_OS_WIN_ARM64
+  if (PCIsInCodeRange(js_entry_stub.code, next_pc)) {
+    // In JSEntry, the frame pointer is not to the base of the frame but to a
+    // point after saving various nonvolatile registers.
+    next_fp +=
+        i::EntryFrameConstants::kFramePointerOffsetInPushCalleeSavedRegisters +
+        i::kSystemPointerSize;
+  }
+#endif
+  return reinterpret_cast<void*>(next_fp);
 }
 
 void* GetCallerSPFromFP(void* fp) {
@@ -71,7 +81,8 @@ bool Unwinder::TryUnwindV8Frames(const UnwindState& unwind_state,
     // assume the caller frame is a JS frame and continue to unwind.
     void* next_pc = GetReturnAddressFromFP(current_fp);
     while (PCIsInV8(unwind_state, next_pc)) {
-      current_fp = GetCallerFPFromFP(current_fp);
+      current_fp =
+          GetCallerFPFromFP(current_fp, next_pc, unwind_state.js_entry_stub);
       if (!AddressIsInStack(current_fp, stack_base, stack_top)) return false;
       next_pc = GetReturnAddressFromFP(current_fp);
     }
@@ -84,7 +95,8 @@ bool Unwinder::TryUnwindV8Frames(const UnwindState& unwind_state,
     // this is just the rbp value that JSEntryStub pushed. On platforms like
     // Win64 this is not used as a dedicated FP register, and could contain
     // anything.
-    void* final_fp = GetCallerFPFromFP(current_fp);
+    void* final_fp =
+        GetCallerFPFromFP(current_fp, next_pc, unwind_state.js_entry_stub);
     register_state->fp = final_fp;
 
     register_state->pc = next_pc;
