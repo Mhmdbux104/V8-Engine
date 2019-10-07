@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "00364eed_57eaa735",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-07T09:23:01Z",
+      "side": 1,
+      "message": "Smi-corrupting is already the norm, it\u0027s about new TF implementation for decompression elimination.",
+      "parentUuid": "933560bf_4041fae1",
+      "revId": "0593cfd5c242979ed6e705fdc5077f87d67b8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b331fad3_be3faea3",
         "filename": "test/cctest/test-poison-disasm-arm64.cc",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "0593cfd5c242979ed6e705fdc5077f87d67b8fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec706c3_5f6480fb",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-07T09:23:01Z",
+      "side": 1,
+      "message": "This flag is temporary it will be removed once we finish the migration to the new TF implementation.",
+      "parentUuid": "b331fad3_be3faea3",
+      "revId": "0593cfd5c242979ed6e705fdc5077f87d67b8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
