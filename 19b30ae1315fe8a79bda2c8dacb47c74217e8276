@@ -52,6 +52,24 @@
       "revId": "19b30ae1315fe8a79bda2c8dacb47c74217e8276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47c657d0_83c2073c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-07T13:15:03Z",
+      "side": 1,
+      "message": "What do you think about keeping the TaggedPointer one? We do a RecordComment (https://cs.chromium.org/chromium/src/v8/src/codegen/x64/macro-assembler-x64.cc?q\u003d\"RecordComment(%5C\"%5B+DecompressTaggedPointer%5C\");\"\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d300) that would be nice to keep.",
+      "parentUuid": "9a6c571e_d6343694",
+      "revId": "19b30ae1315fe8a79bda2c8dacb47c74217e8276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
