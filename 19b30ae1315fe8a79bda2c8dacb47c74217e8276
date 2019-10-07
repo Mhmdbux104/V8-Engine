@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fa35f31_cae13824",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T08:58:50Z",
+      "side": 1,
+      "message": "There\u0027s an asymmetry here vs. kX64MovqCompressTagged. Here, we switch out the used opcode based on V8_COMPRESS_POINTERS. There, kX64MovqCompressTagged is always used but changes behavior based on V8_COMPRESS_POINTERS.\n\nIs that intentional? If not, could we unify the two?",
+      "revId": "19b30ae1315fe8a79bda2c8dacb47c74217e8276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
