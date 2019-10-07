@@ -122,6 +122,24 @@
       "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86eb65c0_f27ae81b",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T11:32:42Z",
+      "side": 1,
+      "message": "\u003e Keep in mind we are using kX64MovqCompressTagged for both Compressed and Tagged (see a couple of lines above). WDYT about kX64MovCompressTagged (removing the q)?\n\nThe \u0027Compress\u0027 in kX64MovCompressTagged doesn\u0027t refer to compressed representation though, does it? The way I understood it, it means \u0027to compress the tagged input\u0027. And the opcode doesn\u0027t compress anything in non-ptr-comp builds.\n\nSince this opcode is now also used for kTagged representations, personally I\u0027m tending towards just kX64MovTagged. I\u0027d appreciate opinions from others on this though.",
+      "parentUuid": "22b2125c_b5fb492a",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
