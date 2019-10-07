@@ -46,6 +46,30 @@
       "revId": "4d8b0b5394b9126fe7f165b5fbc92a8e7add72f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b20284_09637ab8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 34
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-07T22:08:26Z",
+      "side": 1,
+      "message": "Done, let me know what you think of this version. Thanks again. Added the following to the list of changes since the design review:\n\n- Changed to use \u0027class\u0027 declarations rather than \u0027type\u0027 declarations\n  for things that need instance types but whose layout is not known to\n  Torque. These declarations end with a semicolon rather than having a\n  full set of methods and fields surrounded by {}. If the class\u0027s name\n  should not be treated as a class name in generated output (because\n  it\u0027s actually a template, or doesn\u0027t exist at all), we use the\n  standard \u0027generates\u0027 clause to declare the most appropriate C++ class.",
+      "parentUuid": "969c31ce_52a223c2",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 28
+      },
+      "revId": "4d8b0b5394b9126fe7f165b5fbc92a8e7add72f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
