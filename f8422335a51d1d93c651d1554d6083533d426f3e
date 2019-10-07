@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1aa459da_0bdec54b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-07T10:16:59Z",
+      "side": 1,
+      "message": "Good catch, fixed!",
+      "parentUuid": "f528b4f5_8d9e716c",
+      "revId": "f8422335a51d1d93c651d1554d6083533d426f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85844c92_c6c3b887",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "f8422335a51d1d93c651d1554d6083533d426f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7b00a2_e1de28bf",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-07T10:16:59Z",
+      "side": 1,
+      "message": "Yeah, I probably think more technical. It\u0027s multiple tables, and sometimes only one of them exists (if there are no wasm functions in the module, we skip the (near) jump table). So it makes sense to recognize them as different tables.\nI would prefer to keep it as is.",
+      "parentUuid": "85844c92_c6c3b887",
+      "range": {
+        "startLine": 424,
+        "startChar": 9,
+        "endLine": 424,
+        "endChar": 22
+      },
+      "revId": "f8422335a51d1d93c651d1554d6083533d426f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
