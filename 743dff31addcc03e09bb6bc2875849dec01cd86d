@@ -140,6 +140,24 @@
       "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7237eb_9e42f84e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T12:13:35Z",
+      "side": 1,
+      "message": "Discussed with Igor: both of us liked the kX64MovTagged name, but then noticed that we need to disambiguate between load and store mov\u0027s. \n\nAnother thought: what about kX64StoreTagged here and kX64LoadTagged in https://crrev.com/c/1822637?\n\nI\u0027m also okay with moving the naming decision into a follow-up CL. But I think we should settle on a clear and consistent naming convention soon.",
+      "parentUuid": "86eb65c0_f27ae81b",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
