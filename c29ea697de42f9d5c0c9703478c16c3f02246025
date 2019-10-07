@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5167d097_374290d4",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-07T17:30:41Z",
+      "side": 1,
+      "message": "The problem is that 1\u003c\u003ckDoneBit is casted as Smi \u003c\u003c constexpr int31 which is not what we want. To support constexpr int31 \u003c\u003c constexpr int31, we need to add some method in CSA so I don\u0027t see much benefit to go that way.",
+      "parentUuid": "c68c902c_3051b9a8",
+      "revId": "c29ea697de42f9d5c0c9703478c16c3f02246025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e261c0c0_764b5008",
         "filename": "src/builtins/regexp-match-all.tq",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "59c52c99_0992f4d2",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-07T17:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e261c0c0_764b5008",
+      "revId": "c29ea697de42f9d5c0c9703478c16c3f02246025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5494263_3043ff4c",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2019-10-07T07:42:44Z",
       "side": 1,
       "message": "Please do this in Torque instead.",
+      "revId": "c29ea697de42f9d5c0c9703478c16c3f02246025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21698ded_b2f9434e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-07T17:30:41Z",
+      "side": 1,
+      "message": "please see my related comment",
+      "parentUuid": "c5494263_3043ff4c",
       "revId": "c29ea697de42f9d5c0c9703478c16c3f02246025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
