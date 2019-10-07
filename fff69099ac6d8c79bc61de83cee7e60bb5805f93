@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "ca19cb5e_9a56aa9f",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T13:20:50Z",
+      "side": 1,
+      "message": "Resolved as per your comment https://crrev.com/c/1795358/14/src/codegen/assembler.cc#122",
+      "parentUuid": "9798973e_3a55cb1b",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "fff69099ac6d8c79bc61de83cee7e60bb5805f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fc5e2f3_6c5f8912",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 11
@@ -210,6 +234,30 @@
       "revId": "fff69099ac6d8c79bc61de83cee7e60bb5805f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4feaf2_7b7ea421",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T13:20:50Z",
+      "side": 1,
+      "message": "Resolving this comment since the conversation is continued in https://crrev.com/c/1795358/14/test/cctest/test-code-stub-assembler.cc#67.",
+      "parentUuid": "7ba59335_10fca6e6",
+      "range": {
+        "startLine": 3559,
+        "startChar": 0,
+        "endLine": 3559,
+        "endChar": 44
+      },
+      "revId": "fff69099ac6d8c79bc61de83cee7e60bb5805f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

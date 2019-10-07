@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff3e81f6_f9e6578b",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T13:20:50Z",
+      "side": 1,
+      "message": "nit: I\u0027m having difficulties parsing this comment. The main point is that we still generate calls to builtin Code objects in some spots, right? And whatever can be target of such calls must continue to have a working trampoline.",
+      "revId": "d21f01b498d8cf4c5c0721e73dcf1a7fe9ea7a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
