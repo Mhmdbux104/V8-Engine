@@ -158,6 +158,24 @@
       "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f520ff_f0a52df4",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-07T13:13:10Z",
+      "side": 1,
+      "message": "Ok so in a follow-up CL kX64MovqCompressTagged changes name to kX64StoreTagged here (and the load ones in GetLoadOpcode). SGTM.\n\nFor the compressed one above, we can change it to kX64Movl for simplicity. There are plans to eliminate the Compressed representation anyway.",
+      "parentUuid": "ce7237eb_9e42f84e",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
