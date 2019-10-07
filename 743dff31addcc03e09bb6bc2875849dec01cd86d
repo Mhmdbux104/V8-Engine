@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fdfda28_78570fc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T08:52:01Z",
+      "side": 1,
+      "message": "Which previous CL? Please also include links in future CLs, it makes reviewing easier.",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b522105a_c12310dd",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T08:52:01Z",
+      "side": 1,
+      "message": "nit: please put this next to the closely-related kArm64Str above.",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82ad633_38313db0",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T08:52:01Z",
+      "side": 1,
+      "message": "The name kX64MovqCompressTagged is surprising given that 1. it\u0027s not \u0027q\u0027 (\u003d quadword) in compressed builds, and 2. it\u0027s implemented as a normal (non-compressed) Movq in non-compressed builds. Is there historical context on the naming that I may be missing?\n\nWdyt about simply MovTagged instead?",
+      "revId": "743dff31addcc03e09bb6bc2875849dec01cd86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
