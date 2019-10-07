@@ -118,6 +118,30 @@
       "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26f4737_a839491c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-07T13:21:58Z",
+      "side": 1,
+      "message": "As we suspected initially, the longer name is there to prevent name shadowing. I tried renaming the global_proxy_object to global_proxy and getting rid of Context::global_proxy, but that fails some cctests with the following check:\n\n# Fatal error in ../../src/objects/contexts-inl.h, line 196\n# Debug check failed: IsNativeContext().",
+      "parentUuid": "cd359fee_732b5843",
+      "range": {
+        "startLine": 1303,
+        "startChar": 39,
+        "endLine": 1303,
+        "endChar": 46
+      },
+      "revId": "cbd924c3c95381d72142443ffef63bb4c400f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
