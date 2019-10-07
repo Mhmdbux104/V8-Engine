@@ -199,6 +199,24 @@ declare_args() {
   # only one single generation.
   v8_enable_single_generation = ""
 
+  # To enable third_party heap add the following variables
+  # to the local 'gn args'.
+  #
+  # v8_use_third_party_heap = true
+  # v8_third_party_heap_files = [
+  #   "//third_party/heap/heap-impl.h",
+  #   "//third_party/heap/heap-impl.cc",
+  #   "//third_party/heap/mmtk.h",
+  # ]
+  # v8_third_party_heap_libs = [ "//third_party/heap/libmmtk.so" ]
+  #
+  # This assumes that the header file and the shared library
+  # are copied to third_party/heap.
+
+  v8_use_third_party_heap = false
+  v8_third_party_heap_files = []
+  v8_third_party_heap_libs = []
+
   # Use token threaded dispatch for the regular expression interpreter.
   # Use switch-based dispatch if this is false
   v8_enable_regexp_interpreter_threaded_dispatch = true
@@ -442,6 +460,9 @@ config("features") {
   }
   if (v8_disable_write_barriers) {
     defines += [ "V8_DISABLE_WRITE_BARRIERS" ]
+  }
+  if (v8_use_third_party_heap) {
+    defines += [ "V8_USE_THIRD_PARTY_HEAP" ]
   }
   if (v8_use_external_startup_data) {
     defines += [ "V8_USE_EXTERNAL_STARTUP_DATA" ]
@@ -2858,6 +2879,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/tasks/cancelable-task.h",
     "src/tasks/task-utils.cc",
     "src/tasks/task-utils.h",
+    "src/third_party/heap/heap-api.h",
     "src/third_party/siphash/halfsiphash.cc",
     "src/third_party/siphash/halfsiphash.h",
     "src/third_party/utf8-decoder/utf8-decoder.h",
@@ -3340,13 +3362,23 @@ v8_source_set("v8_base_without_compiler") {
     deps += [ ":postmortem-metadata" ]
   }
 
+  if (v8_use_third_party_heap) {
+    sources += v8_third_party_heap_files
+  }
+
+  libs = []
+
+  if (v8_use_third_party_heap) {
+    libs += v8_third_party_heap_libs
+  }
+
   # Platforms that don't have CAS support need to link atomic library
   # to implement atomic memory access
   if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||
       v8_current_cpu == "mips64" || v8_current_cpu == "mips64el" ||
       v8_current_cpu == "ppc" || v8_current_cpu == "ppc64" ||
       v8_current_cpu == "s390" || v8_current_cpu == "s390x") {
-    libs = [ "atomic" ]
+    libs += [ "atomic" ]
   }
 }
 
