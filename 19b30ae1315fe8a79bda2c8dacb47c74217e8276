@@ -16,6 +16,24 @@
       "revId": "19b30ae1315fe8a79bda2c8dacb47c74217e8276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a1b6d2_68ea6480",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-07T09:51:19Z",
+      "side": 1,
+      "message": "When decompressing it makes a difference which MachineRepresentation you have. For TaggedSigned (Smis) we don\u0027t add the root. Compressing it\u0027s the same for every representation since it is grabbing the lower 32 bits.\nIf we have the same opcode, then we would need to switch basing on MachineRepresentation (and not on a boolean). That would mean still having three opcodes. Those three opcodes will share the non-pointer-compression part of it (and that part would be the same as a kX64Movq). That\u0027s why Load and Store are different.",
+      "parentUuid": "1fa35f31_cae13824",
+      "revId": "19b30ae1315fe8a79bda2c8dacb47c74217e8276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
