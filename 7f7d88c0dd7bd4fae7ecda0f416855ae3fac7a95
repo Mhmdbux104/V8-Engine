@@ -105,6 +105,24 @@
       "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01121d94_b4243c75",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T13:00:15Z",
+      "side": 1,
+      "message": "Yes you\u0027re right, sadly we\u0027ll have to compromise in one direction.",
+      "parentUuid": "bf8de0c8_e8801f59",
+      "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
