@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "933560bf_4041fae1",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T09:17:15Z",
+      "side": 1,
+      "message": "nit: // TODO(v8:7703, solanes): remove this when smi-corrupting becomes the norm.",
+      "revId": "0593cfd5c242979ed6e705fdc5077f87d67b8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b331fad3_be3faea3",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T09:17:15Z",
+      "side": 1,
+      "message": "This kind of test skip seems dangerous and liable to be forgotten to me. If we *do* forget, the test will look like it\u0027s running, but it\u0027s actually returning early and not testing anything.\n\nPlease at least create a dedicated bug to re-enable these tests assigned to yourself, and add a NextAction date to be reminded.\n\nIdeally, FLAG_turbo_decompression_elimination would be a gn flag (which is what I would expect from compile-time flags) and skips would be in .status files based on a variant. But I can accept how that\u0027s too much work for a short-lived flag.",
+      "revId": "0593cfd5c242979ed6e705fdc5077f87d67b8fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
