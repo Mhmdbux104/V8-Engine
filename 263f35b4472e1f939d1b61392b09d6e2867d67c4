@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "651719a3_8ecaaa90",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-07T16:08:01Z",
+      "side": 1,
+      "message": "Consider using the following patterns instead:\n  patterns_array.insert(patterns_array.end(), {\"s1\", \"s2\", \"s3\"});\n  patterns_array.insert(patterns_array.end(), {\"s4\", \"s5\"});",
+      "revId": "263f35b4472e1f939d1b61392b09d6e2867d67c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb559bcc_a4da861c",
+        "filename": "test/cctest/test-poison-disasm-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-07T16:08:01Z",
+      "side": 1,
+      "message": "patterns_array.begin(), patterns_array_start.begin(), patterns_array_start.end()",
+      "revId": "263f35b4472e1f939d1b61392b09d6e2867d67c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
