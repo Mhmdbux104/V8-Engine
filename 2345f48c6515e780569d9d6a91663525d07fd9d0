@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d4eb8e0_9170849f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-07T13:27:17Z",
+      "side": 1,
+      "message": "suggestion: Lets add a {DCHECK(locked_lock.is_locked())} at the end of this sequence.",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 59
+      },
+      "revId": "2345f48c6515e780569d9d6a91663525d07fd9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
