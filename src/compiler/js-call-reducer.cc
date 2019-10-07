@@ -393,8 +393,9 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
   // disable speculation (cf. the empty FeedbackSource above), causing the
   // JSCallReducer to do much less work. We should revisit this later.
   NodeProperties::ChangeOp(
-      node,
-      javascript()->Call(arity, p.frequency(), FeedbackSource(), convert_mode));
+      node, javascript()->Call(arity, p.frequency(), p.feedback(), convert_mode,
+                               p.speculation_mode(),
+                               CallFeedbackRelation::kUnrelated));
   // Try to further reduce the JSCall {node}.
   Reduction const reduction = ReduceJSCall(node);
   return reduction.Changed() ? reduction : Changed(node);
@@ -573,8 +574,9 @@ Reduction JSCallReducer::ReduceFunctionPrototypeCall(Node* node) {
     --arity;
   }
   NodeProperties::ChangeOp(
-      node,
-      javascript()->Call(arity, p.frequency(), FeedbackSource(), convert_mode));
+      node, javascript()->Call(arity, p.frequency(), p.feedback(), convert_mode,
+                               p.speculation_mode(),
+                               CallFeedbackRelation::kUnrelated));
   // Try to further reduce the JSCall {node}.
   Reduction const reduction = ReduceJSCall(node);
   return reduction.Changed() ? reduction : Changed(node);
@@ -1198,8 +1200,11 @@ Reduction JSCallReducer::ReduceArrayForEach(
       outer_frame_state, ContinuationFrameStateMode::LAZY);
 
   control = effect = graph()->NewNode(
-      javascript()->Call(5, p.frequency()), fncallback, this_arg, element, k,
-      receiver, context, frame_state, effect, control);
+      javascript()->Call(5, p.frequency(), p.feedback(),
+                         ConvertReceiverMode::kAny, p.speculation_mode(),
+                         CallFeedbackRelation::kUnrelated),
+      fncallback, this_arg, element, k, receiver, context, frame_state, effect,
+      control);
 
   // Rewire potential exception edges.
   Node* on_exception = nullptr;
@@ -1452,10 +1457,12 @@ Reduction JSCallReducer::ReduceArrayReduce(
         &checkpoint_params[0], stack_parameters - 1, outer_frame_state,
         ContinuationFrameStateMode::LAZY);
 
-    next_cur = control = effect =
-        graph()->NewNode(javascript()->Call(6, p.frequency()), fncallback,
-                         jsgraph()->UndefinedConstant(), cur, element, k,
-                         receiver, context, frame_state, effect, control);
+    next_cur = control = effect = graph()->NewNode(
+        javascript()->Call(6, p.frequency(), p.feedback(),
+                           ConvertReceiverMode::kAny, p.speculation_mode(),
+                           CallFeedbackRelation::kUnrelated),
+        fncallback, jsgraph()->UndefinedConstant(), cur, element, k, receiver,
+        context, frame_state, effect, control);
   }
 
   // Rewire potential exception edges.
@@ -1647,8 +1654,11 @@ Reduction JSCallReducer::ReduceArrayMap(Node* node,
       outer_frame_state, ContinuationFrameStateMode::LAZY);
 
   Node* callback_value = control = effect = graph()->NewNode(
-      javascript()->Call(5, p.frequency()), fncallback, this_arg, element, k,
-      receiver, context, frame_state, effect, control);
+      javascript()->Call(5, p.frequency(), p.feedback(),
+                         ConvertReceiverMode::kAny, p.speculation_mode(),
+                         CallFeedbackRelation::kUnrelated),
+      fncallback, this_arg, element, k, receiver, context, frame_state, effect,
+      control);
 
   // Rewire potential exception edges.
   Node* on_exception = nullptr;
@@ -1868,8 +1878,11 @@ Reduction JSCallReducer::ReduceArrayFilter(
         outer_frame_state, ContinuationFrameStateMode::LAZY);
 
     callback_value = control = effect = graph()->NewNode(
-        javascript()->Call(5, p.frequency()), fncallback, this_arg, element, k,
-        receiver, context, frame_state, effect, control);
+        javascript()->Call(5, p.frequency(), p.feedback(),
+                           ConvertReceiverMode::kAny, p.speculation_mode(),
+                           CallFeedbackRelation::kUnrelated),
+        fncallback, this_arg, element, k, receiver, context, frame_state,
+        effect, control);
   }
 
   // Rewire potential exception edges.
@@ -2078,8 +2091,11 @@ Reduction JSCallReducer::ReduceArrayFind(Node* node, ArrayFindVariant variant,
         ContinuationFrameStateMode::LAZY);
 
     callback_value = control = effect = graph()->NewNode(
-        javascript()->Call(5, p.frequency()), fncallback, this_arg, element, k,
-        receiver, context, frame_state, effect, control);
+        javascript()->Call(5, p.frequency(), p.feedback(),
+                           ConvertReceiverMode::kAny, p.speculation_mode(),
+                           CallFeedbackRelation::kUnrelated),
+        fncallback, this_arg, element, k, receiver, context, frame_state,
+        effect, control);
   }
 
   // Rewire potential exception edges.
@@ -2396,8 +2412,11 @@ Reduction JSCallReducer::ReduceArrayEvery(Node* node,
         outer_frame_state, ContinuationFrameStateMode::LAZY);
 
     callback_value = control = effect = graph()->NewNode(
-        javascript()->Call(5, p.frequency()), fncallback, this_arg, element, k,
-        receiver, context, frame_state, effect, control);
+        javascript()->Call(5, p.frequency(), p.feedback(),
+                           ConvertReceiverMode::kAny, p.speculation_mode(),
+                           CallFeedbackRelation::kUnrelated),
+        fncallback, this_arg, element, k, receiver, context, frame_state,
+        effect, control);
   }
 
   // Rewire potential exception edges.
@@ -2730,8 +2749,11 @@ Reduction JSCallReducer::ReduceArraySome(Node* node,
         outer_frame_state, ContinuationFrameStateMode::LAZY);
 
     callback_value = control = effect = graph()->NewNode(
-        javascript()->Call(5, p.frequency()), fncallback, this_arg, element, k,
-        receiver, context, frame_state, effect, control);
+        javascript()->Call(5, p.frequency(), p.feedback(),
+                           ConvertReceiverMode::kAny, p.speculation_mode(),
+                           CallFeedbackRelation::kUnrelated),
+        fncallback, this_arg, element, k, receiver, context, frame_state,
+        effect, control);
   }
 
   // Rewire potential exception edges.
@@ -3289,8 +3311,9 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       }
 
       NodeProperties::ChangeOp(
-          node, javascript()->Call(arity, p.frequency(), FeedbackSource(),
-                                   convert_mode));
+          node, javascript()->Call(arity, p.frequency(), p.feedback(),
+                                   convert_mode, p.speculation_mode(),
+                                   CallFeedbackRelation::kUnrelated));
 
       // Try to further reduce the JSCall {node}.
       Reduction const reduction = ReduceJSCall(node);
@@ -3337,8 +3360,9 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
             ? ConvertReceiverMode::kAny
             : ConvertReceiverMode::kNotNullOrUndefined;
     NodeProperties::ChangeOp(
-        node, javascript()->Call(arity, p.frequency(), FeedbackSource(),
-                                 convert_mode));
+        node, javascript()->Call(arity, p.frequency(), p.feedback(),
+                                 convert_mode, p.speculation_mode(),
+                                 CallFeedbackRelation::kUnrelated));
 
     // Try to further reduce the JSCall {node}.
     Reduction const reduction = ReduceJSCall(node);
@@ -3346,8 +3370,10 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   }
 
   if (!p.feedback().IsValid()) return NoChange();
+  if (p.feedback_relation() != CallFeedbackRelation::kRelated)
+    return NoChange();
   ProcessedFeedback const& feedback =
-      broker()->GetFeedbackForCall(FeedbackSource(p.feedback()));
+      broker()->GetFeedbackForCall(p.feedback());
   if (feedback.IsInsufficient()) {
     return ReduceSoftDeoptimize(
         node, DeoptimizeReason::kInsufficientTypeFeedbackForCall);
@@ -5765,9 +5791,9 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
 
   // 9. Call executor with both resolving functions
   effect = control = graph()->NewNode(
-      javascript()->Call(4, p.frequency(), FeedbackSource(),
-                         ConvertReceiverMode::kNullOrUndefined,
-                         SpeculationMode::kDisallowSpeculation),
+      javascript()->Call(
+          4, p.frequency(), p.feedback(), ConvertReceiverMode::kNullOrUndefined,
+          SpeculationMode::kAllowSpeculation, CallFeedbackRelation::kUnrelated),
       executor, jsgraph()->UndefinedConstant(), resolve, reject, context,
       frame_state, effect, control);
 
@@ -5778,9 +5804,10 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
         common()->IfException(), exception_control, exception_effect);
     // 10a. Call reject if the call to executor threw.
     exception_effect = exception_control = graph()->NewNode(
-        javascript()->Call(3, p.frequency(), FeedbackSource(),
+        javascript()->Call(3, p.frequency(), p.feedback(),
                            ConvertReceiverMode::kNullOrUndefined,
-                           SpeculationMode::kDisallowSpeculation),
+                           SpeculationMode::kAllowSpeculation,
+                           CallFeedbackRelation::kUnrelated),
         reject, jsgraph()->UndefinedConstant(), reason, context, frame_state,
         exception_effect, exception_control);
 
