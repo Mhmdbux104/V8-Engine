@@ -33,6 +33,24 @@
       "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223597df_25bedc92",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-07T08:28:52Z",
+      "side": 1,
+      "message": "It feels like we\u0027re misunderstanding each other somehow :) Here\u0027s what I was thinking:\n\n- We do not declare FunctionDescriptorField here (instead use constants, see below).\n- The parameter count is in the lowest bits on all architectures, including ppc. \n- `HasFunctionDescriptor` is encoded in the highest bit.\n- We DCHECK that the bit is unset everywhere but on PPC.\n- Also DCHECK that the parameter count is non-negative and fits into available bits.\n- Only PPC uses this in code-generator-ppc.cc, on all other architectures code-generator-xxx.cc remains unmodified.\n- For encoding/decoding you could define constants in constants-ppc.h.\n\nWdyt? I\u0027m trying to keep the change minimal, especially in non-ppc code, while still easily being able to find related spots easily.",
+      "parentUuid": "0763b33f_bd61a7fc",
+      "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
