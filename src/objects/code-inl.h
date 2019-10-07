@@ -398,6 +398,18 @@ inline bool Code::is_interpreter_trampoline_builtin() const {
   return is_interpreter_trampoline;
 }
 
+inline bool Code::is_regexp_interpreter_trampoline_builtin() const {
+  return builtin_index() == Builtins::kRegExpInterpreterTrampoline;
+}
+
+inline bool Code::is_regexp_native_latin1_trampoline_builtin() const {
+  return builtin_index() == Builtins::kRegExpNativeLatin1Trampoline;
+}
+
+inline bool Code::is_regexp_native_uc16_trampoline_builtin() const {
+  return builtin_index() == Builtins::kRegExpNativeUC16Trampoline;
+}
+
 inline bool Code::checks_optimization_marker() const {
   bool checks_marker =
       (builtin_index() == Builtins::kCompileLazy ||
