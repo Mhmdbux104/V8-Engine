@@ -51,6 +51,24 @@
       "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9fef29_a4397a38",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-07T12:15:18Z",
+      "side": 1,
+      "message": "\"We do not declare FunctionDescriptorField here (instead use constants, see below).\"\n\nI\u0027m still not clear on what these constants are, are there examples on how this is done?",
+      "parentUuid": "223597df_25bedc92",
+      "revId": "7f7d88c0dd7bd4fae7ecda0f416855ae3fac7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
