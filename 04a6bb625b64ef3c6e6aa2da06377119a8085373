@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da58ab1d_2dce1454",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-08T14:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c901585c_0c0a696e",
+      "range": {
+        "startLine": 680,
+        "startChar": 12,
+        "endLine": 680,
+        "endChar": 28
+      },
+      "revId": "04a6bb625b64ef3c6e6aa2da06377119a8085373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b266031b_6036e3a1",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "04a6bb625b64ef3c6e6aa2da06377119a8085373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df01f213_d03f1bde",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-08T14:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b266031b_6036e3a1",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "04a6bb625b64ef3c6e6aa2da06377119a8085373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
