@@ -1563,7 +1563,9 @@ using SixByteInstr = uint64_t;
   V(vsteh, VSTEH, 0xE709) /* type = VRX   VECTOR STORE ELEMENT (16)  */     \
   V(vsteg, VSTEG, 0xE70A) /* type = VRX   VECTOR STORE ELEMENT (64)  */     \
   V(vstef, VSTEF, 0xE70B) /* type = VRX   VECTOR STORE ELEMENT (32)  */     \
-  V(vst, VST, 0xE70E)     /* type = VRX   VECTOR STORE  */
+  V(vst, VST, 0xE70E)     /* type = VRX   VECTOR STORE  */                  \
+  V(vlbr, VLBR, 0xE606)   /* type = VRX    */                               \
+  V(vstbr, VSTBR, 0xE60E) /* type = VRX    */
 
 #define S390_RIE_G_OPCODE_LIST(V)                                             \
   V(lochi, LOCHI,                                                             \
