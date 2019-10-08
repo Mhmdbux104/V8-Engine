@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a6c0f44_47e85461",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-08T09:18:00Z",
+      "side": 1,
+      "message": "Please manually keep lines short in the commit message, or it will look all messy.",
+      "revId": "9469b777caefec12156eb1e45800e498ddb52aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad57d257_3274eaa0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-08T09:18:00Z",
+      "side": 1,
+      "message": "Please use braces for multi-line if.\n\nI think we should move this condition into ShouldUseCallICFeedback, and give that function a clearer name. We should probably also move the call of that function here, before getting the processed feedback.",
+      "revId": "9469b777caefec12156eb1e45800e498ddb52aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc5e9a5_3b5ca152",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-08T09:18:00Z",
+      "side": 1,
+      "message": "I think the original (stronger) implication should still hold.",
+      "revId": "9469b777caefec12156eb1e45800e498ddb52aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8556f07e_94dd5ec8",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-08T09:18:00Z",
+      "side": 1,
+      "message": "Dito.",
+      "revId": "9469b777caefec12156eb1e45800e498ddb52aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63d81ea7_e8a62385",
+        "filename": "test/mjsunit/compiler/opt-higher-order-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-08T09:18:00Z",
+      "side": 1,
+      "message": "Please use a more descriptive name for both function and argument.",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "9469b777caefec12156eb1e45800e498ddb52aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a47830f_71b57829",
+        "filename": "test/mjsunit/compiler/opt-higher-order-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-08T09:18:00Z",
+      "side": 1,
+      "message": "Please respect 80 column limit.",
+      "revId": "9469b777caefec12156eb1e45800e498ddb52aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
