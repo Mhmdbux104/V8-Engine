@@ -1,0 +1,16 @@
+diff a/tools/testrunner/testproc/progress.py b/tools/testrunner/testproc/progress.py	(rejected hunks)
+@@ -154,6 +163,14 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
+     self._print_processes_linux()
+ 
+ 
++class CIProgressIndicator(VerboseProgressIndicator):
++  def _on_result_for(self, test, result):
++    super(VerboseProgressIndicator, self)._on_result_for(test, result)
++    if self.options.ci_test_completion:
++      with open(self.options.ci_test_completion, "a") as f:
++        f.write(self._message(test, result) + "\n")
++
++
+ class DotsProgressIndicator(SimpleProgressIndicator):
+   def __init__(self):
+     super(DotsProgressIndicator, self).__init__()
