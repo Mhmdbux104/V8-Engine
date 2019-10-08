@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3dadfbb_69f9230f",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-08T23:01:48Z",
+      "side": 1,
+      "message": "this is something I don\u0027t understand... without this Mask, i get a segv (for the test case with negative indices:\n\n\u003d\u003d\u003d cctest/test-run-wasm-simd/RunWasm_S8x16Swizzle_simd_lowered \u003d\u003d\u003d\nCommand: out/x64.debug/cctest test-run-wasm-simd/RunWasm_S8x16Swizzle_simd_lowered --random-seed\u003d-783114598 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner\nexit code: -11\n--- CRASHED ---\n\nGiven a negative index, we should never load from that index, because we do a check index \u003c 16 (Uint32LessThan). Speculative execution? Or did i set up effect/control edges incorrectly?",
+      "range": {
+        "startLine": 1424,
+        "startChar": 11,
+        "endLine": 1424,
+        "endChar": 35
+      },
+      "revId": "6e92a0537521b5b0baddda0fb02420c324e53e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
