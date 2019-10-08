@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4568f4a6_7b0b14bb",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-08T11:53:57Z",
+      "side": 0,
+      "message": "Twisting my brain a bit on this one. @tmrts: When we run refbuilds, we run the test runner in the version of the refbuild, right? Hence it should be fine to remove this here. I want to avoid a breakage in case we run the one-cycle old refbuild with the latest testrunner.",
+      "revId": "2fd3e180ad44caa0164880c05895cb248631664a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
