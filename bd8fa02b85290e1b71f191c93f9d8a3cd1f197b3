@@ -22,6 +22,30 @@
       "revId": "bd8fa02b85290e1b71f191c93f9d8a3cd1f197b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6137d28f_ae6e27bd",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-08T16:17:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we keep it for safety\u0027s sake? As in safeguarding against mistakes in changing GenerateTailCallToReturnedCode",
+      "parentUuid": "f2071597_93f0e904",
+      "range": {
+        "startLine": 1119,
+        "startChar": 2,
+        "endLine": 1119,
+        "endChar": 35
+      },
+      "revId": "bd8fa02b85290e1b71f191c93f9d8a3cd1f197b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
