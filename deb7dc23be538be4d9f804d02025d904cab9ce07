@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "021355d4_186a37ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-08T16:53:54Z",
+      "side": 1,
+      "message": "This doesn\u0027t explain the specifics of the change (you aren\u0027t removing all of simplified optimizations).",
+      "revId": "deb7dc23be538be4d9f804d02025d904cab9ce07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b1f123_64c70e7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-08T16:53:54Z",
+      "side": 1,
+      "message": "Similarly, please specify what \"this optimization\" is.",
+      "revId": "deb7dc23be538be4d9f804d02025d904cab9ce07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
