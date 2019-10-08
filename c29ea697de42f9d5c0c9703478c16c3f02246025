@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "784a10ff_665e9e56",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T05:32:21Z",
+      "side": 1,
+      "message": "You could use explicit Converts, no? I\u0027m also curious why it seems to work below in line 133, which says \n\n const newFlags: Smi \u003d flags | (1 \u003c\u003c kDoneBit);\n\nSo either make sure the lhs is constexpr uintptr (for https://cs.chromium.org/chromium/src/v8/src/builtins/base.tq?l\u003d2019\u0026rcl\u003d0d7c56dbb2845a42d527e247d91d5ee69b843389) or a Smi (for  https://cs.chromium.org/chromium/src/v8/src/builtins/base.tq?l\u003d1941\u0026rcl\u003d0d7c56dbb2845a42d527e247d91d5ee69b843389).",
+      "parentUuid": "5167d097_374290d4",
+      "revId": "c29ea697de42f9d5c0c9703478c16c3f02246025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e261c0c0_764b5008",
         "filename": "src/builtins/regexp-match-all.tq",
         "patchSetId": 4
