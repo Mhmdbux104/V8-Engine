@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bcdd549_eaabba07",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-08T16:19:36Z",
+      "side": 1,
+      "message": "Could this be stored as a bit on ClassLiteral (like has_static_computed_names()) to avoid having to record it during this loop?",
+      "range": {
+        "startLine": 2064,
+        "startChar": 7,
+        "endLine": 2064,
+        "endChar": 26
+      },
+      "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a16947_ff1cceaa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-08T16:19:36Z",
+      "side": 1,
+      "message": "It seems each time we loop over properties we either ignore private properties or non-private properties. Would it makes sense to hold them in separate lists so we only iterate over the ones we are interested in?",
+      "range": {
+        "startLine": 2067,
+        "startChar": 3,
+        "endLine": 2068,
+        "endChar": 15
+      },
+      "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e911f9fe_789e8b5d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-08T16:19:36Z",
+      "side": 1,
+      "message": "Why was this added here compared to previously were we just checked property-\u003eNeedsHomeObjectOnClassPrototype()?",
+      "range": {
+        "startLine": 2208,
+        "startChar": 6,
+        "endLine": 2211,
+        "endChar": 7
+      },
+      "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
