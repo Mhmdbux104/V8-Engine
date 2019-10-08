@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b82d8528_1abe0bf7",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 10
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-08T17:51:00Z",
+      "side": 1,
+      "message": "While you\u0027re here, since https://github.com/tc39/test262/issues/2339 is resolved now, could you please remove the comments in the file referring to it, and double check if the commented tests could be uncommented again? Some of WeakRef tests that are commented out may have been removed due to correctness issues.",
+      "revId": "4da928f15794cd7b72cdeec0d71dc08744d782ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93d9b1a_03ad4907",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 10
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-08T17:51:00Z",
+      "side": 1,
+      "message": "This line should be deleted now. It was an incorrect test that got removed: https://github.com/tc39/test262/issues/2260",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 2
+      },
+      "revId": "4da928f15794cd7b72cdeec0d71dc08744d782ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
