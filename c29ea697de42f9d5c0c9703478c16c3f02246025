@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "700ca026_79f5e1f5",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-08T06:38:04Z",
+      "side": 1,
+      "message": "Anyway, I put the expression inside constexpr int31 generation and it works (PS 6). WDYT?",
+      "parentUuid": "5b1af5e1_dd248811",
+      "revId": "c29ea697de42f9d5c0c9703478c16c3f02246025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e261c0c0_764b5008",
         "filename": "src/builtins/regexp-match-all.tq",
         "patchSetId": 4
