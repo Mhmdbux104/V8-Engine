@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5b1af5e1_dd248811",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-08T06:05:14Z",
+      "side": 1,
+      "message": "I don\u0027t know to do convert in this case. In line 133, the expression is casted to Smi anyway so it works. However, here we do int operation, e.g. 1 \u003c\u003c kDoneBit and pass it as constexpr 31 to IsSetSmi. Please let me know how to do that constexpr 31 operation in Torque.",
+      "parentUuid": "784a10ff_665e9e56",
+      "revId": "c29ea697de42f9d5c0c9703478c16c3f02246025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e261c0c0_764b5008",
         "filename": "src/builtins/regexp-match-all.tq",
         "patchSetId": 4
