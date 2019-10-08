@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912a35e3_8bd09352",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T07:41:32Z",
+      "side": 1,
+      "message": "Final nit: since the shift is now included here, let\u0027s just call this kJSRegExpStringIteratorDone, kJSRegExpStringIteratorGlobal, kJSRegExpStringIteratorUnicode. Thanks.",
+      "revId": "ad900237b6172262bd7faec87e0f1b42a1046f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
