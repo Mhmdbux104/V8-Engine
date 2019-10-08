@@ -1095,7 +1095,7 @@ RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
   CONVERT_BOOLEAN_ARG_CHECKED(is_latin1, 1);
-  bool is_irregexp_bytecode = regexp.Bytecode(is_latin1).IsByteArray();
+  bool is_irregexp_bytecode = regexp.CodeOrBytecode(is_latin1).IsByteArray();
   return isolate->heap()->ToBoolean(is_irregexp_bytecode);
 }
 
@@ -1104,7 +1104,7 @@ RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
   CONVERT_BOOLEAN_ARG_CHECKED(is_latin1, 1);
-  bool is_irregexp_native_code = regexp.Code(is_latin1).IsCode();
+  bool is_irregexp_native_code = regexp.CodeOrBytecode(is_latin1).IsCode();
   return isolate->heap()->ToBoolean(is_irregexp_native_code);
 }
 

@@ -112,6 +112,7 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerX64
   // DirectCall is passed as 32 bit int (values 0 or 1).
   static const int kDirectCall = kStackHighEnd + kSystemPointerSize;
   static const int kIsolate = kDirectCall + kSystemPointerSize;
+  static const int kJSRegExpObject = kIsolate + kSystemPointerSize;
 #else
   // In AMD64 ABI Calling Convention, the first six integer parameters
   // are passed as registers, and caller must allocate space on the stack
@@ -129,7 +130,10 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerX64
   static const int kStackHighEnd = kFrameAlign;
   static const int kDirectCall = kStackHighEnd + kSystemPointerSize;
   static const int kIsolate = kDirectCall + kSystemPointerSize;
+  static const int kJSRegExpObject = kIsolate + kSystemPointerSize;
 #endif
+
+  friend class Builtins;
 
 #ifdef V8_TARGET_OS_WIN
   // Microsoft calling convention has three callee-saved registers
@@ -226,6 +230,9 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerX64
   inline void Drop();
 
   inline void ReadPositionFromRegister(Register dst, int reg);
+
+  static void Generate_RegExpNativeTrampoline(MacroAssembler* masm,
+                                              bool is_one_byte);
 
   Isolate* isolate() const { return masm_.isolate(); }
 

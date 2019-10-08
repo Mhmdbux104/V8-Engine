@@ -300,28 +300,26 @@ Handle<Object> RegExpImpl::AtomExec(Isolate* isolate, Handle<JSRegExp> re,
 bool RegExpImpl::EnsureCompiledIrregexp(Isolate* isolate, Handle<JSRegExp> re,
                                         Handle<String> sample_subject,
                                         bool is_one_byte) {
-  Object compiled_code = re->Code(is_one_byte);
-  Object bytecode = re->Bytecode(is_one_byte);
+  Object code = re->CodeOrBytecode(is_one_byte);
   bool needs_initial_compilation =
-      compiled_code == Smi::FromInt(JSRegExp::kUninitializedValue);
+      code == Smi::FromInt(JSRegExp::kUninitializedValue);
   // Recompile is needed when we're dealing with the first execution of the
   // regexp after the decision to tier up has been made. If the tiering up
   // strategy is not in use, this value is always false.
-  bool needs_tier_up_compilation =
-      re->MarkedForTierUp() && bytecode.IsByteArray();
+  bool needs_tier_up_compilation = re->MarkedForTierUp() && code.IsByteArray();
 
   if (FLAG_trace_regexp_tier_up && needs_tier_up_compilation) {
     PrintF("JSRegExp object %p needs tier-up compilation\n",
            reinterpret_cast<void*>(re->ptr()));
   }
 
+  // Either interpret-all is on
   if (!needs_initial_compilation && !needs_tier_up_compilation) {
-    DCHECK(compiled_code.IsCode());
-    DCHECK_IMPLIES(FLAG_regexp_interpret_all, bytecode.IsByteArray());
+    DCHECK_IMPLIES(FLAG_regexp_interpret_all, code.IsByteArray());
     return true;
   }
 
-  DCHECK_IMPLIES(needs_tier_up_compilation, bytecode.IsByteArray());
+  DCHECK_IMPLIES(needs_tier_up_compilation, code.IsByteArray());
 
   return CompileIrregexp(isolate, re, sample_subject, is_one_byte);
 }
@@ -330,26 +328,30 @@ bool RegExpImpl::EnsureCompiledIrregexp(Isolate* isolate, Handle<JSRegExp> re,
 namespace {
 
 bool RegExpCodeIsValidForPreCompilation(Handle<JSRegExp> re, bool is_one_byte) {
-  Object entry = re->Code(is_one_byte);
-  Object bytecode = re->Bytecode(is_one_byte);
-  // If we're not using the tier-up strategy, entry can only be a smi
+  Object entry = re->Trampoline(is_one_byte);
+  Object code = re->CodeOrBytecode(is_one_byte);
+  // If we're not using the tier-up strategy, entry and code can only be smi(s)
   // representing an uncompiled regexp here. If we're using the tier-up
-  // strategy, entry can still be a smi representing an uncompiled regexp, when
-  // compiling the regexp before the tier-up, or it can contain a trampoline to
-  // the regexp interpreter, in which case the bytecode field contains compiled
-  // bytecode, when recompiling the regexp after the tier-up. If the
-  // tier-up was forced, which happens for global replaces, entry is a smi
-  // representing an uncompiled regexp, even though we're "recompiling" after
-  // the tier-up.
+  // strategy, entry and code can still be smi(s) representing an uncompiled
+  // regexp, when compiling the regexp before the tier-up, or we are about to
+  // recompile the regexp for the tier-up, in which case the entry is a
+  // trampoline to the interpreter and the code field contains compiled
+  // bytecode. If the tier-up was forced, which happens for global replaces,
+  // entry and code are smi(s) representing an uncompiled regexp, even though
+  // we're "recompiling" after the tier-up.
   if (re->ShouldProduceBytecode()) {
     DCHECK(entry.IsSmi());
-    DCHECK(bytecode.IsSmi());
-    int entry_value = Smi::ToInt(entry);
-    int bytecode_value = Smi::ToInt(bytecode);
-    DCHECK_EQ(JSRegExp::kUninitializedValue, entry_value);
-    DCHECK_EQ(JSRegExp::kUninitializedValue, bytecode_value);
+    DCHECK(code.IsSmi());
+    DCHECK_EQ(JSRegExp::kUninitializedValue, Smi::ToInt(entry));
+    DCHECK_EQ(JSRegExp::kUninitializedValue, Smi::ToInt(code));
+  } else if (entry.IsCode()) {
+    Code entry_trampoline = Code::cast(entry);
+    DCHECK_EQ(Builtins::kRegExpInterpreterTrampoline,
+              entry_trampoline.builtin_index());
+    DCHECK(code.IsByteArray());
   } else {
-    DCHECK(entry.IsSmi() || (entry.IsCode() && bytecode.IsByteArray()));
+    DCHECK(entry.IsSmi());
+    DCHECK(code.IsSmi());
   }
 
   return true;
@@ -401,19 +403,17 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, Handle<JSRegExp> re,
       Handle<FixedArray>(FixedArray::cast(re->data()), isolate);
   if (compile_data.compilation_target == RegExpCompilationTarget::kNative) {
     data->set(JSRegExp::code_index(is_one_byte), compile_data.code);
-    // Reset bytecode to uninitialized. In case we use tier-up we know that
-    // tier-up has happened this way.
-    data->set(JSRegExp::bytecode_index(is_one_byte),
-              Smi::FromInt(JSRegExp::kUninitializedValue));
+    Handle<Code> trampoline =
+        is_one_byte ? BUILTIN_CODE(isolate, RegExpNativeLatin1Trampoline)
+                    : BUILTIN_CODE(isolate, RegExpNativeUC16Trampoline);
+    data->set(JSRegExp::trampoline_index(is_one_byte), *trampoline);
   } else {
     DCHECK_EQ(compile_data.compilation_target,
               RegExpCompilationTarget::kBytecode);
-    // Store code generated by compiler in bytecode and trampoline to
-    // interpreter in code.
-    data->set(JSRegExp::bytecode_index(is_one_byte), compile_data.code);
+    data->set(JSRegExp::code_index(is_one_byte), compile_data.code);
     Handle<Code> trampoline =
         BUILTIN_CODE(isolate, RegExpInterpreterTrampoline);
-    data->set(JSRegExp::code_index(is_one_byte), *trampoline);
+    data->set(JSRegExp::trampoline_index(is_one_byte), *trampoline);
   }
   SetIrregexpCaptureNameMap(*data, compile_data.capture_name_map);
   int register_max = IrregexpMaxRegisterCount(*data);
@@ -459,7 +459,7 @@ int RegExpImpl::IrregexpNumberOfRegisters(FixedArray re) {
 }
 
 ByteArray RegExpImpl::IrregexpByteCode(FixedArray re, bool is_one_byte) {
-  return ByteArray::cast(re.get(JSRegExp::bytecode_index(is_one_byte)));
+  return ByteArray::cast(re.get(JSRegExp::code_index(is_one_byte)));
 }
 
 Code RegExpImpl::IrregexpNativeCode(FixedArray re, bool is_one_byte) {

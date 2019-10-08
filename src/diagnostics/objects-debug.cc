@@ -1409,6 +1409,32 @@ void SmallOrderedNameDictionary::SmallOrderedNameDictionaryVerify(
   }
 }
 
+namespace {
+
+void VerifyRegexpCodeFields(FixedArray data_array, bool is_one_byte) {
+  Object trampoline = data_array.get(JSRegExp::trampoline_index(is_one_byte));
+  CHECK(trampoline.IsSmi() || trampoline.IsCode());
+
+  Object code = data_array.get(JSRegExp::code_index(is_one_byte));
+
+  if (trampoline.IsSmi()) {
+    CHECK_EQ(JSRegExp::kUninitializedValue, Smi::ToInt(trampoline));
+    CHECK(code.IsSmi());
+    CHECK_EQ(JSRegExp::kUninitializedValue, Smi::ToInt(code));
+  } else if (Code::cast(trampoline).builtin_index() ==
+             Builtins::kRegExpInterpreterTrampoline) {
+    CHECK(code.IsByteArray());
+  } else {
+    int expected_index = is_one_byte ? Builtins::kRegExpNativeLatin1Trampoline
+                                     : Builtins::kRegExpNativeUC16Trampoline;
+    CHECK_EQ(expected_index, Code::cast(trampoline).builtin_index());
+
+    CHECK(code.IsCode());
+  }
+}
+
+}  // namespace
+
 void JSRegExp::JSRegExpVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::JSRegExpVerify(*this, isolate);
   switch (TypeTag()) {
@@ -1418,34 +1444,10 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       break;
     }
     case JSRegExp::IRREGEXP: {
-      bool can_be_interpreted = RegExp::CanGenerateBytecode();
-
       FixedArray arr = FixedArray::cast(data());
-      Object one_byte_data = arr.get(JSRegExp::kIrregexpLatin1CodeIndex);
-      // Smi : Not compiled yet (-1).
-      // Code: Compiled irregexp code or trampoline to the interpreter.
-      CHECK((one_byte_data.IsSmi() &&
-             Smi::ToInt(one_byte_data) == JSRegExp::kUninitializedValue) ||
-            one_byte_data.IsCode());
-      Object uc16_data = arr.get(JSRegExp::kIrregexpUC16CodeIndex);
-      CHECK((uc16_data.IsSmi() &&
-             Smi::ToInt(uc16_data) == JSRegExp::kUninitializedValue) ||
-            uc16_data.IsCode());
 
-      Object one_byte_bytecode =
-          arr.get(JSRegExp::kIrregexpLatin1BytecodeIndex);
-      // Smi : Not compiled yet (-1).
-      // ByteArray: Bytecode to interpret regexp.
-      CHECK((one_byte_bytecode.IsSmi() &&
-             Smi::ToInt(one_byte_bytecode) == JSRegExp::kUninitializedValue) ||
-            (can_be_interpreted && one_byte_bytecode.IsByteArray()));
-      Object uc16_bytecode = arr.get(JSRegExp::kIrregexpUC16BytecodeIndex);
-      CHECK((uc16_bytecode.IsSmi() &&
-             Smi::ToInt(uc16_bytecode) == JSRegExp::kUninitializedValue) ||
-            (can_be_interpreted && uc16_bytecode.IsByteArray()));
-
-      CHECK_IMPLIES(one_byte_data.IsSmi(), one_byte_bytecode.IsSmi());
-      CHECK_IMPLIES(uc16_data.IsSmi(), uc16_bytecode.IsSmi());
+      VerifyRegexpCodeFields(arr, true);
+      VerifyRegexpCodeFields(arr, false);
 
       CHECK(arr.get(JSRegExp::kIrregexpCaptureCountIndex).IsSmi());
       CHECK(arr.get(JSRegExp::kIrregexpMaxRegisterCountIndex).IsSmi());

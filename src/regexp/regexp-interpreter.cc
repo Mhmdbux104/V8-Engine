@@ -858,7 +858,7 @@ IrregexpInterpreter::Result IrregexpInterpreter::Match(
   }
 
   bool is_one_byte = String::IsOneByteRepresentationUnderneath(subject_string);
-  ByteArray code_array = ByteArray::cast(regexp.Bytecode(is_one_byte));
+  ByteArray code_array = ByteArray::cast(regexp.CodeOrBytecode(is_one_byte));
 
   return MatchInternal(isolate, code_array, subject_string, registers,
                        registers_length, start_position, call_origin);

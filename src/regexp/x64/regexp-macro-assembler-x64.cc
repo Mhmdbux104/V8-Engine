@@ -666,6 +666,35 @@ void RegExpMacroAssemblerX64::Fail() {
   __ jmp(&exit_label_);
 }
 
+void RegExpMacroAssemblerX64::Generate_RegExpNativeTrampoline(
+    MacroAssembler* masm, bool is_one_byte) {
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated.
+  FrameScope scope(masm, StackFrame::MANUAL);
+  // Actually emit code to start a new stack frame.
+  masm->pushq(rbp);
+  masm->movq(rbp, rsp);
+
+  // Load and call the generated regexp code.
+  masm->movq(kScratchRegister, Operand(rbp, kJSRegExpObject));
+  masm->LoadTaggedPointerField(
+      kScratchRegister, FieldOperand(kScratchRegister, JSRegExp::kDataOffset));
+
+  const int code_index = JSRegExp::code_index(is_one_byte);
+  masm->LoadTaggedPointerField(
+      kScratchRegister,
+      FieldOperand(kScratchRegister,
+                   FixedArray::OffsetOfElementAt(code_index)));
+  masm->JumpCodeObject(kScratchRegister);
+}
+
+void Builtins::Generate_RegExpNativeLatin1Trampoline(MacroAssembler* masm) {
+  RegExpMacroAssemblerX64::Generate_RegExpNativeTrampoline(masm, true);
+}
+
+void Builtins::Generate_RegExpNativeUC16Trampoline(MacroAssembler* masm) {
+  RegExpMacroAssemblerX64::Generate_RegExpNativeTrampoline(masm, false);
+}
 
 Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   Label return_rax;
@@ -674,15 +703,12 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   // Entry code:
   __ bind(&entry_label_);
 
-  // Tell the system that we have a stack frame.  Because the type is MANUAL, no
-  // is generated.
+  // Tell the system that we have a stack frame. Because the type is MANUAL, no
+  // code is generated. The frame was set up in RegExpNativeTrampoline.
   FrameScope scope(&masm_, StackFrame::MANUAL);
 
-  // Actually emit code to start a new stack frame.
-  __ pushq(rbp);
-  __ movq(rbp, rsp);
-  // Save parameters and callee-save registers. Order here should correspond
-  //  to order of kBackup_ebx etc.
+  // Save parameters and callee-saved registers. The order here should
+  // correspond to the order of kBackup_ebx etc.
 #ifdef V8_TARGET_OS_WIN
   // MSVC passes arguments in rcx, rdx, r8, r9, with backing stack slots.
   // Store register parameters in pre-allocated stack slots,
@@ -690,7 +716,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ movq(Operand(rbp, kStartIndex), rdx);  // Passed as int32 in edx.
   __ movq(Operand(rbp, kInputStart), r8);
   __ movq(Operand(rbp, kInputEnd), r9);
-  // Callee-save on Win64.
+  // Callee-saved on Win64.
   __ pushq(rsi);
   __ pushq(rdi);
   __ pushq(rbx);
@@ -710,7 +736,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ pushq(r8);
   __ pushq(r9);
 
-  __ pushq(rbx);  // Callee-save
+  __ pushq(rbx);  // Callee-saved
 #endif
 
   __ Push(Immediate(0));  // Number of successful matches in a global regexp.

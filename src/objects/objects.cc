@@ -6122,12 +6122,12 @@ Handle<JSRegExp> JSRegExp::Copy(Handle<JSRegExp> regexp) {
   return Handle<JSRegExp>::cast(isolate->factory()->CopyJSObject(regexp));
 }
 
-Object JSRegExp::Code(bool is_latin1) const {
-  return DataAt(code_index(is_latin1));
+Object JSRegExp::Trampoline(bool is_latin1) const {
+  return DataAt(trampoline_index(is_latin1));
 }
 
-Object JSRegExp::Bytecode(bool is_latin1) const {
-  return DataAt(bytecode_index(is_latin1));
+Object JSRegExp::CodeOrBytecode(bool is_latin1) const {
+  return DataAt(code_index(is_latin1));
 }
 
 bool JSRegExp::ShouldProduceBytecode() {

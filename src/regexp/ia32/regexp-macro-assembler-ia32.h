@@ -111,6 +111,7 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerIA32
   static const int kStackHighEnd = kNumOutputRegisters + kSystemPointerSize;
   static const int kDirectCall = kStackHighEnd + kSystemPointerSize;
   static const int kIsolate = kDirectCall + kSystemPointerSize;
+  static const int kJSRegExpObject = kIsolate + kSystemPointerSize;
   // Below the frame pointer - local stack variables.
   // When adding local variables remember to push space for them in
   // the frame in GetCode.
@@ -122,6 +123,8 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerIA32
       kSuccessfulCaptures - kSystemPointerSize;
   // First register address. Following registers are below it on the stack.
   static const int kRegisterZero = kStringStartMinusOne - kSystemPointerSize;
+
+  friend class Builtins;
 
   // Initial size of code buffer.
   static const int kRegExpCodeSize = 1024;
@@ -173,6 +176,9 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerIA32
   // Pops a value from the backtrack stack. Reads the word at the stack pointer
   // (ecx) and increments it by a word size.
   inline void Pop(Register target);
+
+  static void Generate_RegExpNativeTrampoline(MacroAssembler* masm,
+                                              bool is_one_byte);
 
   Isolate* isolate() const { return masm_->isolate(); }
 
