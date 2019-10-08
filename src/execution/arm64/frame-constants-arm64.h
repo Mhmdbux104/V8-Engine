@@ -39,6 +39,13 @@ class EntryFrameConstants : public AllStatic {
   // Isolate::c_entry_fp onto the stack.
   static constexpr int kCallerFPOffset = -3 * kSystemPointerSize;
   static constexpr int kFixedFrameSize = 6 * kSystemPointerSize;
+
+#if defined(V8_OS_WIN)
+  // The size in bytes of registers pushed after the (fp, lr) pair in
+  // PushCalleeSavedRegisters.
+  static constexpr int kFramePointerOffsetInPushCalleeSavedRegisters =
+      10 * kSystemPointerSize;
+#endif  // V8_OS_WIN
 };
 
 class ExitFrameConstants : public TypedFrameConstants {
