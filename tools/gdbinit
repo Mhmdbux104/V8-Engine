@@ -138,7 +138,6 @@ Find the location of a given address in V8 pages.
 Usage: heap_find address
 end
 
-set disassembly-flavor intel
 set disable-randomization off
 
 # Install a handler whenever the debugger stops due to a signal. It walks up the
@@ -171,6 +170,14 @@ def dcheck_stop_handler(event):
       print('DCHECK error: {}'.format(message))
 
 gdb.events.stop.connect(dcheck_stop_handler)
+
+def set_disassembly_flavor(event):
+  # The 'disassembly-flavor' command is only available on i386 and x84_64.
+  arch = gdb.selected_frame().architecture()
+  if arch.name().startswith("i386"):
+     gdb.execute("set disassembly-flavor intel")
+
+gdb.events.stop.connect(set_disassembly_flavor)
 end
 
 # Code imported from chromium/src/tools/gdb/gdbinit
