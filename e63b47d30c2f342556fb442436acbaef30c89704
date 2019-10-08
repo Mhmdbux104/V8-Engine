@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86d7a064_d501375c",
+        "filename": "src/codegen/ppc/constants-ppc.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T10:55:47Z",
+      "side": 1,
+      "message": "// Used to encode [...]",
+      "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55d97846_913c4cec",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T10:55:47Z",
+      "side": 1,
+      "message": "Please use the shift constant here to construct the mask. I\u0027d suggest something like\n\n int misc_field \u003d MiscField::decode(instr-\u003eopcode());\n num_parameters \u003d misc_field \u0026 kNumParametersMask;\n has_function_descriptor \u003d (misc_field \u0026 kHasFunctionDescriptorBitMask) !\u003d 0;",
+      "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29324ac7_6b349369",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T10:55:47Z",
+      "side": 1,
+      "message": "nit: \u0027instructions\u0027, and move the period to the end of the sentence.",
+      "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
