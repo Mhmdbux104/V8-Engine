@@ -12,6 +12,20 @@ namespace v8 {
 namespace internal {
 
 // CPU feature flags.
+#ifdef V8_TARGET_ARCH_S390X
+enum CpuFeature {
+  // S390
+  FPU,
+  DISTINCT_OPS,
+  GENERAL_INSTR_EXT,
+  FLOATING_POINT_EXT,
+  VECTOR_FACILITY,
+  VECTOR_ENHANCE_FACILITY_1,
+  VECTOR_ENHANCE_FACILITY_2,
+  MISC_INSTR_EXT2,
+  NUMBER_OF_CPU_FEATURES
+};
+#else
 enum CpuFeature {
   // x86
   SSE4_2,
@@ -44,13 +58,6 @@ enum CpuFeature {
   ISELECT,
   VSX,
   MODULO,
-  // S390
-  DISTINCT_OPS,
-  GENERAL_INSTR_EXT,
-  FLOATING_POINT_EXT,
-  VECTOR_FACILITY,
-  VECTOR_ENHANCE_FACILITY_1,
-  MISC_INSTR_EXT2,
 
   NUMBER_OF_CPU_FEATURES,
 
@@ -60,6 +67,7 @@ enum CpuFeature {
   VFP32DREGS = ARMv7,
   SUDIV = ARMv7_SUDIV
 };
+#endif
 
 // CpuFeatures keeps track of which features are supported by the target CPU.
 // Supported features must be enabled by a CpuFeatureScope before use.
