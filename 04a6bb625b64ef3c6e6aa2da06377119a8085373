@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c901585c_0c0a696e",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-10-08T08:12:12Z",
+      "side": 1,
+      "message": "Only the first SKIP involves Unicode property escapes (\\p{...}). Let\u0027s update this comment to something like \"Unicode features unavailable without i18n\"?",
+      "range": {
+        "startLine": 680,
+        "startChar": 12,
+        "endLine": 680,
+        "endChar": 28
+      },
+      "revId": "04a6bb625b64ef3c6e6aa2da06377119a8085373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b266031b_6036e3a1",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-10-08T08:12:12Z",
+      "side": 1,
+      "message": "This looked wrong to me, so I dug in, wondering: which tests marked with `regexp-named-groups` and not marked with `regexp-match-indices` require the --harmony-regexp-match-indices flag?\n\nI found the following:\n\n./test/built-ins/RegExp/match-indices/indices-groups-object-undefined.js:features: [regexp-named-groups]\n./test/built-ins/RegExp/match-indices/indices-groups-object-unmatched.js:features: [regexp-named-groups]\n./test/built-ins/RegExp/match-indices/indices-groups-object.js:features: [regexp-named-groups]\n./test/built-ins/RegExp/match-indices/indices-groups-properties.js:features: [regexp-named-groups]\n\nI guess this is just a tagging issue upstream? Fix here: https://github.com/tc39/test262/pull/2395\n\nTL;DR Let\u0027s add a comment above this line saying:\n\n    # https://github.com/tc39/test262/pull/2395",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "04a6bb625b64ef3c6e6aa2da06377119a8085373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
