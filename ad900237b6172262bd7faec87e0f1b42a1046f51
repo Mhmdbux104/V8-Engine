@@ -16,6 +16,24 @@
       "revId": "ad900237b6172262bd7faec87e0f1b42a1046f51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359e3c7e_c054e3cc",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-08T16:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912a35e3_8bd09352",
+      "revId": "ad900237b6172262bd7faec87e0f1b42a1046f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
