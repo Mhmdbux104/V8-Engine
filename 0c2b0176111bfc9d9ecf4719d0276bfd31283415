@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10896d34_fb7f0c87",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "If possible let\u0027s CAST (\u003d with a debug check) here. UncheckedCasts are usually only used for types where checks are meaningless, like RawPtr. Same below.\n\nPlease also leave a TODO to move the tier-up logic into either the interpreter trampoline or interpreter C++ code.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c23fa36_e5742870",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "A suggestion to make this more readable: could we split this into 3 cases, 1. the trampoline slot contains a Smi, 2. the interpreter trampoline, 3. the native trampoline. In each of the cases, trampoline \u0026 code slot contents must match. Maybe even extract the checker to a helper since the same logic applies to latin1 and uc16 slots.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b33039_61c5d683",
+        "filename": "src/objects/code.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Wdyt of just inlining at use sites? The builtin_index() \u003d\u003d ... comparison isn\u0027t that much more verbose or less readable than the helper.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8717fe16_de26269d",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "In a valid execution, can it ever happen that the trampoline is set while the code is not? If not, I would just check the trampoline field here and add additional DCHECKs for the invariant above.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549fd046_1a19cbfd",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "For clarity, please call this and the accessor CodeOrBytecode.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e165c20_bd7e48eb",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Wait what? Isn\u0027t it possible that --regexp-tier-up is enabled and initial compilation has taken place, but we do not yet need to tier up?",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bbf39f3_7bd1520b",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Ouch this simultaneous rename of Code-\u003eTrampoline and Bytecode-\u003eCode is confusing, we need to be careful here.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842dbf9b_15f225ad",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Let\u0027s move this into the outer if-else.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed1cbe5_c88a1b5f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Why not \u0027Code\u0027 instead of \u0027auto\u0027? :)",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4ea69e_b96e5836",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "nit: no need for handle creation, use isolate-\u003eheap()-\u003ebuiltin(index) to get the raw code object.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2de2e6d_77943d56",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dece158_5fa1cc89",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Please use the helper.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f440a1_2b500798",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "You can use JumpCodeObject instead.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82adc9e7_b05bf411",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "nit: line-break seems unintended.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ece248_ecdb51ee",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "nit: kJSRegExpObject please to be slightly more explicit. Also below.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abbe5c3_d21c9026",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Hmm.. I\u0027d prefer this to be in builtins-x64.cc, but I see the problem of sharing regexp-specific constants..\n\nWhat about this:\n\n- Expose this as a top level function (outside the regexp macro asm class) and remove the friend class directive above.\n- Declare it also in regexp.h (that is what builtins-x64.cc should include).\n- Define it in regexp-macro-assembler-x64.cc.\n- In builtins-x64, define Generate_RegExpNativeTrampoline and have it just call into the exposed method. (All ASM builtins should be in builtins-x64.cc.)",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0be756f_7f63d890",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-08T08:45:48Z",
+      "side": 1,
+      "message": "Suggestion: Use the helper you added.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
