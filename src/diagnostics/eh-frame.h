@@ -102,11 +102,17 @@ class V8_EXPORT_PRIVATE EhFrameWriter {
     RecordRegisterSavedToStack(RegisterToDwarfCode(name), offset);
   }
 
+  void RecordRegisterSavedToStack(int register_code, int offset);
+
   // The register has not been modified from the previous frame.
   void RecordRegisterNotModified(Register name);
 
+  void RecordRegisterNotModified(int register_code);
+
   // The register follows the rule defined in the CIE.
   void RecordRegisterFollowsInitialRule(Register name);
+
+  void RecordRegisterFollowsInitialRule(int register_code);
 
   void Finish(int code_size);
 
@@ -171,7 +177,7 @@ class V8_EXPORT_PRIVATE EhFrameWriter {
 
   // Internal version that directly accepts a DWARF register code, needed for
   // handling pseudo-registers on some platforms.
-  void RecordRegisterSavedToStack(int register_code, int offset);
+  // void RecordRegisterSavedToStack(int register_code, int offset);
 
   int GetProcedureAddressOffset() const {
     return fde_offset() + EhFrameConstants::kProcedureAddressOffsetInFde;
