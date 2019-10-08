@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb620093_ce81fa15",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-08T14:50:22Z",
+      "side": 1,
+      "message": "FYI but probably not worth it on ia32, but you can always do the add the same value twice trick here as well:\n\n__ j(not_equal, \u0026wide, Label::kNear)\n__ add(bytecode_size_table,\n       Immediate(kIntSize * interpreter::Bytecodes::kBytecodeCount));\n__ bind(\u0026wide);\n__ add(bytecode_size_table,\n       Immediate(kIntSize * interpreter::Bytecodes::kBytecodeCount));\n__ bind(\u0026process_bytecode);\n\nwhich would save you a single unconditional near jump (2 bytes) at the cost of adding twice for extra wide instructions. But probably not worth it.",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 903,
+        "endChar": 75
+      },
+      "revId": "3cb58ae35f4ea4a097065e996acfefd59a4fc5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
