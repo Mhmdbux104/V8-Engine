@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "353193a4_44b6fe9e",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-08T17:59:12Z",
+      "side": 1,
+      "message": "According to the comment, EntryFrameConstants::kCallerFPOffset is the place to find the saved value of Isolate::c_entry_fp_. That value would be very useful when trying to construct a stack of just JS frames (like for the dev tools profiler), but would skip a bunch of frames if the goal is to generate a call stack of native C++ frames, like the test case V8UnwinderTest.UnwindThroughV8Frames does.",
+      "parentUuid": "9b631ae0_64266480",
+      "revId": "af6253179cc9b58146f20855883451989fa07ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0624dcce_afb07f0e",
         "filename": "src/diagnostics/unwinder.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-10-08T10:30:07Z",
       "side": 1,
       "message": "I\u0027m trying to understand this part; where does the extra kSystemPointerSize come from?",
+      "revId": "af6253179cc9b58146f20855883451989fa07ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c61c0a_ef8089c0",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-08T17:59:12Z",
+      "side": 1,
+      "message": "Yeah, this comment is not very good, thanks for pointing that out. What do you think of the updated version?\n\nIn more detail, the JSEntry frame stack looks something like the following (based on https://cs.chromium.org/chromium/src/v8/src/codegen/arm64/macro-assembler-arm64.cc?g\u003d0\u0026l\u003d1287 and https://cs.chromium.org/chromium/src/v8/src/builtins/arm64/builtins-arm64.cc?g\u003d0\u0026l\u003d701 ):\n\npadding                      \u003c- sp points here\nJS entry frame marker\nsaved C entry FP\nstack frame marker\nstack frame marker\nbad frame pointer 0xff...ff  \u003c- fp points here\nsaved registers x19-x28 (10 pointer-size values)\nsaved x29 (fp)\nsaved x30 (lr)\nsaved registers d8-d15 (8 pointer-size values)\n\nkFramePointerOffsetInPushCalleeSavedRegisters is defined as the offset from top-of-stack to the saved frame pointer at the completion of PushCalleeSavedRegisters, but then we have one more pointer: the -1 value that is pushed to make sure nobody dereferences fp directly.",
+      "parentUuid": "0624dcce_afb07f0e",
       "revId": "af6253179cc9b58146f20855883451989fa07ad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
