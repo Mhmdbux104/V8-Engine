@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2071597_93f0e904",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-08T14:52:58Z",
+      "side": 1,
+      "message": "I feel like the int3() goes at the end to stop walking off the end of the Code object, but there\u0027s no need to have one after every non-returnable. So remove this one as the function above says TailCall...",
+      "range": {
+        "startLine": 1119,
+        "startChar": 2,
+        "endLine": 1119,
+        "endChar": 35
+      },
+      "revId": "bd8fa02b85290e1b71f191c93f9d8a3cd1f197b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
