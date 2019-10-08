@@ -1529,7 +1529,39 @@ TF_BUILTIN(StringPrototypeMatchAll, StringBuiltinsAssembler) {
   // 1. Let O be ? RequireObjectCoercible(this value).
   RequireObjectCoercible(context, receiver, method_name);
 
-  // 2. If regexp is neither undefined nor null, then
+  RegExpMatchAllAssembler regexp_asm(state());
+  {
+    Label out(this);
+
+    // 2. If regexp is neither undefined nor null, then
+    //   a. Let isRegExp be ? IsRegExp(regexp).
+    GotoIfNot(regexp_asm.IsRegExp(native_context, maybe_regexp), &out);
+
+    // b. If isRegExp is true, then
+    //   i. Let flags be ? Get(regexp, "flags").
+    TNode<Object> flags = GetProperty(context, maybe_regexp,
+                                      isolate()->factory()->flags_string());
+
+    //  ii. Perform ? RequireObjectCoercible(flags).
+    RequireObjectCoercible(context, flags, "toString");
+
+    // iii. If ? ToString(flags) does not contain "g", throw a
+    //      TypeError exception.
+    TNode<String> flags_string = ToString_Inline(context, flags);
+    TNode<String> global_char_string = StringConstant("g");
+    TNode<Smi> global_ix =
+        CAST(CallBuiltin(Builtins::kStringIndexOf, context, flags_string,
+                         global_char_string, SmiConstant(0)));
+    {
+      Label throw_exception(this, Label::kDeferred);
+      Branch(SmiEqual(global_ix, SmiConstant(-1)), &throw_exception, &out);
+
+      BIND(&throw_exception);
+      ThrowTypeError(context, MessageTemplate::kRegExpGlobalInvokedOnNonGlobal);
+
+      BIND(&out);
+    }
+  }
   //   a. Let matcher be ? GetMethod(regexp, @@matchAll).
   //   b. If matcher is not undefined, then
   //     i. Return ? Call(matcher, regexp, « O »).
@@ -1551,8 +1583,6 @@ TF_BUILTIN(StringPrototypeMatchAll, StringBuiltinsAssembler) {
                                RootIndex::kmatch_all_symbol,
                                Context::REGEXP_MATCH_ALL_FUNCTION_INDEX},
       if_regexp_call, if_generic_call);
-
-  RegExpMatchAllAssembler regexp_asm(state());
 
   // 3. Let S be ? ToString(O).
   TNode<String> s = ToString_Inline(context, receiver);
