@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3fb576f_eed9e0ab",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "I left it for you \u003dD, not sure if that\u0027s what you meant",
+      "parentUuid": "10896d34_fb7f0c87",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c23fa36_e5742870",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b143d9_43865007",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Good idea thanks, this is much cleaner now. I removed the CanGenerateBytecode() stuff too given that we do that by default now so it\u0027s not so important to check for unexpected bytecode generation",
+      "parentUuid": "8c23fa36_e5742870",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "483af005_c59c3270",
+        "filename": "src/objects/code.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b33039_61c5d683",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8717fe16_de26269d",
         "filename": "src/objects/js-regexp-inl.h",
         "patchSetId": 12
@@ -67,6 +121,24 @@
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7575b8_c677468e",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8717fe16_de26269d",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "85c6584a_d2e3d903",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "549fd046_1a19cbfd",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e165c20_bd7e48eb",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 12
@@ -101,6 +191,24 @@
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3acc2b7_16b1d6c4",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "True - I think we don\u0027t hit that because we don\u0027t go to runtime for cases like that",
+      "parentUuid": "2e165c20_bd7e48eb",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "eb5eadb5_fa1811bb",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842dbf9b_15f225ad",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eed1cbe5_c88a1b5f",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 12
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "510d2baa_de68748c",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed1cbe5_c88a1b5f",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f4ea69e_b96e5836",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 12
@@ -166,6 +310,24 @@
       "writtenOn": "2019-10-08T08:45:48Z",
       "side": 1,
       "message": "nit: no need for handle creation, use isolate-\u003eheap()-\u003ebuiltin(index) to get the raw code object.",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac37a6df_bd9c78bb",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "I\u0027d rather not remove handles from an otherwise handlified function without a no_gc scope. I\u0027d be OK with\n1. Add no_gc scope too\n2. Move the ternary inline into the set() call\n3. Leave as is\n\nI\u0027m worried about if we add anything in between that could cause GC or if the code is copied elsewhere.",
+      "parentUuid": "6f4ea69e_b96e5836",
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +368,24 @@
     },
     {
       "key": {
+        "uuid": "45d8cee1_08c9967f",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dece158_5fa1cc89",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95f440a1_2b500798",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 12
@@ -220,6 +400,24 @@
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabccbfe_dd18d8fa",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "nice",
+      "parentUuid": "95f440a1_2b500798",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +438,24 @@
     },
     {
       "key": {
+        "uuid": "294a2da4_9b5a14b4",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82adc9e7_b05bf411",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95ece248_ecdb51ee",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.h",
         "patchSetId": 12
@@ -254,6 +470,24 @@
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6a3bd3_99ebfe28",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ece248_ecdb51ee",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +508,24 @@
     },
     {
       "key": {
+        "uuid": "f0d0b0b4_9755190b",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t understand how this would work - the private constants in RegExpMacroAssemblerX64 won\u0027t be accessible unless we \n1) make them public \n2) use a friend class/method \n3) expose a public method on RegExpMacroAssemblerX64\n\nIf we want to expose Generate_RegExpNativeTrampoline as a public method on RegExpMacroAssemblerX64 that would work, but then we need to include regex-macro-assembler.h from builtins-x64.cc",
+      "parentUuid": "8abbe5c3_d21c9026",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0be756f_7f63d890",
         "filename": "test/cctest/test-regexp.cc",
         "patchSetId": 12
@@ -288,6 +540,24 @@
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3530e64e_6c801b14",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-08T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0be756f_7f63d890",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
