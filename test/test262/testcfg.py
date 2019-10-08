@@ -57,7 +57,6 @@ FEATURE_FLAGS = {
   'optional-chaining': '--harmony-optional-chaining',
   'top-level-await': '--harmony-top-level-await',
   'regexp-match-indices': '--harmony-regexp-match-indices',
-  # https://github.com/tc39/test262/pull/2395
   'regexp-named-groups': '--harmony-regexp-match-indices',
 }
 
