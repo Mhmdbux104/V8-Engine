@@ -30,7 +30,7 @@ class PtrMaybe {
     return value_ ? value_.get() : default_value;
   }
   bool isJust() const { return value_ != nullptr; }
-  std::unique_ptr<T> takeJust() {
+  std::unique_ptr<T> takeJust() && {
     assert(value_);
     return std::move(value_);
   }
@@ -58,10 +58,9 @@ class ValueMaybe {
     return is_just_ ? value_ : default_value;
   }
   bool isJust() const { return is_just_; }
-  // TODO(johannes): |is_just_| isn't reset by this operation -
-  // introduce && to ensure avoiding continued usage of |this|?
-  T takeJust() {
+  T takeJust() && {
     assert(is_just_);
+    is_just_ = false;
     return std::move(value_);
   }
 
