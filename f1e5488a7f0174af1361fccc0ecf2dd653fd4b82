@@ -46,6 +46,30 @@
       "revId": "f1e5488a7f0174af1361fccc0ecf2dd653fd4b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2403105f_9bbc76cb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3535,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T09:49:24Z",
+      "side": 0,
+      "message": "Yes on second thought I agree, thanks :) 👍",
+      "parentUuid": "bde2c382_e93c4b58",
+      "range": {
+        "startLine": 3533,
+        "startChar": 46,
+        "endLine": 3535,
+        "endChar": 45
+      },
+      "revId": "f1e5488a7f0174af1361fccc0ecf2dd653fd4b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
