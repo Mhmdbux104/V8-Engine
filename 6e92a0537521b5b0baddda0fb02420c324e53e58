@@ -22,6 +22,30 @@
       "revId": "6e92a0537521b5b0baddda0fb02420c324e53e58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4421101_ef81cbf0",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-09T11:41:51Z",
+      "side": 1,
+      "message": "I think the problem is that the load is happening unconditionally before the diamond below decides whether to use the result of the load or a Int32Constant(0) instead. The same will happen for out-of-bounds loads that are too large. I think it would be best to push the load into the diamond. Similar to the following ...\n\nDiamond d(graph(), common(),\n          graph()-\u003eNewNode(machine()-\u003eUint32LessThan(), indices[i],\n                           mcgraph_-\u003eInt32Constant(num_lanes)));\nNode* load \u003d graph()-\u003eNewNode(\n            machine()-\u003eLoad(LoadRepresentation::Uint8()), stack_slot,\n            indices[i], effect_input, d.if_true);\nrep_nodes[i] \u003d d.Phi(MachineRepresentation::kWord8, load,\n                     mcgraph_-\u003eInt32Constant(0));\n\nThe above is just a rough sketch, I probably have some typos in there. This will create diamonds where the {IfTrue} node becomes the control input of the loads, forcing it into the true branch. The {Phi} node then picks between that loaded value and {Int32Constant(0)}. The effects of the loads get dropped on the floor, every load just effect-depends on the chain of stores above (i.e. the {effect_input} variable is not updated in this second loop). This should be fine, I don\u0027t see a strong reason to force the loads into an effect chain.",
+      "parentUuid": "b3dadfbb_69f9230f",
+      "range": {
+        "startLine": 1424,
+        "startChar": 11,
+        "endLine": 1424,
+        "endChar": 35
+      },
+      "revId": "6e92a0537521b5b0baddda0fb02420c324e53e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
