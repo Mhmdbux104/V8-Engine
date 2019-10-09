@@ -46,6 +46,30 @@
       "revId": "bd8fa02b85290e1b71f191c93f9d8a3cd1f197b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc166cf9_42f03f02",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T08:40:21Z",
+      "side": 1,
+      "message": "A mistake in that would cause it to hit the ThrowStackOverflow code which would probably show up as an obvious bug.\n\nI guess a counterpoint would be if you\u0027re going to add it here, then why not also after lines 784, 822 and 1115?\n\n(int3 isn\u0027t even applied consistently in this file at the end of builtins that tail-call as their final step).",
+      "parentUuid": "6137d28f_ae6e27bd",
+      "range": {
+        "startLine": 1119,
+        "startChar": 2,
+        "endLine": 1119,
+        "endChar": 35
+      },
+      "revId": "bd8fa02b85290e1b71f191c93f9d8a3cd1f197b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
