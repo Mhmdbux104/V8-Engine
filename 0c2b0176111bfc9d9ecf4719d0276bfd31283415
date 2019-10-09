@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e704a5e1_4e28b876",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T06:10:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3fb576f_eed9e0ab",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c23fa36_e5742870",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 12
@@ -334,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "0c3ae7a9_51a09c58",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T06:10:38Z",
+      "side": 1,
+      "message": "Yep I was thinking of option 2, but no strong opinion. Leave it as-is if you like.",
+      "parentUuid": "ac37a6df_bd9c78bb",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2de2e6d_77943d56",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 12
@@ -520,6 +556,24 @@
       "side": 1,
       "message": "Sorry I don\u0027t understand how this would work - the private constants in RegExpMacroAssemblerX64 won\u0027t be accessible unless we \n1) make them public \n2) use a friend class/method \n3) expose a public method on RegExpMacroAssemblerX64\n\nIf we want to expose Generate_RegExpNativeTrampoline as a public method on RegExpMacroAssemblerX64 that would work, but then we need to include regex-macro-assembler.h from builtins-x64.cc",
       "parentUuid": "8abbe5c3_d21c9026",
+      "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacd06a2_32e570af",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T06:10:38Z",
+      "side": 1,
+      "message": "The private constants in RegExpMacroAssemblerX64 could move to an anonymous namespace in regexp-macro-assembler-x64.cc, where they\u0027d be accessible to both RegExpMacroAssemblerX64 and the implementation of the trampoline body. Does that make sense?",
+      "parentUuid": "f0d0b0b4_9755190b",
       "revId": "0c2b0176111bfc9d9ecf4719d0276bfd31283415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
