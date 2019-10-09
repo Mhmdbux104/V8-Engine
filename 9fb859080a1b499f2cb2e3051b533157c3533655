@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d157c522_fe37398b",
+        "filename": "src/objects/script-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-09T11:43:46Z",
+      "side": 1,
+      "message": "nit: any reason to not use the ternary expression you had before?",
+      "revId": "9fb859080a1b499f2cb2e3051b533157c3533655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f178a6_b0d1b97f",
+        "filename": "src/objects/script-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-09T11:43:46Z",
+      "side": 1,
+      "message": "nit^2: DCHECK_NE (really does not make a difference, but ... something something consistency)",
+      "revId": "9fb859080a1b499f2cb2e3051b533157c3533655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
