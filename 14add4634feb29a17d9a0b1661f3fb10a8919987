@@ -16,6 +16,24 @@
       "revId": "14add4634feb29a17d9a0b1661f3fb10a8919987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398537d9_1bf0fda1",
+        "filename": "src/objects/script.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-09T11:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd2e320_fc91624e",
+      "revId": "14add4634feb29a17d9a0b1661f3fb10a8919987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
