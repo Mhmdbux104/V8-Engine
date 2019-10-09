@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2bca19f5_f071c1b7",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T05:44:52Z",
+      "side": 1,
+      "message": "I meant, we should use function descriptor constant to construct the num parameters mask. E.g.:\n\n static const int kNumParametersMask \u003d ~kHasFunctionDescriptorBitMask;\n\nOut of curiosity, where does the 0x1FF come from?",
+      "parentUuid": "14c9ddd3_74103bf0",
+      "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29324ac7_6b349369",
         "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
         "patchSetId": 18
