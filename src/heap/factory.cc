@@ -4,6 +4,7 @@
 
 #include "src/heap/factory.h"
 
+#include <iostream>
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
 #include "src/base/bits.h"
@@ -137,9 +138,11 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     result.set_map_after_allocation(*factory->code_map(), SKIP_WRITE_BARRIER);
     code = handle(Code::cast(result), isolate_);
     DCHECK(IsAligned(code->address(), kCodeAlignment));
+#ifndef V8_ENABLE_RUST_MMTK
     DCHECK_IMPLIES(
         !heap->memory_allocator()->code_range().is_empty(),
         heap->memory_allocator()->code_range().contains(code->address()));
+#endif
 
     constexpr bool kIsNotOffHeapTrampoline = false;
     const bool has_unwinding_info = code_desc_.unwinding_info != nullptr;
@@ -1936,7 +1939,9 @@ Map Factory::InitializeMap(Map map, InstanceType type, int instance_size,
   map.set_constructor_or_backpointer(*null_value(), SKIP_WRITE_BARRIER);
   map.set_instance_size(instance_size);
   if (map.IsJSObjectMap()) {
+#ifndef V8_ENABLE_RUST_MMTK
     DCHECK(!ReadOnlyHeap::Contains(map));
+#endif
     map.SetInObjectPropertiesStartInWords(instance_size / kTaggedSize -
                                           inobject_properties);
     DCHECK_EQ(map.GetInObjectProperties(), inobject_properties);
@@ -2635,8 +2640,10 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
   // The trampoline code object must inherit specific flags from the original
   // builtin (e.g. the safepoint-table offset). We set them manually here.
   {
+#ifndef V8_ENABLE_RUST_MMTK
     MemoryChunk* chunk = MemoryChunk::FromHeapObject(*result);
     CodePageMemoryModificationScope code_allocation(chunk);
+#endif
 
     const bool set_is_off_heap_trampoline = true;
     const int stack_slots =

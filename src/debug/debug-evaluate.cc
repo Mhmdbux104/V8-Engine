@@ -1016,6 +1016,9 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtins::Name caller,
 
 // static
 void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
+  if (FLAG_enable_rust_mmtk) {
+    return;
+  }
   // TODO(yangguo): also check runtime calls.
   bool failed = false;
   bool sanity_check = false;
