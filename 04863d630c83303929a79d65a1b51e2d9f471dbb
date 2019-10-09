@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7eeb2a0_c62ee6bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "An allow-list kinda implies a whitelist to me, while what we actually have is a blacklist of builtins that are not put in RO_SPACE. \n\nI think that\u0027s worth pointing out (e.g. by saying \u0027disallow-list of builtins that must\u0027), since the blacklist is not inherently robust vs. future builtin additions. Or would it be possible to change to a whitelist or did you intentionally choose this approach?",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4deef2_c33170e3",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "Nit: does this have to be conditional? What about\n\n return Factory::CodeBuilder builder(isolate, desc, Code::BUILTIN)\n    .set_read_only_data_container(kind_specfic_flags)\n    .set_self_reference(generator.CodeObject())\n    .set_read_only(!generate_jump_to_instruction_stream)\n    .Build();",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caee2daf_3469d862",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "can can",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cafdb1c_6aa115b5",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "Please clarify that there is a way, and we use it for jitless mode, sadly it has runtime perf \u0026 memory overhead.",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d748b19_d63e95d0",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "Except the blacklisted ones?",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bbb8178_c3028f87",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "Note due to the way pc-relative calls are implemented, this DCHECK is not correct. At mksnapshot-time, all builtin-to-builtin calls go through this path and are later patched up to be a pc-relative call directly to the .text-embedded instruction area.\n\nCalls are generated here: https://cs.chromium.org/chromium/src/v8/src/codegen/x64/macro-assembler-x64.cc?l\u003d1613\u0026rcl\u003d50e5ba2dd3e763aa78740945c04555d859a6e502\nAnd patching here: https://cs.chromium.org/chromium/src/v8/src/snapshot/embedded/embedded-data.cc?l\u003d140\u0026rcl\u003d50e5ba2dd3e763aa78740945c04555d859a6e502",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

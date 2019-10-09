@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "76250a6e_8a621afe",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "Here\u0027s a somewhat similar spot where we simply pad with 0xcc: https://cs.chromium.org/chromium/src/v8/src/codegen/assembler.cc?l\u003d202\u0026rcl\u003d50e5ba2dd3e763aa78740945c04555d859a6e502\n\nI agree the Abort name is confusing, what about Trap()?",
+      "parentUuid": "6a0bfcbc_36b98213",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b004888e_2ba9e7e1",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 14
@@ -425,6 +443,24 @@
     },
     {
       "key": {
+        "uuid": "24324bad_b3a746de",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "See also a following comment about pc-relative calls, I don\u0027t think the DCHECK here is correct, regardless of its name.\n\n\u003e Future readers can always read the doc comment for the IsExecutable method which clearly states it will return false for embedded builtin Code objects in read_only_space.\n\u003e \n\u003e Forcing all code that wants to make this check to first extract the builtin_index and then call an overly verbose static method doesn\u0027t really strike me as aiding readability.\n\nOkay I think we just have to disagree here. In my opinion it\u0027s an advantage for weird special cases to have long, unwieldy, and descriptive names.\n\nIt is not necessary to force extraction of builtin_index, the proposed static Builtins method could just take a Code object like other similar methods do. \n\n\u003e \n\u003e If you really want I could call the method Is(Not)NonExecutableBuiltinCode.\n\u003e \n\u003e Omitting the DCHECKS and hitting this problem only when the code actually gets executed seems even worse.\n\nJust to point out, for callsite where the Code object isn\u0027t known statically, that is still the current behavior.",
+      "parentUuid": "329a3565_9266ab3e",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b67b35f_100455e7",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 14
@@ -638,6 +674,24 @@
     },
     {
       "key": {
+        "uuid": "e2636110_cdb6a0cf",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t really understand why you want this.\n\nMy motivation is 1. grepping for CodeObjectIsExecutable would lead directly to all relevant spots, 2. the new read_only_ flag would not be needed, 3. it is immediately clear when reading this function why a code object could be read-only. \n\nI don\u0027t feel too strongly about this. If you do, go ahead with read_only_.\n\n\u003e The code calling the CodeBuilder already knows whether it\u0027s generating a read-only code object and so is in the best place to make that decision. It will only ever be read-only in mksnapshot, so I don\u0027t see the advantage of pushing that check into BuildInternal where it will be on the path of every single Code object creation.",
+      "parentUuid": "dd280349_24e9ee73",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c0309dd_237abf71",
         "filename": "src/heap/heap.cc",
         "patchSetId": 14
@@ -843,6 +897,24 @@
       "side": 1,
       "message": "There\u0027s a third option, which is to keep the test disabled for now and add a TODO to both remove it and the feature under test.\n\nI can land that once this is done, but for now I want to get this done, so I can stop more builtin trampoline uses getting landed. (See ever-expanding allow-list in builtins.cc, which I think is down to WASM but I haven\u0027t had time to explore it yet).",
       "parentUuid": "7204da64_487ebd1d",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38b7aa22_efab1ffc",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T11:59:29Z",
+      "side": 1,
+      "message": "\u003e There\u0027s a third option, which is to keep the test disabled for now and add a TODO to both remove it and the feature under test.\n\nOkay, if removal of this configuration happens soon.\n\n\u003e I can land that once this is done, but for now I want to get this done, so I can stop more builtin trampoline uses getting landed. (See ever-expanding allow-list in builtins.cc, which I think is down to WASM but I haven\u0027t had time to explore it yet).\n\nI think these are false-positives due to the IsExecutable DCHECK.",
+      "parentUuid": "94cb3c68_ad12d72e",
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
