@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30960d0e_905747c5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-10-09T23:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bcdd549_eaabba07",
+      "range": {
+        "startLine": 2064,
+        "startChar": 7,
+        "endLine": 2064,
+        "endChar": 26
+      },
+      "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a16947_ff1cceaa",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "43efc8a4_64dacfe7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-10-09T23:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a16947_ff1cceaa",
+      "range": {
+        "startLine": 2067,
+        "startChar": 3,
+        "endLine": 2068,
+        "endChar": 15
+      },
+      "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e911f9fe_789e8b5d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-10-08T16:19:36Z",
       "side": 1,
       "message": "Why was this added here compared to previously were we just checked property-\u003eNeedsHomeObjectOnClassPrototype()?",
+      "range": {
+        "startLine": 2208,
+        "startChar": 6,
+        "endLine": 2211,
+        "endChar": 7
+      },
+      "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a88f2a7_a028c9ac",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-10-09T23:58:23Z",
+      "side": 1,
+      "message": "Because we also create the closures for the private methods here now, previously they were created in a loop before, and this loop used to only pick the ones that need the home objects to set the home objects.",
+      "parentUuid": "e911f9fe_789e8b5d",
       "range": {
         "startLine": 2208,
         "startChar": 6,
