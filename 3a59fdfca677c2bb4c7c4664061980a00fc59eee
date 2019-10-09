@@ -117,6 +117,30 @@
       "revId": "3a59fdfca677c2bb4c7c4664061980a00fc59eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e8fdf11_bf3731a4",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-09T15:25:41Z",
+      "side": 1,
+      "message": "After offline-discussion I\u0027ve now added this assertion in the latest upload.",
+      "parentUuid": "6b69a9d4_a8b8eff5",
+      "range": {
+        "startLine": 367,
+        "startChar": 3,
+        "endLine": 367,
+        "endChar": 40
+      },
+      "revId": "3a59fdfca677c2bb4c7c4664061980a00fc59eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
