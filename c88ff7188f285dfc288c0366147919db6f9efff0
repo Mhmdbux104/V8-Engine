@@ -46,6 +46,30 @@
       "revId": "c88ff7188f285dfc288c0366147919db6f9efff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494cd8f6_6a322d46",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-09T18:32:04Z",
+      "side": 1,
+      "message": "Sorry for being too unspecific in this comment.\nI think we can actually go further and wrap all the constants for all platforms. Also, some comments are now redundant.\nI uploaded my proposal here: https://crrev.com/c/1850371\nWDYT about landing that instead?",
+      "parentUuid": "65bc7408_15a5f7ef",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "c88ff7188f285dfc288c0366147919db6f9efff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
