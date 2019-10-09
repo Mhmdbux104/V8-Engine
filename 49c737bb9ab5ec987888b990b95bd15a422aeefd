@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e5fd683_68a6541b",
+        "filename": "include/v8.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 8895,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-09T20:24:00Z",
+      "side": 1,
+      "message": "Done (and changed SetReturn to PushReturn for consistency.)",
+      "parentUuid": "0b21b21b_149dad84",
+      "range": {
+        "startLine": 8895,
+        "startChar": 14,
+        "endLine": 8895,
+        "endChar": 22
+      },
+      "revId": "49c737bb9ab5ec987888b990b95bd15a422aeefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4da3060_52f1b7e8",
         "filename": "include/v8.h",
         "patchSetId": 42
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-30T14:30:46Z",
       "side": 1,
       "message": "I think you should use ReadUnalignedValue\u003cT\u003e here.",
+      "range": {
+        "startLine": 8899,
+        "startChar": 11,
+        "endLine": 8899,
+        "endChar": 15
+      },
+      "revId": "49c737bb9ab5ec987888b990b95bd15a422aeefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72c9de3_92be1a36",
+        "filename": "include/v8.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 8899,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-09T20:24:00Z",
+      "side": 1,
+      "message": "It can\u0027t easily be used, since it\u0027s in v8::base. I think a memcpy is appropriate though, as we\u0027re only passing Wasm types, which are all trivially copyable. Done.",
+      "parentUuid": "a4da3060_52f1b7e8",
       "range": {
         "startLine": 8899,
         "startChar": 11,
