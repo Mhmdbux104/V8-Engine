@@ -16,6 +16,24 @@
       "revId": "a212e615c8e01ddc465e58a1b6aee6e6605316b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecbc1440_5c24520f",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-09T23:57:33Z",
+      "side": 1,
+      "message": "We have never hit this case:\n1. Looking at https://cs.chromium.org/chromium/src/v8/src/compiler/wasm-compiler.cc?l\u003d3749-3758\u0026rcl\u003debc6287acbe767c37bdacb75df5fad952606a591 we hit the case where unaligned loads of s128 is supported, because\n2. https://cs.chromium.org/chromium/src/v8/src/compiler/backend/arm/instruction-selector-arm.cc?l\u003d2739-2746\u0026rcl\u003debc6287acbe767c37bdacb75df5fad952606a591 we only mark f32 and f64 and requiring alignments\n3. so this case here for kSimd128 is effectively dead and thus can be removed",
+      "parentUuid": "de1bcd1d_7b9775d3",
+      "revId": "a212e615c8e01ddc465e58a1b6aee6e6605316b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
