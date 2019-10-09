@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c49d62ec_6ea9c2fe",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-09T09:01:52Z",
+      "side": 1,
+      "message": "s390 features are still listed here.\nI would propose to solve the problem by wrapping parts of this enum in platform-specific enums, like\n\nenum CpuFeature {\n  ...\n#ifdef V8_TARGET_ARCH_PPC\n  ...\n#elif V8_TARGET_ARCH_S390X\n  ...\n#endif\n\n  NUMBER_OF_CPU_FEATURES\n};",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "c88ff7188f285dfc288c0366147919db6f9efff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
