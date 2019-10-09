@@ -16,6 +16,24 @@
       "revId": "12b22b51985508dddbcb94c05268f0e11a54f26c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c2fbb9_a78d9c56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-09T11:59:19Z",
+      "side": 1,
+      "message": "As I\u0027ve mentioned before, I\u0027m confident the bug in question can be fixed. There might be another, more serious bug but that\u0027s still unconfirmed. But independent of all that, I want to understand if this extra complexity is still needed.",
+      "parentUuid": "95f97db8_604a99e4",
+      "revId": "12b22b51985508dddbcb94c05268f0e11a54f26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
