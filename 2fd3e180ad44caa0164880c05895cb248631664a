@@ -16,6 +16,24 @@
       "revId": "2fd3e180ad44caa0164880c05895cb248631664a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ccec2bf_a08986ee",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-10-09T07:22:11Z",
+      "side": 0,
+      "message": "We run the testrunner of the builds themselves, therefore this change seems okay",
+      "parentUuid": "4568f4a6_7b0b14bb",
+      "revId": "2fd3e180ad44caa0164880c05895cb248631664a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
