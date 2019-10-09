@@ -230,6 +230,7 @@ namespace internal {
   V(JS_V8_BREAK_ITERATOR_TYPE)      \
   V(JS_COLLATOR_TYPE)               \
   V(JS_DATE_TIME_FORMAT_TYPE)       \
+  V(JS_DISPLAY_NAMES_TYPE)          \
   V(JS_LIST_FORMAT_TYPE)            \
   V(JS_LOCALE_TYPE)                 \
   V(JS_NUMBER_FORMAT_TYPE)          \
