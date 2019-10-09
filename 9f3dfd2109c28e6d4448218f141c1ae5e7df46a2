@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e3ddc1b_ab3ab458",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-09T13:00:43Z",
+      "side": 1,
+      "message": "This is only true for JSReceiver and String I suppose?",
+      "revId": "9f3dfd2109c28e6d4448218f141c1ae5e7df46a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
