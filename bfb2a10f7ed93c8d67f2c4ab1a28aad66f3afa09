@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3d43a67d_e628da0b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-09T14:41:06Z",
+      "side": 1,
+      "message": "After an offline discussion, we will do this as a followup cl to see the impact on code size and performance. For now leaving this as is. There are also other ideas we may want to explore like calling the c++ ScriptContextTable::Lookup instead of implementing it here.",
+      "parentUuid": "23543294_579d99d1",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e990805a_9ba3f402",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 3
@@ -88,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "28c26262_80e080c5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2892,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-09T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c7e938_3fdf93c8",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ae08488_a6b82e9a",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 3
@@ -119,6 +155,24 @@
       "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204299c3_f3485a72",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-09T14:41:06Z",
+      "side": 1,
+      "message": "After discussion, added a comment.",
+      "parentUuid": "448b3770_da414a7f",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
