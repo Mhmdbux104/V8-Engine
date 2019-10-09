@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de1bcd1d_7b9775d3",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-09T23:38:39Z",
+      "side": 1,
+      "message": "I\u0027m confused about this works, shouldn\u0027t the SIMD UnalignedLoad be called with  MachineRepresentation::kSimd128? How does this work otherwise?",
+      "revId": "a212e615c8e01ddc465e58a1b6aee6e6605316b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
