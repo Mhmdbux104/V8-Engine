@@ -38,20 +38,23 @@ enum CpuFeature {
   MIPSr2,
   MIPSr6,
   MIPS_SIMD,  // MSA instructions
-  // PPC
+// PPC
+#ifdef V8_TARGET_ARCH_PPC
   FPR_GPR_MOV,
   LWSYNC,
   ISELECT,
   VSX,
   MODULO,
+#elif V8_TARGET_ARCH_S390X
   // S390
   DISTINCT_OPS,
   GENERAL_INSTR_EXT,
   FLOATING_POINT_EXT,
   VECTOR_FACILITY,
   VECTOR_ENHANCE_FACILITY_1,
+  VECTOR_ENHANCE_FACILITY_2,
   MISC_INSTR_EXT2,
-
+#endif
   NUMBER_OF_CPU_FEATURES,
 
   // ARM feature aliases (based on the standard configurations above).
