@@ -13,7 +13,6 @@
 
 namespace v8 {
 namespace internal {
-
 void ReadOnlyDeserializer::DeserializeInto(Isolate* isolate) {
   Initialize(isolate);
 
