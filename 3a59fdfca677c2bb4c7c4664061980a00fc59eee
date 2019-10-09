@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7d78298_8515fd81",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-09T15:03:43Z",
+      "side": 1,
+      "message": "Agreed, I\u0027ve renamed it to slot_offset.",
+      "parentUuid": "d6daca2c_f179b762",
+      "range": {
+        "startLine": 341,
+        "startChar": 19,
+        "endLine": 341,
+        "endChar": 36
+      },
+      "revId": "3a59fdfca677c2bb4c7c4664061980a00fc59eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5d82c4b_692e5b4d",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-09T14:53:32Z",
       "side": 1,
       "message": "Can we assert that the slot_set consists only of buckets by checking their sizes?",
+      "range": {
+        "startLine": 367,
+        "startChar": 3,
+        "endLine": 367,
+        "endChar": 40
+      },
+      "revId": "3a59fdfca677c2bb4c7c4664061980a00fc59eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b69a9d4_a8b8eff5",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-10-09T15:03:43Z",
+      "side": 1,
+      "message": "I think we already do this in slot-set.h: https://cs.chromium.org/chromium/src/v8/src/heap/slot-set.h?q\u003dslot-set.h\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d346",
+      "parentUuid": "b5d82c4b_692e5b4d",
       "range": {
         "startLine": 367,
         "startChar": 3,
