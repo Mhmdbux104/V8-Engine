@@ -22,6 +22,30 @@
       "revId": "3cb58ae35f4ea4a097065e996acfefd59a4fc5cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a152b716_2e500022",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-09T11:47:51Z",
+      "side": 1,
+      "message": "Yeah, I thought about that but since we don\u0027t have conditional adds like in Arm it is not a clear improvement.",
+      "parentUuid": "eb620093_ce81fa15",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 903,
+        "endChar": 75
+      },
+      "revId": "3cb58ae35f4ea4a097065e996acfefd59a4fc5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
