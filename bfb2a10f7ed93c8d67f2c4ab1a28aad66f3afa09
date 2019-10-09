@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "23543294_579d99d1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-09T12:01:17Z",
+      "side": 1,
+      "message": "The LoadGlobalIC_NoFeedback() doesn\u0027t look like a lot of code. How about just inlining it here instead of calling a stub? I guess the builtins code size will not grow too much.",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e990805a_9ba3f402",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 3
@@ -36,6 +53,41 @@
     },
     {
       "key": {
+        "uuid": "9255e0e4_37c89679",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-09T12:01:17Z",
+      "side": 1,
+      "message": "No. LoadGlobalIC is used when we load global via var declaration.",
+      "parentUuid": "e990805a_9ba3f402",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57c7e938_3fdf93c8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2892,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-09T12:01:17Z",
+      "side": 1,
+      "message": "Please move the ScriptContextTable::Lookup replica to AccessorAssembler::ScriptContextTableLookup().",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ae08488_a6b82e9a",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 3
@@ -47,6 +99,23 @@
       "writtenOn": "2019-10-07T09:38:41Z",
       "side": 1,
       "message": "I think simple pointer check is sufficient here since name would be internalized string. Do we need a check here? I copied the logic from here: https://cs.chromium.org/chromium/src/v8/src/objects/scope-info.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d795",
+      "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "448b3770_da414a7f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-09T12:01:17Z",
+      "side": 1,
+      "message": "DCHECK(IsLoadICKind(kind));\nFor other kinds we must use other LoadIC classes.\n\nNote that for Runtime_LoadNoFeedbackIC_Miss we don\u0027t need to pass the kind. We need it only for \"Runtime_LoadGlobalNoFeedbackIC_Miss\" case.",
       "revId": "bfb2a10f7ed93c8d67f2c4ab1a28aad66f3afa09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
