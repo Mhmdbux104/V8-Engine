@@ -33,6 +33,23 @@
       "revId": "47bc23d9599eccd4f56a578e0bb57c7226751cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd85bc6_d81ef6c5",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T06:28:31Z",
+      "side": 1,
+      "message": "Oh and we still need to initialize the kRootRegister here, right?",
+      "revId": "47bc23d9599eccd4f56a578e0bb57c7226751cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
