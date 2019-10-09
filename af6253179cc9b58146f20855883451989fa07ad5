@@ -105,6 +105,24 @@
       "revId": "af6253179cc9b58146f20855883451989fa07ad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd74077c_bd9e62cc",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T05:38:19Z",
+      "side": 1,
+      "message": "Also, I think your layout description in this gerrit comment would be useful to have in the code as well.",
+      "parentUuid": "aab00d35_bfb8dbdd",
+      "revId": "af6253179cc9b58146f20855883451989fa07ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
