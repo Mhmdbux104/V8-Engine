@@ -101,6 +101,24 @@
       "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ecb8247_19ce0503",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-09T12:39:48Z",
+      "side": 1,
+      "message": "Dan pointed out that IsExecutable covers this case by checking for is_off_heap_trampoline; off-heap trampolines are only created *after* generating builtins, so all builtin code objects will at that point count as \u0027Executable\u0027.",
+      "parentUuid": "2bbb8178_c3028f87",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
