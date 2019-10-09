@@ -76,6 +76,7 @@ class ObjectData : public ZoneObject {
 
     CHECK_NOT_NULL(broker->isolate()->handle_scope_data()->canonical_scope);
   }
+  bool IsUsed() const { return used_; }
 
 #define DECLARE_IS_AND_AS(Name) \
   bool Is##Name() const;        \
@@ -83,13 +84,23 @@ class ObjectData : public ZoneObject {
   HEAP_BROKER_OBJECT_LIST(DECLARE_IS_AND_AS)
 #undef DECLARE_IS_AND_AS
 
-  Handle<Object> object() const { return object_; }
-  ObjectDataKind kind() const { return kind_; }
-  bool is_smi() const { return kind_ == kSmi; }
+  Handle<Object> object() const {
+    used_ = true;
+    return object_;
+  }
+  ObjectDataKind kind() const {
+    used_ = true;
+    return kind_;
+  }
+  bool is_smi() const {
+    used_ = true;
+    return kind_ == kSmi;
+  }
 
  private:
   Handle<Object> const object_;
   ObjectDataKind const kind_;
+  mutable bool used_ = false;
 };
 
 class HeapObjectData : public ObjectData {
@@ -1911,6 +1922,7 @@ class CodeData : public HeapObjectData {
   Name##Data* ObjectData::As##Name() {                                    \
     CHECK_EQ(kind(), kSerializedHeapObject);                              \
     CHECK(Is##Name());                                                    \
+    used_ = true;                                                         \
     return static_cast<Name##Data*>(this);                                \
   }
 HEAP_BROKER_OBJECT_LIST(DEFINE_IS_AND_AS)
@@ -2261,6 +2273,45 @@ void JSHeapBroker::StopSerializing() {
 }
 
 void JSHeapBroker::Retire() {
+  TRACE_BROKER_MISSING(this, " --- Ref types analysis ---");
+  // Usage counts
+  static size_t used = 0, unused = 0;
+  for (RefsMap::Entry* ref = refs_->Start(); ref != nullptr;
+       ref = refs_->Next(ref)) {
+    if (ref->value->IsUsed()) {
+      ++used;
+    } else {
+      ++unused;
+    }
+  }
+
+  TRACE_BROKER_MISSING(this, "Used: " << used);
+  TRACE_BROKER_MISSING(this, "Unused: " << unused);
+
+  // Ref types analysis
+  static size_t smis = 0;
+  static size_t instance_types[LAST_TYPE + 1] = {0};
+  for (RefsMap::Entry* ref = refs_->Start(); ref != nullptr;
+       ref = refs_->Next(ref)) {
+    if (ref->value->is_smi()) {
+      ++smis;
+    } else {
+      InstanceType instance_type =
+          static_cast<const HeapObjectData*>(ref->value)
+              ->map()
+              ->instance_type();
+      CHECK_LE(FIRST_TYPE, instance_type);
+      CHECK_LE(instance_type, LAST_TYPE);
+      ++instance_types[instance_type];
+    }
+  }
+
+  TRACE_BROKER_MISSING(this, "Smis: " << smis);
+  for (uint16_t i = FIRST_TYPE; i <= LAST_TYPE; ++i) {
+    if (instance_types[i] == 0) continue;
+    TRACE_BROKER_MISSING(this, InstanceType(i) << ": " << instance_types[i]);
+  }
+
   CHECK_EQ(mode_, kSerialized);
   TRACE(this, "Retiring");
   mode_ = kRetired;
