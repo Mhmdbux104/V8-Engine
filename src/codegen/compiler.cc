@@ -449,7 +449,7 @@ void EnsureSharedFunctionInfosArrayOnScript(ParseInfo* parse_info,
   }
   Handle<WeakFixedArray> infos(isolate->factory()->NewWeakFixedArray(
       parse_info->max_function_literal_id() + 1));
-  parse_info->script()->set_shared_function_infos(*infos);
+  parse_info->script()->set_raw_shared_function_infos(*infos);
 }
 
 void SetSharedFunctionFlagsFromLiteral(FunctionLiteral* literal,

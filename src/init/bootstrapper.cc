@@ -612,7 +612,7 @@ Handle<JSFunction> Genesis::CreateEmptyFunction() {
   Handle<Script> script = factory()->NewScript(source);
   script->set_type(Script::TYPE_NATIVE);
   Handle<WeakFixedArray> infos = factory()->NewWeakFixedArray(2);
-  script->set_shared_function_infos(*infos);
+  script->set_raw_shared_function_infos(*infos);
   empty_function->shared().set_raw_scope_info(
       ReadOnlyRoots(isolate()).empty_function_scope_info());
   empty_function->shared().DontAdaptArguments();

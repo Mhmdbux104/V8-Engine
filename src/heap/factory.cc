@@ -1653,8 +1653,8 @@ Handle<Script> Factory::NewScriptWithId(Handle<String> source, int script_id) {
   script->set_line_ends(roots.undefined_value());
   script->set_eval_from_shared_or_wrapped_arguments(roots.undefined_value());
   script->set_eval_from_position(0);
-  script->set_shared_function_infos(*empty_weak_fixed_array(),
-                                    SKIP_WRITE_BARRIER);
+  script->set_raw_shared_function_infos(*empty_weak_fixed_array(),
+                                        SKIP_WRITE_BARRIER);
   script->set_flags(0);
   script->set_host_defined_options(*empty_fixed_array());
   Handle<WeakArrayList> scripts = script_list();
@@ -1683,8 +1683,8 @@ Handle<Script> Factory::CloneScript(Handle<Script> script) {
   new_script->set_line_ends(ReadOnlyRoots(heap).undefined_value());
   new_script->set_eval_from_shared_or_wrapped_arguments(
       script->eval_from_shared_or_wrapped_arguments());
-  new_script->set_shared_function_infos(*empty_weak_fixed_array(),
-                                        SKIP_WRITE_BARRIER);
+  new_script->set_raw_shared_function_infos(*empty_weak_fixed_array(),
+                                            SKIP_WRITE_BARRIER);
   new_script->set_eval_from_position(script->eval_from_position());
   new_script->set_flags(script->flags());
   new_script->set_host_defined_options(script->host_defined_options());
