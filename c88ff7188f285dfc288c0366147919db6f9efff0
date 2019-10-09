@@ -22,6 +22,30 @@
       "revId": "c88ff7188f285dfc288c0366147919db6f9efff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bc7408_15a5f7ef",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-09T18:15:12Z",
+      "side": 1,
+      "message": "Thank you, I have changed the implementation.",
+      "parentUuid": "c49d62ec_6ea9c2fe",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "c88ff7188f285dfc288c0366147919db6f9efff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
