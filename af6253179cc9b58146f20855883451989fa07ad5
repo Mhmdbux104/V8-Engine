@@ -123,6 +123,24 @@
       "revId": "af6253179cc9b58146f20855883451989fa07ad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f887c80_26c69153",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-09T20:06:39Z",
+      "side": 1,
+      "message": "Great points, thanks! I think patchset 4 makes these relationships a lot clearer. I\u0027m also unsetting your code-review vote because I made some bigger changes and I\u0027d appreciate another look:\n1. We had special cases here for JSEntry but not JSConstructEntry or JSRunMicrotasksEntry, which have the same frame shape, so I added them.\n2. I noticed that upon returning from TryUnwindV8Frames, the FP and PC were reported correctly but the SP was not. RtlVirtualUnwind worked fine despite the incorrect stack pointer, so the test passed, but ideally we wouldn\u0027t rely on that behavior. I\u0027ve updated the final_sp computation to do the right thing and skip past the 8 extra saved-register spaces.",
+      "parentUuid": "cd74077c_bd9e62cc",
+      "revId": "af6253179cc9b58146f20855883451989fa07ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
