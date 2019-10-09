@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "af3621f2_3570307a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T11:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d37eae2_5d5fdb3e",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca7fe28c_b59d55b6",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 14
@@ -157,6 +175,24 @@
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0bfcbc_36b98213",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T11:02:39Z",
+      "side": 1,
+      "message": "Done. \n\nI\u0027ve added a new TurboAssemblerBase virtual method: Abort() which does the \"int3\". Possibly needs a different name because there\u0027s also Abort(AbortReason). I could also factor that out into its own CL. There may be other code that could benefit from it.",
+      "parentUuid": "ab77e3b1_3884a324",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -371,6 +407,24 @@
     },
     {
       "key": {
+        "uuid": "329a3565_9266ab3e",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T11:02:39Z",
+      "side": 1,
+      "message": "Future readers can always read the doc comment for the IsExecutable method which clearly states it will return false for embedded builtin Code objects in read_only_space.\n\nForcing all code that wants to make this check to first extract the builtin_index and then call an overly verbose static method doesn\u0027t really strike me as aiding readability.\n\nIf you really want I could call the method Is(Not)NonExecutableBuiltinCode.\n\nOmitting the DCHECKS and hitting this problem only when the code actually gets executed seems even worse.",
+      "parentUuid": "d645ee60_45e17f87",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b67b35f_100455e7",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 14
@@ -421,6 +475,24 @@
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8fd2670_66d8ea25",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T11:02:39Z",
+      "side": 1,
+      "message": "Yes because CodeVerify is called after the Code object is created by the Factory but before the rest of the trampoline setup is complete.",
+      "parentUuid": "614d9a80_6b7d81db",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -477,6 +549,24 @@
     },
     {
       "key": {
+        "uuid": "1e19ed8f_54e289ec",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T11:02:39Z",
+      "side": 1,
+      "message": "Indeed I did.",
+      "parentUuid": "5ab47558_ff892c95",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2311228f_318f1715",
         "filename": "src/heap/factory.cc",
         "patchSetId": 14
@@ -524,6 +614,24 @@
       "side": 1,
       "message": "A possibility would be to use Isolate::IsGeneratingEmbeddedBuiltins in combination with Builtins::CodeObjectIsExecutable(builtin_index). IsGeneratingEmbeddedBuiltins returns true while generating the original Code objects, false when constructing the trampolines.",
       "parentUuid": "16646619_a616c262",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd280349_24e9ee73",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T11:02:39Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why you want this.\n\nThe code calling the CodeBuilder already knows whether it\u0027s generating a read-only code object and so is in the best place to make that decision. It will only ever be read-only in mksnapshot, so I don\u0027t see the advantage of pushing that check into BuildInternal where it will be on the path of every single Code object creation.",
+      "parentUuid": "75a76443_5761d8bd",
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -720,6 +828,24 @@
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94cb3c68_ad12d72e",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-09T11:02:39Z",
+      "side": 1,
+      "message": "There\u0027s a third option, which is to keep the test disabled for now and add a TODO to both remove it and the feature under test.\n\nI can land that once this is done, but for now I want to get this done, so I can stop more builtin trampoline uses getting landed. (See ever-expanding allow-list in builtins.cc, which I think is down to WASM but I haven\u0027t had time to explore it yet).",
+      "parentUuid": "7204da64_487ebd1d",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
