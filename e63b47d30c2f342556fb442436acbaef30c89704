@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97a5293d_2e656ea2",
+        "filename": "src/codegen/ppc/constants-ppc.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-09T03:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d7a064_d501375c",
+      "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55d97846_913c4cec",
         "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
         "patchSetId": 18
@@ -30,6 +48,24 @@
       "writtenOn": "2019-10-08T10:55:47Z",
       "side": 1,
       "message": "Please use the shift constant here to construct the mask. I\u0027d suggest something like\n\n int misc_field \u003d MiscField::decode(instr-\u003eopcode());\n num_parameters \u003d misc_field \u0026 kNumParametersMask;\n has_function_descriptor \u003d (misc_field \u0026 kHasFunctionDescriptorBitMask) !\u003d 0;",
+      "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c9ddd3_74103bf0",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-09T03:24:44Z",
+      "side": 1,
+      "message": "Thank you, kHasFunctionDescriptorBitMask is now being used here.",
+      "parentUuid": "55d97846_913c4cec",
       "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8135a71e_24ba75bf",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-09T03:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29324ac7_6b349369",
+      "revId": "e63b47d30c2f342556fb442436acbaef30c89704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
