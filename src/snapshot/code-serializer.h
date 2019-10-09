@@ -127,6 +127,7 @@ class SerializedCodeData : public SerializedData {
   ScriptData* GetScriptData();
 
   std::vector<Reservation> Reservations() const;
+  // Memory returned is owned by the callee.
   Vector<const byte> Payload() const;
 
   static uint32_t SourceHash(Handle<String> source,
