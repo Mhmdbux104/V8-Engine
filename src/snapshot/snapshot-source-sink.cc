@@ -38,7 +38,7 @@ void SnapshotByteSink::Append(const SnapshotByteSink& other) {
 
 int SnapshotByteSource::GetBlob(const byte** data) {
   int size = GetInt();
-  CHECK(position_ + size <= length_);
+  CHECK(position_ + size <= data_.length());
   *data = &data_[position_];
   Advance(size);
   return size;
