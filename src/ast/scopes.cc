@@ -286,6 +286,7 @@ void Scope::SetDefaults() {
   private_name_lookup_skips_outer_class_ = false;
 
   must_use_preparsed_scope_data_ = false;
+  is_repl_mode_scope_ = false;
 }
 
 bool Scope::HasSimpleParameters() {
@@ -345,6 +346,9 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
       // avoid nesting script scopes.
       if (deserialization_mode == DeserializationMode::kIncludingVariables) {
         script_scope->SetScriptScopeInfo(handle(scope_info, isolate));
+        if (scope_info.IsREPLModeScope()) {
+          script_scope->set_is_repl_mode_scope();
+        }
       }
       DCHECK(!scope_info.HasOuterScopeInfo());
       break;
@@ -945,6 +949,9 @@ Variable* Scope::DeclareVariable(
   // Declare the variable in the declaration scope.
   *was_added = var == nullptr;
   if (V8_LIKELY(*was_added)) {
+    // It worked, there was no local conflict, but we need to make it dyanamic (
+    // or dynamic let maybe).
+
     if (V8_UNLIKELY(is_eval_scope() && is_sloppy(language_mode()) &&
                     mode == VariableMode::kVar)) {
       // In a var binding in a sloppy direct eval, pollute the enclosing scope
@@ -958,6 +965,7 @@ Variable* Scope::DeclareVariable(
     } else {
       // Declare the name.
       var = DeclareLocal(name, mode, kind, was_added, init);
+      // Swap in a manually created variable with kdynamic.
       DCHECK(*was_added);
     }
   } else {
@@ -1686,6 +1694,9 @@ void Scope::Print(int n) {
   if (is_strict(language_mode())) {
     Indent(n1, "// strict mode scope\n");
   }
+  if (is_debug_evaluate_scope()) {
+    Indent(n1, "// debug evaluate scope\n");
+  }
   if (IsAsmModule()) Indent(n1, "// scope is an asm module\n");
   if (is_declaration_scope() &&
       AsDeclarationScope()->sloppy_eval_can_extend_vars()) {
@@ -1828,6 +1839,11 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
     Variable* var = mode == kParsedScope ? scope->LookupLocal(proxy->raw_name())
                                          : scope->LookupInScopeInfo(
                                                proxy->raw_name(), entry_point);
+
+    // If the current scope is a top level repl scope, dont return var but
+    // return a new non-local (manually create the variable).
+
+    // return new local (proxy->raw_name(), VariableMode::kDynamic);
 
     // We found a variable and we are done. (Even if there is an 'eval' in this
     // scope which introduces the same variable again, the resulting variable
