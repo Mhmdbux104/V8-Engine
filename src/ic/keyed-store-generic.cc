@@ -27,6 +27,7 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
   void KeyedStoreGeneric();
 
   void StoreIC_NoFeedback();
+  void StoreInArrayLiteralIC_NoFeedback();
 
   // Generates code for [[Set]] operation, the |unique_name| is supposed to be
   // unique otherwise this code will always go to runtime.
@@ -150,6 +151,12 @@ void KeyedStoreGenericGenerator::Generate(compiler::CodeAssemblerState* state) {
 void StoreICNoFeedbackGenerator::Generate(compiler::CodeAssemblerState* state) {
   KeyedStoreGenericAssembler assembler(state, StoreMode::kOrdinary);
   assembler.StoreIC_NoFeedback();
+}
+
+void StoreInArrayLiteralICNoFeedbackGenerator::Generate(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericAssembler assembler(state, StoreMode::kInLiteral);
+  assembler.StoreInArrayLiteralIC_NoFeedback();
 }
 
 void KeyedStoreGenericGenerator::SetProperty(
@@ -340,20 +347,23 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
   {
     TNode<IntPtrT> offset =
         ElementOffsetFromIndex(index, PACKED_ELEMENTS, kHeaderSize);
-    // Check if we're about to overwrite the hole. We can safely do that
-    // only if there can be no setters on the prototype chain.
-    // If we know that we're storing beyond the previous array length, we
-    // can skip the hole check (and always assume the hole).
-    {
-      Label hole_check_passed(this);
-      if (update_length == kDontChangeLength) {
-        TNode<Object> element =
-            CAST(Load(MachineType::AnyTagged(), elements, offset));
-        GotoIf(TaggedNotEqual(element, TheHoleConstant()), &hole_check_passed);
+    if (!IsStoreInLiteral()) {
+      // Check if we're about to overwrite the hole. We can safely do that
+      // only if there can be no setters on the prototype chain.
+      // If we know that we're storing beyond the previous array length, we
+      // can skip the hole check (and always assume the hole).
+      {
+        Label hole_check_passed(this);
+        if (update_length == kDontChangeLength) {
+          TNode<Object> element =
+              CAST(Load(MachineType::AnyTagged(), elements, offset));
+          GotoIf(TaggedNotEqual(element, TheHoleConstant()),
+                 &hole_check_passed);
+        }
+        BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
+                                              &hole_check_passed);
+        BIND(&hole_check_passed);
       }
-      BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
-                                            &hole_check_passed);
-      BIND(&hole_check_passed);
     }
 
     // Check if the value we're storing matches the elements_kind. Smis
@@ -443,22 +453,25 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
   {
     TNode<IntPtrT> offset =
         ElementOffsetFromIndex(index, PACKED_DOUBLE_ELEMENTS, kHeaderSize);
-    // Check if we're about to overwrite the hole. We can safely do that
-    // only if there can be no setters on the prototype chain.
-    {
-      Label hole_check_passed(this);
-      // If we know that we're storing beyond the previous array length, we
-      // can skip the hole check (and always assume the hole).
-      if (update_length == kDontChangeLength) {
-        Label found_hole(this);
-        LoadDoubleWithHoleCheck(elements, offset, &found_hole,
-                                MachineType::None());
-        Goto(&hole_check_passed);
-        BIND(&found_hole);
+    if (!IsStoreInLiteral()) {
+      // Check if we're about to overwrite the hole. We can safely do that
+      // Check if we're about to overwrite the hole. We can safely do that
+      // only if there can be no setters on the prototype chain.
+      {
+        Label hole_check_passed(this);
+        // If we know that we're storing beyond the previous array length, we
+        // can skip the hole check (and always assume the hole).
+        if (update_length == kDontChangeLength) {
+          Label found_hole(this);
+          LoadDoubleWithHoleCheck(elements, offset, &found_hole,
+                                  MachineType::None());
+          Goto(&hole_check_passed);
+          BIND(&found_hole);
+        }
+        BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
+                                              &hole_check_passed);
+        BIND(&hole_check_passed);
       }
-      BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
-                                            &hole_check_passed);
-      BIND(&hole_check_passed);
     }
 
     // Try to store the value as a double.
@@ -518,13 +531,16 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
   Branch(IsFastElementsKind(elements_kind), &if_fast, &if_nonfast);
   BIND(&if_fast);
 
-  Label if_array(this);
-  GotoIf(InstanceTypeEqual(instance_type, JS_ARRAY_TYPE), &if_array);
-  {
-    TNode<IntPtrT> capacity = SmiUntag(LoadFixedArrayBaseLength(elements));
-    Branch(UintPtrLessThan(index, capacity), &if_in_bounds, &if_out_of_bounds);
+  if (!IsStoreInLiteral()) {
+    Label if_array(this);
+    GotoIf(InstanceTypeEqual(instance_type, JS_ARRAY_TYPE), &if_array);
+    {
+      TNode<IntPtrT> capacity = SmiUntag(LoadFixedArrayBaseLength(elements));
+      Branch(UintPtrLessThan(index, capacity), &if_in_bounds,
+             &if_out_of_bounds);
+    }
+    BIND(&if_array);
   }
-  BIND(&if_array);
   {
     TNode<IntPtrT> length = SmiUntag(LoadFastJSArrayLength(CAST(receiver)));
     GotoIf(UintPtrLessThan(index, length), &if_in_bounds);
@@ -540,14 +556,17 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
                              index, value, context, slow, kDontChangeLength);
   }
 
-  BIND(&if_out_of_bounds);
-  {
-    // Integer indexed out-of-bounds accesses to typed arrays are simply
-    // ignored, since we never look up integer indexed properties on the
-    // prototypes of typed arrays. For all other types, we may need to
-    // grow the backing store.
-    GotoIfNot(InstanceTypeEqual(instance_type, JS_TYPED_ARRAY_TYPE), &if_grow);
-    Return(value);
+  if (!IsStoreInLiteral()) {
+    BIND(&if_out_of_bounds);
+    {
+      // Integer indexed out-of-bounds accesses to typed arrays are simply
+      // ignored, since we never look up integer indexed properties on the
+      // prototypes of typed arrays. For all other types, we may need to
+      // grow the backing store.
+      GotoIfNot(InstanceTypeEqual(instance_type, JS_TYPED_ARRAY_TYPE),
+                &if_grow);
+      Return(value);
+    }
   }
 
   BIND(&if_increment_length_by_one);
@@ -578,28 +597,32 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
   // dispatch.
   BIND(&if_nonfast);
   {
-    STATIC_ASSERT(LAST_ELEMENTS_KIND == LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
-    GotoIf(Int32GreaterThanOrEqual(
-               elements_kind,
-               Int32Constant(FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND)),
-           &if_typed_array);
-    GotoIf(Word32Equal(elements_kind, Int32Constant(DICTIONARY_ELEMENTS)),
-           &if_dictionary);
-    Goto(slow);
-  }
+    if (!IsStoreInLiteral()) {
+      STATIC_ASSERT(LAST_ELEMENTS_KIND == LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
+      GotoIf(Int32GreaterThanOrEqual(
+                 elements_kind,
+                 Int32Constant(FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND)),
+             &if_typed_array);
+      GotoIf(Word32Equal(elements_kind, Int32Constant(DICTIONARY_ELEMENTS)),
+             &if_dictionary);
+      Goto(slow);
 
-  BIND(&if_dictionary);
-  {
-    Comment("Dictionary");
-    // TODO(jkummerow): Support storing to dictionary elements.
-    Goto(slow);
-  }
+      BIND(&if_dictionary);
+      {
+        Comment("Dictionary");
+        // TODO(jkummerow): Support storing to dictionary elements.
+        Goto(slow);
+      }
 
-  BIND(&if_typed_array);
-  {
-    Comment("Typed array");
-    // TODO(jkummerow): Support typed arrays.
-    Goto(slow);
+      BIND(&if_typed_array);
+      {
+        Comment("Typed array");
+        // TODO(jkummerow): Support typed arrays.
+        Goto(slow);
+      }
+    } else {
+      Goto(slow);
+    }
   }
 }
 
@@ -1094,6 +1117,38 @@ void KeyedStoreGenericAssembler::StoreIC_NoFeedback() {
   {
     TailCallRuntime(Runtime::kStoreIC_Miss, context, value, slot,
                     UndefinedConstant(), receiver_maybe_smi, name);
+  }
+}
+
+void KeyedStoreGenericAssembler::StoreInArrayLiteralIC_NoFeedback() {
+  using Descriptor = StoreDescriptor;
+
+  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TNode<Object> name = CAST(Parameter(Descriptor::kName));
+  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  TVARIABLE(IntPtrT, var_index);
+  TVARIABLE(Name, var_unique);
+  Label if_index(this), miss(this, Label::kDeferred), unique_var(this);
+  TryToName(name, &if_index, &var_index, &unique_var, &var_unique, &miss,
+            &miss);
+
+  BIND(&if_index);
+  TNode<Map> receiver_map = LoadReceiverMap(receiver);
+  TNode<Uint16T> instance_type = LoadMapInstanceType(receiver_map);
+  EmitGenericElementStore(CAST(receiver), receiver_map, instance_type,
+                          var_index.value(), value, context, &miss);
+
+  BIND(&unique_var);
+  Goto(&miss);
+
+  BIND(&miss);
+  {
+    Comment("StoreInArrayLiteralIC_miss");
+    TailCallRuntime(Runtime::kStoreInArrayLiteralIC_Miss, context, value, slot,
+                    UndefinedConstant(), receiver, name);
   }
 }
 

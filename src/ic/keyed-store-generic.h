@@ -39,6 +39,11 @@ class StoreICNoFeedbackGenerator {
   static void Generate(compiler::CodeAssemblerState* state);
 };
 
+class StoreInArrayLiteralICNoFeedbackGenerator {
+ public:
+  static void Generate(compiler::CodeAssemblerState* state);
+};
+
 }  // namespace internal
 }  // namespace v8
 

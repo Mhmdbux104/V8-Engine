@@ -71,6 +71,11 @@ void Builtins::Generate_StoreIC_NoFeedback(
   StoreICNoFeedbackGenerator::Generate(state);
 }
 
+void Builtins::Generate_StoreInArrayLiteralIC_NoFeedback(
+    compiler::CodeAssemblerState* state) {
+  StoreInArrayLiteralICNoFeedbackGenerator::Generate(state);
+}
+
 // TODO(mythria): Check if we can remove feedback vector and slot parameters in
 // descriptor.
 void HandlerBuiltinsAssembler::Generate_KeyedStoreIC_Slow() {
