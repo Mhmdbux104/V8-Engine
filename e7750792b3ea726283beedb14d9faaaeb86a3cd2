@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "399be299_a5a7198f",
+        "filename": "src/regexp/regexp-stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-10T12:40:50Z",
+      "side": 1,
+      "message": "Yes, archive\u0026restore work because the dynamically-allocate stack doesn\u0027t move. I think it might also work for static stacks but that assumes we archive\u0026restore from the same RegExpStack object. Slightly stricter than we are currently.",
+      "parentUuid": "46ed5a8e_becf39a2",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a67c83e_04ded68a",
         "filename": "src/regexp/regexp-stack.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-10T11:52:10Z",
       "side": 1,
       "message": "kInvalidMemoryTop? Not part of your CL so fine if you leave as is.",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8a7d03_a8436952",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-10T12:40:50Z",
+      "side": 1,
+      "message": "I\u0027d thought about renaming this but I think kMemoryTop is somewhat valid.. -1 is the maximal possible pointer address.",
+      "parentUuid": "7a67c83e_04ded68a",
       "range": {
         "startLine": 84,
         "startChar": 23,
@@ -105,6 +153,30 @@
       "writtenOn": "2019-10-10T11:52:10Z",
       "side": 1,
       "message": "What is the difference between limit and top? I don\u0027t quite understand that part. They seem to be the same here?",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e22b97_563b3840",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-10T12:40:50Z",
+      "side": 1,
+      "message": "Top is a constant for a given stack, limit moves as the stack is filled. It determines when generated code has to insert stack checks.\n\nLooking at this again though, I should double-check if the current static size is too small..",
+      "parentUuid": "6f54838d_67bf0b78",
       "range": {
         "startLine": 113,
         "startChar": 6,
