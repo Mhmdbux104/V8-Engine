@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc201cff_e29f065c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-10T13:22:41Z",
+      "side": 1,
+      "message": "nit: Update this comment to say create closure and set home object.",
+      "revId": "396fd4034aa65244682eb67bdfef5dc9f5a31e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
