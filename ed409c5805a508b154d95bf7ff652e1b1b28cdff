@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6169675_ad1465e5",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-10T11:52:10Z",
+      "side": 0,
+      "message": "Keep this part?",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 73
+      },
+      "revId": "ed409c5805a508b154d95bf7ff652e1b1b28cdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
