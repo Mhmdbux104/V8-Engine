@@ -140,6 +140,30 @@
       "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a41304_fb3264c0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-10-10T19:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a88f2a7_a028c9ac",
+      "range": {
+        "startLine": 2208,
+        "startChar": 6,
+        "endLine": 2211,
+        "endChar": 7
+      },
+      "revId": "4e97abb7b51619a70f7427782d0d79eb374da1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
