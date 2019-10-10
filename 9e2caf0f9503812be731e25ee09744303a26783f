@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09042a0a_af859b90",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-10T13:48:12Z",
+      "side": 1,
+      "message": "nit: std::unordered_map\u003cconst Type*, InstanceTypeTree*\u003e should also work and is a bit more typed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f2b0c28_a59a109b",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-10T13:48:12Z",
+      "side": 1,
+      "message": "This check is already in ClassType::Finalize(). I was actually thinking about getting rid of this invariant, so I\u0027m really curious what motivated putting it here.\nHaving all subclassed classes marked as abstract was a design idea once, but I\u0027m no longer sure it really makes sense, given that we violate it frequently (with @dirtyInstantiatedAbstractClass) and I\u0027m not aware of any real necessity for this restriction.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c39af287_8cbc372c",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-10T13:48:12Z",
+      "side": 1,
+      "message": "It would be nice if we could attach source positions to these errors. Class types actually have a pointer to their declaration, so this should be possible with little effort.",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fbbbac_9a0a879d",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-10T13:48:12Z",
+      "side": 1,
+      "message": "Why not std::set?",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 10
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea06736_2b27c702",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-10T13:48:12Z",
+      "side": 1,
+      "message": "nit: How about std::stoi(*value, nullptr, 0)?\nShouldn\u0027t we check that the string was successfully parsed?",
+      "range": {
+        "startLine": 719,
+        "startChar": 15,
+        "endLine": 719,
+        "endChar": 67
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
