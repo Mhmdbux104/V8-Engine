@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee80dca8_0450e2e3",
+        "filename": "src/base/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-10T09:44:45Z",
+      "side": 1,
+      "message": "This looks a lot like a false-positive from GCC 8.1 to me. I checked with godbolt.org and it seems 8.1 is the only affected version. Lets add a comment above these USE statements that explains that is is only a workaround for a GCC 8.1 bug so that people know the context here (and know when it is safe to remove it again).",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 24
+      },
+      "revId": "37c669a09f9456369ca115c97d1c8335d31f1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
