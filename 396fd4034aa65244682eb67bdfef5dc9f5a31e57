@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b1cd5b18_b3c0e448",
+        "filename": "src/ast/ast-function-literal-id-reindexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-10T13:53:11Z",
+      "side": 1,
+      "message": "drop ! and swap if/else.",
+      "revId": "396fd4034aa65244682eb67bdfef5dc9f5a31e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc201cff_e29f065c",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
