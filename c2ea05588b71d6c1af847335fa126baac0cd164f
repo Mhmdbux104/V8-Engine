@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ca82a41_b826fe6b",
+        "filename": "src/base/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-10T16:41:40Z",
+      "side": 1,
+      "message": "Nit: comments should be correctly punctuated (i.e. add the period at the end of the sentence).",
+      "revId": "c2ea05588b71d6c1af847335fa126baac0cd164f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
