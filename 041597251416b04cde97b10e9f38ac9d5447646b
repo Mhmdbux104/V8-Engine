@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d58f5901_260c9d43",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-10T07:54:28Z",
+      "side": 1,
+      "message": "Can you document in the .h file the cases where we will return RETRY, including for tier-up? Then it the interface it\u0027s clear that we somehow deal with tier-up inside the interpreter",
+      "range": {
+        "startLine": 1007,
+        "startChar": 49,
+        "endLine": 1007,
+        "endChar": 67
+      },
+      "revId": "041597251416b04cde97b10e9f38ac9d5447646b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
