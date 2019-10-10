@@ -57,23 +57,14 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                         Handle<Name> name, Handle<JSReceiver> holder,
                         Configuration configuration = DEFAULT);
 
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        uint32_t index, Configuration configuration = DEFAULT);
+  inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
+                        Configuration configuration = DEFAULT,
+                        Handle<Name> key_as_string = Handle<Name>());
 
-  LookupIterator(Isolate* isolate, Handle<Object> receiver, uint32_t index,
-                 Handle<JSReceiver> holder,
-                 Configuration configuration = DEFAULT)
-      : configuration_(configuration),
-        interceptor_state_(InterceptorState::kUninitialized),
-        property_details_(PropertyDetails::Empty()),
-        isolate_(isolate),
-        receiver_(receiver),
-        initial_holder_(holder),
-        index_(index) {
-    // kMaxUInt32 isn't a valid index.
-    DCHECK_NE(kMaxUInt32, index_);
-    Start<true>();
-  }
+  inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
+                        Handle<JSReceiver> holder,
+                        Configuration configuration = DEFAULT,
+                        Handle<Name> key_as_string = Handle<Name>());
 
   static inline LookupIterator PropertyOrElement(
       Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
@@ -101,13 +92,26 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   State state() const { return state_; }
 
   Handle<Name> name() const {
-    DCHECK(!IsElement());
+    DCHECK(!IsElement(*holder_));
     return name_;
   }
   inline Handle<Name> GetName();
-  uint32_t index() const { return index_; }
+  size_t index() const { return index_; }
+  uint32_t array_index() const {
+    DCHECK(index_ <= JSArray::kMaxArrayIndex);
+    return static_cast<uint32_t>(index_);
+  }
 
-  bool IsElement() const { return index_ != kMaxUInt32; }
+  // Returns true if this LookupIterator has an index in the range
+  // [0, kMaxSafeInteger].
+  bool IsElement() const { return index_ != kInvalidIndex; }
+  // Returns true if this LookupIterator has an index that counts as an
+  // element for the given object (up to kMaxArrayIndex for JSArrays,
+  // any integer for JSTypedArrays).
+  bool IsElement(JSReceiver object) const {
+    return index_ <= JSArray::kMaxArrayIndex ||
+           (index_ != kInvalidIndex && object.map().has_typed_array_elements());
+  }
 
   bool IsFound() const { return state_ != NOT_FOUND; }
   void Next();
@@ -189,6 +193,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   bool LookupCachedProperty();
 
  private:
+  static const size_t kInvalidIndex = std::numeric_limits<size_t>::max();
+
   // For |ForTransitionHandler|.
   LookupIterator(Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
                  Handle<Map> transition_map, PropertyDetails details,
@@ -234,8 +240,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   template <bool is_element>
   bool SkipInterceptor(JSObject holder);
   template <bool is_element>
-  static inline InterceptorInfo GetInterceptor(Isolate* isolate,
-                                               JSObject holder);
+  inline InterceptorInfo GetInterceptor(JSObject holder) const;
 
   bool check_interceptor() const {
     return (configuration_ & kInterceptor) != 0;
@@ -248,10 +253,10 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                                    Handle<Name> name);
 
   static Handle<JSReceiver> GetRootForNonJSReceiver(
-      Isolate* isolate, Handle<Object> receiver, uint32_t index = kMaxUInt32);
+      Isolate* isolate, Handle<Object> receiver, size_t index = kInvalidIndex);
   static inline Handle<JSReceiver> GetRoot(Isolate* isolate,
                                            Handle<Object> receiver,
-                                           uint32_t index = kMaxUInt32);
+                                           size_t index = kInvalidIndex);
 
   State NotFound(JSReceiver const holder) const;
 
@@ -268,7 +273,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   const Handle<Object> receiver_;
   Handle<JSReceiver> holder_;
   const Handle<JSReceiver> initial_holder_;
-  const uint32_t index_;
+  const size_t index_;
   InternalIndex number_;
 };
 
