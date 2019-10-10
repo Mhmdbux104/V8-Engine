@@ -16,6 +16,24 @@
       "revId": "9f3dfd2109c28e6d4448218f141c1ae5e7df46a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3c18b7_dd91390f",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-10-10T02:55:40Z",
+      "side": 1,
+      "message": "We use this check to exclude JSProxy in our fast path, because the fast path is not supposed to handle JSProxy with ownKeys() trap, I think.",
+      "parentUuid": "2e3ddc1b_ab3ab458",
+      "revId": "9f3dfd2109c28e6d4448218f141c1ae5e7df46a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
