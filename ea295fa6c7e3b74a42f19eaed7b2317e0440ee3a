@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26b4b423_375a7831",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-10T12:35:59Z",
+      "side": 1,
+      "message": "Small fixes for OS::SignalCodeMovingGC on OpenBSD\n\nThis patch stores the result of sysconf() in a long integer and\nchecks the result of Free().",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "ea295fa6c7e3b74a42f19eaed7b2317e0440ee3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca6b6db_0fc612c2",
+        "filename": "src/base/platform/platform-openbsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-10T12:35:59Z",
+      "side": 1,
+      "message": "Could you please add a comment explaining why this NOLINT is needed?",
+      "range": {
+        "startLine": 110,
+        "startChar": 37,
+        "endLine": 110,
+        "endChar": 46
+      },
+      "revId": "ea295fa6c7e3b74a42f19eaed7b2317e0440ee3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
