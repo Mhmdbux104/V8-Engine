@@ -16,6 +16,24 @@
       "revId": "23dc76c240d17dd51358b0807ba6a19e934ec346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14eea2b9_c5d8b18d",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-10T08:54:35Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "825f9081_1d678e72",
+      "revId": "23dc76c240d17dd51358b0807ba6a19e934ec346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
