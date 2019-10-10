@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c47e2009_c437cfa2",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-10T13:31:46Z",
+      "side": 1,
+      "message": "Done.\n\nIn an earlier iteration, set_self_reference didn\u0027t work for the read-only objects, but now I\u0027ve gone back to aborting trampolines it works again.",
+      "parentUuid": "ec4deef2_c33170e3",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caee2daf_3469d862",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 23
@@ -50,6 +68,24 @@
       "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5942e6d2_270bd17a",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-10T13:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caee2daf_3469d862",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "aa16365a_bd6ec671",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-10T13:31:46Z",
+      "side": 1,
+      "message": "Ooops. I meant no way at generation time.\n\nI\u0027ve modified the comment to mention generation time for jitted code, which explicitly excludes using this for the jitless case.",
+      "parentUuid": "7cafdb1c_6aa115b5",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d748b19_d63e95d0",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 23
@@ -84,6 +138,24 @@
       "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f2ffef6_7a67adb0",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-10T13:31:46Z",
+      "side": 1,
+      "message": "The remaining builtins either have JS linkage (but are ASM - InterpeterEntryTrampoline for instance) or they remain executable for now I think due to a bug in the way WASM-to-JS calls are generated. The latter ones are an implementation detail I intend to fix (and which are covered by a TODO in builtins.cc).",
+      "parentUuid": "5d748b19_d63e95d0",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
