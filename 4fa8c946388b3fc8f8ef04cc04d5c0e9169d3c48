@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb908df_581f5d2a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4009,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-10T07:33:37Z",
+      "side": 1,
+      "message": "this is the other way around, right? we\u0027re avoiding emitting resumes when the suspend is not emitted (because otherwise the Bind below starts a new basic block and the code is considered live again).\n\nYou\u0027re right that the jump target is normally elided when the corresponding jump was elided, but that\u0027s not the case here (the generator switch statement is emitted).",
+      "range": {
+        "startLine": 4008,
+        "startChar": 53,
+        "endLine": 4009,
+        "endChar": 78
+      },
+      "revId": "4fa8c946388b3fc8f8ef04cc04d5c0e9169d3c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
