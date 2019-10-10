@@ -849,6 +849,7 @@ void Accessors::RegExpResultIndicesGetter(
     v8::Local<v8::Name> key, const v8::PropertyCallbackInfo<v8::Value>& info) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   HandleScope scope(isolate);
+  Handle<Object> maybe_regexp_result(Utils::OpenHandle(*info.Holder()));
   Handle<JSRegExpResult> regexp_result(
       Handle<JSRegExpResult>::cast(Utils::OpenHandle(*info.Holder())));
   Handle<Object> indices(

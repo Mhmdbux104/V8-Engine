@@ -9,12 +9,12 @@
 
 namespace v8 {
 namespace internal {
-Handle<JSArray> JSRegExpResult::GetAndCacheIndices(
+Handle<Object> JSRegExpResult::GetAndCacheIndices(
     Isolate* isolate, Handle<JSRegExpResult> regexp_result) {
-  // Check for cached indices.
-  Handle<Object> indices_or_match_info(
-      regexp_result->cached_indices_or_match_info(), isolate);
-  if (indices_or_match_info->IsRegExpMatchInfo()) {
+  // Check for cached indices. If they do not exist, build them. If they do
+  // exist return them. It is also possible we are invoked incorrectly, and if
+  // so return undefined.
+  if (regexp_result->cached_indices_or_match_info().IsRegExpMatchInfo()) {
     // Build and cache indices for next lookup.
     // TODO(joshualitt): Instead of caching the indices, we could call
     // ReconfigureToDataProperty on 'indices' setting its value to this
@@ -24,14 +24,19 @@ Handle<JSArray> JSRegExpResult::GetAndCacheIndices(
         RegExpMatchInfo::cast(regexp_result->cached_indices_or_match_info()),
         isolate);
     Handle<Object> maybe_names(regexp_result->names(), isolate);
-    indices_or_match_info =
-        JSRegExpResultIndices::BuildIndices(isolate, match_info, maybe_names);
+    Handle<JSRegExpResultIndices> indices(
+        JSRegExpResultIndices::BuildIndices(isolate, match_info, maybe_names));
 
     // Cache the result and clear the names array.
-    regexp_result->set_cached_indices_or_match_info(*indices_or_match_info);
+    regexp_result->set_cached_indices_or_match_info(*indices);
     regexp_result->set_names(ReadOnlyRoots(isolate).undefined_value());
+    return indices;
+  } else if (regexp_result->cached_indices_or_match_info()
+                 .IsJSRegExpResultIndices()) {
+    return handle(regexp_result->cached_indices_or_match_info(), isolate);
+  } else {
+    return isolate->factory()->undefined_value();
   }
-  return Handle<JSArray>::cast(indices_or_match_info);
 }
 
 Handle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
