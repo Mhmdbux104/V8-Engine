@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e29c718c_e05786ad",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-10T14:46:54Z",
+      "side": 1,
+      "message": "These conversions will go away when the Dictionary hierarchy is migrated to InternalIndex in https://chromium-review.googlesource.com/c/v8/v8/+/1852768.",
+      "range": {
+        "startLine": 1450,
+        "startChar": 38,
+        "endLine": 1450,
+        "endChar": 47
+      },
+      "revId": "2af247af854206a0c1250ea6fcb77f0d29122966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe213c9f_5a761876",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-10T14:46:54Z",
+      "side": 1,
+      "message": "This will happen in https://chromium-review.googlesource.com/c/v8/v8/+/1852768.",
+      "range": {
+        "startLine": 1168,
+        "startChar": 4,
+        "endLine": 1168,
+        "endChar": 65
+      },
+      "revId": "2af247af854206a0c1250ea6fcb77f0d29122966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
