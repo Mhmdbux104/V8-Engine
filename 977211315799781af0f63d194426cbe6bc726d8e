@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aea11a7_e6fbe837",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-10T10:15:33Z",
+      "side": 1,
+      "message": "nit: Please add a \"// static\" comment for this method.",
+      "revId": "977211315799781af0f63d194426cbe6bc726d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd3c7d7_415709a8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-10T10:15:33Z",
+      "side": 1,
+      "message": "nit: Another \"// static\" comment missing (was missing before, but we should add it anyway).",
+      "revId": "977211315799781af0f63d194426cbe6bc726d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
