@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23ea036b_444e1c71",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-10T16:53:37Z",
+      "side": 1,
+      "message": "The smallest encoding I could find for the JSEntry data is 5 bytes, so I had to round the space for unwinding codes up to 8 bytes. However, the unwinding data for most functions could still fit within 4 bytes. The current implementation allocates the full 8 bytes for each because it\u0027s simpler and an extra 4 bytes per builtin didn\u0027t sound like a problem to me, but please let me know if you\u0027d prefer to save that space (at the cost of slightly increased complexity when moving these V8UnwindData structs around).",
+      "revId": "4aacbb17e1d283faba6f7cf799e15d4065e95c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
