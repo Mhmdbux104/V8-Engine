@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321d28c0_1de97e54",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-10T10:12:48Z",
+      "side": 1,
+      "message": "This comment is a bit out-of-date now.",
+      "range": {
+        "startLine": 477,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 69
+      },
+      "revId": "867ea8d2fdf0efaa507aa4090da7045e47a7f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aff010e_c821ed38",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-10T10:12:48Z",
+      "side": 1,
+      "message": "Could we factor out this logic into a separate function, especially since it\u0027s repeated downstream. I\u0027m thinking of the following signature:\n\nbool IsDominatedBy(Node* node, Node* control);\n\nThen this code becomes:\n\nif (!IsDominatedBy(edge.from(), matcher.IfFalse()) \u0026\u0026 !IsDominatedBy(edge.from(), matcher.IfTrue()) return;\n\nWe might make the IsDominatedBy() function a bit more clever even, for example by using the dominator tree information in the schedule. But I\u0027m also fine with it as is.",
+      "revId": "867ea8d2fdf0efaa507aa4090da7045e47a7f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
