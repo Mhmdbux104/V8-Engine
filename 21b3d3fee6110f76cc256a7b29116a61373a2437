@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6101185_4e7fae36",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-11T06:51:59Z",
+      "side": 1,
+      "message": "This will potentially overwrite Usage::kDataUsed and thus lead to bogus results. You should set it to kHandleUsed only if it is currently kUnused. I suggest to rename kHandleUsed to kOnlyHandleUsed for clarity.",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5822d0d2_e714629f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-11T06:51:59Z",
+      "side": 1,
+      "message": "This should be added only in debug builds, so that we don\u0027t artifically increase memory in release builds (keep in mind that this will also affect the default configuration) and so that we can run the release build in order to see the real (non-inflated) zone stats.",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f5df792_f51cd297",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2297,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-11T06:51:59Z",
+      "side": 1,
+      "message": "There\u0027s no need for {smis} and {instance_types} and their bookkeeping here, these can be computed as the sum of the three others down in the last loop of the function.",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3186ba51_44f4ff6b",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-11T06:51:59Z",
+      "side": 1,
+      "message": "This should be const. Please also add a blank like, since the five declarations above are about the broker mode.",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
