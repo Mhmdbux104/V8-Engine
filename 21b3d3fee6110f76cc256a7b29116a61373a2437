@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "56eae7e3_3f0d4a17",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-11T10:03:44Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "f6101185_4e7fae36",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5822d0d2_e714629f",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a8dc65_436e429e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-11T10:03:44Z",
+      "side": 1,
+      "message": "Again good point, thanks!",
+      "parentUuid": "5822d0d2_e714629f",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "db8f83fe_1b03bbcc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2297,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-11T10:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f5df792_f51cd297",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3186ba51_44f4ff6b",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b602e2f_e2da1d2e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-11T10:03:44Z",
+      "side": 1,
+      "message": "I initially made it const, but that produced errors in the macros usage.",
+      "parentUuid": "3186ba51_44f4ff6b",
+      "revId": "21b3d3fee6110f76cc256a7b29116a61373a2437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
