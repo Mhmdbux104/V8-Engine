@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65e6b6d4_2cc4f83e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-11T14:06:41Z",
+      "side": 1,
+      "message": "Nit: let\u0027s keep the original order of the cases, which corresponds to how the state evolves over time.",
+      "revId": "e274bec915ffa47b165b576865fec5c0e8fd427c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
