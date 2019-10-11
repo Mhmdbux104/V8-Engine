@@ -83,9 +83,21 @@ class ObjectData : public ZoneObject {
   HEAP_BROKER_OBJECT_LIST(DECLARE_IS_AND_AS)
 #undef DECLARE_IS_AND_AS
 
-  Handle<Object> object() const { return object_; }
+  Handle<Object> object() const {
+#ifdef DEBUG
+    if (used_status == Usage::kUnused) {
+      used_status = Usage::kOnlyHandleUsed;
+    }
+#endif  // DEBUG
+    return object_;
+  }
   ObjectDataKind kind() const { return kind_; }
   bool is_smi() const { return kind_ == kSmi; }
+
+#ifdef DEBUG
+  enum class Usage { kUnused, kOnlyHandleUsed, kDataUsed };
+  mutable Usage used_status = Usage::kUnused;
+#endif  // DEBUG
 
  private:
   Handle<Object> const object_;
@@ -2260,7 +2272,92 @@ void JSHeapBroker::StopSerializing() {
   mode_ = kSerialized;
 }
 
+#ifdef DEBUG
+void JSHeapBroker::PrintRefsAnalysis() const {
+  // Usage counts
+  size_t used_total = 0, unused_total = 0, handle_used_total = 0;
+  for (RefsMap::Entry* ref = refs_->Start(); ref != nullptr;
+       ref = refs_->Next(ref)) {
+    switch (ref->value->used_status) {
+      case ObjectData::Usage::kUnused:
+        ++unused_total;
+        break;
+      case ObjectData::Usage::kOnlyHandleUsed:
+        ++handle_used_total;
+        break;
+      case ObjectData::Usage::kDataUsed:
+        ++used_total;
+        break;
+    }
+  }
+
+  // Ref types analysis
+  TRACE_BROKER_MEMORY(const_cast<JSHeapBroker*>(this),
+                      "Refs: " << refs_->occupancy()
+                               << "; data used: " << used_total
+                               << "; handle used: " << handle_used_total
+                               << "; unused: " << unused_total);
+  size_t used_smis = 0, unused_smis = 0, handle_used_smis = 0;
+  size_t used[LAST_TYPE + 1] = {0};
+  size_t unused[LAST_TYPE + 1] = {0};
+  size_t handle_used[LAST_TYPE + 1] = {0};
+  for (RefsMap::Entry* ref = refs_->Start(); ref != nullptr;
+       ref = refs_->Next(ref)) {
+    if (ref->value->is_smi()) {
+      switch (ref->value->used_status) {
+        case ObjectData::Usage::kUnused:
+          ++unused_smis;
+          break;
+        case ObjectData::Usage::kOnlyHandleUsed:
+          ++handle_used_smis;
+          break;
+        case ObjectData::Usage::kDataUsed:
+          ++used_smis;
+          break;
+      }
+    } else {
+      InstanceType instance_type =
+          static_cast<const HeapObjectData*>(ref->value)
+              ->map()
+              ->instance_type();
+      CHECK_LE(FIRST_TYPE, instance_type);
+      CHECK_LE(instance_type, LAST_TYPE);
+      switch (ref->value->used_status) {
+        case ObjectData::Usage::kUnused:
+          ++unused[instance_type];
+          break;
+        case ObjectData::Usage::kOnlyHandleUsed:
+          ++handle_used[instance_type];
+          break;
+        case ObjectData::Usage::kDataUsed:
+          ++used[instance_type];
+          break;
+      }
+    }
+  }
+
+  TRACE_BROKER_MEMORY(const_cast<JSHeapBroker*>(this),
+                      "Smis: " << used_smis + handle_used_smis + unused_smis
+                               << "; data used: " << used_smis
+                               << "; handle used: " << handle_used_smis
+                               << "; unused: " << unused_smis);
+  for (uint16_t i = FIRST_TYPE; i <= LAST_TYPE; ++i) {
+    size_t total = used[i] + handle_used[i] + unused[i];
+    if (total == 0) continue;
+    TRACE_BROKER_MEMORY(const_cast<JSHeapBroker*>(this),
+                        InstanceType(i)
+                            << ": " << total << "; data used: " << used[i]
+                            << "; handle used: " << handle_used[i]
+                            << "; unused: " << unused[i]);
+  }
+}
+#endif  // DEBUG
+
 void JSHeapBroker::Retire() {
+#ifdef DEBUG
+  PrintRefsAnalysis();
+#endif  // DEBUG
+
   CHECK_EQ(mode_, kSerialized);
   TRACE(this, "Retiring");
   mode_ = kRetired;
@@ -3760,6 +3857,10 @@ HEAP_BROKER_OBJECT_LIST(DEF_OBJECT_GETTER)
 JSHeapBroker* ObjectRef::broker() const { return broker_; }
 
 ObjectData* ObjectRef::data() const {
+#ifdef DEBUG
+  data_->used_status = ObjectData::Usage::kDataUsed;
+#endif  // DEBUG
+
   switch (broker()->mode()) {
     case JSHeapBroker::kDisabled:
       CHECK_NE(data_->kind(), kSerializedHeapObject);
