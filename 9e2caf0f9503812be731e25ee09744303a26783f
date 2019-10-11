@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "471058a2_67ab80ce",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-11T16:21:41Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "09042a0a_af859b90",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f2b0c28_a59a109b",
         "filename": "src/torque/instance-type-generator.cc",
         "patchSetId": 38
@@ -45,6 +69,30 @@
       "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c912687_6458b0c1",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-11T16:21:41Z",
+      "side": 1,
+      "message": "Great catch. I added this in order to enforce the rule consistently on abstract types that extend from classes, because those weren\u0027t checked in ClassType::Finalize, but it is no longer relevant because we\u0027re not using abstract types here.",
+      "parentUuid": "7f2b0c28_a59a109b",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "edb3bfaf_e75ad809",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-11T16:21:41Z",
+      "side": 1,
+      "message": "Great idea, that will make these more helpful.",
+      "parentUuid": "c39af287_8cbc372c",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59fbbbac_9a0a879d",
         "filename": "src/torque/instance-type-generator.cc",
         "patchSetId": 38
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9bcc4107_7d47e414",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-11T16:21:41Z",
+      "side": 1,
+      "message": "You can\u0027t std::move out of a std::set until C++17. Added a comment to that effect. See https://en.cppreference.com/w/cpp/container/set/extract .",
+      "parentUuid": "59fbbbac_9a0a879d",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 10
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eea06736_2b27c702",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 38
@@ -114,6 +210,30 @@
       "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f639c16a_9172d035",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-11T16:21:41Z",
+      "side": 1,
+      "message": "Good point, thanks. This definitely should include error checking.",
+      "parentUuid": "eea06736_2b27c702",
+      "range": {
+        "startLine": 719,
+        "startChar": 15,
+        "endLine": 719,
+        "endChar": 67
+      },
+      "revId": "9e2caf0f9503812be731e25ee09744303a26783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
