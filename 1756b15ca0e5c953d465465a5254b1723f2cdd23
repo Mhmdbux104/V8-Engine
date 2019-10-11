@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628e011b_883f63f8",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-11T13:41:19Z",
+      "side": 1,
+      "message": "nit: Any reason not to use {map().IterateOwnDescriptors()} here as well?",
+      "range": {
+        "startLine": 481,
+        "startChar": 9,
+        "endLine": 481,
+        "endChar": 61
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb032f4_1a5a063f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-11T13:41:19Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 2773,
+        "startChar": 25,
+        "endLine": 2773,
+        "endChar": 76
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f943338_e44b1533",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-11T13:41:19Z",
+      "side": 1,
+      "message": "nit: We could forward-declare {InternalIndex} in this file. I assume that addressing this now will cause many other places to miss this include. Would it make sense to at least leave a TODO in this regard now? WDYT?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c4d2c2_19ba443d",
+        "filename": "src/objects/field-index.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-11T13:41:19Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09588d27_2fa61c8e",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-11T13:41:19Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42a05f6_bd1f0694",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-11T13:41:19Z",
+      "side": 1,
+      "message": "suggestion: How would you feel about calling this {RangeOfOwnDescriptors} or {OwnDescriptorRange} instead?",
+      "range": {
+        "startLine": 646,
+        "startChar": 30,
+        "endLine": 646,
+        "endChar": 51
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
