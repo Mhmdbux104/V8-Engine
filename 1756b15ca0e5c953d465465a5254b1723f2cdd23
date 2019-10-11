@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "912e2e0f_6574ca38",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-11T13:55:32Z",
+      "side": 1,
+      "message": "Fixed in https://chromium-review.googlesource.com/c/v8/v8/+/1852768.",
+      "parentUuid": "628e011b_883f63f8",
+      "range": {
+        "startLine": 481,
+        "startChar": 9,
+        "endLine": 481,
+        "endChar": 61
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fb032f4_1a5a063f",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336dcc9f_bc719063",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-11T13:55:32Z",
+      "side": 1,
+      "message": "Fixed in https://chromium-review.googlesource.com/c/v8/v8/+/1852768.",
+      "parentUuid": "0fb032f4_1a5a063f",
+      "range": {
+        "startLine": 2773,
+        "startChar": 25,
+        "endLine": 2773,
+        "endChar": 76
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "08e450f1_89367d05",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-11T13:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f943338_e44b1533",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14c4d2c2_19ba443d",
         "filename": "src/objects/field-index.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5bf8831_092cac18",
+        "filename": "src/objects/field-index.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-11T13:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c4d2c2_19ba443d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +233,30 @@
       "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f54c131_36f78dd7",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-11T13:55:32Z",
+      "side": 1,
+      "message": "I\u0027m fine with that. I\u0027ll do it in a follow-up if you don\u0027t mind.",
+      "parentUuid": "b42a05f6_bd1f0694",
+      "range": {
+        "startLine": 646,
+        "startChar": 30,
+        "endLine": 646,
+        "endChar": 51
+      },
+      "revId": "1756b15ca0e5c953d465465a5254b1723f2cdd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
