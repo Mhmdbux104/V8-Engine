@@ -45,6 +45,22 @@ namespace interpreter {
   V(DebugBreak6, AccumulatorUse::kReadWrite, OperandType::kRuntimeId,          \
     OperandType::kReg, OperandType::kReg, OperandType::kReg)                   \
                                                                                \
+  /* Non-local flow control */                                                 \
+  V(Throw, AccumulatorUse::kRead)                                              \
+  V(ReThrow, AccumulatorUse::kRead)                                            \
+  V(Return, AccumulatorUse::kRead)                                             \
+  V(ThrowReferenceErrorIfHole, AccumulatorUse::kRead, OperandType::kIdx)       \
+  V(ThrowSuperNotCalledIfHole, AccumulatorUse::kRead)                          \
+  V(ThrowSuperAlreadyCalledIfNotHole, AccumulatorUse::kRead)                   \
+                                                                               \
+  /* Generators */                                                             \
+  V(SwitchOnGeneratorState, AccumulatorUse::kNone, OperandType::kReg,          \
+    OperandType::kIdx, OperandType::kUImm)                                     \
+  V(SuspendGenerator, AccumulatorUse::kRead, OperandType::kReg,                \
+    OperandType::kRegList, OperandType::kRegCount, OperandType::kUImm)         \
+  V(ResumeGenerator, AccumulatorUse::kWrite, OperandType::kReg,                \
+    OperandType::kRegOutList, OperandType::kRegCount)                          \
+                                                                               \
   /* Loading the accumulator */                                                \
   V(LdaZero, AccumulatorUse::kWrite)                                           \
   V(LdaSmi, AccumulatorUse::kWrite, OperandType::kImm)                         \
@@ -338,22 +354,6 @@ namespace interpreter {
                                                                                \
   /* Update the pending message */                                             \
   V(SetPendingMessage, AccumulatorUse::kReadWrite)                             \
-                                                                               \
-  /* Non-local flow control */                                                 \
-  V(Throw, AccumulatorUse::kRead)                                              \
-  V(ReThrow, AccumulatorUse::kRead)                                            \
-  V(Return, AccumulatorUse::kRead)                                             \
-  V(ThrowReferenceErrorIfHole, AccumulatorUse::kRead, OperandType::kIdx)       \
-  V(ThrowSuperNotCalledIfHole, AccumulatorUse::kRead)                          \
-  V(ThrowSuperAlreadyCalledIfNotHole, AccumulatorUse::kRead)                   \
-                                                                               \
-  /* Generators */                                                             \
-  V(SwitchOnGeneratorState, AccumulatorUse::kNone, OperandType::kReg,          \
-    OperandType::kIdx, OperandType::kUImm)                                     \
-  V(SuspendGenerator, AccumulatorUse::kRead, OperandType::kReg,                \
-    OperandType::kRegList, OperandType::kRegCount, OperandType::kUImm)         \
-  V(ResumeGenerator, AccumulatorUse::kWrite, OperandType::kReg,                \
-    OperandType::kRegOutList, OperandType::kRegCount)                          \
                                                                                \
   /* Iterator protocol operations */                                           \
   V(GetIterator, AccumulatorUse::kWrite, OperandType::kReg, OperandType::kIdx, \

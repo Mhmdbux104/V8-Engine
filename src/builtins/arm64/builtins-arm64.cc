@@ -1118,11 +1118,14 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
   __ Bind(&process_bytecode);
 
 // Bailout to the return label if this is a return bytecode.
+  Condition flag = al;
 #define JUMP_IF_EQUAL(NAME)                                              \
-  __ Cmp(x1, Operand(static_cast<int>(interpreter::Bytecode::k##NAME))); \
-  __ B(if_return, eq);
+  __ ccmp(x1, Operand(static_cast<int>(interpreter::Bytecode::k##NAME)), \
+          NZFlag, flag);                                                 \
+  flag = ne;
   RETURN_BYTECODE_LIST(JUMP_IF_EQUAL)
 #undef JUMP_IF_EQUAL
+  __ B(if_return, eq);
 
   // Otherwise, load the size of the current bytecode and advance the offset.
   __ Ldr(scratch1.W(), MemOperand(bytecode_size_table, bytecode, LSL, 2));
