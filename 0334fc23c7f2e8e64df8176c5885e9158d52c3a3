@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd8f4ce_ff73159d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-11T11:44:39Z",
+      "side": 1,
+      "message": "nit: allocation",
+      "range": {
+        "startLine": 1233,
+        "startChar": 55,
+        "endLine": 1233,
+        "endChar": 65
+      },
+      "revId": "0334fc23c7f2e8e64df8176c5885e9158d52c3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02061645_d3b1829d",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6795,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-11T11:44:39Z",
+      "side": 1,
+      "message": "Comment and code out of sync: CHECK_LT(2, ...) means at least three GCs must have happened. Either s/LT/LE/ or s/two/three/.",
+      "range": {
+        "startLine": 6795,
+        "startChar": 2,
+        "endLine": 6795,
+        "endChar": 10
+      },
+      "revId": "0334fc23c7f2e8e64df8176c5885e9158d52c3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
