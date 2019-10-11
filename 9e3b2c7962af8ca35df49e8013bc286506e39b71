@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "728bad96_0c1869dd",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-11T09:50:32Z",
+      "side": 1,
+      "message": "Is this equivalent to \"initial_exception_value !\u003d base::nullopt\"?",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 29
+      },
+      "revId": "9e3b2c7962af8ca35df49e8013bc286506e39b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
