@@ -68,6 +68,24 @@
       "revId": "b152ddb1bfc69d64eb01be4a09796c0ca67a85c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62bac456_9683d15f",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-11T23:54:27Z",
+      "side": 1,
+      "message": "I like I64x2SplatWithI32Pair, or maybe even without the \u0027with\u0027 i.e. I64x2SplatI32Pair.",
+      "parentUuid": "95ef738c_81b18aa7",
+      "revId": "b152ddb1bfc69d64eb01be4a09796c0ca67a85c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
