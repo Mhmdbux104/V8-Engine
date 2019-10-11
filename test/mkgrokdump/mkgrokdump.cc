@@ -172,7 +172,8 @@ static int DumpHeapConstants(FILE* out, const char* argv0) {
       i::PrintF(out, "}\n");
     }
 
-    if (COMPRESS_POINTERS_BOOL) {
+    // TODO(v8:9844): investigate why is heap layout different on Windows.
+    if ((false) && COMPRESS_POINTERS_BOOL) {
       // Dump a list of addresses for the first page of each space that contains
       // objects in the other tables above. This is only useful if two
       // assumptions hold:
