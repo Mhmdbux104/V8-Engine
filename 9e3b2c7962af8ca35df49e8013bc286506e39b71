@@ -22,6 +22,30 @@
       "revId": "9e3b2c7962af8ca35df49e8013bc286506e39b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d254a8_1ec71259",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-11T12:24:54Z",
+      "side": 1,
+      "message": "Yes. This is the idiomatic way to check an Optional.",
+      "parentUuid": "728bad96_0c1869dd",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 29
+      },
+      "revId": "9e3b2c7962af8ca35df49e8013bc286506e39b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
