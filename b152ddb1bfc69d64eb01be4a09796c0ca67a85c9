@@ -50,6 +50,24 @@
       "revId": "b152ddb1bfc69d64eb01be4a09796c0ca67a85c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ef738c_81b18aa7",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-11T22:31:34Z",
+      "side": 1,
+      "message": "Good point, yea the naming is hard, how about I64x2SplatUsingI32Pair, I64x2SplatWithI32Pair?",
+      "parentUuid": "153c0322_93b19682",
+      "revId": "b152ddb1bfc69d64eb01be4a09796c0ca67a85c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
