@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e0e1371_309ef905",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-11T21:34:47Z",
+      "side": 1,
+      "message": "Don\u0027t think you need the call to Replace node here.",
+      "revId": "b152ddb1bfc69d64eb01be4a09796c0ca67a85c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db20593f_3f646192",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-11T21:34:47Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "b152ddb1bfc69d64eb01be4a09796c0ca67a85c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153c0322_93b19682",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-11T21:34:47Z",
+      "side": 1,
+      "message": "Nit: The naming convention used here for other operations is to indicate the type of pair values, i.e. Int32PairAdd for an Int64Add. Though in this context that\u0027s a little confusing as an I32x4Splat means something different. Maybe I32x2PairSplat? It\u0027s not great, but has an indicator as to what type this operation accepts pairs of.",
+      "revId": "b152ddb1bfc69d64eb01be4a09796c0ca67a85c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
