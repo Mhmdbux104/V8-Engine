@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6845d6f1_756899b0",
+        "filename": "src/objects/internal-index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-11T11:03:00Z",
+      "side": 1,
+      "message": "Perhaps we should simply have 1 way to create NotFound?",
+      "revId": "ef668f3f29d086f8e6b6b35ab9351659177f373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a268a205_bc0cdaf3",
+        "filename": "src/objects/internal-index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-11T11:03:00Z",
+      "side": 1,
+      "message": "DCHECK_GE(std::..., entry_);\n\nso we\u0027ll know what the value is.\n\nEntry is size_t, which is unsigned, so the entry_ \u003e\u003d 0 is unnecessary.",
+      "revId": "ef668f3f29d086f8e6b6b35ab9351659177f373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
