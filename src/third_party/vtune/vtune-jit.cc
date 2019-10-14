@@ -213,10 +213,34 @@ void VTUNEJITInterface::event_handler(const v8::JitCodeEvent* event) {
             }
             GetEntries()->erase(event->code_start);
           }
+        } else if (event->wasm_source_info != nullptr) {
+          const char* filename = event->wasm_source_info->filename;
+          size_t filename_size = event->wasm_source_info->filename_size;
+          const v8::JitCodeEvent::line_info_t* line_number_table =
+              event->wasm_source_info->line_number_table;
+          size_t line_number_table_size =
+              event->wasm_source_info->line_number_table_size;
+
+          temp_file_name = new char[filename_size + 1];
+          memcpy(temp_file_name, filename, filename_size);
+          temp_file_name[filename_size] = '\0';
+          jmethod.source_file_name = temp_file_name;
+
+          jmethod.line_number_size = line_number_table_size;
+          jmethod.line_number_table = reinterpret_cast<LineNumberInfo*>(
+              malloc(sizeof(LineNumberInfo) * line_number_table_size));
+
+          for (size_t index = 0; index < line_number_table_size; ++index) {
+            jmethod.line_number_table[index].LineNumber =
+                line_number_table[index].pos;
+            jmethod.line_number_table[index].Offset =
+                line_number_table[index].offset;
+          }
         }
 
         iJIT_NotifyEvent(iJVM_EVENT_TYPE_METHOD_LOAD_FINISHED,
                          reinterpret_cast<void*>(&jmethod));
+        if (jmethod.line_number_table) free(jmethod.line_number_table);
         if (temp_method_name)
           delete []temp_method_name;
         if (temp_file_name)
