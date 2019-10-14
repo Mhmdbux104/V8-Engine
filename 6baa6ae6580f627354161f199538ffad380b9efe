@@ -22,6 +22,30 @@
       "revId": "6baa6ae6580f627354161f199538ffad380b9efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3113adff_72f17d93",
+        "filename": "src/torque/instance-type-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-14T14:03:23Z",
+      "side": 1,
+      "message": "Thank you, I have changed it to make_pair. As for the compiler levels, same version of GCC (6) was compiling the ode fine on s390x but not on PPC, I had to switch to GCC7 to make it work. I\u0027m guessing a certain patch may not be applied/backported evenly.",
+      "parentUuid": "0054571b_67fe2f2b",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 73
+      },
+      "revId": "6baa6ae6580f627354161f199538ffad380b9efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
