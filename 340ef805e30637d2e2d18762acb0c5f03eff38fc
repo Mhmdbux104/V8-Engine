@@ -22,6 +22,30 @@
       "revId": "340ef805e30637d2e2d18762acb0c5f03eff38fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa28296_86c55eac",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7481,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-14T12:45:52Z",
+      "side": 1,
+      "message": "Good point. I copied it from the existing ArrayBuffer constructors.\n\nAs discussed offline, we could return nullptr here and let the caller handle the failure. There is a risk though that the caller does not check for nullptr.\n\nLet\u0027s keep it as is now to be consistent with out constructor functions.",
+      "parentUuid": "c78a8ad5_fc0a9e35",
+      "range": {
+        "startLine": 7479,
+        "startChar": 2,
+        "endLine": 7481,
+        "endChar": 3
+      },
+      "revId": "340ef805e30637d2e2d18762acb0c5f03eff38fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
