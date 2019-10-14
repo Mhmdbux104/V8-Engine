@@ -281,12 +281,15 @@ struct VirtualContext {
 };
 
 class FunctionBlueprint;
+struct VirtualBoundFunction;
 using ConstantsSet = FunctionalSet<Handle<Object>, Handle<Object>::equal_to>;
 using VirtualContextsSet =
     FunctionalSet<VirtualContext, std::equal_to<VirtualContext>>;
 using MapsSet = FunctionalSet<Handle<Map>, Handle<Map>::equal_to>;
 using BlueprintsSet =
     FunctionalSet<FunctionBlueprint, std::equal_to<FunctionBlueprint>>;
+using BoundFunctionsSet =
+    FunctionalSet<VirtualBoundFunction, std::equal_to<VirtualBoundFunction>>;
 
 class Hints {
  public:
@@ -298,11 +301,13 @@ class Hints {
   const MapsSet& maps() const;
   const BlueprintsSet& function_blueprints() const;
   const VirtualContextsSet& virtual_contexts() const;
+  const BoundFunctionsSet& virtual_bound_functions() const;
 
   void AddConstant(Handle<Object> constant, Zone* zone);
   void AddMap(Handle<Map> map, Zone* zone);
   void AddFunctionBlueprint(FunctionBlueprint function_blueprint, Zone* zone);
   void AddVirtualContext(VirtualContext virtual_context, Zone* zone);
+  void AddVirtualBoundFunction(VirtualBoundFunction bound_function, Zone* zone);
 
   void Add(const Hints& other, Zone* zone);
   void AddFromChildSerializer(const Hints& other, Zone* zone);
@@ -310,19 +315,35 @@ class Hints {
   void Clear();
   bool IsEmpty() const;
 
-#ifdef ENABLE_SLOW_DCHECKS
   bool Includes(Hints const& other) const;
   bool Equals(Hints const& other) const;
-#endif
 
  private:
   VirtualContextsSet virtual_contexts_;
   ConstantsSet constants_;
   MapsSet maps_;
   BlueprintsSet function_blueprints_;
+  BoundFunctionsSet virtual_bound_functions_;
 };
 
 using HintsVector = ZoneVector<Hints>;
+
+struct VirtualBoundFunction {
+  Hints bound_target;
+  HintsVector bound_arguments;
+
+  VirtualBoundFunction(const Hints& target, const HintsVector& arguments)
+      : bound_target(target), bound_arguments(arguments) {}
+
+  bool operator==(const VirtualBoundFunction& other) const {
+    if (!bound_target.Equals(other.bound_target)) return false;
+    if (bound_arguments.size() != other.bound_arguments.size()) return false;
+    for (size_t i = 0; i < bound_arguments.size(); ++i) {
+      if (!bound_arguments[i].Equals(other.bound_arguments[i])) return false;
+    }
+    return true;
+  }
+};
 
 // A FunctionBlueprint is a SharedFunctionInfo and a FeedbackVector, plus
 // Hints about the context in which a closure will be created from them.
@@ -616,7 +637,6 @@ CompilationSubject::CompilationSubject(Handle<JSFunction> closure,
   CHECK(closure->has_feedback_vector());
 }
 
-#ifdef ENABLE_SLOW_DCHECKS
 bool Hints::Includes(Hints const& other) const {
   return constants().Includes(other.constants()) &&
          function_blueprints().Includes(other.function_blueprints()) &&
@@ -625,7 +645,6 @@ bool Hints::Includes(Hints const& other) const {
 bool Hints::Equals(Hints const& other) const {
   return this->Includes(other) && other.Includes(*this);
 }
-#endif
 
 Hints Hints::SingleConstant(Handle<Object> constant, Zone* zone) {
   Hints result;
@@ -645,6 +664,10 @@ const VirtualContextsSet& Hints::virtual_contexts() const {
   return virtual_contexts_;
 }
 
+const BoundFunctionsSet& Hints::virtual_bound_functions() const {
+  return virtual_bound_functions_;
+}
+
 void Hints::AddVirtualContext(VirtualContext virtual_context, Zone* zone) {
   virtual_contexts_.Add(virtual_context, zone);
 }
@@ -660,17 +683,26 @@ void Hints::AddFunctionBlueprint(FunctionBlueprint function_blueprint,
   function_blueprints_.Add(function_blueprint, zone);
 }
 
+void Hints::AddVirtualBoundFunction(VirtualBoundFunction bound_function,
+                                    Zone* zone) {
+  virtual_bound_functions_.Add(bound_function, zone);
+}
+
 void Hints::Add(const Hints& other, Zone* zone) {
   for (auto x : other.constants()) AddConstant(x, zone);
   for (auto x : other.maps()) AddMap(x, zone);
   for (auto x : other.function_blueprints()) AddFunctionBlueprint(x, zone);
   for (auto x : other.virtual_contexts()) AddVirtualContext(x, zone);
+  for (auto x : other.virtual_bound_functions())
+    AddVirtualBoundFunction(x, zone);
 }
 
 void Hints::AddFromChildSerializer(const Hints& other, Zone* zone) {
   for (auto x : other.constants()) AddConstant(x, zone);
   for (auto x : other.maps()) AddMap(x, zone);
   for (auto x : other.virtual_contexts()) AddVirtualContext(x, zone);
+  for (auto x : other.virtual_bound_functions())
+    AddVirtualBoundFunction(x, zone);
 
   // Adding hints from a child serializer run means copying data out from
   // a zone that's being destroyed. FunctionBlueprints have zone allocated
@@ -687,7 +719,8 @@ void Hints::AddFromChildSerializer(const Hints& other, Zone* zone) {
 
 bool Hints::IsEmpty() const {
   return constants().IsEmpty() && maps().IsEmpty() &&
-         function_blueprints().IsEmpty() && virtual_contexts().IsEmpty();
+         function_blueprints().IsEmpty() && virtual_contexts().IsEmpty() &&
+         virtual_bound_functions().IsEmpty();
 }
 
 std::ostream& operator<<(std::ostream& out,
@@ -729,6 +762,7 @@ void Hints::Clear() {
   constants_.Clear();
   maps_.Clear();
   function_blueprints_.Clear();
+  virtual_bound_functions_.Clear();
   DCHECK(IsEmpty());
 }
 
@@ -1959,6 +1993,14 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     ProcessSFIForCallOrConstruct(Callee(hint), new_target, arguments,
                                  speculation_mode, padding);
   }
+
+  for (auto vbf : callee.virtual_bound_functions()) {
+    HintsVector new_arguments = vbf.bound_arguments;
+    new_arguments.insert(new_arguments.end(), arguments.begin(),
+                         arguments.end());
+    ProcessCallOrConstruct(vbf.bound_target, new_target, new_arguments, slot,
+                           padding);
+  }
 }
 
 void SerializerForBackgroundCompilation::ProcessCallVarArgs(
@@ -2243,7 +2285,11 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
     case Builtins::kFastFunctionPrototypeBind:
       if (arguments.size() >= 1 &&
           speculation_mode != SpeculationMode::kDisallowSpeculation) {
-        ProcessHintsForFunctionBind(arguments[0]);
+        ProcessHintsForFunctionBind(arguments[0] /* receiver */);
+        HintsVector new_arguments(arguments.begin() + 1, arguments.end(),
+                                  zone());
+        VirtualBoundFunction vbf(arguments[0], new_arguments);
+        environment()->accumulator_hints().AddVirtualBoundFunction(vbf, zone());
       }
       break;
     case Builtins::kObjectGetPrototypeOf:
