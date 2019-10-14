@@ -22,6 +22,30 @@
       "revId": "e14107e0511496c114c2789acb7a0e6d94088450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc9c6175_6b16a6d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-14T17:14:48Z",
+      "side": 1,
+      "message": "Oops, good catch.",
+      "parentUuid": "31969908_d601c89e",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "e14107e0511496c114c2789acb7a0e6d94088450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
