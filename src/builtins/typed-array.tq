@@ -22,20 +22,17 @@ namespace typed_array {
 
   struct TypedArrayElementsInfo {
     // Calculates the number of bytes required for specified number of elements.
-    CalculateByteLength(lengthSmi: PositiveSmi): uintptr labels IfInvalid {
-      const length = Convert<uintptr>(lengthSmi);
+    CalculateByteLength(length: uintptr): uintptr labels IfInvalid {
       const byteLength = length << this.sizeLog2;
-      // If an overflow ocurred, the byte length exceeds
-      // JSArrayBuffer::kMaxByteLength and is invalid.
-      if (byteLength >>> this.sizeLog2 != length) goto IfInvalid;
+      if (byteLength > kArrayBufferMaxByteLength) goto IfInvalid;
       return byteLength;
     }
 
     // Calculates the maximum number of elements supported by a specified number
     // of bytes.
-    CalculateLength(byteLength: uintptr): PositiveSmi labels IfInvalid {
-      return Convert<PositiveSmi>(byteLength >>> this.sizeLog2)
-          otherwise IfInvalid;
+    CalculateLength(byteLength: uintptr): uintptr labels IfInvalid {
+      if (byteLength > kArrayBufferMaxByteLength) goto IfInvalid;
+      return byteLength >>> this.sizeLog2;
     }
 
     // Determines if `bytes` (byte offset or length) cannot be evenly divided by
@@ -74,8 +71,8 @@ namespace typed_array {
   extern macro TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
       Context, JSTypedArray, Smi, JSAny, constexpr ElementsKind);
 
-  type LoadFn = builtin(Context, JSTypedArray, Smi) => JSAny;
-  type StoreFn = builtin(Context, JSTypedArray, Smi, JSAny) => JSAny;
+  type LoadFn = builtin(Context, JSTypedArray, PositiveSmi) => JSAny;
+  type StoreFn = builtin(Context, JSTypedArray, PositiveSmi, JSAny) => JSAny;
 
   extern macro TypedArrayBuiltinsAssembler::SetJSTypedArrayOnHeapDataPtr(
       JSTypedArray, ByteArray, uintptr): void;
@@ -105,7 +102,7 @@ namespace typed_array {
       this.unstable = %RawDownCast<AttachedJSTypedArray>(this.stable);
     }
 
-    Load(implicit context: Context)(k: Smi): JSAny {
+    Load(implicit context: Context)(k: PositiveSmi): JSAny {
       const lf: LoadFn = this.loadfn;
       return lf(context, this.unstable, k);
     }
@@ -195,13 +192,13 @@ namespace typed_array {
   }
 
   builtin LoadFixedElement<T: type>(
-      _context: Context, array: JSTypedArray, index: Smi): JSAny {
+      _context: Context, array: JSTypedArray, index: PositiveSmi): JSAny {
     return LoadFixedTypedArrayElementAsTagged(
         array.data_ptr, index, KindForArrayType<T>());
   }
 
   builtin StoreFixedElement<T: type>(
-      context: Context, typedArray: JSTypedArray, index: Smi,
+      context: Context, typedArray: JSTypedArray, index: PositiveSmi,
       value: JSAny): JSAny {
     typed_array::StoreJSTypedArrayElementFromTagged(
         context, typedArray, index, value, KindForArrayType<T>());
@@ -303,81 +300,89 @@ namespace typed_array {
       return TypedArraySortFast(context, obj);
     }
 
-    // 4. Let len be obj.[[ArrayLength]].
-    // TODO(v8:4153): Support huge TypedArrays here.
-    const len = Cast<Smi>(Convert<Number>(array.length)) otherwise unreachable;
+    try {
+      // 4. Let len be obj.[[ArrayLength]].
+      // TODO(v8:4153): Support huge TypedArrays here.
+      const len: PositiveSmi =
+          Convert<PositiveSmi>(array.length) otherwise IfUnsupportedLength;
 
-    // Arrays of length 1 or less are considered sorted.
-    if (len < 2) return array;
+      // Arrays of length 1 or less are considered sorted.
+      if (len < 2) return array;
 
-    const comparefn: Callable =
-        Cast<Callable>(comparefnObj) otherwise unreachable;
-    let loadfn: LoadFn;
-    let storefn: StoreFn;
+      const comparefn: Callable =
+          Cast<Callable>(comparefnObj) otherwise unreachable;
+      let loadfn: LoadFn;
+      let storefn: StoreFn;
 
-    const elementsKind: ElementsKind = array.elements_kind;
+      const elementsKind: ElementsKind = array.elements_kind;
 
-    if (IsElementsKindGreaterThan(elementsKind, UINT32_ELEMENTS)) {
-      if (elementsKind == INT32_ELEMENTS) {
-        loadfn = LoadFixedElement<Int32Elements>;
-        storefn = StoreFixedElement<Int32Elements>;
-      } else if (elementsKind == FLOAT32_ELEMENTS) {
-        loadfn = LoadFixedElement<Float32Elements>;
-        storefn = StoreFixedElement<Float32Elements>;
-      } else if (elementsKind == FLOAT64_ELEMENTS) {
-        loadfn = LoadFixedElement<Float64Elements>;
-        storefn = StoreFixedElement<Float64Elements>;
-      } else if (elementsKind == UINT8_CLAMPED_ELEMENTS) {
-        loadfn = LoadFixedElement<Uint8ClampedElements>;
-        storefn = StoreFixedElement<Uint8ClampedElements>;
-      } else if (elementsKind == BIGUINT64_ELEMENTS) {
-        loadfn = LoadFixedElement<BigUint64Elements>;
-        storefn = StoreFixedElement<BigUint64Elements>;
-      } else if (elementsKind == BIGINT64_ELEMENTS) {
-        loadfn = LoadFixedElement<BigInt64Elements>;
-        storefn = StoreFixedElement<BigInt64Elements>;
+      if (IsElementsKindGreaterThan(elementsKind, UINT32_ELEMENTS)) {
+        if (elementsKind == INT32_ELEMENTS) {
+          loadfn = LoadFixedElement<Int32Elements>;
+          storefn = StoreFixedElement<Int32Elements>;
+        } else if (elementsKind == FLOAT32_ELEMENTS) {
+          loadfn = LoadFixedElement<Float32Elements>;
+          storefn = StoreFixedElement<Float32Elements>;
+        } else if (elementsKind == FLOAT64_ELEMENTS) {
+          loadfn = LoadFixedElement<Float64Elements>;
+          storefn = StoreFixedElement<Float64Elements>;
+        } else if (elementsKind == UINT8_CLAMPED_ELEMENTS) {
+          loadfn = LoadFixedElement<Uint8ClampedElements>;
+          storefn = StoreFixedElement<Uint8ClampedElements>;
+        } else if (elementsKind == BIGUINT64_ELEMENTS) {
+          loadfn = LoadFixedElement<BigUint64Elements>;
+          storefn = StoreFixedElement<BigUint64Elements>;
+        } else if (elementsKind == BIGINT64_ELEMENTS) {
+          loadfn = LoadFixedElement<BigInt64Elements>;
+          storefn = StoreFixedElement<BigInt64Elements>;
+        } else {
+          unreachable;
+        }
       } else {
-        unreachable;
+        if (elementsKind == UINT8_ELEMENTS) {
+          loadfn = LoadFixedElement<Uint8Elements>;
+          storefn = StoreFixedElement<Uint8Elements>;
+        } else if (elementsKind == INT8_ELEMENTS) {
+          loadfn = LoadFixedElement<Int8Elements>;
+          storefn = StoreFixedElement<Int8Elements>;
+        } else if (elementsKind == UINT16_ELEMENTS) {
+          loadfn = LoadFixedElement<Uint16Elements>;
+          storefn = StoreFixedElement<Uint16Elements>;
+        } else if (elementsKind == INT16_ELEMENTS) {
+          loadfn = LoadFixedElement<Int16Elements>;
+          storefn = StoreFixedElement<Int16Elements>;
+        } else if (elementsKind == UINT32_ELEMENTS) {
+          loadfn = LoadFixedElement<Uint32Elements>;
+          storefn = StoreFixedElement<Uint32Elements>;
+        } else {
+          unreachable;
+        }
       }
-    } else {
-      if (elementsKind == UINT8_ELEMENTS) {
-        loadfn = LoadFixedElement<Uint8Elements>;
-        storefn = StoreFixedElement<Uint8Elements>;
-      } else if (elementsKind == INT8_ELEMENTS) {
-        loadfn = LoadFixedElement<Int8Elements>;
-        storefn = StoreFixedElement<Int8Elements>;
-      } else if (elementsKind == UINT16_ELEMENTS) {
-        loadfn = LoadFixedElement<Uint16Elements>;
-        storefn = StoreFixedElement<Uint16Elements>;
-      } else if (elementsKind == INT16_ELEMENTS) {
-        loadfn = LoadFixedElement<Int16Elements>;
-        storefn = StoreFixedElement<Int16Elements>;
-      } else if (elementsKind == UINT32_ELEMENTS) {
-        loadfn = LoadFixedElement<Uint32Elements>;
-        storefn = StoreFixedElement<Uint32Elements>;
-      } else {
-        unreachable;
+
+      // Prepare the two work arrays. All numbers are converted to tagged
+      // objects first, and merge sorted between the two FixedArrays.
+      // The result is then written back into the JSTypedArray.
+      const work1: FixedArray =
+          AllocateZeroedFixedArray(Convert<intptr>(Convert<uintptr>(len)));
+      const work2: FixedArray =
+          AllocateZeroedFixedArray(Convert<intptr>(Convert<uintptr>(len)));
+
+      for (let i: PositiveSmi = 0; i < len; ++i) {
+        const element: JSAny = loadfn(context, array, i);
+        work1.objects[i] = element;
+        work2.objects[i] = element;
       }
+
+      TypedArrayMergeSort(work2, 0, len, work1);
+
+      // work1 contains the sorted numbers. Write them back.
+      for (let i: PositiveSmi = 0; i < len; ++i)
+        storefn(context, array, i, UnsafeCast<JSAny>(work1.objects[i]));
+
+      return array;
     }
-
-    // Prepare the two work arrays. All numbers are converted to tagged
-    // objects first, and merge sorted between the two FixedArrays.
-    // The result is then written back into the JSTypedArray.
-    const work1: FixedArray = AllocateZeroedFixedArray(Convert<intptr>(len));
-    const work2: FixedArray = AllocateZeroedFixedArray(Convert<intptr>(len));
-
-    for (let i: Smi = 0; i < len; ++i) {
-      const element: JSAny = loadfn(context, array, i);
-      work1.objects[i] = element;
-      work2.objects[i] = element;
+    label IfUnsupportedLength deferred {
+      ThrowRangeError(kUnsupportedTypedArrayLength);
     }
-
-    TypedArrayMergeSort(work2, 0, len, work1);
-
-    // work1 contains the sorted numbers. Write them back.
-    for (let i: Smi = 0; i < len; ++i)
-      storefn(context, array, i, UnsafeCast<JSAny>(work1.objects[i]));
-
-    return array;
   }
 }

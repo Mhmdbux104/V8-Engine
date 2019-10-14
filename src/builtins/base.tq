@@ -1349,6 +1349,8 @@ const kInvalidOffset: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidOffset';
 const kInvalidTypedArrayLength: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidTypedArrayLength';
+const kUnsupportedTypedArrayLength: constexpr MessageTemplate
+    generates 'MessageTemplate::kUnsupportedTypedArrayLength';
 const kIteratorSymbolNonCallable: constexpr MessageTemplate
     generates 'MessageTemplate::kIteratorSymbolNonCallable';
 const kIteratorValueNotAnObject: constexpr MessageTemplate
@@ -1958,6 +1960,23 @@ extern operator '<=' macro SmiLessThanOrEqual(Smi, Smi): bool;
 extern operator '>' macro SmiGreaterThan(Smi, Smi): bool;
 extern operator '>=' macro SmiGreaterThanOrEqual(Smi, Smi): bool;
 
+extern macro SmiAbove(Smi, Smi): bool;
+extern macro SmiAboveOrEqual(Smi, Smi): bool;
+extern macro SmiBelow(Smi, Smi): bool;
+extern macro SmiBelowOrEqual(Smi, Smi): bool;
+
+operator '<' macro PositiveSmiLessThan(a: PositiveSmi, b: PositiveSmi): bool {
+  return SmiBelow(a, b);
+}
+operator '>' macro PositiveSmiGreaterThan(
+    a: PositiveSmi, b: PositiveSmi): bool {
+  return SmiAbove(a, b);
+}
+operator '>=' macro PositiveSmiGreaterThanOrEqual(
+    a: PositiveSmi, b: PositiveSmi): bool {
+  return SmiAboveOrEqual(a, b);
+}
+
 extern operator '==' macro ElementsKindEqual(
     constexpr ElementsKind, constexpr ElementsKind): constexpr bool;
 extern operator '==' macro ElementsKindEqual(ElementsKind, ElementsKind): bool;
@@ -1976,8 +1995,6 @@ extern macro IsFastAliasedArgumentsMap(implicit context: Context)(Map): bool;
 extern macro IsSlowAliasedArgumentsMap(implicit context: Context)(Map): bool;
 extern macro IsSloppyArgumentsMap(implicit context: Context)(Map): bool;
 extern macro IsStrictArgumentsMap(implicit context: Context)(Map): bool;
-
-extern macro SmiAbove(Smi, Smi): bool;
 
 extern operator '==' macro WordEqual(intptr, intptr): bool;
 extern operator '==' macro WordEqual(uintptr, uintptr): bool;
@@ -2057,6 +2074,13 @@ extern operator '&' macro SmiAnd(Smi, Smi): Smi;
 extern operator '|' macro SmiOr(Smi, Smi): Smi;
 extern operator '<<' macro SmiShl(Smi, constexpr int31): Smi;
 extern operator '>>' macro SmiSar(Smi, constexpr int31): Smi;
+
+operator '+' macro PositiveSmiAdd(a: PositiveSmi, b: PositiveSmi): PositiveSmi {
+  return %RawDownCast<PositiveSmi>(SmiAdd(a, b));
+}
+operator '-' macro PositiveSmiSub(a: PositiveSmi, b: PositiveSmi): PositiveSmi {
+  return %RawDownCast<PositiveSmi>(SmiSub(a, b));
+}
 
 extern operator '+' macro IntPtrAdd(intptr, intptr): intptr;
 extern operator '+' macro ConstexprIntPtrAdd(
@@ -3582,7 +3606,7 @@ extern macro IsOneByteStringInstanceType(InstanceType): bool;
 extern macro AllocateSeqOneByteString(uint32): String;
 extern macro AllocateSeqTwoByteString(uint32): String;
 extern macro ConvertToRelativeIndex(implicit context: Context)(
-    JSAny, intptr): intptr;
+    JSAny, uintptr): uintptr;
 
 extern builtin ObjectToString(Context, JSAny): JSAny;
 extern builtin StringRepeat(Context, String, Number): String;

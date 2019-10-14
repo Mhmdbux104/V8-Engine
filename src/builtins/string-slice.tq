@@ -16,21 +16,21 @@ namespace string_slice {
     const string: String = ToThisString(receiver, 'String.prototype.slice');
 
     // 3. Let len be the number of elements in S.
-    const length: intptr = string.length_intptr;
+    const length: uintptr = Convert<uintptr>(string.length_intptr);
 
     // Convert {start} to a relative index.
-    const start: intptr = ConvertToRelativeIndex(arguments[0], length);
+    const start: uintptr = ConvertToRelativeIndex(arguments[0], length);
 
     // 5. If end is undefined, let intEnd be len;
     // else Convert {end} to a relative index.
     const temp = arguments[1];
-    const end: intptr =
+    const end: uintptr =
         temp == Undefined ? length : ConvertToRelativeIndex(temp, length);
 
     if (end <= start) {
       return kEmptyString;
     }
 
-    return SubString(string, start, end);
+    return SubString(string, Convert<intptr>(start), Convert<intptr>(end));
   }
 }

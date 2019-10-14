@@ -36,7 +36,7 @@ void ArrayBuiltinsAssembler::TypedArrayMapResultGenerator() {
   const char* method_name = "%TypedArray%.prototype.map";
 
   TNode<JSTypedArray> a = TypedArraySpeciesCreateByLength(
-      context(), method_name, original_array, length);
+      context(), method_name, original_array, Unsigned(SmiUntag(length)));
   // In the Spec and our current implementation, the length check is already
   // performed in TypedArraySpeciesCreate.
   CSA_ASSERT(this, UintPtrLessThanOrEqual(SmiUntag(CAST(len_)),

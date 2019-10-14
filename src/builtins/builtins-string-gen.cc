@@ -1782,7 +1782,9 @@ TF_BUILTIN(StringPrototypeSubstr, StringBuiltinsAssembler) {
   TNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
 
   // Convert {start} to a relative index.
-  var_start = ConvertToRelativeIndex(context, start, string_length);
+  // TODO(ishell): define start/length as UintPtrT
+  var_start =
+      Signed(ConvertToRelativeIndex(context, start, Unsigned(string_length)));
 
   // Conversions and bounds-checks for {length}.
   Label if_issmi(this), if_isheapnumber(this, Label::kDeferred);

@@ -16,12 +16,6 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   explicit TypedArrayBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
-  template <class... TArgs>
-  TNode<JSTypedArray> TypedArraySpeciesCreate(const char* method_name,
-                                              TNode<Context> context,
-                                              TNode<JSTypedArray> exemplar,
-                                              TArgs... args);
-
   void GenerateTypedArrayPrototypeIterationMethod(TNode<Context> context,
                                                   TNode<Object> receiver,
                                                   const char* method_name,
@@ -102,8 +96,8 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
 
   void CallCCopyTypedArrayElementsSlice(TNode<JSTypedArray> source,
                                         TNode<JSTypedArray> dest,
-                                        TNode<IntPtrT> start,
-                                        TNode<IntPtrT> end);
+                                        TNode<UintPtrT> start,
+                                        TNode<UintPtrT> end);
 
   using TypedArraySwitchCase = std::function<void(ElementsKind, int, int)>;
 
