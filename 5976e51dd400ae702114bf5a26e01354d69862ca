@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f995f937_0b0a0f84",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-14T09:42:53Z",
+      "side": 1,
+      "message": "nit: Can we just use {number_} directly here and drop the {descriptor} local variable?",
+      "range": {
+        "startLine": 780,
+        "startChar": 34,
+        "endLine": 780,
+        "endChar": 44
+      },
+      "revId": "5976e51dd400ae702114bf5a26e01354d69862ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc147ed_9b976c36",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-14T09:42:53Z",
+      "side": 1,
+      "message": "question: I guess it is OK to update {number_} here before we return {NOT_FOUND}, as opposed to before where the update of the field only happened if we didn\u0027t return {NOT_FOUND}. Likewise below a couple of times. Just wanted to double-check, probably nothing actionable here.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 0,
+        "endLine": 1128,
+        "endChar": 53
+      },
+      "revId": "5976e51dd400ae702114bf5a26e01354d69862ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
