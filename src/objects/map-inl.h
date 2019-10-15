@@ -730,7 +730,9 @@ Map Map::ElementsTransitionMap(Isolate* isolate) {
 ACCESSORS(Map, dependent_code, DependentCode, kDependentCodeOffset)
 ACCESSORS(Map, prototype_validity_cell, Object, kPrototypeValidityCellOffset)
 ACCESSORS(Map, constructor_or_backpointer, Object,
-          kConstructorOrBackPointerOffset)
+          kConstructorOrBackPointerOrNativeContextOffset)
+ACCESSORS(Map, native_context, NativeContext,
+          kConstructorOrBackPointerOrNativeContextOffset)
 
 bool Map::IsPrototypeValidityCellValid() const {
   Object validity_cell = prototype_validity_cell();
