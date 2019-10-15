@@ -22,6 +22,23 @@
       "revId": "07a3dbdd2a959bcf81a884ce75d201b776bf45de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b217e8_ecded530",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T09:00:23Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused, the way I read the comment on constructor_or_backpointer is that it either contains the constructor (a \u0027function or FunctionTemplateInfo\u0027) or the backpointer (another Map). \n\nFor context maps it now contains the native context? If so let\u0027s please update the field name and comment. Likewise the CSA method LoadConstructorOrBackpointer.",
+      "revId": "07a3dbdd2a959bcf81a884ce75d201b776bf45de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
