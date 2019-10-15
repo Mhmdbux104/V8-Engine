@@ -581,7 +581,9 @@ struct SharedFunctionInfoAndCount {
   bool operator<(const SharedFunctionInfoAndCount& that) const {
     if (this->start != that.start) return this->start < that.start;
     if (this->end != that.end) return this->end > that.end;
-    return this->count < that.count;
+    if (this->info.is_toplevel() != that.info.is_toplevel())
+      return this->info.is_toplevel();
+    return this->count > that.count;
   }
 
   SharedFunctionInfo info;
@@ -653,11 +655,25 @@ std::unique_ptr<Coverage> Coverage::Collect(
 
       // Find the correct outer function based on start position.
       //
-      // This is not robust when considering two functions with identical source
-      // ranges. In this case, it is unclear which function is the inner / outer
-      // function. Above, we ensure that such functions are sorted in ascending
-      // `count` order, so at least our `parent_is_covered` optimization below
-      // should be fine.
+      // This is, in general, not robust when considering two functions with
+      // identical source ranges; then the notion of inner and outer is unclear.
+      // However, we know only of two cases where identical source ranges occur,
+      // and both arise from embeders that wrap functions. The first case is
+      // <script>function foo() {}<script> which has two shared function infos,
+      // one for the the script, and one for `foo`, both with identical source
+      // ranges. Similarily, node creates wrappers and those wrappers will
+      // have a call count of zero even if the wrapped script was executed (see
+      // v8:9212). We mitigate this issue by sorting top-level SFIs first among
+      // SFIs with the same source range: This ensures top-level SFIs are
+      // processed first. If such an SFI has a non-zero call count, it gets
+      // recorded due to `function_is_relevant` below (e.g. script wrappers),
+      // while top-level SFIs with zero call count do not get reported (e.g.
+      // node's wrappers). If two SFIs with identical source ranges get
+      // reported, we report them in decreasing order of call count, such that
+      // in the case of the script tag example above, we report the zero call
+      // count last to stay in line with the practice that later ranges with
+      // smaller call counts override previously reported higher call counts of
+      // enclosing ranges.
       // TODO(jgruber): Consider removing the optimization.
       while (!nesting.empty() && functions->at(nesting.back()).end <= start) {
         nesting.pop_back();
