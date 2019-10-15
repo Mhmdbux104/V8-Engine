@@ -16,6 +16,24 @@
       "revId": "1ec2ca266f9ab7417352d8094d8624cfb7599840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ff59d7_4ce538a3",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-15T12:46:19Z",
+      "side": 0,
+      "message": "This reducer simply replaced context loads of NATIVE_CONTEXT_INDEX by Constant(native_context());\n\nThis optimization is now gone; but users that need the native context can still simply Constant(native_context());\n\nGiven that I didn\u0027t change the bytecode compiler at all, I guessed that this optimization was unused. I replaced the code with UNREACHABLE() on ToT and it does indeed never hit while running through the tests.",
+      "parentUuid": "c52b1723_ad333dc9",
+      "revId": "1ec2ca266f9ab7417352d8094d8624cfb7599840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
