@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "376c713f_3b5a01bc",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-15T13:26:56Z",
+      "side": 1,
+      "message": "It seems that in case of IsStoreInLiteral() we should go directly to if_grow.",
+      "revId": "f3058df28a51f5699ef003365dd92b4c84168085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
