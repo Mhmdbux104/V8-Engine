@@ -558,6 +558,9 @@ class SerializerForBackgroundCompilation {
   void ContributeToJumpTargetEnvironment(int target_offset);
   void IncorporateJumpTargetEnvironment(int target_offset);
 
+  void SaveEnvironmentForHandler(int handler_offset);
+  bool ReviveHandlerEnvironment(int current_offset);
+
   Handle<FeedbackVector> feedback_vector() const;
   Handle<BytecodeArray> bytecode_array() const;
   BytecodeAnalysis const& GetBytecodeAnalysis(
@@ -575,6 +578,7 @@ class SerializerForBackgroundCompilation {
   ZoneStats::Scope zone_scope_;
   Environment* const environment_;
   ZoneUnorderedMap<int, Environment*> jump_target_environments_;
+  ZoneUnorderedMap<int, Environment*> handler_environments_;
   SerializerForBackgroundCompilationFlags const flags_;
   BailoutId const osr_offset_;
 };
@@ -958,6 +962,7 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
       environment_(new (zone()) Environment(
           zone(), CompilationSubject(closure, broker_->isolate(), zone()))),
       jump_target_environments_(zone()),
+      handler_environments_(zone()),
       flags_(flags),
       osr_offset_(osr_offset) {
   JSFunctionRef(broker, closure).Serialize();
@@ -976,6 +981,7 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
                        Environment(zone(), broker_->isolate(), function,
                                    new_target, arguments, padding)),
       jump_target_environments_(zone()),
+      handler_environments_(zone()),
       flags_(flags),
       osr_offset_(BailoutId::None()) {
   TraceScope tracer(
@@ -1067,6 +1073,38 @@ class ExceptionHandlerMatcher {
   std::set<int>::const_iterator handlers_iterator_;
 };
 
+class TryStartMatcher {
+ public:
+  explicit TryStartMatcher(BytecodeArrayIterator const& bytecode_iterator,
+                           Handle<BytecodeArray> bytecode_array)
+      : bytecode_iterator_(bytecode_iterator) {
+    HandlerTable table(*bytecode_array);
+    for (int i = 0, n = table.NumberOfRangeEntries(); i < n; ++i) {
+      handlers_.insert(
+          std::make_pair(table.GetRangeStart(i), table.GetRangeHandler(i)));
+    }
+    handlers_iterator_ = handlers_.cbegin();
+  }
+
+  int HandlerOffsetForTryStart() {
+    CHECK(!bytecode_iterator_.done());
+    while (handlers_iterator_ != handlers_.cend() &&
+           handlers_iterator_->first < bytecode_iterator_.current_offset()) {
+      handlers_iterator_++;
+    }
+    if (handlers_iterator_ != handlers_.cend() &&
+        handlers_iterator_->first == bytecode_iterator_.current_offset()) {
+      return handlers_iterator_->second;
+    }
+    return -1;
+  }
+
+ private:
+  BytecodeArrayIterator const& bytecode_iterator_;
+  std::set<std::pair<int, int>> handlers_;
+  std::set<std::pair<int, int>>::const_iterator handlers_iterator_;
+};
+
 Handle<FeedbackVector> SerializerForBackgroundCompilation::feedback_vector()
     const {
   return environment()->function().feedback_vector();
@@ -1093,7 +1131,8 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
   BytecodeArrayRef(broker(), bytecode_array()).SerializeForCompilation();
 
   BytecodeArrayIterator iterator(bytecode_array());
-  ExceptionHandlerMatcher handler_matcher(iterator, bytecode_array());
+  // ExceptionHandlerMatcher handler_matcher(iterator, bytecode_array());
+  TryStartMatcher try_start_matcher(iterator, bytecode_array());
 
   bool has_one_shot_bytecode = false;
   for (; !iterator.done(); iterator.Advance()) {
@@ -1102,19 +1141,29 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
         interpreter::Bytecodes::IsOneShotBytecode(iterator.current_bytecode());
 
     int const current_offset = iterator.current_offset();
-    IncorporateJumpTargetEnvironment(current_offset);
 
+    int handler_offset = try_start_matcher.HandlerOffsetForTryStart();
+    if (handler_offset >= 0) {
+      TRACE_BROKER(broker(), "Found handler at offset " << handler_offset);
+      SaveEnvironmentForHandler(handler_offset);
+    }
+
+    if (ReviveHandlerEnvironment(current_offset)) {
+      TRACE_BROKER(broker(), "Reviving handler environment");
+    }
+
+    IncorporateJumpTargetEnvironment(current_offset);
     TRACE_BROKER(broker(),
                  "Handling bytecode: " << current_offset << "  "
                                        << iterator.current_bytecode());
     TRACE_BROKER(broker(), "Current environment: " << *environment());
 
     if (environment()->IsDead()) {
-      if (handler_matcher.CurrentBytecodeIsExceptionHandlerStart()) {
-        environment()->Revive();
-      } else {
-        continue;  // Skip this bytecode since TF won't generate code for it.
-      }
+      // if (handler_matcher.CurrentBytecodeIsExceptionHandlerStart()) {
+      //  environment()->Revive();
+      // } else {
+      continue;  // Skip this bytecode since TF won't generate code for it.
+      // }
     }
 
     if (bytecode_analysis.IsLoopHeader(current_offset)) {
@@ -2451,6 +2500,33 @@ void SerializerForBackgroundCompilation::IncorporateJumpTargetEnvironment(
     environment()->Merge(it->second);
     jump_target_environments_.erase(it);
   }
+}
+
+void SerializerForBackgroundCompilation::SaveEnvironmentForHandler(
+    int handler_offset) {
+  // We only call this method on the first bytecode of a try range, and
+  // there should be only one such range per handler.
+  CHECK_EQ(handler_environments_.find(handler_offset),
+           handler_environments_.end());
+  handler_environments_[handler_offset] =
+      new (zone()) Environment(*environment());
+}
+
+bool SerializerForBackgroundCompilation::ReviveHandlerEnvironment(
+    int current_offset) {
+  auto it = handler_environments_.find(current_offset);
+  if (it != handler_environments_.end()) {
+    if (!environment()->IsDead()) {
+      environment()->Kill();
+    }
+    if (!it->second->IsDead()) {
+      environment()->Revive();
+      environment()->Merge(it->second);
+    }
+    handler_environments_.erase(it);
+    return true;
+  }
+  return false;
 }
 
 void SerializerForBackgroundCompilation::ProcessJump(
