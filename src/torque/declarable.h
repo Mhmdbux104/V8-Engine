@@ -51,7 +51,7 @@ class Declarable {
     kRuntimeFunction,
     kIntrinsic,
     kGeneric,
-    kGenericStructType,
+    kGenericType,
     kTypeAlias,
     kExternConstant,
     kNamespaceConstant
@@ -66,7 +66,7 @@ class Declarable {
   bool IsBuiltin() const { return kind() == kBuiltin; }
   bool IsRuntimeFunction() const { return kind() == kRuntimeFunction; }
   bool IsGeneric() const { return kind() == kGeneric; }
-  bool IsGenericStructType() const { return kind() == kGenericStructType; }
+  bool IsGenericType() const { return kind() == kGenericType; }
   bool IsTypeAlias() const { return kind() == kTypeAlias; }
   bool IsExternConstant() const { return kind() == kExternConstant; }
   bool IsNamespaceConstant() const { return kind() == kNamespaceConstant; }
@@ -478,7 +478,7 @@ class Generic : public Declarable {
 
   const std::string& name() const { return name_; }
   CallableDeclaration* declaration() const {
-    return generic_declaration_->declaration;
+    return *generic_declaration_->GetCallableDeclaration();
   }
   const std::vector<Identifier*> generic_parameters() const {
     return generic_declaration_->generic_parameters;
@@ -503,30 +503,30 @@ class Generic : public Declarable {
   SpecializationMap<Callable> specializations_;
 };
 
-class GenericStructType : public Declarable {
+class GenericType : public Declarable {
  public:
-  DECLARE_DECLARABLE_BOILERPLATE(GenericStructType, generic_type)
+  DECLARE_DECLARABLE_BOILERPLATE(GenericType, generic_type)
   const std::string& name() const { return name_; }
-  StructDeclaration* declaration() const { return declaration_; }
+  TypeDeclaration* declaration() const {
+    return *declaration_->GetTypeDeclaration();
+  }
   const std::vector<Identifier*>& generic_parameters() const {
     return declaration_->generic_parameters;
   }
-  SpecializationMap<const StructType>& specializations() {
-    return specializations_;
-  }
+  SpecializationMap<const Type>& specializations() { return specializations_; }
 
  private:
   friend class Declarations;
-  GenericStructType(const std::string& name, StructDeclaration* declaration)
-      : Declarable(Declarable::kGenericStructType),
+  GenericType(const std::string& name, GenericDeclaration* declaration)
+      : Declarable(Declarable::kGenericType),
         name_(name),
         declaration_(declaration) {
     DCHECK_GT(declaration->generic_parameters.size(), 0);
   }
 
   std::string name_;
-  StructDeclaration* declaration_;
-  SpecializationMap<const StructType> specializations_;
+  GenericDeclaration* declaration_;
+  SpecializationMap<const Type> specializations_;
 };
 
 class TypeAlias : public Declarable {
