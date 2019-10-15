@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96d49afb_8be02827",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-15T15:45:02Z",
+      "side": 1,
+      "message": "Sounds good, thanks.",
+      "parentUuid": "b40f6d3b_a3d901c1",
+      "revId": "336a264ec7fd7c9bf0986bc29a5848c6740f7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbf300a0_90a932a4",
         "filename": "src/diagnostics/unwinder.cc",
         "patchSetId": 4
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "451da87c_fe168600",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-15T15:45:02Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "c5c21fab_4364d1bf",
+      "revId": "336a264ec7fd7c9bf0986bc29a5848c6740f7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7526b61_303f4436",
         "filename": "src/diagnostics/unwinder.cc",
         "patchSetId": 4
@@ -65,6 +101,30 @@
       "writtenOn": "2019-10-15T12:38:13Z",
       "side": 1,
       "message": "My question is: who sets the FP when we are in the JSEntryStub and what is its value? On other architectures this would not be valid, because the JSEntryStub does something like this:\n\n  __ pushq(rbp); \u003c-------- Interrupt here\n  __ movq(rbp, rsp);\n\nIf we interrupt after the push and before the mov, then rbp is still the value from the caller (we are in the caller\u0027s frame) but PC is already inside the JSEntryStub. At this point it\u0027s not valid to do rbp + kCallerPCOffset to get the caller\u0027s PC/return address.\n\nIt looks like the first instructions in JSEntryStub for arm64 come from PushCalleeSavedRegisters(), which emits a bunch of push instructions but the frame is not set up at this point. Here we check that the PC is in JSEntryRange (true) but the FP is not set up yet and still refers to the previous C++ frame, and we then add PushCalleeSavedRegisters to it. So I think this value can be invalid.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "336a264ec7fd7c9bf0986bc29a5848c6740f7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83efbaa0_f6ba753e",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-15T15:45:02Z",
+      "side": 1,
+      "message": "Due to the check on line 90, we refuse to start unwinding from an unsafe part of JSEntry (currently defined as \"all of JSEntry\"), so in the case you outlined, we would return false and the responsibility for figuring out what to do would fall to the caller.\n\nThere is another case where this implementation would cause TryUnwindV8Frames to return false: if the interrupt happened during parts of the prolog or epilog of the function called by JSEntry (such as Builtins_JSEntryTrampoline). In that case, the pc has already been updated to a function other than JSEntry (so IsInJSEntryRange returns false), but we haven\u0027t yet set the fp for that second frame. When we try to get the caller fp in that case, we read the value -1 (bad_frame_pointer from Generate_JSEntryVariant), detect that it\u0027s outside the valid stack range on line 99, and return false.\n\nIn both of these cases, I think TryUnwindV8Frames is still respecting its contract: it returned false to signal failure, and it didn\u0027t modify the in-out register_state parameter.",
+      "parentUuid": "a7526b61_303f4436",
       "range": {
         "startLine": 45,
         "startChar": 2,
