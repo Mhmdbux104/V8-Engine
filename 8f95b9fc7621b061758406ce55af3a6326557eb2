@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5626ab43_5cae106d",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-15T11:32:14Z",
+      "side": 1,
+      "message": "IIUC the map is not immortal here, so we cannot skip the write barrier.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "8f95b9fc7621b061758406ce55af3a6326557eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20236d8f_8d861c4f",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-15T11:32:14Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 26
+      },
+      "revId": "8f95b9fc7621b061758406ce55af3a6326557eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d001a790_6a6a3099",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-15T11:32:14Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 24
+      },
+      "revId": "8f95b9fc7621b061758406ce55af3a6326557eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09786331_00d58df9",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-15T11:32:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "8f95b9fc7621b061758406ce55af3a6326557eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03e7a64_8e217614",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 13499,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-15T11:32:14Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 13499,
+        "startChar": 2,
+        "endLine": 13499,
+        "endChar": 24
+      },
+      "revId": "8f95b9fc7621b061758406ce55af3a6326557eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
