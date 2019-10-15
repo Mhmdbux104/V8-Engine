@@ -95,10 +95,10 @@ void TypeArgumentInference::MatchGeneric(BasicTypeExpression* parameter,
                                          const StructType* argument_type) {
   QualifiedName qualified_name{parameter->namespace_qualification,
                                parameter->name};
-  GenericStructType* generic_struct =
-      Declarations::LookupUniqueGenericStructType(qualified_name);
+  GenericType* generic_type =
+      Declarations::LookupUniqueGenericType(qualified_name);
   auto& specialized_from = argument_type->GetSpecializedFrom();
-  if (!specialized_from || specialized_from->generic != generic_struct) {
+  if (!specialized_from || specialized_from->generic != generic_type) {
     return Fail("found conflicting generic type constructors");
   }
   auto& parameters = parameter->generic_arguments;

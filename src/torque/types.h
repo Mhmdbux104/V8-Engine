@@ -25,8 +25,9 @@ class AggregateType;
 struct Identifier;
 class Macro;
 class Method;
-class GenericStructType;
+class GenericType;
 class StructType;
+class Type;
 class ClassType;
 class Value;
 class Namespace;
@@ -80,6 +81,16 @@ class TypeBase {
     return static_cast<const x*>(declarable);               \
   }
 
+using TypeVector = std::vector<const Type*>;
+
+template <typename T>
+struct SpecializationKey {
+  T* generic;
+  TypeVector specialized_types;
+};
+
+using MaybeSpecializationKey = base::Optional<SpecializationKey<GenericType>>;
+
 class V8_EXPORT_PRIVATE Type : public TypeBase {
  public:
   virtual bool IsSubtypeOf(const Type* supertype) const;
@@ -106,10 +117,14 @@ class V8_EXPORT_PRIVATE Type : public TypeBase {
   virtual std::vector<std::string> GetRuntimeTypes() const { return {}; }
   static const Type* CommonSupertype(const Type* a, const Type* b);
   void AddAlias(std::string alias) const { aliases_.insert(std::move(alias)); }
+  const MaybeSpecializationKey& GetSpecializedFrom() const {
+    return specialized_from_;
+  }
 
  protected:
-  Type(TypeBase::Kind kind, const Type* parent)
-      : TypeBase(kind), parent_(parent) {}
+  Type(TypeBase::Kind kind, const Type* parent,
+       MaybeSpecializationKey specialized_from = base::nullopt)
+      : TypeBase(kind), parent_(parent), specialized_from_(specialized_from) {}
   const Type* parent() const { return parent_; }
   void set_parent(const Type* t) { parent_ = t; }
   int Depth() const;
@@ -123,9 +138,8 @@ class V8_EXPORT_PRIVATE Type : public TypeBase {
   // If {parent_} is not nullptr, then this type is a subtype of {parent_}.
   const Type* parent_;
   mutable std::set<std::string> aliases_;
+  MaybeSpecializationKey specialized_from_;
 };
-
-using TypeVector = std::vector<const Type*>;
 
 inline size_t hash_value(const TypeVector& types) {
   size_t hash = 0;
@@ -141,12 +155,6 @@ struct NameAndType {
 };
 
 std::ostream& operator<<(std::ostream& os, const NameAndType& name_and_type);
-
-template <typename T>
-struct SpecializationKey {
-  T* generic;
-  TypeVector specialized_types;
-};
 
 struct Field {
   // TODO(danno): This likely should be refactored, the handling of the types
@@ -231,8 +239,9 @@ class AbstractType final : public Type {
   friend class TypeOracle;
   AbstractType(const Type* parent, bool transient, const std::string& name,
                const std::string& generated_type,
-               const Type* non_constexpr_version)
-      : Type(Kind::kAbstractType, parent),
+               const Type* non_constexpr_version,
+               MaybeSpecializationKey specialized_from)
+      : Type(Kind::kAbstractType, parent, specialized_from),
         transient_(transient),
         name_(name),
         generated_type_(generated_type),
@@ -444,8 +453,9 @@ class AggregateType : public Type {
 
  protected:
   AggregateType(Kind kind, const Type* parent, Namespace* nspace,
-                const std::string& name)
-      : Type(kind, parent),
+                const std::string& name,
+                MaybeSpecializationKey specialized_from = base::nullopt)
+      : Type(kind, parent, specialized_from),
         is_finalized_(false),
         namespace_(nspace),
         name_(name) {}
@@ -468,29 +478,23 @@ class StructType final : public AggregateType {
  public:
   DECLARE_TYPE_BOILERPLATE(StructType)
 
-  using MaybeSpecializationKey =
-      base::Optional<SpecializationKey<GenericStructType>>;
-
   std::string ToExplicitString() const override;
   std::string GetGeneratedTypeNameImpl() const override;
   std::string MangledName() const override;
-  const MaybeSpecializationKey& GetSpecializedFrom() const {
-    return specialized_from_;
-  }
 
-  static base::Optional<const Type*> MatchUnaryGeneric(
-      const Type* type, GenericStructType* generic);
-  static base::Optional<const Type*> MatchUnaryGeneric(
-      const StructType* type, GenericStructType* generic);
+  static base::Optional<const Type*> MatchUnaryGeneric(const Type* type,
+                                                       GenericType* generic);
+  static base::Optional<const Type*> MatchUnaryGeneric(const StructType* type,
+                                                       GenericType* generic);
 
  private:
   friend class TypeOracle;
   StructType(Namespace* nspace, const StructDeclaration* decl,
              MaybeSpecializationKey specialized_from = base::nullopt)
       : AggregateType(Kind::kStructType, nullptr, nspace,
-                      ComputeName(decl->name->value, specialized_from)),
-        decl_(decl),
-        specialized_from_(specialized_from) {}
+                      ComputeName(decl->name->value, specialized_from),
+                      specialized_from),
+        decl_(decl) {}
 
   void Finalize() const override;
 
@@ -498,7 +502,6 @@ class StructType final : public AggregateType {
                                  MaybeSpecializationKey specialized_from);
 
   const StructDeclaration* decl_;
-  MaybeSpecializationKey specialized_from_;
 };
 
 class TypeAlias;
