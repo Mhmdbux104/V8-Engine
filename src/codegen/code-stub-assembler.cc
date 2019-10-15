@@ -2682,6 +2682,18 @@ TNode<Float64T> CodeStubAssembler::LoadDoubleWithHoleCheck(
   return UncheckedCast<Float64T>(Load(machine_type, base, offset));
 }
 
+TNode<ScopeInfo> CodeStubAssembler::LoadScopeInfo(TNode<Context> context) {
+  return UncheckedCast<ScopeInfo>(
+      LoadContextElement(context, Context::SCOPE_INFO_INDEX));
+}
+
+TNode<BoolT> CodeStubAssembler::LoadScopeInfoHasExtensionField(
+    TNode<ScopeInfo> scope_info) {
+  TNode<IntPtrT> value =
+      LoadAndUntagObjectField(scope_info, ScopeInfo::kLengthOffset + 8);
+  return IsSetWord<ScopeInfo::HasContextExtensionField>(value);
+}
+
 TNode<BoolT> CodeStubAssembler::LoadContextHasExtensionField(
     SloppyTNode<Context> context) {
   TNode<IntPtrT> value =
@@ -13506,8 +13518,6 @@ void CodeStubAssembler::InitializeFunctionContext(Node* native_context,
                                     empty_scope_info);
   StoreContextElementNoWriteBarrier(context, Context::PREVIOUS_INDEX,
                                     UndefinedConstant());
-  StoreContextElementNoWriteBarrier(context, Context::EXTENSION_INDEX,
-                                    TheHoleConstant());
 }
 
 TNode<JSArray> CodeStubAssembler::ArrayCreate(TNode<Context> context,
