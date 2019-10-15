@@ -787,6 +787,7 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 #undef DECL_ACCESSOR
 
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
+  bool ShouldBeSerializedForCompilation(FeedbackVectorRef feedback) const;
   void SetSerializedForCompilation(FeedbackVectorRef feedback);
 
   // Template objects may not be created at compilation time. This method
