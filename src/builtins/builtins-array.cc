@@ -187,6 +187,12 @@ V8_WARN_UNUSED_RESULT Object GenericArrayFill(Isolate* isolate,
                                               double start, double end) {
   // 7. Repeat, while k < final.
   while (start < end) {
+    // Creating large arrays might run out of memory, give the embedders the
+    // opportunity to handle that via api interrupts.
+    if (isolate->stack_guard()->HandleInterrupts().IsException(isolate)) {
+      return ReadOnlyRoots(isolate).exception();
+    }
+
     // a. Let Pk be ! ToString(k).
     Handle<String> index = isolate->factory()->NumberToString(
         isolate->factory()->NewNumber(start));
