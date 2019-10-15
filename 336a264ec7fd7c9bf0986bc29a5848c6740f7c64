@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b40f6d3b_a3d901c1",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T11:21:45Z",
+      "side": 1,
+      "message": "Nit: to me it\u0027d be helpful to preserve a comment here that x29 is the fp and x30 is lr. Or alternatively, just reference fp/lr instead of x29/x30 in stp.",
+      "revId": "336a264ec7fd7c9bf0986bc29a5848c6740f7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf300a0_90a932a4",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T11:21:45Z",
+      "side": 1,
+      "message": "Why the distinction between Unsafe/not Unsafe?",
+      "revId": "336a264ec7fd7c9bf0986bc29a5848c6740f7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
