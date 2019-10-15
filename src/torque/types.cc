@@ -278,9 +278,8 @@ std::string StructType::GetGeneratedTypeNameImpl() const {
 }
 
 // static
-std::string StructType::ComputeName(
-    const std::string& basename,
-    StructType::MaybeSpecializationKey specialized_from) {
+std::string StructType::ComputeName(const std::string& basename,
+                                    MaybeSpecializationKey specialized_from) {
   if (!specialized_from) return basename;
   std::stringstream s;
   s << basename << "<";
@@ -301,8 +300,8 @@ std::string StructType::MangledName() const {
   // TODO(gsps): Add 'ST' as a prefix once we can control the generated type
   // name from Torque code
   result << decl_->name->value;
-  if (specialized_from_) {
-    for (const Type* t : specialized_from_->specialized_types) {
+  if (GetSpecializedFrom()) {
+    for (const Type* t : GetSpecializedFrom()->specialized_types) {
       std::string arg_type_string = t->MangledName();
       result << arg_type_string.size() << arg_type_string;
     }
@@ -312,7 +311,7 @@ std::string StructType::MangledName() const {
 
 // static
 base::Optional<const Type*> StructType::MatchUnaryGeneric(
-    const Type* type, GenericStructType* generic) {
+    const Type* type, GenericType* generic) {
   if (auto* struct_type = StructType::DynamicCast(type)) {
     return MatchUnaryGeneric(struct_type, generic);
   }
@@ -321,12 +320,12 @@ base::Optional<const Type*> StructType::MatchUnaryGeneric(
 
 // static
 base::Optional<const Type*> StructType::MatchUnaryGeneric(
-    const StructType* type, GenericStructType* generic) {
+    const StructType* type, GenericType* generic) {
   DCHECK_EQ(generic->generic_parameters().size(), 1);
-  if (!type->specialized_from_) {
+  if (!type->GetSpecializedFrom()) {
     return base::nullopt;
   }
-  auto& key = type->specialized_from_.value();
+  auto& key = type->GetSpecializedFrom().value();
   if (key.generic != generic || key.specialized_types.size() != 1) {
     return base::nullopt;
   }

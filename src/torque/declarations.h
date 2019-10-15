@@ -75,9 +75,8 @@ class Declarations {
   static std::vector<Generic*> LookupGeneric(const std::string& name);
   static Generic* LookupUniqueGeneric(const QualifiedName& name);
 
-  static GenericStructType* LookupUniqueGenericStructType(
-      const QualifiedName& name);
-  static base::Optional<GenericStructType*> TryLookupGenericStructType(
+  static GenericType* LookupUniqueGenericType(const QualifiedName& name);
+  static base::Optional<GenericType*> TryLookupGenericType(
       const QualifiedName& name);
 
   static Namespace* DeclareNamespace(const std::string& name);
@@ -130,8 +129,8 @@ class Declarations {
 
   static Generic* DeclareGeneric(const std::string& name,
                                  GenericDeclaration* generic);
-  static GenericStructType* DeclareGenericStructType(const std::string& name,
-                                                     StructDeclaration* decl);
+  static GenericType* DeclareGenericType(const std::string& name,
+                                         GenericDeclaration* generic);
 
   template <class T>
   static T* Declare(const std::string& name, T* d) {
