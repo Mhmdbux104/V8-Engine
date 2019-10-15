@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c8bad66_dfdbc0c3",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 7458,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-10-15T16:05:15Z",
+      "side": 1,
+      "message": "The std::unique_ptr below was for avoiding deallocating {wasm_source_info} explicitly, however, I absolutely understand your concern of the discrepancy of lifetimes. I\u0027d like to make {wasm_source_info} a pointer to {struct wasm_source_info_t}, and creating another std::unique_ptr in {JitLogger::LogRecordedBuffer}, and assign its stored pointer to  {event.wasm_source_info} when source map is available. Thus, the lifetimes of {event.wasm_source_info} and the resources it points to are guaranteed to be the same. Is this alternative solution acceptable? Thanks!",
+      "parentUuid": "cfa6c217_7682b524",
+      "range": {
+        "startLine": 7458,
+        "startChar": 23,
+        "endLine": 7458,
+        "endChar": 40
+      },
+      "revId": "021ada320ce12aa42a17440cbcdc1a9a1c54e4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aaf5f6b9_41aae710",
         "filename": "src/logging/log.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-15T09:11:48Z",
       "side": 1,
       "message": "nit: Namespace prefix shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 709,
+        "startChar": 9,
+        "endLine": 709,
+        "endChar": 23
+      },
+      "revId": "021ada320ce12aa42a17440cbcdc1a9a1c54e4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84cf9e8_b195875d",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-10-15T16:05:15Z",
+      "side": 1,
+      "message": "Thanks for your suggestion! I\u0027ve revised it in patchset 10.",
+      "parentUuid": "aaf5f6b9_41aae710",
       "range": {
         "startLine": 709,
         "startChar": 9,
