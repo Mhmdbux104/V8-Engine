@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f128f66d_49f8af51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T11:42:18Z",
+      "side": 1,
+      "message": "nit: please write out \u0027function\u0027 or better yet, \u0027macro\u0027.",
+      "revId": "22d04486973d5997850234e18e80b59576b9728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "323bd531_2b969c04",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 1
@@ -19,6 +36,40 @@
         "endLine": 25,
         "endChar": 40
       },
+      "revId": "22d04486973d5997850234e18e80b59576b9728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae16790f_cb170dec",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T11:42:18Z",
+      "side": 1,
+      "message": "nit: we can remove this comment now that it just repeats the code almost verbatim.",
+      "revId": "22d04486973d5997850234e18e80b59576b9728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4488469_3beb2fec",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T11:42:18Z",
+      "side": 1,
+      "message": "For clarity please move this into `case (Object)` above.",
       "revId": "22d04486973d5997850234e18e80b59576b9728c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
