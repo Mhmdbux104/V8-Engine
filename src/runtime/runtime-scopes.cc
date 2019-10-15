@@ -631,8 +631,23 @@ static Object FindNameClash(Isolate* isolate, Handle<ScopeInfo> scope_info,
     Handle<String> name(scope_info->ContextLocalName(var), isolate);
     VariableMode mode = scope_info->ContextLocalMode(var);
     ScriptContextTable::LookupResult lookup;
+
+    // All top-level lets in REPL mode go to the special REPL global object.
+    DCHECK(!(scope_info->IsREPLModeScope() && mode == VariableMode::kLet));
+
+    // Check that a top-level const (stored on the ScriptContext) doesn't
+    // clash with a previously declared let (stored on the REPL global
+    // object).
+    if (scope_info->IsREPLModeScope() && mode == VariableMode::kConst) {
+      Handle<JSObject> global_repl_object = isolate->global_repl_object();
+      if (JSReceiver::HasOwnProperty(global_repl_object, name).ToChecked()) {
+        return ThrowRedeclarationError(isolate, name,
+                                       RedeclarationType::kSyntaxError);
+      }
+    }
+
     if (ScriptContextTable::Lookup(isolate, *script_context, *name, &lookup)) {
-      if (IsLexicalVariableMode(mode) || IsLexicalVariableMode(lookup.mode)) {
+      if ((IsLexicalVariableMode(mode) || IsLexicalVariableMode(lookup.mode))) {
         // ES#sec-globaldeclarationinstantiation 5.b:
         // If envRec.HasLexicalDeclaration(name) is true, throw a SyntaxError
         // exception.
@@ -989,6 +1004,185 @@ RUNTIME_FUNCTION(Runtime_StoreLookupSlot_SloppyHoisting) {
   RETURN_RESULT_OR_FAILURE(
       isolate, StoreLookupSlot(isolate, declaration_context, name, value,
                                LanguageMode::kSloppy, lookup_flags));
+}
+
+namespace {
+
+MaybeHandle<Object> DeclareREPLLet(Isolate* isolate, Handle<String> name,
+                                   Handle<Object> initial_value) {
+  Handle<JSObject> global_repl_object = isolate->global_repl_object();
+  if (JSReceiver::HasOwnProperty(global_repl_object, name).ToChecked()) {
+    // The let was already declared.
+    return ReadOnlyRoots(isolate).undefined_value_handle();
+  }
+
+  // Check if something in the ScriptContextTable has a name clash. This will
+  // happen for top-level non-REPL mode lets, and all top-level consts.
+  Handle<JSGlobalObject> global = isolate->global_object();
+  Handle<ScriptContextTable> script_contexts(
+      global->native_context().script_context_table(), isolate);
+  ScriptContextTable::LookupResult lookup;
+  if (ScriptContextTable::Lookup(isolate, *script_contexts, *name, &lookup)) {
+    THROW_NEW_ERROR(isolate,
+                    NewSyntaxError(MessageTemplate::kVarRedeclaration, name),
+                    Object);
+  }
+
+  // TODO(petermarshall): Check hasRestrictedGlobal like in FindNameClash?
+
+  JSObject::AddProperty(isolate, global_repl_object, name, initial_value,
+                        PropertyAttributes::NONE);
+  return ReadOnlyRoots(isolate).undefined_value_handle();
+}
+
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_DeclareREPLLetStoreTheHole) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, DeclareREPLLet(isolate, name,
+                              ReadOnlyRoots(isolate).the_hole_value_handle()));
+}
+
+RUNTIME_FUNCTION(Runtime_DeclareREPLLetStoreUndefined) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, DeclareREPLLet(isolate, name,
+                              ReadOnlyRoots(isolate).undefined_value_handle()));
+}
+
+RUNTIME_FUNCTION(Runtime_LoadREPLLet) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  Handle<JSObject> global_repl_object = isolate->global_repl_object();
+  if (JSReceiver::HasOwnProperty(global_repl_object, name).ToChecked()) {
+    Handle<Object> let_value;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, let_value,
+        JSObject::GetProperty(isolate, global_repl_object, name));
+    // Emulate temporal dead-zone. When we declare variables via DeclareREPLLet
+    // we set the value to the hole, so a read of the hole means no write has
+    // happened yet.
+    if (let_value->IsTheHole(isolate)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewReferenceError(
+                       MessageTemplate::kAccessedUninitializedVariable, name));
+    }
+    return *let_value;
+  }
+
+  // The let has not been declared. Go to the ScriptContextTable then global.
+  Handle<JSGlobalObject> global = isolate->global_object();
+  Handle<ScriptContextTable> script_contexts(
+      global->native_context().script_context_table(), isolate);
+  ScriptContextTable::LookupResult lookup_result;
+  if (ScriptContextTable::Lookup(isolate, *script_contexts, *name,
+                                 &lookup_result)) {
+    Handle<Context> script_context = ScriptContextTable::GetContext(
+        isolate, script_contexts, lookup_result.context_index);
+
+    Handle<Object> let_value(script_context->get(lookup_result.slot_index),
+                             isolate);
+    if (let_value->IsTheHole(isolate)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewReferenceError(MessageTemplate::kNotDefined, name));
+    }
+    return *let_value;
+  }
+
+  // Load from the global object.
+  Handle<Object> let_value;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, let_value, Object::GetProperty(isolate, global, name));
+
+  bool has_property;
+  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, has_property, JSReceiver::HasProperty(global, name));
+  if (has_property) {
+    // Do we need to check TDZ here?
+    RETURN_RESULT_OR_FAILURE(isolate,
+                             Object::GetProperty(isolate, global, name));
+  }
+
+  THROW_NEW_ERROR_RETURN_FAILURE(
+      isolate, NewReferenceError(MessageTemplate::kNotDefined, name));
+}
+
+namespace {
+
+MaybeHandle<Object> StoreREPLLet(Isolate* isolate, Handle<String> name,
+                                 Handle<Object> value, bool hole_check) {
+  Handle<JSObject> global_repl_object = isolate->global_repl_object();
+  if (JSReceiver::HasOwnProperty(global_repl_object, name).ToChecked()) {
+    if (hole_check) {
+      Handle<Object> let_value;
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, let_value,
+          JSObject::GetProperty(isolate, global_repl_object, name), Object);
+      // Emulate temporal dead-zone.
+      if (let_value->IsTheHole(isolate)) {
+        THROW_NEW_ERROR(
+            isolate,
+            NewReferenceError(MessageTemplate::kAccessedUninitializedVariable,
+                              name),
+            Object);
+      }
+    }
+
+    return Object::SetProperty(isolate, global_repl_object, name, value);
+  }
+
+  // TODO(petermarshall): Use StoreGlobalIC here to avoid replicating all of
+  // that logic?
+
+  // The let has not been declared. Go to the ScriptContextTable then global.
+  Handle<JSGlobalObject> global = isolate->global_object();
+  Handle<ScriptContextTable> script_contexts(
+      global->native_context().script_context_table(), isolate);
+  ScriptContextTable::LookupResult lookup_result;
+  if (ScriptContextTable::Lookup(isolate, *script_contexts, *name,
+                                 &lookup_result)) {
+    Handle<Context> script_context = ScriptContextTable::GetContext(
+        isolate, script_contexts, lookup_result.context_index);
+    if (lookup_result.mode == VariableMode::kConst) {
+      THROW_NEW_ERROR(isolate,
+                      NewTypeError(MessageTemplate::kConstAssign, global, name),
+                      Object);
+    }
+    script_context->set(lookup_result.slot_index, *value);
+    return value;
+  }
+
+  // Store on the global object
+  return Object::SetProperty(isolate, global, name, value);
+}
+
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_StoreREPLLet) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
+
+  RETURN_RESULT_OR_FAILURE(isolate, StoreREPLLet(isolate, name, value, false));
+}
+
+RUNTIME_FUNCTION(Runtime_StoreREPLLetWithHoleCheck) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
+
+  RETURN_RESULT_OR_FAILURE(isolate, StoreREPLLet(isolate, name, value, true));
 }
 
 }  // namespace internal
