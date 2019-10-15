@@ -203,7 +203,8 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
             scope->ForceContextForLanguageMode()) |
         PrivateNameLookupSkipsOuterClassField::encode(
             scope->private_name_lookup_skips_outer_class()) |
-        CanElideThisHoleChecksField::encode(can_elide_this_hole_checks);
+        CanElideThisHoleChecksField::encode(can_elide_this_hole_checks) |
+        IsREPLModeScopeField::encode(scope->is_repl_mode_scope());
     scope_info.SetFlags(flags);
 
     scope_info.SetParameterCount(parameter_count);
@@ -379,7 +380,8 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
       IsDebugEvaluateScopeField::encode(false) |
       ForceContextAllocationField::encode(false) |
       PrivateNameLookupSkipsOuterClassField::encode(false) |
-      CanElideThisHoleChecksField::encode(false);
+      CanElideThisHoleChecksField::encode(false) |
+      IsREPLModeScopeField::encode(false);
   scope_info->SetFlags(flags);
 
   scope_info->SetParameterCount(0);
@@ -447,7 +449,8 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
       IsDebugEvaluateScopeField::encode(false) |
       ForceContextAllocationField::encode(false) |
       PrivateNameLookupSkipsOuterClassField::encode(false) |
-      CanElideThisHoleChecksField::encode(false);
+      CanElideThisHoleChecksField::encode(false) |
+      IsREPLModeScopeField::encode(false);
   scope_info->SetFlags(flags);
   scope_info->SetParameterCount(parameter_count);
   scope_info->SetContextLocalCount(context_local_count);
@@ -633,6 +636,11 @@ bool ScopeInfo::PrivateNameLookupSkipsOuterClass() const {
 bool ScopeInfo::CanElideThisHoleChecks() const {
   if (length() == 0) return false;
   return CanElideThisHoleChecksField::decode(Flags());
+}
+
+bool ScopeInfo::IsREPLModeScope() const {
+  if (length() == 0) return false;
+  return IsREPLModeScopeField::decode(Flags());
 }
 
 bool ScopeInfo::HasContext() const { return ContextLength() > 0; }
