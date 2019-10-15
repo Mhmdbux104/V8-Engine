@@ -1299,7 +1299,7 @@ void MacroAssembler::PushCalleeSavedRegisters() {
       EntryFrameConstants::kCalleeSavedRegisterBytesPushedBeforeFpLrPair ==
       8 * kSystemPointerSize);
 
-  stp(x29, x30, tos);
+  stp(x29, x30, tos);  // fp, lr
 
   STATIC_ASSERT(
       EntryFrameConstants::kCalleeSavedRegisterBytesPushedAfterFpLrPair ==
