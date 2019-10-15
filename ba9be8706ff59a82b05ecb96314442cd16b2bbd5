@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41b42820_f1ca404e",
+        "filename": "src/compiler/backend/instruction-scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-10-15T14:12:18Z",
+      "side": 1,
+      "message": "Why do all calls need to be marked as barriers? AFAIK they are already marked as having side-effects for the scheduler and their register input/output dependencies are explicit. Since the register allocator already marks calls as clobbering registers, all allocated registers should be saved/restored before and after the call. Is there another case where this isn\u0027t enough, apart from the special case of C calls that need the special handling of caller saved registers?",
+      "revId": "ba9be8706ff59a82b05ecb96314442cd16b2bbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
