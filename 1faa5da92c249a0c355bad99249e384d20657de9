@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dba8f60d_07a2eb32",
+        "filename": "src/compiler/backend/ppc/unwinding-info-writer-ppc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-15T05:59:27Z",
+      "side": 1,
+      "message": "Instead of defining it here, the `lr_code` (really `lr`) should probably be defined with the rest of the registers with a comment signifying that the value of 65 is picked as it matches the dwarf code of this special architected register.  Then `kLrDwarfCode` would signify the proper dwarf code, and make it inline with the usage pattern of other registers (fp, sp, etc).",
+      "revId": "1faa5da92c249a0c355bad99249e384d20657de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bbb9288_d78b1b8f",
+        "filename": "src/compiler/backend/unwinding-info-writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-15T05:59:27Z",
+      "side": 1,
+      "message": "Should the S390 header file include be added to a separate CL?",
+      "revId": "1faa5da92c249a0c355bad99249e384d20657de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d758d57_2c0d53b8",
+        "filename": "src/diagnostics/eh-frame.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-15T05:59:27Z",
+      "side": 1,
+      "message": "I don\u0027t understand this change.  Won\u0027t commenting this out affect other platforms that depend on this function?",
+      "revId": "1faa5da92c249a0c355bad99249e384d20657de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de66aff_fc228f9d",
+        "filename": "src/diagnostics/ppc/eh-frame-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-15T05:59:27Z",
+      "side": 1,
+      "message": "Comment here is incorrect.",
+      "revId": "1faa5da92c249a0c355bad99249e384d20657de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
