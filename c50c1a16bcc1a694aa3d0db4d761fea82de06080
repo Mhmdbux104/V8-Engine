@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44725fbe_ab7215c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T08:42:15Z",
+      "side": 1,
+      "message": "So what was broken and how was it fixed?",
+      "revId": "c50c1a16bcc1a694aa3d0db4d761fea82de06080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0716f43_e7ba44a0",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T08:42:15Z",
+      "side": 1,
+      "message": "This is unused, am I missing something?",
+      "revId": "c50c1a16bcc1a694aa3d0db4d761fea82de06080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ca68ae_a8891a7b",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T08:42:15Z",
+      "side": 1,
+      "message": "What does \u0027invoked incorrectly\u0027 mean?",
+      "revId": "c50c1a16bcc1a694aa3d0db4d761fea82de06080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9f106c_09ddfe9c",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T08:42:15Z",
+      "side": 1,
+      "message": "How can this happen? What is stored in cached_indices_or_match_info if we reach this point?",
+      "revId": "c50c1a16bcc1a694aa3d0db4d761fea82de06080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
