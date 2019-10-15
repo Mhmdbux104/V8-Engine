@@ -418,6 +418,11 @@ class ContextRef : public HeapObjectRef {
 // Those are set by Bootstrapper::ExportFromRuntime, which may not yet have
 // happened when Turbofan is invoked via --always-opt.
 #define BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS(V) \
+  V(Map, block_context_map)                      \
+  V(Map, catch_context_map)                      \
+  V(Map, eval_context_map)                       \
+  V(Map, function_context_map)                   \
+  V(Map, with_context_map)                       \
   V(Map, async_function_object_map)              \
   V(Map, map_key_iterator_map)                   \
   V(Map, map_key_value_iterator_map)             \

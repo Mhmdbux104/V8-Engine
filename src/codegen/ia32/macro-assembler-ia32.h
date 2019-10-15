@@ -103,6 +103,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void Jump(Handle<Code> code_object, RelocInfo::Mode rmode);
 
+  void LoadMap(Register destination, Register object);
+  void LoadNativeContext(Register destination);
+
   void RetpolineJump(Register reg);
 
   void CallForDeoptimization(Address target, int deopt_id);
@@ -744,10 +747,6 @@ inline Operand ContextOperand(Register context, int index) {
 
 inline Operand ContextOperand(Register context, Register index) {
   return Operand(context, index, times_tagged_size, Context::SlotOffset(0));
-}
-
-inline Operand NativeContextOperand() {
-  return ContextOperand(esi, Context::NATIVE_CONTEXT_INDEX);
 }
 
 #define ACCESS_MASM(masm) masm->
