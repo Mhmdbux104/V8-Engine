@@ -2655,7 +2655,7 @@ void ImplementationVisitor::Visit(Declarable* declarable) {
     case Declarable::kExternConstant:
     case Declarable::kNamespace:
     case Declarable::kGeneric:
-    case Declarable::kGenericStructType:
+    case Declarable::kGenericType:
       return;
   }
 }
