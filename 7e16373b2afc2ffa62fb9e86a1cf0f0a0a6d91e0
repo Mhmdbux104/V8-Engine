@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1402fba4_026903a5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-15T12:49:06Z",
+      "side": 1,
+      "message": "This breaks the invariant that constructor_ is non-nullptr when serialized_constructor_ is true.\n\nCould you replace it with a CHECK instead? We only call this on initial maps. For SerializeBackPointer below, we only call that on transition targets, so a CHECK there should be fine too.\n\nPlease keep the original position of the TraceScope for consistency.",
+      "revId": "7e16373b2afc2ffa62fb9e86a1cf0f0a0a6d91e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89f1d375_1884d87b",
         "filename": "src/profiler/tick-sample.cc",
         "patchSetId": 15
