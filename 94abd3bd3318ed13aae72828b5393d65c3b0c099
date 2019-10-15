@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb80d992_cee7cde4",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T09:53:53Z",
+      "side": 1,
+      "message": "Feel free to also defer the slow label.",
+      "revId": "94abd3bd3318ed13aae72828b5393d65c3b0c099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17f9df6_aa4c158f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T09:53:53Z",
+      "side": 1,
+      "message": "nit: this and below need another indent level.",
+      "revId": "94abd3bd3318ed13aae72828b5393d65c3b0c099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c40cc8_7155344b",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T09:53:53Z",
+      "side": 1,
+      "message": "This can be moved into the slow path, any object that passes the strict fast path check is guaranteed to pass IsRegExp. (You\u0027ll still need a smi check before BranchIfFastRegExp_Strict though.)",
+      "revId": "94abd3bd3318ed13aae72828b5393d65c3b0c099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a6c22a_e1148810",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T09:53:53Z",
+      "side": 1,
+      "message": "nit: no need for the const here, same below. Background on similar const uses: these originally came from the `Node* const` style. Back in early CSA days, code was much harder to read. With the TNode transition we usually remove theses consts.",
+      "revId": "94abd3bd3318ed13aae72828b5393d65c3b0c099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e94a34_3f035f29",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T09:53:53Z",
+      "side": 1,
+      "message": "You\u0027ll still need to do the StringIndexOf bits here unfortunately (instead of FlagGetter).",
+      "revId": "94abd3bd3318ed13aae72828b5393d65c3b0c099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
