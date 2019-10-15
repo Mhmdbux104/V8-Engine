@@ -2360,6 +2360,68 @@ TEST_F(MachineOperatorReducerTest, StoreRepWord16WithWord32SarAndWord32Shl) {
   }
 }
 
+// -----------------------------------------------------------------------------
+// BitcastTaggedToWord
+
+TEST_F(MachineOperatorReducerTest,
+       BitcastTaggedToWordBitcastWordToTaggedSigned) {
+  Node* value = Parameter(0);
+  Node* const effect = graph()->start();
+  Node* const control = graph()->start();
+  Reduction reduction = Reduce(graph()->NewNode(
+      machine()->BitcastTaggedToWord(),
+      graph()->NewNode(machine()->BitcastWordToTaggedSigned(), value), effect,
+      control));
+  ASSERT_TRUE(reduction.Changed());
+  EXPECT_EQ(value, reduction.replacement());
+}
+
+TEST_F(MachineOperatorReducerTest, BitcastTaggedToWordWithConstant) {
+  TRACED_FOREACH(int64_t, x, kInt64Values) {
+    Node* const effect = graph()->start();
+    Node* const control = graph()->start();
+    Reduction reduction = Reduce(graph()->NewNode(
+        machine()->BitcastTaggedToWord(), Int64Constant(x), effect, control));
+    ASSERT_TRUE(reduction.Changed());
+    EXPECT_THAT(reduction.replacement(), IsInt64Constant(x));
+  }
+}
+
+// -----------------------------------------------------------------------------
+// BitcastTaggedToWordForTagAndSmiBits
+
+TEST_F(MachineOperatorReducerTest,
+       BitcastTaggedToWordForTagAndSmiBitsBitcastWordToTaggedSigned) {
+  Node* value = Parameter(0);
+  Reduction reduction = Reduce(graph()->NewNode(
+      machine()->BitcastTaggedToWordForTagAndSmiBits(),
+      graph()->NewNode(machine()->BitcastWordToTaggedSigned(), value)));
+  ASSERT_TRUE(reduction.Changed());
+  EXPECT_EQ(value, reduction.replacement());
+}
+
+TEST_F(MachineOperatorReducerTest,
+       BitcastTaggedToWordForTagAndSmiBitsWithConstant) {
+  TRACED_FOREACH(int64_t, x, kInt64Values) {
+    Reduction reduction = Reduce(graph()->NewNode(
+        machine()->BitcastTaggedToWordForTagAndSmiBits(), Int64Constant(x)));
+    ASSERT_TRUE(reduction.Changed());
+    EXPECT_THAT(reduction.replacement(), IsInt64Constant(x));
+  }
+}
+
+// -----------------------------------------------------------------------------
+// BitcastWordToTaggedSigned
+
+TEST_F(MachineOperatorReducerTest, BitcastoWordToTaggedSignedWithConstant) {
+  TRACED_FOREACH(int64_t, x, kInt64Values) {
+    Reduction reduction = Reduce(graph()->NewNode(
+        machine()->BitcastWordToTaggedSigned(), Int64Constant(x)));
+    ASSERT_TRUE(reduction.Changed());
+    EXPECT_THAT(reduction.replacement(), IsInt64Constant(x));
+  }
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

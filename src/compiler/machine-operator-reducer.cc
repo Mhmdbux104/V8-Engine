@@ -731,6 +731,18 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
         RelaxEffectsAndControls(node);
         return Replace(m.InputAt(0));
       }
+      IntPtrMatcher n(node->InputAt(0));
+      if (n.HasValue()) {
+        RelaxEffectsAndControls(node);
+        return ReplaceIntPtr(n.Value());
+      }
+      break;
+    }
+    case IrOpcode::kBitcastWordToTaggedSigned: {
+      IntPtrMatcher m(node->InputAt(0));
+      if (m.HasValue()) {
+        return ReplaceIntPtr(m.Value());
+      }
       break;
     }
     default:

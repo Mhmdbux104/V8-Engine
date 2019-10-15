@@ -28,6 +28,11 @@ bool DecompressionElimination::IsReducibleConstantOpcode(
   }
 }
 
+bool DecompressionElimination::IsReducibleCompressedSignedConstantOpcode(
+    IrOpcode::Value opcode) {
+  return opcode == IrOpcode::kInt32Constant;
+}
+
 bool DecompressionElimination::IsValidDecompress(
     IrOpcode::Value compressOpcode, IrOpcode::Value decompressOpcode) {
   switch (compressOpcode) {
@@ -60,6 +65,12 @@ Node* DecompressionElimination::GetCompressedConstant(Node* constant) {
   }
 }
 
+Node* DecompressionElimination::GetDecompressedConstant(Node* constant) {
+  DCHECK_EQ(constant->opcode(), IrOpcode::kInt32Constant);
+  return graph()->NewNode(
+      common()->Int64Constant(OpParameter<int32_t>(constant->op())));
+}
+
 Reduction DecompressionElimination::ReduceCompress(Node* node) {
   DCHECK(IrOpcode::IsCompressOpcode(node->opcode()));
 
@@ -86,9 +97,13 @@ Reduction DecompressionElimination::ReduceDecompress(Node* node) {
     DCHECK(IsValidDecompress(input_opcode, node->opcode()));
     DCHECK_EQ(input_node->InputCount(), 1);
     return Replace(input_node->InputAt(0));
-  } else {
-    return NoChange();
   }
+  // Remove the decompression for Smi constants.
+  if ((node->opcode() == IrOpcode::kChangeCompressedSignedToTaggedSigned) &&
+      IsReducibleCompressedSignedConstantOpcode(input_opcode)) {
+    return Replace(GetDecompressedConstant(input_node));
+  }
+  return NoChange();
 }
 
 Reduction DecompressionElimination::ReducePhi(Node* node) {

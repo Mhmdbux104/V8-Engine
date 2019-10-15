@@ -42,6 +42,12 @@ class V8_EXPORT_PRIVATE MachineOperatorReducer final
   Node* Uint64Constant(uint64_t value) {
     return Int64Constant(bit_cast<int64_t>(value));
   }
+  Node* IntPtrConstant(intptr_t value) {
+    if (machine()->Is64()) {
+      return Int64Constant(value);
+    }
+    return Int32Constant(static_cast<int32_t>(value));
+  }
   Node* Float64Mul(Node* lhs, Node* rhs);
   Node* Float64PowHalf(Node* value);
   Node* Word32And(Node* lhs, Node* rhs);
@@ -74,6 +80,9 @@ class V8_EXPORT_PRIVATE MachineOperatorReducer final
   }
   Reduction ReplaceInt64(int64_t value) {
     return Replace(Int64Constant(value));
+  }
+  Reduction ReplaceIntPtr(intptr_t value) {
+    return Replace(IntPtrConstant(value));
   }
 
   Reduction ReduceInt32Add(Node* node);

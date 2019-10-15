@@ -273,6 +273,57 @@ TEST_F(DecompressionEliminationTest, CompressionAfterHeapConstant) {
 }
 
 // -----------------------------------------------------------------------------
+// Decompress after Smi constant.
+
+TEST_F(DecompressionEliminationTest, DecompressionAfterInt32Constant) {
+  // Skip test if pointer compression is not enabled.
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables.
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::ExternalPointer(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+
+  const int32_t constants[] = {
+      static_cast<int32_t>(0x00000000), static_cast<int32_t>(0x00000001),
+      static_cast<int32_t>(0x00FFFF00), static_cast<int32_t>(0x7FFFFFFF),
+      static_cast<int32_t>(0x80000000), static_cast<int32_t>(0x80000001),
+      static_cast<int32_t>(0x80FFFF00), static_cast<int32_t>(0x8FFFFFFF),
+      static_cast<int32_t>(0xFFFFFFFF)};
+
+  // For every access.
+  for (size_t i = 0; i < arraysize(element_accesses); ++i) {
+    // For every HeapNumber.
+    for (size_t j = 0; j < arraysize(constants); ++j) {
+      // Create the graph.
+      Node* constant = graph()->NewNode(common()->Int32Constant(constants[j]));
+      Node* change_to_tagged = graph()->NewNode(
+          DecompressionOpFromAccess(element_accesses[i]), constant);
+
+      Node* raw_pointer = effect = graph()->NewNode(
+          machine()->BitcastTaggedToWord(), change_to_tagged, effect, control);
+
+      effect = graph()->NewNode(
+          simplified()->StoreElement({kUntaggedBase, kSystemPointerSize,
+                                      Type::ExternalPointer(),
+                                      MachineType::IntPtr(), kNoWriteBarrier}),
+          object, index, raw_pointer, effect, control);
+      // Reduce.
+      Reduction r = Reduce(change_to_tagged);
+      if (element_accesses[i] == signed_access) {
+        ASSERT_TRUE(r.Changed());
+        EXPECT_EQ(r.replacement()->opcode(), IrOpcode::kInt64Constant);
+      } else {
+        ASSERT_FALSE(r.Changed());
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
 // Phi.
 
 TEST_F(DecompressionEliminationTest, PhiOneDecompress) {

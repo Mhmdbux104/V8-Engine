@@ -37,9 +37,13 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   // Returns true if the constant opcode is a reducible one in decompression
   // elimination.
   bool IsReducibleConstantOpcode(IrOpcode::Value opcode);
+  bool IsReducibleCompressedSignedConstantOpcode(IrOpcode::Value opcode);
 
   // Get the new 32 bit node constant given the 64 bit one.
   Node* GetCompressedConstant(Node* constant);
+
+  // Get the new 64 bit node constant given the 32 bit one.
+  Node* GetDecompressedConstant(Node* constant);
 
   // Removes direct Decompressions & Compressions, going from
   //     Parent <- Decompression <- Compression <- Child
