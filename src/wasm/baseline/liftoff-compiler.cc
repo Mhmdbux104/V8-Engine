@@ -1693,6 +1693,18 @@ class LiftoffCompiler {
     }
   }
 
+  void LoadSplat(FullDecoder* decoder, LoadType type,
+                 const MemoryAccessImmediate<validate>& imm,
+                 const Value& index_val, Value* result) {
+    UNIMPLEMENTED();
+  }
+
+  void LoadExtend(FullDecoder* decoder, LoadType type,
+                  const MemoryAccessImmediate<validate>& imm,
+                  const Value& index_val, Value* result) {
+    UNIMPLEMENTED();
+  }
+
   void StoreMem(FullDecoder* decoder, StoreType type,
                 const MemoryAccessImmediate<validate>& imm,
                 const Value& index_val, const Value& value_val) {

@@ -390,6 +390,20 @@ class WasmGraphBuildingInterface {
               imm.offset, imm.alignment, decoder->position());
   }
 
+  void LoadSplat(FullDecoder* decoder, LoadType type,
+                 const MemoryAccessImmediate<validate>& imm, const Value& index,
+                 Value* result) {
+    result->node = BUILD(LoadSplat, type.mem_type(), index.node, imm.offset,
+                         imm.alignment, decoder->position());
+  }
+
+  void LoadExtend(FullDecoder* decoder, LoadType type,
+                  const MemoryAccessImmediate<validate>& imm,
+                  const Value& index, Value* result) {
+    result->node = BUILD(LoadExtend, type.mem_type(), index.node, imm.offset,
+                         imm.alignment, decoder->position());
+  }
+
   void StoreMem(FullDecoder* decoder, StoreType type,
                 const MemoryAccessImmediate<validate>& imm, const Value& index,
                 const Value& value) {

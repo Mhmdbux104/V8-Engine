@@ -41,7 +41,13 @@ LoadRepresentation LoadRepresentationOf(Operator const* op) {
          IrOpcode::kWord64AtomicLoad == op->opcode() ||
          IrOpcode::kWord32AtomicPairLoad == op->opcode() ||
          IrOpcode::kPoisonedLoad == op->opcode() ||
-         IrOpcode::kUnalignedLoad == op->opcode());
+         IrOpcode::kUnalignedLoad == op->opcode() ||
+         IrOpcode::kLoadSplat == op->opcode() ||
+         IrOpcode::kUnalignedLoadSplat == op->opcode() ||
+         IrOpcode::kProtectedLoadSplat == op->opcode() ||
+         IrOpcode::kLoadExtend == op->opcode() ||
+         IrOpcode::kUnalignedLoadExtend == op->opcode() ||
+         IrOpcode::kProtectedLoadExtend == op->opcode());
   return OpParameter<LoadRepresentation>(op);
 }
 
@@ -896,6 +902,102 @@ struct MachineOperatorGlobalCache {
                    "UnsafePointerAdd", 2, 1, 1, 1, 1, 0) {}
   };
   UnsafePointerAddOperator kUnsafePointerAdd;
+
+  struct LoadSplatOperator : public Operator1<LoadRepresentation> {
+    explicit LoadSplatOperator(LoadRepresentation rep)
+        : Operator1<LoadRepresentation>(
+              IrOpcode::kLoadSplat,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "LoadSplat", 2, 1, 1, 1, 1, 0, rep) {}
+  };
+
+  struct UnalignedLoadSplatOperator : public Operator1<LoadRepresentation> {
+    explicit UnalignedLoadSplatOperator(LoadRepresentation rep)
+        : Operator1<LoadRepresentation>(
+              IrOpcode::kUnalignedLoadSplat,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "UnalignedLoadSplat", 2, 1, 1, 1, 1, 0, rep) {}
+  };
+
+  struct ProtectedLoadSplatOperator : public Operator1<LoadRepresentation> {
+    explicit ProtectedLoadSplatOperator(LoadRepresentation rep)
+        : Operator1<LoadRepresentation>(
+              IrOpcode::kProtectedLoadSplat,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "ProtectedLoadSplat", 2, 1, 1, 1, 1, 0, rep) {}
+  };
+
+  struct LoadExtendOperator : public Operator1<LoadRepresentation> {
+    explicit LoadExtendOperator(LoadRepresentation rep)
+        : Operator1<LoadRepresentation>(
+              IrOpcode::kLoadExtend,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "LoadExtend", 2, 1, 1, 1, 1, 0, rep) {}
+  };
+
+  struct UnalignedLoadExtendOperator : public Operator1<LoadRepresentation> {
+    explicit UnalignedLoadExtendOperator(LoadRepresentation rep)
+        : Operator1<LoadRepresentation>(
+              IrOpcode::kUnalignedLoadExtend,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "UnalignedLoadExtend", 2, 1, 1, 1, 1, 0, rep) {}
+  };
+
+  struct ProtectedLoadExtendOperator : public Operator1<LoadRepresentation> {
+    explicit ProtectedLoadExtendOperator(LoadRepresentation rep)
+        : Operator1<LoadRepresentation>(
+              IrOpcode::kProtectedLoadExtend,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "ProtectedLoadExtend", 2, 1, 1, 1, 1, 0, rep) {}
+  };
+
+#define LOAD_SPLAT_LIST(V) \
+  V(Int8)                  \
+  V(Int16)
+#define LOAD_SPLAT(Type)                                              \
+  struct LoadSplat##Type##Operator final : public LoadSplatOperator { \
+    LoadSplat##Type##Operator()                                       \
+        : LoadSplatOperator(LoadRepresentation::Type()) {}            \
+  };                                                                  \
+  struct UnalignedLoadSplat##Type##Operator final                     \
+      : public UnalignedLoadSplatOperator {                           \
+    UnalignedLoadSplat##Type##Operator()                              \
+        : UnalignedLoadSplatOperator(LoadRepresentation::Type()) {}   \
+  };                                                                  \
+  struct ProtectedLoadSplat##Type##Operator final                     \
+      : public ProtectedLoadSplatOperator {                           \
+    ProtectedLoadSplat##Type##Operator()                              \
+        : ProtectedLoadSplatOperator(LoadRepresentation::Type()) {}   \
+  };                                                                  \
+  LoadSplat##Type##Operator kLoadSplat##Type;                         \
+  UnalignedLoadSplat##Type##Operator kUnalignedLoadSplat##Type;       \
+  ProtectedLoadSplat##Type##Operator kProtectedLoadSplat##Type;
+  LOAD_SPLAT_LIST(LOAD_SPLAT)
+#undef LOAD_SPLAT
+
+#define LOAD_EXTEND_LIST(V) \
+  V(Int8)                   \
+  V(Uint8)
+#define LOAD_EXTEND(Type)                                               \
+  struct LoadExtend##Type##Operator final : public LoadExtendOperator { \
+    LoadExtend##Type##Operator()                                        \
+        : LoadExtendOperator(LoadRepresentation::Type()) {}             \
+  };                                                                    \
+  struct UnalignedLoadExtend##Type##Operator final                      \
+      : public UnalignedLoadExtendOperator {                            \
+    UnalignedLoadExtend##Type##Operator()                               \
+        : UnalignedLoadExtendOperator(LoadRepresentation::Type()) {}    \
+  };                                                                    \
+  struct ProtectedLoadExtend##Type##Operator final                      \
+      : public ProtectedLoadExtendOperator {                            \
+    ProtectedLoadExtend##Type##Operator()                               \
+        : ProtectedLoadExtendOperator(LoadRepresentation::Type()) {}    \
+  };                                                                    \
+  LoadExtend##Type##Operator kLoadExtend##Type;                         \
+  UnalignedLoadExtend##Type##Operator kUnalignedLoadExtend##Type;       \
+  ProtectedLoadExtend##Type##Operator kProtectedLoadExtend##Type;
+  LOAD_EXTEND_LIST(LOAD_EXTEND)
+#undef LOAD_EXTEND
 };
 
 struct CommentOperator : public Operator1<const char*> {
@@ -992,6 +1094,70 @@ const Operator* MachineOperatorBuilder::ProtectedLoad(LoadRepresentation rep) {
   }
   MACHINE_TYPE_LIST(LOAD)
 #undef LOAD
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::LoadSplat(LoadRepresentation rep) {
+#define LOAD_SPLAT(Type)             \
+  if (rep == MachineType::Type()) {  \
+    return &cache_.kLoadSplat##Type; \
+  }
+  LOAD_SPLAT_LIST(LOAD_SPLAT)
+#undef LOAD_SPLAT
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::UnalignedLoadSplat(
+    LoadRepresentation rep) {
+#define LOAD_SPLAT(Type)                      \
+  if (rep == MachineType::Type()) {           \
+    return &cache_.kUnalignedLoadSplat##Type; \
+  }
+  LOAD_SPLAT_LIST(LOAD_SPLAT)
+#undef LOAD_SPLAT
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::ProtectedLoadSplat(
+    LoadRepresentation rep) {
+#define LOAD_SPLAT(Type)                      \
+  if (rep == MachineType::Type()) {           \
+    return &cache_.kProtectedLoadSplat##Type; \
+  }
+  LOAD_SPLAT_LIST(LOAD_SPLAT)
+#undef LOAD_SPLAT
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::LoadExtend(LoadRepresentation rep) {
+#define LOAD_EXTEND(Type)             \
+  if (rep == MachineType::Type()) {   \
+    return &cache_.kLoadExtend##Type; \
+  }
+  LOAD_EXTEND_LIST(LOAD_EXTEND)
+#undef LOAD_EXTEND
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::UnalignedLoadExtend(
+    LoadRepresentation rep) {
+#define LOAD_EXTEND(Type)                      \
+  if (rep == MachineType::Type()) {            \
+    return &cache_.kUnalignedLoadExtend##Type; \
+  }
+  LOAD_EXTEND_LIST(LOAD_EXTEND)
+#undef LOAD_EXTEND
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::ProtectedLoadExtend(
+    LoadRepresentation rep) {
+#define LOAD_EXTEND(Type)                      \
+  if (rep == MachineType::Type()) {            \
+    return &cache_.kProtectedLoadExtend##Type; \
+  }
+  LOAD_EXTEND_LIST(LOAD_EXTEND)
+#undef LOAD_EXTEND
   UNREACHABLE();
 }
 
@@ -1370,6 +1536,8 @@ const uint8_t* S8x16ShuffleOf(Operator const* op) {
 #undef ATOMIC64_REPRESENTATION_LIST
 #undef SIMD_LANE_OP_LIST
 #undef STACK_SLOT_CACHED_SIZES_ALIGNMENTS_LIST
+#undef LOAD_SPLAT_LIST
+#undef LOAD_EXTEND_LIST
 
 }  // namespace compiler
 }  // namespace internal

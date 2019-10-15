@@ -661,6 +661,14 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* PoisonedLoad(LoadRepresentation rep);
   const Operator* ProtectedLoad(LoadRepresentation rep);
 
+  const Operator* LoadSplat(LoadRepresentation transform);
+  const Operator* UnalignedLoadSplat(LoadRepresentation transform);
+  const Operator* ProtectedLoadSplat(LoadRepresentation transform);
+
+  const Operator* LoadExtend(LoadRepresentation transform);
+  const Operator* UnalignedLoadExtend(LoadRepresentation transform);
+  const Operator* ProtectedLoadExtend(LoadRepresentation transform);
+
   // store [base + index], value
   const Operator* Store(StoreRepresentation rep);
   const Operator* ProtectedStore(MachineRepresentation rep);
