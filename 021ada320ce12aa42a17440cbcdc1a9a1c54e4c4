@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfa6c217_7682b524",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 7458,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T09:11:48Z",
+      "side": 1,
+      "message": "The lifetime of this line number table seems to end after the handler callback returns in {JitLogger::LogRecordedBuffer} where the underlying std::vector runs out of scope. This lifetime is different from what the std::unique_ptr below suggests, which seems to indicate that this {JitCodeEvent} has ownership. Could we align these two lifetimes? The same applies for the {filename} above, which seems to have similar limited lifetime. If the std::unique_ptr below isn\u0027t required then we could just make that {wasm_source_into_t*} instead. WDYT?",
+      "range": {
+        "startLine": 7458,
+        "startChar": 23,
+        "endLine": 7458,
+        "endChar": 40
+      },
+      "revId": "021ada320ce12aa42a17440cbcdc1a9a1c54e4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf5f6b9_41aae710",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T09:11:48Z",
+      "side": 1,
+      "message": "nit: Namespace prefix shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 709,
+        "startChar": 9,
+        "endLine": 709,
+        "endChar": 23
+      },
+      "revId": "021ada320ce12aa42a17440cbcdc1a9a1c54e4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
