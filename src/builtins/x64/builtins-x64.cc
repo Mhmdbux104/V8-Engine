@@ -2224,6 +2224,14 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   //  -- rdi : the function to call (checked to be a JSFunction)
   // -----------------------------------
 
+  // Check if the context is detached. Do this before switching the context, so
+  // that if we decide to throw an exception, it will happen in the caller
+  // context.
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ CallRuntime(Runtime::kReportDetachedContextAccess);
+  }
+
   // Enter the context of the function; ToObject has to run in the function
   // context, and we also need to take the global proxy from the function
   // context in case of conversion.

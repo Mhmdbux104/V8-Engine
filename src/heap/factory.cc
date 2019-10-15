@@ -1440,6 +1440,7 @@ Handle<NativeContext> Factory::NewNativeContext() {
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(Context::unchecked_cast(Smi::zero()));
   context->set_extension(*the_hole_value());
+  context->set_detached_reason(Smi::zero());
   context->set_native_context(*context);
   context->set_errors_thrown(Smi::zero());
   context->set_math_random_index(Smi::zero());
@@ -1459,6 +1460,7 @@ Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
   context->set_extension(*the_hole_value());
+  context->set_detached_reason(Smi::zero());
   context->set_native_context(*outer);
   DCHECK(context->IsScriptContext());
   return context;
@@ -1508,6 +1510,7 @@ Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
   context->set_extension(*the_hole_value());
+  context->set_detached_reason(Smi::zero());
   context->set_native_context(outer->native_context());
   return context;
 }
@@ -1525,6 +1528,7 @@ Handle<Context> Factory::NewCatchContext(Handle<Context> previous,
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
   context->set_extension(*the_hole_value());
+  context->set_detached_reason(Smi::zero());
   context->set_native_context(previous->native_context());
   context->set(Context::THROWN_OBJECT_INDEX, *thrown_object);
   return context;
@@ -1581,6 +1585,7 @@ Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
   context->set_extension(*the_hole_value());
+  context->set_detached_reason(Smi::zero());
   context->set_native_context(previous->native_context());
   return context;
 }
@@ -1594,6 +1599,7 @@ Handle<Context> Factory::NewBuiltinContext(Handle<NativeContext> native_context,
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(*native_context);
   context->set_extension(*the_hole_value());
+  context->set_detached_reason(Smi::zero());
   context->set_native_context(*native_context);
   return context;
 }
