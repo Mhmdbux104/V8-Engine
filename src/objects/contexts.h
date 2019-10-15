@@ -420,7 +420,11 @@ class ScriptContextTable : public FixedArray {
 //
 // [ previous       ]  A pointer to the previous context.
 //
-// [ extension      ]  Additional data.
+// [ native_context ]  A pointer to the native context.
+//
+// [ extension ]       Additional data. This slot is only available when
+// extension_bit
+//                     is set. Check using has_extension.
 //
 //                     For native contexts, it contains the global object.
 //                     For module contexts, it contains the module object.
@@ -435,8 +439,6 @@ class ScriptContextTable : public FixedArray {
 //                     the extension object for properties.  (Storing the
 //                     extension object is the original purpose of this context
 //                     slot, hence the name.)
-//
-// [ native_context ]  A pointer to the native context.
 //
 // In addition, function contexts may have statically allocated context slots
 // to store local variables/functions that are accessed from inner functions
@@ -478,20 +480,12 @@ class Context : public HeapObject {
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_CONTEXT_FIELDS)
-  // TODO(v8:8989): [torque] Support marker constants.
-  /* TODO(ishell): remove this fixedArray-like header size. */
-  static const int kHeaderSize = kScopeInfoOffset;
+
   static const int kStartOfTaggedFieldsOffset = kScopeInfoOffset;
-  /* Header size. */                                                  \
-  /* TODO(ishell): use this as header size once MIN_CONTEXT_SLOTS */  \
-  /* is removed in favour of offset-based access to common fields. */ \
-  static const int kTodoHeaderSize = kSize;
 
   // Garbage collection support.
   V8_INLINE static constexpr int SizeFor(int length) {
-    // TODO(ishell): switch to kTodoHeaderSize based approach once we no longer
-    // reference common Context fields via index
-    return kHeaderSize + length * kTaggedSize;
+    return HeapObject::kHeaderSize + (length + 1) * kTaggedSize;
   }
 
   // Code Generation support.
@@ -512,8 +506,10 @@ class Context : public HeapObject {
     // These slots are in all contexts.
     SCOPE_INFO_INDEX,
     PREVIOUS_INDEX,
-    EXTENSION_INDEX,
     NATIVE_CONTEXT_INDEX,
+
+    // This slot only exists if the extension_flag bit is set
+    EXTENSION_INDEX,
 
 // These slots are only in native contexts.
 #define NATIVE_CONTEXT_SLOT(index, type, name) index,
@@ -532,14 +528,15 @@ class Context : public HeapObject {
     FIRST_JS_ARRAY_MAP_SLOT = JS_ARRAY_PACKED_SMI_ELEMENTS_MAP_INDEX,
 
     // TODO(shell): Remove, once it becomes zero
-    MIN_CONTEXT_SLOTS = GLOBAL_PROXY_INDEX,
+    MIN_CONTEXT_SLOTS = EXTENSION_INDEX,
+    MIN_CONTEXT_EXTENDED_SLOTS = GLOBAL_PROXY_INDEX,
 
     // This slot holds the thrown value in catch contexts.
     THROWN_OBJECT_INDEX = MIN_CONTEXT_SLOTS,
 
     // These slots hold values in debug evaluate contexts.
-    WRAPPED_CONTEXT_INDEX = MIN_CONTEXT_SLOTS,
-    BLACK_LIST_INDEX = MIN_CONTEXT_SLOTS + 1
+    WRAPPED_CONTEXT_INDEX = MIN_CONTEXT_EXTENDED_SLOTS,
+    BLACK_LIST_INDEX = MIN_CONTEXT_EXTENDED_SLOTS + 1
   };
 
   // A region of native context entries containing maps for functions created
@@ -693,7 +690,7 @@ class NativeContext : public Context {
 #define NATIVE_CONTEXT_FIELDS_DEF(V)                                        \
   /* TODO(ishell): move definition of common context offsets to Context. */ \
   V(kStartOfNativeContextFieldsOffset,                                      \
-    (FIRST_WEAK_SLOT - MIN_CONTEXT_SLOTS) * kTaggedSize)                    \
+    (FIRST_WEAK_SLOT - MIN_CONTEXT_SLOTS - 1) * kTaggedSize)                \
   V(kEndOfStrongFieldsOffset, 0)                                            \
   V(kStartOfWeakFieldsOffset,                                               \
     (NATIVE_CONTEXT_SLOTS - FIRST_WEAK_SLOT) * kTaggedSize)                 \
@@ -705,7 +702,7 @@ class NativeContext : public Context {
   /* Total size. */                                                         \
   V(kSize, 0)
 
-  DEFINE_FIELD_OFFSET_CONSTANTS(Context::kTodoHeaderSize,
+  DEFINE_FIELD_OFFSET_CONSTANTS(Context::kHeaderSize + kTaggedSize,
                                 NATIVE_CONTEXT_FIELDS_DEF)
 #undef NATIVE_CONTEXT_FIELDS_DEF
 

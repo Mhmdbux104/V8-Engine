@@ -1414,7 +1414,7 @@ Handle<Context> Factory::NewContext(RootIndex map_root_index, int size,
                                     int variadic_part_length,
                                     AllocationType allocation) {
   DCHECK(RootsTable::IsImmortalImmovable(map_root_index));
-  DCHECK_LE(Context::kTodoHeaderSize, size);
+  DCHECK_LE(Context::kHeaderSize, size);
   DCHECK(IsAligned(size, kTaggedSize));
   DCHECK_LE(Context::MIN_CONTEXT_SLOTS, variadic_part_length);
   DCHECK_LE(Context::SizeFor(variadic_part_length), size);
@@ -1424,8 +1424,8 @@ Handle<Context> Factory::NewContext(RootIndex map_root_index, int size,
   Handle<Context> context(Context::cast(result), isolate());
   context->initialize_length_and_extension_bit(variadic_part_length);
   DCHECK_EQ(context->SizeFromMap(map), size);
-  if (size > Context::kTodoHeaderSize) {
-    ObjectSlot start = context->RawField(Context::kTodoHeaderSize);
+  if (size > Context::kHeaderSize) {
+    ObjectSlot start = context->RawField(Context::kHeaderSize);
     ObjectSlot end = context->RawField(size);
     size_t slot_count = end - start;
     MemsetTagged(start, *undefined_value(), slot_count);
@@ -1458,7 +1458,6 @@ Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
       variadic_part_length, AllocationType::kOld);
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
-  context->set_extension(*the_hole_value());
   context->set_native_context(*outer);
   DCHECK(context->IsScriptContext());
   return context;
@@ -1507,7 +1506,6 @@ Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
                  variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
-  context->set_extension(*the_hole_value());
   context->set_native_context(outer->native_context());
   return context;
 }
@@ -1524,7 +1522,6 @@ Handle<Context> Factory::NewCatchContext(Handle<Context> previous,
       variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
-  context->set_extension(*the_hole_value());
   context->set_native_context(previous->native_context());
   context->set(Context::THROWN_OBJECT_INDEX, *thrown_object);
   return context;
@@ -1535,13 +1532,14 @@ Handle<Context> Factory::NewDebugEvaluateContext(Handle<Context> previous,
                                                  Handle<JSReceiver> extension,
                                                  Handle<Context> wrapped,
                                                  Handle<StringSet> blacklist) {
-  STATIC_ASSERT(Context::BLACK_LIST_INDEX == Context::MIN_CONTEXT_SLOTS + 1);
+  STATIC_ASSERT(Context::BLACK_LIST_INDEX ==
+                Context::MIN_CONTEXT_EXTENDED_SLOTS + 1);
   DCHECK(scope_info->IsDebugEvaluateScope());
   Handle<HeapObject> ext = extension.is_null()
-                               ? Handle<HeapObject>::cast(the_hole_value())
+                               ? Handle<HeapObject>::cast(undefined_value())
                                : Handle<HeapObject>::cast(extension);
   // TODO(ishell): Take the details from DebugEvaluateContextContext class.
-  int variadic_part_length = Context::MIN_CONTEXT_SLOTS + 2;
+  int variadic_part_length = Context::MIN_CONTEXT_EXTENDED_SLOTS + 2;
   Handle<Context> c = NewContext(RootIndex::kDebugEvaluateContextMap,
                                  Context::SizeFor(variadic_part_length),
                                  variadic_part_length, AllocationType::kYoung);
@@ -1559,7 +1557,7 @@ Handle<Context> Factory::NewWithContext(Handle<Context> previous,
                                         Handle<JSReceiver> extension) {
   DCHECK_EQ(scope_info->scope_type(), WITH_SCOPE);
   // TODO(ishell): Take the details from WithContext class.
-  int variadic_part_length = Context::MIN_CONTEXT_SLOTS;
+  int variadic_part_length = Context::MIN_CONTEXT_EXTENDED_SLOTS;
   Handle<Context> context = NewContext(
       RootIndex::kWithContextMap, Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
@@ -1580,7 +1578,6 @@ Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
       variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
-  context->set_extension(*the_hole_value());
   context->set_native_context(previous->native_context());
   return context;
 }
@@ -1593,7 +1590,6 @@ Handle<Context> Factory::NewBuiltinContext(Handle<NativeContext> native_context,
       variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(*native_context);
-  context->set_extension(*the_hole_value());
   context->set_native_context(*native_context);
   return context;
 }

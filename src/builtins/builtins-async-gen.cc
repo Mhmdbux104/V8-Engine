@@ -33,7 +33,7 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
   TNode<NativeContext> const native_context = LoadNativeContext(context);
 
   static const int kWrappedPromiseOffset =
-      FixedArray::SizeFor(Context::MIN_CONTEXT_SLOTS);
+      FixedArray::SizeFor(Context::MIN_CONTEXT_EXTENDED_SLOTS);
   static const int kResolveClosureOffset =
       kWrappedPromiseOffset + JSPromise::kSizeWithEmbedderFields;
   static const int kRejectClosureOffset =
@@ -46,8 +46,9 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
   {
     // Initialize the await context, storing the {generator} as extension.
     StoreMapNoWriteBarrier(closure_context, RootIndex::kAwaitContextMap);
-    StoreObjectFieldNoWriteBarrier(closure_context, Context::kLengthOffset,
-                                   SmiConstant(Context::MIN_CONTEXT_SLOTS));
+    StoreObjectFieldNoWriteBarrier(
+        closure_context, Context::kLengthOffset,
+        SmiConstant(Context::MIN_CONTEXT_EXTENDED_SLOTS));
     TNode<Object> const empty_scope_info =
         LoadContextElement(native_context, Context::SCOPE_INFO_INDEX);
     StoreContextElementNoWriteBarrier(
@@ -124,7 +125,7 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOptimized(
   TNode<NativeContext> const native_context = LoadNativeContext(context);
 
   static const int kResolveClosureOffset =
-      FixedArray::SizeFor(Context::MIN_CONTEXT_SLOTS);
+      FixedArray::SizeFor(Context::MIN_CONTEXT_EXTENDED_SLOTS);
   static const int kRejectClosureOffset =
       kResolveClosureOffset + JSFunction::kSizeWithoutPrototype;
   static const int kTotalSize =
@@ -139,8 +140,9 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOptimized(
   {
     // Initialize the await context, storing the {generator} as extension.
     StoreMapNoWriteBarrier(closure_context, RootIndex::kAwaitContextMap);
-    StoreObjectFieldNoWriteBarrier(closure_context, Context::kLengthOffset,
-                                   SmiConstant(Context::MIN_CONTEXT_SLOTS));
+    StoreObjectFieldNoWriteBarrier(
+        closure_context, Context::kLengthOffset,
+        SmiConstant(Context::MIN_CONTEXT_EXTENDED_SLOTS));
     TNode<Object> const empty_scope_info =
         LoadContextElement(native_context, Context::SCOPE_INFO_INDEX);
     StoreContextElementNoWriteBarrier(

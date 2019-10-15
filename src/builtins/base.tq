@@ -95,11 +95,11 @@ type NameDictionary extends FixedArray;
 type RawPtr generates 'TNode<RawPtrT>' constexpr 'void*';
 type Code extends HeapObject generates 'TNode<Code>';
 type BuiltinPtr extends Smi generates 'TNode<BuiltinPtr>';
+@abstract
 extern class Context extends HeapObject {
   length: Smi;
   scope_info: ScopeInfo;
   previous: Object;
-  extension: Object;
   native_context: Object;
 }
 type NativeContext extends Context generates 'TNode<NativeContext>';

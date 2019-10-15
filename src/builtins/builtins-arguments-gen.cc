@@ -266,11 +266,28 @@ TNode<JSObject> ArgumentsBuiltinsAssembler::EmitFastNewSloppyArguments(
     //       MIN_CONTEXT_SLOTS+argument_count-mapped_count
     // We loop from right to left.
     Comment("Fill in mapped parameters");
-    TVARIABLE(
-        BInt, context_index,
-        IntPtrOrSmiSub(IntPtrOrSmiAdd(BIntConstant(Context::MIN_CONTEXT_SLOTS),
-                                      info.formal_parameter_count),
-                       mapped_count));
+    TVARIABLE(BInt, context_header_size);
+    Label done_header_size(this, &context_header_size), extended(this),
+        non_extended(this);
+    TNode<ScopeInfo> scope_info = LoadScopeInfo(context);
+    Branch(LoadScopeInfoHasExtensionField(scope_info), &extended,
+           &non_extended);
+    BIND(&extended);
+    {
+      context_header_size = BIntConstant(Context::MIN_CONTEXT_EXTENDED_SLOTS);
+      Goto(&done_header_size);
+    }
+    BIND(&non_extended);
+    {
+      context_header_size = BIntConstant(Context::MIN_CONTEXT_SLOTS);
+      Goto(&done_header_size);
+    }
+    BIND(&done_header_size);
+
+    TVARIABLE(BInt, context_index,
+              IntPtrOrSmiSub(IntPtrOrSmiAdd(context_header_size.value(),
+                                            info.formal_parameter_count),
+                             mapped_count));
     TNode<Oddball> the_hole = TheHoleConstant();
     VariableList var_list2({&context_index}, zone());
     const int kParameterMapHeaderSize = FixedArray::OffsetOfElementAt(2);
