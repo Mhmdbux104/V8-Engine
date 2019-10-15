@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0d076e6_10b8d9e9",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-15T08:19:58Z",
+      "side": 0,
+      "message": "Oops, thanks for cleaning this up :)",
+      "revId": "c79af35585567ad8ff68c3bdc6a90ca4a173e1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
