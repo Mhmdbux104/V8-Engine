@@ -77,6 +77,7 @@ InstructionScheduler::InstructionScheduler(Zone* zone,
     : zone_(zone),
       sequence_(sequence),
       graph_(zone),
+      last_barrier_(nullptr),
       last_side_effect_instr_(nullptr),
       pending_loads_(zone),
       last_live_in_reg_marker_(nullptr),
@@ -85,6 +86,7 @@ InstructionScheduler::InstructionScheduler(Zone* zone,
 
 void InstructionScheduler::StartBlock(RpoNumber rpo) {
   DCHECK(graph_.empty());
+  DCHECK_NULL(last_barrier_);
   DCHECK_NULL(last_side_effect_instr_);
   DCHECK(pending_loads_.empty());
   DCHECK_NULL(last_live_in_reg_marker_);
@@ -101,6 +103,7 @@ void InstructionScheduler::EndBlock(RpoNumber rpo) {
   }
   sequence()->EndBlock(rpo);
   graph_.clear();
+  last_barrier_ = nullptr;
   last_side_effect_instr_ = nullptr;
   pending_loads_.clear();
   last_live_in_reg_marker_ = nullptr;
@@ -125,7 +128,16 @@ void InstructionScheduler::AddInstruction(Instruction* instr) {
   DCHECK_NE(instr->flags_mode(), kFlags_branch);
   DCHECK_NE(instr->flags_mode(), kFlags_branch_and_poison);
 
-  if (IsFixedRegisterParameter(instr)) {
+  if (last_barrier_ != nullptr && !IsBarrier(instr)) {
+    last_barrier_->AddSuccessor(new_node);
+  }
+
+  if (IsBarrier(instr)) {
+    for (ScheduleGraphNode* node : graph_) {
+      node->AddSuccessor(new_node);
+    }
+    last_barrier_ = new_node;
+  } else if (IsFixedRegisterParameter(instr)) {
     if (last_live_in_reg_marker_ != nullptr) {
       last_live_in_reg_marker_->AddSuccessor(new_node);
     }
@@ -287,14 +299,7 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
       return kHasSideEffect;
 
     case kArchPrepareCallCFunction:
-    case kArchSaveCallerRegisters:
-    case kArchRestoreCallerRegisters:
     case kArchPrepareTailCall:
-    case kArchCallCFunction:
-    case kArchCallCodeObject:
-    case kArchCallJSFunction:
-    case kArchCallWasmFunction:
-    case kArchCallBuiltinPointer:
     case kArchTailCallCodeObjectFromJSFunction:
     case kArchTailCallCodeObject:
     case kArchTailCallAddress:
@@ -302,6 +307,15 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
     case kArchAbortCSAAssert:
     case kArchDebugBreak:
       return kHasSideEffect;
+
+    case kArchSaveCallerRegisters:
+    case kArchRestoreCallerRegisters:
+    case kArchCallCFunction:
+    case kArchCallCodeObject:
+    case kArchCallJSFunction:
+    case kArchCallWasmFunction:
+    case kArchCallBuiltinPointer:
+      return kIsBarrier;
 
     case kArchStoreWithWriteBarrier:
       return kHasSideEffect;
