@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c52b1723_ad333dc9",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T12:27:48Z",
+      "side": 0,
+      "message": "For my understanding: native context loads used to go through this reducer. How do native context loads look like now? Do existing optimizations catch that pattern?",
+      "revId": "1ec2ca266f9ab7417352d8094d8624cfb7599840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
