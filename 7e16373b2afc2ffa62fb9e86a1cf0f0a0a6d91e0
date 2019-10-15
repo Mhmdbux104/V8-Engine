@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "0e79cc89_edf6ab13",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-15T13:09:54Z",
+      "side": 1,
+      "message": "CAST",
+      "range": {
+        "startLine": 122,
+        "startChar": 19,
+        "endLine": 122,
+        "endChar": 23
+      },
+      "revId": "7e16373b2afc2ffa62fb9e86a1cf0f0a0a6d91e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be658d0f_1f959346",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-15T13:09:54Z",
+      "side": 1,
+      "message": "nit: Why only on ia32?\nI guess you can inline it as everywhere else.",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "7e16373b2afc2ffa62fb9e86a1cf0f0a0a6d91e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1402fba4_026903a5",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -13,6 +59,23 @@
       "writtenOn": "2019-10-15T12:49:06Z",
       "side": 1,
       "message": "This breaks the invariant that constructor_ is non-nullptr when serialized_constructor_ is true.\n\nCould you replace it with a CHECK instead? We only call this on initial maps. For SerializeBackPointer below, we only call that on transition targets, so a CHECK there should be fine too.\n\nPlease keep the original position of the TraceScope for consistency.",
+      "revId": "7e16373b2afc2ffa62fb9e86a1cf0f0a0a6d91e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9646ab_433fcbd6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-15T13:09:54Z",
+      "side": 1,
+      "message": "nit: An empty line before every NewMap would improve readability.",
       "revId": "7e16373b2afc2ffa62fb9e86a1cf0f0a0a6d91e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
