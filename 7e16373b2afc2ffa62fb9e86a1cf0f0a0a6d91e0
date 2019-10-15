@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89f1d375_1884d87b",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-15T12:23:02Z",
+      "side": 1,
+      "message": "Can you add a DCHECK here that this never happens (but keep the return kNullAddress for production). We should never be in VM state \u003d\u003d GC if we are calling this function because we bail out way earlier.\n\nCan you keep the heap-\u003ememory_allocator()-\u003eIsOutsideAllocatedSpace() check too? It\u0027s useful if we catch any issues caused during the signal handler straight away.",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 58
+      },
+      "revId": "7e16373b2afc2ffa62fb9e86a1cf0f0a0a6d91e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
