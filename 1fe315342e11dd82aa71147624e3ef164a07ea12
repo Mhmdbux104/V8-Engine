@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d7d9a96_d7d9a0a6",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T14:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc6eeb84_cffa41d2",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 725,
+        "endChar": 0
+      },
+      "revId": "1fe315342e11dd82aa71147624e3ef164a07ea12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baf4eacc_9bdfd642",
         "filename": "src/objects/code.h",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "1fe315342e11dd82aa71147624e3ef164a07ea12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456f62ed_67d4543a",
+        "filename": "src/objects/code.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T14:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf4eacc_9bdfd642",
+      "range": {
+        "startLine": 374,
+        "startChar": 64,
+        "endLine": 374,
+        "endChar": 65
+      },
+      "revId": "1fe315342e11dd82aa71147624e3ef164a07ea12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
