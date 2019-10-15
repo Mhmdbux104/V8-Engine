@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67d3df1e_dfce7bad",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82cea9d_ceb03197",
+      "range": {
+        "startLine": 323,
+        "startChar": 8,
+        "endLine": 323,
+        "endChar": 20
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7ad1114_07cc533b",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 24
@@ -45,6 +69,30 @@
       "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "387bdd2a_34ea0c52",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7ad1114_07cc533b",
+      "range": {
+        "startLine": 438,
+        "startChar": 62,
+        "endLine": 438,
+        "endChar": 67
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bf24ac48_99967823",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "It was potentially because it\u0027s not implemented here. But sure it\u0027s mostly just a filler word here.",
+      "parentUuid": "5945eaf6_a8172cb8",
+      "range": {
+        "startLine": 439,
+        "startChar": 5,
+        "endLine": 439,
+        "endChar": 16
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc49b15_3e190772",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 24
@@ -91,6 +163,30 @@
       "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9972c153_0213d539",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "Ideally it would be an even stronger assert than that:\nCHECK_EQ(ReadOnlyHeap::Contains(*this), !IsExecutable())\n\nBut unfortunately neither is possible, because CodeVerify is called after the Code object is originally created by the Factory but before the Code object has its builtin index and trampoline flag set on it (which currently happens in builtins.cc).\n\nAttempting to set them early causes other problems because then InstructionSize changes to return the size of the off-heap builtin which will fail the code_comments_offset CHECK above for very small builtins.\n\nWe\u0027d need to significantly refactor trampoline construction to make that work (or we could skip CodeVerify for trampolines in the Factory method).\n\nI\u0027ll add a TODO here to put that CHECK in place, dependent on a refactoring.",
+      "parentUuid": "5fc49b15_3e190772",
+      "range": {
+        "startLine": 1144,
+        "startChar": 5,
+        "endLine": 1144,
+        "endChar": 21
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "758d46d6_bd34b92d",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "SG! I think is_executable works best.",
+      "parentUuid": "24c3af42_4e683b35",
+      "range": {
+        "startLine": 962,
+        "startChar": 17,
+        "endLine": 962,
+        "endChar": 30
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a926cdf5_c578f20a",
         "filename": "src/objects/code.h",
         "patchSetId": 24
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "39167690_56d4041f",
+        "filename": "src/objects/code.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a926cdf5_c578f20a",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 26
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c50ba1aa_07bbae99",
         "filename": "src/objects/code.h",
         "patchSetId": 24
@@ -160,6 +304,30 @@
       "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c251458d_0d5f7f5c",
+        "filename": "src/objects/code.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50ba1aa_07bbae99",
+      "range": {
+        "startLine": 374,
+        "startChar": 5,
+        "endLine": 374,
+        "endChar": 21
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

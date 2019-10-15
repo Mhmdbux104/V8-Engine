@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c48c67c_32b6464a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "As discussed offline, whether it\u0027s an allow list or a deny list is based on what direction you\u0027re looking at it from. I\u0027m looking at it from the \"by default deny all trampolines in code_space but allow these specific instances\". I appreciate you can look at it from the other side, but I don\u0027t think there\u0027s a compelling argument to change it.",
+      "parentUuid": "a7eeb2a0_c62ee6bc",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec4deef2_c33170e3",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 23
@@ -191,6 +209,24 @@
       "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "158ba6dc_280a056a",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ecb8247_19ce0503",
+      "revId": "04863d630c83303929a79d65a1b51e2d9f471dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

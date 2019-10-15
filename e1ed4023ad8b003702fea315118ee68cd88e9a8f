@@ -214,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "23fe412b_4c90fc28",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76250a6e_8a621afe",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b004888e_2ba9e7e1",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 14
@@ -461,6 +479,24 @@
     },
     {
       "key": {
+        "uuid": "d960cdac_8766bd57",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "\u003e \u003e Omitting the DCHECKS and hitting this problem only when the code actually gets executed seems even worse.\n\u003e \n\u003e Just to point out, for callsite where the Code object isn\u0027t known statically, that is still the current behavior.\n\nThat\u0027s a fair point. I guess i could add a debug check into the generated code, but it will crash immediately anyway (either because the memory is non-executable or if it\u0027s somehow not because of the int3 instruction), so I\u0027ll leave it for now unless it turns out to be useful.",
+      "parentUuid": "24324bad_b3a746de",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b67b35f_100455e7",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 14
@@ -689,6 +725,24 @@
       "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048bf0bb_90ff0d74",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-15T11:33:23Z",
+      "side": 1,
+      "message": "I\u0027ve renamed is_executable_ as per Michael\u0027s suggestion.",
+      "parentUuid": "e2636110_cdb6a0cf",
+      "revId": "e1ed4023ad8b003702fea315118ee68cd88e9a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
