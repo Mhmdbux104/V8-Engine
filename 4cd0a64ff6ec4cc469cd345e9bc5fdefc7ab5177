@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a82cea9d_ceb03197",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T10:03:22Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t look like it needs to be a field on the class. Can we just pass it into {OffHeapTrampolineGenerator::Generate} directly as a second parameter?",
+      "range": {
+        "startLine": 323,
+        "startChar": 8,
+        "endLine": 323,
+        "endChar": 20
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ad1114_07cc533b",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T10:03:22Z",
+      "side": 1,
+      "message": "nit: s/could/can/",
+      "range": {
+        "startLine": 438,
+        "startChar": 62,
+        "endLine": 438,
+        "endChar": 67
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5945eaf6_a8172cb8",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T10:03:22Z",
+      "side": 1,
+      "message": "nit: Lets drop the \"potentially\" since it _is_ smaller. Unless I am missing something.",
+      "range": {
+        "startLine": 439,
+        "startChar": 5,
+        "endLine": 439,
+        "endChar": 16
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc49b15_3e190772",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T10:03:22Z",
+      "side": 1,
+      "message": "suggestion: Would it make sense to CHECK_IMPLIES(ReadOnlyHeap::Contains(*this), !IsExecutable()) here as well?",
+      "range": {
+        "startLine": 1144,
+        "startChar": 5,
+        "endLine": 1144,
+        "endChar": 21
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24c3af42_4e683b35",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T10:03:22Z",
+      "side": 1,
+      "message": "nit: Code objects in general are read-only, hence this flag name is somewhat confusing. Can we call this either \"read_only_space\", or alternatively reverse the semantics and call is \"is_executable\" instead?",
+      "range": {
+        "startLine": 962,
+        "startChar": 17,
+        "endLine": 962,
+        "endChar": 30
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a926cdf5_c578f20a",
+        "filename": "src/objects/code.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T10:03:22Z",
+      "side": 1,
+      "message": "nit: \"this is\"",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 26
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50ba1aa_07bbae99",
+        "filename": "src/objects/code.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-15T10:03:22Z",
+      "side": 1,
+      "message": "nit: \"[... read_only_space] and hence doesn\u0027t have execute permissions.\"",
+      "range": {
+        "startLine": 374,
+        "startChar": 5,
+        "endLine": 374,
+        "endChar": 21
+      },
+      "revId": "4cd0a64ff6ec4cc469cd345e9bc5fdefc7ab5177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
