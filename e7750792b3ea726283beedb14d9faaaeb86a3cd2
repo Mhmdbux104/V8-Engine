@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "64e19d0f_96059f31",
+        "filename": "src/regexp/regexp-stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T13:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399be299_a5a7198f",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a67c83e_04ded68a",
         "filename": "src/regexp/regexp-stack.h",
         "patchSetId": 3
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "55b05b09_a68c2075",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T13:27:04Z",
+      "side": 1,
+      "message": "Kept the original name with above reasoning.",
+      "parentUuid": "0a8a7d03_a8436952",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71c803c4_2fc8544d",
         "filename": "src/regexp/regexp-stack.h",
         "patchSetId": 3
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "148507df_933dea77",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T13:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c803c4_2fc8544d",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1832859d_eb0414bf",
         "filename": "src/regexp/regexp-stack.h",
         "patchSetId": 3
@@ -139,6 +211,30 @@
       "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fee6b5c_bd7d2029",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T13:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1832859d_eb0414bf",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +282,30 @@
       "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca61c4f_42f7d5c8",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-15T13:27:04Z",
+      "side": 1,
+      "message": "\u003e Top is a constant for a given stack, limit moves as the stack is filled. It determines when generated code has to insert stack checks.\n\nMy phrasing above was sloppy: the limit determines when a generated stack check detects a stack overflow. The reason we overflow at limit (\u003d before reaching the real end of the allocated stack) is that we batch operations and guarantee that kStackLimitSlack stack ops can be executed after a stack check without an overflow.\n\n\u003e Looking at this again though, I should double-check if the current static size is too small..\n\nAnd the answer here is that yes it is too small; the first stack check will exceed the limit and call NativeRegExpMacroAssembler::GrowStack. I\u0027ll double the size.",
+      "parentUuid": "04e22b97_563b3840",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "e7750792b3ea726283beedb14d9faaaeb86a3cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
