@@ -328,6 +328,29 @@ void InstructionSelector::VisitAbortCSAAssert(Node* node) {
   Emit(kArchAbortCSAAssert, g.NoOutput(), g.UseFixed(node->InputAt(0), rdx));
 }
 
+void InstructionSelector::VisitLoadTransform(Node* node) {
+  LoadTransformRepresentation load_rep =
+      LoadTransformRepresentationOf(node->op());
+  ArchOpcode opcode = kArchNop;
+  switch (load_rep) {
+    case kS8x16LoadSplat:
+      opcode = kX64S8x16LoadSplat;
+      break;
+    case kS16x8LoadSplat:
+      opcode = kX64S16x8LoadSplat;
+      break;
+    case kI16x8Load8x8S:
+      opcode = kX64I16x8Load8x8S;
+      break;
+    case kI16x8Load8x8U:
+      opcode = kX64I16x8Load8x8U;
+      break;
+    default:
+      UNREACHABLE();
+  }
+  VisitLoad(node, node, opcode);
+}
+
 void InstructionSelector::VisitLoad(Node* node, Node* value,
                                     InstructionCode opcode) {
   X64OperandGenerator g(this);
@@ -337,7 +360,8 @@ void InstructionSelector::VisitLoad(Node* node, Node* value,
   AddressingMode mode =
       g.GetEffectiveAddressMemoryOperand(value, inputs, &input_count);
   InstructionCode code = opcode | AddressingModeField::encode(mode);
-  if (node->opcode() == IrOpcode::kProtectedLoad) {
+  if (node->opcode() == IrOpcode::kProtectedLoad ||
+      node->opcode() == IrOpcode::kProtectedLoadTransform) {
     code |= MiscField::encode(kMemoryAccessProtected);
   } else if (node->opcode() == IrOpcode::kPoisonedLoad) {
     CHECK_NE(poisoning_level_, PoisoningMitigationLevel::kDontPoison);
@@ -354,6 +378,10 @@ void InstructionSelector::VisitLoad(Node* node) {
 void InstructionSelector::VisitPoisonedLoad(Node* node) { VisitLoad(node); }
 
 void InstructionSelector::VisitProtectedLoad(Node* node) { VisitLoad(node); }
+
+void InstructionSelector::VisitProtectedLoadTransform(Node* node) {
+  VisitLoadTransform(node);
+}
 
 void InstructionSelector::VisitStore(Node* node) {
   X64OperandGenerator g(this);
@@ -425,6 +453,12 @@ void InstructionSelector::VisitUnalignedLoad(Node* node) { UNREACHABLE(); }
 
 // Architecture supports unaligned access, therefore VisitStore is used instead
 void InstructionSelector::VisitUnalignedStore(Node* node) { UNREACHABLE(); }
+
+// Architecture supports unaligned access, therefore VisitLoadTransform is used
+// instead
+void InstructionSelector::VisitUnalignedLoadTransform(Node* node) {
+  UNREACHABLE();
+}
 
 // Shared routine for multiple binary operations.
 static void VisitBinop(InstructionSelector* selector, Node* node,
