@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "677adbd2_962577f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-10-16T05:44:37Z",
+      "side": 1,
+      "message": "I understand the problem, but I don\u0027t understand how this CL solves the problem. Why would writing a timestamp solve it?",
+      "revId": "4d912e0bbe4ccc3925ddeef185b9dd1b578fd74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
