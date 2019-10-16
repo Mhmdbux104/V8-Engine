@@ -1211,9 +1211,9 @@ class ThreadImpl {
     possible_nondeterminism_ = false;
   }
 
-  int GetFrameCount() {
-    DCHECK_GE(kMaxInt, frames_.size());
-    return static_cast<int>(frames_.size());
+  uint32_t GetFrameCount() {
+    DCHECK_GE(std::numeric_limits<uint32_t>::max(), frames_.size());
+    return static_cast<uint32_t>(frames_.size());
   }
 
   WasmValue GetReturnValue(uint32_t index) {
@@ -4070,7 +4070,7 @@ WasmInterpreter::Thread::RaiseException(Isolate* isolate,
 pc_t WasmInterpreter::Thread::GetBreakpointPc() {
   return ToImpl(this)->GetBreakpointPc();
 }
-int WasmInterpreter::Thread::GetFrameCount() {
+uint32_t WasmInterpreter::Thread::GetFrameCount() {
   return ToImpl(this)->GetFrameCount();
 }
 WasmInterpreter::FramePtr WasmInterpreter::Thread::GetFrame(int index) {

@@ -102,7 +102,7 @@ class InterpreterHandle {
   const WasmModule* module_;
   WasmInterpreter interpreter_;
   StepAction next_step_action_ = StepNone;
-  int last_step_stack_depth_ = 0;
+  uint32_t last_step_stack_depth_ = 0;
   std::unordered_map<Address, uint32_t> activations_;
 
   uint32_t StartActivation(Address frame_pointer) {
@@ -159,7 +159,7 @@ class InterpreterHandle {
 
   void ClearStepping() { next_step_action_ = StepNone; }
 
-  int CurrentStackDepth() {
+  uint32_t CurrentStackDepth() {
     DCHECK_EQ(1, interpreter()->GetThreadCount());
     return interpreter()->GetThread(0)->GetFrameCount();
   }
@@ -244,7 +244,7 @@ class InterpreterHandle {
         thread->AddBreakFlags(WasmInterpreter::BreakFlag::AfterReturn);
         return thread->Run();
       case StepNext: {
-        int stack_depth = thread->GetFrameCount();
+        uint32_t stack_depth = thread->GetFrameCount();
         if (stack_depth == last_step_stack_depth_) return thread->Step();
         thread->AddBreakFlags(stack_depth > last_step_stack_depth_
                                   ? WasmInterpreter::BreakFlag::AfterReturn
