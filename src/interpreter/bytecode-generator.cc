@@ -1345,6 +1345,20 @@ void BytecodeGenerator::VisitVariableDeclaration(VariableDeclaration* decl) {
 
   switch (variable->location()) {
     case VariableLocation::UNALLOCATED: {
+      if (variable->mode() == VariableMode::kLet &&
+          variable->scope()->is_repl_mode_scope()) {
+        DCHECK(variable->scope()->is_script_scope());
+        Register name = register_allocator()->NewRegister();
+        builder()
+            ->LoadLiteral(variable->raw_name())
+            .StoreAccumulatorInRegister(name);
+        if (variable->binding_needs_init()) {
+          builder()->CallRuntime(Runtime::kDeclareREPLLetStoreTheHole, name);
+        } else {
+          builder()->CallRuntime(Runtime::kDeclareREPLLetStoreUndefined, name);
+        }
+        break;
+      }
       DCHECK(!variable->binding_needs_init());
       FeedbackSlot slot =
           GetCachedLoadGlobalICSlot(NOT_INSIDE_TYPEOF, variable);
@@ -3001,6 +3015,14 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
       if (variable->raw_name() == ast_string_constants()->undefined_string()) {
         builder()->LoadUndefined();
       } else {
+        if (variable->scope()->is_repl_mode_scope()) {
+          Register name = register_allocator()->NewRegister();
+          builder()
+              ->LoadLiteral(variable->raw_name())
+              .StoreAccumulatorInRegister(name)
+              .CallRuntime(Runtime::kLoadREPLLet, name);
+          break;
+        }
         FeedbackSlot slot = GetCachedLoadGlobalICSlot(typeof_mode, variable);
         builder()->LoadGlobal(variable->raw_name(), feedback_index(slot),
                               typeof_mode);
@@ -3183,11 +3205,28 @@ void BytecodeGenerator::BuildVariableAssignment(
       break;
     }
     case VariableLocation::UNALLOCATED: {
+      if (variable->scope()->is_repl_mode_scope()) {
+        RegisterList store_args = register_allocator()->NewRegisterList(2);
+        builder()
+            ->StoreAccumulatorInRegister(store_args[1])
+            .LoadLiteral(variable->raw_name())
+            .StoreAccumulatorInRegister(store_args[0]);
+        if (hole_check_mode == HoleCheckMode::kRequired) {
+          builder()->CallRuntime(Runtime::kStoreREPLLetWithHoleCheck,
+                                 store_args);
+        } else {
+          builder()->CallRuntime(Runtime::kStoreREPLLet, store_args);
+        }
+        break;
+      }
       FeedbackSlot slot = GetCachedStoreGlobalICSlot(language_mode(), variable);
       builder()->StoreGlobal(variable->raw_name(), feedback_index(slot));
       break;
     }
     case VariableLocation::CONTEXT: {
+      DCHECK(!(mode == VariableMode::kLet &&
+               variable->scope()->is_repl_mode_scope() &&
+               variable->scope()->is_script_scope()));
       int depth = execution_context()->ContextChainDepth(variable->scope());
       ContextScope* context = execution_context()->Previous(depth);
       Register context_reg;

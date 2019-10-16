@@ -216,6 +216,7 @@ class Genesis {
   void InitializeExperimentalGlobal();
   void InitializeIteratorFunctions();
   void InitializeCallSiteBuiltins();
+  void InitializeGlobalREPLObject();
   // Depending on the situation, expose and/or get rid of the utils object.
   void ConfigureUtilsObject();
 
@@ -4299,6 +4300,12 @@ void Genesis::InitializeCallSiteBuiltins() {
   }
 }
 
+void Genesis::InitializeGlobalREPLObject() {
+  Handle<JSObject> global_repl_object =
+      factory()->NewJSObject(isolate_->object_function(), AllocationType::kOld);
+  native_context()->set_global_repl_object(*global_repl_object);
+}
+
 #define EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(id) \
   void Genesis::InitializeGlobal_##id() {}
 
@@ -5534,6 +5541,7 @@ Genesis::Genesis(
     InitializeNormalizedMapCaches();
     InitializeIteratorFunctions();
     InitializeCallSiteBuiltins();
+    InitializeGlobalREPLObject();
 
     if (!InstallNatives()) return;
     if (!InstallExtraNatives()) return;
