@@ -52,6 +52,24 @@
       "revId": "91ee85530db8dfa9b1f01c0ba6e41cea88bcf1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73d9a1cc_15ad639a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-10-16T15:20:09Z",
+      "side": 1,
+      "message": "Yes, there is. Multi-value spec tests are not enabled yet, I will do this as part of the staging CL.",
+      "parentUuid": "b452611e_b43f72cf",
+      "revId": "91ee85530db8dfa9b1f01c0ba6e41cea88bcf1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
