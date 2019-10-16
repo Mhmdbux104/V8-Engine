@@ -111,10 +111,15 @@ void MicrotaskQueue::EnqueueMicrotask(Microtask microtask) {
 }
 
 void MicrotaskQueue::PerformCheckpoint(v8::Isolate* v8_isolate) {
+  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  PerformCheckpoint(isolate);
+}
+
+void MicrotaskQueue::PerformCheckpoint(Isolate* isolate) {
   if (!IsRunningMicrotasks() && !GetMicrotasksScopeDepth() &&
       !HasMicrotasksSuppressions()) {
-    Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
     RunMicrotasks(isolate);
+    isolate->ClearKeptObjects();
   }
 }
 
