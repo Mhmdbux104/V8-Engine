@@ -33,6 +33,31 @@ std::ostream& operator<<(std::ostream& os, StoreRepresentation rep) {
             << ")";
 }
 
+size_t hash_value(LoadTransformRepresentation rep) {
+  return static_cast<size_t>(rep);
+}
+
+std::ostream& operator<<(std::ostream& os, LoadTransformRepresentation rep) {
+  switch (rep) {
+    case LoadTransformRepresentation::kS8x16LoadSplat:
+      return os << "kS8x16LoadSplat";
+    case LoadTransformRepresentation::kS16x8LoadSplat:
+      return os << "kS16x8LoadSplat";
+    case LoadTransformRepresentation::kI16x8Load8x8S:
+      return os << "kI16x8Load8x8S";
+    case LoadTransformRepresentation::kI16x8Load8x8U:
+      return os << "kI16x8Load8x8U";
+  }
+  UNREACHABLE();
+}
+
+LoadTransformRepresentation const& LoadTransformRepresentationOf(
+    Operator const* op) {
+  DCHECK(IrOpcode::kLoadTransform == op->opcode() ||
+         IrOpcode::kProtectedLoadTransform ||
+         IrOpcode::kUnalignedLoadTransform);
+  return OpParameter<LoadTransformRepresentation>(op);
+}
 
 LoadRepresentation LoadRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kLoad == op->opcode() ||
@@ -896,6 +921,61 @@ struct MachineOperatorGlobalCache {
                    "UnsafePointerAdd", 2, 1, 1, 1, 1, 0) {}
   };
   UnsafePointerAddOperator kUnsafePointerAdd;
+
+  struct LoadTransformOperator : public Operator1<LoadTransformRepresentation> {
+    explicit LoadTransformOperator(LoadTransformRepresentation transform)
+        : Operator1<LoadTransformRepresentation>(
+              IrOpcode::kLoadTransform,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "LoadTransform", 2, 1, 1, 1, 1, 0, transform) {}
+  };
+
+  struct UnalignedLoadTransformOperator
+      : public Operator1<LoadTransformRepresentation> {
+    explicit UnalignedLoadTransformOperator(
+        LoadTransformRepresentation transform)
+        : Operator1<LoadTransformRepresentation>(
+              IrOpcode::kUnalignedLoadTransform,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "UnalignedLoadTransform", 2, 1, 1, 1, 1, 0, transform) {}
+  };
+
+  struct ProtectedLoadTransformOperator
+      : public Operator1<LoadTransformRepresentation> {
+    explicit ProtectedLoadTransformOperator(
+        LoadTransformRepresentation transform)
+        : Operator1<LoadTransformRepresentation>(
+              IrOpcode::kProtectedLoadTransform,
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+              "ProtectedLoadTransform", 2, 1, 1, 1, 1, 0, transform) {}
+  };
+
+#define LOAD_TRANSFORM_LIST(V) \
+  V(kS8x16LoadSplat)           \
+  V(kS16x8LoadSplat)           \
+  V(kI16x8Load8x8S)            \
+  V(kI16x8Load8x8U)
+
+#define LOAD_TRANSFORM(Type)                                                   \
+  struct Load##Type##Operator final : public LoadTransformOperator {           \
+    Load##Type##Operator()                                                     \
+        : LoadTransformOperator(LoadTransformRepresentation::Type) {}          \
+  };                                                                           \
+  struct UnalignedLoad##Type##Operator final                                   \
+      : public UnalignedLoadTransformOperator {                                \
+    UnalignedLoad##Type##Operator()                                            \
+        : UnalignedLoadTransformOperator(LoadTransformRepresentation::Type) {} \
+  };                                                                           \
+  struct ProtectedLoad##Type##Operator final                                   \
+      : public ProtectedLoadTransformOperator {                                \
+    ProtectedLoad##Type##Operator()                                            \
+        : ProtectedLoadTransformOperator(LoadTransformRepresentation::Type) {} \
+  };                                                                           \
+  Load##Type##Operator kLoad##Type;                                            \
+  UnalignedLoad##Type##Operator kUnalignedLoad##Type;                          \
+  ProtectedLoad##Type##Operator kProtectedLoad##Type;
+  LOAD_TRANSFORM_LIST(LOAD_TRANSFORM)
+#undef LOAD_TRANSFORM
 };
 
 struct CommentOperator : public Operator1<const char*> {
@@ -972,6 +1052,39 @@ const Operator* MachineOperatorBuilder::Load(LoadRepresentation rep) {
   }
     MACHINE_TYPE_LIST(LOAD)
 #undef LOAD
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::LoadTransform(
+    LoadTransformRepresentation transform) {
+#define LOAD_TRANSFORM(Type)                            \
+  if (transform == LoadTransformRepresentation::Type) { \
+    return &cache_.kLoad##Type;                         \
+  }
+  LOAD_TRANSFORM_LIST(LOAD_TRANSFORM)
+#undef LOAD_TRANSFORM
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::UnalignedLoadTransform(
+    LoadTransformRepresentation transform) {
+#define LOAD_TRANSFORM(Type)                            \
+  if (transform == LoadTransformRepresentation::Type) { \
+    return &cache_.kUnalignedLoad##Type;                \
+  }
+  LOAD_TRANSFORM_LIST(LOAD_TRANSFORM)
+#undef LOAD_TRANSFORM
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::ProtectedLoadTransform(
+    LoadTransformRepresentation transform) {
+#define LOAD_TRANSFORM(Type)                            \
+  if (transform == LoadTransformRepresentation::Type) { \
+    return &cache_.kProtectedLoad##Type;                \
+  }
+  LOAD_TRANSFORM_LIST(LOAD_TRANSFORM)
+#undef LOAD_TRANSFORM
   UNREACHABLE();
 }
 
@@ -1370,6 +1483,7 @@ const uint8_t* S8x16ShuffleOf(Operator const* op) {
 #undef ATOMIC64_REPRESENTATION_LIST
 #undef SIMD_LANE_OP_LIST
 #undef STACK_SLOT_CACHED_SIZES_ALIGNMENTS_LIST
+#undef LOAD_TRANSFORM_LIST
 
 }  // namespace compiler
 }  // namespace internal

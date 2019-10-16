@@ -44,6 +44,12 @@ using FunctionSig = Signature<ValueType>;
 
 inline size_t hash_value(ValueType type) { return static_cast<size_t>(type); }
 
+enum LoadTransform : uint8_t {
+  kNone,
+  kSplat,
+  kExtend,
+};
+
 // TODO(clemensb): Compute memtype and size from ValueType once we have c++14
 // constexpr support.
 #define FOREACH_LOAD_TYPE(V) \
@@ -62,12 +68,19 @@ inline size_t hash_value(ValueType type) { return static_cast<size_t>(type); }
   V(F32, , Float32, 2)       \
   V(F64, , Float64, 3)       \
   V(S128, , Simd128, 4)
+#define FOREACH_LOAD_SPLAT_TYPE(V)     \
+  V(S128, SplatS8x16, Int8, 0, kSplat) \
+  V(S128, SplatS16x8, Int16, 1, kSplat)
+#define FOREACH_LOAD_EXTEND_TYPE(V)           \
+  V(S128, ExtendS8x8Signed, Int8, 0, kExtend) \
+  V(S128, ExtendS8x8Unsigned, Uint8, 1, kExtend)
 
 class LoadType {
  public:
   enum LoadTypeValue : uint8_t {
 #define DEF_ENUM(type, suffix, ...) k##type##Load##suffix,
-    FOREACH_LOAD_TYPE(DEF_ENUM)
+    FOREACH_LOAD_TYPE(DEF_ENUM) FOREACH_LOAD_SPLAT_TYPE(DEF_ENUM)
+        FOREACH_LOAD_EXTEND_TYPE(DEF_ENUM)
 #undef DEF_ENUM
   };
 
@@ -80,6 +93,7 @@ class LoadType {
   constexpr unsigned size() const { return 1 << size_log_2(); }
   constexpr ValueType value_type() const { return kValueType[val_]; }
   constexpr MachineType mem_type() const { return kMemType[val_]; }
+  constexpr LoadTransform transform() const { return kLoadTransform[val_]; }
 
   static LoadType ForValueType(ValueType type) {
     switch (type) {
@@ -99,21 +113,38 @@ class LoadType {
  private:
   const LoadTypeValue val_;
 
+  static constexpr LoadTransform kLoadTransform[] = {
+#define LOAD_TRANSFORM_NONE(...) kNone,
+      FOREACH_LOAD_TYPE(LOAD_TRANSFORM_NONE)
+#undef LOAD_TRANSFORM_NONE
+#define LOAD_TRANSFORM(_, __, ___, ____, transform) transform,
+          FOREACH_LOAD_SPLAT_TYPE(LOAD_TRANSFORM)
+              FOREACH_LOAD_EXTEND_TYPE(LOAD_TRANSFORM)
+#undef LOAD_TRANSFORM
+  };
+
   static constexpr uint8_t kLoadSizeLog2[] = {
 #define LOAD_SIZE(_, __, ___, size) size,
       FOREACH_LOAD_TYPE(LOAD_SIZE)
+#undef LOAD_SIZE
+#define LOAD_SIZE(_, __, ___, size, ____) size,
+          FOREACH_LOAD_SPLAT_TYPE(LOAD_SIZE) FOREACH_LOAD_EXTEND_TYPE(LOAD_SIZE)
 #undef LOAD_SIZE
   };
 
   static constexpr ValueType kValueType[] = {
 #define VALUE_TYPE(type, ...) kWasm##type,
-      FOREACH_LOAD_TYPE(VALUE_TYPE)
+      FOREACH_LOAD_TYPE(VALUE_TYPE) FOREACH_LOAD_SPLAT_TYPE(VALUE_TYPE)
+          FOREACH_LOAD_EXTEND_TYPE(VALUE_TYPE)
 #undef VALUE_TYPE
   };
 
   static constexpr MachineType kMemType[] = {
 #define MEMTYPE(_, __, memtype, ___) MachineType::memtype(),
       FOREACH_LOAD_TYPE(MEMTYPE)
+#undef MEMTYPE
+#define MEMTYPE(_, __, memtype, ___, ____) MachineType::memtype(),
+          FOREACH_LOAD_SPLAT_TYPE(MEMTYPE) FOREACH_LOAD_EXTEND_TYPE(MEMTYPE)
 #undef MEMTYPE
   };
 };
