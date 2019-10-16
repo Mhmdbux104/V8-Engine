@@ -31,9 +31,11 @@ class RegisterBase {
 
  public:
   static constexpr int kCode_no_reg = -1;
+  static constexpr int kCode_lr = 65;
   static constexpr int kNumRegisters = kAfterLastRegister;
 
   static constexpr SubType no_reg() { return SubType{kCode_no_reg}; }
+  static constexpr SubType lr_code() { return SubType{kCode_lr}; }
 
   template <int code>
   static constexpr SubType from_code() {
