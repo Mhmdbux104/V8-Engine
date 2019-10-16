@@ -16,6 +16,24 @@
       "revId": "cd8ca304c3f9bbbcb8f22028ff9464cfd46bde4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b1170c_a200d0bd",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-16T13:30:12Z",
+      "side": 1,
+      "message": "After this change, nothing should break by using this method directly (as opposed to before this change). My goal was the latter (i.e. keep the door open) and the general idea to avoid baking in assumption about engine lifetime throughout the code-base and limit this decision to Isolate bootstrapping. As discussed offline, I reformulated the comment as guidance rather than rule.",
+      "parentUuid": "33eb9855_8e50e801",
+      "revId": "cd8ca304c3f9bbbcb8f22028ff9464cfd46bde4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
