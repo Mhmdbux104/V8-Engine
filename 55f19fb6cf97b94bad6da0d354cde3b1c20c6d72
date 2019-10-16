@@ -16,6 +16,24 @@
       "revId": "55f19fb6cf97b94bad6da0d354cde3b1c20c6d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45118b65_9c830ccb",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-16T09:11:19Z",
+      "side": 1,
+      "message": "Done in PS5.",
+      "parentUuid": "6480762d_45aa66f6",
+      "revId": "55f19fb6cf97b94bad6da0d354cde3b1c20c6d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
