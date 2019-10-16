@@ -3926,12 +3926,11 @@ void Isolate::FireCallCompletedCallback(MicrotaskQueue* microtask_queue) {
   if (!thread_local_top()->CallDepthIsZero()) return;
 
   bool run_microtasks =
-      microtask_queue && microtask_queue->size() &&
-      !microtask_queue->HasMicrotasksSuppressions() &&
+      microtask_queue &&
       microtask_queue->microtasks_policy() == v8::MicrotasksPolicy::kAuto;
 
   if (run_microtasks) {
-    microtask_queue->RunMicrotasks(this);
+    microtask_queue->PerformCheckpoint(this);
   }
 
   if (call_completed_callbacks_.empty()) return;
