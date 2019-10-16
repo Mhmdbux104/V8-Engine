@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "75b99f88_4e8ae706",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-16T18:22:14Z",
+      "side": 1,
+      "message": "Agreed re: simple and robust. Your suggested refactoring was my first approach. I ended up going with the receiver agnostic vs specific split to try to keep ClassBoilerplate evaluation fast, since it already takes pains to avoid using the already-robust LookupIterator paths for speed. I\u0027m happy to change it to your suggested refactoring.",
+      "parentUuid": "9637b817_58cc60c7",
+      "range": {
+        "startLine": 186,
+        "startChar": 27,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f48e93a6_321293f1",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 2
