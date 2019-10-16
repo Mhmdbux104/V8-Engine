@@ -1038,33 +1038,36 @@ Hints SerializerForBackgroundCompilation::Run() {
   return environment()->return_value_hints();
 }
 
-class ExceptionHandlerMatcher {
+class TryStartMatcher {
  public:
-  explicit ExceptionHandlerMatcher(
-      BytecodeArrayIterator const& bytecode_iterator,
-      Handle<BytecodeArray> bytecode_array)
+  TryStartMatcher(BytecodeArrayIterator const& bytecode_iterator,
+                  Handle<BytecodeArray> bytecode_array)
       : bytecode_iterator_(bytecode_iterator) {
     HandlerTable table(*bytecode_array);
     for (int i = 0, n = table.NumberOfRangeEntries(); i < n; ++i) {
-      handlers_.insert(table.GetRangeHandler(i));
+      handlers_.insert(
+          std::make_pair(table.GetRangeStart(i), table.GetRangeHandler(i)));
     }
     handlers_iterator_ = handlers_.cbegin();
   }
 
-  bool CurrentBytecodeIsExceptionHandlerStart() {
+  int HandlerOffsetForTryStart() {
     CHECK(!bytecode_iterator_.done());
     while (handlers_iterator_ != handlers_.cend() &&
-           *handlers_iterator_ < bytecode_iterator_.current_offset()) {
+           handlers_iterator_->first < bytecode_iterator_.current_offset()) {
       handlers_iterator_++;
     }
-    return handlers_iterator_ != handlers_.cend() &&
-           *handlers_iterator_ == bytecode_iterator_.current_offset();
+    if (handlers_iterator_ != handlers_.cend() &&
+        handlers_iterator_->first == bytecode_iterator_.current_offset()) {
+      return handlers_iterator_->second;
+    }
+    return -1;
   }
 
  private:
   BytecodeArrayIterator const& bytecode_iterator_;
-  std::set<int> handlers_;
-  std::set<int>::const_iterator handlers_iterator_;
+  std::set<std::pair<int, int>> handlers_;
+  std::set<std::pair<int, int>>::const_iterator handlers_iterator_;
 };
 
 Handle<FeedbackVector> SerializerForBackgroundCompilation::feedback_vector()
@@ -1093,7 +1096,7 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
   BytecodeArrayRef(broker(), bytecode_array()).SerializeForCompilation();
 
   BytecodeArrayIterator iterator(bytecode_array());
-  ExceptionHandlerMatcher handler_matcher(iterator, bytecode_array());
+  TryStartMatcher try_start_matcher(iterator, bytecode_array());
 
   bool has_one_shot_bytecode = false;
   for (; !iterator.done(); iterator.Advance()) {
@@ -1110,11 +1113,14 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
     TRACE_BROKER(broker(), "Current environment: " << *environment());
 
     if (environment()->IsDead()) {
-      if (handler_matcher.CurrentBytecodeIsExceptionHandlerStart()) {
-        environment()->Revive();
-      } else {
-        continue;  // Skip this bytecode since TF won't generate code for it.
-      }
+      continue;  // Skip this bytecode since TF won't generate code for it.
+    }
+
+    int handler_offset = try_start_matcher.HandlerOffsetForTryStart();
+    if (handler_offset >= 0) {
+      TRACE_BROKER(broker(),
+                   "Entered try block. Handler at offset " << handler_offset);
+      ContributeToJumpTargetEnvironment(handler_offset);
     }
 
     if (bytecode_analysis.IsLoopHeader(current_offset)) {
