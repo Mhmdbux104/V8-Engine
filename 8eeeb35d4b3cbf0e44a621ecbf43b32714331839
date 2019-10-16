@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1522ef57_e48bc170",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1355070
+      },
+      "writtenOn": "2019-10-16T13:01:30Z",
+      "side": 1,
+      "message": "Thanks for the tip, I will follow this in another porting.",
+      "parentUuid": "a55f9b1d_7960f6c1",
+      "revId": "8eeeb35d4b3cbf0e44a621ecbf43b32714331839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef457f56_42858939",
         "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8eeeb35d4b3cbf0e44a621ecbf43b32714331839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c08a84_2b7595f2",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1355070
+      },
+      "writtenOn": "2019-10-16T13:01:30Z",
+      "side": 1,
+      "message": "likewise.",
+      "parentUuid": "ef457f56_42858939",
+      "revId": "8eeeb35d4b3cbf0e44a621ecbf43b32714331839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
