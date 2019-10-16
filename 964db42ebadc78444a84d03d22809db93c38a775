@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "823b7cea_3e9f7425",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-16T09:23:53Z",
+      "side": 1,
+      "message": "nit: Could we avoid the +\u003d and just make this part of the first definition of outputs and args?",
+      "range": {
+        "startLine": 1252,
+        "startChar": 4,
+        "endLine": 1256,
+        "endChar": 5
+      },
+      "revId": "964db42ebadc78444a84d03d22809db93c38a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdff038_d214a3d5",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-16T09:23:53Z",
+      "side": 1,
+      "message": "I think you could remove this right away...",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "964db42ebadc78444a84d03d22809db93c38a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
