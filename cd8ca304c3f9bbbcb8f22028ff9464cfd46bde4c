@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33eb9855_8e50e801",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-16T13:05:50Z",
+      "side": 1,
+      "message": "What\u0027s wrong with using this generally to get the process-wide wasm engine? Are you concerned about performance, or do you want to keep the door open to future un-sharing of the wasm engine?",
+      "revId": "cd8ca304c3f9bbbcb8f22028ff9464cfd46bde4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
