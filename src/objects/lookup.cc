@@ -374,9 +374,6 @@ void LookupIterator::InternalUpdateProtector() {
       if (!Protectors::IsTypedArraySpeciesLookupChainIntact(isolate_)) return;
       Protectors::InvalidateTypedArraySpeciesLookupChain(isolate_);
     }
-  } else if (*name_ == roots.is_concat_spreadable_symbol()) {
-    if (!Protectors::IsIsConcatSpreadableLookupChainIntact(isolate_)) return;
-    Protectors::InvalidateIsConcatSpreadableLookupChain(isolate_);
   } else if (*name_ == roots.iterator_symbol()) {
     if (receiver->IsJSArray(isolate_)) {
       if (!Protectors::IsArrayIteratorLookupChainIntact(isolate_)) return;
@@ -434,6 +431,17 @@ void LookupIterator::InternalUpdateProtector() {
         isolate_->IsInAnyContext(*receiver, Context::PROMISE_PROTOTYPE_INDEX)) {
       Protectors::InvalidatePromiseThenLookupChain(isolate_);
     }
+  }
+}
+
+// static
+void LookupIterator::InternalUpdateReceiverAgnosticProtector(
+    Isolate* isolate, Handle<Name> name) {
+  if (isolate->bootstrapper()->IsActive()) return;
+  ReadOnlyRoots roots(isolate);
+  if (*name == roots.is_concat_spreadable_symbol()) {
+    if (!Protectors::IsIsConcatSpreadableLookupChainIntact(isolate)) return;
+    Protectors::InvalidateIsConcatSpreadableLookupChain(isolate);
   }
 }
 

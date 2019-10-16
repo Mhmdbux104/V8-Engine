@@ -183,6 +183,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   Handle<Object> GetDataValue() const;
   void WriteDataValue(Handle<Object> value, bool initializing_store);
   inline void UpdateProtector();
+  static inline void UpdateReceiverAgnosticProtector(Isolate* isolate,
+                                                     Handle<Name> name);
 
   // Lookup a 'cached' private property for an accessor.
   // If not found returns false and leaves the LookupIterator unmodified.
@@ -196,6 +198,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                  bool has_property);
 
   void InternalUpdateProtector();
+  static void InternalUpdateReceiverAgnosticProtector(Isolate* isolate,
+                                                      Handle<Name> name);
 
   enum class InterceptorState {
     kUninitialized,

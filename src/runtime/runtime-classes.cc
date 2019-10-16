@@ -17,6 +17,7 @@
 #include "src/objects/elements.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/literal-objects-inl.h"
+#include "src/objects/lookup-inl.h"
 #include "src/objects/smi.h"
 #include "src/objects/struct-inl.h"
 #include "src/runtime/runtime.h"
@@ -283,6 +284,27 @@ bool SubstituteValues(Isolate* isolate, Handle<Dictionary> dictionary,
   return true;
 }
 
+void UpdateReceiverAgnosticProtectors(
+    Isolate* isolate, Handle<NameDictionary> properties_dictionary) {
+  int capacity = properties_dictionary->Capacity();
+  ReadOnlyRoots roots(isolate);
+  for (int i = 0; i < capacity; i++) {
+    Object maybe_key = properties_dictionary->KeyAt(i);
+    if (!NameDictionary::IsKey(roots, maybe_key)) continue;
+    Handle<Name> name(Name::cast(maybe_key), isolate);
+    LookupIterator::UpdateReceiverAgnosticProtector(isolate, name);
+  }
+}
+
+void UpdateReceiverAgnosticProtectors(
+    Isolate* isolate, Handle<DescriptorArray> properties_template) {
+  int nof_descriptors = properties_template->number_of_descriptors();
+  for (int i = 0; i < nof_descriptors; i++) {
+    Handle<Name> name(properties_template->GetKey(i), isolate);
+    LookupIterator::UpdateReceiverAgnosticProtector(isolate, name);
+  }
+}
+
 bool AddDescriptorsByTemplate(
     Isolate* isolate, Handle<Map> map,
     Handle<DescriptorArray> descriptors_template,
@@ -369,6 +391,8 @@ bool AddDescriptorsByTemplate(
     }
   }
 
+  UpdateReceiverAgnosticProtectors(isolate, descriptors_template);
+
   map->InitializeDescriptors(isolate, *descriptors,
                              LayoutDescriptor::FastPointerLayout());
   if (elements_dictionary->NumberOfElements() > 0) {
@@ -448,6 +472,8 @@ bool AddDescriptorsByTemplate(
         isolate->factory()->function_name_accessor(), details);
     CHECK_EQ(*dict, *properties_dictionary);
   }
+
+  UpdateReceiverAgnosticProtectors(isolate, properties_dictionary);
 
   if (elements_dictionary->NumberOfElements() > 0) {
     if (!SubstituteValues<NumberDictionary>(isolate, elements_dictionary,

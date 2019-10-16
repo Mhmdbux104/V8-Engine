@@ -125,14 +125,24 @@ bool LookupIterator::IsCacheableTransition() {
 
 void LookupIterator::UpdateProtector() {
   if (IsElement()) return;
-  // This list must be kept in sync with
-  // CodeStubAssembler::CheckForAssociatedProtector!
+  // The combined list of names in UpdateReceiverAgnosticProtector and below
+  // must be kept in sync with CodeStubAssembler::CheckForAssociatedProtector!
   ReadOnlyRoots roots(isolate_);
-  if (*name_ == roots.is_concat_spreadable_symbol() ||
-      *name_ == roots.constructor_string() || *name_ == roots.next_string() ||
+  if (*name_ == roots.constructor_string() || *name_ == roots.next_string() ||
       *name_ == roots.species_symbol() || *name_ == roots.iterator_symbol() ||
       *name_ == roots.resolve_string() || *name_ == roots.then_string()) {
     InternalUpdateProtector();
+  } else {
+    UpdateReceiverAgnosticProtector(isolate_, name_);
+  }
+}
+
+// static
+void LookupIterator::UpdateReceiverAgnosticProtector(Isolate* isolate,
+                                                     Handle<Name> name) {
+  ReadOnlyRoots roots(isolate);
+  if (*name == roots.is_concat_spreadable_symbol()) {
+    InternalUpdateReceiverAgnosticProtector(isolate, name);
   }
 }
 
