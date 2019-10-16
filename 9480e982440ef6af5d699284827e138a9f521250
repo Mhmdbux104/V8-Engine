@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8723826d_dfda2310",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-16T23:44:27Z",
+      "side": 1,
+      "message": "Let\u0027s clean these commented code out.",
+      "revId": "9480e982440ef6af5d699284827e138a9f521250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971b89cc_53197694",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-16T23:44:27Z",
+      "side": 1,
+      "message": "Let\u0027s clean these commented code out.",
+      "revId": "9480e982440ef6af5d699284827e138a9f521250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb7f7e7_24c40526",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-16T23:44:27Z",
+      "side": 1,
+      "message": "ditto as above.",
+      "revId": "9480e982440ef6af5d699284827e138a9f521250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b419b6_dc371110",
+        "filename": "src/compiler/backend/unwinding-info-writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-16T23:44:27Z",
+      "side": 1,
+      "message": "Let\u0027s remove the PPC header here -- it might conflict with your other PPC CL.",
+      "revId": "9480e982440ef6af5d699284827e138a9f521250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
