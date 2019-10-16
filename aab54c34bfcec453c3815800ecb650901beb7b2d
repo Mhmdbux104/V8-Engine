@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f814cf62_e09944b1",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T13:12:58Z",
+      "side": 1,
+      "message": "Let\u0027s duplicate this as follows (keeping both implementations here in lookup-inl.h):\n\n private:\n  void UpdateProtector() {\n    if (IsElement()) return;\n    UpdateProtector(isolate, receiver_, name_);\n\n public:\n  static void UpdateProtector(\n      Isolate* isolate, Handle\u003cObject\u003e receiver, Handle\u003cName\u003e name) {\n    if (*name \u003d\u003d ... || ..) {\n      InternalUpdateProtector(isolate, receiver, name);\n    }\n  }",
+      "range": {
+        "startLine": 126,
+        "startChar": 21,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8f09c3_630b5ff1",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T13:12:58Z",
+      "side": 1,
+      "message": "...and refactor this to be (private) static and take isolate/receiver/name as parameters.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9637b817_58cc60c7",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T13:12:58Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me that splitting the protector updating logic by receiver agnostic vs receiver specific makes sense. I understand that it fixes the bug at hand and can be considered a \"minimally invasive\" approach, but it burdens future CL authors with the task to decide which protector updating function needs to be called when. As the fact that you found two bugs in this system illustrates, it\u0027s easy to get this stuff wrong; so the solution we design should be as simple and robust as possible. Therefore I would prefer to have a single bottleneck, i.e. to expose the main UpdateProtector function (refactored to take isolate, receiver, name as parameters), and call that. Since you have a receiver available at both call sites, there should be no technical blockers to that approach?",
+      "range": {
+        "startLine": 186,
+        "startChar": 27,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f48e93a6_321293f1",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T13:12:58Z",
+      "side": 1,
+      "message": "After https://chromium-review.googlesource.com/c/v8/v8/+/1852768, this becomes:\n\n  for (InternalIndex i : properties_dictionary-\u003eIterateEntries()) {",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 291,
+        "endChar": 38
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20096c55_0fd263f8",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T13:12:58Z",
+      "side": 1,
+      "message": "and here:\n\n  for (InternalIndex i : InternalIndex::Range(nof_descriptors)) {\n\n(Or drop this function entirely; see comment below.)",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 45
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61b004c_2179ca0f",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T13:12:58Z",
+      "side": 1,
+      "message": "Why not simply add:\n\n  LookupIterator::UpdateProtector(isolate, receiver, name);\n\nbefore this closing \u0027}\u0027?",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 3
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
