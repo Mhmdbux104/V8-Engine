@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b784bdb_e06732e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T07:20:57Z",
+      "side": 1,
+      "message": "For my understanding, could you summarize the involved changes at a high level?",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7493ec2a_fe7ebbc4",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T07:20:57Z",
+      "side": 1,
+      "message": "What\u0027s the difference between Generic and GenericType? Is the former a generic instantiation and the latter the declaration?",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51e4659b_25ec2c17",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T07:20:57Z",
+      "side": 1,
+      "message": "Q (not related to the review): What\u0027s a predeclaration?",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63c0eb0_0ee36e87",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T07:20:57Z",
+      "side": 1,
+      "message": "Is STRUCT_NAMESPACE_STRING no longer used?",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473e48a1_1008d44f",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T07:20:57Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
