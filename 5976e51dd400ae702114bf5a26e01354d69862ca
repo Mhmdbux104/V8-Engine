@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95ce0967_709f650c",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T12:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f995f937_0b0a0f84",
+      "range": {
+        "startLine": 780,
+        "startChar": 34,
+        "endLine": 780,
+        "endChar": 44
+      },
+      "revId": "5976e51dd400ae702114bf5a26e01354d69862ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dc147ed_9b976c36",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "5976e51dd400ae702114bf5a26e01354d69862ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "088678c3_c1b132be",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-16T12:25:47Z",
+      "side": 1,
+      "message": "Yes; we only return when number_.is_not_found(), which is the default state of {number_} anyway. There\u0027s also no danger of clobbering any useful information, as other values of {number_} are only expected/used when the state is *not* NOT_FOUND.",
+      "parentUuid": "7dc147ed_9b976c36",
+      "range": {
+        "startLine": 1127,
+        "startChar": 0,
+        "endLine": 1128,
+        "endChar": 53
+      },
+      "revId": "5976e51dd400ae702114bf5a26e01354d69862ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
