@@ -224,7 +224,7 @@ TNode<Context> ConstructorBuiltinsAssembler::EmitFastNewFunctionContext(
     ScopeType scope_type) {
   TNode<IntPtrT> slots_intptr = Signed(ChangeUint32ToWord(slots));
   TNode<IntPtrT> size = ElementOffsetFromIndex(slots_intptr, PACKED_ELEMENTS,
-                                               Context::kTodoHeaderSize);
+                                               Context::kHeaderSize);
 
   // Create a new closure from the given function info in new space
   TNode<Context> function_context =
@@ -254,12 +254,10 @@ TNode<Context> ConstructorBuiltinsAssembler::EmitFastNewFunctionContext(
                                  scope_info);
   StoreObjectFieldNoWriteBarrier(function_context, Context::kPreviousOffset,
                                  context);
-  StoreObjectFieldNoWriteBarrier(function_context, Context::kExtensionOffset,
-                                 TheHoleConstant());
 
   // Initialize the varrest of the slots to undefined.
   TNode<Oddball> undefined = UndefinedConstant();
-  TNode<IntPtrT> start_offset = IntPtrConstant(Context::kTodoHeaderSize);
+  TNode<IntPtrT> start_offset = IntPtrConstant(Context::kHeaderSize);
   CodeStubAssembler::VariableList vars(0, zone());
   BuildFastLoop<IntPtrT>(
       vars, start_offset, size,
