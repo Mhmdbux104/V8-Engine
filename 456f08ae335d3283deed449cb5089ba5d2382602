@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22291b16_da832570",
+        "filename": "src/compiler/functional-list.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T11:26:50Z",
+      "side": 1,
+      "message": "This is so that you can write ++x instead of x++? If that\u0027s the only reason, then I think it\u0027s not worth it.",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 71
+      },
+      "revId": "456f08ae335d3283deed449cb5089ba5d2382602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3310b428_ddd3395d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T11:26:50Z",
+      "side": 1,
+      "message": "Can\u0027t this simply be a method?",
+      "revId": "456f08ae335d3283deed449cb5089ba5d2382602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4206b068_20761feb",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T11:26:50Z",
+      "side": 1,
+      "message": "We need a fat comment here explaining that this is only a hash-based approximation and therefore might equate things that are actually different but that this is okay in the context of the serializer because it\u0027s all just hints anyways and missing one in the rare case of a collision isn\u0027t too bad.\n\nBTW, this makes me worry a bit about predictability. We should discuss this.",
+      "revId": "456f08ae335d3283deed449cb5089ba5d2382602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8e82d9_01ccf674",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T11:26:50Z",
+      "side": 1,
+      "message": "Since we go over all elements anyway, let\u0027s just compare each hash pair individually.",
+      "revId": "456f08ae335d3283deed449cb5089ba5d2382602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
