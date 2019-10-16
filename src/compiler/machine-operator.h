@@ -49,6 +49,23 @@ using LoadRepresentation = MachineType;
 V8_EXPORT_PRIVATE LoadRepresentation LoadRepresentationOf(Operator const*)
     V8_WARN_UNUSED_RESULT;
 
+enum LoadTransformRepresentation : uint8_t {
+  kS8x16LoadSplat,
+  kS16x8LoadSplat,
+  kI16x8Load8x8S,
+  kI16x8Load8x8U,
+  kI32x4Load16x4S,
+  kI32x4Load16x4U,
+};
+
+size_t hash_value(LoadTransformRepresentation);
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           LoadTransformRepresentation);
+
+V8_EXPORT_PRIVATE LoadTransformRepresentation const&
+LoadTransformRepresentationOf(Operator const*) V8_WARN_UNUSED_RESULT;
+
 // A Store needs a MachineType and a WriteBarrierKind in order to emit the
 // correct write barrier.
 class StoreRepresentation final {
@@ -660,6 +677,10 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Load(LoadRepresentation rep);
   const Operator* PoisonedLoad(LoadRepresentation rep);
   const Operator* ProtectedLoad(LoadRepresentation rep);
+
+  const Operator* LoadTransform(LoadTransformRepresentation transform);
+  const Operator* UnalignedLoadTransform(LoadTransformRepresentation transform);
+  const Operator* ProtectedLoadTransform(LoadTransformRepresentation transform);
 
   // store [base + index], value
   const Operator* Store(StoreRepresentation rep);

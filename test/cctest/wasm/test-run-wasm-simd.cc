@@ -472,6 +472,9 @@ bool ExpectFused(ExecutionTier tier) {
 #define WASM_SIMD_F32x4_QFMA(a, b, c) a, b, c, WASM_SIMD_OP(kExprF32x4Qfma)
 #define WASM_SIMD_F32x4_QFMS(a, b, c) a, b, c, WASM_SIMD_OP(kExprF32x4Qfms)
 
+#define WASM_SIMD_S8x16_LOAD_SPLAT(index) \
+  index, WASM_SIMD_OP(kExprS8x16LoadSplat), ZERO_ALIGNMENT, ZERO_OFFSET
+
 // Runs tests of compiled code, using the interpreter as a reference.
 #define WASM_SIMD_COMPILED_TEST(name)                              \
   void RunWasm_##name##_Impl(LowerSimd lower_simd,                 \
@@ -3391,6 +3394,24 @@ WASM_EXTRACT_I16x8_TEST(S, UINT16) WASM_EXTRACT_I16x8_TEST(I, INT16)
     WASM_EXTRACT_I8x16_TEST(S, UINT8) WASM_EXTRACT_I8x16_TEST(I, INT8)
 #undef WASM_EXTRACT_I8x16_TEST
 
+#if V8_TARGET_ARCH_X64
+        WASM_SIMD_TEST(S8x16LoadSplat) {
+  WasmRunner<int32_t> r(execution_tier, lower_simd);
+  int8_t* memory =
+      r.builder().AddMemoryElems<int8_t>(kWasmPageSize / sizeof(int8_t));
+  int8_t* global = r.builder().AddGlobal<int8_t>(kWasmS128);
+  BUILD(r, WASM_SET_GLOBAL(0, WASM_SIMD_S8x16_LOAD_SPLAT(WASM_I32V(0))),
+        WASM_ONE);
+
+  int8_t expected = 1;
+  r.builder().WriteMemory(&memory[0], expected);
+  r.Call();
+  for (int i = 0; i < 16; i++) {
+    CHECK_EQ(expected, ReadLittleEndianValue<int8_t>(&global[i]));
+  }
+}
+#endif  // V8_TARGET_ARCH_X64
+
 #undef WASM_SIMD_TEST
 #undef WASM_SIMD_CHECK_LANE_S
 #undef WASM_SIMD_CHECK_LANE_U
@@ -3438,6 +3459,7 @@ WASM_EXTRACT_I16x8_TEST(S, UINT16) WASM_EXTRACT_I16x8_TEST(I, INT16)
 #undef WASM_SIMD_F64x2_QFMS
 #undef WASM_SIMD_F32x4_QFMA
 #undef WASM_SIMD_F32x4_QFMS
+#undef WASM_SIMD_S8x16_LOAD_SPLAT
 
 }  // namespace test_run_wasm_simd
 }  // namespace wasm
