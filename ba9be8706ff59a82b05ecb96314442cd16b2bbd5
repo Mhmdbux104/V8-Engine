@@ -16,6 +16,24 @@
       "revId": "ba9be8706ff59a82b05ecb96314442cd16b2bbd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd4c905_1efa7c60",
+        "filename": "src/compiler/backend/instruction-scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T13:02:32Z",
+      "side": 1,
+      "message": "Hi Georgia,\n\nI was actually going to send this to you as well after a first look by Tobias.\n\nThe reason for including calls is a second issue that Tobias realized but that we don\u0027t yet have a repro for (I\u0027m working on one). Basically, instruction scheduling might move a pure operation across a call. If that pure instruction operates on a tagged pointer that was cast to a word then the resulting program may have the wrong semantics if the call triggers GC.\n\nBTW: there are perhaps other problems with instruction scheduling: when running our test suite with --turbo-instruction-scheduling and --turbo-stress-instruction-scheduling, I\u0027m getting many crashes. Would you be interested in looking into that?",
+      "parentUuid": "41b42820_f1ca404e",
+      "revId": "ba9be8706ff59a82b05ecb96314442cd16b2bbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
