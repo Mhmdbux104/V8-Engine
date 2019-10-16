@@ -215,8 +215,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
   static void InitializeOncePerProcess();
   static void GlobalTearDown();
 
-  // Constructs a WasmEngine instance. Depending on whether we are sharing
-  // engines this might be a pointer to a new instance or to a shared one.
+  // Returns a reference to the WasmEngine shared by the entire process. Only
+  // use this for Isolate bootstrapping, use {Isolate::wasm_engine} otherwise.
   static std::shared_ptr<WasmEngine> GetWasmEngine();
 
  private:
