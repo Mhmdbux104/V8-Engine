@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34c86f7b_1b2efc88",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-16T17:39:02Z",
+      "side": 1,
+      "message": "What is the right way to do this pattern?",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "438951a2_a2e00714",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-16T17:39:02Z",
+      "side": 1,
+      "message": "tebbi@, this declaration is currently failing the torque formatting check. However, when it tries to reformat, it inserts \u0027/**/\u0027 which then causes parsing issues. Thoughts?",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "defd1fc7_9417a44e",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-16T17:39:02Z",
+      "side": 1,
+      "message": "tebbi@ Is there something problematic with how I am handling Zero?",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
