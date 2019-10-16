@@ -1156,12 +1156,16 @@ const kPromisePending: constexpr PromiseState
     generates 'Promise::kPending';
 const kPromiseFulfilled: constexpr PromiseState
     generates 'Promise::kFulfilled';
+const kPromiseRejected: constexpr PromiseState
+    generates 'Promise::kRejected';
 
 // JSPromise constants
 const kJSPromiseStatusMask: constexpr int31
     generates 'JSPromise::kStatusMask';
 const kJSPromiseStatusShift: constexpr int31
     generates 'JSPromise::kStatusShift';
+const kJSPromiseHasHandlerBit: constexpr int31
+    generates 'JSPromise::kHasHandlerBit';
 
 @generateCppClass
 extern class JSPromise extends JSObject {
@@ -1177,6 +1181,10 @@ extern class JSPromise extends JSObject {
 
     const mask: Smi = SmiConstant(status);
     this.flags = this.flags | mask;
+  }
+
+  HasHandler(): bool {
+    return (this.flags & (1 << kJSPromiseHasHandlerBit)) != 0;
   }
 
   // Smi 0 terminated list of PromiseReaction objects in case the JSPromise was
@@ -1361,6 +1369,10 @@ const kEmptyFixedArrayRootIndex:
     constexpr RootIndex generates 'RootIndex::kEmptyFixedArray';
 const kTheHoleValueRootIndex:
     constexpr RootIndex generates 'RootIndex::kTheHoleValue';
+const kPromiseFulfillReactionJobTaskMapRootIndex: constexpr RootIndex
+    generates 'RootIndex::kPromiseFulfillReactionJobTaskMap';
+const kPromiseRejectReactionJobTaskMapRootIndex: constexpr RootIndex
+    generates 'RootIndex::kPromiseRejectReactionJobTaskMap';
 
 const kInvalidArrayBufferLength: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidArrayBufferLength';
@@ -1529,6 +1541,14 @@ extern class PromiseCapability extends Struct {
 type PromiseReactionType extends int31 constexpr 'PromiseReaction::Type';
 const kPromiseReactionFulfill: constexpr PromiseReactionType
     generates 'PromiseReaction::kFulfill';
+const kPromiseReactionReject: constexpr PromiseReactionType
+    generates 'PromiseReaction::kReject';
+const kPromiseReactionSize:
+    constexpr int31 generates 'PromiseReaction::kSize';
+const kPromiseReactionFulfillHandlerOffset: constexpr int31
+    generates 'PromiseReaction::kFulfillHandlerOffset';
+const kPromiseReactionPromiseOrCapabilityOffset: constexpr int31
+    generates 'PromiseReaction::kPromiseOrCapabilityOffset';
 
 @generateCppClass
 extern class PromiseReaction extends Struct {
@@ -1539,6 +1559,14 @@ extern class PromiseReaction extends Struct {
   // (general case), or undefined (in case of await).
   promise_or_capability: JSPromise | PromiseCapability | Undefined;
 }
+
+// PromiseReactionJobTask constants
+const kPromiseReactionJobTaskSizeOfAllPromiseReactionJobTasks: constexpr int31
+    generates 'PromiseReactionJobTask::kSizeOfAllPromiseReactionJobTasks';
+const kPromiseReactionJobTaskHandlerOffset: constexpr int31
+    generates 'PromiseReactionJobTask::kHandlerOffset';
+const kPromiseReactionJobTaskPromiseOrCapabilityOffset: constexpr int31
+    generates 'PromiseReactionJobTask::kPromiseOrCapabilityOffset';
 
 @abstract
 @generateCppClass
@@ -2263,6 +2291,12 @@ Cast<PositiveSmi>(o: Object): PositiveSmi
   return TaggedToPositiveSmi(o) otherwise CastError;
 }
 
+Cast<Zero>(o: Object): Zero labels CastError {
+  const s = TaggedToSmi(o) otherwise CastError;
+  if (s == 0) return %RawDownCast<Zero>(s);
+  goto CastError;
+}
+
 Cast<Number>(o: Object): Number
     labels CastError {
   return TaggedToNumber(o) otherwise CastError;
@@ -2742,6 +2776,18 @@ Cast<JSReceiver | Null>(o: HeapObject): JSReceiver | Null
   }
 }
 
+Cast<PromiseFulfillReactionJobTask>(o: HeapObject):
+    PromiseFulfillReactionJobTask labels _CastError {
+  // TODO(check)
+  return %RawDownCast<PromiseFulfillReactionJobTask>(o);
+}
+
+Cast<PromiseRejectReactionJobTask>(o: HeapObject):
+    PromiseRejectReactionJobTask labels _CastError {
+  // TODO(check)
+  return %RawDownCast<PromiseRejectReactionJobTask>(o);
+}
+
 Cast<PromiseReaction>(o: HeapObject): PromiseReaction labels CastError {
   if (IsPromiseReaction(o)) return %RawDownCast<PromiseReaction>(o);
   goto CastError;
@@ -2760,6 +2806,11 @@ Cast<Smi | PromiseReaction>(o: Object): Smi |
       goto CastError;
     }
   }
+}
+
+Cast<JSBoundFunction>(o: HeapObject): JSBoundFunction labels CastError {
+  if (IsJSBoundFunction(o)) return %RawDownCast<JSBoundFunction>(o);
+  goto CastError;
 }
 
 extern macro AllocateHeapNumberWithValue(float64): HeapNumber;
@@ -3535,6 +3586,7 @@ extern macro IsJSRegExp(HeapObject): bool;
 extern macro IsJSRegExpStringIterator(HeapObject): bool;
 extern macro IsMap(HeapObject): bool;
 extern macro IsJSFunction(HeapObject): bool;
+extern macro IsJSBoundFunction(HeapObject): bool;
 extern macro IsJSObject(HeapObject): bool;
 extern macro IsJSTypedArray(HeapObject): bool;
 extern macro IsNumberDictionary(HeapObject): bool;
