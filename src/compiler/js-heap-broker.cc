@@ -1631,8 +1631,11 @@ class SharedFunctionInfoData : public HeapObjectData {
   int builtin_id() const { return builtin_id_; }
   BytecodeArrayData* GetBytecodeArray() const { return GetBytecodeArray_; }
   void SetSerializedForCompilation(JSHeapBroker* broker,
-                                   FeedbackVectorRef feedback);
+                                   FeedbackVectorRef feedback,
+                                   size_t arguments_hash);
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
+  bool ShouldBeSerializedForCompilation(FeedbackVectorRef feedback,
+                                        size_t arguments_hash) const;
   void SerializeFunctionTemplateInfo(JSHeapBroker* broker);
   FunctionTemplateInfoData* function_template_info() const {
     return function_template_info_;
@@ -1657,7 +1660,9 @@ class SharedFunctionInfoData : public HeapObjectData {
  private:
   int const builtin_id_;
   BytecodeArrayData* const GetBytecodeArray_;
-  ZoneUnorderedSet<Handle<FeedbackVector>, Handle<FeedbackVector>::hash,
+  typedef std::set<size_t> SetOfHashes;
+  ZoneUnorderedMap<Handle<FeedbackVector>, SetOfHashes,
+                   Handle<FeedbackVector>::hash,
                    Handle<FeedbackVector>::equal_to>
       serialized_for_compilation_;
 #define DECL_MEMBER(type, name) type const name##_;
@@ -1690,8 +1695,8 @@ SharedFunctionInfoData::SharedFunctionInfoData(
 }
 
 void SharedFunctionInfoData::SetSerializedForCompilation(
-    JSHeapBroker* broker, FeedbackVectorRef feedback) {
-  CHECK(serialized_for_compilation_.insert(feedback.object()).second);
+    JSHeapBroker* broker, FeedbackVectorRef feedback, size_t arguments_hash) {
+  serialized_for_compilation_[feedback.object()].insert(arguments_hash);
   TRACE(broker, "Set function " << this << " with " << feedback
                                 << " as serialized for compilation");
 }
@@ -1712,6 +1717,15 @@ bool SharedFunctionInfoData::IsSerializedForCompilation(
     FeedbackVectorRef feedback) const {
   return serialized_for_compilation_.find(feedback.object()) !=
          serialized_for_compilation_.end();
+}
+
+bool SharedFunctionInfoData::ShouldBeSerializedForCompilation(
+    FeedbackVectorRef feedback, size_t arguments_hash) const {
+  auto serialization_entry =
+      serialized_for_compilation_.find(feedback.object());
+  if (serialization_entry == serialized_for_compilation_.end()) return true;
+  return serialization_entry->second.find(arguments_hash) ==
+         serialization_entry->second.end();
 }
 
 class SourceTextModuleData : public HeapObjectData {
@@ -3996,11 +4010,11 @@ JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
 }
 
 void SharedFunctionInfoRef::SetSerializedForCompilation(
-    FeedbackVectorRef feedback) {
+    FeedbackVectorRef feedback, size_t arguments_hash) {
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   CHECK(HasBytecodeArray());
-  data()->AsSharedFunctionInfo()->SetSerializedForCompilation(broker(),
-                                                              feedback);
+  data()->AsSharedFunctionInfo()->SetSerializedForCompilation(
+      broker(), feedback, arguments_hash);
 }
 
 void SharedFunctionInfoRef::SerializeFunctionTemplateInfo() {
@@ -4027,6 +4041,13 @@ bool SharedFunctionInfoRef::IsSerializedForCompilation(
     FeedbackVectorRef feedback) const {
   if (broker()->mode() == JSHeapBroker::kDisabled) return HasBytecodeArray();
   return data()->AsSharedFunctionInfo()->IsSerializedForCompilation(feedback);
+}
+
+bool SharedFunctionInfoRef::ShouldBeSerializedForCompilation(
+    FeedbackVectorRef feedback, size_t arguments_hash) const {
+  CHECK_NE(broker()->mode(), JSHeapBroker::kDisabled);
+  return data()->AsSharedFunctionInfo()->ShouldBeSerializedForCompilation(
+      feedback, arguments_hash);
 }
 
 void JSObjectRef::SerializeObjectCreateMap() {

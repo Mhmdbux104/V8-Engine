@@ -232,7 +232,7 @@ namespace compiler {
   UNCONDITIONAL_JUMPS_LIST(V)         \
   UNREACHABLE_BYTECODE_LIST(V)
 
-template <typename T, typename EqualTo>
+template <typename T, typename EqualTo, typename Hasher>
 class FunctionalSet {
  public:
   void Add(T const& elem, Zone* zone) {
@@ -242,7 +242,7 @@ class FunctionalSet {
     data_.PushFront(elem, zone);
   }
 
-  bool Includes(FunctionalSet<T, EqualTo> const& other) const {
+  bool Includes(FunctionalSet<T, EqualTo, Hasher> const& other) const {
     return std::all_of(other.begin(), other.end(), [&](T const& other_elem) {
       return std::any_of(this->begin(), this->end(), [&](T const& this_elem) {
         return equal_to(this_elem, other_elem);
@@ -259,13 +259,21 @@ class FunctionalSet {
   iterator begin() const { return data_.begin(); }
   iterator end() const { return data_.end(); }
 
+  size_t hash() const {
+    size_t combined_hash = 0;
+    for (auto el = begin(); el != end(); ++el) {
+      combined_hash = base::hash_combine(combined_hash, Hasher()(*el));
+    }
+    return combined_hash;
+  }
+
  private:
   static EqualTo equal_to;
   FunctionalList<T> data_;
 };
 
-template <typename T, typename EqualTo>
-EqualTo FunctionalSet<T, EqualTo>::equal_to;
+template <typename T, typename EqualTo, typename Hasher>
+EqualTo FunctionalSet<T, EqualTo, Hasher>::equal_to;
 
 struct VirtualContext {
   unsigned int distance;
@@ -278,15 +286,30 @@ struct VirtualContext {
   bool operator==(const VirtualContext& other) const {
     return context.equals(other.context) && distance == other.distance;
   }
+
+  struct hash {
+    V8_INLINE size_t operator()(const VirtualContext& vc) const {
+      return base::hash_combine(vc.distance,
+                                Handle<Context>::hash()(vc.context));
+    }
+  };
 };
 
 class FunctionBlueprint;
-using ConstantsSet = FunctionalSet<Handle<Object>, Handle<Object>::equal_to>;
+struct FunctionBlueprintHash {
+  size_t operator()(const FunctionBlueprint& blueprint) const;
+};
+
+using ConstantsSet = FunctionalSet<Handle<Object>, Handle<Object>::equal_to,
+                                   Handle<Object>::hash>;
 using VirtualContextsSet =
-    FunctionalSet<VirtualContext, std::equal_to<VirtualContext>>;
-using MapsSet = FunctionalSet<Handle<Map>, Handle<Map>::equal_to>;
+    FunctionalSet<VirtualContext, std::equal_to<VirtualContext>,
+                  VirtualContext::hash>;
+using MapsSet =
+    FunctionalSet<Handle<Map>, Handle<Map>::equal_to, Handle<Map>::hash>;
 using BlueprintsSet =
-    FunctionalSet<FunctionBlueprint, std::equal_to<FunctionBlueprint>>;
+    FunctionalSet<FunctionBlueprint, std::equal_to<FunctionBlueprint>,
+                  FunctionBlueprintHash>;
 
 class Hints {
  public:
@@ -310,6 +333,8 @@ class Hints {
   void Clear();
   bool IsEmpty() const;
 
+  size_t hash() const;
+
 #ifdef ENABLE_SLOW_DCHECKS
   bool Includes(Hints const& other) const;
   bool Equals(Hints const& other) const;
@@ -323,6 +348,13 @@ class Hints {
 };
 
 using HintsVector = ZoneVector<Hints>;
+size_t hash(const HintsVector& hints) {
+  size_t combined_hash = 0;
+  for (auto hint : hints) {
+    combined_hash = base::hash_combine(combined_hash, hint.hash());
+  }
+  return combined_hash;
+}
 
 // A FunctionBlueprint is a SharedFunctionInfo and a FeedbackVector, plus
 // Hints about the context in which a closure will be created from them.
@@ -362,6 +394,13 @@ class FunctionBlueprint {
   Handle<FeedbackVector> feedback_vector_;
   Hints context_hints_;
 };
+
+size_t FunctionBlueprintHash::operator()(
+    const FunctionBlueprint& blueprint) const {
+  return base::hash_combine(
+      Handle<SharedFunctionInfo>::hash()(blueprint.shared()),
+      Handle<FeedbackVector>::hash()(blueprint.feedback_vector()));
+}
 
 // A CompilationSubject is a FunctionBlueprint, optionally with a matching
 // closure.
@@ -431,7 +470,8 @@ class SerializerForBackgroundCompilation {
       ZoneStats* zone_stats, JSHeapBroker* broker,
       CompilationDependencies* dependencies, Handle<JSFunction> closure,
       SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset);
-  Hints Run();  // NOTE: Returns empty for an already-serialized function.
+  Hints Run(const HintsVector& arguments);  // NOTE: Returns empty for an
+                                            // already-serialized function.
 
   class Environment;
 
@@ -585,7 +625,7 @@ void RunSerializerForBackgroundCompilation(
     SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset) {
   SerializerForBackgroundCompilation serializer(
       zone_stats, broker, dependencies, closure, flags, osr_offset);
-  serializer.Run();
+  serializer.Run(HintsVector(broker->zone()));
 }
 
 using BytecodeArrayIterator = interpreter::BytecodeArrayIterator;
@@ -688,6 +728,11 @@ void Hints::AddFromChildSerializer(const Hints& other, Zone* zone) {
 bool Hints::IsEmpty() const {
   return constants().IsEmpty() && maps().IsEmpty() &&
          function_blueprints().IsEmpty() && virtual_contexts().IsEmpty();
+}
+
+size_t Hints::hash() const {
+  return base::hash_combine(constants().hash(), function_blueprints().hash(),
+                            maps().hash());
 }
 
 std::ostream& operator<<(std::ostream& out,
@@ -1007,19 +1052,21 @@ bool SerializerForBackgroundCompilation::BailoutOnUninitialized(
   return false;
 }
 
-Hints SerializerForBackgroundCompilation::Run() {
+Hints SerializerForBackgroundCompilation::Run(const HintsVector& arguments) {
   TraceScope tracer(broker(), this, "SerializerForBackgroundCompilation::Run");
   TRACE_BROKER_MEMORY(broker(), "[serializer start] Broker zone usage: "
                                     << broker()->zone()->allocation_size());
   SharedFunctionInfoRef shared(broker(), environment()->function().shared());
   FeedbackVectorRef feedback_vector_ref(broker(), feedback_vector());
-  if (shared.IsSerializedForCompilation(feedback_vector_ref)) {
+  size_t arguments_hash = hash(arguments);
+  if (!shared.ShouldBeSerializedForCompilation(feedback_vector_ref,
+                                               arguments_hash)) {
     TRACE_BROKER(broker(), "Already ran serializer for SharedFunctionInfo "
                                << Brief(*shared.object())
                                << ", bailing out.\n");
     return Hints();
   }
-  shared.SetSerializedForCompilation(feedback_vector_ref);
+  shared.SetSerializedForCompilation(feedback_vector_ref, arguments_hash);
 
   // We eagerly call the {EnsureSourcePositionsAvailable} for all serialized
   // SFIs while still on the main thread. Source positions will later be used
@@ -1832,7 +1879,7 @@ Hints SerializerForBackgroundCompilation::RunChildSerializer(
   // created by the child serializer. Adding those hints to a hints
   // object created in our zone will preserve the information.
   Hints hints;
-  hints.AddFromChildSerializer(child_serializer.Run(), zone());
+  hints.AddFromChildSerializer(child_serializer.Run(arguments), zone());
   return hints;
 }
 
