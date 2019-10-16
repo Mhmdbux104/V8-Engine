@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fe4cc86_7d726c35",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-16T13:56:30Z",
+      "side": 1,
+      "message": "nit: could we turn this into a \nstruct Handler {\n  int start;\n  int offset;\n}",
+      "range": {
+        "startLine": 1069,
+        "startChar": 11,
+        "endLine": 1069,
+        "endChar": 30
+      },
+      "revId": "82f35778c0cf0ac99df67e82dc48fa4c63ffcdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
