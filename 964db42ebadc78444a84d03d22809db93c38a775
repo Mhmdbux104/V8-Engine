@@ -117,6 +117,30 @@
       "revId": "964db42ebadc78444a84d03d22809db93c38a775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a86aa81_16fb1908",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-10-16T12:56:50Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/1864936.",
+      "parentUuid": "12ab1332_9cee27a5",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "964db42ebadc78444a84d03d22809db93c38a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
