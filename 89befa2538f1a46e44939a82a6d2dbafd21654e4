@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "506abaac_2387e302",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "I\u0027m missing something related to exceptions in that name. How about HandledRangeMatcher or HandlerRangeMatcher or HandlerTableMatcher?",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068a0bc7_72e41126",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "Range",
+      "range": {
+        "startLine": 1053,
+        "startChar": 22,
+        "endLine": 1053,
+        "endChar": 25
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3445696_3f819632",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "\"Range\" seems more appropriate.",
+      "range": {
+        "startLine": 1069,
+        "startChar": 9,
+        "endLine": 1069,
+        "endChar": 16
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46bcb71d_1f7f3435",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "start",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78124a75_a743bdd0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "handler",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705fda25_2391cbeb",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 1072,
+        "startChar": 4,
+        "endLine": 1072,
+        "endChar": 10
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91de36a1_eec0dc7d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "I guess we never have two ranges with the same start.",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0965c1fb_5cfc66b0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 1077,
+        "startChar": 11,
+        "endLine": 1077,
+        "endChar": 17
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a883b49_f53d1e06",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "Maybe add a TODO here that we might want to ignore the current environment if we\u0027re at the start of a handler.",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b163e5a_c95efaba",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "I believe we can now remove the Revive method.",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9abc237a_24c028ff",
+        "filename": "test/mjsunit/compiler/catch-block-load.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:49:40Z",
+      "side": 1,
+      "message": "Please also add the variant where bar\u0027s feedback is made megamorphic (see commented-out part in the document). There was a subtle point there but I forgot what.",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
