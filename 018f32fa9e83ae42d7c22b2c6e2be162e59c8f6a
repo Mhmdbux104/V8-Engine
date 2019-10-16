@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "698223e7_4ef89fdf",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T14:55:59Z",
+      "side": 1,
+      "message": "Nit:\nHints const\u0026 bound_target \u003d arguments[0];\n// and then use it two times",
+      "revId": "018f32fa9e83ae42d7c22b2c6e2be162e59c8f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
