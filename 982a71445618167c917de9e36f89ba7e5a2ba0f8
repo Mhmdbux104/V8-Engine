@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f35687b_8e7ac42b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T07:53:30Z",
+      "side": 1,
+      "message": "Let\u0027s add a DCHECK that the value is within the limit.",
+      "revId": "982a71445618167c917de9e36f89ba7e5a2ba0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e7af91_880d8b68",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T07:53:30Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense to me, how about constexpr instead?",
+      "revId": "982a71445618167c917de9e36f89ba7e5a2ba0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80088bb1_9a0c5905",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4044,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T07:53:30Z",
+      "side": 1,
+      "message": "This method should never get called when the broker is disabled.",
+      "revId": "982a71445618167c917de9e36f89ba7e5a2ba0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
