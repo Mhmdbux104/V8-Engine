@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6480762d_45aa66f6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-16T08:26:37Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s try to use hashing in order to make this cheaper (at the cost of less precision in the case of a hash collision).",
+      "revId": "55f19fb6cf97b94bad6da0d354cde3b1c20c6d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
