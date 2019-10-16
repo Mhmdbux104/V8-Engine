@@ -34,6 +34,24 @@
       "revId": "91ee85530db8dfa9b1f01c0ba6e41cea88bcf1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b452611e_b43f72cf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-16T14:57:16Z",
+      "side": 1,
+      "message": "Ack, it\u0027s fine, then.\nSo there is a spec test (currently skipped?) that will test this bailout?",
+      "parentUuid": "21b1bd02_8d17ee28",
+      "revId": "91ee85530db8dfa9b1f01c0ba6e41cea88bcf1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
