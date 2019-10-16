@@ -1037,7 +1037,9 @@ class ParserBase {
   // become destructuring identifiers.
   V8_INLINE IdentifierT ParsePropertyName();
 
-  ExpressionT ParsePropertyOrPrivatePropertyName();
+  enum class ValidNameType { kAllowPrivateName, kDisallowPrivateName };
+  ExpressionT ParsePropertyOrPrivatePropertyName(
+      ValidNameType valid_name_type = ValidNameType::kAllowPrivateName);
 
   ExpressionT ParseRegExpLiteral();
 
@@ -1591,7 +1593,7 @@ typename ParserBase<Impl>::IdentifierT ParserBase<Impl>::ParsePropertyName() {
 
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT
-ParserBase<Impl>::ParsePropertyOrPrivatePropertyName() {
+ParserBase<Impl>::ParsePropertyOrPrivatePropertyName(ValidNameType name_type) {
   int pos = position();
   IdentifierT name;
   ExpressionT key;
@@ -1599,7 +1601,8 @@ ParserBase<Impl>::ParsePropertyOrPrivatePropertyName() {
   if (V8_LIKELY(Token::IsPropertyName(next))) {
     name = impl()->GetSymbol();
     key = factory()->NewStringLiteral(name, pos);
-  } else if (next == Token::PRIVATE_NAME) {
+  } else if (next == Token::PRIVATE_NAME &&
+             name_type == ValidNameType::kAllowPrivateName) {
     // In the case of a top level function, we completely skip
     // analysing it's scope, meaning, we don't have a chance to
     // resolve private names and find that they are not enclosed in a
@@ -3277,7 +3280,8 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
         if (is_optional) {
           DCHECK_EQ(scanner()->current_token(), Token::QUESTION_PERIOD);
           int pos = position();
-          ExpressionT key = ParsePropertyOrPrivatePropertyName();
+          ExpressionT key = ParsePropertyOrPrivatePropertyName(
+              ValidNameType::kDisallowPrivateName);
           result = factory()->NewProperty(result, key, pos, is_optional);
           break;
         }
