@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a55f9b1d_7960f6c1",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-16T11:32:07Z",
+      "side": 1,
+      "message": "This should probably be:\n Operand(-liftoff::GetStackSlotOffset(index) + kStackSlotSize));\n\nSee https://crrev.com/c/1864933",
+      "revId": "8eeeb35d4b3cbf0e44a621ecbf43b32714331839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef457f56_42858939",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-16T11:32:07Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8eeeb35d4b3cbf0e44a621ecbf43b32714331839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
