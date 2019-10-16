@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1748ff45_3680d36b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-16T14:38:28Z",
+      "side": 1,
+      "message": "Do we need to do the same for {Block} above?",
+      "revId": "91ee85530db8dfa9b1f01c0ba6e41cea88bcf1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
