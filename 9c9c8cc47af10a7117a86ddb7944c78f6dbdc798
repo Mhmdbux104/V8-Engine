@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61edc2ce_f90cf52f",
+        "filename": "src/builtins/symbol.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-10-16T14:58:45Z",
+      "side": 1,
+      "message": "ThisSymbolValue matches the name in the spec steps which helps a bit with clarity, I think",
+      "parentUuid": "89572ef4_dbfe7bc9",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75650380_27c9aabe",
         "filename": "src/builtins/symbol.tq",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-16T09:56:49Z",
       "side": 1,
       "message": "We should change the type of Symbol::name to (Undefined | String) instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724472f6_33272dec",
+        "filename": "src/builtins/symbol.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-10-16T14:58:45Z",
+      "side": 1,
+      "message": "I actually have another CL that changes the type to that and the name to description. I was planning to upload it after this was merged.",
+      "parentUuid": "75650380_27c9aabe",
       "range": {
         "startLine": 24,
         "startChar": 11,
