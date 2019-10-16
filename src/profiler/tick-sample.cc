@@ -149,33 +149,29 @@ bool SimulatorHelper::FillRegisters(Isolate* isolate,
 Address ScrapeNativeContextAddress(Heap* heap, Address context_address) {
   DCHECK_EQ(heap->gc_state(), Heap::NOT_IN_GC);
 
+  // This code is written very defensively since it's possible that
+  // context_address was an arbitrary address read from a stack frame that
+  // wasn't fully set up yet.
   if (!HAS_STRONG_HEAP_OBJECT_TAG(context_address)) return kNullAddress;
-
   if (heap->memory_allocator()->IsOutsideAllocatedSpace(context_address))
     return kNullAddress;
 
-  // Note that once a native context has been assigned to a context, the slot
-  // is no longer mutated except during pointer updates / evictions. Since
-  // pointer updates exclusively occur on the main thread, and we don't record
-  // TickSamples when the main thread's VM state is GC, the only other
-  // situation where the address here would be invalid is if it's being
-  // reassigned -- which isn't possible.
-  int native_context_offset =
-      i::Context::SlotOffset(i::Context::NATIVE_CONTEXT_INDEX);
-  i::Address native_context_slot_address =
-      context_address + native_context_offset;
+  i::Object object(context_address);
+  i::MapWord map_word = i::HeapObject::cast(object).map_word(heap->isolate());
 
-  // By the prior hypothesis, the indirect native context address should always
-  // be valid.
+  // Check whether the map is a valid pointer to an object on the heap.
+  if (!HAS_STRONG_HEAP_OBJECT_TAG(map_word.ptr())) return kNullAddress;
+
+  i::Address native_context_slot_address =
+      map_word.ptr() + Map::kConstructorOrBackPointerOrNativeContextOffset -
+      kHeapObjectTag;
+
   if (heap->memory_allocator()->IsOutsideAllocatedSpace(
           native_context_slot_address)) {
-    DCHECK(false);
     return kNullAddress;
   }
-
   i::ObjectSlot native_context_slot(native_context_slot_address);
   i::Object native_context = native_context_slot.Relaxed_Load();
-
   return native_context.ptr();
 }
 
