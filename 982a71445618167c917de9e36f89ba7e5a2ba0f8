@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ca97769_843fdb09",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-16T12:25:05Z",
+      "side": 1,
+      "message": "As discussed offline, the value will be replaced with a set of hashes.",
+      "parentUuid": "2f35687b_8e7ac42b",
+      "revId": "982a71445618167c917de9e36f89ba7e5a2ba0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11e7af91_880d8b68",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "af4a0474_a311f43e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-16T12:25:05Z",
+      "side": 1,
+      "message": "As discussed offline, the value will be replaced with a set of hashes.",
+      "parentUuid": "11e7af91_880d8b68",
+      "revId": "982a71445618167c917de9e36f89ba7e5a2ba0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80088bb1_9a0c5905",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "982a71445618167c917de9e36f89ba7e5a2ba0f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a053c9_8ee63572",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4044,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-16T12:25:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80088bb1_9a0c5905",
+      "revId": "982a71445618167c917de9e36f89ba7e5a2ba0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
