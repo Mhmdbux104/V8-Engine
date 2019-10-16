@@ -1037,6 +1037,7 @@ class ParserBase {
   // become destructuring identifiers.
   V8_INLINE IdentifierT ParsePropertyName();
 
+  ExpressionT ParseProperty();
   ExpressionT ParsePropertyOrPrivatePropertyName();
 
   ExpressionT ParseRegExpLiteral();
@@ -1587,6 +1588,19 @@ typename ParserBase<Impl>::IdentifierT ParserBase<Impl>::ParsePropertyName() {
 
   ReportUnexpectedToken(next);
   return impl()->EmptyIdentifierString();
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseProperty() {
+  Token::Value next = Next();
+  if (V8_LIKELY(Token::IsPropertyName(next))) {
+    int pos = position();
+    IdentifierT name = impl()->GetSymbol();
+    return factory()->NewStringLiteral(name, pos);
+  }
+
+  ReportUnexpectedToken(next);
+  return impl()->NullExpression();
 }
 
 template <typename Impl>
@@ -3277,7 +3291,7 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
         if (is_optional) {
           DCHECK_EQ(scanner()->current_token(), Token::QUESTION_PERIOD);
           int pos = position();
-          ExpressionT key = ParsePropertyOrPrivatePropertyName();
+          ExpressionT key = ParseProperty();
           result = factory()->NewProperty(result, key, pos, is_optional);
           break;
         }
