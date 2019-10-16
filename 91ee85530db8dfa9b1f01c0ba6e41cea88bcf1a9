@@ -16,6 +16,24 @@
       "revId": "91ee85530db8dfa9b1f01c0ba6e41cea88bcf1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b1bd02_8d17ee28",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-10-16T14:54:36Z",
+      "side": 1,
+      "message": "The multi-value block spec tests pass, so unless there is a specific issue we are aware of I don\u0027t see a reason to.",
+      "parentUuid": "1748ff45_3680d36b",
+      "revId": "91ee85530db8dfa9b1f01c0ba6e41cea88bcf1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
