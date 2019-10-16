@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "af8c61a0_3f23cc00",
+        "filename": "src/compiler/functional-list.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-16T12:23:07Z",
+      "side": 1,
+      "message": "\u003e No, I was getting a compile time error similar to the one mentioned here: https://stackoverflow.com/questions/27335210/using-my-custom-iterator-with-stl-algorithms\n\u003e \n\u003e For some reason now the error is gone anyway, so I\u0027ll remove it.\n\nActually this is still a valid error on GCC. If you look at the output of this bot:\n\nhttps://ci.chromium.org/p/v8/builders/try.triggered/v8_linux_rel_ng_triggered/b8899612655115039616\n\nYou\u0027ll see the following error:\n\nIn file included from src/compiler/serializer-for-background-compilation.cc:5:\nIn file included from ./src/compiler/serializer-for-background-compilation.h:8:\nIn file included from ./src/handles/handles.h:15:\nIn file included from ./src/zone/zone.h:8:\nIn file included from /usr/lib/gcc/x86_64-linux-gnu/5.4.0/../../../../include/c++/5.4.0/algorithm:62:\n/usr/lib/gcc/x86_64-linux-gnu/5.4.0/../../../../include/c++/5.4.0/bits/stl_algo.h:162:10: error: no matching function for call to \u0027__iterator_category\u0027\n                       std::__iterator_category(__first));\n                       ^~~~~~~~~~~~~~~~~~~~~~~~\n/usr/lib/gcc/x86_64-linux-gnu/5.4.0/../../../../include/c++/5.4.0/bits/stl_algo.h:3815:19: note: in instantiation of function template specialization \u0027std::__find_if\u003cv8::internal::compiler::FunctionalList\u003cv8::internal::Handle\u003cv8::internal::Object\u003e \u003e::iterator, __gnu_cxx::__ops::_Iter_pred\u003c(lambda at src/compiler/serializer-for-background-compilation.cc:247:54)\u003e \u003e\u0027 requested here\n      return std::__find_if(__first, __last,\n                  ^\n/usr/lib/gcc/x86_64-linux-gnu/5.4.0/../../../../include/c++/5.4.0/bits/stl_algo.h:526:40: note: in instantiation of function template specialization \u0027std::find_if\u003cv8::internal::compiler::FunctionalList\u003cv8::internal::Handle\u003cv8::internal::Object\u003e \u003e::iterator, (lambda at src/compiler/serializer-for-background-compilation.cc:247:54)\u003e\u0027 requested here\n    { return __last \u003d\u003d _GLIBCXX_STD_A::find_if(__first, __last, __pred); }\n                                       ^\n/usr/lib/gcc/x86_64-linux-gnu/5.4.0/../../../../include/c++/5.4.0/bits/stl_algo.h:544:20: note: in instantiation of function template specialization \u0027std::none_of\u003cv8::internal::compiler::FunctionalList\u003cv8::internal::Handle\u003cv8::internal::Object\u003e \u003e::iterator, (lambda at src/compiler/serializer-for-background-compilation.cc:247:54)\u003e\u0027 requested here\n    { return !std::none_of(__first, __last, __pred); }\n                   ^\nsrc/compiler/serializer-for-background-compilation.cc:247:19: note: in instantiation of function template specialization \u0027std::any_of\u003cv8::internal::compiler::FunctionalList\u003cv8::internal::Handle\u003cv8::internal::Object\u003e \u003e::iterator, (lambda at src/compiler/serializer-for-background-compilation.cc:247:54)\u003e\u0027 requested here\n      return std::any_of(this-\u003ebegin(), this-\u003eend(), [\u0026](T const\u0026 this_elem) {\n                  ^\nsrc/compiler/serializer-for-background-compilation.cc:641:22: note: in instantiation of member function \u0027v8::internal::compiler::FunctionalSet\u003cv8::internal::Handle\u003cv8::internal::Object\u003e, v8::internal::Handle\u003cv8::internal::Object\u003e::equal_to\u003e::Includes\u0027 requested here\n  return constants().Includes(other.constants()) \u0026\u0026\n                     ^\n/usr/lib/gcc/x86_64-linux-gnu/5.4.0/../../../../include/c++/5.4.0/bits/stl_iterator_base_types.h:204:5: note: candidate template ignored: substitution failure [with _Iter \u003d v8::internal::compiler::FunctionalList\u003cv8::internal::Handle\u003cv8::internal::Object\u003e \u003e::iterator]: no type named \u0027iterator_category\u0027 in \u0027std::iterator_traits\u003cv8::internal::compiler::FunctionalList\u003cv8::internal::Handle\u003cv8::internal::Object\u003e \u003e::iterator\u003e\u0027\n    __iterator_category(const _Iter\u0026)\n    ^",
+      "parentUuid": "94a2ddd6_fe01aea6",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 71
+      },
+      "revId": "456f08ae335d3283deed449cb5089ba5d2382602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3310b428_ddd3395d",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 8
