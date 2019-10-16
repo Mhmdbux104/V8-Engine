@@ -52,6 +52,23 @@
       "revId": "4d912e0bbe4ccc3925ddeef185b9dd1b578fd74c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7586a82_a7108347",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-16T07:57:10Z",
+      "side": 1,
+      "message": "nit: 80 char?",
+      "revId": "4d912e0bbe4ccc3925ddeef185b9dd1b578fd74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
