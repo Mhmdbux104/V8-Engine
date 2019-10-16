@@ -123,6 +123,12 @@
 }],  # ALWAYS
 
 ##############################################################################
+['arch != ia32 and arch != x64', {
+  'test-cpu-profiler/ContextFilterMovedNativeContext': [FAIL],
+  'test-cpu-profiler/ContextIsolation': [FAIL],
+}],
+
+##############################################################################
 ['arch == arm64', {
   'test-api/Bug618': [PASS],
 
