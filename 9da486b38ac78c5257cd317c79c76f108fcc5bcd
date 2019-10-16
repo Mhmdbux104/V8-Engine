@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5000f43f_76c084c2",
+        "filename": "src/codegen/s390/constants-s390.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-10-16T20:15:22Z",
+      "side": 1,
+      "message": "Can we add the Instruction name to the comment, in similar style as the surrounding instructions opcodes?",
+      "revId": "9da486b38ac78c5257cd317c79c76f108fcc5bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
