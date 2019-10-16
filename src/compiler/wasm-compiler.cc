@@ -3746,6 +3746,93 @@ Node* WasmGraphBuilder::TraceMemoryOperation(bool is_store,
   return call;
 }
 
+namespace {
+const Operator* Choose(MachineGraph* mcgraph, MachineRepresentation rep,
+                       bool use_trap_handler, const Operator* normal,
+                       const Operator* unaligned, const Operator* _protected) {
+  if (rep == MachineRepresentation::kWord8 ||
+      mcgraph->machine()->UnalignedLoadSupported(rep)) {
+    if (use_trap_handler) {
+      return _protected;
+    } else {
+      return normal;
+    }
+  } else {
+    DCHECK(use_trap_handler);
+    return unaligned;
+  }
+  UNREACHABLE();
+}
+}  // namespace
+
+Node* WasmGraphBuilder::LoadSplat(MachineType memtype, Node* index,
+                                  uint32_t offset, uint32_t alignment,
+                                  wasm::WasmCodePosition position) {
+  // Wasm semantics throw on OOB. Introduce explicit bounds check and
+  // conditioning when not using the trap handler.
+  index = BoundsCheckMem(wasm::ValueTypes::MemSize(memtype), index, offset,
+                         position, kCanOmitBoundsCheck);
+
+  const Operator* load_op =
+      Choose(mcgraph(), memtype.representation(), use_trap_handler(),
+             mcgraph()->machine()->LoadSplat(memtype),
+             mcgraph()->machine()->UnalignedLoadSplat(memtype),
+             mcgraph()->machine()->ProtectedLoadSplat(memtype));
+
+  Node* load =
+      graph()->NewNode(load_op, MemBuffer(offset), index, Effect(), Control());
+
+  if (load_op->opcode() == IrOpcode::kProtectedLoadSplat) {
+    SetSourcePosition(load, position);
+  }
+
+  SetEffect(load);
+
+#if defined(V8_TARGET_BIG_ENDIAN)
+  load = BuildChangeEndiannessLoad(load, memtype, wasm::ValueType::kSimd128);
+#endif
+
+  if (FLAG_trace_wasm_memory) {
+    TraceMemoryOperation(false, memtype.representation(), index, offset,
+                         position);
+  }
+  return load;
+}
+
+Node* WasmGraphBuilder::LoadExtend(MachineType memtype, Node* index,
+                                   uint32_t offset, uint32_t alignment,
+                                   wasm::WasmCodePosition position) {
+  // Wasm semantics throw on OOB. Introduce explicit bounds check and
+  // conditioning when not using the trap handler.
+  index = BoundsCheckMem(wasm::ValueTypes::MemSize(memtype), index, offset,
+                         position, kCanOmitBoundsCheck);
+  const Operator* op =
+      Choose(mcgraph(), memtype.representation(), use_trap_handler(),
+             mcgraph()->machine()->LoadExtend(memtype),
+             mcgraph()->machine()->UnalignedLoadExtend(memtype),
+             mcgraph()->machine()->ProtectedLoadExtend(memtype));
+
+  Node* load =
+      graph()->NewNode(op, MemBuffer(offset), index, Effect(), Control());
+
+  if (op->opcode() == IrOpcode::kProtectedLoadExtend) {
+    SetSourcePosition(load, position);
+  }
+
+  SetEffect(load);
+
+#if defined(V8_TARGET_BIG_ENDIAN)
+  load = BuildChangeEndiannessLoad(load, memtype, wasm::ValueType::kSimd128);
+#endif
+
+  if (FLAG_trace_wasm_memory) {
+    TraceMemoryOperation(false, memtype.representation(), index, offset,
+                         position);
+  }
+
+  return load;
+}
+
 Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
                                 Node* index, uint32_t offset,
                                 uint32_t alignment,

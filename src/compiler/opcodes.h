@@ -925,7 +925,13 @@
   V(S1x8AnyTrue)                \
   V(S1x8AllTrue)                \
   V(S1x16AnyTrue)               \
-  V(S1x16AllTrue)
+  V(S1x16AllTrue)               \
+  V(LoadSplat)                  \
+  V(UnalignedLoadSplat)         \
+  V(ProtectedLoadSplat)         \
+  V(LoadExtend)                 \
+  V(UnalignedLoadExtend)        \
+  V(ProtectedLoadExtend)
 
 #define VALUE_OP_LIST(V)  \
   COMMON_OP_LIST(V)       \
@@ -1025,6 +1031,11 @@ class V8_EXPORT_PRIVATE IrOpcode {
 
   static bool IsContextChainExtendingOpcode(Value value) {
     return kJSCreateFunctionContext <= value && value <= kJSCreateBlockContext;
+  }
+
+  static bool IsProtectedMemoryAccess(Value value) {
+    return value == kProtectedLoad || value == kProtectedLoadSplat ||
+           value == kProtectedLoadExtend || value == kProtectedStore;
   }
 };
 

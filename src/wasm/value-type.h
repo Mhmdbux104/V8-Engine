@@ -46,22 +46,26 @@ inline size_t hash_value(ValueType type) { return static_cast<size_t>(type); }
 
 // TODO(clemensb): Compute memtype and size from ValueType once we have c++14
 // constexpr support.
-#define FOREACH_LOAD_TYPE(V) \
-  V(I32, , Int32, 2)         \
-  V(I32, 8S, Int8, 0)        \
-  V(I32, 8U, Uint8, 0)       \
-  V(I32, 16S, Int16, 1)      \
-  V(I32, 16U, Uint16, 1)     \
-  V(I64, , Int64, 3)         \
-  V(I64, 8S, Int8, 0)        \
-  V(I64, 8U, Uint8, 0)       \
-  V(I64, 16S, Int16, 1)      \
-  V(I64, 16U, Uint16, 1)     \
-  V(I64, 32S, Int32, 2)      \
-  V(I64, 32U, Uint32, 2)     \
-  V(F32, , Float32, 2)       \
-  V(F64, , Float64, 3)       \
-  V(S128, , Simd128, 4)
+#define FOREACH_LOAD_TYPE(V)         \
+  V(I32, , Int32, 2)                 \
+  V(I32, 8S, Int8, 0)                \
+  V(I32, 8U, Uint8, 0)               \
+  V(I32, 16S, Int16, 1)              \
+  V(I32, 16U, Uint16, 1)             \
+  V(I64, , Int64, 3)                 \
+  V(I64, 8S, Int8, 0)                \
+  V(I64, 8U, Uint8, 0)               \
+  V(I64, 16S, Int16, 1)              \
+  V(I64, 16U, Uint16, 1)             \
+  V(I64, 32S, Int32, 2)              \
+  V(I64, 32U, Uint32, 2)             \
+  V(F32, , Float32, 2)               \
+  V(F64, , Float64, 3)               \
+  V(S128, , Simd128, 4)              \
+  V(S128, SplatS8x16, Int8, 0)       \
+  V(S128, SplatS16x8, Int16, 1)      \
+  V(S128, ExtendS8x8Signed, Int8, 0) \
+  V(S128, ExtendS8x8Unsigned, Uint8, 1)
 
 class LoadType {
  public:

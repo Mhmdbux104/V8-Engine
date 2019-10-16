@@ -2171,6 +2171,30 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsWord32(node), VisitS1x16AnyTrue(node);
     case IrOpcode::kS1x16AllTrue:
       return MarkAsWord32(node), VisitS1x16AllTrue(node);
+    case IrOpcode::kLoadSplat: {
+      MarkAsRepresentation(MachineRepresentation::kSimd128, node);
+      return VisitLoadSplat(node);
+    }
+    case IrOpcode::kProtectedLoadSplat: {
+      MarkAsRepresentation(MachineRepresentation::kSimd128, node);
+      return VisitProtectedLoadSplat(node);
+    }
+    case IrOpcode::kUnalignedLoadSplat: {
+      MarkAsRepresentation(MachineRepresentation::kSimd128, node);
+      return VisitUnalignedLoadSplat(node);
+    }
+    case IrOpcode::kLoadExtend: {
+      MarkAsRepresentation(MachineRepresentation::kSimd128, node);
+      return VisitLoadExtend(node);
+    }
+    case IrOpcode::kProtectedLoadExtend: {
+      MarkAsRepresentation(MachineRepresentation::kSimd128, node);
+      return VisitProtectedLoadExtend(node);
+    }
+    case IrOpcode::kUnalignedLoadExtend: {
+      MarkAsRepresentation(MachineRepresentation::kSimd128, node);
+      return VisitUnalignedLoadExtend(node);
+    }
     default:
       FATAL("Unexpected operator #%d:%s @ node #%d", node->opcode(),
             node->op()->mnemonic(), node->id());
