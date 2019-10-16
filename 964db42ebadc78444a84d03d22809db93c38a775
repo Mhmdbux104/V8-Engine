@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "328b57b8_35896885",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-10-16T11:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823b7cea_3e9f7425",
+      "range": {
+        "startLine": 1252,
+        "startChar": 4,
+        "endLine": 1256,
+        "endChar": 5
+      },
+      "revId": "964db42ebadc78444a84d03d22809db93c38a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bdff038_d214a3d5",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-16T09:23:53Z",
       "side": 1,
       "message": "I think you could remove this right away...",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "964db42ebadc78444a84d03d22809db93c38a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3aeeb29_af1fdb84",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-10-16T11:37:24Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this skip all the tests for \"jitless\" variant?\n\nThere exist a lot of status entries like:\n\n[\u0027variant \u003d\u003d jitless and not embedded_builtins\u0027, {\n  \u0027*\u0027: [SKIP],\n}],",
+      "parentUuid": "4bdff038_d214a3d5",
       "range": {
         "startLine": 204,
         "startChar": 4,

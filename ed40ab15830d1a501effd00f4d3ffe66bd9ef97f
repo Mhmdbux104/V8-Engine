@@ -46,6 +46,30 @@
       "revId": "ed40ab15830d1a501effd00f4d3ffe66bd9ef97f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce5336d8_55c3d28c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-10-16T11:37:24Z",
+      "side": 0,
+      "message": "The file is currently needed in the source set \"v8_nosnapshot\", which in turn is required by \"mksnapshot\". Removing the file causes a link error when linking \"mksnapshot\" since the \"v8_Default_embedded_blob_\" symbol is not defined.\n\nI think we need to keep some form of \"empty\" files around, just to define these symbols for \"mksnapshot\".",
+      "parentUuid": "0037e76a_5cd8ec5e",
+      "range": {
+        "startLine": 1470,
+        "startChar": 20,
+        "endLine": 1470,
+        "endChar": 59
+      },
+      "revId": "ed40ab15830d1a501effd00f4d3ffe66bd9ef97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
