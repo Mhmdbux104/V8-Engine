@@ -16,6 +16,24 @@
       "revId": "218ef96d7ba37713f63524d8d78078f9bd4309c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e707f377_18d9d908",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-16T13:02:21Z",
+      "side": 1,
+      "message": "As discussed offline: Yes, in our current implementation \"exnref\" is inhabited by the same set of values as \"anyref\". This might change as the exception handling JS-API evolves, but for now it holds in V8. Also note that it is not possible (yet) in wasm proper to down-cast from \"anyref\" to \"exnref\". One has to pass the value through JavaScript somehow to perform this down-cast in JavaScript.",
+      "parentUuid": "555b52f6_5af2c424",
+      "revId": "218ef96d7ba37713f63524d8d78078f9bd4309c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
