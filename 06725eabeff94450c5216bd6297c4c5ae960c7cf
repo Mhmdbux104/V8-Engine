@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8672d2e_3734412d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T05:46:28Z",
+      "side": 1,
+      "message": "Please also describe the problem (a script containing a single function s.t. the function source range equals the top-level script source range, the script is covered and the function is uncovered, we incorrectly reported the whole range as covered) and how it was avoided in this CL.\n\nPerhaps mention how v8:9212 relates to this.\n\nAnd \u0027after a previous change\u0027 is slightly misleading - the previous change just made this behavior deterministic.",
+      "revId": "06725eabeff94450c5216bd6297c4c5ae960c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e039dc_65028542",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T05:46:28Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "06725eabeff94450c5216bd6297c4c5ae960c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9baf77b_83c5d1b7",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T05:46:28Z",
+      "side": 1,
+      "message": "embedders",
+      "revId": "06725eabeff94450c5216bd6297c4c5ae960c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b9ad9d_db52b540",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T05:46:28Z",
+      "side": 1,
+      "message": "This case is not due to an embedder, is it? It\u0027s just a script consisting of only a single function definition.",
+      "revId": "06725eabeff94450c5216bd6297c4c5ae960c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df087307_381c6006",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T05:46:28Z",
+      "side": 1,
+      "message": "Please add that the thought behind the descending count order is: for SFIs with identical source ranges, nesting order must be descending count order.\n\nAnd a TODO: There is one exception in Node.js, which adds a top-level script that is never executed. Investigate whether it is possible to either remove this top-level script, change its source range, or ensure that it follows the above invariant (nesting order is descending count order).",
+      "revId": "06725eabeff94450c5216bd6297c4c5ae960c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b63296_ae4e4e46",
+        "filename": "test/mjsunit/code-coverage-block.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-16T05:46:28Z",
+      "side": 1,
+      "message": "Does devtools display this correctly as count 0?",
+      "revId": "06725eabeff94450c5216bd6297c4c5ae960c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
