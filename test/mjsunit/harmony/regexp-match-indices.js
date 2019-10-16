@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
-// Flags: --harmony-regexp-match-indices
+// Flags: --harmony-regexp-match-indices --regexp-mode-modifiers
 
 // Sanity test.
 {
@@ -102,4 +102,13 @@
   const m = re.exec("xaaaz");
 
   assertEquals(m.indices.groups, {'Z': [4, 5]})
+}
+
+// Match between matches.
+{
+  const re1 = /a+(?<A>zz)?(?<B>ii)?/;
+  const m = re1.exec("xaaazzii");
+  assertTrue(/(?i)x(?:...|(...))\1x/.test("x\u03a3\u03c2\u03c3x"));
+  assertEquals(m.indices, [[1, 8], [4, 6], [6, 8]]);
+  assertEquals(m.indices.groups, {'A': [4, 6], 'B': [6, 8]});
 }
