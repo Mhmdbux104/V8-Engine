@@ -353,6 +353,30 @@
       "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0356da8_4162c9af",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-17T16:53:52Z",
+      "side": 1,
+      "message": "Right. I was more wondering why the body uses raw pointers to begin with. I assume speed?\n\nAs for the de-handlifying LookupIterator::UpdateProtectors, I also attempted that in my first draft but ran into this instance of DisallowHeapAllocation: https://cs.chromium.org/chromium/src/v8/src/objects/lookup.cc?q\u003dInternalUpdateP\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d283\n\nSeeing that in that particular branch gave me enough pause to think maybe the rest of the method can in fact GC.\n\nI\u0027m happy to do this refactoring cleanup in a followup CL.\n\nBTW is there a static analysis somewhere for asking the question of \"can this method GC\"? (There was such a conservative analysis when I worked on SpiderMonkey that was very helpful.)",
+      "parentUuid": "50db6ae9_5796f922",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 3
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
