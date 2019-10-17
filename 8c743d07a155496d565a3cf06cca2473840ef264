@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4bad891_14207f28",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-17T12:08:49Z",
+      "side": 1,
+      "message": "super-nit: I don\u0027t think such extra empty newlines help readability, I think they hurt it. This entire block of instructions is described by the comment above in line 161 and should remain _one_ block. I don\u0027t think the logic in this block is complex enough to warrant spreading it apart. Someone just reading through the code was able read the comment and then just jump over the block. Now, with the additional newlines, it is not clear how much belongs to the comment. I know this is a super-nit, but I see this common pattern a lot where people just sprinkle empty newlines in the hopes of increasing readability. I do believe this hurts readability.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "8c743d07a155496d565a3cf06cca2473840ef264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a2f30e_05209b5c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-17T12:08:49Z",
+      "side": 1,
+      "message": "super-nit: Likewise.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "8c743d07a155496d565a3cf06cca2473840ef264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
