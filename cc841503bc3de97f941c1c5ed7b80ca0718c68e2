@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3545d3a7_5c2c93a9",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-17T09:28:09Z",
+      "side": 1,
+      "message": "Nit: You could keep the staged flags sorted.",
+      "revId": "cc841503bc3de97f941c1c5ed7b80ca0718c68e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644f2505_2a78d8d6",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-17T09:28:09Z",
+      "side": 1,
+      "message": "Please create a Monorail issue for this here, and mention the bug ID here.",
+      "revId": "cc841503bc3de97f941c1c5ed7b80ca0718c68e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
