@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "923d142e_c07bf410",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T11:57:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d27f70c_243d0b7c",
+      "range": {
+        "startLine": 126,
+        "startChar": 21,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef8f09c3_630b5ff1",
         "filename": "src/objects/lookup-inl.h",
         "patchSetId": 2
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f5e24604_c96b753b",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T11:57:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75b99f88_4e8ae706",
+      "range": {
+        "startLine": 186,
+        "startChar": 27,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f48e93a6_321293f1",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 2
@@ -213,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "8ca7ee48_b2206726",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T11:57:08Z",
+      "side": 1,
+      "message": "Per discussion below I consider this done.",
+      "parentUuid": "20096c55_0fd263f8",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 45
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e61b004c_2179ca0f",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 2
@@ -257,6 +329,30 @@
       "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50db6ae9_5796f922",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T11:57:08Z",
+      "side": 1,
+      "message": "Ah, I hadn\u0027t noticed that. OK then.\n(GC is disallowed because the loop body uses raw objects [\"Object value\", \"Name name\"] as opposed to handles, and those would turn into stale pointers if GC activity happened to move the heap objects they\u0027re referring to. Being GC-safe is Handles\u0027 reason to exist. In this case, unless I\u0027m overlooking something else, it looks like LookupIterator::UpdateProtectors doesn\u0027t actually allocate, so it could have a DisallowHeapAllocation scope as well [and possibly even a de-handlified signature to reflect that], but that\u0027s a larger refactoring and out of scope here.)",
+      "parentUuid": "72aacc2b_feddf46e",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 3
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
