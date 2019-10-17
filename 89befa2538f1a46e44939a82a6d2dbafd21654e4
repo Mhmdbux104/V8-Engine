@@ -337,6 +337,24 @@
     },
     {
       "key": {
+        "uuid": "24400f6d_7cce5885",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:59:51Z",
+      "side": 1,
+      "message": "Darn it, Michael, I missed your comment though I already submitted the CL. I\u0027ll revert/reland with the suggested change. Thank you for the DBC!",
+      "parentUuid": "beee4575_1913097f",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0965c1fb_5cfc66b0",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
