@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad6389f7_fbf26a7d",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-17T12:04:46Z",
+      "side": 1,
+      "message": "Could we change this to:\nwith open(pathname) as f:\n  exec(f.read(), {\"Test\": Test, \"Template\": Template})",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 69
+      },
+      "revId": "fffc2fafdbbf79f72398f6b5eac70c3c1f96045a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
