@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d27f70c_243d0b7c",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-17T02:06:24Z",
+      "side": 1,
+      "message": "The non-static UpdateProtector() cannot be private since it\u0027s called by methods in Object.",
+      "parentUuid": "f814cf62_e09944b1",
+      "range": {
+        "startLine": 126,
+        "startChar": 21,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef8f09c3_630b5ff1",
         "filename": "src/objects/lookup-inl.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d54699_f0f1ef98",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-17T02:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef8f09c3_630b5ff1",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a6b0402f_b656b23b",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-17T02:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f48e93a6_321293f1",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 291,
+        "endChar": 38
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20096c55_0fd263f8",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 2
@@ -152,6 +224,30 @@
       "writtenOn": "2019-10-16T13:12:58Z",
       "side": 1,
       "message": "Why not simply add:\n\n  LookupIterator::UpdateProtector(isolate, receiver, name);\n\nbefore this closing \u0027}\u0027?",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 3
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72aacc2b_feddf46e",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-10-17T02:06:24Z",
+      "side": 1,
+      "message": "There is a\n\n  DisallowHeapAllocation no_gc;\n\nin the loop body. Would you prefer I remove that instead of that having the separate iteration function? Not sure why GC is disallowed in the body.",
+      "parentUuid": "e61b004c_2179ca0f",
       "range": {
         "startLine": 392,
         "startChar": 2,
