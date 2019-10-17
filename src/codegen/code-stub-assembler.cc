@@ -927,42 +927,38 @@ TNode<Number> CodeStubAssembler::NumberMin(SloppyTNode<Number> a,
   return result.value();
 }
 
+// TODO(v8:4153): make length and result UintPtrT.
 TNode<IntPtrT> CodeStubAssembler::ConvertToRelativeIndex(
     TNode<Context> context, TNode<Object> index, TNode<IntPtrT> length) {
-  TVARIABLE(IntPtrT, result);
-
-  TNode<Number> const index_int =
+  // TODO(v8:4153): Undefined case must be handled outside.
+  // CSA_ASSERT(this, Word32BinaryNot(IsUndefined(index)));
+  TNode<Number> index_number =
       ToInteger_Inline(context, index, CodeStubAssembler::kTruncateMinusZero);
+  return ConvertToRelativeIndex(context, index_number, length);
+}
+
+// TODO(v8:4153): make length and result UintPtrT.
+TNode<IntPtrT> CodeStubAssembler::ConvertToRelativeIndex(
+    TNode<Context> context, TNode<Number> index, TNode<IntPtrT> length_intptr) {
+  TNode<IntPtrT> index_intptr = ChangeNumberToIntPtr(index);
   TNode<IntPtrT> zero = IntPtrConstant(0);
 
-  Label done(this);
-  Label if_issmi(this), if_isheapnumber(this, Label::kDeferred);
-  Branch(TaggedIsSmi(index_int), &if_issmi, &if_isheapnumber);
-
-  BIND(&if_issmi);
-  {
-    TNode<Smi> const index_smi = CAST(index_int);
-    result = Select<IntPtrT>(
-        IntPtrLessThan(SmiUntag(index_smi), zero),
-        [=] { return IntPtrMax(IntPtrAdd(length, SmiUntag(index_smi)), zero); },
-        [=] { return IntPtrMin(SmiUntag(index_smi), length); });
-    Goto(&done);
-  }
-
-  BIND(&if_isheapnumber);
-  {
-    // If {index} is a heap number, it is definitely out of bounds. If it is
-    // negative, {index} = max({length} + {index}),0) = 0'. If it is positive,
-    // set {index} to {length}.
-    TNode<HeapNumber> const index_hn = CAST(index_int);
-    TNode<Float64T> const float_zero = Float64Constant(0.);
-    TNode<Float64T> const index_float = LoadHeapNumberValue(index_hn);
-    result = SelectConstant<IntPtrT>(Float64LessThan(index_float, float_zero),
-                                     zero, length);
-    Goto(&done);
-  }
-  BIND(&done);
-  return result.value();
+  TNode<UintPtrT> length = Unsigned(length_intptr);
+  // Logically in terms of signed types the code below does this:
+  //   return index < 0 ? Max(length + index, 0) : Min(index, length);
+  // In fact the logic is implemented in terms of unsigned types:
+  //   return (index < 0)
+  //       ? (Unsigned(index) + length < length ? Unsigned(index) + length : 0)
+  //       : Min(Unsigned(index), length)
+  return Signed(Select<UintPtrT>(
+      IntPtrLessThan(index_intptr, zero),
+      [=] {
+        TNode<UintPtrT> relative_index =
+            UintPtrAdd(length, Unsigned(index_intptr));
+        return SelectConstant<UintPtrT>(UintPtrLessThan(relative_index, length),
+                                        relative_index, Unsigned(zero));
+      },
+      [=] { return UintPtrMin(Unsigned(index_intptr), length); }));
 }
 
 TNode<Number> CodeStubAssembler::SmiMod(TNode<Smi> a, TNode<Smi> b) {
@@ -5740,34 +5736,27 @@ TNode<Float64T> CodeStubAssembler::ChangeNumberToFloat64(TNode<Number> value) {
   return result.value();
 }
 
-TNode<UintPtrT> CodeStubAssembler::TryNumberToUintPtr(TNode<Number> value,
-                                                      Label* if_negative) {
-  TVARIABLE(UintPtrT, result);
-  Label done(this, &result);
-  Branch(
+TNode<IntPtrT> CodeStubAssembler::ChangeNumberToIntPtr(TNode<Number> value) {
+  return Select<IntPtrT>(
       TaggedIsSmi(value),
-      [&] {
+      [=] {
         TNode<Smi> value_smi = CAST(value);
-        if (if_negative == nullptr) {
-          CSA_SLOW_ASSERT(this, SmiLessThan(SmiConstant(-1), value_smi));
-        } else {
-          GotoIfNot(TaggedIsPositiveSmi(value), if_negative);
-        }
-        result = UncheckedCast<UintPtrT>(SmiToIntPtr(value_smi));
-        Goto(&done);
+        return SmiToIntPtr(value_smi);
       },
-      [&] {
+      [=] {
         TNode<HeapNumber> value_hn = CAST(value);
         TNode<Float64T> value = LoadHeapNumberValue(value_hn);
-        if (if_negative != nullptr) {
-          GotoIf(Float64LessThan(value, Float64Constant(0.0)), if_negative);
-        }
-        result = ChangeFloat64ToUintPtr(value);
-        Goto(&done);
+        return ChangeFloat64ToIntPtr(value);
       });
+}
 
-  BIND(&done);
-  return result.value();
+TNode<UintPtrT> CodeStubAssembler::TryNumberToUintPtr(TNode<Number> value,
+                                                      Label* if_negative) {
+  TNode<IntPtrT> result = ChangeNumberToIntPtr(value);
+  if (if_negative != nullptr) {
+    GotoIf(IntPtrLessThan(result, IntPtrConstant(0)), if_negative);
+  }
+  return Unsigned(result);
 }
 
 TNode<WordT> CodeStubAssembler::TimesSystemPointerSize(
@@ -8017,6 +8006,19 @@ TNode<IntPtrT> CodeStubAssembler::IntPtrMin(SloppyTNode<IntPtrT> left,
   }
   return SelectConstant<IntPtrT>(IntPtrLessThanOrEqual(left, right), left,
                                  right);
+}
+
+TNode<UintPtrT> CodeStubAssembler::UintPtrMin(TNode<UintPtrT> left,
+                                              TNode<UintPtrT> right) {
+  intptr_t left_constant;
+  intptr_t right_constant;
+  if (ToIntPtrConstant(left, &left_constant) &&
+      ToIntPtrConstant(right, &right_constant)) {
+    return UintPtrConstant(std::min(static_cast<uintptr_t>(left_constant),
+                                    static_cast<uintptr_t>(right_constant)));
+  }
+  return SelectConstant<UintPtrT>(UintPtrLessThanOrEqual(left, right), left,
+                                  right);
 }
 
 template <>
