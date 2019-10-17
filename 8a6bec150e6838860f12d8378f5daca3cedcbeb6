@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f31b5ff_531fe03a",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-10-17T02:23:22Z",
+      "side": 1,
+      "message": "Use hex prefix to be consistent?",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 14
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b627d682_d5439402",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-10-17T02:23:22Z",
+      "side": 1,
+      "message": "kCallerFPOffset?",
+      "range": {
+        "startLine": 274,
+        "startChar": 26,
+        "endLine": 274,
+        "endChar": 41
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a5457a_b51fabd3",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-10-17T02:23:22Z",
+      "side": 1,
+      "message": "Incorrect order number?",
+      "range": {
+        "startLine": 336,
+        "startChar": 7,
+        "endLine": 336,
+        "endChar": 9
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97388180_3b64ca44",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-10-17T02:23:22Z",
+      "side": 1,
+      "message": "Could we use `OpSetFp` here and adjust `stack_space` accordingly, so we could save 1 byte unwind code and no need to extend the size of V8UnwindData?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 60
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6cbde7a_fbf4b60d",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-10-17T02:23:22Z",
+      "side": 1,
+      "message": "If we do need 2 code words (8 bytes) for unwind code, we still probably only need to do that for `JSEntry`. Set cod words to 1 for other built-ins which will reduce the total unwind data size a lot.",
+      "range": {
+        "startLine": 363,
+        "startChar": 43,
+        "endLine": 363,
+        "endChar": 57
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
