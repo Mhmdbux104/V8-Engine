@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "d5666980_31604795",
+        "filename": "src/compiler/backend/instruction-scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-10-17T17:18:08Z",
+      "side": 1,
+      "message": "It\u0027d be useful to mention the GC issue in more detail here, since there\u0027s no test for now, so that we don\u0027t forget about it and relax this.",
+      "revId": "ba9be8706ff59a82b05ecb96314442cd16b2bbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41b42820_f1ca404e",
         "filename": "src/compiler/backend/instruction-scheduler.cc",
         "patchSetId": 4
