@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3766f184_2c39ee4e",
+        "filename": "src/builtins/symbol.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-10-17T14:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95892e2d_dc0ed992",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf37d88b_3ea36fee",
         "filename": "src/builtins/symbol.tq",
         "patchSetId": 1
@@ -87,6 +111,24 @@
       "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a9660f_4e5196e3",
+        "filename": "src/builtins/symbol.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-10-17T14:56:38Z",
+      "side": 1,
+      "message": "I didn\u0027t realize UncheckedCast was a thing :) Thanks for the pointer.",
+      "parentUuid": "bf37d88b_3ea36fee",
+      "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +200,30 @@
       "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d64e71_83e4d9cc",
+        "filename": "src/builtins/symbol.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-10-17T14:56:38Z",
+      "side": 1,
+      "message": "Yep!",
+      "parentUuid": "8737219c_00c4b8ae",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
