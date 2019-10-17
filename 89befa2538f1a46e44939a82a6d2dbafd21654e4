@@ -283,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "3a880632_294a5b60",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-17T09:44:08Z",
+      "side": 1,
+      "message": "While the interpreter doesn\u0027t emit such bytecode sequences, I still think we shouldn\u0027t make in the assumption that two nested ranges will never start at the same start offset. Otherwise this will start to break once we address the following TODO: https://cs.chromium.org/chromium/src/v8/src/interpreter/bytecode-generator.cc?type\u003dcs\u0026q\u003d%22Be+smarter+about+register+allocation%22\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1643",
+      "parentUuid": "5a03b3ad_63afffd4",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0965c1fb_5cfc66b0",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
