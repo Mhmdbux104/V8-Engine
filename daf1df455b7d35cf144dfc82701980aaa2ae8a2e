@@ -22,6 +22,29 @@
       "revId": "daf1df455b7d35cf144dfc82701980aaa2ae8a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bf85528_470c7507",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-17T11:54:08Z",
+      "side": 1,
+      "message": "Can you add this bug for TSAN: https://bugs.chromium.org/p/v8/issues/detail?id\u003d9869\nThen we might remember to re-enable these one day",
+      "range": {
+        "startLine": 126,
+        "startChar": 36,
+        "endLine": 126,
+        "endChar": 40
+      },
+      "revId": "daf1df455b7d35cf144dfc82701980aaa2ae8a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
