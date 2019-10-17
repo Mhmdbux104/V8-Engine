@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c86284b7_5c3c2d13",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-17T09:44:12Z",
+      "side": 1,
+      "message": "ranges_",
+      "range": {
+        "startLine": 1069,
+        "startChar": 18,
+        "endLine": 1069,
+        "endChar": 27
+      },
+      "revId": "69e2e631f67b402c06a9ce10bc1a0c3be46de357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d752ca_dd239fdf",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-17T09:44:12Z",
+      "side": 1,
+      "message": "ranges_iterator_",
+      "range": {
+        "startLine": 1070,
+        "startChar": 34,
+        "endLine": 1070,
+        "endChar": 52
+      },
+      "revId": "69e2e631f67b402c06a9ce10bc1a0c3be46de357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
