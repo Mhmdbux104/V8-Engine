@@ -17,6 +17,7 @@
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/smi.h"
+#include "src/runtime/repl-mode.h"
 #include "src/runtime/runtime-utils.h"
 
 namespace v8 {
@@ -51,6 +52,13 @@ Object DeclareGlobal(
     bool is_function_declaration, RedeclarationType redeclaration_type,
     Handle<FeedbackVector> feedback_vector = Handle<FeedbackVector>(),
     FeedbackSlot slot = FeedbackSlot::Invalid()) {
+  // When declaring a var we need to check if it conflicts with a REPL-mode let.
+  Handle<JSObject> global_repl_object = isolate->global_repl_object();
+  if (JSReceiver::HasOwnProperty(global_repl_object, name).ToChecked()) {
+    return ThrowRedeclarationError(isolate, name,
+                                   RedeclarationType::kSyntaxError);
+  }
+
   Handle<ScriptContextTable> script_contexts(
       global->native_context().script_context_table(), isolate);
   ScriptContextTable::LookupResult lookup;
@@ -631,8 +639,23 @@ static Object FindNameClash(Isolate* isolate, Handle<ScopeInfo> scope_info,
     Handle<String> name(scope_info->ContextLocalName(var), isolate);
     VariableMode mode = scope_info->ContextLocalMode(var);
     ScriptContextTable::LookupResult lookup;
+
+    // All top-level lets in REPL mode go to the special REPL global object.
+    DCHECK(!(scope_info->IsREPLModeScope() && mode == VariableMode::kLet));
+
+    // Check that a top-level const (stored on the ScriptContext) doesn't
+    // clash with a previously declared let (stored on the REPL global
+    // object).
+    if (scope_info->IsREPLModeScope() && mode == VariableMode::kConst) {
+      Handle<JSObject> global_repl_object = isolate->global_repl_object();
+      if (JSReceiver::HasOwnProperty(global_repl_object, name).ToChecked()) {
+        return ThrowRedeclarationError(isolate, name,
+                                       RedeclarationType::kSyntaxError);
+      }
+    }
+
     if (ScriptContextTable::Lookup(isolate, *script_context, *name, &lookup)) {
-      if (IsLexicalVariableMode(mode) || IsLexicalVariableMode(lookup.mode)) {
+      if ((IsLexicalVariableMode(mode) || IsLexicalVariableMode(lookup.mode))) {
         // ES#sec-globaldeclarationinstantiation 5.b:
         // If envRec.HasLexicalDeclaration(name) is true, throw a SyntaxError
         // exception.
@@ -989,6 +1012,56 @@ RUNTIME_FUNCTION(Runtime_StoreLookupSlot_SloppyHoisting) {
   RETURN_RESULT_OR_FAILURE(
       isolate, StoreLookupSlot(isolate, declaration_context, name, value,
                                LanguageMode::kSloppy, lookup_flags));
+}
+
+RUNTIME_FUNCTION(Runtime_DeclareREPLLetStoreTheHole) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      REPLMode::DeclareLet(isolate, name,
+                           ReadOnlyRoots(isolate).the_hole_value_handle()));
+}
+
+RUNTIME_FUNCTION(Runtime_DeclareREPLLetStoreUndefined) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      REPLMode::DeclareLet(isolate, name,
+                           ReadOnlyRoots(isolate).undefined_value_handle()));
+}
+
+RUNTIME_FUNCTION(Runtime_LoadREPLLet) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(isolate, REPLMode::LoadLet(isolate, name));
+}
+
+RUNTIME_FUNCTION(Runtime_StoreREPLLet) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           REPLMode::StoreLet(isolate, name, value, false));
+}
+
+RUNTIME_FUNCTION(Runtime_StoreREPLLetWithHoleCheck) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           REPLMode::StoreLet(isolate, name, value, true));
 }
 
 }  // namespace internal

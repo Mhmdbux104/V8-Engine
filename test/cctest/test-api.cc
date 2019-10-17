@@ -42,6 +42,7 @@
 #include "src/base/overflowing-math.h"
 #include "src/base/platform/platform.h"
 #include "src/codegen/compilation-cache.h"
+#include "src/debug/debug-evaluate.h"
 #include "src/debug/debug.h"
 #include "src/execution/arguments.h"
 #include "src/execution/execution.h"
@@ -12292,6 +12293,28 @@ THREADED_TEST(InterceptorShouldThrowOnError) {
 }
 
 static void EmptyHandler(const v8::FunctionCallbackInfo<v8::Value>& args) {}
+
+TEST(REPLMode) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  LocalContext context;
+
+  auto evaluate = i::DebugEvaluate::GlobalREPL;
+  // auto evaluate = [](i::Isolate* i, i::Handle<i::String> s) {
+  //   return i::DebugEvaluate::Global(i, s,
+  //                                   v8::debug::EvaluateGlobalMode::kDefault);
+  // };
+
+  printf("before 1\n");
+  i::MaybeHandle<i::Object> r = evaluate(
+      CcTest::i_isolate(), v8::Utils::OpenHandle(*v8_str("let k8 = 1;")));
+  CHECK(!r.is_null());
+
+  printf("before 2\n");
+  r = evaluate(CcTest::i_isolate(),
+               v8::Utils::OpenHandle(*v8_str("var k8 = 2;")));
+  CHECK(r.is_null());
+}
 
 TEST(CallHandlerHasNoSideEffect) {
   v8::Isolate* isolate = CcTest::isolate();
