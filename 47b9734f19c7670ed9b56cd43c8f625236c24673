@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d8504e7_df6e5ed9",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-17T08:43:37Z",
+      "side": 1,
+      "message": "How do you reproduce this failure? I can\u0027t repro it with x64.debug-asan locally with\n  tools/run-tests.py --outdir\u003dout/x64.debug-asan cctest/test-cpu-profiler/FunctionApplySample --random-seed-stress-count\u003d10000\n\nWith gn args\n\nis_component_build \u003d false\nis_debug \u003d true\ntarget_cpu \u003d \"x64\"\nuse_goma \u003d true\ngoma_dir \u003d \"/usr/local/google/home/petermarshall/goma\"\nv8_enable_backtrace \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_verify_heap \u003d true\n\nv8_enable_fast_mksnapshot \u003d true\nv8_use_multi_snapshots \u003d false\n\nis_asan \u003d true\nis_lsan \u003d true\n\nsymbol_level \u003d 2",
+      "range": {
+        "startLine": 137,
+        "startChar": 21,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "47b9734f19c7670ed9b56cd43c8f625236c24673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
