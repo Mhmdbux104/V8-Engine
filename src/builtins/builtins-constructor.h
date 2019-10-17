@@ -32,7 +32,7 @@ class ConstructorBuiltins {
 
  private:
   static const int kMaximumSlots =
-      (kMaxRegularHeapObjectSize - Context::kTodoHeaderSize) / kTaggedSize - 1;
+      (kMaxRegularHeapObjectSize - Context::kHeaderSize) / kTaggedSize - 1;
   static const int kSmallMaximumSlots = 10;
 
   // FastNewFunctionContext can only allocate closures which fit in the
