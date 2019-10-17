@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a33210f9_27b66a71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-17T05:31:54Z",
+      "side": 1,
+      "message": "nit: it lives on the native context, not the isolate. Confusingly, we *do* auto-generate a getter for native context slots on the isolate :)",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d1f61e_8988791e",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-17T05:31:54Z",
+      "side": 1,
+      "message": "Please leave a TODO somewhere to refactor last_match_info: originally, we avoided creating multiple RegExpMatchInfo copies by always reusing the global last_match_info object (and growing if necessary). Now that copies are made, we could simplify and make last_match_info have a static size. A bug would also be nice so we don\u0027t forget :)",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3487d79_75025c28",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-17T05:31:54Z",
+      "side": 1,
+      "message": "Mode modifiers aren\u0027t needed for the repro, are they? I\u0027d prefer simplifying the test.",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "087a4a66_07c74b75",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-17T05:31:54Z",
+      "side": 1,
+      "message": "Any regexp that matches and has captures with differing indexes from above will do.",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
