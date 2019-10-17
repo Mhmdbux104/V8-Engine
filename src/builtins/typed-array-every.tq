@@ -4,9 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_every {
-  const kBuiltinName: constexpr string = '%TypedArray%.prototype.every';
-
+namespace typed_array {
   transitioning macro EveryAllElements(implicit context: Context)(
       array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
       thisArg: JSAny): Boolean {
@@ -33,6 +31,8 @@ namespace typed_array_every {
       ...arguments): JSAny {
     // arguments[0] = callback
     // arguments[1] = thisArg
+    const kBuiltinName: constexpr string = '%TypedArray%.prototype.every';
+
     try {
       const array: JSTypedArray = Cast<JSTypedArray>(receiver)
           otherwise NotTypedArray;
