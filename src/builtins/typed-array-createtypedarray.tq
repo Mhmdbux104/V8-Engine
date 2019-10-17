@@ -402,12 +402,14 @@ namespace typed_array_createtypedarray {
   @export
   transitioning macro TypedArraySpeciesCreateByLength(implicit context:
                                                           Context)(
-      methodName: constexpr string, exemplar: JSTypedArray,
-      length: PositiveSmi): JSTypedArray {
+      methodName: constexpr string, exemplar: JSTypedArray, lengthNum: Number):
+      JSTypedArray {
+    // TODO(v8:4153): remove assert once length becomes an uintptr
+    assert(lengthNum >= 0);
     const numArgs: constexpr int31 = 1;
     const typedArray: JSTypedArray = TypedArraySpeciesCreate(
-        methodName, numArgs, exemplar, length, Undefined, Undefined);
-    if (typedArray.length < Convert<uintptr>(length)) deferred {
+        methodName, numArgs, exemplar, lengthNum, Undefined, Undefined);
+    if (typedArray.length < Convert<uintptr>(lengthNum)) deferred {
         ThrowTypeError(kTypedArrayTooShort);
       }
 
