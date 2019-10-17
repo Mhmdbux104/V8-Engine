@@ -2211,7 +2211,7 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
 
   // ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList)
   // Check that the function is not a "classConstructor".
-  Label class_constructor;
+  Label class_constructor, detached_context, after_detached_context;
   __ LoadTaggedPointerField(
       rdx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
   __ testl(FieldOperand(rdx, SharedFunctionInfo::kFlagsOffset),
@@ -2228,6 +2228,14 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   // context, and we also need to take the global proxy from the function
   // context in case of conversion.
   __ LoadTaggedPointerField(rsi, FieldOperand(rdi, JSFunction::kContextOffset));
+
+  // Check if the context is detached.
+  __ LoadNativeContextSlot(Context::DETACHED_REASON_INDEX, kScratchRegister);
+  __ SmiUntag(kScratchRegister);
+  __ cmpl(kScratchRegister, Immediate(0));
+  __ j(not_zero, &detached_context);
+  __ bind(&after_detached_context);
+
   // We need to convert the receiver for non-native sloppy mode functions.
   Label done_convert;
   __ testl(FieldOperand(rdx, SharedFunctionInfo::kFlagsOffset),
@@ -2313,6 +2321,21 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
     __ Push(rdi);
     __ CallRuntime(Runtime::kThrowConstructorNonCallableError);
   }
+
+  __ bind(&detached_context);
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ Push(rax);
+    __ Push(rdx);
+    __ Push(rdi);
+    __ Push(rsi);
+    __ CallRuntime(Runtime::kReportDetachedContextAccess);
+    __ Pop(rsi);
+    __ Pop(rdi);
+    __ Pop(rdx);
+    __ Pop(rax);
+  }
+  __ jmp(&after_detached_context);
 }
 
 namespace {
