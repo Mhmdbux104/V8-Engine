@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d45486f9_6af09e30",
+        "filename": "src/builtins/console.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-17T07:13:49Z",
+      "side": 1,
+      "message": "You can drop the \u0027length \u003e 0\u0027 part, the [] accessor will return undefined if the arg does not exist and thus go into the else branch below.",
+      "revId": "13b38ef215edf4d8190f359b811d1ff981683c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
