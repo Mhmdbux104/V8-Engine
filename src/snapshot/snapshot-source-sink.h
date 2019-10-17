@@ -17,39 +17,42 @@ namespace internal {
 
 /**
  * Source to read snapshot and builtins files from.
- *
- * Note: Memory ownership remains with callee.
  */
 class SnapshotByteSource final {
  public:
+  // Memory ownership remains with the callee.
   SnapshotByteSource(const char* data, int length)
-      : data_(reinterpret_cast<const byte*>(data)),
-        length_(length),
-        position_(0) {}
+      : data_(reinterpret_cast<const byte*>(data), length),
+        position_(0),
+        owns_data_(false) {}
 
-  explicit SnapshotByteSource(Vector<const byte> payload)
-      : data_(payload.begin()), length_(payload.length()), position_(0) {}
+  explicit SnapshotByteSource(Vector<const byte> payload, bool owns_data)
+      : data_(payload), position_(0), owns_data_(owns_data) {}
 
-  ~SnapshotByteSource() = default;
+  ~SnapshotByteSource() {
+    if (owns_data_) {
+      data_.Dispose();
+    }
+  }
 
-  bool HasMore() { return position_ < length_; }
+  bool HasMore() { return position_ < data_.length(); }
 
   byte Get() {
-    DCHECK(position_ < length_);
+    DCHECK(position_ < data_.length());
     return data_[position_++];
   }
 
   void Advance(int by) { position_ += by; }
 
   void CopyRaw(void* to, int number_of_bytes) {
-    memcpy(to, data_ + position_, number_of_bytes);
+    memcpy(to, data_.begin() + position_, number_of_bytes);
     position_ += number_of_bytes;
   }
 
   inline int GetInt() {
     // This way of decoding variable-length encoded integers does not
     // suffer from branch mispredictions.
-    DCHECK(position_ + 3 < length_);
+    DCHECK(position_ + 3 < data_.length());
     uint32_t answer = data_[position_];
     answer |= data_[position_ + 1] << 8;
     answer |= data_[position_ + 2] << 16;
@@ -67,11 +70,11 @@ class SnapshotByteSource final {
     // Unlike GetInt, this reads only up to the end of the blob, even if less
     // than 4 bytes are remaining.
     // TODO(jgruber): Remove once the use in MakeFromScriptsSource is gone.
-    DCHECK(position_ < length_);
+    DCHECK(position_ < data_.length());
     uint32_t answer = data_[position_];
-    if (position_ + 1 < length_) answer |= data_[position_ + 1] << 8;
-    if (position_ + 2 < length_) answer |= data_[position_ + 2] << 16;
-    if (position_ + 3 < length_) answer |= data_[position_ + 3] << 24;
+    if (position_ + 1 < data_.length()) answer |= data_[position_ + 1] << 8;
+    if (position_ + 2 < data_.length()) answer |= data_[position_ + 2] << 16;
+    if (position_ + 3 < data_.length()) answer |= data_[position_ + 3] << 24;
     int bytes = (answer & 3) + 1;
     Advance(bytes);
     uint32_t mask = 0xffffffffu;
@@ -88,14 +91,14 @@ class SnapshotByteSource final {
   void set_position(int position) { position_ = position; }
 
   std::pair<uint32_t, uint32_t> GetChecksum() const {
-    Checksum checksum(Vector<const byte>(data_, length_));
+    Checksum checksum(data_);
     return {checksum.a(), checksum.b()};
   }
 
  private:
-  const byte* data_;
-  int length_;
+  Vector<const byte> data_;
   int position_;
+  bool owns_data_;
 
   DISALLOW_COPY_AND_ASSIGN(SnapshotByteSource);
 };

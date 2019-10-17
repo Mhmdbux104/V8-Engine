@@ -4,10 +4,13 @@
 
 #include "src/snapshot/serializer-common.h"
 
+#include "src/base/macros.h"
 #include "src/codegen/external-reference-table.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
+#include "third_party/zlib/chromeconf.h"
+#include "third_party/zlib/google/compression_utils_portable.h"
 
 namespace v8 {
 namespace internal {
@@ -100,6 +103,68 @@ void SerializedData::AllocateData(uint32_t size) {
   size_ = size;
   owns_data_ = true;
   DCHECK(IsAligned(reinterpret_cast<intptr_t>(data_), kPointerAlignment));
+}
+
+void SerializedData::ReallocateData(uint32_t size) {
+  DCHECK(owns_data_);
+  byte* new_data = NewArray<byte>(size);
+  MemCopy(new_data, data_, size);
+  DeleteArray(data_);
+  data_ = new_data;
+  size_ = size;
+  DCHECK(IsAligned(reinterpret_cast<intptr_t>(data_), kPointerAlignment));
+}
+
+uint32_t SerializedData::CompressPayload(const byte* payload,
+                                         uint32_t payload_length,
+                                         uint32_t header_size) {
+  static_assert(sizeof(Cr_z_Bytef) == 1, "");
+  const Cr_z_uLongf input_size = static_cast<Cr_z_uLongf>(payload_length);
+
+  Cr_z_uLongf compressed_data_size =
+      zlib_internal::GZipExpectedCompressedSize(input_size);
+
+  // Allocating >= the final amount we will need.
+  AllocateData(header_size + static_cast<uint32_t>(compressed_data_size));
+
+  if (zlib_internal::GzipCompressHelper(data_ + header_size,
+                                        &compressed_data_size,
+                                        bit_cast<const Cr_z_Bytef*>(payload),
+                                        input_size, nullptr, nullptr) != Z_OK) {
+    free(data_);
+    DCHECK(false);
+  }
+
+  // Reallocating to exactly the size we need.
+  ReallocateData(header_size + static_cast<uint32_t>(compressed_data_size));
+  DCHECK_EQ(input_size, GetUncompressedSize(data_, size_));
+  return static_cast<uint32_t>(compressed_data_size);
+}
+
+uint32_t SerializedData::GetUncompressedSize(byte* compressed_data,
+                                             uint32_t length) const {
+  uint32_t size;
+  if (length < sizeof(size)) return 0;
+
+  return base::ReadLittleEndianValue<uint32_t>(
+      reinterpret_cast<Address>(compressed_data) + length - sizeof(size));
+}
+
+Vector<const byte> SerializedData::DecompressPayload(int offset,
+                                                     int length) const {
+  byte* payload = data_ + offset;
+  // Alignment here or after decompress??
+  // DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload), kPointerAlignment));
+  uLongf uncompressed_size = GetUncompressedSize(payload, length);
+  Vector<byte> payload_dest = Vector<byte>::New(uncompressed_size);
+  if (zlib_internal::GzipUncompressHelper(
+          bit_cast<Bytef*>(payload_dest.begin()), &uncompressed_size,
+          bit_cast<const Bytef*>(payload),
+          static_cast<uLongf>(length)) != Z_OK) {
+    payload_dest.Dispose();
+    DCHECK(false);
+  }
+  return payload_dest;
 }
 
 // static

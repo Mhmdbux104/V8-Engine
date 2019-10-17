@@ -116,6 +116,7 @@ local function MakeClangCommandLine(
       .. " -Iout/Release/gen"
       .. " -Ithird_party/icu/source/common"
       .. " -Ithird_party/icu/source/i18n"
+      .. " -Ithird_party/zlib"
       .. " " .. arch_options
 end
 
