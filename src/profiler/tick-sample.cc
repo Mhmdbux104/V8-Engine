@@ -144,6 +144,7 @@ bool SimulatorHelper::FillRegisters(Isolate* isolate,
 #endif  // USE_SIMULATOR
 
 // Returns the native context for a JavaScript frame. If the frame wasn't a
+// Attempts to safely dereference the address of a native context at a given
 // JavaScript frame, it'll return kNullAddress.
 Address ScrapeNativeContextAddress(Heap* heap, Address context_address) {
   DCHECK_EQ(heap->gc_state(), Heap::NOT_IN_GC);
@@ -152,7 +153,7 @@ Address ScrapeNativeContextAddress(Heap* heap, Address context_address) {
   if (!HAS_STRONG_HEAP_OBJECT_TAG(context_address)) return kNullAddress;
 
   i::Object object(context_address);
-  return i::Context::cast(object).native_context().ptr();
+  return i : Context::cast(object).map().native_context().ptr();
 }
 
 }  // namespace
