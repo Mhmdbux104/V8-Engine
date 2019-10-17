@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82b93b0d_89d61ea0",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-17T23:15:21Z",
+      "side": 1,
+      "message": "Yeah, that looks more consistent. Thanks.",
+      "parentUuid": "7f31b5ff_531fe03a",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 14
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b627d682_d5439402",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-17T02:23:22Z",
       "side": 1,
       "message": "kCallerFPOffset?",
+      "range": {
+        "startLine": 274,
+        "startChar": 26,
+        "endLine": 274,
+        "endChar": 41
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c853b907_54e0260f",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-17T23:15:21Z",
+      "side": 1,
+      "message": "The constant (used a few lines later) is called CommonFrameConstants::kCallerSPOffset. The frame constants are generally defined as offsets from the current frame pointer, so the place to find the caller\u0027s SP is at current_fp + kCallerSPOffset.",
+      "parentUuid": "b627d682_d5439402",
       "range": {
         "startLine": 274,
         "startChar": 26,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "76858e4f_86b9331b",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-17T23:15:21Z",
+      "side": 1,
+      "message": "Oops :)",
+      "parentUuid": "72a5457a_b51fabd3",
+      "range": {
+        "startLine": 336,
+        "startChar": 7,
+        "endLine": 336,
+        "endChar": 9
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97388180_3b64ca44",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-10-17T02:23:22Z",
       "side": 1,
       "message": "Could we use `OpSetFp` here and adjust `stack_space` accordingly, so we could save 1 byte unwind code and no need to extend the size of V8UnwindData?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 60
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a480451_3b7c747c",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-17T23:15:21Z",
+      "side": 1,
+      "message": "Unfortunately, stack_space is required to be a multiple of 16 bytes (due to how it\u0027s encoded in the alloc_s unwind code), and we would need to define the stack size as 88 bytes in order to use OpSetFp (not a multiple of 16).",
+      "parentUuid": "97388180_3b64ca44",
       "range": {
         "startLine": 356,
         "startChar": 0,
@@ -114,6 +210,30 @@
       "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d1770f_bec80ec6",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-10-17T23:15:21Z",
+      "side": 1,
+      "message": "Good idea, thanks.",
+      "parentUuid": "d6cbde7a_fbf4b60d",
+      "range": {
+        "startLine": 363,
+        "startChar": 43,
+        "endLine": 363,
+        "endChar": 57
+      },
+      "revId": "8a6bec150e6838860f12d8378f5daca3cedcbeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
