@@ -773,6 +773,9 @@ class ScopeInfoRef : public HeapObjectRef {
   V(bool, is_compiled)                       \
   V(bool, IsUserJavaScript)
 
+class Hints;
+using HintsVector = ZoneVector<Hints>;
+
 class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
  public:
   DEFINE_REF_CONSTRUCTOR(SharedFunctionInfo, HeapObjectRef)
@@ -787,7 +790,10 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 #undef DECL_ACCESSOR
 
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
-  void SetSerializedForCompilation(FeedbackVectorRef feedback);
+  bool ShouldBeSerializedForCompilation(FeedbackVectorRef feedback,
+                                        size_t arguments_hash) const;
+  void SetSerializedForCompilation(FeedbackVectorRef feedback,
+                                   size_t arguments_hash);
 
   // Template objects may not be created at compilation time. This method
   // wraps the retrieval of the template object and creates it if
