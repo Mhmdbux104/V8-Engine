@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25c6cd21_0a9676f2",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-17T20:25:01Z",
+      "side": 1,
+      "message": "we should mark this as transitioning but then Torque parser would require RegExpPrototypeExecBodyWithoutResultFast to be transitioning as well however it is invalid sinec we call RegExpPrototypeExecBodyWithoutResultFast with FastJSRegExp (transient type) in https://cs.chromium.org/chromium/src/v8/src/builtins/regexp-match-all.tq?rcl\u003dbe181e241c6da9baa49a424b7d91613c8ebf76f8\u0026l\u003d173\n\nWDYT?",
+      "revId": "32c5148d0a1c0b035b148e8e91552ab59d9d317e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
