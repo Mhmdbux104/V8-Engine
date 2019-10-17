@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c781b595_4d61b347",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T17:49:32Z",
+      "side": 1,
+      "message": "AFAICS the change in this CL is all that\u0027s needed for correctness. What else is there to do here? Maybe \"Consider letting {len_} have type UintPtrT\"?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 50
+      },
+      "revId": "7d33114a7f7deaef83a650a7e5b02f715d7ddcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee9d0f5_d3946bc0",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T17:49:32Z",
+      "side": 1,
+      "message": "length",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "7d33114a7f7deaef83a650a7e5b02f715d7ddcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b61f1e82_5216c43a",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T17:49:32Z",
+      "side": 1,
+      "message": "Isn\u0027t this done? What am I missing?",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 52
+      },
+      "revId": "7d33114a7f7deaef83a650a7e5b02f715d7ddcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3653ae5a_572360e5",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T17:49:32Z",
+      "side": 1,
+      "message": "So how does this handle the case where the length of {kept} exceeds Smi range?",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "7d33114a7f7deaef83a650a7e5b02f715d7ddcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d02da6_048d3a12",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T17:49:32Z",
+      "side": 1,
+      "message": "Isn\u0027t {kept.length} a Number already?",
+      "range": {
+        "startLine": 77,
+        "startChar": 27,
+        "endLine": 77,
+        "endChar": 65
+      },
+      "revId": "7d33114a7f7deaef83a650a7e5b02f715d7ddcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a89260_7f88e5c4",
+        "filename": "src/builtins/typed-array-slice.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-17T17:49:32Z",
+      "side": 1,
+      "message": "Maybe you want to drop this (and only do it for the FastCopy call in line 95)?",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 38
+      },
+      "revId": "7d33114a7f7deaef83a650a7e5b02f715d7ddcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
