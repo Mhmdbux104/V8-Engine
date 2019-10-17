@@ -50,7 +50,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   template <class Data>
   Deserializer(Data* data, bool deserializing_user_code)
       : isolate_(nullptr),
-        source_(data->Payload()),
+        source_(data->Payload(), true),
         magic_number_(data->GetMagicNumber()),
         deserializing_user_code_(deserializing_user_code),
         can_rehash_(false) {
