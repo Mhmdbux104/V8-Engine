@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a842f6e6_c9c783a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-17T09:24:08Z",
+      "side": 1,
+      "message": "nit: Please follow the style guide and use active tense in the title: \"Implement Visit...\"",
+      "revId": "911e479ebf75db4baab5d0916f8986bf82e7616d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
