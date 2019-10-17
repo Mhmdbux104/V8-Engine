@@ -146,13 +146,16 @@ bool SimulatorHelper::FillRegisters(Isolate* isolate,
 // Returns the native context for a JavaScript frame. If the frame wasn't a
 // JavaScript frame, it'll return kNullAddress.
 Address ScrapeNativeContextAddress(Heap* heap, Address context_address) {
+#if !defined(V8_TARGET_ARCH_IA32) && !defined(V8_TARGET_ARCH_X64)
+  return kNullAddress;
+#else
   DCHECK_EQ(heap->gc_state(), Heap::NOT_IN_GC);
-
   // If the value is tagged, we're looking at a JavaScript frame.
   if (!HAS_STRONG_HEAP_OBJECT_TAG(context_address)) return kNullAddress;
 
   i::Object object(context_address);
-  return i::Context::cast(object).native_context().ptr();
+  return i::Context::cast(object).map().native_context().ptr();
+#endif
 }
 
 }  // namespace
