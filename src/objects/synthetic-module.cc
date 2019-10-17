@@ -17,6 +17,26 @@ namespace internal {
 
 // Implements SetSyntheticModuleBinding:
 // https://heycam.github.io/webidl/#setsyntheticmoduleexport
+Maybe<bool> SyntheticModule::SetExportChecked(Isolate* isolate,
+                                              Handle<SyntheticModule> module,
+                                              Handle<String> export_name,
+                                              Handle<Object> export_value) {
+  Handle<ObjectHashTable> exports(module->exports(), isolate);
+  Handle<Object> export_object(exports->Lookup(export_name), isolate);
+
+  if (!export_object->IsCell()) {
+    isolate->Throw(*isolate->factory()->NewReferenceError(
+        MessageTemplate::kModuleExportUndefined, export_name));
+    return Nothing<bool>();
+  }
+
+  Handle<Cell> export_cell(Handle<Cell>::cast(export_object));
+  // Spec step 2: Set the mutable binding of export_name to export_value
+  export_cell->set_value(*export_value);
+
+  return Just(true);
+}
+
 void SyntheticModule::SetExport(Isolate* isolate,
                                 Handle<SyntheticModule> module,
                                 Handle<String> export_name,
@@ -24,9 +44,9 @@ void SyntheticModule::SetExport(Isolate* isolate,
   Handle<ObjectHashTable> exports(module->exports(), isolate);
   Handle<Object> export_object(exports->Lookup(export_name), isolate);
   CHECK(export_object->IsCell());
-  Handle<Cell> export_cell(Handle<Cell>::cast(export_object));
-  // Spec step 2: Set the mutable binding of export_name to export_value
-  export_cell->set_value(*export_value);
+  Maybe<bool> set_export_checked_result =
+      SetExportChecked(isolate, module, export_name, export_value);
+  CHECK(set_export_checked_result.FromJust());
 }
 
 // Implements Synthetic Module Record's ResolveExport concrete method:

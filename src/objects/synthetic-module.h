@@ -24,6 +24,12 @@ class SyntheticModule
   DECL_VERIFIER(SyntheticModule)
   DECL_PRINTER(SyntheticModule)
 
+  static Maybe<bool> SetExportChecked(Isolate* isolate,
+                                      Handle<SyntheticModule> module,
+                                      Handle<String> export_name,
+                                      Handle<Object> export_value);
+  // This redundant method should be deleted when the deprecated
+  // v8::SetSyntheticModuleExport is removed.
   static void SetExport(Isolate* isolate, Handle<SyntheticModule> module,
                         Handle<String> export_name,
                         Handle<Object> export_value);
