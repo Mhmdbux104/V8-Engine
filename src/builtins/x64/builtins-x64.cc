@@ -2223,11 +2223,25 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   //  -- rdx : the shared function info.
   //  -- rdi : the function to call (checked to be a JSFunction)
   // -----------------------------------
-
   // Enter the context of the function; ToObject has to run in the function
   // context, and we also need to take the global proxy from the function
   // context in case of conversion.
   __ LoadTaggedPointerField(rsi, FieldOperand(rdi, JSFunction::kContextOffset));
+
+  // Check if the context is detached.
+  __ Push(rax);
+  __ Push(rdx);
+  __ Push(rdi);
+  __ Push(rsi);
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ CallRuntime(Runtime::kReportDetachedContextAccess);
+  }
+  __ Pop(rsi);
+  __ Pop(rdi);
+  __ Pop(rdx);
+  __ Pop(rax);
+
   // We need to convert the receiver for non-native sloppy mode functions.
   Label done_convert;
   __ testl(FieldOperand(rdx, SharedFunctionInfo::kFlagsOffset),

@@ -80,6 +80,7 @@ namespace internal {
   F(HomeObjectSymbol, 0, 1)                 \
   F(LoadFromSuper, 3, 1)                    \
   F(LoadKeyedFromSuper, 3, 1)               \
+  F(ReportDetachedContextAccess, 0, 1)      \
   F(StoreKeyedToSuper, 4, 1)                \
   F(StoreToSuper, 4, 1)                     \
   F(ThrowConstructorNonCallableError, 1, 1) \
