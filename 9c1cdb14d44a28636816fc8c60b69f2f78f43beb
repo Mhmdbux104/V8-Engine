@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0690ded8_0da645b5",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-17T09:53:38Z",
+      "side": 1,
+      "message": "Please reformat.",
+      "revId": "9c1cdb14d44a28636816fc8c60b69f2f78f43beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e888054_cbf1adb9",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-17T09:53:38Z",
+      "side": 1,
+      "message": "Let\u0027s replace this with something like\n\nCHECK(SetExportChecked(...).FromJust())",
+      "revId": "9c1cdb14d44a28636816fc8c60b69f2f78f43beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b52fc3_6f9138b3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23726,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-17T09:53:38Z",
+      "side": 1,
+      "message": "CHECK(set_export_result.FromJust());\n(also below)",
+      "revId": "9c1cdb14d44a28636816fc8c60b69f2f78f43beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0aeeb3a_9f26c320",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23979,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-17T09:53:38Z",
+      "side": 1,
+      "message": "Let\u0027s remove that line.",
+      "revId": "9c1cdb14d44a28636816fc8c60b69f2f78f43beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
