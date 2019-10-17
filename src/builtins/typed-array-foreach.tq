@@ -4,9 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_foreach {
-  const kBuiltinName: constexpr string = '%TypedArray%.prototype.forEach';
-
+namespace typed_array {
   transitioning macro ForEachAllElements(implicit context: Context)(
       array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
       thisArg: JSAny): Undefined {
@@ -31,6 +29,7 @@ namespace typed_array_foreach {
       ...arguments): Undefined {
     // arguments[0] = callback
     // arguments[1] = this_arg.
+    const kBuiltinName: constexpr string = '%TypedArray%.prototype.forEach';
 
     try {
       const array: JSTypedArray = Cast<JSTypedArray>(receiver)

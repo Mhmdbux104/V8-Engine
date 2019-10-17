@@ -4,9 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_slice {
-  const kBuiltinName: constexpr string = '%TypedArray%.prototype.slice';
-
+namespace typed_array {
   extern macro TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsSlice(
       JSTypedArray, JSTypedArray, intptr, intptr): void;
 
@@ -56,6 +54,7 @@ namespace typed_array_slice {
       js-implicit context: Context, receiver: JSAny)(...arguments): JSAny {
     // arguments[0] = start
     // arguments[1] = end
+    const kBuiltinName: constexpr string = '%TypedArray%.prototype.slice';
 
     // 1. Let O be the this value.
     // 2. Perform ? ValidateTypedArray(O).
@@ -85,8 +84,7 @@ namespace typed_array_slice {
 
     // 9. Let A be ? TypedArraySpeciesCreate(O, « count »).
     const dest: JSTypedArray =
-        typed_array_createtypedarray::TypedArraySpeciesCreateByLength(
-            kBuiltinName, src, count);
+        TypedArraySpeciesCreateByLength(kBuiltinName, src, count);
 
     if (count > 0) {
       try {

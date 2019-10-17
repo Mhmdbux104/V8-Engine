@@ -4,9 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_some {
-  const kBuiltinName: constexpr string = '%TypedArray%.prototype.some';
-
+namespace typed_array {
   transitioning macro SomeAllElements(implicit context: Context)(
       array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
       thisArg: JSAny): Boolean {
@@ -34,6 +32,7 @@ namespace typed_array_some {
       ...arguments): JSAny {
     // arguments[0] = callback
     // arguments[1] = thisArg.
+    const kBuiltinName: constexpr string = '%TypedArray%.prototype.some';
     try {
       const array: JSTypedArray = Cast<JSTypedArray>(receiver)
           otherwise NotTypedArray;

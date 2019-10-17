@@ -4,9 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_findindex {
-  const kBuiltinName: constexpr string = '%TypedArray%.prototype.findIndex';
-
+namespace typed_array {
   transitioning macro FindIndexAllElements(implicit context: Context)(
       array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
       thisArg: JSAny): Number {
@@ -35,6 +33,8 @@ namespace typed_array_findindex {
       ...arguments): JSAny {
     // arguments[0] = callback
     // arguments[1] = thisArg.
+    const kBuiltinName: constexpr string = '%TypedArray%.prototype.findIndex';
+
     try {
       const array: JSTypedArray = Cast<JSTypedArray>(receiver)
           otherwise NotTypedArray;
