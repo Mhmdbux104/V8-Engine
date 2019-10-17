@@ -132,7 +132,6 @@ public:
     static std::unique_ptr<Serializable> createNotification(const String& notification, std::unique_ptr<Serializable> params = nullptr);
     static std::unique_ptr<Serializable> createErrorResponse(int callId, DispatchResponse::ErrorCode code, const String& message);
 
-    String serializeToJSON() override;
     std::vector<uint8_t> serializeToBinary() override;
 
     ~InternalResponse() override {}
@@ -158,11 +157,6 @@ public:
     }
 
     ~InternalRawNotification() override {}
-
-    String serializeToJSON() override
-    {
-        return std::move(m_jsonNotification);
-    }
 
     std::vector<uint8_t> serializeToBinary() override
     {
