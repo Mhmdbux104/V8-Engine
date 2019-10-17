@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10746f17_fada123a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506abaac_2387e302",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "068a0bc7_72e41126",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e44ed64_8808c66a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068a0bc7_72e41126",
+      "range": {
+        "startLine": 1053,
+        "startChar": 22,
+        "endLine": 1053,
+        "endChar": 25
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "60c57f42_e0fe48db",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3445696_3f819632",
+      "range": {
+        "startLine": 1069,
+        "startChar": 9,
+        "endLine": 1069,
+        "endChar": 16
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46bcb71d_1f7f3435",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "8c522e7f_8f527989",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bcb71d_1f7f3435",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78124a75_a743bdd0",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -96,6 +180,24 @@
       "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070783ab_e6163ef1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78124a75_a743bdd0",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "223a8324_40c38045",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "705fda25_2391cbeb",
+      "range": {
+        "startLine": 1072,
+        "startChar": 4,
+        "endLine": 1072,
+        "endChar": 10
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91de36a1_eec0dc7d",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -136,6 +262,24 @@
       "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a03b3ad_63afffd4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "I made an example with try { try { ... } catch(_) {...} } catch(_) { ... }\nand found the range starts are close, but different. The range begins with pushing a context. So it seems they can\u0027t be the same.",
+      "parentUuid": "91de36a1_eec0dc7d",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "2eb559d2_78031f8c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Nope, removed.",
+      "parentUuid": "0965c1fb_5cfc66b0",
+      "range": {
+        "startLine": 1077,
+        "startChar": 11,
+        "endLine": 1077,
+        "endChar": 17
+      },
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a883b49_f53d1e06",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -176,6 +344,24 @@
       "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d0332d_7f767995",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a883b49_f53d1e06",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +382,24 @@
     },
     {
       "key": {
+        "uuid": "306b3fed_770557f6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "nice! done.",
+      "parentUuid": "9b163e5a_c95efaba",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abc237a_24c028ff",
         "filename": "test/mjsunit/compiler/catch-block-load.js",
         "patchSetId": 5
@@ -210,6 +414,24 @@
       "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd442d8_06094f92",
+        "filename": "test/mjsunit/compiler/catch-block-load.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-17T09:34:33Z",
+      "side": 1,
+      "message": "Good idea. I verified this case works now too.",
+      "parentUuid": "9abc237a_24c028ff",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
