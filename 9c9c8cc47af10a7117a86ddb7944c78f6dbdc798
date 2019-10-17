@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "bf37d88b_3ea36fee",
+        "filename": "src/builtins/symbol.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-17T07:11:12Z",
+      "side": 1,
+      "message": "So why not use UnsafeCast? I\u0027d prefer that here, and feel free to remove the comment.",
+      "revId": "9c9c8cc47af10a7117a86ddb7944c78f6dbdc798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75650380_27c9aabe",
         "filename": "src/builtins/symbol.tq",
         "patchSetId": 1
