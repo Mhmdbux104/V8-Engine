@@ -319,6 +319,24 @@
     },
     {
       "key": {
+        "uuid": "beee4575_1913097f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-17T09:57:08Z",
+      "side": 1,
+      "message": "It probably also means that {HandlerOffsetForTryStart} can yield more than one result for a single \"try-start\". Correct? We do something similar in {BytecodeGraphBuilder::ExitThenEnterExceptionHandlers} where we enter exception handlers in a loop.",
+      "parentUuid": "52a822b2_f6c01b08",
+      "revId": "89befa2538f1a46e44939a82a6d2dbafd21654e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0965c1fb_5cfc66b0",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
