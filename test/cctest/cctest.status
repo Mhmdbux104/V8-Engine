@@ -123,6 +123,15 @@
 }],  # ALWAYS
 
 ##############################################################################
+['(arch != ia32 and arch != x64) or tsan == True', {
+  # BUG(v8:9860). We can only safely read the native context for a frame on
+  # ia32 and x64. TSAN considers SIGPROF an asynchronous signal, and will call
+  # into the handler after the stack has drifted from the context on the
+  # signal.
+  'test-cpu-profiler/*': [SKIP],
+}],
+
+##############################################################################
 ['arch == arm64', {
   'test-api/Bug618': [PASS],
 
