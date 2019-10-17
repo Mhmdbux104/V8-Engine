@@ -48,7 +48,7 @@ frame size: 15
 parameter count: 1
 bytecode array length: 165
 bytecodes: [
-                B(CreateFunctionContext), U8(0), U8(3),
+                B(CreateFunctionContext), U8(0), U8(4),
                 B(PushContext), R(4),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(3),
@@ -404,7 +404,7 @@ bytecodes: [
                 B(SetPendingMessage),
                 B(Ldar), R(3),
                 B(PushContext), R(4),
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(2),
                 B(Star), R(6),
                 B(LdaFalse),
                 B(Star), R(7),
@@ -474,7 +474,7 @@ bytecodes: [
                 B(SetPendingMessage),
                 B(Ldar), R(2),
                 B(PushContext), R(3),
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(2),
                 B(Star), R(5),
                 B(LdaTrue),
                 B(Star), R(6),
