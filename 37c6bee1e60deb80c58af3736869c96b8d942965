@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d175bd5d_cd4da335",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-17T14:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33210f9_27b66a71",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82d1f61e_8988791e",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b166687e_e3fb0f7c",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-17T14:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d1f61e_8988791e",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ee1b215b_14cd6804",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-17T14:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3487d79_75025c28",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "087a4a66_07c74b75",
         "filename": "test/mjsunit/harmony/regexp-match-indices.js",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "770b21a3_4185f1e6",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-17T14:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "087a4a66_07c74b75",
+      "revId": "37c6bee1e60deb80c58af3736869c96b8d942965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
