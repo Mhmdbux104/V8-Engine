@@ -101,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "9e64bd3b_a7153eca",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-17T14:56:17Z",
+      "side": 0,
+      "message": "Ack. I am slightly worried that we are now using this topmost bit, because we are pretty sloppy about {uint32_t} versus {int32_t} here. Specifically {InstructionCode} is signed, but all the BitFields use an unsigned word, but then {MiscField} encodes a signed int again.\n\nSince I don\u0027t want to block this change any further, lets instead of just removing this DCHECK, convert it into a TODO instead and just comment out the DCHECK. I have filed issue 9872 for this already, so using TODO(9872) is fine. Thanks!",
+      "parentUuid": "39c5fbcc_6095df10",
+      "revId": "628cc44a2978bedd97dbd6dd06aede1fb38de618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e016dce0_68779016",
         "filename": "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
         "patchSetId": 7
