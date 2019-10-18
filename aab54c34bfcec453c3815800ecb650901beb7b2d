@@ -377,6 +377,30 @@
       "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a480bbf_80c0114a",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-18T09:36:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure why there is that one DisallowHeapAllocation scope in the middle of UpdateProtectors. Extending its scope to cover the entire function should be possible. But I\u0027m also fine with leaving things as they are, as long as we have no evidence that the hypothesized performance difference would be observable.\n\nRe static analysis: we have the \"GCMole\" checker, which checks for a particular pattern of coding mistake, and uses a \"can this method allocate?\" analysis under the hood in order to accomplish that. Usually we just rely on coding style: if a function uses raw objects and DisallowHeapAllocation scopes, then it cannot allocate (and must not call anything that can allocate); whereas if it uses Handles, then it is robust towards allocation (and doesn\u0027t care whether its callees will allocate or not). The latter is the default, the former is the exception, usually only used for tiny helpers or particularly performance critical code: handlification overhead is generally too small to matter, but in hot loops it can be undesirable.\n\nTo clarify: \"can allocate\" and \"can GC\" are equivalent, because allocation is what causes GC.",
+      "parentUuid": "f0356da8_4162c9af",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 3
+      },
+      "revId": "aab54c34bfcec453c3815800ecb650901beb7b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
