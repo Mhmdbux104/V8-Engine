@@ -922,6 +922,7 @@ bool FailWithPendingException(Isolate* isolate, ParseInfo* parse_info,
 void FinalizeScriptCompilation(Isolate* isolate, ParseInfo* parse_info) {
   Handle<Script> script = parse_info->script();
   script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
+  script->set_is_repl_mode(parse_info->is_repl_mode());
 
   // Register any pending parallel tasks with the associated SFI.
   if (parse_info->parallel_tasks()) {
@@ -1304,6 +1305,7 @@ bool Compiler::Compile(Handle<SharedFunctionInfo> shared_info,
   // Set up parse info.
   ParseInfo parse_info(isolate, shared_info);
   parse_info.set_lazy_compile();
+  parse_info.set_repl_mode(Script::cast(shared_info->script()).is_repl_mode());
 
   // Check if the compiler dispatcher has shared_info enqueued for compile.
   CompilerDispatcher* dispatcher = isolate->compiler_dispatcher();
@@ -1987,7 +1989,8 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     const Compiler::ScriptDetails& script_details,
     ScriptOriginOptions origin_options, v8::Extension* extension,
     ScriptData* cached_data, ScriptCompiler::CompileOptions compile_options,
-    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives) {
+    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives,
+    REPLMode repl_mode) {
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
 
   if (compile_options == ScriptCompiler::kNoCompileOptions ||
@@ -2059,6 +2062,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     if (origin_options.IsModule()) parse_info.set_module();
     parse_info.set_extension(extension);
     parse_info.set_eager(compile_options == ScriptCompiler::kEagerCompile);
+    parse_info.set_repl_mode(repl_mode == REPLMode::kYes);
 
     parse_info.set_language_mode(
         stricter_language_mode(parse_info.language_mode(), language_mode));

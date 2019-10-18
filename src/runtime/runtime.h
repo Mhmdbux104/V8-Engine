@@ -381,9 +381,12 @@ namespace internal {
   F(DeclareEvalFunction, 2, 1)            \
   F(DeclareEvalVar, 1, 1)                 \
   F(DeclareGlobals, 3, 1)                 \
+  F(DeclareREPLLetStoreTheHole, 1, 1)     \
+  F(DeclareREPLLetStoreUndefined, 1, 1)   \
   F(DeleteLookupSlot, 1, 1)               \
   F(LoadLookupSlot, 1, 1)                 \
   F(LoadLookupSlotInsideTypeof, 1, 1)     \
+  F(LoadREPLLet, 1, 1)                    \
   F(NewArgumentsElements, 3, 1)           \
                                           \
   F(NewClosure, 2, 1)                     \
@@ -401,6 +404,8 @@ namespace internal {
   F(StoreLookupSlot_Sloppy, 2, 1)         \
   F(StoreLookupSlot_SloppyHoisting, 2, 1) \
   F(StoreLookupSlot_Strict, 2, 1)         \
+  F(StoreREPLLet, 2, 1)                   \
+  F(StoreREPLLetWithHoleCheck, 2, 1)      \
   F(ThrowConstAssignError, 0, 1)
 
 #define FOR_EACH_INTRINSIC_STRINGS(F, I)  \
@@ -507,6 +512,7 @@ namespace internal {
   F(PrintWithNameForAssert, 2, 1)             \
   F(RedirectToWasmInterpreter, 2, 1)          \
   F(RunningInSimulator, 0, 1)                 \
+  F(RuntimeEvaluateREPL, 1, 1)                \
   F(SerializeWasmModule, 1, 1)                \
   F(SetAllocationTimeout, -1 /* 2 || 3 */, 1) \
   F(SetForceSlowPath, 1, 1)                   \
