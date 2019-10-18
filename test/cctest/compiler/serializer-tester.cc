@@ -322,6 +322,22 @@ TEST(BoundFunctionArguments) {
       "test(); return test;");
 }
 
+TEST(MultipleFunctionCalls) {
+  CheckForSerializedInlinee(
+      "function inc(x) { return ++x; }"
+      "function dec(x) { return --x; }"
+      "function apply(f, x) { return f(x); }"
+      "function foo() { apply(inc, 42); apply(dec, 42); return dec; }"
+      "%PrepareFunctionForOptimization(inc);"
+      "%PrepareFunctionForOptimization(dec);"
+      "%PrepareFunctionForOptimization(apply);"
+      "%PrepareFunctionForOptimization(foo);"
+      "foo();"
+      "foo();"
+      "%OptimizeFunctionOnNextCall(foo);"
+      "foo(); return foo;");
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
