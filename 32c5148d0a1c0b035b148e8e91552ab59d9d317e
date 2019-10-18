@@ -34,6 +34,24 @@
       "revId": "32c5148d0a1c0b035b148e8e91552ab59d9d317e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf62409_888db5af",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-18T17:12:41Z",
+      "side": 1,
+      "message": "If I marked it as transitioning then I got this error:\n\n`src/builtins/regexp-replace.tq:158:9: Torque Error: use of type FastJSRegExp is made invalid by transitioning callable invocation at src/builtins/regexp-replace.tq:141:11`\n\nI think it is not transitioning in fast mode so we have a macro that is both transitioning and non-transitioning depends on isFastPath argument. We can duplicate the declaration in Torque if we keep the code in CSA. To put the code in Torque, I think we need to extract it into 2 macros for 2 possible values of isFastPath. Please let me know.",
+      "parentUuid": "9c1f2b96_2db10ad4",
+      "revId": "32c5148d0a1c0b035b148e8e91552ab59d9d317e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
