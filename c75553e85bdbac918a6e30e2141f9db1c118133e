@@ -22,6 +22,30 @@
       "revId": "c75553e85bdbac918a6e30e2141f9db1c118133e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c93d9800_e4d95bcf",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-18T10:14:06Z",
+      "side": 1,
+      "message": "The problem with that solution is that all the other nodes that require a Tagged representation will happily accepted a Tagged-but-really-Compressed. We want to make sure that only the nodes that we want accepted the Compressed values.\nFor example, if we implement your suggestion the base pointer here could accept a Tagged. It can lead to bugs down the line.",
+      "parentUuid": "a9566cd8_2daf46da",
+      "range": {
+        "startLine": 620,
+        "startChar": 16,
+        "endLine": 626,
+        "endChar": 24
+      },
+      "revId": "c75553e85bdbac918a6e30e2141f9db1c118133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
