@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "5a992841_a70d8cb5",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "GenericDeclaration being a Declaration and holding a Declaration is very confusing. Is GenericDeclaration a specialization of an existing generic {declaration}? If so, we should rename a bit.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 7,
+        "endLine": 1024,
+        "endChar": 46
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01072b9_b83db011",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "What is the advantage over subclassing GenericDeclaration? If we want to keep this as a more general class, I think we should just have a GetDeclaration() returning a Declaration* here and have the caller check for the dynamic type.",
+      "range": {
+        "startLine": 1028,
+        "startChar": 1,
+        "endLine": 1035,
+        "endChar": 3
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7493ec2a_fe7ebbc4",
         "filename": "src/torque/declarable.h",
         "patchSetId": 9
@@ -30,6 +76,75 @@
       "writtenOn": "2019-10-16T07:20:57Z",
       "side": 1,
       "message": "What\u0027s the difference between Generic and GenericType? Is the former a generic instantiation and the latter the declaration?",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131cc0e5_b624811c",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "Naming seems to be inconsistent here. If GenericType refers to a TypeDeclaration, then the class refering to a CallableDeclaration should be named GenericCallable.",
+      "range": {
+        "startLine": 475,
+        "startChar": 6,
+        "endLine": 475,
+        "endChar": 13
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd9f564_8d95aee2",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "Does generic_declaration_ always hold a CallableDeclaration here, and not a TypeDeclaration? If so, should we at least DCHECK in the constructor?",
+      "range": {
+        "startLine": 481,
+        "startChar": 11,
+        "endLine": 481,
+        "endChar": 59
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b93c413_f42a7062",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "In GenericType its called only declaration_. Can we use the same name for both? How about the constness of Callable in the SpecializationMap?",
+      "range": {
+        "startLine": 502,
+        "startChar": 22,
+        "endLine": 502,
+        "endChar": 42
+      },
       "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +168,98 @@
     },
     {
       "key": {
+        "uuid": "b1ba1df6_002ab33e",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "Is this still fine after removing struct from alle the names? (Same below)",
+      "range": {
+        "startLine": 135,
+        "startChar": 31,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471b3be2_a78ecca9",
+        "filename": "src/torque/declarations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "Having DeclareGeneric take a GenericDeclaration and return a Generic is very confusing. Parameter name (generic) is also not very helpful. We should have at least one of {function name, types, argument name} being more expressive.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 70
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca04fd5_506c6acd",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "If I understand SpecializationKey correctly, it contains more information than just the original type, thus imho specialized_from is a confusing name. How about just specialization?",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1013e8_2b49bf34",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "I see that we cannot use std::make_unique\u003c\u003e here because the constructor is private, but can we construct the unique_ptr immediately, e.g.\nstd::unique_ptr\u003cAbstractType\u003e type(new AbstractType(...));\nAbstractType* result \u003d type.get();",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a63c0eb0_0ee36e87",
         "filename": "src/torque/type-oracle.h",
         "patchSetId": 9
@@ -70,6 +277,75 @@
     },
     {
       "key": {
+        "uuid": "326fda06_b2f7d45a",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96103f1f_c1201f65",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "Double _scope intended? Having a current_scope and a new_current_scope is more understandable, I think.",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4435d483_203914ac",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "See above. And a couple occurrences below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "473e48a1_1008d44f",
         "filename": "src/torque/type-visitor.cc",
         "patchSetId": 9
@@ -81,6 +357,47 @@
       "writtenOn": "2019-10-16T07:20:57Z",
       "side": 1,
       "message": "{}",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dda41eb_5b1a6b7f",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "How about: StructDeclaration* decl \u003d maybe_generic_type ? ... : nullptr;",
+      "parentUuid": "473e48a1_1008d44f",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "555641ca_476fbf26",
+        "filename": "src/torque/type-visitor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-18T13:12:10Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 76
+      },
       "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
