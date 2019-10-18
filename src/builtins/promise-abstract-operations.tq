@@ -33,4 +33,112 @@ namespace promise {
     TriggerPromiseReactions(reactions, value, kPromiseReactionFulfill);
     return Undefined;
   }
+
+  const kPromiseCapabilitySize:
+      constexpr int31 generates 'PromiseCapability::kSize';
+  const kPromiseBuiltinsCapabilitiesContextLength: constexpr int31
+  generates 'PromiseBuiltins::kCapabilitiesContextLength';
+  const kPromiseBuiltinsCapabilitySlot: constexpr ContextSlot
+  generates 'PromiseBuiltins::kCapabilitySlot';
+
+  // TODO(joshualitt): Port these to torque.
+  extern macro
+  PromiseBuiltinsAssembler::CreatePromiseGetCapabilitiesExecutorContext(
+      PromiseCapability, NativeContext): Context;
+  extern macro
+  PromiseBuiltinsAssembler::AllocateAndInitJSPromise(Context): JSPromise;
+  extern macro
+  PromiseBuiltinsAssembler::CreatePromiseResolvingFunctionsContext(
+      JSPromise, Object, NativeContext): Context;
+  extern macro
+  PromiseBuiltinsAssembler::CreatePromiseContext(NativeContext, int32): Context;
+
+  transitioning macro InnerNewPromiseCapability(implicit context: Context)(
+      promise: JSPromise | Undefined, resolve: JSFunction | Undefined,
+      reject: JSFunction | Undefined): PromiseCapability {
+    const map = UnsafeCast<Map>(LoadRoot(kPromiseCapabilityMapRootIndex));
+    return new PromiseCapability{
+      map: map,
+      promise: promise,
+      resolve: resolve,
+      reject: reject
+    };
+    //    const capabilityAllocation = Allocate(kPromiseCapabilitySize);
+    //    StoreMapNoWriteBarrier(capabilityAllocation,
+    //    kPromiseCapabilityMapRootIndex); const capability =
+    //    UnsafeCast<PromiseCapability>(capabilityAllocation); return
+    //    capability;
+  }
+
+  struct FunctionPair {
+    first: JSFunction;
+    second: JSFunction;
+  }
+
+  transitioning macro CreatePromiseResolvingFunctions(implicit context:
+                                                          Context)(
+      promise: JSPromise, debugEvent: Object,
+      nativeContext: NativeContext): FunctionPair {
+    const promiseContext = CreatePromiseResolvingFunctionsContext(
+        promise, debugEvent, nativeContext);
+    const map = UnsafeCast<Map>(
+        nativeContext[STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX]);
+    const resolveInfo = UnsafeCast<SharedFunctionInfo>(
+        nativeContext[PROMISE_CAPABILITY_DEFAULT_RESOLVE_SHARED_FUN_INDEX]);
+    const resolve =
+        AllocateFunctionWithMapAndContext(map, resolveInfo, promiseContext);
+    const rejectInfo = UnsafeCast<SharedFunctionInfo>(
+        nativeContext[PROMISE_CAPABILITY_DEFAULT_REJECT_SHARED_FUN_INDEX]);
+    const reject =
+        AllocateFunctionWithMapAndContext(map, rejectInfo, promiseContext);
+    return FunctionPair{first: resolve, second: reject};
+  }
+
+  // https://tc39.es/ecma262/#sec-newpromisecapability
+  transitioning builtin
+  NewPromiseCapability(implicit context: Context)(
+      maybeConstructor: Object, debugEvent: Object): PromiseCapability {
+    if (TaggedIsSmi(maybeConstructor)) {
+      ThrowTypeError(kNotConstructor, maybeConstructor);
+    }
+
+    const constructor = UnsafeCast<HeapObject>(maybeConstructor);
+    if (!IsConstructor(constructor)) {
+      ThrowTypeError(kNotConstructor, maybeConstructor);
+    }
+
+    const nativeContext = LoadNativeContext(context);
+    if (TaggedEqual(constructor, nativeContext[PROMISE_FUNCTION_INDEX])) {
+      const promise = AllocateAndInitJSPromise(nativeContext);
+
+      const pair =
+          CreatePromiseResolvingFunctions(promise, debugEvent, nativeContext);
+      const resolve: JSFunction = pair.first;
+      const reject: JSFunction = pair.second;
+
+      return InnerNewPromiseCapability(promise, resolve, reject);
+    } else {
+      const capability =
+          InnerNewPromiseCapability(Undefined, Undefined, Undefined);
+      const executorContext =
+          UnsafeCast<Context>(CreatePromiseGetCapabilitiesExecutorContext(
+              capability, nativeContext));
+      const executorInfo = UnsafeCast<SharedFunctionInfo>(
+          nativeContext[PROMISE_GET_CAPABILITIES_EXECUTOR_SHARED_FUN]);
+      const functionMap = UnsafeCast<Map>(
+          nativeContext[STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX]);
+      const executor = AllocateFunctionWithMapAndContext(
+          functionMap, executorInfo, executorContext);
+
+      const promiseConstructor = UnsafeCast<Constructor>(constructor);
+      const promise = Construct(promiseConstructor, executor);
+      capability.promise = promise;
+
+      if (!TaggedIsCallable(capability.resolve) ||
+          !TaggedIsCallable(capability.reject)) {
+        ThrowTypeError(kPromiseNonCallable);
+      }
+      return capability;
+    }
+  }
 }

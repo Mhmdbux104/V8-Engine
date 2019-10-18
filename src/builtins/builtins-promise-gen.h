@@ -71,8 +71,12 @@ class V8_EXPORT_PRIVATE PromiseBuiltinsAssembler : public CodeStubAssembler {
       TNode<JSPromise> promise, TNode<Object> debug_event,
       TNode<NativeContext> native_context);
 
-  Node* CreatePromiseGetCapabilitiesExecutorContext(Node* promise_capability,
-                                                    Node* native_context);
+  TNode<Context> CreatePromiseGetCapabilitiesExecutorContext(
+      TNode<PromiseCapability> promise_capability,
+      TNode<NativeContext> native_context);
+
+  TNode<Context> CreatePromiseContext(TNode<NativeContext> native_context,
+                                      int slots);
 
   // The below methods are only temporarily public until they are
   // migrated to torque.
@@ -89,9 +93,6 @@ class V8_EXPORT_PRIVATE PromiseBuiltinsAssembler : public CodeStubAssembler {
                           TNode<HeapObject> on_fulfilled,
                           TNode<HeapObject> on_rejected,
                           TNode<HeapObject> result_promise_or_capability);
-
-  TNode<Context> CreatePromiseContext(TNode<NativeContext> native_context,
-                                      int slots);
 
   // We can skip the "resolve" lookup on {constructor} if it's the (initial)
   // Promise constructor and the Promise.resolve() protector is intact, as
