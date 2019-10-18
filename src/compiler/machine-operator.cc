@@ -33,6 +33,56 @@ std::ostream& operator<<(std::ostream& os, StoreRepresentation rep) {
             << ")";
 }
 
+size_t hash_value(LoadKind kind) { return static_cast<size_t>(kind); }
+
+std::ostream& operator<<(std::ostream& os, LoadKind kind) {
+  switch (kind) {
+    case LoadKind::kNormal:
+      return os << "kNormal";
+    case LoadKind::kUnaligned:
+      return os << "kUnaligned";
+    case LoadKind::kProtected:
+      return os << "kProtected";
+  }
+  UNREACHABLE();
+}
+
+size_t hash_value(LoadTransformation rep) { return static_cast<size_t>(rep); }
+
+std::ostream& operator<<(std::ostream& os, LoadTransformation rep) {
+  switch (rep) {
+    case LoadTransformation::kS8x16LoadSplat:
+      return os << "kS8x16LoadSplat";
+    case LoadTransformation::kS16x8LoadSplat:
+      return os << "kS16x8LoadSplat";
+    case LoadTransformation::kI16x8Load8x8S:
+      return os << "kI16x8Load8x8S";
+    case LoadTransformation::kI16x8Load8x8U:
+      return os << "kI16x8Load8x8U";
+  }
+  UNREACHABLE();
+}
+
+size_t hash_value(LoadTransformInfo rep) {
+  return base::hash_combine(rep.kind, rep.representation);
+}
+
+std::ostream& operator<<(std::ostream& os, LoadTransformInfo info) {
+  return os << "(" << info.kind << " " << info.representation << ")";
+}
+
+LoadTransformInfo const& LoadTransformInfoOf(Operator const* op) {
+  DCHECK(IrOpcode::kLoadTransform == op->opcode());
+  return OpParameter<LoadTransformInfo>(op);
+}
+
+bool operator==(LoadTransformInfo lhs, LoadTransformInfo rhs) {
+  return lhs.representation == rhs.representation && lhs.kind == rhs.kind;
+}
+
+bool operator!=(LoadTransformInfo lhs, LoadTransformInfo rhs) {
+  return !(lhs == rhs);
+}
 
 LoadRepresentation LoadRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kLoad == op->opcode() ||
@@ -899,6 +949,32 @@ struct MachineOperatorGlobalCache {
                    "UnsafePointerAdd", 2, 1, 1, 1, 1, 0) {}
   };
   UnsafePointerAddOperator kUnsafePointerAdd;
+
+#define LOAD_TRANSFORM_LIST(V) \
+  V(S8x16LoadSplat)            \
+  V(S16x8LoadSplat)            \
+  V(I16x8Load8x8S)             \
+  V(I16x8Load8x8U)
+
+#define LOAD_TRANSFORM_KIND(Type, Kind)                                     \
+  struct Kind##LoadTransform##Type##Operator final                          \
+      : public Operator1<LoadTransformInfo> {                               \
+    Kind##LoadTransform##Type##Operator()                                   \
+        : Operator1<LoadTransformInfo>(                                     \
+              IrOpcode::kLoadTransform,                                     \
+              Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite, \
+              #Kind "LoadTransform", 2, 1, 1, 1, 1, 0,                      \
+              LoadTransformInfo{LoadKind::k##Kind,                          \
+                                LoadTransformation::k##Type}) {}            \
+  };                                                                        \
+  Kind##LoadTransform##Type##Operator k##Kind##LoadTransform##Type;
+#define LOAD_TRANSFORM(Type)           \
+  LOAD_TRANSFORM_KIND(Type, Normal)    \
+  LOAD_TRANSFORM_KIND(Type, Unaligned) \
+  LOAD_TRANSFORM_KIND(Type, Protected)
+  LOAD_TRANSFORM_LIST(LOAD_TRANSFORM)
+#undef LOAD_TRANSFORM
+#undef LOAD_TRANSFORM_KIND
 };
 
 struct CommentOperator : public Operator1<const char*> {
@@ -975,6 +1051,22 @@ const Operator* MachineOperatorBuilder::Load(LoadRepresentation rep) {
   }
     MACHINE_TYPE_LIST(LOAD)
 #undef LOAD
+  UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::LoadTransform(
+    LoadKind kind, LoadTransformation transform) {
+#define LOAD_TRANSFORM_KIND(Type, Kind)                                        \
+  if (kind == LoadKind::k##Kind && transform == LoadTransformation::k##Type) { \
+    return &cache_.k##Kind##LoadTransform##Type;                               \
+  }
+#define LOAD_TRANSFORM(Type)           \
+  LOAD_TRANSFORM_KIND(Type, Normal)    \
+  LOAD_TRANSFORM_KIND(Type, Unaligned) \
+  LOAD_TRANSFORM_KIND(Type, Protected)
+  LOAD_TRANSFORM_LIST(LOAD_TRANSFORM)
+#undef LOAD_TRANSFORM
+#undef LOAD_TRANSFORM_KIND
   UNREACHABLE();
 }
 
@@ -1381,6 +1473,7 @@ const uint8_t* S8x16ShuffleOf(Operator const* op) {
 #undef ATOMIC64_REPRESENTATION_LIST
 #undef SIMD_LANE_OP_LIST
 #undef STACK_SLOT_CACHED_SIZES_ALIGNMENTS_LIST
+#undef LOAD_TRANSFORM_LIST
 
 }  // namespace compiler
 }  // namespace internal

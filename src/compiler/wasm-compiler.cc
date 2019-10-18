@@ -3746,6 +3746,81 @@ Node* WasmGraphBuilder::TraceMemoryOperation(bool is_store,
   return call;
 }
 
+namespace {
+LoadTransformation GetLoadTransformRepresentation(
+    MachineType memtype, wasm::LoadTransform transform) {
+  switch (transform) {
+    case wasm::LoadTransform::kSplat: {
+      if (memtype == MachineType::Int8()) {
+        return LoadTransformation::kS8x16LoadSplat;
+      } else if (memtype == MachineType::Int16()) {
+        return LoadTransformation::kS16x8LoadSplat;
+      }
+      break;
+    }
+    case wasm::LoadTransform::kExtend: {
+      if (memtype == MachineType::Int8()) {
+        return LoadTransformation::kI16x8Load8x8S;
+      } else if (memtype == MachineType::Uint8()) {
+        return LoadTransformation::kI16x8Load8x8U;
+      }
+      break;
+    }
+    default:
+      UNREACHABLE();
+  }
+  UNREACHABLE();
+}
+}  // namespace
+
+Node* WasmGraphBuilder::LoadTransform(MachineType memtype,
+                                      wasm::LoadTransform transform,
+                                      Node* index, uint32_t offset,
+                                      uint32_t alignment,
+                                      wasm::WasmCodePosition position) {
+  Node* load;
+
+  // Wasm semantics throw on OOB. Introduce explicit bounds check and
+  // conditioning when not using the trap handler.
+  index = BoundsCheckMem(wasm::ValueTypes::MemSize(memtype), index, offset,
+                         position, kCanOmitBoundsCheck);
+
+  LoadTransformation transform =
+      GetLoadTransformRepresentation(memtype, transform);
+
+  if (memtype.representation() == MachineRepresentation::kWord8 ||
+      mcgraph()->machine()->UnalignedLoadSupported(memtype.representation())) {
+    if (use_trap_handler()) {
+      load = graph()->NewNode(
+          mcgraph()->machine()->LoadTransform(LoadKind::kProtected, transform),
+          MemBuffer(offset), index, Effect(), Control());
+      SetSourcePosition(load, position);
+    } else {
+      load = graph()->NewNode(
+          mcgraph()->machine()->LoadTransform(LoadKind::kNormal, transform),
+          MemBuffer(offset), index, Effect(), Control());
+    }
+  } else {
+    // TODO(eholk): Support unaligned loads with trap handlers.
+    DCHECK(!use_trap_handler());
+    load = graph()->NewNode(
+        mcgraph()->machine()->LoadTransform(LoadKind::kUnaligned, transform),
+        MemBuffer(offset), index, Effect(), Control());
+  }
+
+  SetEffect(load);
+
+#if defined(V8_TARGET_BIG_ENDIAN)
+  load = BuildChangeEndiannessLoad(load, memtype, wasm::ValueType::kSimd128);
+#endif
+
+  if (FLAG_trace_wasm_memory) {
+    TraceMemoryOperation(false, memtype.representation(), index, offset,
+                         position);
+  }
+  return load;
+}
+
 Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
                                 Node* index, uint32_t offset,
                                 uint32_t alignment,

@@ -285,6 +285,10 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64S1x8AllTrue:
     case kX64S8x16Swizzle:
     case kX64S8x16Shuffle:
+    case kX64S8x16LoadSplat:
+    case kX64S16x8LoadSplat:
+    case kX64I16x8Load8x8S:
+    case kX64I16x8Load8x8U:
     case kX64S32x4Swizzle:
     case kX64S32x4Shuffle:
     case kX64S16x8Blend:

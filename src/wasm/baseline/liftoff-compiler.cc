@@ -1772,6 +1772,9 @@ class LiftoffCompiler {
                            offset, decoder->position());
     }
   }
+  void LoadTransform(FullDecoder* decoder, LoadType type,
+                     const MemoryAccessImmediate<validate>& imm,
+                     const Value& index_val, Value* result) {}
 
   void StoreMem(FullDecoder* decoder, StoreType type,
                 const MemoryAccessImmediate<validate>& imm,

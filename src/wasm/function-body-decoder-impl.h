@@ -733,6 +733,8 @@ struct ControlBase {
   F(Else, Control* if_block)                                                  \
   F(LoadMem, LoadType type, const MemoryAccessImmediate<validate>& imm,       \
     const Value& index, Value* result)                                        \
+  F(LoadTransform, LoadType type, const MemoryAccessImmediate<validate>& imm, \
+    const Value& index, Value* result)                                        \
   F(StoreMem, StoreType type, const MemoryAccessImmediate<validate>& imm,     \
     const Value& index, const Value& value)                                   \
   F(CurrentMemoryPages, Value* result)                                        \
@@ -2555,6 +2557,26 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return imm.length;
   }
 
+  int DecodeLoadSplatMem(LoadType type, int prefix_len = 0) {
+    if (!CheckHasMemory()) return 0;
+    MemoryAccessImmediate<validate> imm(this, this->pc_ + prefix_len,
+                                        type.size_log_2());
+    auto index = Pop(0, kWasmI32);
+    auto* result = Push(type.value_type());
+    CALL_INTERFACE_IF_REACHABLE(LoadTransform, type, imm, index, result);
+    return imm.length;
+  }
+
+  int DecodeLoadExtendMem(LoadType type, int prefix_len = 0) {
+    if (!CheckHasMemory()) return 0;
+    MemoryAccessImmediate<validate> imm(this, this->pc_ + prefix_len,
+                                        type.size_log_2());
+    auto index = Pop(0, kWasmI32);
+    auto* result = Push(type.value_type());
+    CALL_INTERFACE_IF_REACHABLE(LoadTransform, type, imm, index, result);
+    return imm.length;
+  }
+
   int DecodeStoreMem(StoreType store, int prefix_len = 0) {
     if (!CheckHasMemory()) return 0;
     MemoryAccessImmediate<validate> imm(this, this->pc_ + prefix_len,
@@ -2736,6 +2758,18 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         break;
       case kExprS128StoreMem:
         len = DecodeStoreMem(StoreType::kS128Store, 1);
+        break;
+      case kExprS8x16LoadSplat:
+        len = DecodeLoadSplatMem(LoadType::kS128LoadSplatS8x16, 1);
+        break;
+      case kExprS16x8LoadSplat:
+        len = DecodeLoadSplatMem(LoadType::kS128LoadSplatS16x8, 1);
+        break;
+      case kExprI16x8Load8x8S:
+        len = DecodeLoadExtendMem(LoadType::kS128LoadExtendS8x8Signed, 1);
+        break;
+      case kExprI16x8Load8x8U:
+        len = DecodeLoadExtendMem(LoadType::kS128LoadExtendS8x8Unsigned, 1);
         break;
       default: {
         FunctionSig* sig = WasmOpcodes::Signature(opcode);
