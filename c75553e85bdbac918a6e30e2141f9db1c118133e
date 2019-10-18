@@ -118,6 +118,30 @@
       "revId": "c75553e85bdbac918a6e30e2141f9db1c118133e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d71ffef_86d9f221",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-18T12:50:37Z",
+      "side": 1,
+      "message": "Wouldn\u0027t adding a new MachineRepresenation affect other parts of the pipeline though? E.g representation-change.cc\nDo we want to do a change that big when we could use the Compressed representation?",
+      "parentUuid": "8d866532_a1ded842",
+      "range": {
+        "startLine": 620,
+        "startChar": 16,
+        "endLine": 626,
+        "endChar": 24
+      },
+      "revId": "c75553e85bdbac918a6e30e2141f9db1c118133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
