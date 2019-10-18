@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fb24256_a187f44a",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-18T09:56:27Z",
+      "side": 1,
+      "message": "I tried this on godbolt and it generated a loop (on gcc) or an unrolled loop (on clang) for each case. Have you considered having a switch over and unrolled loop with fallthroughs? Something like\n\n  switch (count) {\n#define CASE(N) case N: dst_u[N-1] \u003d src_u[N-1];\n    CASE(16)\n    CASE(15)\n    CASE(14)\n    CASE(13)\n    CASE(12)\n    CASE(11)\n    CASE(10)\n    CASE(9)\n    CASE(8)\n    CASE(7)\n    CASE(6)\n    CASE(5)\n    CASE(4)\n    CASE(3)\n    CASE(2)\n    CASE(1)\n    return;\n  }\n\nAs an aside, I\u0027m disappointed that we can\u0027t trust the stdlib to be the fastest possible option...",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "6fe02125ec5db12c41a8d6f7bba8221dd0b969c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
