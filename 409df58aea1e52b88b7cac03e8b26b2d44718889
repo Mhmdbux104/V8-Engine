@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f282e37_f2767031",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-18T12:41:20Z",
+      "side": 1,
+      "message": "How about replacing LoadTransformRepresentation with a struct like this:\n\nstruct LoadTransformInfo {\n  LoadTransformRepresentation representation;\n  LoadKind kind;\n};\n\nenum class LoadKind {\n  kNormal,\n  kUnaligned,\n  kProtected\n};",
+      "range": {
+        "startLine": 933,
+        "startChar": 25,
+        "endLine": 933,
+        "endChar": 52
+      },
+      "revId": "409df58aea1e52b88b7cac03e8b26b2d44718889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14223429_2f8e99a4",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-18T12:41:20Z",
+      "side": 1,
+      "message": "How about just adding a single new load opcode LoadTransform and extend the operator data to contain a struct with an additional enum field to distinguish the different cases. See the comment in machine-operator.cc.",
+      "revId": "409df58aea1e52b88b7cac03e8b26b2d44718889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
