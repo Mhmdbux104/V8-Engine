@@ -16,6 +16,24 @@
       "revId": "927ec3a2a28f9d4d99647400efcb6522f788f911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3684980a_0c3f246d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23981,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-10-18T18:06:09Z",
+      "side": 1,
+      "message": "Yes.  If I change that block to this:\n\n  TryCatch try_catch(isolate);\n  Maybe\u003cbool\u003e set_export_result \u003d\n      module-\u003eSetSyntheticModuleExport(isolate, foo_string, bar_string);\n  CHECK(set_export_result.IsNothing());\n  CHECK(try_catch.HasCaught());\n\nThen the second CHECK fails; the try_catch has caught nothing, although the Throw() call definitely occurred.",
+      "parentUuid": "9815e6e7_913b2703",
+      "revId": "927ec3a2a28f9d4d99647400efcb6522f788f911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
