@@ -8115,6 +8115,9 @@ class V8_EXPORT Isolate {
    * responsiblity to make this call at a time which does not
    * interrupt synchronous ECMAScript code execution.
    */
+  V8_DEPRECATED(
+      "V8 will automatically clear kept objects after flushing the microtask "
+      "queue")
   void ClearKeptObjects();
 
   /**

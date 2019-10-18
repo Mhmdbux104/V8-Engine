@@ -41,6 +41,7 @@ class V8_EXPORT_PRIVATE MicrotaskQueue final : public v8::MicrotaskQueue {
   void EnqueueMicrotask(v8::Isolate* isolate, v8::MicrotaskCallback callback,
                         void* data) override;
   void PerformCheckpoint(v8::Isolate* isolate) override;
+  void PerformCheckpoint(Isolate* isolate);
 
   void EnqueueMicrotask(Microtask microtask);
   void AddMicrotasksCompletedCallback(
