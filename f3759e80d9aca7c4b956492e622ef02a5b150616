@@ -34,6 +34,24 @@
       "revId": "f3759e80d9aca7c4b956492e622ef02a5b150616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af2bb6f_011d4be7",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-18T22:14:36Z",
+      "side": 1,
+      "message": "You could also have different codegen for when dst \u003d\u003d src, but you probably also need a temp register in that case to generate the mask, and still two instructions so either way may be fine.",
+      "parentUuid": "6c59356d_6dcf6a0f",
+      "revId": "f3759e80d9aca7c4b956492e622ef02a5b150616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
