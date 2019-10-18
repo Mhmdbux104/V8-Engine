@@ -16,6 +16,24 @@
       "revId": "f3759e80d9aca7c4b956492e622ef02a5b150616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c59356d_6dcf6a0f",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-18T21:16:51Z",
+      "side": 1,
+      "message": "The codegen uses pxor(dst, dst), then psubq(dst, src), if dst \u003d\u003d src then we zeroed away everything.",
+      "parentUuid": "83b36d21_060deb84",
+      "revId": "f3759e80d9aca7c4b956492e622ef02a5b150616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
