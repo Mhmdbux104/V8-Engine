@@ -22,6 +22,30 @@
       "revId": "6fe02125ec5db12c41a8d6f7bba8221dd0b969c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead287b7_983ab31a",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-18T10:36:44Z",
+      "side": 1,
+      "message": "Totally agree with the side note. I have an item on my TODO list to check whether we could contribute this to the stdlib.\n\nApart from that, the compiler explorer output is indeed very interesting. Changing the macro to just to \"std::copy_n(src_u, N, dst_u);\" makes the code way more compact by merging the individual byte-wise copies. I would have expected the compiler to do that anyway. Now I need to start up the Atom PC again to check whether that is even faster :)",
+      "parentUuid": "1fb24256_a187f44a",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "6fe02125ec5db12c41a8d6f7bba8221dd0b969c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
