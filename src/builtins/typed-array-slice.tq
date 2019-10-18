@@ -86,7 +86,7 @@ namespace typed_array_slice {
     // 9. Let A be ? TypedArraySpeciesCreate(O, « count »).
     const dest: JSTypedArray =
         typed_array_createtypedarray::TypedArraySpeciesCreateByLength(
-            kBuiltinName, src, count);
+            kBuiltinName, src, Convert<uintptr>(count));
 
     if (count > 0) {
       try {
