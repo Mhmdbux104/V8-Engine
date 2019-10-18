@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5342c9d7_d250fb22",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-10-18T17:44:59Z",
+      "side": 1,
+      "message": "I like this idea a lot, thanks.",
+      "parentUuid": "3043a065_2fab084f",
+      "revId": "82fc6285df8a4fd0cbc365f6f1feeeee2ded6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0129a98f_fcf4df4a",
         "filename": "src/objects/synthetic-module.h",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "82fc6285df8a4fd0cbc365f6f1feeeee2ded6e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefe9ad8_b3c8b0f9",
+        "filename": "src/objects/synthetic-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-10-18T17:44:59Z",
+      "side": 1,
+      "message": "How about SetExportStrict for the one that CHECKs?",
+      "parentUuid": "0129a98f_fcf4df4a",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "82fc6285df8a4fd0cbc365f6f1feeeee2ded6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
