@@ -107,6 +107,7 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
       outer_scope->is_class_scope() &&
       outer_scope->AsClassScope()->IsParsingHeritage();
   outer_scope_->AddInnerScope(this);
+  is_repl_mode_scope_ = outer_scope_->is_repl_mode_scope();
 }
 
 DeclarationScope::DeclarationScope(Zone* zone,
@@ -307,6 +308,7 @@ void Scope::SetDefaults() {
   private_name_lookup_skips_outer_class_ = false;
 
   must_use_preparsed_scope_data_ = false;
+  is_repl_mode_scope_ = false;
 }
 
 bool Scope::HasSimpleParameters() {
@@ -366,6 +368,9 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
       // avoid nesting script scopes.
       if (deserialization_mode == DeserializationMode::kIncludingVariables) {
         script_scope->SetScriptScopeInfo(handle(scope_info, isolate));
+        if (scope_info.IsREPLModeScope()) {
+          script_scope->set_is_repl_mode_scope();
+        }
       }
       DCHECK(!scope_info.HasOuterScopeInfo());
       break;
@@ -2153,6 +2158,13 @@ bool Scope::MustAllocateInContext(Variable* var) {
   return var->has_forced_context_allocation() || inner_scope_calls_eval_;
 }
 
+bool Scope::MustBeUnallocatedForREPLMode(Variable* var) {
+  if (is_script_scope() && is_repl_mode_scope() &&
+      var->mode() == VariableMode::kLet) {
+    return true;
+  }
+  return false;
+}
 
 void Scope::AllocateStackSlot(Variable* var) {
   if (is_block_scope()) {
@@ -2229,6 +2241,8 @@ void DeclarationScope::AllocateReceiver() {
 void Scope::AllocateNonParameterLocal(Variable* var) {
   DCHECK_EQ(var->scope(), this);
   if (var->IsUnallocated() && MustAllocate(var)) {
+    if (MustBeUnallocatedForREPLMode(var)) return;
+
     if (MustAllocateInContext(var)) {
       AllocateHeapSlot(var);
       DCHECK_IMPLIES(is_catch_scope(),
