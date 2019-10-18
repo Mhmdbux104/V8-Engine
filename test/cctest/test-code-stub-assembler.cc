@@ -2621,8 +2621,8 @@ TEST(CreatePromiseGetCapabilitiesExecutorContext) {
       capability, PromiseCapability::kResolveOffset, m.UndefinedConstant());
   m.StoreObjectFieldNoWriteBarrier(capability, PromiseCapability::kRejectOffset,
                                    m.UndefinedConstant());
-  Node* const executor_context =
-      m.CreatePromiseGetCapabilitiesExecutorContext(capability, native_context);
+  Node* const executor_context = m.CreatePromiseGetCapabilitiesExecutorContext(
+      m.CAST(capability), native_context);
   m.Return(executor_context);
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);

@@ -874,6 +874,18 @@ const REGEXP_LAST_MATCH_INFO_INDEX: constexpr NativeContextSlot
     generates 'Context::REGEXP_LAST_MATCH_INFO_INDEX';
 const INITIAL_STRING_ITERATOR_MAP_INDEX: constexpr NativeContextSlot
     generates 'Context::INITIAL_STRING_ITERATOR_MAP_INDEX';
+const PROMISE_FUNCTION_INDEX: constexpr NativeContextSlot
+    generates 'Context::PROMISE_FUNCTION_INDEX';
+const STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX: constexpr NativeContextSlot
+    generates 'Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX';
+const PROMISE_CAPABILITY_DEFAULT_RESOLVE_SHARED_FUN_INDEX:
+    constexpr NativeContextSlot
+    generates 'Context::PROMISE_CAPABILITY_DEFAULT_RESOLVE_SHARED_FUN_INDEX';
+const PROMISE_CAPABILITY_DEFAULT_REJECT_SHARED_FUN_INDEX:
+    constexpr NativeContextSlot
+    generates 'Context::PROMISE_CAPABILITY_DEFAULT_REJECT_SHARED_FUN_INDEX';
+const PROMISE_GET_CAPABILITIES_EXECUTOR_SHARED_FUN: constexpr NativeContextSlot
+    generates 'Context::PROMISE_GET_CAPABILITIES_EXECUTOR_SHARED_FUN';
 extern operator '[]' macro LoadContextElement(
     NativeContext, NativeContextSlot): Object;
 extern operator '[]=' macro StoreContextElement(
@@ -882,12 +894,15 @@ extern operator '[]=' macro StoreContextElement(
 type ContextSlot generates 'TNode<IntPtrT>' constexpr 'int32_t';
 const PROXY_SLOT: constexpr ContextSlot
     generates 'Context::MIN_CONTEXT_SLOTS';
+const MIN_CONTEXT_SLOTS: constexpr ContextSlot
+    generates 'Context::MIN_CONTEXT_SLOTS';
 extern operator '[]' macro LoadContextElement(Context, ContextSlot): Object;
 extern operator '[]=' macro StoreContextElement(
     Context, ContextSlot, Object): void;
 
 extern operator '[]' macro LoadContextElement(Context, intptr): Object;
 extern operator '[]' macro LoadContextElement(Context, Smi): Object;
+extern macro LoadRoot(constexpr RootIndex): Object;
 
 extern class JSArrayBuffer extends JSObject {
   byte_length: uintptr;
@@ -1358,6 +1373,8 @@ const kEmptyFixedArrayRootIndex:
     constexpr RootIndex generates 'RootIndex::kEmptyFixedArray';
 const kTheHoleValueRootIndex:
     constexpr RootIndex generates 'RootIndex::kTheHoleValue';
+const kPromiseCapabilityMapRootIndex: constexpr RootIndex
+    generates 'RootIndex::kPromiseCapabilityMap';
 
 const kInvalidArrayBufferLength: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidArrayBufferLength';
@@ -1399,6 +1416,10 @@ const kBigIntMaxLength: constexpr intptr
     generates 'BigInt::kMaxLength';
 const kBigIntTooBig: constexpr MessageTemplate
     generates 'MessageTemplate::kBigIntTooBig';
+const kNotConstructor: constexpr MessageTemplate
+    generates 'MessageTemplate::kNotConstructor';
+const kPromiseNonCallable: constexpr MessageTemplate
+    generates 'MessageTemplate::kPromiseNonCallable';
 
 const kMaxArrayIndex:
     constexpr uint32 generates 'JSArray::kMaxArrayIndex';
@@ -2759,6 +2780,19 @@ Cast<Smi | PromiseReaction>(o: Object): Smi |
   }
 }
 
+Cast<PromiseCapability>(o: HeapObject): PromiseCapability labels CastError {
+  if (IsPromiseCapability(o)) return %RawDownCast<PromiseCapability>(o);
+  goto CastError;
+}
+
+Cast<SharedFunctionInfo>(o: HeapObject): SharedFunctionInfo labels CastError {
+  if (IsSharedFunctionInfo(o)) return %RawDownCast<SharedFunctionInfo>(o);
+  goto CastError;
+}
+
+extern macro Allocate(intptr): HeapObject;
+extern macro AllocateFunctionWithMapAndContext(
+    Map, SharedFunctionInfo, Context): JSFunction;
 extern macro AllocateHeapNumberWithValue(float64): HeapNumber;
 extern macro ChangeInt32ToTagged(int32): Number;
 extern macro ChangeUint32ToTagged(uint32): Number;
@@ -3554,7 +3588,9 @@ extern macro IsSymbol(HeapObject): bool;
 extern macro IsJSArrayMap(Map): bool;
 extern macro IsExtensibleMap(Map): bool;
 extern macro IsJSPrimitiveWrapper(HeapObject): bool;
+extern macro IsPromiseCapability(HeapObject): bool;
 extern macro IsPromiseReaction(HeapObject): bool;
+extern macro IsSharedFunctionInfo(HeapObject): bool;
 extern macro IsCustomElementsReceiverInstanceType(int32): bool;
 extern macro Typeof(JSAny): String;
 
