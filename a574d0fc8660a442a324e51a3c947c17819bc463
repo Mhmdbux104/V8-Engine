@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce81736d_9f55227a",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-18T06:51:50Z",
+      "side": 1,
+      "message": "nit: Maybe we could add a variable here for test262_version?",
+      "revId": "a574d0fc8660a442a324e51a3c947c17819bc463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
