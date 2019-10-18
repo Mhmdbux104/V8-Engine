@@ -38,6 +38,7 @@
 #include "src/objects/js-collection-inl.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-date-time-format-inl.h"
+#include "src/objects/js-display-names-inl.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-generator-inl.h"
 #ifdef V8_INTL_SUPPORT
@@ -434,6 +435,9 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
       break;
     case JS_DATE_TIME_FORMAT_TYPE:
       JSDateTimeFormat::cast(*this).JSDateTimeFormatVerify(isolate);
+      break;
+    case JS_DISPLAY_NAMES_TYPE:
+      JSDisplayNames::cast(*this).JSDisplayNamesVerify(isolate);
       break;
     case JS_LIST_FORMAT_TYPE:
       JSListFormat::cast(*this).JSListFormatVerify(isolate);
@@ -1765,6 +1769,8 @@ USE_TORQUE_VERIFIER(JSV8BreakIterator)
 USE_TORQUE_VERIFIER(JSCollator)
 
 USE_TORQUE_VERIFIER(JSDateTimeFormat)
+
+USE_TORQUE_VERIFIER(JSDisplayNames)
 
 USE_TORQUE_VERIFIER(JSListFormat)
 
