@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7ccb624f_aa5a58dc",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-18T09:42:50Z",
+      "side": 1,
+      "message": "As discussed offline, we must remember to revisit this before allowing larger-than-Smi TypedArray lengths, in one of the following ways:\n(1) at least verify that it crashes in a safe way\n(2) consider throwing a RangeError instead of crashing\n(3) ideally adapt the implementation to avoid the limitation, e.g. by allocating a TypedArray instead of a GrowableFixedArray as {kept}.",
+      "parentUuid": "3653ae5a_572360e5",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "7d33114a7f7deaef83a650a7e5b02f715d7ddcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03d02da6_048d3a12",
         "filename": "src/builtins/typed-array-filter.tq",
         "patchSetId": 2
