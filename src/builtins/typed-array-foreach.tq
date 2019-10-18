@@ -4,8 +4,9 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_foreach {
-  const kBuiltinName: constexpr string = '%TypedArray%.prototype.forEach';
+namespace typed_array {
+  const kBuiltinNameForEach: constexpr string =
+      '%TypedArray%.prototype.forEach';
 
   transitioning macro ForEachAllElements(implicit context: Context)(
       array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
@@ -31,7 +32,6 @@ namespace typed_array_foreach {
       ...arguments): Undefined {
     // arguments[0] = callback
     // arguments[1] = this_arg.
-
     try {
       const array: JSTypedArray = Cast<JSTypedArray>(receiver)
           otherwise NotTypedArray;
@@ -45,10 +45,10 @@ namespace typed_array_foreach {
       ThrowTypeError(kCalledNonCallable, arguments[0]);
     }
     label NotTypedArray deferred {
-      ThrowTypeError(kNotTypedArray, kBuiltinName);
+      ThrowTypeError(kNotTypedArray, kBuiltinNameForEach);
     }
     label IsDetached deferred {
-      ThrowTypeError(kDetachedOperation, kBuiltinName);
+      ThrowTypeError(kDetachedOperation, kBuiltinNameForEach);
     }
   }
 }
