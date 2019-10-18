@@ -13,6 +13,8 @@
 #include "src/compiler/backend/arm64/unwinding-info-writer-arm64.h"
 #elif V8_TARGET_ARCH_X64
 #include "src/compiler/backend/x64/unwinding-info-writer-x64.h"
+#elif V8_TARGET_ARCH_S390
+#include "src/compiler/backend/s390/unwinding-info-writer-s390.h"
 #else
 
 // Placeholder for unsupported architectures.
