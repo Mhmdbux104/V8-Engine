@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "63442270_e867e515",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-10-18T18:29:44Z",
+      "side": 1,
+      "message": "My hunch is that the problem you\u0027re running into with TryCatch is because this method isn\u0027t using enough of the right machinery. You need to use ENTER_V8(), and then RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool). See for example what Module::InstantiateModule does.",
+      "revId": "927ec3a2a28f9d4d99647400efcb6522f788f911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9815e6e7_913b2703",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 3
