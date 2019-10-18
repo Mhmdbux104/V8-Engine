@@ -180,7 +180,8 @@ export class Resizer {
     this.resizerLeft.classed("snapped", leftSnapped);
     this.resizerRight.classed("snapped", rightSnapped);
     this.left.style.width = this.sepLeft + 'px';
-    this.middle.style.width = (this.sepRight - this.sepLeft) + 'px';
+    // Those 10 pixels is the width of the resizer to the right.
+    this.middle.style.width = (this.sepRight - this.sepLeft - 10) + 'px';
     this.right.style.width = (this.clientWidth - this.sepRight) + 'px';
     this.resizerLeft.style('left', this.sepLeft + 'px');
     this.resizerRight.style('right', (this.clientWidth - this.sepRight - 1) + 'px');

@@ -380,8 +380,7 @@ input:hover,
   background: rgba(100%, 100%, 100%);
   box-sizing: border-box;
   padding: 3px;
-  margin-left: 4px;
-  margin-right: 4px;
+  margin-left: 10px;
   overflow-x: hidden;
 }
 
@@ -432,25 +431,14 @@ text {
 .resizer {
   position: absolute;
   z-index: 10;
-  width: 4px;
+  width: 10px;
   height: 100%;
   background: #a0a0a0;
   cursor: pointer;
 }
 
-.resizer.snapped {
-  width: 12px;
-}
-
-.resizer.snapped:hover {
-  width: 12px;
-  margin-left: 0px;
-}
-
 .resizer:hover,
 .resizer.dragged {
-  width: 10px;
-  margin-left: -4px;
   background: orange;
 }
 
