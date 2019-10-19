@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95bb5b72_58e45499",
+        "filename": "src/codegen/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4772,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2019-10-19T03:51:29Z",
+      "side": 1,
+      "message": "提取loadmap，并在需要的地方调用\n\nLw；\n使用cp上下文寄存器",
+      "range": {
+        "startLine": 4772,
+        "startChar": 10,
+        "endLine": 4772,
+        "endChar": 25
+      },
+      "revId": "48224f0ea91f992779f348e3f7531dc4d7aed75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed32b398_d4d92538",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5092,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2019-10-19T03:51:29Z",
+      "side": 1,
+      "message": "提取loadMap函数，并在其他需要的位置调用；\nLd；\n使用cp全局寄存器得到上下文",
+      "range": {
+        "startLine": 5092,
+        "startChar": 2,
+        "endLine": 5092,
+        "endChar": 40
+      },
+      "revId": "48224f0ea91f992779f348e3f7531dc4d7aed75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
