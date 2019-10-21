@@ -2034,6 +2034,7 @@ extern operator '~' macro ConstexprWordNot(constexpr uintptr):
 extern operator '==' macro Float64Equal(float64, float64): bool;
 extern operator '!=' macro Float64NotEqual(float64, float64): bool;
 extern operator '>' macro Float64GreaterThan(float64, float64): bool;
+extern operator '>=' macro Float64GreaterThanOrEqual(float64, float64): bool;
 extern operator '<' macro Float64LessThan(float64, float64): bool;
 extern operator '<=' macro Float64LessThanOrEqual(float64, float64): bool;
 
@@ -2190,6 +2191,9 @@ extern operator '.instanceType' macro LoadInstanceType(HeapObject):
     InstanceType;
 
 extern operator '.length_intptr' macro LoadStringLengthAsWord(String): intptr;
+operator '.length_uintptr' macro LoadStringLengthAsUintPtr(s: String): uintptr {
+  return Unsigned(s.length_intptr);
+}
 extern operator '.length_uint32' macro LoadStringLengthAsWord32(String): uint32;
 extern operator '.length_smi' macro LoadStringLengthAsSmi(String): Smi;
 
@@ -3701,6 +3705,54 @@ macro ConvertToRelativeIndex(indexNumber: Number, lengthIntPtr: intptr):
         return Signed(ChangeFloat64ToUintPtr(
             indexDouble < lengthDouble ? indexDouble : lengthDouble));
       }
+    }
+  }
+}
+
+// After converting an index to an signed integer, clamps it to the provided
+// range:
+// return min(max(index, minIndex), maxIndex)
+@export
+transitioning macro ClampToIndexRange(implicit context: Context)(
+    index: JSAny, minIndex: uintptr, maxIndex: uintptr): uintptr {
+  const indexNumber: Number =
+      ToInteger_Inline(context, index, kTruncateMinusZero);
+  return ClampToIndexRange(indexNumber, minIndex, maxIndex);
+}
+
+// Clamps given signed indexNumber to the provided range:
+// return min(max(index, minIndex), maxIndex)
+@export
+macro ClampToIndexRange(
+    indexNumber: Number, minIndex: uintptr, maxIndex: uintptr): uintptr {
+  assert(minIndex <= maxIndex);
+  typeswitch (indexNumber) {
+    case (indexSmi: Smi): {
+      const indexIntPtr: intptr = Convert<intptr>(indexSmi);
+      if (indexIntPtr < 0) {
+        return minIndex;
+
+      } else {
+        const index: uintptr = Unsigned(indexIntPtr);
+        if (index <= minIndex) return minIndex;
+        if (index >= maxIndex) return maxIndex;
+        return index;
+      }
+    }
+    case (indexHeapNumber: HeapNumber): {
+      const indexDouble: float64 = Convert<float64>(indexHeapNumber);
+      // NaNs must already be handled by ClampToIndexRange() version
+      // above accepting JSAny indices.
+      assert(indexDouble == indexDouble);
+      const minIndexDouble: float64 = Convert<float64>(minIndex);
+      assert(minIndexDouble <= kMaxSafeInteger);
+      if (indexDouble <= minIndexDouble) return minIndex;
+
+      const maxIndexDouble: float64 = Convert<float64>(maxIndex);
+      assert(maxIndexDouble <= kMaxSafeInteger);
+      if (indexDouble >= maxIndexDouble) return maxIndex;
+
+      return ChangeFloat64ToUintPtr(indexDouble);
     }
   }
 }
