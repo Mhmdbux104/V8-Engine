@@ -3277,8 +3277,15 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
         if (is_optional) {
           DCHECK_EQ(scanner()->current_token(), Token::QUESTION_PERIOD);
           int pos = position();
-          ExpressionT key = ParsePropertyOrPrivatePropertyName();
-          result = factory()->NewProperty(result, key, pos, is_optional);
+          Token::Value next = Next();
+          if (V8_LIKELY(Token::IsPropertyName(next))) {
+            IdentifierT name = impl()->GetSymbol();
+            ExpressionT key = factory()->NewStringLiteral(name, position());
+            result = factory()->NewProperty(result, key, pos, is_optional);
+          } else {
+            ReportUnexpectedToken(next);
+            result = impl()->NullExpression();
+          }
           break;
         }
         if (optional_chaining) {
