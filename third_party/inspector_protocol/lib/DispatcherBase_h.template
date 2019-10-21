@@ -128,8 +128,8 @@ private:
 class InternalResponse : public Serializable {
     PROTOCOL_DISALLOW_COPY(InternalResponse);
 public:
-    static std::unique_ptr<Serializable> createResponse(int callId, std::unique_ptr<Serializable> params);
-    static std::unique_ptr<Serializable> createNotification(const String& notification, std::unique_ptr<Serializable> params = nullptr);
+    static std::unique_ptr<Serializable> createResponse(int callId, std::unique_ptr<DictionaryValue> params);
+    static std::unique_ptr<Serializable> createNotification(const String& notification, std::unique_ptr<DictionaryValue> params = nullptr);
     static std::unique_ptr<Serializable> createErrorResponse(int callId, DispatchResponse::ErrorCode code, const String& message);
 
     std::vector<uint8_t> serializeToBinary() override;
@@ -137,11 +137,11 @@ public:
     ~InternalResponse() override {}
 
 private:
-    InternalResponse(int callId, const String& notification, std::unique_ptr<Serializable> params);
+    InternalResponse(int callId, const String& notification, std::unique_ptr<DictionaryValue> params);
 
     int m_callId;
     String m_notification;
-    std::unique_ptr<Serializable> m_params;
+    std::unique_ptr<DictionaryValue> m_params;
 };
 
 class InternalRawNotification : public Serializable {
