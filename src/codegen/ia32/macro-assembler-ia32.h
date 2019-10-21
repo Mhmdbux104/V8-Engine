@@ -334,7 +334,14 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   AVX_PACKED_OP3(Minpd, minpd)
   AVX_PACKED_OP3(Maxpd, maxpd)
   AVX_PACKED_OP3(Cmpunordpd, cmpunordpd)
+  AVX_PACKED_OP3(Psllq, psllq)
+  AVX_PACKED_OP3(Psrlq, psrlq)
 #undef AVX_PACKED_OP3
+
+#define AVX_PACKED_OP3_UINT8(macro_name, name) \
+  AVX_PACKED_OP3_WITH_TYPE(macro_name, name, XMMRegister, uint8_t)
+
+  AVX_PACKED_OP3_UINT8(Psllq, psllq)
 #undef AVX_PACKED_OP3_WITH_TYPE
 
 // Non-SSE2 instructions.
