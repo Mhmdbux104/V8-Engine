@@ -134,6 +134,30 @@
       "revId": "336a264ec7fd7c9bf0986bc29a5848c6740f7c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e306ef_8cb47d5d",
+        "filename": "src/diagnostics/unwinder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-21T10:51:24Z",
+      "side": 1,
+      "message": "Great thanks for the explanation",
+      "parentUuid": "83efbaa0_f6ba753e",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "336a264ec7fd7c9bf0986bc29a5848c6740f7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
