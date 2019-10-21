@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a9cdfed_8ac5755d",
+        "filename": "src/compiler/backend/x64/instruction-scheduler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T14:07:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be added next to the other load instructions?",
+      "revId": "c1adb117f50d0e7ee3c8f71f0a7ba15132aa36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f581c7_28eca0ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T14:07:28Z",
+      "side": 1,
+      "message": "Could you extract a \"GetLoadKind\" function, similar to the GetLoadTranformationRerpresentation function? Then you would create a load operator in a single line here. {SetSourcePosition} could be called conditionally afterwards.",
+      "range": {
+        "startLine": 3795,
+        "startChar": 47,
+        "endLine": 3795,
+        "endChar": 66
+      },
+      "revId": "c1adb117f50d0e7ee3c8f71f0a7ba15132aa36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9cde41_1e5c27ed",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T14:07:28Z",
+      "side": 1,
+      "message": "I would have assumed you should call {unsupported()} here. Do you have a reason why you don\u0027t do it? (just a nit for a potential production implementation).",
+      "revId": "c1adb117f50d0e7ee3c8f71f0a7ba15132aa36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
