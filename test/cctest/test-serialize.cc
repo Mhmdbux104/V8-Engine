@@ -828,14 +828,23 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobWithIrregexpCodeClearCode) {
 
 UNINITIALIZED_TEST(SnapshotChecksum) {
   DisableAlwaysOpt();
-  const char* source1 = "function f() { return 42; }";
+  v8::Isolate* isolate = TestSerializer::NewIsolateInitialized();
+  StartupBlobs blobs = Serialize(isolate);
+  isolate->Dispose();
+  ReadOnlyHeap::ClearSharedHeapForTest();
+  SnapshotData startup_snapshot(blobs.startup);
+  SnapshotData read_only_snapshot(blobs.read_only);
 
-  DisableEmbeddedBlobRefcounting();
-  v8::StartupData data1 = CreateSnapshotDataBlob(source1);
-  CHECK(i::Snapshot::VerifyChecksum(&data1));
-  const_cast<char*>(data1.data)[142] = data1.data[142] ^ 4;  // Flip a bit.
-  CHECK(!i::Snapshot::VerifyChecksum(&data1));
-  delete[] data1.data;  // We can dispose of the snapshot blob now.
+  // Bit flipping Startup, leaving Read-Only.
+  int random_spot = 147;
+  CHECK(random_spot < blobs.startup.length());
+  const_cast<byte*>(blobs.startup.begin())[random_spot] =
+      blobs.startup[147] ^ 4;
+  StartupDeserializer startup_deserializer(&startup_snapshot);
+  CHECK(!startup_deserializer.DecompressSuccessful());
+  ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot);
+  CHECK(read_only_deserializer.DecompressSuccessful());
+  blobs.Dispose();
   FreeCurrentEmbeddedBlob();
 }
 
@@ -2457,7 +2466,9 @@ TEST(CodeSerializerBitFlip) {
   v8::ScriptCompiler::CachedData* cache = CompileRunAndProduceCache(source);
 
   // Random bit flip.
-  const_cast<uint8_t*>(cache->data)[337] ^= 0x40;
+  int random_spot = 121;
+  CHECK(random_spot < cache->length);
+  const_cast<uint8_t*>(cache->data)[random_spot] ^= 0x40;
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();

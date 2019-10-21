@@ -82,9 +82,8 @@ class SerializedCodeData : public SerializedData {
     VERSION_MISMATCH = 2,
     SOURCE_MISMATCH = 3,
     FLAGS_MISMATCH = 5,
-    CHECKSUM_MISMATCH = 6,
-    INVALID_HEADER = 7,
-    LENGTH_MISMATCH = 8
+    INVALID_HEADER = 6,
+    LENGTH_MISMATCH = 7
   };
 
   // The data header consists of uint32_t-sized entries:
@@ -94,8 +93,6 @@ class SerializedCodeData : public SerializedData {
   // [3] flag hash
   // [4] number of reservation size entries
   // [5] payload length
-  // [6] payload checksum part A
-  // [7] payload checksum part B
   // ...  reservations
   // ...  code stub keys
   // ...  serialized payload
@@ -105,12 +102,8 @@ class SerializedCodeData : public SerializedData {
   static const uint32_t kNumReservationsOffset = kFlagHashOffset + kUInt32Size;
   static const uint32_t kPayloadLengthOffset =
       kNumReservationsOffset + kUInt32Size;
-  static const uint32_t kChecksumPartAOffset =
-      kPayloadLengthOffset + kUInt32Size;
-  static const uint32_t kChecksumPartBOffset =
-      kChecksumPartAOffset + kUInt32Size;
   static const uint32_t kUnalignedHeaderSize =
-      kChecksumPartBOffset + kUInt32Size;
+      kPayloadLengthOffset + kUInt32Size;
   static const uint32_t kHeaderSize = POINTER_SIZE_ALIGN(kUnalignedHeaderSize);
 
   // Used when consuming.
@@ -127,6 +120,8 @@ class SerializedCodeData : public SerializedData {
   ScriptData* GetScriptData();
 
   std::vector<Reservation> Reservations() const;
+
+  // Memory returned is owned by the caller.
   Vector<const byte> Payload() const;
 
   static uint32_t SourceHash(Handle<String> source,
@@ -136,10 +131,6 @@ class SerializedCodeData : public SerializedData {
   explicit SerializedCodeData(ScriptData* data);
   SerializedCodeData(const byte* data, int size)
       : SerializedData(const_cast<byte*>(data), size) {}
-
-  Vector<const byte> ChecksummedContent() const {
-    return Vector<const byte>(data_ + kHeaderSize, size_ - kHeaderSize);
-  }
 
   SanityCheckResult SanityCheck(Isolate* isolate,
                                 uint32_t expected_source_hash) const;

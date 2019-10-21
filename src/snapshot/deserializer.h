@@ -41,6 +41,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   ~Deserializer() override;
 
   void SetRehashability(bool v) { can_rehash_ = v; }
+  bool DecompressSuccessful() const { return decompress_successful_; }
   std::pair<uint32_t, uint32_t> GetChecksum() const {
     return source_.GetChecksum();
   }
@@ -50,7 +51,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   template <class Data>
   Deserializer(Data* data, bool deserializing_user_code)
       : isolate_(nullptr),
-        source_(data->Payload()),
+        source_(data->Payload(), true),
         magic_number_(data->GetMagicNumber()),
         deserializing_user_code_(deserializing_user_code),
         can_rehash_(false) {
@@ -58,6 +59,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
     // We start the indices here at 1, so that we can distinguish between an
     // actual index and a nullptr in a deserialized object requiring fix-up.
     backing_stores_.push_back({});
+    decompress_successful_ = !source_.IsEmpty();
   }
 
   void Initialize(Isolate* isolate);
@@ -178,6 +180,8 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
 
   DeserializerAllocator allocator_;
   const bool deserializing_user_code_;
+
+  bool decompress_successful_;
 
   // TODO(6593): generalize rehashing, and remove this flag.
   bool can_rehash_;
