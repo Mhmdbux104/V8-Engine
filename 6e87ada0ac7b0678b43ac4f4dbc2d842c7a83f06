@@ -16,6 +16,24 @@
       "revId": "6e87ada0ac7b0678b43ac4f4dbc2d842c7a83f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42ba8ff_34961efa",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T14:14:17Z",
+      "side": 1,
+      "message": "I ended up moving this inside the if since the increment is more expensive on arm/arm64. We can always move it back out later if needed.",
+      "parentUuid": "42e6086c_69cf8567",
+      "revId": "6e87ada0ac7b0678b43ac4f4dbc2d842c7a83f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
