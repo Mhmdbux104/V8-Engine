@@ -5,6 +5,7 @@
 #ifndef V8_SNAPSHOT_OBJECT_DESERIALIZER_H_
 #define V8_SNAPSHOT_OBJECT_DESERIALIZER_H_
 
+#include "src/snapshot/code-serializer.h"
 #include "src/snapshot/deserializer.h"
 
 namespace v8 {
@@ -17,7 +18,8 @@ class SharedFunctionInfo;
 class ObjectDeserializer final : public Deserializer {
  public:
   static MaybeHandle<SharedFunctionInfo> DeserializeSharedFunctionInfo(
-      Isolate* isolate, const SerializedCodeData* data, Handle<String> source);
+      Isolate* isolate, const SerializedCodeData* data, Handle<String> source,
+      ScriptData* script_data);
 
  private:
   explicit ObjectDeserializer(const SerializedCodeData* data);

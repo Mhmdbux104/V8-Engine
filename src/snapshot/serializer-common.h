@@ -347,6 +347,11 @@ class SerializedData {
   }
 
   void AllocateData(uint32_t size);
+  void ReallocateData(uint32_t size);
+
+  Vector<const byte> DecompressPayload(int offset, int length) const;
+  uint32_t CompressPayload(const byte* payload, uint32_t payload_length,
+                           uint32_t header_size);
 
   void SetMagicNumber() { SetHeaderValue(kMagicNumberOffset, kMagicNumber); }
 
@@ -355,6 +360,7 @@ class SerializedData {
   bool owns_data_;
 
  private:
+  uint32_t GetUncompressedSize(byte* compressed_data, uint32_t length) const;
   DISALLOW_COPY_AND_ASSIGN(SerializedData);
 };
 
@@ -369,13 +375,6 @@ class Checksum {
     // Fletcher's checksum. Modified to reduce 64-bit sums to 32-bit.
     uintptr_t a = 1;
     uintptr_t b = 0;
-    // TODO(jgruber, v8:9171): The following DCHECK should ideally hold since we
-    // access payload through an uintptr_t pointer later on; and some
-    // architectures, e.g. arm, may generate instructions that expect correct
-    // alignment. However, we do not control alignment for external snapshots.
-    // DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload.begin()),
-    //                  kIntptrSize));
-    DCHECK(IsAligned(payload.length(), kIntptrSize));
     const uintptr_t* cur = reinterpret_cast<const uintptr_t*>(payload.begin());
     const uintptr_t* end = cur + payload.length() / kIntptrSize;
     while (cur < end) {
