@@ -3642,6 +3642,11 @@ int Shell::Main(int argc, char* argv[]) {
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
 
+  reinterpret_cast<i::Isolate*>(isolate)
+      ->builtins()
+      ->builtin(v8::internal::Builtins::kCallProperty1Handler)
+      .Print();
+
   D8Console console(isolate);
   {
     Isolate::Scope scope(isolate);
