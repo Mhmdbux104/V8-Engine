@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12bca412_9a9017e5",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-21T15:36:03Z",
+      "side": 1,
+      "message": "This line is worth calling out with an explanatory comment as it almost seems like a sanity check but is necessary to stop cycles being created for expressions like:\n\n(((x)))",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "1f4ab3806922139d399ca4f218d84aa4bbe79eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
