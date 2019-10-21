@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "293b3b34_2af069dc",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T16:11:02Z",
+      "side": 1,
+      "message": "It\u0027s weird to write \"in rare cases\" here. I don\u0027t see what kind of information it adds here, so IMO its better to delete it.",
+      "range": {
+        "startLine": 4853,
+        "startChar": 25,
+        "endLine": 4853,
+        "endChar": 38
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c608c00_9f88a3dd",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5024,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T16:11:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 5024,
+        "startChar": 27,
+        "endLine": 5024,
+        "endChar": 38
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "453705ec_a23a657f",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5028,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T16:11:02Z",
+      "side": 1,
+      "message": "\"any V8 API function\"",
+      "range": {
+        "startLine": 5028,
+        "startChar": 47,
+        "endLine": 5028,
+        "endChar": 75
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b56b9877_7896cc8e",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5491,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T16:11:02Z",
+      "side": 1,
+      "message": "with an out-of-memory error.",
+      "range": {
+        "startLine": 5491,
+        "startChar": 29,
+        "endLine": 5491,
+        "endChar": 30
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b607cc_1e0685e2",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5497,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T16:11:02Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 5497,
+        "startChar": 27,
+        "endLine": 5497,
+        "endChar": 38
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceff8ec3_da5ef0c7",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5501,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T16:11:02Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 5501,
+        "startChar": 47,
+        "endLine": 5501,
+        "endChar": 70
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc69fae_3f7beb6d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7463,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-21T16:11:02Z",
+      "side": 1,
+      "message": "The current WTF::ArrayBuffer implementation allows to allocate uninitialized memory. I don\u0027t know if this is performance relevant. I think it\u0027s okay if we don\u0027t offer this option for now, and only add it if we see that it is relevant. What do you think?",
+      "range": {
+        "startLine": 7463,
+        "startChar": 52,
+        "endLine": 7463,
+        "endChar": 68
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
