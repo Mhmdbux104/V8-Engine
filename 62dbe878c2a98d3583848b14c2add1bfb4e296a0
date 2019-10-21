@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf9e93cf_71b8ccaf",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3287,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-21T13:45:14Z",
+      "side": 1,
+      "message": "can this return FailureExpression? Then it could go into a if(V8_UNLIKELY(!Token::IsPropertyName(next))) and the above if statement could be unindented again.",
+      "range": {
+        "startLine": 3287,
+        "startChar": 12,
+        "endLine": 3287,
+        "endChar": 46
+      },
+      "revId": "62dbe878c2a98d3583848b14c2add1bfb4e296a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
