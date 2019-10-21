@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ed89378_5a950e8e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-21T09:55:11Z",
+      "side": 1,
+      "message": "should this be inlined below, since it\u0027s the only place it makes sense?",
+      "range": {
+        "startLine": 1594,
+        "startChar": 57,
+        "endLine": 1594,
+        "endChar": 70
+      },
+      "revId": "2f93f656e9798f8131386ca8bcac1af99a998b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
