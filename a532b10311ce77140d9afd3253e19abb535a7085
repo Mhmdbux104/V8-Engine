@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bbf6786_598d537a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-21T14:29:46Z",
+      "side": 1,
+      "message": "nit: \"indexDouble\" please, and \"lengthDouble\" below.",
+      "range": {
+        "startLine": 3686,
+        "startChar": 12,
+        "endLine": 3686,
+        "endChar": 20
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bbfbc4_80ab03ee",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 3690,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-21T14:29:46Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be more efficient to do a ChangeFloat64ToIntPtr(indexDouble) here and perform the rest of the computation in terms of intptrs? You could even unify that with the Smi case by having both break out of the typeswitch. Or am I overlooking something?",
+      "range": {
+        "startLine": 3690,
+        "startChar": 33,
+        "endLine": 3690,
+        "endChar": 58
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5834298_8ee41b49",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-21T14:29:46Z",
+      "side": 1,
+      "message": "nit: duplicate",
+      "range": {
+        "startLine": 381,
+        "startChar": 6,
+        "endLine": 381,
+        "endChar": 33
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e69024_ffefd7bb",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-21T14:29:46Z",
+      "side": 1,
+      "message": "let\u0027s add a \"negative underflow\" case too, e.g.:\n\n  {-kMaxUInt32 - 1, kMaxUInt32, 0},",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 39
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc75a242_621922bf",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-21T14:29:46Z",
+      "side": 1,
+      "message": "nit: duplicate",
+      "range": {
+        "startLine": 394,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 59
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
