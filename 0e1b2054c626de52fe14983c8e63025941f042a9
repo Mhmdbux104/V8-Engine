@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a00a28e4_f41e3767",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-21T11:55:53Z",
+      "side": 1,
+      "message": "Why not make this private and call it from AddBind?",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3142de_7899c393",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-21T11:55:53Z",
+      "side": 1,
+      "message": "I consider it a bit confusing to call this block \"to\", since it\u0027s on the from-side of the edges we update here.",
+      "range": {
+        "startLine": 227,
+        "startChar": 69,
+        "endLine": 227,
+        "endChar": 71
+      },
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc608c0_9e9be4d8",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-21T11:55:53Z",
+      "side": 1,
+      "message": "This kind of bakes in that the EffectControlLinearizer doesn\u0027t really reduce original branch nodes. I guess that\u0027s OK, but it might create problems if we use the GraphAssembler with a reducer that does.",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa866fac_02158d3c",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-21T11:55:53Z",
+      "side": 1,
+      "message": "We could only clone the node if it has a block associated with it already. That would avoid duplicating all the constants that don\u0027t end up being cached. If we do that in BasicBlockUpdater::AddNode and only in the case where we are in State::kChanged, it should even work automatically and we could avoid the distinction between AddNode and AddClonedNode.",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff2462af_e024a019",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-21T11:55:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we shomehow pass on the info if the label is deferred? I don\u0027t see any other place where this info ends up in the schedule.",
+      "range": {
+        "startLine": 184,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 69
+      },
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
