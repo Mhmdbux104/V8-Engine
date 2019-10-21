@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c9a029_ef1e482a",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-21T09:46:54Z",
+      "side": 1,
+      "message": "I think having both functions here as public is confusing - Can I still call New() with a backtracking limit, because from the interface it looks like I can, but that won\u0027t actually set it. What about just adding the optional param to New(), not adding NewWithBacktrackLimit(), and pushing the set of data-\u003elimit into Initialize() (suggested below)?",
+      "range": {
+        "startLine": 93,
+        "startChar": 49,
+        "endLine": 93,
+        "endChar": 70
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38cc6049_b1ef781b",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6130,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-21T09:46:54Z",
+      "side": 1,
+      "message": "The early return might be overkill vs. just doing the write again for the no limit case",
+      "range": {
+        "startLine": 6127,
+        "startChar": 2,
+        "endLine": 6130,
+        "endChar": 3
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe53b057_ebb44d1a",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6141,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-21T09:46:54Z",
+      "side": 1,
+      "message": "Should we do this set inside Initialize() instead? I\u0027m not sure what Initialize is meant to do because it doesn\u0027t have a comment in the header but it seems like it would fit there.",
+      "range": {
+        "startLine": 6140,
+        "startChar": 2,
+        "endLine": 6141,
+        "endChar": 51
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
