@@ -45,6 +45,54 @@
       "revId": "3a4f595a5fc699cb1008ab7d9d44cecb26ebed1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b857e3a9_2e5b003c",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-21T13:21:19Z",
+      "side": 1,
+      "message": "Good point, no idea. I rewrote it now to first print the index and then possible more.",
+      "parentUuid": "bdc60e1f_d20f59ef",
+      "range": {
+        "startLine": 222,
+        "startChar": 49,
+        "endLine": 222,
+        "endChar": 50
+      },
+      "revId": "3a4f595a5fc699cb1008ab7d9d44cecb26ebed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176df7e4_6ef2131c",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-21T13:21:19Z",
+      "side": 1,
+      "message": "We don\u0027t usually use braces for one-line ifs.",
+      "parentUuid": "426c5ba5_5ccb2a9b",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 52
+      },
+      "revId": "3a4f595a5fc699cb1008ab7d9d44cecb26ebed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
