@@ -44,6 +44,11 @@ using FunctionSig = Signature<ValueType>;
 
 inline size_t hash_value(ValueType type) { return static_cast<size_t>(type); }
 
+enum LoadTransform : uint8_t {
+  kSplat,
+  kExtend,
+};
+
 // TODO(clemensb): Compute memtype and size from ValueType once we have c++14
 // constexpr support.
 #define FOREACH_LOAD_TYPE(V) \
