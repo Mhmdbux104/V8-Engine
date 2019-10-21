@@ -16,6 +16,24 @@
       "revId": "668d45af30aeec1bfefbd797d1a0f4d41f133596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef44586_e30e2f7c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-10-21T09:29:35Z",
+      "side": 1,
+      "message": "Good point. As discussed offline, we settled on an overload for ProcessCalleeForCallOrConstruct. One of them takes a Callee, the other takes a Handle\u003cObject\u003e, which is a particular case of a Callee.",
+      "parentUuid": "1d486df9_21690e74",
+      "revId": "668d45af30aeec1bfefbd797d1a0f4d41f133596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
