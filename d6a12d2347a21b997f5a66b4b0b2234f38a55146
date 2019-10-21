@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a42ec29f_9a0e207e",
+        "filename": "src/torque/constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-10-21T09:18:58Z",
+      "side": 1,
+      "message": "I\u0027m not happy with the name StructFlag(s). So far it is used only for export, so we can have the name state that. \n\nWhat is Torque\u0027s terminology for @something hints (Annotations, Attributes, ...)? We should use the respective name for these types.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 44
+      },
+      "revId": "d6a12d2347a21b997f5a66b4b0b2234f38a55146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01711208_7a990b86",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-10-21T09:18:58Z",
+      "side": 1,
+      "message": "Please add a comment why this is not copied.",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 55
+      },
+      "revId": "d6a12d2347a21b997f5a66b4b0b2234f38a55146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
