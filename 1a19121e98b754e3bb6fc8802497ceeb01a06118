@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9298bd92_abb5b529",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T11:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77be34c4_51790fc0",
+      "range": {
+        "startLine": 93,
+        "startChar": 49,
+        "endLine": 93,
+        "endChar": 70
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38cc6049_b1ef781b",
         "filename": "src/objects/objects.cc",
         "patchSetId": 5
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a39a534c_f5d8f9af",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T11:34:31Z",
+      "side": 1,
+      "message": "Addressed due to the move inside Factory::SetRegExpIrregexpData.",
+      "parentUuid": "ee959395_623b1515",
+      "range": {
+        "startLine": 6127,
+        "startChar": 2,
+        "endLine": 6130,
+        "endChar": 3
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe53b057_ebb44d1a",
         "filename": "src/objects/objects.cc",
         "patchSetId": 5
@@ -140,6 +188,30 @@
       "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef36b52_ed083b2e",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T11:34:31Z",
+      "side": 1,
+      "message": "Moved inside Factory::SetRegExpIrregexpData.",
+      "parentUuid": "bab14a99_262214a7",
+      "range": {
+        "startLine": 6140,
+        "startChar": 2,
+        "endLine": 6141,
+        "endChar": 51
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
