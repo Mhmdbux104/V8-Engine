@@ -73,7 +73,8 @@ namespace typed_array {
       initialize: constexpr bool, map: Map, length: PositiveSmi,
       elementsInfo: typed_array::TypedArrayElementsInfo,
       bufferConstructor: JSReceiver): JSTypedArray {
-    const byteLength = elementsInfo.CalculateByteLength(length)
+    const byteLength =
+        elementsInfo.CalculateByteLength(Convert<uintptr>(length))
         otherwise ThrowRangeError(kInvalidArrayBufferLength);
     const byteLengthNum = Convert<Number>(byteLength);
     const defaultConstructor = GetArrayBufferFunction();
@@ -262,7 +263,8 @@ namespace typed_array {
         // 12. Else,
       } else {
         // a. Let newByteLength be newLength × elementSize.
-        newByteLength = elementsInfo.CalculateByteLength(newLength)
+        newByteLength =
+            elementsInfo.CalculateByteLength(Convert<uintptr>(newLength))
             otherwise IfInvalidByteLength;
 
         // b. If offset + newByteLength > bufferByteLength, throw a RangeError
@@ -410,6 +412,18 @@ namespace typed_array {
     if (typedArray.length < length) deferred {
         ThrowTypeError(kTypedArrayTooShort);
       }
+    return typedArray;
+  }
+
+  transitioning macro TypedArraySpeciesCreate(implicit context: Context)(
+      methodName: constexpr string, exemplar: JSTypedArray,
+      buffer: JSArrayBuffer, beginByteOffset: uintptr,
+      newLength: uintptr): JSTypedArray {
+    const numArgs: constexpr int31 = 3;
+    // TODO(v8:4153): pass length further as uintptr.
+    const typedArray: JSTypedArray = TypedArraySpeciesCreate(
+        methodName, numArgs, exemplar, buffer, Convert<Number>(beginByteOffset),
+        Convert<Number>(newLength));
     return typedArray;
   }
 }

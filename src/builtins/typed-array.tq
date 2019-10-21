@@ -22,12 +22,14 @@ namespace typed_array {
 
   struct TypedArrayElementsInfo {
     // Calculates the number of bytes required for specified number of elements.
-    CalculateByteLength(lengthSmi: PositiveSmi): uintptr labels IfInvalid {
-      const length = Convert<uintptr>(lengthSmi);
+    CalculateByteLength(length: uintptr): uintptr labels IfInvalid {
+      // TODO(v8:4153): use kArrayBufferMaxByteLength instead of kSmiMaxValue
+      // to allow creation of huge TypedArrays.
+      const maxArrayLength = kSmiMaxValue >>> this.sizeLog2;
+      // If an overflow ocurred or the byte length exceeds
+      // JSArrayBuffer::kMaxByteLength then the length is invalid.
+      if (length > maxArrayLength) goto IfInvalid;
       const byteLength = length << this.sizeLog2;
-      // If an overflow ocurred, the byte length exceeds
-      // JSArrayBuffer::kMaxByteLength and is invalid.
-      if (byteLength >>> this.sizeLog2 != length) goto IfInvalid;
       return byteLength;
     }
 
