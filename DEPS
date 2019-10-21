@@ -248,6 +248,8 @@ deps = {
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '28b633cd961b50c4c75bfb7f62eeac79e27c1a79',
   'v8/third_party/protobuf':
     Var('chromium_url') + '/external/github.com/google/protobuf'+ '@' + 'b68a347f56137b4b1a746e8c7438495a6ac1bd91',
+  'v8/third_party/zlib':
+    Var('chromium_url') + '/chromium/src/third_party/zlib'+ '@' + 'd6d7cb80b8f35d0ff7478468fc75d87e0e2eda28',
 }
 
 include_rules = [

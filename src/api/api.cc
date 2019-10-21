@@ -885,12 +885,10 @@ StartupData SnapshotCreator::CreateBlob(
   }
   data->created_ = true;
 
-  DCHECK(i::Snapshot::VerifyChecksum(&result));
   return result;
 }
 
 bool StartupData::CanBeRehashed() const {
-  DCHECK(i::Snapshot::VerifyChecksum(this));
   return i::Snapshot::ExtractRehashability(this);
 }
 

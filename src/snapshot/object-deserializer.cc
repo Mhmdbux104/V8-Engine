@@ -10,7 +10,6 @@
 #include "src/objects/allocation-site-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/slots.h"
-#include "src/snapshot/code-serializer.h"
 
 namespace v8 {
 namespace internal {
@@ -20,8 +19,13 @@ ObjectDeserializer::ObjectDeserializer(const SerializedCodeData* data)
 
 MaybeHandle<SharedFunctionInfo>
 ObjectDeserializer::DeserializeSharedFunctionInfo(
-    Isolate* isolate, const SerializedCodeData* data, Handle<String> source) {
+    Isolate* isolate, const SerializedCodeData* data, Handle<String> source,
+    ScriptData* script_data) {
   ObjectDeserializer d(data);
+  if (!d.DecompressSuccessful()) {
+    script_data->Reject();
+    return MaybeHandle<SharedFunctionInfo>();
+  }
 
   d.AddAttachedObject(source);
 
