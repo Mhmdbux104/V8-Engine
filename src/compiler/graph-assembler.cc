@@ -625,8 +625,18 @@ void GraphAssembler::ConnectUnreachableToEnd() {
   Node* throw_node =
       graph()->NewNode(common()->Throw(), current_effect_, current_control_);
   NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
+  current_effect_ = current_control_ = jsgraph()->Dead();
   if (block_updater_) {
     block_updater_->AddThrow(throw_node);
+  }
+}
+
+void GraphAssembler::UpdateEffectControlFor(Node* node) {
+  if (node->op()->EffectOutputCount() > 0) {
+    current_effect_ = node;
+  }
+  if (node->op()->ControlOutputCount() > 0) {
+    current_control_ = node;
   }
 }
 
@@ -648,12 +658,7 @@ Node* GraphAssembler::AddNode(Node* node) {
     return node;
   }
 
-  if (node->op()->EffectOutputCount() > 0) {
-    current_effect_ = node;
-  }
-  if (node->op()->ControlOutputCount() > 0) {
-    current_control_ = node;
-  }
+  UpdateEffectControlFor(node);
   return node;
 }
 
