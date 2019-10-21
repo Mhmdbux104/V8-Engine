@@ -16,6 +16,24 @@
       "revId": "c5e6a7a6994cc29f223a8b386206e32f863525ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a4a678_21cba329",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T07:00:43Z",
+      "side": 1,
+      "message": "Oh I saw previous comments on the transitioning question. RegExp exec is always transitioning. It can call into runtime, can be interrupted, and any user JS may run.\n\nSo I think we should just remove this declaration in line 63 and mark line 67 below as transitioning (since it calls RegExpPrototypeExecBodyWithoutResult declared in L59).",
+      "parentUuid": "93abb606_d8be3c6d",
+      "revId": "c5e6a7a6994cc29f223a8b386206e32f863525ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
