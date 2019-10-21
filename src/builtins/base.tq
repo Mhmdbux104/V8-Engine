@@ -285,6 +285,10 @@ type LayoutDescriptor extends ByteArray
 extern class TransitionArray extends WeakFixedArray;
 
 type InstanceType extends uint16 constexpr 'v8::internal::InstanceType';
+const JS_ARRAY_TYPE: constexpr InstanceType
+    generates 'v8::internal::InstanceType::JS_ARRAY_TYPE';
+const JS_PROXY_TYPE: constexpr InstanceType
+    generates 'v8::internal::InstanceType::JS_PROXY_TYPE';
 
 extern class Map extends HeapObject {
   instance_size_in_words: uint8;
@@ -2182,6 +2186,8 @@ extern operator '!' macro IsFalse(Boolean): bool;
 
 extern operator '.instanceType' macro LoadInstanceType(HeapObject):
     InstanceType;
+extern operator '==' macro InstanceTypeEqual(
+    InstanceType, constexpr InstanceType): bool;
 
 extern operator '.length_intptr' macro LoadStringLengthAsWord(String): intptr;
 extern operator '.length_uint32' macro LoadStringLengthAsWord32(String): uint32;

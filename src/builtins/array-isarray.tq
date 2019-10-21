@@ -1,0 +1,24 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace array {
+  extern runtime ArrayIsArray(Context, JSAny): JSAny;
+
+  // ES #sec-array.isarray
+  javascript builtin ArrayIsArray(js-implicit context: Context)(arg: JSAny):
+      JSAny {
+    if (TaggedIsSmi(arg)) {
+      return False;
+    }
+    const instanceType = UnsafeCast<HeapObject>(arg).instanceType;
+    if (instanceType == JS_ARRAY_TYPE) {
+      return True;
+    }
+    // TODO(verwaest): Handle proxies in-place.
+    if (instanceType == JS_PROXY_TYPE) {
+      return ArrayIsArray(context, arg);
+    }
+    return False;
+  }
+}
