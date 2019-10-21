@@ -66,6 +66,7 @@ ParseInfo::ParseInfo(Isolate* isolate, AccountingAllocator* zone_allocator)
   set_allow_harmony_nullish(FLAG_harmony_nullish);
   set_allow_harmony_private_methods(FLAG_harmony_private_methods);
   set_allow_harmony_top_level_await(FLAG_harmony_top_level_await);
+  set_mess_with_peter(true);
 }
 
 ParseInfo::ParseInfo(Isolate* isolate)

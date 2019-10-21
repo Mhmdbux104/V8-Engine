@@ -112,6 +112,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
                 set_allow_harmony_nullish)
   FLAG_ACCESSOR(kAllowHarmonyTopLevelAwait, allow_harmony_top_level_await,
                 set_allow_harmony_top_level_await)
+  FLAG_ACCESSOR(kMessWithPeter, mess_with_peter, set_mess_with_peter)
 
 #undef FLAG_ACCESSOR
 
@@ -322,6 +323,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
     kCollectSourcePositions = 1 << 28,
     kAllowHarmonyNullish = 1 << 29,
     kAllowHarmonyTopLevelAwait = 1 << 30,
+    kMessWithPeter = 1 << 31,
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------
