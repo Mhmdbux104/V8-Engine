@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "a1bf3a10_44f80fc8",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-21T15:14:33Z",
+      "side": 1,
+      "message": "nit: adding a newline here makes it easier to see where the macro ends.",
+      "revId": "c1adb117f50d0e7ee3c8f71f0a7ba15132aa36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a4dd52_1a1abd5a",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-21T15:14:33Z",
+      "side": 1,
+      "message": "here too",
+      "revId": "c1adb117f50d0e7ee3c8f71f0a7ba15132aa36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20f581c7_28eca0ed",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
