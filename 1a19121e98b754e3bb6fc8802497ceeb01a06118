@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77be34c4_51790fc0",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T11:20:32Z",
+      "side": 1,
+      "message": "Yes I agree. This changed while I was working on the CL.. \n\nI originally had New without the backtrack_limit. But then found out that it\u0027s needed by RegExp::Compile, called by JSRegExp::Initialize :[. \n\nAnyways, will change as you suggested.",
+      "parentUuid": "e5c9a029_ef1e482a",
+      "range": {
+        "startLine": 93,
+        "startChar": 49,
+        "endLine": 93,
+        "endChar": 70
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38cc6049_b1ef781b",
         "filename": "src/objects/objects.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ee959395_623b1515",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T11:20:32Z",
+      "side": 1,
+      "message": "The write is OOB for non-IRREGEXP JSRegExp\u0027s, sadly the early return or some equivalent thing is needed.",
+      "parentUuid": "38cc6049_b1ef781b",
+      "range": {
+        "startLine": 6127,
+        "startChar": 2,
+        "endLine": 6130,
+        "endChar": 3
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe53b057_ebb44d1a",
         "filename": "src/objects/objects.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-10-21T09:46:54Z",
       "side": 1,
       "message": "Should we do this set inside Initialize() instead? I\u0027m not sure what Initialize is meant to do because it doesn\u0027t have a comment in the header but it seems like it would fit there.",
+      "range": {
+        "startLine": 6140,
+        "startChar": 2,
+        "endLine": 6141,
+        "endChar": 51
+      },
+      "revId": "1a19121e98b754e3bb6fc8802497ceeb01a06118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab14a99_262214a7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T11:20:32Z",
+      "side": 1,
+      "message": "Hmm perhaps in RegExpImpl::IrregexpInitialize, which is where the data FixedArray is initialized.",
+      "parentUuid": "fe53b057_ebb44d1a",
       "range": {
         "startLine": 6140,
         "startChar": 2,
