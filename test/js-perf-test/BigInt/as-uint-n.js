@@ -4,7 +4,10 @@
 
 "use strict";
 
+load('test-config.js');
 load('bigint-util.js');
+
+let random_bigints = [];
 
 // This dummy ensures that the feedback for benchmark.run() in the Measure
 // function from base.js is not monomorphic, thereby preventing the benchmarks
