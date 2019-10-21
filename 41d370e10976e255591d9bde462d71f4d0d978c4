@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2701c69_e21e8665",
+        "filename": "src/builtins/array-isarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T06:49:28Z",
+      "side": 1,
+      "message": "Please use a typeswitch instead for this and below checks, and remove the newly-added things in base.tq.",
+      "revId": "41d370e10976e255591d9bde462d71f4d0d978c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a52696_f10431d8",
+        "filename": "src/builtins/array-isarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-21T06:49:28Z",
+      "side": 1,
+      "message": "Does this refer to the runtime function or the builtin? If resolution depends only on that the context is implicit in one and explicit in the other, we should resolve it manually, e.g. with a \u0027namespace runtime\u0027.",
+      "revId": "41d370e10976e255591d9bde462d71f4d0d978c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
