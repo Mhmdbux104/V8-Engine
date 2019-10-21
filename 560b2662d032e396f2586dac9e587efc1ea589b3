@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be7f3c40_b031424f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-21T12:53:34Z",
+      "side": 1,
+      "message": "can\u0027t you replace this return statement with\n\n  return Includes(*this, other) \u0026\u0026 Includes(other, *this)\n\nand thus the whole function with\n\n  return this-\u003edata_.Size() \u003d\u003d other.data_.Size()\n      \u0026\u0026 Includes(*this, other) \u0026\u0026 Includes(other, *this)",
+      "revId": "560b2662d032e396f2586dac9e587efc1ea589b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec0a6bb_fa8bdb04",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-21T12:53:34Z",
+      "side": 1,
+      "message": "The comment is about a previous implementation, let\u0027s remove it.",
+      "revId": "560b2662d032e396f2586dac9e587efc1ea589b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893929f5_787a7470",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-21T12:53:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be const\u0026 (also above for blueprints)?",
+      "range": {
+        "startLine": 730,
+        "startChar": 36,
+        "endLine": 730,
+        "endChar": 56
+      },
+      "revId": "560b2662d032e396f2586dac9e587efc1ea589b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a1826c_cdc0e01d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-21T12:53:34Z",
+      "side": 1,
+      "message": "For this first version, let\u0027s not filter the hints and just pass them through unchanged.\n\nLater we can consider doing the filtering and even extending it:\n- removing any non-JS(Bound)Function constants\n- truncating vector to formal parameter count",
+      "revId": "560b2662d032e396f2586dac9e587efc1ea589b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
