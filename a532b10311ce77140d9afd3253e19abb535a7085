@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64f2d93c_3cb987c4",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-21T15:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbf6786_598d537a",
+      "range": {
+        "startLine": 3686,
+        "startChar": 12,
+        "endLine": 3686,
+        "endChar": 20
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91bbfbc4_80ab03ee",
         "filename": "src/builtins/base.tq",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9fd202_47c9c13e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 3690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-21T15:13:42Z",
+      "side": 1,
+      "message": "That\u0027s what I did in the initial version. But there are two problems:\n1) infinite values will require special handling anyway\n2) on 32 bit architectures the uint32 values bigger than kMaxSmiValue are not convertible to intptr_t. Currently we don\u0027t expect lengths bigger than kMaxSmiValue but given (1) I thought that we could also support those ranges as well.",
+      "parentUuid": "91bbfbc4_80ab03ee",
+      "range": {
+        "startLine": 3690,
+        "startChar": 33,
+        "endLine": 3690,
+        "endChar": 58
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4bfac9f5_aa4c2ba2",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-21T15:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5834298_8ee41b49",
+      "range": {
+        "startLine": 381,
+        "startChar": 6,
+        "endLine": 381,
+        "endChar": 33
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e69024_ffefd7bb",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "297dc0d5_e14ab8be",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-21T15:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e69024_ffefd7bb",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 39
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc75a242_621922bf",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d870e76_a5916abe",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-21T15:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc75a242_621922bf",
+      "range": {
+        "startLine": 394,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 59
+      },
+      "revId": "a532b10311ce77140d9afd3253e19abb535a7085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
