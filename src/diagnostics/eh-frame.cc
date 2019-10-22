@@ -9,8 +9,9 @@
 
 #include "src/codegen/code-desc.h"
 
-#if !defined(V8_TARGET_ARCH_X64) && !defined(V8_TARGET_ARCH_ARM) && \
-    !defined(V8_TARGET_ARCH_ARM64)
+#if !defined(V8_TARGET_ARCH_X64) && !defined(V8_TARGET_ARCH_ARM) &&   \
+    !defined(V8_TARGET_ARCH_ARM64) && !defined(V8_TARGET_ARCH_PPC) && \
+    !defined(V8_TARGET_ARCH_PPC64) && !defined(V8_TARGET_ARCH_S390)
 
 // Placeholders for unsupported architectures.
 
