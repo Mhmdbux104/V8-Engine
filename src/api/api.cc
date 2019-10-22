@@ -8238,6 +8238,17 @@ void Isolate::Dispose() {
   i::Isolate::Delete(isolate);
 }
 
+void Isolate::SetArrayBufferAllocatorShared(
+    std::shared_ptr<ArrayBuffer::Allocator> allocator) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  if (!Utils::ApiCheck(isolate->array_buffer_allocator() == allocator.get(),
+                       "v8::Isolate::SetArrayBufferAllocatorShared()",
+                       "ArrayBuffer::Allocator instances need to match.")) {
+    return;
+  }
+  isolate->set_array_buffer_allocator_shared(allocator);
+}
+
 void Isolate::DumpAndResetStats() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->DumpAndResetStats();
