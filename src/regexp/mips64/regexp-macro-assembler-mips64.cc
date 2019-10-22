@@ -192,6 +192,18 @@ void RegExpMacroAssemblerMIPS::AdvanceRegister(int reg, int by) {
 
 void RegExpMacroAssemblerMIPS::Backtrack() {
   CheckPreemption();
+  if (has_backtrack_limit()) {
+    Label next;
+    __ Ld(kScratchReg, MemOperand(frame_pointer(), kBacktrackCount));
+    __ Daddu(kScratchReg, kScratchReg, Operand(1));
+    __ Sd(kScratchReg, MemOperand(frame_pointer(), kBacktrackCount));
+    __ Branch(&next, ne, kScratchReg, Operand(backtrack_limit()));
+
+    // Exceeded limits are treated as a failed match.
+    Fail();
+
+    __ bind(&next);
+  }
   // Pop Code offset from backtrack stack, add Code and jump to location.
   Pop(a0);
   __ Daddu(a0, a0, code_pointer());
