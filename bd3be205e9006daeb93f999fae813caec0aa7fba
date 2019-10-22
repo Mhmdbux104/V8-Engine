@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e281f3ac_fff9929f",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-22T22:27:46Z",
+      "side": 1,
+      "message": "I like the intent here of having a separate SSE4.1 scope, but what this implies is not strictly correct - having the function laid out this way implies that it is possible to have AVX, SSE4.1, and non-SSE4.1 implementations, and that is incorrect for most of these instructions as the split is only AVX vs No-AVX, i.e. a non-SSE4.1 instruction here does not exist.",
+      "revId": "bd3be205e9006daeb93f999fae813caec0aa7fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74894ac4_02aaae36",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-22T22:27:46Z",
+      "side": 1,
+      "message": "Perhaps better to parametrize scope instead of using the nullptr here, or use a separate method altogether for SSE4.1 variants of the instructions?",
+      "revId": "bd3be205e9006daeb93f999fae813caec0aa7fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
