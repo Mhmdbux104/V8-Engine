@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a3426c3_e3df831d",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-22T15:54:02Z",
+      "side": 1,
+      "message": "Because AddBind is called from GotoIfBasicBlock which uses SplitBasicBlock to directly replicate the deferred status of the block being split rather than trying to infer it from predecessors (since in this case we are just adding empty blocks to ensure split-edge form which should be identical to the blocks we are splitting from).",
+      "parentUuid": "a00a28e4_f41e3767",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a3142de_7899c393",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2019-10-21T11:55:53Z",
       "side": 1,
       "message": "I consider it a bit confusing to call this block \"to\", since it\u0027s on the from-side of the edges we update here.",
+      "range": {
+        "startLine": 227,
+        "startChar": 69,
+        "endLine": 227,
+        "endChar": 71
+      },
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "649bf147_495f7178",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-22T15:54:02Z",
+      "side": 1,
+      "message": "Good point, changed just to \"block\"",
+      "parentUuid": "1a3142de_7899c393",
       "range": {
         "startLine": 227,
         "startChar": 69,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "44039c33_09c9c57a",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-22T15:54:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "efc608c0_9e9be4d8",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa866fac_02158d3c",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 5
@@ -73,6 +133,24 @@
       "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab9d01e_2e86d2e3",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-22T15:54:02Z",
+      "side": 1,
+      "message": "I had something like this originally but unfortunately it\u0027s not as simple as only cloning the node if it isn\u0027t already scheduled since nodes effectively become temporarily unscheduled when we CopyForChange (i.e., the nodes at the tail of the block now count as unscheduled). As a result, we might avoid cloning a node for one of these temporarily unscheduled nodes as part of a new block, only to later use that same node in another block that is no longer dominated by the block where we have now defined it.\n\nI\u0027ve restructured things to avoid duplicating constants that we can avoid duplicating, however we still need to keep AddNode and AddClonedNode separate since otherwise we don\u0027t know whether a node that is part of this temporarily unscheduled set of saved_nodes_ is just being rescheduled again (i.e., coming via AddNode), or is a new node being added to the block by graph_assembler via AddClonedNode and happens to be a cached copy of a node which is still part of the temporarily unscheduled set that will later be re-added via AddNode. (keeping track of this would mean we would need to check on each AddNode whether the node is in saved_nodes_ which seems like it would be expensive).",
+      "parentUuid": "fa866fac_02158d3c",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -96,6 +174,30 @@
       "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bad6356_765ffc52",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-22T15:54:02Z",
+      "side": 1,
+      "message": "We do this when we bind the label based on its predecessors (see SetBlockDeferredFromPredecessors). We need to do it then rather than here since we might be creating a label outside the basic block where it\u0027s bound (which might have different deferredness).",
+      "parentUuid": "ff2462af_e024a019",
+      "range": {
+        "startLine": 184,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 69
+      },
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
