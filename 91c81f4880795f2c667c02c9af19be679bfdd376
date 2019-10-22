@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35daceed_55b6b5ed",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-22T13:16:46Z",
+      "side": 1,
+      "message": "Unfortunately the style guide agrees with you so there will be no bikeshed after all :(",
+      "parentUuid": "022fe87e_529db7d3",
+      "range": {
+        "startLine": 219,
+        "startChar": 23,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83ff0763_a50d7a70",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01966d1_351b563f",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4345,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-22T13:16:46Z",
+      "side": 1,
+      "message": "Yeh good idea I was going to add a test for that but didn\u0027t yet. I have a TODO for a test in the follow-up so I\u0027ll add it there",
+      "parentUuid": "83ff0763_a50d7a70",
+      "range": {
+        "startLine": 4345,
+        "startChar": 17,
+        "endLine": 4345,
+        "endChar": 28
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fc27eafe_2c8f830b",
+        "filename": "src/runtime/repl-mode.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-22T13:16:46Z",
+      "side": 1,
+      "message": "Done, not sure about the naming/where it should live but I just exported the function in ic.h for now",
+      "parentUuid": "45963127_26d19cc7",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 78
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b621242_64b23dea",
         "filename": "src/runtime/repl-mode.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5100a2_383ae647",
+        "filename": "src/runtime/repl-mode.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-10-22T13:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b621242_64b23dea",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
