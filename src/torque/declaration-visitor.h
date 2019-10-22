@@ -38,14 +38,15 @@ class PredeclarationVisitor {
     Declarations::PredeclareTypeAlias(decl->name, decl, false);
   }
   static void Predeclare(StructDeclaration* decl) {
-    if (decl->IsGeneric()) {
-      Declarations::DeclareGenericStructType(decl->name->value, decl);
-    } else {
-      Declarations::PredeclareTypeAlias(decl->name, decl, false);
-    }
+    Declarations::PredeclareTypeAlias(decl->name, decl, false);
   }
   static void Predeclare(GenericDeclaration* decl) {
-    Declarations::DeclareGeneric(decl->declaration->name->value, decl);
+    if (auto type_decl = decl->GetTypeDeclaration()) {
+      Declarations::DeclareGenericType((*type_decl)->name->value, decl);
+    } else {
+      auto callable_decl = decl->GetCallableDeclaration();
+      Declarations::DeclareGenericCallable((*callable_decl)->name->value, decl);
+    }
   }
 };
 
@@ -67,9 +68,7 @@ class DeclarationVisitor {
     Declarations::LookupType(decl->name);
   }
   static void Visit(StructDeclaration* decl) {
-    if (!decl->IsGeneric()) {
-      Declarations::LookupType(decl->name);
-    }
+    Declarations::LookupType(decl->name);
   }
 
   static Builtin* CreateBuiltin(BuiltinDeclaration* decl,
@@ -93,15 +92,18 @@ class DeclarationVisitor {
   static void Visit(CppIncludeDeclaration* decl);
 
   static Signature MakeSpecializedSignature(
-      const SpecializationKey<Generic>& key);
-  static Callable* SpecializeImplicit(const SpecializationKey<Generic>& key);
+      const SpecializationKey<GenericCallable>& key);
+  static Callable* SpecializeImplicit(
+      const SpecializationKey<GenericCallable>& key);
   static Callable* Specialize(
-      const SpecializationKey<Generic>& key, CallableDeclaration* declaration,
+      const SpecializationKey<GenericCallable>& key,
+      CallableDeclaration* declaration,
       base::Optional<const SpecializationDeclaration*> explicit_specialization,
       base::Optional<Statement*> body, SourcePosition position);
 
  private:
-  static void DeclareSpecializedTypes(const SpecializationKey<Generic>& key);
+  static void DeclareSpecializedTypes(
+      const SpecializationKey<GenericCallable>& key);
 };
 
 }  // namespace torque
