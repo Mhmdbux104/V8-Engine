@@ -373,7 +373,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // Determine the call target.
   base::Optional<SharedFunctionInfoRef> shared_info(DetermineCallTarget(node));
   if (!shared_info.has_value()) return NoChange();
-  DCHECK(shared_info->IsInlineable());
+  DCHECK_EQ(shared_info->GetInlineability(), SharedFunctionInfo::kIsInlineable);
 
   SharedFunctionInfoRef outer_shared_info(broker(), info_->shared_info());
 
@@ -414,10 +414,10 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   NodeProperties::IsExceptionalCall(node, &exception_target);
 
   // JSInliningHeuristic has already filtered candidates without a BytecodeArray
-  // by calling SharedFunctionInfoRef::IsInlineable. For the ones passing the
-  // IsInlineable check, the broker holds a reference to the bytecode array,
-  // which prevents it from getting flushed.  Therefore, the following check
-  // should always hold true.
+  // based on SharedFunctionInfoRef::GetInlineability. For the ones with
+  // kIsInlineable, the broker holds a reference to the bytecode array, which
+  // prevents it from getting flushed.  Therefore, the following check should
+  // always hold true.
   CHECK(shared_info->is_compiled());
 
   if (!FLAG_concurrent_inlining && info_->is_source_positions_enabled()) {
