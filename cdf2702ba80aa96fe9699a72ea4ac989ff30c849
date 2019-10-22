@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e581732b_48175156",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:33:25Z",
+      "side": 1,
+      "message": "introduces",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7092672_53f8693e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3712,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:33:25Z",
+      "side": 1,
+      "message": "nit: \u0027to a signed integer\u0027",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2051a9_c4c12958",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:33:25Z",
+      "side": 1,
+      "message": "A general comment, I\u0027d expect the common case to be that minIndex \u003c\u003d indexNumber \u003c\u003d maxIndex. We may be able to be a bit more efficient by shuffling order around below. Probably not that important though.",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b5014f1_2617c3b9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:33:25Z",
+      "side": 1,
+      "message": "This could be done based on indexSmi and you could remove indexIntPtr.",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c66cab1_40a849aa",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:33:25Z",
+      "side": 1,
+      "message": "nit: stray whitespace.",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32833ccd_82fb9d46",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3746,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:33:25Z",
+      "side": 1,
+      "message": "nit: a Float64IsNaN helper would be great for these kinds of checks.",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2fa42e3_9f220663",
+        "filename": "src/builtins/string-substr.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:33:25Z",
+      "side": 1,
+      "message": "Could we make initStart and resultLength uintptr to use your new SubString version?",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
