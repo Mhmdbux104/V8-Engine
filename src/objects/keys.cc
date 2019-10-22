@@ -68,6 +68,15 @@ Handle<FixedArray> KeyAccumulator::GetKeys(GetKeysConversion convert) {
   Handle<FixedArray> result =
       OrderedHashSet::ConvertToKeysArray(isolate(), keys(), convert);
   DCHECK(ContainsOnlyValidKeys(result));
+  if (!may_have_elements_ && !first_prototype_map_.is_null()) {
+    int prototype_chain_keys_num = result->length() - owned_keys_num_;
+    Handle<FixedArray> prototype_chain_keys =
+        isolate_->factory()->NewFixedArray(prototype_chain_keys_num);
+    result->CopyTo(owned_keys_num_, *prototype_chain_keys, 0,
+                   prototype_chain_keys_num);
+    PrototypeInfo::cast(first_prototype_map_->prototype_info())
+        .set_prototype_chain_enum_keys(*prototype_chain_keys);
+  }
   return result;
 }
 
@@ -226,6 +235,9 @@ Maybe<bool> KeyAccumulator::CollectKeys(Handle<JSReceiver> receiver,
         *last_non_empty_prototype_ == *current) {
       break;
     }
+    if (*current == *object && !keys_.is_null()) {
+      owned_keys_num_ = keys()->NumberOfElements();
+    }
   }
   return Just(true);
 }
@@ -280,6 +292,21 @@ void FastKeyAccumulator::Prepare() {
   has_empty_prototype_ = true;
   JSReceiver last_prototype;
   may_have_elements_ = MayHaveElements(*receiver_);
+  if (!may_have_elements_) {
+    HeapObject prototype = receiver_->map().prototype();
+    if (!prototype.is_null()) {
+      Handle<Map> map = Handle<Map>(prototype.map(), isolate_);
+      if (map->is_prototype_map()) {
+        first_prototype_map_ = map;
+        if (PrototypeInfo::cast(map->prototype_info())
+                .prototype_chain_enum_keys()
+                .IsFixedArray()) {
+          has_prototype_info_cache_ = true;
+          return;
+        }
+      }
+    }
+  }
   for (PrototypeIterator iter(isolate_, *receiver_); !iter.IsAtEnd();
        iter.Advance()) {
     JSReceiver current = iter.GetCurrent<JSReceiver>();
@@ -427,6 +454,19 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
   if (filter_ == ENUMERABLE_STRINGS) {
     Handle<FixedArray> keys;
     if (GetKeysFast(keys_conversion).ToHandle(&keys)) {
+      if (has_prototype_info_cache_) {
+        FixedArray prototype_keys = FixedArray::cast(
+            PrototypeInfo::cast(first_prototype_map_->prototype_info())
+                .prototype_chain_enum_keys());
+        int owned_keys_length = keys->length();
+        int prototype_keys_length = prototype_keys.length();
+        Handle<FixedArray> combined_keys = isolate_->factory()->NewFixedArray(
+            owned_keys_length + prototype_keys_length);
+        keys->CopyTo(0, *combined_keys, 0, owned_keys_length);
+        prototype_keys.CopyTo(0, *combined_keys, owned_keys_length,
+                              prototype_keys_length);
+        return combined_keys;
+      }
       return keys;
     }
     if (isolate_->has_pending_exception()) return MaybeHandle<FixedArray>();
@@ -439,7 +479,8 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
     GetKeysConversion keys_conversion) {
   bool own_only = has_empty_prototype_ || mode_ == KeyCollectionMode::kOwnOnly;
   Map map = receiver_->map();
-  if (!own_only || map.IsCustomElementsReceiverMap()) {
+  if ((!own_only || map.IsCustomElementsReceiverMap()) &&
+      !has_prototype_info_cache_) {
     return MaybeHandle<FixedArray>();
   }
 
@@ -503,6 +544,8 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysSlow(
   accumulator.set_skip_indices(skip_indices_);
   accumulator.set_last_non_empty_prototype(last_non_empty_prototype_);
   accumulator.set_may_have_elements(may_have_elements_);
+  if (!may_have_elements_)
+    accumulator.set_first_prototype_map(first_prototype_map_);
 
   MAYBE_RETURN(accumulator.CollectKeys(receiver_, receiver_),
                MaybeHandle<FixedArray>());
