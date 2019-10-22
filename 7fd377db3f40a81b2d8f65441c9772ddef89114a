@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de526b3b_bd846823",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-22T16:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e4e53a_70bdf5c6",
+      "range": {
+        "startLine": 771,
+        "startChar": 64,
+        "endLine": 771,
+        "endChar": 69
+      },
+      "revId": "7fd377db3f40a81b2d8f65441c9772ddef89114a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "647039c9_746a67c4",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7fd377db3f40a81b2d8f65441c9772ddef89114a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ce0696_aa76685f",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-22T16:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "647039c9_746a67c4",
+      "range": {
+        "startLine": 220,
+        "startChar": 47,
+        "endLine": 220,
+        "endChar": 53
+      },
+      "revId": "7fd377db3f40a81b2d8f65441c9772ddef89114a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
