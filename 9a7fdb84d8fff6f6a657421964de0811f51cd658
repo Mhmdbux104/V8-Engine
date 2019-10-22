@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03fa09da_3ab2db0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b784bdb_e06732e2",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a992841_a70d8cb5",
         "filename": "src/torque/ast.h",
         "patchSetId": 9
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e458818f_b8bc6db9",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Added a comment to clarify.",
+      "parentUuid": "5a992841_a70d8cb5",
+      "range": {
+        "startLine": 1020,
+        "startChar": 7,
+        "endLine": 1024,
+        "endChar": 46
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e01072b9_b83db011",
         "filename": "src/torque/ast.h",
         "patchSetId": 9
@@ -53,6 +95,30 @@
       "writtenOn": "2019-10-18T13:12:10Z",
       "side": 1,
       "message": "What is the advantage over subclassing GenericDeclaration? If we want to keep this as a more general class, I think we should just have a GetDeclaration() returning a Declaration* here and have the caller check for the dynamic type.",
+      "range": {
+        "startLine": 1028,
+        "startChar": 1,
+        "endLine": 1035,
+        "endChar": 3
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f4e25b_1b4276d0",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Added two constructors to make it clear that it can hold either.",
+      "parentUuid": "e01072b9_b83db011",
       "range": {
         "startLine": 1028,
         "startChar": 1,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "bcaede1a_3bdec03f",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "That\u0027s unfortunate naming indeed, Generic should be GenericCallable.\nI renamed it now.",
+      "parentUuid": "7493ec2a_fe7ebbc4",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "131cc0e5_b624811c",
         "filename": "src/torque/declarable.h",
         "patchSetId": 9
@@ -102,6 +186,30 @@
       "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926c4c3b_533f0f69",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "131cc0e5_b624811c",
+      "range": {
+        "startLine": 475,
+        "startChar": 6,
+        "endLine": 475,
+        "endChar": 13
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "c2b84b8f_5a365770",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd9f564_8d95aee2",
+      "range": {
+        "startLine": 481,
+        "startChar": 11,
+        "endLine": 481,
+        "endChar": 59
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b93c413_f42a7062",
         "filename": "src/torque/declarable.h",
         "patchSetId": 9
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "b351da9b_7d49c524",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Renamed declaration_, the const in SpecializationMap is necessarily different.",
+      "parentUuid": "4b93c413_f42a7062",
+      "range": {
+        "startLine": 502,
+        "startChar": 22,
+        "endLine": 502,
+        "endChar": 42
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51e4659b_25ec2c17",
         "filename": "src/torque/declaration-visitor.h",
         "patchSetId": 9
@@ -162,6 +318,24 @@
       "writtenOn": "2019-10-16T07:20:57Z",
       "side": 1,
       "message": "Q (not related to the review): What\u0027s a predeclaration?",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54aca4bf_9ef26851",
+        "filename": "src/torque/declaration-visitor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Types and templates need to be declared before the DeclarationVisitor creates function signatures. This happens here.",
+      "parentUuid": "51e4659b_25ec2c17",
       "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "f3c93235_c95c4650",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s wrong indeed.",
+      "parentUuid": "b1ba1df6_002ab33e",
+      "range": {
+        "startLine": 135,
+        "startChar": 31,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "471b3be2_a78ecca9",
         "filename": "src/torque/declarations.h",
         "patchSetId": 9
@@ -214,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "b0e78fa4_ccc483ea",
+        "filename": "src/torque/declarations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Renamed the parameter to ast_node.\n+1 on an AST namespace, but not in this CL.",
+      "parentUuid": "471b3be2_a78ecca9",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 70
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fca04fd5_506c6acd",
         "filename": "src/torque/type-oracle.h",
         "patchSetId": 9
@@ -225,6 +447,30 @@
       "writtenOn": "2019-10-18T13:12:10Z",
       "side": 1,
       "message": "If I understand SpecializationKey correctly, it contains more information than just the original type, thus imho specialized_from is a confusing name. How about just specialization?",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4c12c8_6f09692f",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "The current type is the specialization, so this would also be confusing.\nThe name is not perfect, but from the perspective of the current type it makes sense: {specialized_from} contains the generic it was created from along with the type arguments used to create the specialization.\nI don\u0027t know a better name for now, so I\u0027d suggest to leave it as is until we have a better name.",
+      "parentUuid": "fca04fd5_506c6acd",
       "range": {
         "startLine": 25,
         "startChar": 29,
@@ -260,6 +506,30 @@
     },
     {
       "key": {
+        "uuid": "0537a88e_7d3d9c99",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba1013e8_2b49bf34",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a63c0eb0_0ee36e87",
         "filename": "src/torque/type-oracle.h",
         "patchSetId": 9
@@ -274,6 +544,24 @@
       "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08251a4a_741e1ab0",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "It was replaced by GENERIC_TYPE_INSTANTIATION_NAMESPACE_STRING since we now create generic instantiation namespaces uniformly for all types now (in TypeVisitor::ComputeType).",
+      "parentUuid": "a63c0eb0_0ee36e87",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -300,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "9758f08e_2c59f752",
+        "filename": "src/torque/type-oracle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326fda06_b2f7d45a",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96103f1f_c1201f65",
         "filename": "src/torque/type-visitor.cc",
         "patchSetId": 9
@@ -320,6 +632,30 @@
       "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773f472e_c784e31a",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "As discussed offline, it makes sense this way, although it\u0027s indeed confusing.",
+      "parentUuid": "96103f1f_c1201f65",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -378,6 +714,24 @@
       "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5243e7_33cb2743",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T13:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dda41eb_5b1a6b7f",
+      "revId": "9a7fdb84d8fff6f6a657421964de0811f51cd658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
