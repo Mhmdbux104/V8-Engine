@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e45c4500_fb58b952",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-22T11:06:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3bf2d54_5f951a60",
+      "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6376b75_bc78c5b4",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9a9d3eb9_925309ae",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-22T11:06:10Z",
+      "side": 1,
+      "message": "Thanks for catching it! I think we can remove the comment now that we have the CanBeCompressed function.",
+      "parentUuid": "b6376b75_bc78c5b4",
+      "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "402bd2c3_315acb6f",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3343220f_d69f8dba",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-22T11:06:10Z",
+      "side": 1,
+      "message": "Let\u0027s just do it here since we are modifying the vector\u0027s name anyway.",
+      "parentUuid": "402bd2c3_315acb6f",
+      "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
