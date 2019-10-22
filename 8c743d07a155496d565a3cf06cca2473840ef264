@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abf886fe_c2b80126",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T09:49:11Z",
+      "side": 1,
+      "message": "This must be subjective, because I (slightly) prefer the version with whitespace. I certainly didn\u0027t \u0027sprinkle whitespace in the hopes of increasing readability\u0027, I put them where they felt natural to me ;) I do see your point about being able to easily skip the block.\n\nAnyways, thanks for the comment. I don\u0027t have a strong opinion and the version without newlines isn\u0027t bad either, I removed these lines as requested.",
+      "parentUuid": "b4bad891_14207f28",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "8c743d07a155496d565a3cf06cca2473840ef264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81a2f30e_05209b5c",
         "filename": "src/heap/factory.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "8c743d07a155496d565a3cf06cca2473840ef264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe1f280_03c67a65",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T09:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a2f30e_05209b5c",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "8c743d07a155496d565a3cf06cca2473840ef264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
