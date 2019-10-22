@@ -28,9 +28,8 @@ class LocalAllocator {
 
   // Needs to be called from the main thread to finalize this LocalAllocator.
   void Finalize() {
-    heap_->old_space()->MergeCompactionSpace(compaction_spaces_.Get(OLD_SPACE));
-    heap_->code_space()->MergeCompactionSpace(
-        compaction_spaces_.Get(CODE_SPACE));
+    heap_->old_space()->MergeLocalSpace(compaction_spaces_.Get(OLD_SPACE));
+    heap_->code_space()->MergeLocalSpace(compaction_spaces_.Get(CODE_SPACE));
     // Give back remaining LAB space if this LocalAllocator's new space LAB
     // sits right next to new space allocation top.
     const LinearAllocationArea info = new_space_lab_.Close();

@@ -1706,7 +1706,13 @@ void PagedSpace::RefillFreeList() {
   }
 }
 
-void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
+void OffThreadSpace::RefillFreeList() {
+  // We should never try to refill the free list in off-thread space, because
+  // we know it will always be fully linear.
+  UNREACHABLE();
+}
+
+void PagedSpace::MergeLocalSpace(LocalSpace* other) {
   base::MutexGuard guard(mutex());
 
   DCHECK(identity() == other->identity());
@@ -1739,7 +1745,6 @@ void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
   DCHECK_EQ(0u, other->Size());
   DCHECK_EQ(0u, other->Capacity());
 }
-
 
 size_t PagedSpace::CommittedPhysicalMemory() {
   if (!base::OS::HasLazyCommits()) return CommittedMemory();
@@ -3716,6 +3721,12 @@ bool CompactionSpace::SweepAndRetryAllocation(int size_in_bytes,
   return false;
 }
 
+bool OffThreadSpace::SweepAndRetryAllocation(int size_in_bytes,
+                                             AllocationOrigin origin) {
+  // Sweeping is not supported in the off-thread space.
+  return false;
+}
+
 bool PagedSpace::SlowRefillLinearAllocationArea(int size_in_bytes,
                                                 AllocationOrigin origin) {
   VMState<GC> state(heap()->isolate());
@@ -3727,6 +3738,22 @@ bool PagedSpace::SlowRefillLinearAllocationArea(int size_in_bytes,
 bool CompactionSpace::SlowRefillLinearAllocationArea(int size_in_bytes,
                                                      AllocationOrigin origin) {
   return RawSlowRefillLinearAllocationArea(size_in_bytes, origin);
+}
+
+bool OffThreadSpace::SlowRefillLinearAllocationArea(int size_in_bytes,
+                                                    AllocationOrigin origin) {
+  // TODO(leszeks): Do we actually need this, given that we never free anything?
+  if (RefillLinearAllocationAreaFromFreeList(size_in_bytes, origin))
+    return true;
+
+  if (Expand()) {
+    DCHECK((CountTotalPages() > 1) ||
+           (static_cast<size_t>(size_in_bytes) <= free_list_->Available()));
+    return RefillLinearAllocationAreaFromFreeList(
+        static_cast<size_t>(size_in_bytes), origin);
+  }
+
+  return false;
 }
 
 bool PagedSpace::RawSlowRefillLinearAllocationArea(int size_in_bytes,
