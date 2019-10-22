@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0aba5488_64283202",
+        "filename": "test/js-perf-test/BigInt/as-uint-n.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-22T12:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "354b2cc4_058fb596",
+      "revId": "e3b153f4d0de4f0dd7e0e9c771178fa7311d56cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "976359bd_4ab38a83",
         "filename": "test/js-perf-test/BigInt/subtract.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e3b153f4d0de4f0dd7e0e9c771178fa7311d56cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972d40de_30d18147",
+        "filename": "test/js-perf-test/BigInt/subtract.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-22T12:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976359bd_4ab38a83",
+      "revId": "e3b153f4d0de4f0dd7e0e9c771178fa7311d56cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
