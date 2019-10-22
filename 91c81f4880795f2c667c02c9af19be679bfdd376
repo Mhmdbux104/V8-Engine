@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "022fe87e_529db7d3",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-22T08:41:30Z",
+      "side": 1,
+      "message": "_bikeshed time_: I think we reasonably consistently use camel-case for abbreviations (cf. AstValueFactory)",
+      "range": {
+        "startLine": 219,
+        "startChar": 23,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ff0763_a50d7a70",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4345,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-22T08:41:30Z",
+      "side": 1,
+      "message": "should this be NewJSObjectWithNullProto? Otherwise we might leak from/into Object.prototype (also tests for e.g. variables called toString might be a good idea)",
+      "range": {
+        "startLine": 4345,
+        "startChar": 17,
+        "endLine": 4345,
+        "endChar": 28
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45963127_26d19cc7",
+        "filename": "src/runtime/repl-mode.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-22T08:41:30Z",
+      "side": 1,
+      "message": "we\u0027ve recently found some bugs with LoadGlobal that, if we fix, will end up in ic.cc. To avoid having the same bugs here, should we extract out the logic in Runtime_LoadGlobalIC_Slow into a method and call that method from here?",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 78
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b621242_64b23dea",
+        "filename": "src/runtime/repl-mode.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-22T08:41:30Z",
+      "side": 1,
+      "message": "yes please :) specifically Runtime_LoadGlobalIC_Slow",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "91c81f4880795f2c667c02c9af19be679bfdd376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
