@@ -88,6 +88,24 @@
       "revId": "c5e6a7a6994cc29f223a8b386206e32f863525ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fcc0f74_d24458d1",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T09:07:30Z",
+      "side": 1,
+      "message": "PS3 attempts to work around the issue by removing the .global and .unicode accessors on FastJSRegExp, instead adding \n\n FastFlagGetterGlobal(regexp: JSRegExp)\n FastFlagGetterUnicode(regexp: JSRegExp)\n\nUnfortunately that\u0027s also not valid for a potentially slow JSRegExp object. (the last index could e.g. have moved to a dictionary backing store). Please revert that change. \n\nYou\u0027ll unfortunately have to check if the JSRegExp is still fast. If yes: \n\n regexp.lastIndex \u003d ...\n\nIf no:\n\n SlowStoreLastIndex(context, regexp, ...)",
+      "parentUuid": "b3893637_db9f5593",
+      "revId": "c5e6a7a6994cc29f223a8b386206e32f863525ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
