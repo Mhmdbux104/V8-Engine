@@ -903,6 +903,12 @@ class Isolate final : private HiddenFactory {
     DCHECK_NOT_NULL(logger_);
     return logger_;
   }
+
+  void set_host_call_resolver(HostCallResolver resolver) {
+    host_call_resolver_ = resolver;
+  }
+  Address ResolveHostCall(Handle<JSReceiver> js_receiver);
+
   StackGuard* stack_guard() { return isolate_data()->stack_guard(); }
   Heap* heap() { return &heap_; }
   ReadOnlyHeap* read_only_heap() const { return read_only_heap_; }
@@ -966,6 +972,11 @@ class Isolate final : private HiddenFactory {
   }
   ThreadLocalTop const* thread_local_top() const {
     return &isolate_data_.thread_local_top_;
+  }
+
+  static uint32_t context_address_offset() {
+    return static_cast<uint32_t>(
+        OFFSET_OF(Isolate, thread_local_top()->context_) - isolate_root_bias());
   }
 
   static uint32_t thread_in_wasm_flag_address_offset() {
@@ -1593,6 +1604,7 @@ class Isolate final : private HiddenFactory {
   std::shared_ptr<Counters> async_counters_;
   base::RecursiveMutex break_access_;
   Logger* logger_ = nullptr;
+  HostCallResolver host_call_resolver_ = nullptr;
   StubCache* load_stub_cache_ = nullptr;
   StubCache* store_stub_cache_ = nullptr;
   DeoptimizerData* deoptimizer_data_ = nullptr;

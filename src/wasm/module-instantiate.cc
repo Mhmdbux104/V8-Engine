@@ -12,6 +12,7 @@
 #include "src/utils/utils.h"
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "src/wasm/wasm-host-call-wrapper-cache.h"
 #include "src/wasm/wasm-import-wrapper-cache.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
@@ -824,6 +825,16 @@ bool InstanceBuilder::FindImportedMemory() {
   return false;
 }
 
+// namespace {
+
+// void foo(Address data) {
+//   double x = base::ReadUnalignedValue<double>(data);
+//   double y = base::ReadUnalignedValue<double>(data + sizeof(x));
+//   base::WriteUnalignedValue<double>(data, x + y);
+// }
+
+// }  // namespace
+
 bool InstanceBuilder::ProcessImportedFunction(
     Handle<WasmInstanceObject> instance, int import_index, int func_index,
     Handle<String> module_name, Handle<String> import_name,
@@ -885,8 +896,24 @@ bool InstanceBuilder::ProcessImportedFunction(
     default: {
       // The imported function is a callable.
       NativeModule* native_module = instance->module_object().native_module();
-      WasmCode* wasm_code =
-          native_module->import_wrapper_cache()->Get(kind, expected_sig);
+      WasmCode* wasm_code = nullptr;
+      Address host_address = isolate_->ResolveHostCall(js_receiver);
+      //
+      // if (host_address == 0) host_address = reinterpret_cast<Address>(foo);
+      //
+      if (host_address != 0) {
+        wasm_code = native_module->host_call_wrapper_cache()->GetOrCompile(
+            isolate_->wasm_engine(), isolate_->counters(), expected_sig,
+            host_address);
+        ImportedFunctionEntry entry(instance, func_index);
+        // We re-use the SetWasmToJs infrastructure because it passes the
+        // callable to the wrapper, which we need to get the function data.
+        entry.SetWasmToJs(isolate_, js_receiver, wasm_code);
+        break;
+      } else {
+        wasm_code =
+            native_module->import_wrapper_cache()->Get(kind, expected_sig);
+      }
       DCHECK_NOT_NULL(wasm_code);
       ImportedFunctionEntry entry(instance, func_index);
       if (wasm_code->kind() == WasmCode::kWasmToJsWrapper) {

@@ -518,6 +518,16 @@ void V8::SetSnapshotDataBlob(StartupData* snapshot_blob) {
   i::V8::SetSnapshotBlob(snapshot_blob);
 }
 
+void V8::BillPrint(Local<Value> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
+void V8::BillPrint(Local<Context> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
 namespace {
 
 class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
@@ -8725,6 +8735,49 @@ void Isolate::SetJitCodeEventHandler(JitCodeEventOptions options,
   // Ensure that logging is initialized for our isolate.
   isolate->InitializeLoggingAndCounters();
   isolate->logger()->SetCodeEventHandler(options, event_handler);
+}
+
+void Isolate::SetHostCallResolver(HostCallResolver resolver) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->set_host_call_resolver(resolver);
+}
+
+namespace {
+
+inline i::WasmInstanceObject GetWasmInstanceObject(Local<Value> instance) {
+  i::Handle<i::Object> obj = Utils::OpenHandle(*instance);
+  return i::WasmInstanceObject::cast(*obj);
+}
+
+inline uintptr_t GetWasmRef(uintptr_t frame, size_t offset = 0) {
+  return *reinterpret_cast<uintptr_t*>(frame + offset);
+}
+
+}  // namespace
+
+WasmCallbackInfo::WasmCallbackInfo(uintptr_t frame)
+    : isolate_(i::Isolate::FromRoot(GetWasmRef(frame, kIsolateOffset))),
+      handle_scope_(reinterpret_cast<Isolate*>(isolate_)),
+      instance_(
+          ConvertAnyRefToValue(GetWasmRef(frame, kInstanceOffset), isolate_)),
+      param_(frame + kParameterOffset),
+      return_(frame + kParameterOffset) {}
+
+uintptr_t WasmCallbackInfo::GetMemory() {
+  return reinterpret_cast<uintptr_t>(
+      GetWasmInstanceObject(instance_).memory_start());
+}
+
+// static
+Local<Value> WasmCallbackInfo::ConvertAnyRefToValue(uintptr_t anyRef,
+                                                    i::Isolate* isolate) {
+  i::Handle<i::Object> result(i::Object(anyRef), isolate);
+  return Utils::ToLocal(result);
+}
+
+// static
+uintptr_t WasmCallbackInfo::ConvertValueToAnyRef(Local<Value> value) {
+  return Utils::OpenHandle(*value)->ptr();
 }
 
 void Isolate::SetStackLimit(uintptr_t stack_limit) {
