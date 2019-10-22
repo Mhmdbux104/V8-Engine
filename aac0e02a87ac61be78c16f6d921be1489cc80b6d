@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3bf2d54_5f951a60",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:45:40Z",
+      "side": 1,
+      "message": "With further extensions of this optimizer we could consider turning this into a `switch (node-\u003eopcode())`.",
+      "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6376b75_bc78c5b4",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:45:40Z",
+      "side": 1,
+      "message": "nit: The first part of the comment still specifically refers to loads. We could make it more generic and just refer to \u0027candidate nodes for compression\u0027 or \u0027nodes that can be compressed\u0027 or so (or just remove it).",
+      "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "402bd2c3_315acb6f",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:45:40Z",
+      "side": 1,
+      "message": "Continuing that thought, maybe `compressed_node_candidates_` would be a more appropriate name since contained nodes may have been marked as IsEverythingObserved in the meantime. Not necessary in this CL though.",
+      "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef43d33e_54ab1bef",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T10:45:40Z",
+      "side": 1,
+      "message": "Same comment here regarding `switch (node-\u003eopcode())`.",
+      "revId": "aac0e02a87ac61be78c16f6d921be1489cc80b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
