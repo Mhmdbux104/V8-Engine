@@ -1017,16 +1017,42 @@ struct ConstDeclaration : Declaration {
   Expression* expression;
 };
 
+// The AST re-shuffles generics from the concrete syntax:
+// Instead of the generic parameters being part of a normal declaration,
+// a declaration with generic parameters gets wrapped in {GenericDeclaration},
+// which holds the generic parameters. This corresponds to how you write
+// templates in C++, with the template parameters coming before the declaration.
 struct GenericDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(GenericDeclaration)
   GenericDeclaration(SourcePosition pos,
                      std::vector<Identifier*> generic_parameters,
+                     TypeDeclaration* declaration)
+      : GenericDeclaration(pos, generic_parameters,
+                           static_cast<Declaration*>(declaration)) {}
+  GenericDeclaration(SourcePosition pos,
+                     std::vector<Identifier*> generic_parameters,
                      CallableDeclaration* declaration)
+      : GenericDeclaration(pos, generic_parameters,
+                           static_cast<Declaration*>(declaration)) {}
+
+  base::Optional<TypeDeclaration*> GetTypeDeclaration() const {
+    if (auto decl = TypeDeclaration::DynamicCast(declaration)) return decl;
+    return base::nullopt;
+  }
+  base::Optional<CallableDeclaration*> GetCallableDeclaration() const {
+    if (auto decl = CallableDeclaration::DynamicCast(declaration)) return decl;
+    return base::nullopt;
+  }
+  std::vector<Identifier*> generic_parameters;
+  Declaration* declaration;
+
+ private:
+  GenericDeclaration(SourcePosition pos,
+                     std::vector<Identifier*> generic_parameters,
+                     Declaration* declaration)
       : Declaration(kKind, pos),
         generic_parameters(std::move(generic_parameters)),
         declaration(declaration) {}
-  std::vector<Identifier*> generic_parameters;
-  CallableDeclaration* declaration;
 };
 
 struct SpecializationDeclaration : CallableDeclaration {
@@ -1063,19 +1089,14 @@ struct StructDeclaration : TypeDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(StructDeclaration)
   StructDeclaration(SourcePosition pos, StructFlags flags, Identifier* name,
                     std::vector<Declaration*> methods,
-                    std::vector<StructFieldExpression> fields,
-                    std::vector<Identifier*> generic_parameters)
+                    std::vector<StructFieldExpression> fields)
       : TypeDeclaration(kKind, pos, name),
         flags(flags),
         methods(std::move(methods)),
-        fields(std::move(fields)),
-        generic_parameters(std::move(generic_parameters)) {}
+        fields(std::move(fields)) {}
   StructFlags flags;
   std::vector<Declaration*> methods;
   std::vector<StructFieldExpression> fields;
-  std::vector<Identifier*> generic_parameters;
-
-  bool IsGeneric() const { return !generic_parameters.empty(); }
 };
 
 struct ClassBody : AstNode {
