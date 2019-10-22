@@ -130,15 +130,14 @@ Generic* Declarations::LookupUniqueGeneric(const QualifiedName& name) {
                       "generic");
 }
 
-GenericStructType* Declarations::LookupUniqueGenericStructType(
-    const QualifiedName& name) {
-  return EnsureUnique(FilterDeclarables<GenericStructType>(Lookup(name)), name,
+GenericType* Declarations::LookupUniqueGenericType(const QualifiedName& name) {
+  return EnsureUnique(FilterDeclarables<GenericType>(Lookup(name)), name,
                       "generic struct");
 }
 
-base::Optional<GenericStructType*> Declarations::TryLookupGenericStructType(
+base::Optional<GenericType*> Declarations::TryLookupGenericType(
     const QualifiedName& name) {
-  std::vector<GenericStructType*> results = TryLookup<GenericStructType>(name);
+  std::vector<GenericType*> results = TryLookup<GenericType>(name);
   if (results.empty()) return base::nullopt;
   return EnsureUnique(results, name.name, "generic struct");
 }
@@ -284,10 +283,10 @@ Generic* Declarations::DeclareGeneric(const std::string& name,
   return Declare(name, std::unique_ptr<Generic>(new Generic(name, generic)));
 }
 
-GenericStructType* Declarations::DeclareGenericStructType(
-    const std::string& name, StructDeclaration* decl) {
-  return Declare(name, std::unique_ptr<GenericStructType>(
-                           new GenericStructType(name, decl)));
+GenericType* Declarations::DeclareGenericType(const std::string& name,
+                                              GenericDeclaration* decl) {
+  return Declare(name,
+                 std::unique_ptr<GenericType>(new GenericType(name, decl)));
 }
 
 std::string Declarations::GetGeneratedCallableName(

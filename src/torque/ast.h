@@ -1021,12 +1021,20 @@ struct GenericDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(GenericDeclaration)
   GenericDeclaration(SourcePosition pos,
                      std::vector<Identifier*> generic_parameters,
-                     CallableDeclaration* declaration)
+                     Declaration* declaration)
       : Declaration(kKind, pos),
         generic_parameters(std::move(generic_parameters)),
         declaration(declaration) {}
+  base::Optional<TypeDeclaration*> GetTypeDeclaration() const {
+    if (auto decl = TypeDeclaration::DynamicCast(declaration)) return decl;
+    return base::nullopt;
+  }
+  base::Optional<CallableDeclaration*> GetCallableDeclaration() const {
+    if (auto decl = CallableDeclaration::DynamicCast(declaration)) return decl;
+    return base::nullopt;
+  }
   std::vector<Identifier*> generic_parameters;
-  CallableDeclaration* declaration;
+  Declaration* declaration;
 };
 
 struct SpecializationDeclaration : CallableDeclaration {
@@ -1063,19 +1071,14 @@ struct StructDeclaration : TypeDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(StructDeclaration)
   StructDeclaration(SourcePosition pos, StructFlags flags, Identifier* name,
                     std::vector<Declaration*> methods,
-                    std::vector<StructFieldExpression> fields,
-                    std::vector<Identifier*> generic_parameters)
+                    std::vector<StructFieldExpression> fields)
       : TypeDeclaration(kKind, pos, name),
         flags(flags),
         methods(std::move(methods)),
-        fields(std::move(fields)),
-        generic_parameters(std::move(generic_parameters)) {}
+        fields(std::move(fields)) {}
   StructFlags flags;
   std::vector<Declaration*> methods;
   std::vector<StructFieldExpression> fields;
-  std::vector<Identifier*> generic_parameters;
-
-  bool IsGeneric() const { return !generic_parameters.empty(); }
 };
 
 struct ClassBody : AstNode {

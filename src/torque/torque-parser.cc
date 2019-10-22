@@ -612,10 +612,14 @@ base::Optional<ParseResult> MakeAbstractTypeDeclaration(
   if (!IsValidTypeName(name->value)) {
     NamingConventionError("Type", name, "UpperCamelCase");
   }
+  auto generic_parameters = child_results->NextAs<GenericParameters>();
   auto extends = child_results->NextAs<base::Optional<Identifier*>>();
   auto generates = child_results->NextAs<base::Optional<std::string>>();
   Declaration* decl = MakeNode<AbstractTypeDeclaration>(
       name, transient, extends, std::move(generates));
+  if (!generic_parameters.empty()) {
+    decl = MakeNode<GenericDeclaration>(generic_parameters, decl);
+  }
 
   auto constexpr_generates =
       child_results->NextAs<base::Optional<std::string>>();
@@ -633,9 +637,13 @@ base::Optional<ParseResult> MakeAbstractTypeDeclaration(
           MakeNode<Identifier>(CONSTEXPR_TYPE_PREFIX + (*extends)->value);
       (*constexpr_extends)->pos = name->pos;
     }
-    AbstractTypeDeclaration* constexpr_decl = MakeNode<AbstractTypeDeclaration>(
+    Declaration* constexpr_decl = MakeNode<AbstractTypeDeclaration>(
         constexpr_name, transient, constexpr_extends, constexpr_generates);
     constexpr_decl->pos = name->pos;
+    if (!generic_parameters.empty()) {
+      constexpr_decl =
+          MakeNode<GenericDeclaration>(generic_parameters, constexpr_decl);
+    }
     result.push_back(constexpr_decl);
   }
 
@@ -886,8 +894,10 @@ base::Optional<ParseResult> MakeStructDeclaration(
   auto methods = child_results->NextAs<std::vector<Declaration*>>();
   auto fields = child_results->NextAs<std::vector<StructFieldExpression>>();
   Declaration* result = MakeNode<StructDeclaration>(
-      flags, name, std::move(methods), std::move(fields),
-      std::move(generic_parameters));
+      flags, name, std::move(methods), std::move(fields));
+  if (!generic_parameters.empty()) {
+    result = MakeNode<GenericDeclaration>(generic_parameters, result);
+  }
   return ParseResult{result};
 }
 
@@ -2008,6 +2018,7 @@ struct TorqueGrammar : Grammar {
             List<StructFieldExpression>(&structField), Token("}")},
            AsSingletonVector<Declaration*, MakeStructDeclaration>()),
       Rule({CheckIf(Token("transient")), Token("type"), &name,
+            TryOrDefault<GenericParameters>(&genericParameters),
             Optional<Identifier*>(Sequence({Token("extends"), &name})),
             Optional<std::string>(
                 Sequence({Token("generates"), &externalString})),

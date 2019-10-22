@@ -38,14 +38,15 @@ class PredeclarationVisitor {
     Declarations::PredeclareTypeAlias(decl->name, decl, false);
   }
   static void Predeclare(StructDeclaration* decl) {
-    if (decl->IsGeneric()) {
-      Declarations::DeclareGenericStructType(decl->name->value, decl);
-    } else {
-      Declarations::PredeclareTypeAlias(decl->name, decl, false);
-    }
+    Declarations::PredeclareTypeAlias(decl->name, decl, false);
   }
   static void Predeclare(GenericDeclaration* decl) {
-    Declarations::DeclareGeneric(decl->declaration->name->value, decl);
+    if (auto type_decl = decl->GetTypeDeclaration()) {
+      Declarations::DeclareGenericType((*type_decl)->name->value, decl);
+    } else {
+      auto callable_decl = decl->GetCallableDeclaration();
+      Declarations::DeclareGeneric((*callable_decl)->name->value, decl);
+    }
   }
 };
 
@@ -67,9 +68,7 @@ class DeclarationVisitor {
     Declarations::LookupType(decl->name);
   }
   static void Visit(StructDeclaration* decl) {
-    if (!decl->IsGeneric()) {
-      Declarations::LookupType(decl->name);
-    }
+    Declarations::LookupType(decl->name);
   }
 
   static Builtin* CreateBuiltin(BuiltinDeclaration* decl,

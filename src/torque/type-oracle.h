@@ -21,10 +21,11 @@ class TypeOracle : public ContextualClass<TypeOracle> {
  public:
   static const AbstractType* GetAbstractType(
       const Type* parent, std::string name, bool transient,
-      std::string generated, const AbstractType* non_constexpr_version) {
-    AbstractType* result =
-        new AbstractType(parent, transient, std::move(name),
-                         std::move(generated), non_constexpr_version);
+      std::string generated, const AbstractType* non_constexpr_version,
+      MaybeSpecializationKey specialized_from) {
+    AbstractType* result = new AbstractType(
+        parent, transient, std::move(name), std::move(generated),
+        non_constexpr_version, specialized_from);
     Get().nominal_types_.push_back(std::unique_ptr<AbstractType>(result));
     if (non_constexpr_version) {
       non_constexpr_version->SetConstexprVersion(result);
@@ -32,13 +33,11 @@ class TypeOracle : public ContextualClass<TypeOracle> {
     return result;
   }
 
-  static StructType* GetStructType(
-      const StructDeclaration* decl,
-      StructType::MaybeSpecializationKey specialized_from) {
-    Namespace* nspace = new Namespace(STRUCT_NAMESPACE_STRING);
-    StructType* result = new StructType(nspace, decl, specialized_from);
+  static StructType* GetStructType(const StructDeclaration* decl,
+                                   MaybeSpecializationKey specialized_from) {
+    StructType* result =
+        new StructType(CurrentNamespace(), decl, specialized_from);
     Get().aggregate_types_.push_back(std::unique_ptr<StructType>(result));
-    Get().struct_namespaces_.push_back(std::unique_ptr<Namespace>(nspace));
     return result;
   }
 
@@ -66,26 +65,25 @@ class TypeOracle : public ContextualClass<TypeOracle> {
     return result;
   }
 
-  static const StructType* GetGenericStructTypeInstance(
-      GenericStructType* generic_struct, TypeVector arg_types);
+  static const Type* GetGenericTypeInstance(GenericType* generic_type,
+                                            TypeVector arg_types);
 
-  static GenericStructType* GetReferenceGeneric() {
-    return Declarations::LookupUniqueGenericStructType(QualifiedName(
+  static GenericType* GetReferenceGeneric() {
+    return Declarations::LookupUniqueGenericType(QualifiedName(
         {TORQUE_INTERNAL_NAMESPACE_STRING}, REFERENCE_TYPE_STRING));
   }
 
-  static GenericStructType* GetSliceGeneric() {
-    return Declarations::LookupUniqueGenericStructType(
+  static GenericType* GetSliceGeneric() {
+    return Declarations::LookupUniqueGenericType(
         QualifiedName({TORQUE_INTERNAL_NAMESPACE_STRING}, SLICE_TYPE_STRING));
   }
 
-  static const StructType* GetReferenceType(const Type* referenced_type) {
-    return GetGenericStructTypeInstance(GetReferenceGeneric(),
-                                        {referenced_type});
+  static const Type* GetReferenceType(const Type* referenced_type) {
+    return GetGenericTypeInstance(GetReferenceGeneric(), {referenced_type});
   }
 
-  static const StructType* GetSliceType(const Type* referenced_type) {
-    return GetGenericStructTypeInstance(GetSliceGeneric(), {referenced_type});
+  static const Type* GetSliceType(const Type* referenced_type) {
+    return GetGenericTypeInstance(GetSliceGeneric(), {referenced_type});
   }
 
   static const std::vector<const BuiltinPointerType*>&
@@ -267,6 +265,8 @@ class TypeOracle : public ContextualClass<TypeOracle> {
 
   static size_t FreshTypeId() { return Get().next_type_id_++; }
 
+  static Namespace* CreateGenericTypeInstatiationNamespace();
+
  private:
   const Type* GetBuiltinType(const std::string& name) {
     return Declarations::LookupGlobalType(name);
@@ -278,7 +278,8 @@ class TypeOracle : public ContextualClass<TypeOracle> {
   std::vector<std::unique_ptr<Type>> nominal_types_;
   std::vector<std::unique_ptr<AggregateType>> aggregate_types_;
   std::vector<std::unique_ptr<Type>> top_types_;
-  std::vector<std::unique_ptr<Namespace>> struct_namespaces_;
+  std::vector<std::unique_ptr<Namespace>>
+      generic_type_instantiation_namespaces_;
   size_t next_type_id_ = 0;
 };
 
