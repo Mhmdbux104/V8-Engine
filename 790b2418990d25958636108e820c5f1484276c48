@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7c1626f_fd1894b7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 2297,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-22T19:48:50Z",
+      "side": 1,
+      "message": "There was no suitable !\u003d with constexpr int31. I had to use TaggedNotEqual with an SmiConstant(0), but I think I got the gist. Is there some proper overload which I should add?",
+      "parentUuid": "ac23697d_e1970a92",
+      "range": {
+        "startLine": 2295,
+        "startChar": 2,
+        "endLine": 2297,
+        "endChar": 17
+      },
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34c86f7b_1b2efc88",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
@@ -57,6 +81,24 @@
       "revId": "790b2418990d25958636108e820c5f1484276c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1d05a8_9bd67311",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-22T19:48:50Z",
+      "side": 1,
+      "message": "Sorry, I meant storing the map, but I realize I can just assign to .map. Thanks!",
+      "parentUuid": "8f0491e0_cd3c79f0",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "2eaeaea0_27bc4b32",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-22T19:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a74b09b_5f4d81ec",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "defd1fc7_9417a44e",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
@@ -130,6 +190,24 @@
     },
     {
       "key": {
+        "uuid": "223db40c_f71bfe8f",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-22T19:48:50Z",
+      "side": 1,
+      "message": "I like this idea, but unfortunately, UnsafeCast takes an implicit context so the compiler complains. Thoughts?",
+      "parentUuid": "b5989162_71e87ed4",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7621edad_0f5efb38",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
@@ -153,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "6bfc2ea5_f370e0fa",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-22T19:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7621edad_0f5efb38",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 67
+      },
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91d3d498_adeec861",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
@@ -173,6 +275,30 @@
       "revId": "790b2418990d25958636108e820c5f1484276c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159aa2a8_890207b5",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-22T19:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d3d498_adeec861",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
