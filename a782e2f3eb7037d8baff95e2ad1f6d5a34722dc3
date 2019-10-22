@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4931a1d6_59cfb861",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-22T14:18:45Z",
+      "side": 1,
+      "message": "there\u0027s not much precedent for free functions like this, other slow paths are defined on the relevant Object subclass. Maybe this one belongs on NativeContext?",
+      "range": {
+        "startLine": 2245,
+        "startChar": 20,
+        "endLine": 2245,
+        "endChar": 34
+      },
+      "revId": "a782e2f3eb7037d8baff95e2ad1f6d5a34722dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26b774d_1c511b13",
+        "filename": "src/runtime/repl-mode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-10-22T14:18:45Z",
+      "side": 1,
+      "message": "Not that it\u0027s a massive deal, but you could have use LookupIterator directly here:\n\n    LookupIterator it \u003d LookupIterator::PropertyOrElement(\n        isolate, name, global_repl_object, LookupIterator::OWN);\n    if (it-\u003eIsFound()) {\n        // I don\u0027t think you want anything but data fields on the global\n        // object, else you risk leaking it.\n        DCHECK_EQ(it-\u003estate(), LookupIterator::DATA);\n        let_value \u003d it-\u003eGetDataValue();\n        ...\n    }\n\nThat said, calling the wrappers might be a bit more future-proof?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 74
+      },
+      "revId": "a782e2f3eb7037d8baff95e2ad1f6d5a34722dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
