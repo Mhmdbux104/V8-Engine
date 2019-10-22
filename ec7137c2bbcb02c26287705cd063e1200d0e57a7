@@ -22,6 +22,30 @@
       "revId": "ec7137c2bbcb02c26287705cd063e1200d0e57a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c734777_6efb2191",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5679,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-22T12:24:13Z",
+      "side": 1,
+      "message": "Personally I see this as a rare special case, the separate ctor makes it clear that normal regexps do not have a backtrack limit. Do you prefer the optional arg? I don\u0027t have a strong opinion either way.",
+      "parentUuid": "b14fdbac_676576b0",
+      "range": {
+        "startLine": 5679,
+        "startChar": 6,
+        "endLine": 5679,
+        "endChar": 30
+      },
+      "revId": "ec7137c2bbcb02c26287705cd063e1200d0e57a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
