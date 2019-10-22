@@ -2,10 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-namespace string_substring {
-
-  extern macro StringBuiltinsAssembler::SubString(String, intptr, intptr):
-      String;
+namespace string {
 
   transitioning macro ToSmiBetweenZeroAnd(implicit context: Context)(
       value: JSAny, limit: Smi): Smi {
