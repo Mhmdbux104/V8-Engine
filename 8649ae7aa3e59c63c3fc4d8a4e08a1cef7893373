@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f18420ef_08e17621",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-22T14:40:24Z",
+      "side": 0,
+      "message": "I assume this is already indirectly included?",
+      "range": {
+        "startLine": 1341,
+        "startChar": 6,
+        "endLine": 1341,
+        "endChar": 35
+      },
+      "revId": "8649ae7aa3e59c63c3fc4d8a4e08a1cef7893373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
