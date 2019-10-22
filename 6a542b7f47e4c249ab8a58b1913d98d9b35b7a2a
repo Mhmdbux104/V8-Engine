@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3ad89ac_27fe86f1",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-22T10:43:59Z",
+      "side": 1,
+      "message": "I think it is important to suggest that this should be used by default.\nRephrases to avoid \"rare\"",
+      "parentUuid": "293b3b34_2af069dc",
+      "range": {
+        "startLine": 4853,
+        "startChar": 25,
+        "endLine": 4853,
+        "endChar": 38
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c608c00_9f88a3dd",
         "filename": "include/v8.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604a0fd4_c513ddfd",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5024,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-22T10:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c608c00_9f88a3dd",
+      "range": {
+        "startLine": 5024,
+        "startChar": 27,
+        "endLine": 5024,
+        "endChar": 38
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bdb5fa38_6352c809",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5028,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-22T10:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "453705ec_a23a657f",
+      "range": {
+        "startLine": 5028,
+        "startChar": 47,
+        "endLine": 5028,
+        "endChar": 75
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b56b9877_7896cc8e",
         "filename": "include/v8.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef301856_23446040",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5491,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-22T10:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b56b9877_7896cc8e",
+      "range": {
+        "startLine": 5491,
+        "startChar": 29,
+        "endLine": 5491,
+        "endChar": 30
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8519f879_154f3145",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5497,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-22T10:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b607cc_1e0685e2",
+      "range": {
+        "startLine": 5497,
+        "startChar": 27,
+        "endLine": 5497,
+        "endChar": 38
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceff8ec3_da5ef0c7",
         "filename": "include/v8.h",
         "patchSetId": 4
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "cf324d10_2f472569",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5501,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-22T10:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceff8ec3_da5ef0c7",
+      "range": {
+        "startLine": 5501,
+        "startChar": 47,
+        "endLine": 5501,
+        "endChar": 70
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efc69fae_3f7beb6d",
         "filename": "src/api/api.cc",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2019-10-21T16:11:02Z",
       "side": 1,
       "message": "The current WTF::ArrayBuffer implementation allows to allocate uninitialized memory. I don\u0027t know if this is performance relevant. I think it\u0027s okay if we don\u0027t offer this option for now, and only add it if we see that it is relevant. What do you think?",
+      "range": {
+        "startLine": 7463,
+        "startChar": 52,
+        "endLine": 7463,
+        "endChar": 68
+      },
+      "revId": "6a542b7f47e4c249ab8a58b1913d98d9b35b7a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e778d9c_dd649cbe",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7463,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-22T10:43:59Z",
+      "side": 1,
+      "message": "+1, lets keep it simple for now.",
+      "parentUuid": "efc69fae_3f7beb6d",
       "range": {
         "startLine": 7463,
         "startChar": 52,
