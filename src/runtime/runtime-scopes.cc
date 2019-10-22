@@ -17,6 +17,7 @@
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/smi.h"
+#include "src/runtime/repl-mode.h"
 #include "src/runtime/runtime-utils.h"
 
 namespace v8 {
@@ -989,6 +990,52 @@ RUNTIME_FUNCTION(Runtime_StoreLookupSlot_SloppyHoisting) {
   RETURN_RESULT_OR_FAILURE(
       isolate, StoreLookupSlot(isolate, declaration_context, name, value,
                                LanguageMode::kSloppy, lookup_flags));
+}
+
+RUNTIME_FUNCTION(Runtime_DeclareReplLetStoreTheHole) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           ReplMode::DeclareLetStoreTheHole(isolate, name));
+}
+
+RUNTIME_FUNCTION(Runtime_DeclareReplLetStoreUndefined) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           ReplMode::DeclareLetStoreUndefined(isolate, name));
+}
+
+RUNTIME_FUNCTION(Runtime_LoadReplLet) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+
+  RETURN_RESULT_OR_FAILURE(isolate, ReplMode::LoadLet(isolate, name));
+}
+
+RUNTIME_FUNCTION(Runtime_StoreReplLet) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           ReplMode::StoreLet(isolate, name, value, false));
+}
+
+RUNTIME_FUNCTION(Runtime_StoreReplLetWithHoleCheck) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           ReplMode::StoreLet(isolate, name, value, true));
 }
 
 }  // namespace internal

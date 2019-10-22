@@ -381,9 +381,12 @@ namespace internal {
   F(DeclareEvalFunction, 2, 1)            \
   F(DeclareEvalVar, 1, 1)                 \
   F(DeclareGlobals, 3, 1)                 \
+  F(DeclareReplLetStoreTheHole, 1, 1)     \
+  F(DeclareReplLetStoreUndefined, 1, 1)   \
   F(DeleteLookupSlot, 1, 1)               \
   F(LoadLookupSlot, 1, 1)                 \
   F(LoadLookupSlotInsideTypeof, 1, 1)     \
+  F(LoadReplLet, 1, 1)                    \
   F(NewArgumentsElements, 3, 1)           \
                                           \
   F(NewClosure, 2, 1)                     \
@@ -401,6 +404,8 @@ namespace internal {
   F(StoreLookupSlot_Sloppy, 2, 1)         \
   F(StoreLookupSlot_SloppyHoisting, 2, 1) \
   F(StoreLookupSlot_Strict, 2, 1)         \
+  F(StoreReplLet, 2, 1)                   \
+  F(StoreReplLetWithHoleCheck, 2, 1)      \
   F(ThrowConstAssignError, 0, 1)
 
 #define FOR_EACH_INTRINSIC_STRINGS(F, I)  \

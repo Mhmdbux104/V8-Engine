@@ -206,6 +206,7 @@ class Genesis {
   void InitializeExperimentalGlobal();
   void InitializeIteratorFunctions();
   void InitializeCallSiteBuiltins();
+  void InitializeGlobalReplObject();
 
 #define DECLARE_FEATURE_INITIALIZATION(id, descr) void InitializeGlobal_##id();
 
@@ -4264,6 +4265,11 @@ void Genesis::InitializeCallSiteBuiltins() {
   }
 }
 
+void Genesis::InitializeGlobalReplObject() {
+  Handle<JSObject> global_repl_object = factory()->NewJSObjectWithNullProto();
+  native_context()->set_global_repl_object(*global_repl_object);
+}
+
 #define EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(id) \
   void Genesis::InitializeGlobal_##id() {}
 
@@ -5364,6 +5370,7 @@ Genesis::Genesis(
     InitializeNormalizedMapCaches();
     InitializeIteratorFunctions();
     InitializeCallSiteBuiltins();
+    InitializeGlobalReplObject();
 
     if (!InstallABunchOfRandomThings()) return;
     if (!InstallExtrasBindings()) return;

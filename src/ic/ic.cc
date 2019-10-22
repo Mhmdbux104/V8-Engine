@@ -2226,6 +2226,23 @@ RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Slow) {
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(String, name, 0);
 
+  MaybeHandle<Object> result = LoadGlobalSlow(isolate, name);
+  if (result.is_null()) {
+    Handle<Smi> slot = args.at<Smi>(1);
+    Handle<FeedbackVector> vector = args.at<FeedbackVector>(2);
+    FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot->value());
+    FeedbackSlotKind kind = vector->GetKind(vector_slot);
+    // It is actually a LoadGlobalICs here but the predicate handles this case
+    // properly.
+    if (LoadIC::ShouldThrowReferenceError(kind)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewReferenceError(MessageTemplate::kNotDefined, name));
+    }
+  }
+  return *result.ToHandleChecked();
+}
+
+MaybeHandle<Object> LoadGlobalSlow(Isolate* isolate, Handle<String> name) {
   Handle<Context> native_context = isolate->native_context();
   Handle<ScriptContextTable> script_contexts(
       native_context->script_context_table(), isolate);
@@ -2238,31 +2255,21 @@ RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Slow) {
     Handle<Object> result(script_context->get(lookup_result.slot_index),
                           isolate);
     if (*result == ReadOnlyRoots(isolate).the_hole_value()) {
-      THROW_NEW_ERROR_RETURN_FAILURE(
-          isolate, NewReferenceError(MessageTemplate::kNotDefined, name));
+      THROW_NEW_ERROR(isolate,
+                      NewReferenceError(MessageTemplate::kNotDefined, name),
+                      Object);
     }
-    return *result;
+    return result;
   }
 
   Handle<JSGlobalObject> global(native_context->global_object(), isolate);
   Handle<Object> result;
   bool is_found = false;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+  ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
-      Runtime::GetObjectProperty(isolate, global, name, &is_found));
-  if (!is_found) {
-    Handle<Smi> slot = args.at<Smi>(1);
-    Handle<FeedbackVector> vector = args.at<FeedbackVector>(2);
-    FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot->value());
-    FeedbackSlotKind kind = vector->GetKind(vector_slot);
-    // It is actually a LoadGlobalICs here but the predicate handles this case
-    // properly.
-    if (LoadIC::ShouldThrowReferenceError(kind)) {
-      THROW_NEW_ERROR_RETURN_FAILURE(
-          isolate, NewReferenceError(MessageTemplate::kNotDefined, name));
-    }
-  }
-  return *result;
+      Runtime::GetObjectProperty(isolate, global, name, &is_found), Object);
+  if (!is_found) return MaybeHandle<Object>();
+  return result;
 }
 
 RUNTIME_FUNCTION(Runtime_KeyedLoadIC_Miss) {
@@ -2366,6 +2373,11 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
   }
 #endif
 
+  RETURN_RESULT_OR_FAILURE(isolate, StoreGlobalSlow(isolate, name, value));
+}
+
+MaybeHandle<Object> StoreGlobalSlow(Isolate* isolate, Handle<String> name,
+                                    Handle<Object> value) {
   Handle<JSGlobalObject> global = isolate->global_object();
   Handle<Context> native_context = isolate->native_context();
   Handle<ScriptContextTable> script_contexts(
@@ -2377,25 +2389,26 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
     Handle<Context> script_context = ScriptContextTable::GetContext(
         isolate, script_contexts, lookup_result.context_index);
     if (lookup_result.mode == VariableMode::kConst) {
-      THROW_NEW_ERROR_RETURN_FAILURE(
-          isolate, NewTypeError(MessageTemplate::kConstAssign, global, name));
+      THROW_NEW_ERROR(isolate,
+                      NewTypeError(MessageTemplate::kConstAssign, global, name),
+                      Object);
     }
 
     Handle<Object> previous_value(script_context->get(lookup_result.slot_index),
                                   isolate);
 
     if (previous_value->IsTheHole(isolate)) {
-      THROW_NEW_ERROR_RETURN_FAILURE(
-          isolate, NewReferenceError(MessageTemplate::kNotDefined, name));
+      THROW_NEW_ERROR(isolate,
+                      NewReferenceError(MessageTemplate::kNotDefined, name),
+                      Object);
     }
 
     script_context->set(lookup_result.slot_index, *value);
-    return *value;
+    return value;
   }
 
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Runtime::SetObjectProperty(isolate, global, name, value,
-                                          StoreOrigin::kMaybeKeyed));
+  return Runtime::SetObjectProperty(isolate, global, name, value,
+                                    StoreOrigin::kMaybeKeyed);
 }
 
 RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {

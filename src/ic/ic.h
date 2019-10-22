@@ -332,6 +332,11 @@ class StoreInArrayLiteralIC : public KeyedStoreIC {
   void Store(Handle<JSArray> array, Handle<Object> index, Handle<Object> value);
 };
 
+MaybeHandle<Object> LoadGlobalSlow(Isolate* isolate, Handle<String> name);
+
+MaybeHandle<Object> StoreGlobalSlow(Isolate* isolate, Handle<String> name,
+                                    Handle<Object> value);
+
 }  // namespace internal
 }  // namespace v8
 
