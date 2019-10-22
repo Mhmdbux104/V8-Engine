@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "354b2cc4_058fb596",
+        "filename": "test/js-perf-test/BigInt/as-uint-n.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-22T09:16:05Z",
+      "side": 1,
+      "message": "Does it make sense to have two files for common stuff? I\u0027d just merge them together.",
+      "revId": "e3b153f4d0de4f0dd7e0e9c771178fa7311d56cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976359bd_4ab38a83",
+        "filename": "test/js-perf-test/BigInt/subtract.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-22T09:16:05Z",
+      "side": 1,
+      "message": "80 columns please, below as well",
+      "revId": "e3b153f4d0de4f0dd7e0e9c771178fa7311d56cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
