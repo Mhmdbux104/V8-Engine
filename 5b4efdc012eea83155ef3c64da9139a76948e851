@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95ded21b_db3d8f20",
+        "filename": "src/regexp/mips64/regexp-macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2019-10-22T03:53:14Z",
+      "side": 1,
+      "message": "we can use a0 here, because it will pop the stack value to a0, see line 208.\nif you want to use a scratch, we\u0027d better use UseScratchRegisterScope instead.\n\nsame with mips32.",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 21
+      },
+      "revId": "5b4efdc012eea83155ef3c64da9139a76948e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
