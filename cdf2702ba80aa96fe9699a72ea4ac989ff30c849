@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1d77136a_cb734d58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-22T12:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e581732b_48175156",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7092672_53f8693e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892b8afd_bb79b8da",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3712,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-22T12:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7092672_53f8693e",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "10e06f09_950d9cb4",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3726,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-22T12:01:56Z",
+      "side": 1,
+      "message": "Ha! Actually, the minIndex is always zero. Let\u0027s just drop it.",
+      "parentUuid": "4e2051a9_c4c12958",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b5014f1_2617c3b9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89fcf701_b05bd685",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-22T12:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5014f1_2617c3b9",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2e6f38a5_7b82a60e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3734,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-22T12:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c66cab1_40a849aa",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32833ccd_82fb9d46",
         "filename": "src/builtins/base.tq",
         "patchSetId": 3
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "eed6adf3_9381af20",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3746,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-22T12:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32833ccd_82fb9d46",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2fa42e3_9f220663",
         "filename": "src/builtins/string-substr.tq",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1479ddc8_a9fdb1b2",
+        "filename": "src/builtins/string-substr.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-22T12:01:56Z",
+      "side": 1,
+      "message": "I\u0027m fixing this in a follow-up CL.",
+      "parentUuid": "e2fa42e3_9f220663",
+      "revId": "cdf2702ba80aa96fe9699a72ea4ac989ff30c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
