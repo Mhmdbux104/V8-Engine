@@ -16,6 +16,24 @@
       "revId": "13b38ef215edf4d8190f359b811d1ff981683c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8dc8265_1b59b4ba",
+        "filename": "src/builtins/console.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-10-22T15:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d45486f9_6af09e30",
+      "revId": "13b38ef215edf4d8190f359b811d1ff981683c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
