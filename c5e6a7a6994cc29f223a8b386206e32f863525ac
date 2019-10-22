@@ -70,6 +70,24 @@
       "revId": "c5e6a7a6994cc29f223a8b386206e32f863525ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3893637_db9f5593",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-10-22T06:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df5e2bb_8c409c6a",
+      "revId": "c5e6a7a6994cc29f223a8b386206e32f863525ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
