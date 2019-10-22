@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ac23697d_e1970a92",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 2297,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T15:05:20Z",
+      "side": 1,
+      "message": "You can just write:\nif (o !\u003d 0) goto CastError;\nreturn %RawDownCast\u003cZero\u003e(o);",
+      "range": {
+        "startLine": 2295,
+        "startChar": 2,
+        "endLine": 2297,
+        "endChar": 17
+      },
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34c86f7b_1b2efc88",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
@@ -13,6 +36,24 @@
       "writtenOn": "2019-10-16T17:39:02Z",
       "side": 1,
       "message": "What is the right way to do this pattern?",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0491e0_cd3c79f0",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T15:05:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, write barriers for immortal immovable roots are elided automatically.",
+      "parentUuid": "34c86f7b_1b2efc88",
       "revId": "790b2418990d25958636108e820c5f1484276c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "0a74b09b_5f4d81ec",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T15:05:20Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I had such issues before, the formatter is a hack. I\u0027ll have a look.",
+      "parentUuid": "438951a2_a2e00714",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "defd1fc7_9417a44e",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
@@ -47,6 +106,70 @@
       "writtenOn": "2019-10-16T17:39:02Z",
       "side": 1,
       "message": "tebbi@ Is there something problematic with how I am handling Zero?",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5989162_71e87ed4",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T15:05:20Z",
+      "side": 1,
+      "message": "This looks fine to me.\nAs a side-note: You can put UnsafeCast\u003cZero\u003e(SmiConstant(0)) in a global constant, something like Zero or kZero.",
+      "parentUuid": "defd1fc7_9417a44e",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7621edad_0f5efb38",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T15:05:20Z",
+      "side": 1,
+      "message": "You could use a typeswitch here:\n\ntypeswitch(current) {\n  case (Zero): { break; }\n  case (currentReaction: PromiseReaction): {\n    ...\n  }\n}",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 67
+      },
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d3d498_adeec861",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-22T15:05:20Z",
+      "side": 1,
+      "message": "You can use .map instead of LoadMap.",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 20
+      },
       "revId": "790b2418990d25958636108e820c5f1484276c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
