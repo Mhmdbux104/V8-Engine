@@ -1584,10 +1584,6 @@ extern transitioning macro AllocateJSIteratorResult(implicit context: Context)(
 // validate the lastIndex is positive smi when used in fast paths.
 transient type FastJSRegExp extends JSRegExp;
 
-extern operator '.global' macro
-RegExpBuiltinsAssembler::FastFlagGetterGlobal(FastJSRegExp): bool;
-extern operator '.unicode' macro
-RegExpBuiltinsAssembler::FastFlagGetterUnicode(FastJSRegExp): bool;
 extern operator '.lastIndex' macro
 RegExpBuiltinsAssembler::FastLoadLastIndex(FastJSRegExp): Smi;
 extern operator '.lastIndex=' macro
