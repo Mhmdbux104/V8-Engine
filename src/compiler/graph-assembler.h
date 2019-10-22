@@ -304,6 +304,9 @@ class GraphAssembler {
   // and control.
   Node* AddNode(Node* node);
 
+  // Updates current effect and control based on outputs of {node}.
+  void UpdateEffectControlWith(Node* node);
+
   // Finalizes the {block} being processed by the assembler, returning the
   // finalized block (which may be different from the original block).
   BasicBlock* FinalizeCurrentBlock(BasicBlock* block);
