@@ -22,6 +22,30 @@
       "revId": "b3270b82eb725ac446bd84b89a71b0b2f07975d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f9d66e_3380c0d1",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-10-22T14:21:18Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7f0ffb8b_68cf28ca",
+      "range": {
+        "startLine": 132,
+        "startChar": 21,
+        "endLine": 132,
+        "endChar": 32
+      },
+      "revId": "b3270b82eb725ac446bd84b89a71b0b2f07975d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
