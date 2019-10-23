@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2f62a04a_fb3d7da6",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8458,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T15:12:00Z",
+      "side": 1,
+      "message": "Ok, I’ve switched over to that.",
+      "parentUuid": "5a2a974f_50558310",
+      "range": {
+        "startLine": 8457,
+        "startChar": 7,
+        "endLine": 8458,
+        "endChar": 57
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "203313c3_8c45f452",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 1
@@ -144,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "c9abc9a0_3629fc38",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T15:12:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70326d7c_770efef4",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61fbac29_0a3b1bc8",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 1
@@ -203,6 +251,30 @@
       "side": 1,
       "message": "Thanks for the explanation! I agree that that wouldn\u0027t work.\n\nAnother idea: since we know at construction time of BackingStore which variant of the union we want to initialize, what if we create two constructors for BackingStore and two constructors for  the union. One constructor initializes the raw pointer and another constructor initializes the shared pointer. Each constructor of BackingStore would call the corresponding constructor of the union in its initializer list. wdyt?\n\nThat would require more code in line 490, but on the plus side we would have properly initialized union without the need of placement new.",
       "parentUuid": "3cea062f_0e0fa3bf",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514568d7_5658e123",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T15:12:00Z",
+      "side": 1,
+      "message": "Hm … I started implementing that but didn’t quite come up with something that is cleaner than this imo, even if I’m not a fan of the placement new myself; plus, this matches the “raw” destructor call which we also can’t really remove easily.\n\nIf it’s alright with you, I’d leave this as-is.",
+      "parentUuid": "541dec1e_f516b81a",
       "range": {
         "startLine": 240,
         "startChar": 3,
