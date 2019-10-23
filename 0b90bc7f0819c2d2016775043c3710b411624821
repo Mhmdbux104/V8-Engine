@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ab075c0_fa0edb6a",
+        "filename": "src/compiler/select-lowering.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-23T16:26:20Z",
+      "side": 1,
+      "message": "Since we don\u0027t introduce Select after the EffectControlLinearizer, we could also lower Select in the EffectControlLinearizer and get rid of SelectLowering.",
+      "revId": "0b90bc7f0819c2d2016775043c3710b411624821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
