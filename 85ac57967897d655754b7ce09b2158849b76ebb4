@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd2dafe6_d6616150",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-23T10:43:30Z",
+      "side": 1,
+      "message": "nit: Why is this forward declaration needed? I don\u0027t see any use of this class within this header.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "85ac57967897d655754b7ce09b2158849b76ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a00811_73c53b38",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-23T10:43:30Z",
+      "side": 1,
+      "message": "suggestion: We could make them static functions on the {WasmInstanceObject} class. WDYT?",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 51
+      },
+      "revId": "85ac57967897d655754b7ce09b2158849b76ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
