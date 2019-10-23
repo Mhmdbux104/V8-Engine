@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eae3051_b285d052",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-23T18:14:28Z",
+      "side": 1,
+      "message": "Could you add a drive by fix here for Pmulld, and the Pmin/Pmax instructions to use the SSE4_1 macro as well so they are in the right scope? \n\nTaking a closer look at the instructions - there\u0027s an anomaly here for SSSE3 instructions - at least for pshufb, and psignd. As they are not supported by default (Baseline for V8 is SSE2), and not SSE4.1 either. Not necessary to fix in this CL as these were missed by previous CLs/Reviews and this one is fixing the SSE4.1 case, but add a note?",
+      "revId": "46c4117eca450fd8c17e4e668c0fc8eeb5a1c68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
