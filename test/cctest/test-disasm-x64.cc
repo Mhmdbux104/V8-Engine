@@ -529,9 +529,14 @@ TEST(DisasmX64) {
       CpuFeatureScope scope(&assm, SSE4_1);
       __ insertps(xmm5, xmm1, 123);
       __ extractps(rax, xmm1, 0);
+      __ extractps(Operand(rax, 5), xmm2, 2);
+      __ pextrb(rbx, xmm2, 1);
+      __ pextrb(Operand(rbx, 10), xmm2, 1);
       __ pextrw(rbx, xmm2, 1);
+      __ pextrw(Operand(rbx, 10), xmm2, 1);
       __ pinsrw(xmm2, rcx, 1);
       __ pextrd(rbx, xmm15, 0);
+      __ pextrd(Operand(rax, 10), xmm0, 1);
       __ pextrd(r12, xmm0, 1);
       __ pextrq(r12, xmm0, 1);
       __ pinsrd(xmm9, r9, 0);
