@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bda393c7_00a1825c",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-23T06:06:42Z",
+      "side": 0,
+      "message": "q: I guess this is part of some other existing dep of mksnapshot?",
+      "revId": "2205ab3a92263ebb127797bba723957a2a77d7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
