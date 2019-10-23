@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ff3fb78_60316c04",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-23T10:54:59Z",
+      "side": 1,
+      "message": "Can you use \u0027mov(scratch, Operand(0))\u0027 here? eor(s, s, s) is an x86 idiom.",
+      "revId": "4fd46407fe8c76380d8c3e4cd16255ffbab8e2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1146ae03_b390090b",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-23T10:54:59Z",
+      "side": 1,
+      "message": "After this vmov, you should move 0 back into scratch.\n\nImagine the first compare was \u0027eq\u0027, the mov would execute, scratch would now be all 1s.\nImagine the second compare was \u0027ne\u0027, the mov wouldn\u0027t execute, scratch would still be all 1s.\n\nIt doesn\u0027t look like this was caught because the tests are just splatting values into the vectors. The tests should use different values in the low/high halves.",
+      "revId": "4fd46407fe8c76380d8c3e4cd16255ffbab8e2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
