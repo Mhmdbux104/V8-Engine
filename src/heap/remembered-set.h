@@ -184,9 +184,15 @@ class RememberedSet : public AllStatic {
     DCHECK(type == OLD_TO_NEW);
     SlotSet* slots = chunk->slot_set<type>();
     if (slots != nullptr) {
+      bool is_empty = true;
       size_t pages = (chunk->size() + Page::kPageSize - 1) / Page::kPageSize;
       for (size_t page = 0; page < pages; page++) {
-        slots[page].FreeEmptyBuckets();
+        if (!slots[page].FreeEmptyBuckets()) {
+          is_empty = false;
+        }
+      }
+      if (is_empty) {
+        chunk->ReleaseSlotSet<type>();
       }
     }
   }

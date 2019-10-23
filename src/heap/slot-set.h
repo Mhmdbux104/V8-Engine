@@ -216,15 +216,18 @@ class SlotSet : public Malloced {
     return new_count;
   }
 
-  void FreeEmptyBuckets() {
+  bool FreeEmptyBuckets() {
+    bool is_empty = true;
     for (int bucket_index = 0; bucket_index < kBuckets; bucket_index++) {
       Bucket bucket = LoadBucket(&buckets_[bucket_index]);
-      if (bucket != nullptr) {
-        if (IsEmptyBucket(bucket)) {
-          ReleaseBucket(bucket_index);
-        }
+      if (bucket == nullptr) continue;
+      if (IsEmptyBucket(bucket)) {
+        ReleaseBucket(bucket_index);
+      } else {
+        is_empty = false;
       }
     }
+    return is_empty;
   }
 
   static const int kMaxSlots = (1 << kPageSizeBits) / kTaggedSize;
