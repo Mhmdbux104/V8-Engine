@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52c9465f_ac5aff60",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3620,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-23T09:51:40Z",
+      "side": 1,
+      "message": "Can you be more specific please? (After spending some time in various states of confusion, I\u0027m not sure there actually is a violation here?)",
+      "range": {
+        "startLine": 3620,
+        "startChar": 2,
+        "endLine": 3620,
+        "endChar": 72
+      },
+      "revId": "b183eaf23ce90813831cf4a738a1917cbb804d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590cb309_b148c968",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-23T09:51:40Z",
+      "side": 1,
+      "message": "You mean ToIndex?",
+      "range": {
+        "startLine": 3638,
+        "startChar": 41,
+        "endLine": 3638,
+        "endChar": 65
+      },
+      "revId": "b183eaf23ce90813831cf4a738a1917cbb804d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceac4077_4b4838d9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-23T09:51:40Z",
+      "side": 1,
+      "message": "Why throw here and below? Shouldn\u0027t this follow https://tc39.es/ecma262/#sec-tolength, which says to truncate the value to the 0..kMaxSafeInteger range?",
+      "range": {
+        "startLine": 3641,
+        "startChar": 27,
+        "endLine": 3641,
+        "endChar": 44
+      },
+      "revId": "b183eaf23ce90813831cf4a738a1917cbb804d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
