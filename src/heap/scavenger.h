@@ -44,7 +44,7 @@ class ScavengerCollector {
   void MergeSurvivingNewLargeObjects(
       const SurvivingNewLargeObjectsMap& objects);
 
-  int NumberOfScavengeTasks();
+  int NumberOfScavengeTasks(int number_of_tasks);
 
   void ProcessWeakReferences(EphemeronTableList* ephemeron_table_list);
   void ClearYoungEphemerons(EphemeronTableList* ephemeron_table_list);
