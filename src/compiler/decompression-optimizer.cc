@@ -68,6 +68,7 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
     // BINOPS.
     case IrOpcode::kWord32And:    // Fall through.
     case IrOpcode::kWord32Equal:  // Fall through.
+    case IrOpcode::kWord32Sar:    // Fall through.
     case IrOpcode::kWord32Shl:
       DCHECK_EQ(node->op()->ValueInputCount(), 2);
       MaybeMarkAndQueueForRevisit(node->InputAt(0),
