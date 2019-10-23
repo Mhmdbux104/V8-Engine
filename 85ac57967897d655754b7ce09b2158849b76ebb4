@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d456a0e_915093c6",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-23T11:19:13Z",
+      "side": 1,
+      "message": "Oops, this is a leftover that should not be here. Removed.",
+      "parentUuid": "fd2dafe6_d6616150",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "85ac57967897d655754b7ce09b2158849b76ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a00811_73c53b38",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "85ac57967897d655754b7ce09b2158849b76ebb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fbdb68_6c9cf150",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-23T11:19:13Z",
+      "side": 1,
+      "message": "Ack, done, as discussed offline.",
+      "parentUuid": "b0a00811_73c53b38",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 51
+      },
+      "revId": "85ac57967897d655754b7ce09b2158849b76ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
