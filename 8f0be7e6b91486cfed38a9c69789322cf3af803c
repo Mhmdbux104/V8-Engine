@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e55e5ddf_d8812ce8",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-23T20:52:07Z",
+      "side": 1,
+      "message": "Nit: do we want all the sse4_instr signatures to be together? Right now this macro breaks up the list of declarations.\nAnd also, ordering in this file is quite unclear, but it looks to me liked (Register dst,...) and (Operand dst,...) can come before (XMMRegister dst,...)",
+      "range": {
+        "startLine": 962,
+        "startChar": 7,
+        "endLine": 962,
+        "endChar": 17
+      },
+      "revId": "8f0be7e6b91486cfed38a9c69789322cf3af803c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803db66f_662e1202",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-10-23T20:52:07Z",
+      "side": 1,
+      "message": "Nit, use SSE4_EXTRACT_INSTRUCTION_LIST to define these?",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 43
+      },
+      "revId": "8f0be7e6b91486cfed38a9c69789322cf3af803c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
