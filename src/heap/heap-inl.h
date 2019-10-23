@@ -40,6 +40,10 @@
 #include "src/strings/string-hasher.h"
 #include "src/zone/zone-list-inl.h"
 
+#ifdef V8_ENABLE_RUST_MMTK
+#include "src/rust-mmtk/rust-mmtk.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -197,19 +201,21 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
     } else {
       allocation = new_space_->AllocateRaw(size_in_bytes, alignment, origin);
     }
-  } else if (AllocationType::kOld == type) {
+  } else if (AllocationType::kOld == type && !FLAG_enable_rust_mmtk) {
     if (large_object) {
       allocation = lo_space_->AllocateRaw(size_in_bytes);
     } else {
       allocation = old_space_->AllocateRaw(size_in_bytes, alignment, origin);
     }
   } else if (AllocationType::kCode == type) {
-    if (size_in_bytes <= code_space()->AreaSize() && !large_object) {
+    if (FLAG_enable_rust_mmtk) {
+      allocation = code_alloc(size_in_bytes);
+    } else if (size_in_bytes <= code_space()->AreaSize() && !large_object) {
       allocation = code_space_->AllocateRawUnaligned(size_in_bytes);
     } else {
       allocation = code_lo_space_->AllocateRaw(size_in_bytes);
     }
-  } else if (AllocationType::kMap == type) {
+  } else if (AllocationType::kMap == type && !FLAG_enable_rust_mmtk) {
     allocation = map_space_->AllocateRawUnaligned(size_in_bytes);
   } else if (AllocationType::kReadOnly == type) {
 #ifdef V8_USE_SNAPSHOT
@@ -220,12 +226,14 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
     DCHECK_EQ(AllocationOrigin::kRuntime, origin);
     allocation =
         read_only_space_->AllocateRaw(size_in_bytes, alignment, origin);
+  } else if (FLAG_enable_rust_mmtk) {
+    allocation = mmtk_alloc(size_in_bytes);
   } else {
     UNREACHABLE();
   }
 
   if (allocation.To(&object)) {
-    if (AllocationType::kCode == type) {
+    if (AllocationType::kCode == type && !FLAG_enable_rust_mmtk) {
       // Unprotect the memory chunk of the object if it was not unprotected
       // already.
       UnprotectAndRegisterMemoryChunk(object);
@@ -327,6 +335,7 @@ bool Heap::InYoungGeneration(MaybeObject object) {
 
 // static
 bool Heap::InYoungGeneration(HeapObject heap_object) {
+  if (FLAG_enable_rust_mmtk) return false;
   bool result = MemoryChunk::FromHeapObject(heap_object)->InYoungGeneration();
 #ifdef DEBUG
   // If in the young generation, then check we're either not in the middle of
@@ -379,6 +388,9 @@ bool Heap::InOldSpace(Object object) { return old_space_->Contains(object); }
 
 // static
 Heap* Heap::FromWritableHeapObject(HeapObject obj) {
+  if (FLAG_enable_rust_mmtk) {
+    return mmtk_mutator_->isolate->heap();
+  }
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(obj);
   // RO_SPACE can be shared between heaps, so we can't use RO_SPACE objects to
   // find a heap. The exception is when the ReadOnlySpace is writeable, during
