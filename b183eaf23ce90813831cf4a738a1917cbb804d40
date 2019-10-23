@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa35f948_1a13d977",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3620,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-23T10:17:47Z",
+      "side": 1,
+      "message": "That was about the case we discussed offline. Ok, I\u0027ll remove this comment to avoid future confusions.",
+      "parentUuid": "52c9465f_ac5aff60",
+      "range": {
+        "startLine": 3620,
+        "startChar": 2,
+        "endLine": 3620,
+        "endChar": 72
+      },
+      "revId": "b183eaf23ce90813831cf4a738a1917cbb804d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "590cb309_b148c968",
         "filename": "src/builtins/base.tq",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "546af05b_e0759b3e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-23T10:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "590cb309_b148c968",
+      "range": {
+        "startLine": 3638,
+        "startChar": 41,
+        "endLine": 3638,
+        "endChar": 65
+      },
+      "revId": "b183eaf23ce90813831cf4a738a1917cbb804d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceac4077_4b4838d9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "b183eaf23ce90813831cf4a738a1917cbb804d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988f4429_5b1b5d49",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-10-23T10:17:47Z",
+      "side": 1,
+      "message": "It\u0027s actually correct. See https://tc39.es/ecma262/#sec-toindex step 2.d - we should throw if ToLength(integerIndex) !\u003d integerIndex which happens when the value falls off [0, MaxSafeInteger] range.",
+      "parentUuid": "ceac4077_4b4838d9",
+      "range": {
+        "startLine": 3641,
+        "startChar": 27,
+        "endLine": 3641,
+        "endChar": 44
+      },
+      "revId": "b183eaf23ce90813831cf4a738a1917cbb804d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
