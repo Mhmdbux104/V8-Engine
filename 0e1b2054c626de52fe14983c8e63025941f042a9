@@ -226,6 +226,24 @@
     },
     {
       "key": {
+        "uuid": "aea0c73e_cefdd120",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-23T15:12:04Z",
+      "side": 1,
+      "message": "I see, thank you for the explanation! We\u0027d have to re-wire the pre-existing dependencies to the new clone, which would be really tricky...",
+      "parentUuid": "1a037c66_4814428b",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff2462af_e024a019",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 5
