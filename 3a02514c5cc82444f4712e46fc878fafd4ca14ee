@@ -22,6 +22,30 @@
       "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d092b8_4f7aa3c1",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-23T14:23:58Z",
+      "side": 1,
+      "message": "Regarding Word32Equal, we had a talk with Jakob offline about this. In the end we reached an agreement on:\n1. Marking Word32Equal will be in addition to marking ChangeTaggedToCompressed inputs\n2. by marking Word32Equal inputs we\u0027d be future proof if the ChangeTaggedToCompressed get removed.\n\nThe Word32And follows a similar logic.",
+      "parentUuid": "372c0871_78c3e244",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
