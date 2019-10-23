@@ -28,6 +28,7 @@ class SignatureMap;
 class WasmCode;
 struct WasmException;
 struct WasmFeatures;
+struct WasmGlobal;
 class WasmInterpreter;
 struct WasmModule;
 class WasmValue;
@@ -957,6 +958,22 @@ class AsmWasmData : public Struct {
 };
 
 #undef DECL_OPTIONAL_ACCESSORS
+
+// Some utility functions that could also be static member functions of classes
+// defined above, but are not tightly coupled to those classes. Hence keep them
+// separate, to not pollute the classes too much.
+namespace wasm {
+
+// Get a raw pointer to the location where the given global is stored.
+// {global} must not be a reference type.
+uint8_t* GetGlobalStorage(Handle<WasmInstanceObject>, const WasmGlobal*);
+
+// Get the FixedArray and the index in that FixedArray for the given global,
+// which must be a reference type.
+std::pair<Handle<FixedArray>, uint32_t> GetGlobalBufferAndIndex(
+    Handle<WasmInstanceObject>, const WasmGlobal*);
+
+}  // namespace wasm
 
 }  // namespace internal
 }  // namespace v8

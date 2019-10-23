@@ -1990,7 +1990,38 @@ Handle<AsmWasmData> AsmWasmData::New(
   return result;
 }
 
-#undef TRACE
-#undef TRACE_IFT
+namespace wasm {
+
+byte* GetGlobalStorage(Handle<WasmInstanceObject> instance,
+                       const WasmGlobal* global) {
+  DCHECK(!ValueTypes::IsReferenceType(global->type));
+  if (global->mutability && global->imported) {
+    return reinterpret_cast<byte*>(
+        instance->imported_mutable_globals()[global->index]);
+  } else {
+    return instance->globals_start() + global->offset;
+  }
+}
+
+std::pair<Handle<FixedArray>, uint32_t> GetGlobalBufferAndIndex(
+    Handle<WasmInstanceObject> instance, const WasmGlobal* global) {
+  DCHECK(ValueTypes::IsReferenceType(global->type));
+  Isolate* isolate = instance->GetIsolate();
+  if (global->mutability && global->imported) {
+    Handle<FixedArray> buffer(
+        FixedArray::cast(
+            instance->imported_mutable_globals_buffers().get(global->index)),
+        isolate);
+    Address idx = instance->imported_mutable_globals()[global->index];
+    DCHECK_LE(idx, std::numeric_limits<uint32_t>::max());
+    return {buffer, static_cast<uint32_t>(idx)};
+  }
+  return {handle(instance->tagged_globals_buffer(), isolate), global->offset};
+}
+
+}  // namespace wasm
 }  // namespace internal
 }  // namespace v8
+
+#undef TRACE
+#undef TRACE_IFT

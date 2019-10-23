@@ -23,6 +23,7 @@ struct WasmDisassembly;
 
 namespace internal {
 
+class WasmInstanceObject;
 class WasmModuleObject;
 
 namespace wasm {

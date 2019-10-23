@@ -1303,7 +1303,7 @@ class ThreadImpl {
     switch (global->type) {
 #define CASE_TYPE(wasm, ctype)                                         \
   case kWasm##wasm: {                                                  \
-    byte* ptr = GetGlobalPtr(global);                                  \
+    byte* ptr = GetGlobalStorage(instance_object_, global);            \
     return WasmValue(                                                  \
         ReadLittleEndianValue<ctype>(reinterpret_cast<Address>(ptr))); \
     break;                                                             \
@@ -1316,7 +1316,8 @@ class ThreadImpl {
         HandleScope handle_scope(isolate_);  // Avoid leaking handles.
         Handle<FixedArray> global_buffer;    // The buffer of the global.
         uint32_t global_index = 0;           // The index into the buffer.
-        GetGlobalBufferAndIndex(global, &global_buffer, &global_index);
+        std::tie(global_buffer, global_index) =
+            GetGlobalBufferAndIndex(instance_object_, global);
         Handle<Object> value(global_buffer->get(global_index), isolate_);
         return WasmValue(handle_scope.CloseAndEscape(value));
       }
@@ -2201,34 +2202,6 @@ class ThreadImpl {
         return false;
     }
     return true;
-  }
-
-  byte* GetGlobalPtr(const WasmGlobal* global) {
-    DCHECK(!ValueTypes::IsReferenceType(global->type));
-    if (global->mutability && global->imported) {
-      return reinterpret_cast<byte*>(
-          instance_object_->imported_mutable_globals()[global->index]);
-    } else {
-      return instance_object_->globals_start() + global->offset;
-    }
-  }
-
-  void GetGlobalBufferAndIndex(const WasmGlobal* global,
-                               Handle<FixedArray>* buffer, uint32_t* index) {
-    DCHECK(ValueTypes::IsReferenceType(global->type));
-    if (global->mutability && global->imported) {
-      *buffer =
-          handle(FixedArray::cast(
-                     instance_object_->imported_mutable_globals_buffers().get(
-                         global->index)),
-                 isolate_);
-      Address idx = instance_object_->imported_mutable_globals()[global->index];
-      DCHECK_LE(idx, std::numeric_limits<uint32_t>::max());
-      *index = static_cast<uint32_t>(idx);
-    } else {
-      *buffer = handle(instance_object_->tagged_globals_buffer(), isolate_);
-      *index = global->offset;
-    }
   }
 
   bool ExecuteSimdOp(WasmOpcode opcode, Decoder* decoder, InterpreterCode* code,
@@ -3346,7 +3319,7 @@ class ThreadImpl {
           switch (global->type) {
 #define CASE_TYPE(wasm, ctype)                                    \
   case kWasm##wasm: {                                             \
-    byte* ptr = GetGlobalPtr(global);                             \
+    byte* ptr = GetGlobalStorage(instance_object_, global);       \
     WriteLittleEndianValue<ctype>(reinterpret_cast<Address>(ptr), \
                                   Pop().to<ctype>());             \
     break;                                                        \
@@ -3359,7 +3332,8 @@ class ThreadImpl {
               HandleScope handle_scope(isolate_);  // Avoid leaking handles.
               Handle<FixedArray> global_buffer;    // The buffer of the global.
               uint32_t global_index = 0;           // The index into the buffer.
-              GetGlobalBufferAndIndex(global, &global_buffer, &global_index);
+              std::tie(global_buffer, global_index) =
+                  GetGlobalBufferAndIndex(instance_object_, global);
               global_buffer->set(global_index, *Pop().to_anyref());
               break;
             }
