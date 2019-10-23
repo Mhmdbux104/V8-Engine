@@ -22,6 +22,30 @@
       "revId": "8649ae7aa3e59c63c3fc4d8a4e08a1cef7893373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0126968_fd3d49bb",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-10-23T05:56:21Z",
+      "side": 0,
+      "message": "Yes. It is a deps of \"v8_base_without_compiler\" which is used by \"mksnapshot\".",
+      "parentUuid": "f18420ef_08e17621",
+      "range": {
+        "startLine": 1341,
+        "startChar": 6,
+        "endLine": 1341,
+        "endChar": 35
+      },
+      "revId": "8649ae7aa3e59c63c3fc4d8a4e08a1cef7893373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
