@@ -1426,6 +1426,7 @@ Handle<NativeContext> Factory::NewNativeContext() {
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(Context::unchecked_cast(Smi::zero()));
   context->set_extension(*the_hole_value());
+  context->set_detached_reason(Smi::zero());
   context->set_errors_thrown(Smi::zero());
   context->set_math_random_index(Smi::zero());
   context->set_serialized_objects(*empty_fixed_array());

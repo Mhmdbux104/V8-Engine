@@ -124,10 +124,17 @@ bool Context::has_extension() {
 HeapObject Context::extension() {
   return HeapObject::cast(get(EXTENSION_INDEX));
 }
+
 void Context::set_extension(HeapObject object) {
   set(EXTENSION_INDEX, object);
   synchronized_set_length_and_extension_flag(
       HasExtensionField::update(length_and_extension_flag(), true));
+}
+
+void Context::set_detached() {
+  DCHECK(IsNativeContext());
+  PrintF("BBBBB Detaching window\n");
+  set_detached_reason(Smi::FromInt(1));
 }
 
 NativeContext Context::native_context() const {

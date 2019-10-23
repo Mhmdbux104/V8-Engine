@@ -82,6 +82,13 @@ RUNTIME_FUNCTION(Runtime_ThrowSymbolAsyncIteratorInvalid) {
       isolate, NewTypeError(MessageTemplate::kSymbolAsyncIteratorInvalid));
 }
 
+RUNTIME_FUNCTION(Runtime_ReportDetachedContextAccess) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  PrintF("BBBBB Detached function call detected\n");
+  return v8::internal::Object();
+}
+
 #define THROW_ERROR(isolate, args, call)                               \
   HandleScope scope(isolate);                                          \
   DCHECK_LE(1, args.length());                                         \
