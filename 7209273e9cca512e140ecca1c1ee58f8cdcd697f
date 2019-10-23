@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30aca0b8_560cf395",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8458,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T13:20:32Z",
+      "side": 1,
+      "message": "The reason I picked this is that it makes our job a bit easier for ABI compatibility when we upgrade to V8 7.9 in Node 13.x, but I agree that ultimately it would be nicer to have this in `CreateParams` in the long run. I’m happy to switch over to that if you like.",
+      "parentUuid": "c5bbbf9b_c9187a75",
+      "range": {
+        "startLine": 8457,
+        "startChar": 7,
+        "endLine": 8458,
+        "endChar": 57
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "203313c3_8c45f452",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-23T09:26:30Z",
       "side": 1,
       "message": "type_specific_data_.v8_api_array_buffer_allocator_shared \u003d nullptr;",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312b7792_cf63f2db",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T13:20:32Z",
+      "side": 1,
+      "message": "The next line (resetting `holds_shared_ptr_to_allocator_`) makes it so that the active member of the union is  the raw un-shared `v8_api_array_buffer_allocator`, and it’s cleared immediately after that, so I think that extra store would be unnecessary?",
+      "parentUuid": "203313c3_8c45f452",
       "range": {
         "startLine": 118,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3cea062f_0e0fa3bf",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T13:20:32Z",
+      "side": 1,
+      "message": "I think that would be invalid because the move assignment operator requires an instance of `std::shared_ptr` to previously exist in the first place (so that its contents can be cleared); I know this isn’t pretty, but afaict this is how C++ unions work with non-POD types.\n\n(I’m switching to the move ctor rather than the copy ctor though, thanks for pointing that out.)",
+      "parentUuid": "61fbac29_0a3b1bc8",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "637ad63f_817faab8",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b6f7bb_b44e1142",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T13:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "637ad63f_817faab8",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 20
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bd7d825d_0670939b",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T13:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450ce80a_4d75e9f3",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 26
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e3db208_4d5a84c6",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "6eca2756_d452e60a",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T13:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3db208_4d5a84c6",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 9
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1d0654f_5099468e",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a70fceca_26449145",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-23T13:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d0654f_5099468e",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 26
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
