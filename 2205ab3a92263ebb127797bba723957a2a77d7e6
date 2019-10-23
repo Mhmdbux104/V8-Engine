@@ -16,6 +16,24 @@
       "revId": "2205ab3a92263ebb127797bba723957a2a77d7e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6264506f_bfd57819",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-10-23T06:28:31Z",
+      "side": 0,
+      "message": "Yes. This is a dep of \"v8_base_without_compiler\" which is pulled in by \"mksnapshot\".",
+      "parentUuid": "bda393c7_00a1825c",
+      "revId": "2205ab3a92263ebb127797bba723957a2a77d7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
