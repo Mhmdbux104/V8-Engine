@@ -233,6 +233,9 @@ class BytecodeGraphBuilder {
 
   // Check the context chain for extensions, for lookup fast paths.
   Environment* CheckContextExtensions(uint32_t depth);
+  Environment* CheckContextExtensionsSlowPath(uint32_t depth);
+  Environment* CheckContextExtensionInDepth(Environment* slow_environment,
+                                            uint32_t depth);
 
   // Helper function to create binary operation hint from the recorded
   // type feedback.
@@ -1565,8 +1568,83 @@ void BytecodeGraphBuilder::VisitLdaLookupSlotInsideTypeof() {
   BuildLdaLookupSlot(TypeofMode::INSIDE_TYPEOF);
 }
 
+BytecodeGraphBuilder::Environment*
+BytecodeGraphBuilder::CheckContextExtensionInDepth(
+    Environment* slow_environment, uint32_t depth) {
+  Node* extension_slot = NewNode(
+      javascript()->LoadContext(depth, Context::EXTENSION_INDEX, false));
+  Node* check_no_extension =
+      NewNode(simplified()->ReferenceEqual(), extension_slot,
+              jsgraph()->UndefinedConstant());
+  NewBranch(check_no_extension);
+  {
+    SubEnvironment sub_environment(this);
+    NewIfFalse();
+    // If there is an extension, merge into the slow path.
+    if (slow_environment == nullptr) {
+      slow_environment = environment();
+      NewMerge();
+    } else {
+      slow_environment->Merge(environment(),
+                              bytecode_analysis().GetInLivenessFor(
+                                  bytecode_iterator().current_offset()));
+    }
+  }
+  NewIfTrue();
+  // Do nothing on if there is no extension, eventually falling through to
+  // the fast path.
+  return slow_environment;
+}
+
 BytecodeGraphBuilder::Environment* BytecodeGraphBuilder::CheckContextExtensions(
     uint32_t depth) {
+  Node* context = environment()->Context();
+  ScopeInfoRef scope_info = shared_info_.scope_info();
+  switch (context->opcode()) {
+    case IrOpcode::kJSCreateFunctionContext:
+      scope_info = ScopeInfoRef(
+          broker(),
+          CreateFunctionContextParametersOf(context->op()).scope_info());
+      break;
+    case IrOpcode::kJSCreateBlockContext:
+    case IrOpcode::kJSCreateCatchContext:
+    case IrOpcode::kJSCreateWithContext:
+      scope_info = ScopeInfoRef(broker(), ScopeInfoOf(context->op()));
+      break;
+    case IrOpcode::kParameter:
+      if (scope_info.HasOuterScopeInfo())
+        scope_info = scope_info.OuterScopeInfo();
+      break;
+    case IrOpcode::kJSGeneratorRestoreContext:
+    case IrOpcode::kOsrValue:
+    case IrOpcode::kPhi:
+      return CheckContextExtensionsSlowPath(depth);
+    default:
+      UNREACHABLE();
+  }
+
+  // We only need to check up to the last-but-one depth, because the an eval
+  // in the same scope as the variable itself has no way of shadowing it.
+  Environment* slow_environment = nullptr;
+  for (uint32_t d = 0; d < depth; d++) {
+    if (scope_info.HasContextExtension()) {
+      slow_environment = CheckContextExtensionInDepth(slow_environment, d);
+    }
+    DCHECK_IMPLIES(!scope_info.HasOuterScopeInfo(), d + 1 == depth);
+    if (scope_info.HasOuterScopeInfo()) {
+      scope_info = scope_info.OuterScopeInfo();
+    }
+  }
+
+  // The depth can be zero, in which case no slow-path checks are built, and
+  // the slow path environment can be null.
+  DCHECK(depth == 0 || slow_environment != nullptr);
+
+  return slow_environment;
+}
+
+BytecodeGraphBuilder::Environment*
+BytecodeGraphBuilder::CheckContextExtensionsSlowPath(uint32_t depth) {
   // Output environment where the context has an extension
   Environment* slow_environment = nullptr;
 
@@ -1580,30 +1658,7 @@ BytecodeGraphBuilder::Environment* BytecodeGraphBuilder::CheckContextExtensions(
     {
       SubEnvironment sub_environment(this);
       NewIfTrue();
-
-      Node* extension_slot = NewNode(
-          javascript()->LoadContext(d, Context::EXTENSION_INDEX, false));
-
-      Node* check_no_extension =
-          NewNode(simplified()->ReferenceEqual(), extension_slot,
-                  jsgraph()->UndefinedConstant());
-
-      NewBranch(check_no_extension);
-      {
-        SubEnvironment sub_environment(this);
-
-        NewIfFalse();
-        // If there is an extension, merge into the slow path.
-        if (slow_environment == nullptr) {
-          slow_environment = environment();
-          NewMerge();
-        } else {
-          slow_environment->Merge(environment(),
-                                  bytecode_analysis().GetInLivenessFor(
-                                      bytecode_iterator().current_offset()));
-        }
-      }
-      NewIfTrue();
+      slow_environment = CheckContextExtensionInDepth(slow_environment, d);
       undefined_extension_env = environment();
     }
     NewIfFalse();
