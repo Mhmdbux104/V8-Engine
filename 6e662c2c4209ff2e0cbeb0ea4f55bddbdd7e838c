@@ -39,6 +39,48 @@
       "revId": "6e662c2c4209ff2e0cbeb0ea4f55bddbdd7e838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c35120_9e544443",
+        "filename": "test/mjsunit/regress/wasm/regress-1010272.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-23T17:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86436ec7_5f3a74dd",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "6e662c2c4209ff2e0cbeb0ea4f55bddbdd7e838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeeceb3f_86ef6423",
+        "filename": "test/mjsunit/regress/wasm/regress-1010272.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-23T17:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7587eaa1_66ca2e46",
+      "revId": "6e662c2c4209ff2e0cbeb0ea4f55bddbdd7e838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
