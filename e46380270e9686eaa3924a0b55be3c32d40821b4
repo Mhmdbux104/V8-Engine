@@ -33,6 +33,23 @@
       "revId": "e46380270e9686eaa3924a0b55be3c32d40821b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37bd3eb1_8beca054",
+        "filename": "test/mjsunit/regress/regress-1016450.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-23T14:26:54Z",
+      "side": 1,
+      "message": "It turns out that you can now remove g entirely.",
+      "revId": "e46380270e9686eaa3924a0b55be3c32d40821b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
