@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5bbbf9b_c9187a75",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8458,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T09:26:30Z",
+      "side": 1,
+      "message": "Alternatively, we could pass the shared pointer directly in CreateParams of the isolate along with the existing raw pointer:\n\nstruct CreateParams {\n...\n    ArrayBuffer::Allocator* array_buffer_allocator;\n    std::shared_ptr\u003cArrayBuffer::Allocator\u003e array_buffer_allocator_shared;\n...\n};\n\nThe user can then set either of them. The main advantage is that the user does not have to worry about calling SetArrayBufferAllocatorShared right after the initialization and doesn\u0027t have to pass a raw pointer in CreateParams.\n\nA disadvantage is the CreateParams is no longer a POD, which may break some use cases. I don\u0027t think this is likely though.",
+      "range": {
+        "startLine": 8457,
+        "startChar": 7,
+        "endLine": 8458,
+        "endChar": 57
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203313c3_8c45f452",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T09:26:30Z",
+      "side": 1,
+      "message": "type_specific_data_.v8_api_array_buffer_allocator_shared \u003d nullptr;",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61fbac29_0a3b1bc8",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T09:26:30Z",
+      "side": 1,
+      "message": "type_specific_data_.v8_api_array_buffer_allocator_shared \u003d std::move(allocator_shared);",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "637ad63f_817faab8",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T09:26:30Z",
+      "side": 1,
+      "message": "Thank you!",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 20
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450ce80a_4d75e9f3",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T09:26:30Z",
+      "side": 1,
+      "message": "This comment is outdated. We include v8.h, so we can use the ArrayBuffer::Allocator class.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 26
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3db208_4d5a84c6",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T09:26:30Z",
+      "side": 1,
+      "message": "v8::ArrayBuffer::Allocator*",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 9
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d0654f_5099468e",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T09:26:30Z",
+      "side": 1,
+      "message": "std::shared_ptr\u003cv8::ArrayBuffer::Allocator\u003e",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 26
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
