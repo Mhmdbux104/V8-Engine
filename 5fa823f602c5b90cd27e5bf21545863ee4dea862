@@ -22,6 +22,30 @@
       "revId": "5fa823f602c5b90cd27e5bf21545863ee4dea862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fbd577_1f51e58a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4595,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-23T14:20:54Z",
+      "side": 1,
+      "message": "I thought about that but each truncation felt off: It could be an Int, a Tagged, etc. Then, using Int64ToInt32 for Tagged seems wrong (Since we are smi checking, it could very well be a Pointer).\nAs far as I could see, we don\u0027t have a \"Object64ToObject32\" which is what I\u0027d use in this case.",
+      "parentUuid": "f5bb67e0_47ea66cc",
+      "range": {
+        "startLine": 4595,
+        "startChar": 37,
+        "endLine": 4595,
+        "endChar": 42
+      },
+      "revId": "5fa823f602c5b90cd27e5bf21545863ee4dea862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
