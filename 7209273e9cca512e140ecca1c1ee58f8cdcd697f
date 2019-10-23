@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5a2a974f_50558310",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8458,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T14:47:00Z",
+      "side": 1,
+      "message": "If possible, I\u0027d prefer having this in CreateParams.",
+      "parentUuid": "30aca0b8_560cf395",
+      "range": {
+        "startLine": 8457,
+        "startChar": 7,
+        "endLine": 8458,
+        "endChar": 57
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "203313c3_8c45f452",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "70326d7c_770efef4",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T14:47:00Z",
+      "side": 1,
+      "message": "After reading your explanation about shared_ptr in POD, I realized that I was wrong here.\nThis line looks good. We have to manually invoke the destructor.",
+      "parentUuid": "312b7792_cf63f2db",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61fbac29_0a3b1bc8",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 1
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "I think that would be invalid because the move assignment operator requires an instance of `std::shared_ptr` to previously exist in the first place (so that its contents can be cleared); I know this isn’t pretty, but afaict this is how C++ unions work with non-POD types.\n\n(I’m switching to the move ctor rather than the copy ctor though, thanks for pointing that out.)",
       "parentUuid": "61fbac29_0a3b1bc8",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "7209273e9cca512e140ecca1c1ee58f8cdcd697f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541dec1e_f516b81a",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-23T14:47:00Z",
+      "side": 1,
+      "message": "Thanks for the explanation! I agree that that wouldn\u0027t work.\n\nAnother idea: since we know at construction time of BackingStore which variant of the union we want to initialize, what if we create two constructors for BackingStore and two constructors for  the union. One constructor initializes the raw pointer and another constructor initializes the shared pointer. Each constructor of BackingStore would call the corresponding constructor of the union in its initializer list. wdyt?\n\nThat would require more code in line 490, but on the plus side we would have properly initialized union without the need of placement new.",
+      "parentUuid": "3cea062f_0e0fa3bf",
       "range": {
         "startLine": 240,
         "startChar": 3,
