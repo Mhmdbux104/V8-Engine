@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9c79ba03_a38745d2",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-23T10:03:42Z",
+      "side": 1,
+      "message": "I was aware of this, I just thought it would be good to simplify the interface, since SetBlockDeferredFromPredecessors would still work for splitted blocks. I think we could even remove the special treatment for splitted blocks and always rely on SetBlockDeferredFromPredecessors.",
+      "parentUuid": "6a3426c3_e3df831d",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a3142de_7899c393",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 5
@@ -154,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "6882f8ff_de2a47bc",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-23T10:03:42Z",
+      "side": 1,
+      "message": "I meant that we clone the node if it *is* scheduled already. So this should work with the temporarily unscheduled nodes automatically. This might also schedule cached nodes, but I don\u0027t think this is a problem since it will only schedule them once and then clone them if they are used again.",
+      "parentUuid": "4ab9d01e_2e86d2e3",
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff2462af_e024a019",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 5
@@ -189,6 +225,30 @@
       "side": 1,
       "message": "We do this when we bind the label based on its predecessors (see SetBlockDeferredFromPredecessors). We need to do it then rather than here since we might be creating a label outside the basic block where it\u0027s bound (which might have different deferredness).",
       "parentUuid": "ff2462af_e024a019",
+      "range": {
+        "startLine": 184,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 69
+      },
+      "revId": "0e1b2054c626de52fe14983c8e63025941f042a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b4e5b7d_451ee54c",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-23T10:03:42Z",
+      "side": 1,
+      "message": "I understand the need for SetBlockDeferredFromPredecessors, but in EffectControlLinearizer, we sometimes use __ MakeDeferredLabel() to create a block that should be deferred but whose predecessors are not deferred. This used to work by marking the branch as predictable based on the label (in GraphAssembler::Branch), but since we won\u0027t run the scheduler again, I think this branch prediction won\u0027t be used anymore.",
+      "parentUuid": "6bad6356_765ffc52",
       "range": {
         "startLine": 184,
         "startChar": 54,
