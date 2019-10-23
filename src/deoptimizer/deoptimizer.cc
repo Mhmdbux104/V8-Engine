@@ -28,6 +28,7 @@
 
 // Has to be the last include (doesn't have include guards)
 #include "src/objects/object-macros.h"
+#include "src/rust-mmtk/rust-mmtk.h"
 
 namespace v8 {
 namespace internal {
@@ -272,8 +273,10 @@ class ActivationsFinder : public ThreadVisitor {
 // and replace pc on the stack for codes marked for deoptimization.
 void Deoptimizer::DeoptimizeMarkedCodeForContext(NativeContext native_context) {
   DisallowHeapAllocation no_allocation;
-
   Isolate* isolate = native_context.GetIsolate();
+  if (FLAG_enable_rust_mmtk) {
+    isolate = mmtk_mutator_->isolate;
+  }
   Code topmost_optimized_code;
   bool safe_to_deopt_topmost_optimized_code = false;
 #ifdef DEBUG
