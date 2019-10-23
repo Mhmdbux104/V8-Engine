@@ -62,6 +62,7 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
       MaybeMarkAndQueueForRevisit(node->InputAt(0),
                                   State::kOnly32BitsObserved);  // value
       break;
+    case IrOpcode::kWord32And:  // Fall through.
     case IrOpcode::kWord32Equal:
       DCHECK_EQ(node->op()->ValueInputCount(), 2);
       MaybeMarkAndQueueForRevisit(node->InputAt(0),
