@@ -187,7 +187,8 @@ enum RegisterCode {
 #define REGISTER_CODE(R) kRegCode_##R,
   GENERAL_REGISTERS(REGISTER_CODE)
 #undef REGISTER_CODE
-      kRegAfterLast
+      kRegAfterLast,
+  kRegCode_lr = 65
 };
 
 class Register : public RegisterBase<Register, kRegAfterLast> {
@@ -214,6 +215,7 @@ static_assert(sizeof(Register) == sizeof(int),
 GENERAL_REGISTERS(DEFINE_REGISTER)
 #undef DEFINE_REGISTER
 constexpr Register no_reg = Register::no_reg();
+constexpr Register lr = Register::lr_code();
 
 // Aliases
 constexpr Register kConstantPoolRegister = r28;  // Constant pool.
