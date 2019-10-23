@@ -208,6 +208,24 @@
     },
     {
       "key": {
+        "uuid": "0d8fb64f_f4e0edfc",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-23T11:14:29Z",
+      "side": 1,
+      "message": "You can just use %RawDownCast\u003cZero\u003e(SmiConstant(0))",
+      "parentUuid": "223db40c_f71bfe8f",
+      "revId": "790b2418990d25958636108e820c5f1484276c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7621edad_0f5efb38",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
