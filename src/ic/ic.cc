@@ -425,6 +425,15 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
   }
 
   if (it.IsFound() || !ShouldThrowReferenceError()) {
+    if ((it.state() == LookupIterator::JSPROXY) &&
+        ShouldThrowReferenceError()) {
+      Maybe<bool> maybe = JSReceiver::HasProperty(&it);
+      if (maybe.IsNothing() ||
+          (!maybe.FromJust() && ShouldThrowReferenceError())) {
+        return ReferenceError(name);
+      }
+    }
+
     // Update inline cache and stub cache.
     if (use_ic) UpdateCaches(&it);
 
