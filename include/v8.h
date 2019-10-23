@@ -4851,6 +4851,10 @@ enum class ArrayBufferCreationMode { kInternalized, kExternalized };
  * V8. Clients should always use standard C++ memory ownership types (i.e.
  * std::unique_ptr and std::shared_ptr) to manage lifetimes of backing stores
  * properly, since V8 internal objects may alias backing stores.
+ *
+ * This object does not keep the underlying |ArrayBuffer::Allocator| alive by
+ * default. Use Isolate::SetArrayBufferAllocatorShared() to make it hold
+ * a reference to the allocator itself.
  */
 class V8_EXPORT BackingStore : public v8::internal::BackingStoreBase {
  public:
@@ -8439,6 +8443,19 @@ class V8_EXPORT Isolate {
 
   /** Returns the ArrayBuffer::Allocator used in this isolate. */
   ArrayBuffer::Allocator* GetArrayBufferAllocator();
+
+  /**
+   * Gives the Isolate a shared_ptr to the current |ArrayBuffer::Allocator|.
+   * The value of the shared_ptr must match the one used when initializing the
+   * Isolate, i.e. it is not possible to change the allocator through this
+   * function. It should be called right after initializing the Isolate.
+   *
+   * This makes every |BackingStore| allocated used using this allocator hold
+   * a std::shared_ptr to the allocator, in order to facilitate lifetime
+   * management for the allocator instance.
+   */
+  void SetArrayBufferAllocatorShared(
+      std::shared_ptr<ArrayBuffer::Allocator> allocator);
 
   /** Returns true if this isolate has a current context. */
   bool InContext();
