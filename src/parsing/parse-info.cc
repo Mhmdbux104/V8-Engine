@@ -107,6 +107,11 @@ ParseInfo::ParseInfo(Isolate* isolate, Handle<SharedFunctionInfo> shared)
     set_outer_scope_info(handle(shared->GetOuterScopeInfo(), isolate));
   }
 
+  if (shared->script().IsScript() &&
+      Script::cast(shared->script()).is_repl_mode()) {
+    set_repl_mode();
+  }
+
   // CollectTypeProfile uses its own feedback slots. If we have existing
   // FeedbackMetadata, we can only collect type profile if the feedback vector
   // has the appropriate slots.
