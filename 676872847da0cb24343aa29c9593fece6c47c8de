@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4460658a_8a6d58cf",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-23T19:18:04Z",
+      "side": 1,
+      "message": "nit: Maybe move this up, right after clusterfuzz, since this is an important console, and these are somewhat sorted by importance.",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "676872847da0cb24343aa29c9593fece6c47c8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca7118c_6cc54d2a",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-23T19:18:04Z",
+      "side": 1,
+      "message": "This seems c/p from infra of tryserver. Those two are special as they contain builders not triggered by V8 revisions. Please copy similar config from the main/ports/fyi console.",
+      "range": {
+        "startLine": 1077,
+        "startChar": 2,
+        "endLine": 1077,
+        "endChar": 25
+      },
+      "revId": "676872847da0cb24343aa29c9593fece6c47c8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
