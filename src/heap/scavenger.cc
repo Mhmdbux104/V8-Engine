@@ -227,16 +227,10 @@ void ScavengerCollector::CollectGarbage() {
   const int kMainThreadId = 0;
   Scavenger* scavengers[kMaxScavengerTasks];
   const bool is_logging = isolate_->LogObjectRelocation();
-  const int num_scavenge_tasks = NumberOfScavengeTasks();
   OneshotBarrier barrier(base::TimeDelta::FromMilliseconds(kMaxWaitTimeMs));
-  Scavenger::CopiedList copied_list(num_scavenge_tasks);
-  Scavenger::PromotionList promotion_list(num_scavenge_tasks);
-  EphemeronTableList ephemeron_table_list(num_scavenge_tasks);
-  for (int i = 0; i < num_scavenge_tasks; i++) {
-    scavengers[i] = new Scavenger(this, heap_, is_logging, &copied_list,
-                                  &promotion_list, &ephemeron_table_list, i);
-    job.AddTask(new ScavengingTask(heap_, scavengers[i], &barrier));
-  }
+  Scavenger::CopiedList copied_list(kMaxScavengerTasks);
+  Scavenger::PromotionList promotion_list(kMaxScavengerTasks);
+  EphemeronTableList ephemeron_table_list(kMaxScavengerTasks);
 
   {
     Sweeper* sweeper = heap_->mark_compact_collector()->sweeper();
@@ -256,6 +250,14 @@ void ScavengerCollector::CollectGarbage() {
         heap_, [&job](MemoryChunk* chunk) {
           job.AddItem(new PageScavengingItem(chunk));
         });
+
+    const int num_scavenge_tasks = NumberOfScavengeTasks(job.NumberOfTasks());
+    printf("%d | %d\n", num_scavenge_tasks, job.NumberOfTasks());
+    for (int i = 0; i < num_scavenge_tasks; i++) {
+      scavengers[i] = new Scavenger(this, heap_, is_logging, &copied_list,
+                                    &promotion_list, &ephemeron_table_list, i);
+      job.AddTask(new ScavengingTask(heap_, scavengers[i], &barrier));
+    }
 
     RootScavengeVisitor root_scavenge_visitor(scavengers[kMainThreadId]);
 
@@ -376,13 +378,17 @@ void ScavengerCollector::MergeSurvivingNewLargeObjects(
   }
 }
 
-int ScavengerCollector::NumberOfScavengeTasks() {
+int ScavengerCollector::NumberOfScavengeTasks(int number_of_tasks) {
   if (!FLAG_parallel_scavenge) return 1;
-  const int num_scavenge_tasks =
+  static int number_of_cores =
+      V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1;
+  const int new_space_capacity_mb =
       static_cast<int>(heap_->new_space()->TotalCapacity()) / MB + 1;
-  static int num_cores = V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1;
-  int tasks =
-      Max(1, Min(Min(num_scavenge_tasks, kMaxScavengerTasks), num_cores));
+
+  int tasks = Min(Min(number_of_cores, number_of_tasks), new_space_capacity_mb);
+
+  tasks = Max(1, Min(tasks, kMaxScavengerTasks));
+
   if (!heap_->CanExpandOldGeneration(
           static_cast<size_t>(tasks * Page::kPageSize))) {
     // Optimize for memory usage near the heap limit.
