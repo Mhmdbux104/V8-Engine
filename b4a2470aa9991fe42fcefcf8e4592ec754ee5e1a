@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b4b8ca1_0e092865",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-23T14:54:47Z",
+      "side": 1,
+      "message": "int64_t i \u003d static_cast\u003cint64_t\u003e(DoubleToInteger(val));\nif (static_cast\u003cdouble\u003e(i) \u003d\u003d val) {\n  os \u003c\u003c i;\n} else {\n  os \u003c\u003c val;\n}",
+      "revId": "b4a2470aa9991fe42fcefcf8e4592ec754ee5e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
