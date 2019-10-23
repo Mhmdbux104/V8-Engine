@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f3edd47_a03b3675",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-23T15:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daeabad0_fa483f88",
+      "revId": "e46380270e9686eaa3924a0b55be3c32d40821b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6d8b384_ffc0f246",
         "filename": "test/mjsunit/regress/regress-1016450.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "307b7c5d_3bd4486d",
+        "filename": "test/mjsunit/regress/regress-1016450.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-23T15:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d8b384_ffc0f246",
+      "revId": "e46380270e9686eaa3924a0b55be3c32d40821b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37bd3eb1_8beca054",
         "filename": "test/mjsunit/regress/regress-1016450.js",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2019-10-23T14:26:54Z",
       "side": 1,
       "message": "It turns out that you can now remove g entirely.",
+      "revId": "e46380270e9686eaa3924a0b55be3c32d40821b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7e53ee_b896699a",
+        "filename": "test/mjsunit/regress/regress-1016450.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-23T15:33:15Z",
+      "side": 1,
+      "message": "Verified!",
+      "parentUuid": "37bd3eb1_8beca054",
       "revId": "e46380270e9686eaa3924a0b55be3c32d40821b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
