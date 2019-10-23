@@ -28,11 +28,6 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 
-#define TRACE(...)                                      \
-  do {                                                  \
-    if (FLAG_trace_wasm_instances) PrintF(__VA_ARGS__); \
-  } while (false)
-
 #define TRACE_IFT(...)              \
   do {                              \
     if (false) PrintF(__VA_ARGS__); \
@@ -2023,5 +2018,4 @@ std::pair<Handle<FixedArray>, uint32_t> GetGlobalBufferAndIndex(
 }  // namespace internal
 }  // namespace v8
 
-#undef TRACE
 #undef TRACE_IFT
