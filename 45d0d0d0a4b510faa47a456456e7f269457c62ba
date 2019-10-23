@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ec9dd84_d0e6d31c",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-23T15:22:15Z",
+      "side": 1,
+      "message": "As discussed offline: We should have two distinct classes (GenericTypeDeclaration and GenericCallableDeclaration) here. This will simplify a number of other changes in this CL.",
+      "range": {
+        "startLine": 1025,
+        "startChar": 0,
+        "endLine": 1057,
+        "endChar": 0
+      },
+      "revId": "45d0d0d0a4b510faa47a456456e7f269457c62ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020260a5_ae3db6e9",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-23T15:22:15Z",
+      "side": 1,
+      "message": "Should we use \"generic callable\" here (and below) since we use \"generic type\" for the other generic?",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 14
+      },
+      "revId": "45d0d0d0a4b510faa47a456456e7f269457c62ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
