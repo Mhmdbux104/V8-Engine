@@ -807,6 +807,8 @@
   # Flaky OOM:
   'regress/regress-779407': [SKIP],
   'regress/regress-852258': [SKIP],
+  # OOM with too many isolates/memory objects
+  'regress/wasm/regress-1010272': [SKIP],
 }],  # 'system == android'
 
 ##############################################################################
