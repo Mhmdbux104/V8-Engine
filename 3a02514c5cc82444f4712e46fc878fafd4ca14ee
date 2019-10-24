@@ -118,6 +118,30 @@
       "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b65855b_46118fbe",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-24T10:43:04Z",
+      "side": 1,
+      "message": "\u003e What do you mean by \"it might be nice to define this (\u0027only 32 bits of input used\u0027) as a property of a given operator input\"? To take into account the input as well when making this decision?\n\nNo I meant to make this property (\u0027only 32 bits relevant\u0027) part of the operator definition. But again this machinery totally doesn\u0027t exist at the moment, so it\u0027s just a thought for a major potential future refactor.",
+      "parentUuid": "b295e89d_7c623a64",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
