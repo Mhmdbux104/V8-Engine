@@ -1399,6 +1399,8 @@ const kBigIntMaxLength: constexpr intptr
     generates 'BigInt::kMaxLength';
 const kBigIntTooBig: constexpr MessageTemplate
     generates 'MessageTemplate::kBigIntTooBig';
+const kRegExpGlobalInvokedOnNonGlobal: constexpr MessageTemplate
+    generates 'MessageTemplate::kRegExpGlobalInvokedOnNonGlobal';
 
 const kMaxArrayIndex:
     constexpr uint32 generates 'JSArray::kMaxArrayIndex';
@@ -1483,6 +1485,7 @@ extern macro LengthStringConstant(): String;
 extern macro NanConstant(): NaN;
 extern macro IteratorSymbolConstant(): Symbol;
 extern macro MatchSymbolConstant(): Symbol;
+extern macro ReplaceSymbolConstant(): Symbol;
 
 const TheHole: TheHole = TheHoleConstant();
 const Null: Null = NullConstant();
@@ -2765,6 +2768,21 @@ Cast<Smi | PromiseReaction>(o: Object): Smi |
       return o;
     }
     case (o: PromiseReaction): {
+      return o;
+    }
+    case (Object): {
+      goto CastError;
+    }
+  }
+}
+
+Cast<String | Callable>(implicit context: Context)(o: Object): String |
+    Callable labels CastError {
+  typeswitch (o) {
+    case (o: String): {
+      return o;
+    }
+    case (o: Callable): {
       return o;
     }
     case (Object): {
