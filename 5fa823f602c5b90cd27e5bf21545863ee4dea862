@@ -70,6 +70,30 @@
       "revId": "5fa823f602c5b90cd27e5bf21545863ee4dea862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a6ccf1_abb81379",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4595,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-24T10:20:14Z",
+      "side": 1,
+      "message": "Should we have a \"TruncateWordToWord32\"? I think that would be the \u0027correct\u0027 opcode to use.\n\nIf we can do that, can we also do it in TaggedEqual (https://cs.chromium.org/chromium/src/v8/src/compiler/graph-assembler.cc?type\u003dcs\u0026q\u003dTaggedEqual\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d420)? then, we would be able to remove the Change node from DecompressionOptimization.",
+      "parentUuid": "efe86f5d_7814dc7e",
+      "range": {
+        "startLine": 4595,
+        "startChar": 37,
+        "endLine": 4595,
+        "endChar": 42
+      },
+      "revId": "5fa823f602c5b90cd27e5bf21545863ee4dea862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
