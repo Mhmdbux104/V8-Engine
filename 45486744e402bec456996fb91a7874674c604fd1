@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "126a8f7e_1af9dbfc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-24T08:08:48Z",
+      "side": 1,
+      "message": "suggestion: We could prefix this with \"FOREACH\", calling it \"FOREACH_WASMVALUE_CTYPE\" instead.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "45486744e402bec456996fb91a7874674c604fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
