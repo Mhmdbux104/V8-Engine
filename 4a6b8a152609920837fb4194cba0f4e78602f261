@@ -33,6 +33,24 @@
       "revId": "4a6b8a152609920837fb4194cba0f4e78602f261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "989a76fe_53a3d227",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-24T14:53:15Z",
+      "side": 1,
+      "message": "In this function yes, but in ValidateDynamicCompilationSource the codegen_allowed flag is used independently from the (possibly modified) source.\n\nI believe the current state of this callback is not able to differentiate between the three states which are necessary to enable eval of non-strings:\n\n1. The (potentially modified) source should be executed: result \u003d {string, true}.\n2. We could not modify the source and turn it into a string, but the algorithm can proceed and the object will be passed through: result \u003d {empty, true}.\n3. The callback rejected the source: result \u003d {empty, false}.\n\nWith only two states we can either choose between \"execute or passthrough\" or \"execute or throw\", and we are currently doing the first. {string, false} is an invalid state, so this condition is just guarding against it. \n\nIn Blink we need to handle all three states when both Trusted Types and Content Security Policy are enabled, like so:\n\n1. TT and CSP both allowed the input, which TT could have modified. For instance, a TrustedScript is unwrapped to string, and a string is filtered through the default policy.\n2. The input was not a TrustedScript or a string, so eval just returns it with no error.\n3. TT or CSP rejected the input, we need to throw an EvalError.\n\nI realized that the logic below was not sound, the latest patchset should be better.",
+      "parentUuid": "ac302180_0718e6e4",
+      "revId": "4a6b8a152609920837fb4194cba0f4e78602f261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
