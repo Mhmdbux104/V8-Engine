@@ -6,9 +6,158 @@
 
 // https://tc39.es/ecma262/#sec-promise-abstract-operations
 namespace promise {
-  extern macro PromiseBuiltinsAssembler::TriggerPromiseReactions(
-      implicit context: Context)(
-      Smi | PromiseReaction, JSAny, constexpr PromiseReactionType): void;
+  extern macro PromiseReactionMapConstant(): Map;
+  extern macro PromiseFulfillReactionJobTaskMapConstant(): Map;
+  extern macro PromiseRejectReactionJobTaskMapConstant(): Map;
+
+  extern transitioning builtin
+  EnqueueMicrotask(implicit context: Context)(Object, Object): Undefined;
+
+  macro
+  ExtractHandlerContext(implicit context: Context)(handler: Callable|  /**/
+                                                   Undefined): Context |
+      Undefined {
+    let iter: Object = handler;
+    while (true) {
+      if (TaggedIsSmi(iter)) {
+        break;
+      }
+      typeswitch (iter) {
+        case (b: JSBoundFunction): {
+          iter = b.bound_target_function;
+        }
+        case (p: JSProxy): {
+          iter = p.target;
+        }
+        case (f: JSFunction): {
+          return f.context;
+        }
+        case (Object): {
+          break;
+        }
+      }
+    }
+    return Undefined;
+  }
+
+  transitioning macro MorpAndEnqueuePromiseReaction(implicit context: Context)(
+      promiseReaction: PromiseReaction, argument: JSAny,
+      reactionType: constexpr PromiseReactionType): void {
+    let primaryHandler: Callable | Undefined;
+    let secondaryHandler: Callable | Undefined;
+    if (reactionType == kPromiseReactionFulfill) {
+      primaryHandler = promiseReaction.fulfill_handler;
+      secondaryHandler = promiseReaction.reject_handler;
+    } else {
+      primaryHandler = promiseReaction.reject_handler;
+      secondaryHandler = promiseReaction.fulfill_handler;
+    }
+
+    let maybeContext: Context | Undefined =
+        ExtractHandlerContext(primaryHandler);
+    if (maybeContext == Undefined) {
+      maybeContext = ExtractHandlerContext(secondaryHandler);
+      if (maybeContext == Undefined) {
+        maybeContext = context;
+      }
+    }
+    assert(maybeContext != Undefined);
+    const handlerContext = UnsafeCast<Context>(maybeContext);
+
+    // Morph {current} from a PromiseReaction into a PromiseReactionJobTask
+    // and schedule that on the microtask queue. We try to minimize the number
+    // of stores here to avoid screwing up the store buffer.
+    StaticAssert(
+        kPromiseReactionSize ==
+        kPromiseReactionJobTaskSizeOfAllPromiseReactionJobTasks);
+    let promiseReactionJobTask: PromiseReactionJobTask;
+    if (reactionType == kPromiseReactionFulfill) {
+      // promiseReaction.map = PromiseFulfillReactionJobTaskMapConstant();
+      // const fulfillReactionJobTask =
+      //    UnsafeCast<PromiseFulfillReactionJobTask>(promiseReaction);
+      // fulfillReactionJobTask.argument = argument;
+      // fulfillReactionJobTask.context = handlerContext;
+      promiseReactionJobTask = new PromiseFulfillReactionJobTask{
+        map: PromiseFulfillReactionJobTaskMapConstant(),
+        argument: argument,
+        context: handlerContext,
+        handler: primaryHandler,
+        promise_or_capability: promiseReaction.promise_or_capability
+      };
+      StaticAssert(
+          kPromiseReactionFulfillHandlerOffset ==
+          kPromiseReactionJobTaskHandlerOffset);
+      StaticAssert(
+          kPromiseReactionPromiseOrCapabilityOffset ==
+          kPromiseReactionJobTaskPromiseOrCapabilityOffset);
+    } else {
+      // promiseReaction.map = PromiseRejectReactionJobTaskMapConstant();
+      // const rejectReactionJobTask =
+      //    UnsafeCast<PromiseRejectReactionJobTask>(promiseReaction);
+      // rejectReactionJobTask.argument = argument;
+      // rejectReactionJobTask.context = handlerContext;
+      // rejectReactionJobTask.handler = primaryHandler;
+      promiseReactionJobTask = new PromiseRejectReactionJobTask{
+        map: PromiseRejectReactionJobTaskMapConstant(),
+        argument: argument,
+        context: handlerContext,
+        handler: primaryHandler,
+        promise_or_capability: promiseReaction.promise_or_capability
+      };
+      StaticAssert(
+          kPromiseReactionPromiseOrCapabilityOffset ==
+          kPromiseReactionJobTaskPromiseOrCapabilityOffset);
+    }
+    EnqueueMicrotask(promiseReactionJobTask, handlerContext);
+  }
+
+  // https://tc39.es/ecma262/#sec-triggerpromisereactions
+  transitioning macro TriggerPromiseReactions(implicit context: Context)(
+      reactions: Zero | PromiseReaction, argument: JSAny,
+      reactionType: constexpr PromiseReactionType): void {
+    // We need to reverse the {reactions} here, since we record them on the
+    // JSPromise in the reverse order.
+    let current = reactions;
+    let reversed: Zero | PromiseReaction = kZero;
+
+    // As an additional safety net against misuse of the V8 Extras API, we
+    // sanity check the {reactions} to make sure that they are actually
+    // PromiseReaction instances and not actual JavaScript values (which
+    // would indicate that we're rejecting or resolving an already settled
+    // promise), see https://crbug.com/931640 for details on this.
+    while (true) {
+      typeswitch (current) {
+        case (Zero): {
+          break;
+        }
+        case (currentReaction: PromiseReaction): {
+          assert(currentReaction.map == PromiseReactionMapConstant());
+          current = currentReaction.next;
+          currentReaction.next = reversed;
+          reversed = currentReaction;
+        }
+      }
+    }
+    // Morph the {reactions} into PromiseReactionJobTasks and push them
+    // onto the microtask queue.
+    current = reversed;
+    while (true) {
+      typeswitch (current) {
+        case (Zero): {
+          break;
+        }
+        case (currentReaction: PromiseReaction): {
+          current = currentReaction.next;
+          const b = TaggedIsSmi(currentReaction.next);
+          MorpAndEnqueuePromiseReaction(
+              currentReaction, argument, reactionType);
+          if (b) {
+            break;
+          }
+        }
+      }
+    }
+  }
 
   // https://tc39.es/ecma262/#sec-fulfillpromise
   transitioning builtin
@@ -19,7 +168,7 @@ namespace promise {
 
     // 2. Let reactions be promise.[[PromiseFulfillReactions]].
     const reactions =
-        UnsafeCast<(Smi | PromiseReaction)>(promise.reactions_or_result);
+        UnsafeCast<(Zero | PromiseReaction)>(promise.reactions_or_result);
 
     // 3. Set promise.[[PromiseResult]] to value.
     // 4. Set promise.[[PromiseFulfillReactions]] to undefined.
@@ -32,5 +181,45 @@ namespace promise {
     // 7. Return TriggerPromiseReactions(reactions, value).
     TriggerPromiseReactions(reactions, value, kPromiseReactionFulfill);
     return Undefined;
+  }
+
+  extern macro PromiseBuiltinsAssembler::
+      IsPromiseHookEnabledOrDebugIsActiveOrHasAsyncEventDelegate(): bool;
+
+  extern transitioning runtime
+  RejectPromiseRT(implicit context: Context)(JSPromise, JSAny, Boolean): Object;
+
+  // https://tc39.es/ecma262/#sec-rejectpromise
+  transitioning builtin
+  RejectPromise(implicit context: Context)(
+      promise: JSPromise, reason: JSAny, debugEvent: Boolean): Object {
+    // If promise hook is enabled or the debugger is active, let
+    // the runtime handle this operation, which greatly reduces
+    // the complexity here and also avoids a couple of back and
+    // forth between JavaScript and C++ land.
+    if (IsPromiseHookEnabledOrDebugIsActiveOrHasAsyncEventDelegate() ||
+        !promise.HasHandler()) {
+      // 7. If promise.[[PromiseIsHandled]] is false, perform
+      //    HostPromiseRejectionTracker(promise, "reject").
+      // We don't try to handle rejecting {promise} without handler
+      // here, but we let the C++ code take care of this completely.
+      return RejectPromiseRT(promise, reason, debugEvent);
+    } else {
+      // 2. Let reactions be promise.[[PromiseRejectReactions]].
+      const reactions = UnsafeCast<(Zero | PromiseReaction)>(
+          promise.reactions_or_result);
+
+      // 3. Set promise.[[PromiseResult]] to reason.
+      // 4. Set promise.[[PromiseFulfillReactions]] to undefined.
+      // 5. Set promise.[[PromiseRejectReactions]] to undefined.
+      promise.reactions_or_result = reason;
+
+      // 6. Set promise.[[PromiseState]] to "rejected".
+      promise.SetStatus(kPromiseRejected);
+
+      // 8. Return TriggerPromiseReactions(reactions, reason).
+      TriggerPromiseReactions(reactions, reason, kPromiseReactionReject);
+      return Undefined;
+    }
   }
 }
