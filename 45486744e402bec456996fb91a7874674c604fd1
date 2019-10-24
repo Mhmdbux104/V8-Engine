@@ -22,6 +22,30 @@
       "revId": "45486744e402bec456996fb91a7874674c604fd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91398a7b_2abe3626",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-24T08:31:34Z",
+      "side": 1,
+      "message": "Ack, I like. Done.",
+      "parentUuid": "126a8f7e_1af9dbfc",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "45486744e402bec456996fb91a7874674c604fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
