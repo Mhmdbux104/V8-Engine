@@ -94,6 +94,30 @@
       "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b295e89d_7c623a64",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-24T10:36:17Z",
+      "side": 1,
+      "message": "A lot of the opcodes fall into the same buckets though, e.g all 32 bit binops behave the same way.\n\nWhat do you mean by \"it might be nice to define this (\u0027only 32 bits of input used\u0027) as a property of a given operator input\"? To take into account the input as well when making this decision?",
+      "parentUuid": "14b655ad_e47bbf5f",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
