@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fea86667_4ed82684",
+        "filename": "test/cctest/test-api-array-buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-24T08:06:26Z",
+      "side": 1,
+      "message": "Let\u0027s make it TEST. THREADED_TEST allows interleaving of different threaded tests on V8 API calls and is currently failing:\n\nTest: cctest/test-api/Threading8\nFlags: test-api/Threading8 --random-seed\u003d-966348813 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner\nCommand: out/Debug/cctest test-api/Threading8 --random-seed\u003d-966348813 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner\nVariant: default\n\nBuild environment:\n gn_args: is_component_build \u003d true is_debug \u003d true symbol_level \u003d 1 target_cpu \u003d \"x64\" use_goma \u003d true v8_enable_backtrace \u003d true v8_enable_slow_dchecks \u003d true\n\nRun #1\nExit code: 134\nResult: FAIL\nExpected outcomes: PASS\nDuration: 00:00:709\n\nStderr:\n\n#\n# Fatal error in HandleScope::HandleScope\n# Entering the V8 API without proper locking in place\n#\n\nAborted (core dumped)",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 13
+      },
+      "revId": "524e99ac4702de2ed6813d8ea04f7f3a65570258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fcf2e39_977f4ca2",
+        "filename": "test/cctest/test-api-array-buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-24T08:06:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 13
+      },
+      "revId": "524e99ac4702de2ed6813d8ea04f7f3a65570258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
