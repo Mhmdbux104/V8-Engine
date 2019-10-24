@@ -16,6 +16,24 @@
       "revId": "0b90bc7f0819c2d2016775043c3710b411624821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3706e1_7bcd1980",
+        "filename": "src/compiler/select-lowering.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-24T08:46:16Z",
+      "side": 1,
+      "message": "For Turboprop we could, although it wouldn\u0027t buy us much since we still need to do a pass for memory lowering (I did have a build where I did select and memory lowering immediately in effect-control-linearization to avoid a second pass, but it got a bit hairy ensuring the memory nodes introduced by effect-control-linearization were lowered immediately). \n\nFor TurboFan I\u0027m assuming its purposeful that we don\u0027t lower Select nodes until after control flow optimization to avoid making that phase super expensive, so we would still need to do it separately there.",
+      "parentUuid": "4ab075c0_fa0edb6a",
+      "revId": "0b90bc7f0819c2d2016775043c3710b411624821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
