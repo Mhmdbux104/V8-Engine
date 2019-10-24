@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d9c31c1_51cbf29d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3229,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-24T13:30:12Z",
+      "side": 1,
+      "message": "As discussed offline, lets keep it as LargeObjectSpace.",
+      "range": {
+        "startLine": 3229,
+        "startChar": 6,
+        "endLine": 3229,
+        "endChar": 26
+      },
+      "revId": "faf9ec86c45d13e41654886f412548684b5ea810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
