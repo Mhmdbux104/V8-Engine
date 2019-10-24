@@ -70,6 +70,30 @@
       "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b655ad_e47bbf5f",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-24T05:50:11Z",
+      "side": 1,
+      "message": "Also, instead of an explicit opcode list here, it might be nice to define this (\u0027only 32 bits of input used\u0027) as a property of a given operator input. We likely don\u0027t have machinery for this yet.",
+      "parentUuid": "a5f20cf0_1f1331f3",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
