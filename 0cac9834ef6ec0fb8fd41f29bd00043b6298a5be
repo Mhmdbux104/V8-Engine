@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f2db1b04_2b0a7e44",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-24T13:14:50Z",
+      "side": 1,
+      "message": "You also can\u0027t initialize the IC simply because the first call to \"has\" returned true.",
+      "revId": "0cac9834ef6ec0fb8fd41f29bd00043b6298a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ba329dc_654aa66a",
         "filename": "test/mjsunit/global-load-with-proxy.js",
         "patchSetId": 5
