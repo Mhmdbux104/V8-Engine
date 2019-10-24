@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ba329dc_654aa66a",
+        "filename": "test/mjsunit/global-load-with-proxy.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-24T13:13:46Z",
+      "side": 1,
+      "message": "2019",
+      "revId": "0cac9834ef6ec0fb8fd41f29bd00043b6298a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
