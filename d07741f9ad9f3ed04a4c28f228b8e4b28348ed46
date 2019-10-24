@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "744e3322_75fba816",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-24T12:10:02Z",
+      "side": 1,
+      "message": "ShouldThrowReferenceError() is currently already guaranteed by 429.",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e54850_8e281b5d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-24T12:10:02Z",
+      "side": 1,
+      "message": "If we always throw here, do we still need to throw in\nhttps://cs.chromium.org/chromium/src/v8/src/objects/objects.cc?l\u003d1128\u0026rcl\u003dca0cdfbf0ef595e3bab2a4ee95898e4b0120a90e ?\n\nIt seems that all paths that would throw ReferenceError there should already have done a HasProperty as you do in 428 and beyond.",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e82a4786_a2e83790",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-24T12:10:02Z",
+      "side": 1,
+      "message": "I think you can drop the IsWithContext() here, since we shouldn\u0027t be looking up synthetic variables in native contexts either. You could turn the IsWithContext() into a DCHECK.",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65586af1_b88f8c54",
+        "filename": "test/mjsunit/regress/regress-crbug-913212.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-24T12:10:02Z",
+      "side": 1,
+      "message": "What about adding an unreachable trap for property descriptors?",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
