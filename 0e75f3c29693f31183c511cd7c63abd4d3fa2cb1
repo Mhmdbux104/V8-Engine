@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "031485e3_57b3c489",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-24T09:53:38Z",
+      "side": 1,
+      "message": "TNode",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 8
+      },
+      "revId": "0e75f3c29693f31183c511cd7c63abd4d3fa2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a23c1b_cb2e7d5f",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-24T09:53:38Z",
+      "side": 1,
+      "message": "TNode",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 6
+      },
+      "revId": "0e75f3c29693f31183c511cd7c63abd4d3fa2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3457cfe1_bb9c8131",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-24T09:53:38Z",
+      "side": 1,
+      "message": "TNode",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 6
+      },
+      "revId": "0e75f3c29693f31183c511cd7c63abd4d3fa2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb0b27c_d60b7150",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-24T09:53:38Z",
+      "side": 1,
+      "message": "TNode",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 411,
+        "endChar": 6
+      },
+      "revId": "0e75f3c29693f31183c511cd7c63abd4d3fa2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92087ff5_2cd64d48",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-10-24T09:53:38Z",
+      "side": 1,
+      "message": "TNode",
+      "range": {
+        "startLine": 546,
+        "startChar": 2,
+        "endLine": 546,
+        "endChar": 6
+      },
+      "revId": "0e75f3c29693f31183c511cd7c63abd4d3fa2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
