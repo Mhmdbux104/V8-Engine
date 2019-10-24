@@ -95,7 +95,7 @@ class MarkingVerifier : public ObjectVisitor, public RootVisitor {
   void VerifyMarkingOnPage(const Page* page, Address start, Address end);
   void VerifyMarking(NewSpace* new_space);
   void VerifyMarking(PagedSpace* paged_space);
-  void VerifyMarking(LargeObjectSpace* lo_space);
+  void VerifyMarking(LargeObjectSpaceBase* lo_space);
 
   Heap* heap_;
 };
@@ -155,7 +155,7 @@ void MarkingVerifier::VerifyMarking(PagedSpace* space) {
   }
 }
 
-void MarkingVerifier::VerifyMarking(LargeObjectSpace* lo_space) {
+void MarkingVerifier::VerifyMarking(LargeObjectSpaceBase* lo_space) {
   LargeObjectSpaceObjectIterator it(lo_space);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
     if (IsBlackOrGrey(obj)) {
@@ -544,7 +544,7 @@ void MarkCompactCollector::VerifyMarkbitsAreClean(NewSpace* space) {
   }
 }
 
-void MarkCompactCollector::VerifyMarkbitsAreClean(LargeObjectSpace* space) {
+void MarkCompactCollector::VerifyMarkbitsAreClean(LargeObjectSpaceBase* space) {
   LargeObjectSpaceObjectIterator it(space);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
     CHECK(non_atomic_marking_state()->IsWhite(obj));

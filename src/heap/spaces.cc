@@ -11,6 +11,7 @@
 #include "src/base/lsan.h"
 #include "src/base/macros.h"
 #include "src/base/platform/semaphore.h"
+#include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/array-buffer-tracker-inl.h"
 #include "src/heap/combined-heap.h"
@@ -1276,7 +1277,7 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
         size_t size, SemiSpace* owner, Executability executable);
 
 LargePage* MemoryAllocator::AllocateLargePage(size_t size,
-                                              LargeObjectSpace* owner,
+                                              LargeObjectSpaceBase* owner,
                                               Executability executable) {
   MemoryChunk* chunk = AllocateChunk(size, size, executable, owner);
   if (chunk == nullptr) return nullptr;
@@ -2510,7 +2511,7 @@ bool NewSpace::EnsureAllocation(int size_in_bytes,
   return true;
 }
 
-size_t LargeObjectSpace::Available() {
+size_t LargeObjectSpaceBase::Available() {
   // We return zero here since we cannot take advantage of already allocated
   // large object memory.
   return 0;
@@ -3988,7 +3989,7 @@ void LargePage::ClearOutOfLiveRangeSlots(Address free_start) {
 // LargeObjectSpaceObjectIterator
 
 LargeObjectSpaceObjectIterator::LargeObjectSpaceObjectIterator(
-    LargeObjectSpace* space) {
+    LargeObjectSpaceBase* space) {
   current_ = space->first_page();
 }
 
@@ -4001,18 +4002,15 @@ HeapObject LargeObjectSpaceObjectIterator::Next() {
 }
 
 // -----------------------------------------------------------------------------
-// LargeObjectSpace
+// OldLargeObjectSpace
 
-LargeObjectSpace::LargeObjectSpace(Heap* heap)
-    : LargeObjectSpace(heap, LO_SPACE) {}
-
-LargeObjectSpace::LargeObjectSpace(Heap* heap, AllocationSpace id)
+LargeObjectSpaceBase::LargeObjectSpaceBase(Heap* heap, AllocationSpace id)
     : Space(heap, id, new NoFreeList()),
       size_(0),
       page_count_(0),
       objects_size_(0) {}
 
-void LargeObjectSpace::TearDown() {
+void LargeObjectSpaceBase::TearDown() {
   while (!memory_chunk_list_.Empty()) {
     LargePage* page = first_page();
     LOG(heap()->isolate(),
@@ -4023,12 +4021,12 @@ void LargeObjectSpace::TearDown() {
   }
 }
 
-AllocationResult LargeObjectSpace::AllocateRaw(int object_size) {
+AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size) {
   return AllocateRaw(object_size, NOT_EXECUTABLE);
 }
 
-AllocationResult LargeObjectSpace::AllocateRaw(int object_size,
-                                               Executability executable) {
+AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
+                                                  Executability executable) {
   // Check if we want to force a GC before growing the old space further.
   // If so, fail the allocation.
   if (!heap()->CanExpandOldGeneration(object_size) ||
@@ -4055,8 +4053,8 @@ AllocationResult LargeObjectSpace::AllocateRaw(int object_size,
   return object;
 }
 
-LargePage* LargeObjectSpace::AllocateLargePage(int object_size,
-                                               Executability executable) {
+LargePage* LargeObjectSpaceBase::AllocateLargePage(int object_size,
+                                                   Executability executable) {
   LargePage* page = heap()->memory_allocator()->AllocateLargePage(
       object_size, this, executable);
   if (page == nullptr) return nullptr;
@@ -4071,8 +4069,7 @@ LargePage* LargeObjectSpace::AllocateLargePage(int object_size,
   return page;
 }
 
-
-size_t LargeObjectSpace::CommittedPhysicalMemory() {
+size_t LargeObjectSpaceBase::CommittedPhysicalMemory() {
   // On a platform that provides lazy committing of memory, we over-account
   // the actually committed memory. There is no easy way right now to support
   // precise accounting of committed memory in large object space.
@@ -4090,7 +4087,7 @@ LargePage* CodeLargeObjectSpace::FindPage(Address a) {
   return nullptr;
 }
 
-void LargeObjectSpace::ClearMarkingStateOfLiveObjects() {
+void LargeObjectSpaceBase::ClearMarkingStateOfLiveObjects() {
   IncrementalMarking::NonAtomicMarkingState* marking_state =
       heap()->incremental_marking()->non_atomic_marking_state();
   LargeObjectSpaceObjectIterator it(this);
@@ -4122,20 +4119,21 @@ void CodeLargeObjectSpace::RemoveChunkMapEntries(LargePage* page) {
   }
 }
 
-void LargeObjectSpace::PromoteNewLargeObject(LargePage* page) {
+void LargeObjectSpaceBase::PromoteNewLargeObject(LargePage* page) {
   DCHECK_EQ(page->owner_identity(), NEW_LO_SPACE);
   DCHECK(page->IsLargePage());
   DCHECK(page->IsFlagSet(MemoryChunk::FROM_PAGE));
   DCHECK(!page->IsFlagSet(MemoryChunk::TO_PAGE));
   size_t object_size = static_cast<size_t>(page->GetObject().Size());
-  static_cast<LargeObjectSpace*>(page->owner())->RemovePage(page, object_size);
+  static_cast<LargeObjectSpaceBase*>(page->owner())
+      ->RemovePage(page, object_size);
   AddPage(page, object_size);
   page->ClearFlag(MemoryChunk::FROM_PAGE);
   page->SetOldGenerationPageFlags(heap()->incremental_marking()->IsMarking());
   page->set_owner(this);
 }
 
-void LargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
+void LargeObjectSpaceBase::AddPage(LargePage* page, size_t object_size) {
   size_ += static_cast<int>(page->size());
   AccountCommitted(page->size());
   objects_size_ += object_size;
@@ -4143,7 +4141,7 @@ void LargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
   memory_chunk_list_.PushBack(page);
 }
 
-void LargeObjectSpace::RemovePage(LargePage* page, size_t object_size) {
+void LargeObjectSpaceBase::RemovePage(LargePage* page, size_t object_size) {
   size_ -= static_cast<int>(page->size());
   AccountUncommitted(page->size());
   objects_size_ -= object_size;
@@ -4151,7 +4149,7 @@ void LargeObjectSpace::RemovePage(LargePage* page, size_t object_size) {
   memory_chunk_list_.Remove(page);
 }
 
-void LargeObjectSpace::FreeUnmarkedObjects() {
+void LargeObjectSpaceBase::FreeUnmarkedObjects() {
   LargePage* current = first_page();
   IncrementalMarking::NonAtomicMarkingState* marking_state =
       heap()->incremental_marking()->non_atomic_marking_state();
@@ -4188,7 +4186,7 @@ void LargeObjectSpace::FreeUnmarkedObjects() {
   objects_size_ = surviving_object_size;
 }
 
-bool LargeObjectSpace::Contains(HeapObject object) {
+bool LargeObjectSpaceBase::Contains(HeapObject object) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
 
   bool owned = (chunk->owner() == this);
@@ -4198,14 +4196,14 @@ bool LargeObjectSpace::Contains(HeapObject object) {
   return owned;
 }
 
-bool LargeObjectSpace::ContainsSlow(Address addr) {
+bool LargeObjectSpaceBase::ContainsSlow(Address addr) {
   for (LargePage* page : *this) {
     if (page->Contains(addr)) return true;
   }
   return false;
 }
 
-std::unique_ptr<ObjectIterator> LargeObjectSpace::GetObjectIterator() {
+std::unique_ptr<ObjectIterator> LargeObjectSpaceBase::GetObjectIterator() {
   return std::unique_ptr<ObjectIterator>(
       new LargeObjectSpaceObjectIterator(this));
 }
@@ -4213,7 +4211,7 @@ std::unique_ptr<ObjectIterator> LargeObjectSpace::GetObjectIterator() {
 #ifdef VERIFY_HEAP
 // We do not assume that the large object iterator works, because it depends
 // on the invariants we are checking during verification.
-void LargeObjectSpace::Verify(Isolate* isolate) {
+void LargeObjectSpaceBase::Verify(Isolate* isolate) {
   size_t external_backing_store_bytes[kNumTypes];
 
   for (int i = 0; i < kNumTypes; i++) {
@@ -4294,7 +4292,7 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
 #endif
 
 #ifdef DEBUG
-void LargeObjectSpace::Print() {
+void LargeObjectSpaceBase::Print() {
   StdoutStream os;
   LargeObjectSpaceObjectIterator it(this);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
@@ -4327,8 +4325,14 @@ void Page::Print() {
 
 #endif  // DEBUG
 
+OldLargeObjectSpace::OldLargeObjectSpace(Heap* heap)
+    : LargeObjectSpaceBase(heap, LO_SPACE) {}
+
+OldLargeObjectSpace::OldLargeObjectSpace(Heap* heap, AllocationSpace id)
+    : LargeObjectSpaceBase(heap, id) {}
+
 NewLargeObjectSpace::NewLargeObjectSpace(Heap* heap, size_t capacity)
-    : LargeObjectSpace(heap, NEW_LO_SPACE),
+    : LargeObjectSpaceBase(heap, NEW_LO_SPACE),
       pending_object_(0),
       capacity_(capacity) {}
 
@@ -4414,21 +4418,21 @@ void NewLargeObjectSpace::SetCapacity(size_t capacity) {
 }
 
 CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
-    : LargeObjectSpace(heap, CODE_LO_SPACE),
+    : OldLargeObjectSpace(heap, CODE_LO_SPACE),
       chunk_map_(kInitialChunkMapCapacity) {}
 
 AllocationResult CodeLargeObjectSpace::AllocateRaw(int object_size) {
-  return LargeObjectSpace::AllocateRaw(object_size, EXECUTABLE);
+  return OldLargeObjectSpace::AllocateRaw(object_size, EXECUTABLE);
 }
 
 void CodeLargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
-  LargeObjectSpace::AddPage(page, object_size);
+  OldLargeObjectSpace::AddPage(page, object_size);
   InsertChunkMapEntries(page);
 }
 
 void CodeLargeObjectSpace::RemovePage(LargePage* page, size_t object_size) {
   RemoveChunkMapEntries(page);
-  LargeObjectSpace::RemovePage(page, object_size);
+  OldLargeObjectSpace::RemovePage(page, object_size);
 }
 
 }  // namespace internal
