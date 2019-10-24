@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac302180_0718e6e4",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-24T14:23:13Z",
+      "side": 1,
+      "message": "Since you\u0027re are simply checking whether the flag is set and the handle isn\u0027t empty, can you use the empty handle as a signal that you\u0027re not allowed to generate code?",
+      "revId": "4a6b8a152609920837fb4194cba0f4e78602f261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
