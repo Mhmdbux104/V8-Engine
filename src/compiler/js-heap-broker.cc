@@ -1613,15 +1613,27 @@ class ScopeInfoData : public HeapObjectData {
                 Handle<ScopeInfo> object);
 
   int context_length() const { return context_length_; }
+  int flags() const { return flags_; }
+  bool has_outer_scope_info() const { return has_outer_scope_info_; }
+  ScopeInfoData* outer_scope_info() const { return outer_scope_info_; }
 
  private:
   int const context_length_;
+  bool const has_outer_scope_info_;
+  ScopeInfoData* const outer_scope_info_;
+  int const flags_;
 };
 
 ScopeInfoData::ScopeInfoData(JSHeapBroker* broker, ObjectData** storage,
                              Handle<ScopeInfo> object)
     : HeapObjectData(broker, storage, object),
-      context_length_(object->ContextLength()) {}
+      context_length_(object->ContextLength()),
+      has_outer_scope_info_(object->HasOuterScopeInfo()),
+      outer_scope_info_(
+          has_outer_scope_info_
+              ? broker->GetOrCreateData(object->OuterScopeInfo())->AsScopeInfo()
+              : nullptr),
+      flags_(object->Flags()) {}
 
 class SharedFunctionInfoData : public HeapObjectData {
  public:
@@ -1630,11 +1642,13 @@ class SharedFunctionInfoData : public HeapObjectData {
 
   int builtin_id() const { return builtin_id_; }
   int context_header_size() const { return context_header_size_; }
+  ScopeInfoData* scope_info() const { return scope_info_; }
   BytecodeArrayData* GetBytecodeArray() const { return GetBytecodeArray_; }
   void SetSerializedForCompilation(JSHeapBroker* broker,
                                    FeedbackVectorRef feedback);
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
   void SerializeFunctionTemplateInfo(JSHeapBroker* broker);
+  void SerializeScopeInfo(JSHeapBroker* broker);
   FunctionTemplateInfoData* function_template_info() const {
     return function_template_info_;
   }
@@ -1658,6 +1672,7 @@ class SharedFunctionInfoData : public HeapObjectData {
  private:
   int const builtin_id_;
   int context_header_size_;
+  ScopeInfoData* scope_info_;
   BytecodeArrayData* const GetBytecodeArray_;
   ZoneUnorderedSet<Handle<FeedbackVector>, Handle<FeedbackVector>::hash,
                    Handle<FeedbackVector>::equal_to>
@@ -1676,6 +1691,7 @@ SharedFunctionInfoData::SharedFunctionInfoData(
       builtin_id_(object->HasBuiltinId() ? object->builtin_id()
                                          : Builtins::kNoBuiltinId),
       context_header_size_(object->scope_info().ContextHeaderLength()),
+      scope_info_(nullptr),
       GetBytecodeArray_(
           object->HasBytecodeArray()
               ? broker->GetOrCreateData(object->GetBytecodeArray())
@@ -1709,6 +1725,15 @@ void SharedFunctionInfoData::SerializeFunctionTemplateInfo(
               Handle<SharedFunctionInfo>::cast(object())->function_data(),
               broker->isolate()))
           ->AsFunctionTemplateInfo();
+}
+
+void SharedFunctionInfoData::SerializeScopeInfo(JSHeapBroker* broker) {
+  if (scope_info_) return;
+  scope_info_ =
+      broker
+          ->GetOrCreateData(
+              Handle<SharedFunctionInfo>::cast(object())->scope_info())
+          ->AsScopeInfo();
 }
 
 bool SharedFunctionInfoData::IsSerializedForCompilation(
@@ -3494,6 +3519,30 @@ int ScopeInfoRef::ContextLength() const {
   return data()->AsScopeInfo()->context_length();
 }
 
+int ScopeInfoRef::Flags() const {
+  IF_BROKER_DISABLED_ACCESS_HANDLE_C(ScopeInfo, Flags);
+  return data()->AsScopeInfo()->flags();
+}
+
+bool ScopeInfoRef::HasContextExtension() const {
+  return ScopeInfo::HasContextExtensionField::decode(Flags());
+}
+
+bool ScopeInfoRef::HasOuterScopeInfo() const {
+  IF_BROKER_DISABLED_ACCESS_HANDLE_C(ScopeInfo, HasOuterScopeInfo);
+  return data()->AsScopeInfo()->has_outer_scope_info();
+}
+
+ScopeInfoRef ScopeInfoRef::OuterScopeInfo() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference handle_dereference;
+    return ScopeInfoRef(
+        broker(), handle(object()->OuterScopeInfo(), broker()->isolate()));
+  }
+  return ScopeInfoRef(broker(), data()->AsScopeInfo()->outer_scope_info());
+}
+
 bool StringRef::IsExternalString() const {
   IF_BROKER_DISABLED_ACCESS_HANDLE_C(String, IsExternalString);
   return data()->AsString()->is_external_string();
@@ -4010,6 +4059,11 @@ void SharedFunctionInfoRef::SerializeFunctionTemplateInfo() {
   data()->AsSharedFunctionInfo()->SerializeFunctionTemplateInfo(broker());
 }
 
+void SharedFunctionInfoRef::SerializeScopeInfo() {
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  data()->AsSharedFunctionInfo()->SerializeScopeInfo(broker());
+}
+
 base::Optional<FunctionTemplateInfoRef>
 SharedFunctionInfoRef::function_template_info() const {
   if (broker()->mode() == JSHeapBroker::kDisabled) {
@@ -4035,6 +4089,16 @@ int SharedFunctionInfoRef::context_header_size() const {
   IF_BROKER_DISABLED_ACCESS_HANDLE_C(SharedFunctionInfo,
                                      scope_info().ContextHeaderLength);
   return data()->AsSharedFunctionInfo()->context_header_size();
+}
+
+ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference handle_dereference;
+    return ScopeInfoRef(broker(),
+                        handle(object()->scope_info(), broker()->isolate()));
+  }
+  return ScopeInfoRef(broker(), data()->AsSharedFunctionInfo()->scope_info());
 }
 
 void JSObjectRef::SerializeObjectCreateMap() {

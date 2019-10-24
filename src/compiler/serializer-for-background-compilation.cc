@@ -2596,6 +2596,8 @@ void SerializerForBackgroundCompilation::ProcessCheckContextExtensions(
     ProcessContextAccess(context_hints, Context::EXTENSION_INDEX, i,
                          kSerializeSlot);
   }
+  SharedFunctionInfoRef shared(broker(), environment()->function().shared());
+  shared.SerializeScopeInfo();
 }
 
 void SerializerForBackgroundCompilation::ProcessLdaLookupGlobalSlot(

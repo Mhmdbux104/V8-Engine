@@ -759,6 +759,10 @@ class ScopeInfoRef : public HeapObjectRef {
   Handle<ScopeInfo> object() const;
 
   int ContextLength() const;
+  bool HasOuterScopeInfo() const;
+  ScopeInfoRef OuterScopeInfo() const;
+  int Flags() const;
+  bool HasContextExtension() const;
 };
 
 #define BROKER_SFI_FIELDS(V)                             \
@@ -786,6 +790,7 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 
   int builtin_id() const;
   int context_header_size() const;
+  ScopeInfoRef scope_info() const;
   BytecodeArrayRef GetBytecodeArray() const;
 
 #define DECL_ACCESSOR(type, name) type name() const;
@@ -807,6 +812,7 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
   void SerializeFunctionTemplateInfo();
+  void SerializeScopeInfo();
   base::Optional<FunctionTemplateInfoRef> function_template_info() const;
 };
 
