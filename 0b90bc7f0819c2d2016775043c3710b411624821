@@ -34,6 +34,24 @@
       "revId": "0b90bc7f0819c2d2016775043c3710b411624821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae43fff3_3f1c57a3",
+        "filename": "src/compiler/select-lowering.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-24T09:19:37Z",
+      "side": 1,
+      "message": "Control flow optimization just tries to build switches, I don\u0027t think it makes a big difference there. Putting SelectLowering into the EffectControlLinearizer would remove one source of floating control, which might be nice (do we even have any others left?). Anyway, not in this CL, I just thought it\u0027s something we should consider.",
+      "parentUuid": "0b3706e1_7bcd1980",
+      "revId": "0b90bc7f0819c2d2016775043c3710b411624821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
