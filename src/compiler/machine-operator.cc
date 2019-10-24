@@ -522,6 +522,13 @@ struct StackSlotOperator : public Operator1<StackSlotRepresentation> {
             StackSlotRepresentation(size, alignment)) {}
 };
 
+struct StackPointerGreaterThanOperator : public Operator1<StackCheckKind> {
+  explicit StackPointerGreaterThanOperator(StackCheckKind kind)
+      : Operator1<StackCheckKind>(IrOpcode::kStackPointerGreaterThan,
+                                  Operator::kPure, "StackPointerGreaterThan", 1,
+                                  0, 0, 1, 0, 0, kind) {}
+};
+
 struct MachineOperatorGlobalCache {
 #define PURE(Name, properties, value_input_count, control_input_count,         \
              output_count)                                                     \
@@ -898,12 +905,25 @@ struct MachineOperatorGlobalCache {
   };
   UnsafePointerAddOperator kUnsafePointerAdd;
 
-  struct StackPointerGreaterThanOperator final : public Operator {
-    StackPointerGreaterThanOperator()
-        : Operator(IrOpcode::kStackPointerGreaterThan, Operator::kEliminatable,
-                   "StackPointerGreaterThan", 1, 1, 0, 1, 1, 0) {}
+  struct StackPointerGreaterThanOperator : public Operator1<StackCheckKind> {
+    explicit StackPointerGreaterThanOperator(StackCheckKind kind)
+        : Operator1<StackCheckKind>(
+              IrOpcode::kStackPointerGreaterThan, Operator::kEliminatable,
+              "StackPointerGreaterThan", 1, 1, 0, 1, 1, 0, kind) {}
   };
-  StackPointerGreaterThanOperator kStackPointerGreaterThan;
+#define STACK_POINTER_GREATER_THAN(Kind)                              \
+  struct StackPointerGreaterThan##Kind##Operator final                \
+      : public StackPointerGreaterThanOperator {                      \
+    StackPointerGreaterThan##Kind##Operator()                         \
+        : StackPointerGreaterThanOperator(StackCheckKind::k##Kind) {} \
+  };                                                                  \
+  StackPointerGreaterThan##Kind##Operator kStackPointerGreaterThan##Kind;
+
+  STACK_POINTER_GREATER_THAN(JSFunctionEntry)
+  STACK_POINTER_GREATER_THAN(JSIterationBody)
+  STACK_POINTER_GREATER_THAN(CodeStubAssembler)
+  STACK_POINTER_GREATER_THAN(Wasm)
+#undef STACK_POINTER_GREATER_THAN
 };
 
 struct CommentOperator : public Operator1<const char*> {
@@ -1070,8 +1090,19 @@ const Operator* MachineOperatorBuilder::UnsafePointerAdd() {
   return &cache_.kUnsafePointerAdd;
 }
 
-const Operator* MachineOperatorBuilder::StackPointerGreaterThan() {
-  return &cache_.kStackPointerGreaterThan;
+const Operator* MachineOperatorBuilder::StackPointerGreaterThan(
+    StackCheckKind kind) {
+  switch (kind) {
+    case StackCheckKind::kJSFunctionEntry:
+      return &cache_.kStackPointerGreaterThanJSFunctionEntry;
+    case StackCheckKind::kJSIterationBody:
+      return &cache_.kStackPointerGreaterThanJSIterationBody;
+    case StackCheckKind::kCodeStubAssembler:
+      return &cache_.kStackPointerGreaterThanCodeStubAssembler;
+    case StackCheckKind::kWasm:
+      return &cache_.kStackPointerGreaterThanWasm;
+  }
+  UNREACHABLE();
 }
 
 const Operator* MachineOperatorBuilder::BitcastWordToTagged() {
@@ -1374,6 +1405,11 @@ const Operator* MachineOperatorBuilder::S8x16Shuffle(
 const uint8_t* S8x16ShuffleOf(Operator const* op) {
   DCHECK_EQ(IrOpcode::kS8x16Shuffle, op->opcode());
   return OpParameter<uint8_t*>(op);
+}
+
+StackCheckKind StackCheckKindOf(Operator const* op) {
+  DCHECK_EQ(IrOpcode::kStackPointerGreaterThan, op->opcode());
+  return OpParameter<StackCheckKind>(op);
 }
 
 #undef PURE_BINARY_OP_LIST_32
