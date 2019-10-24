@@ -1039,31 +1039,66 @@ class HandlerRangeMatcher {
       : bytecode_iterator_(bytecode_iterator) {
     HandlerTable table(*bytecode_array);
     for (int i = 0, n = table.NumberOfRangeEntries(); i < n; ++i) {
-      ranges_.insert(
-          std::make_pair(table.GetRangeStart(i), table.GetRangeHandler(i)));
+      franges_.insert({table.GetRangeStart(i), table.GetRangeEnd(i),
+                       table.GetRangeHandler(i)});
     }
-    ranges_iterator_ = ranges_.cbegin();
+    franges_iterator_ = franges_.cbegin();
   }
 
-  int NextHandlerOffsetForRangeStart() {
+  int HandlerOffsetForCurrentPosition() {
+    // TODO(mvstanton): this code makes an assumption that there is
+    // only ONE handler that maps to the current range. I understand
+    // we can't do that. That I need to have a vector of handlers. Ugh!
     CHECK(!bytecode_iterator_.done());
+    const int current_offset = bytecode_iterator_.current_offset();
     int handler_offset = -1;
-    while (ranges_iterator_ != ranges_.cend() &&
-           ranges_iterator_->first < bytecode_iterator_.current_offset()) {
-      ranges_iterator_++;
+
+    // Remove outdated try ranges from the stack.
+    while (!stack_.empty()) {
+      const int end = stack_.top().end;
+      if (end < current_offset) {
+        stack_.pop();
+      } else {
+        break;
+      }
     }
-    if (ranges_iterator_ != ranges_.cend() &&
-        ranges_iterator_->first == bytecode_iterator_.current_offset()) {
-      handler_offset = ranges_iterator_->second;
-      ranges_iterator_++;
+
+    // Advance the iterator and maintain the stack.
+    while (franges_iterator_ != franges_.cend() &&
+           franges_iterator_->start <= current_offset) {
+      if (franges_iterator_->end >= current_offset) {
+        stack_.push(*franges_iterator_);
+      }
+      franges_iterator_++;
+    }
+
+    if (!stack_.empty()) {
+      handler_offset = stack_.top().handler;
     }
     return handler_offset;
   }
 
  private:
   BytecodeArrayIterator const& bytecode_iterator_;
-  std::multimap<int, int> ranges_;
-  std::multimap<int, int>::const_iterator ranges_iterator_;
+
+  struct Range {
+    int start;
+    int end;
+    int handler;
+    friend bool operator<(const Range& a, const Range& b) {
+      if (a.start < b.start) return true;
+      if (a.start == b.start) {
+        if (a.end < b.end) return true;
+        if (a.end == b.end) {
+          return a.handler < b.handler;
+        }
+      }
+      return false;
+    }
+  };
+  std::set<Range> franges_;
+  std::set<Range>::const_iterator franges_iterator_;
+  std::stack<Range> stack_;
 };
 
 Handle<FeedbackVector> SerializerForBackgroundCompilation::feedback_vector()
@@ -1110,20 +1145,18 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
                  "Handling bytecode: " << current_offset << "  "
                                        << iterator.current_bytecode());
     TRACE_BROKER(broker(), "Current environment: " << *environment());
+    const int handler_offset =
+        try_start_matcher.HandlerOffsetForCurrentPosition();
+    TRACE_BROKER(broker(),
+                 "Handler offset for current pos: " << handler_offset);
 
     if (environment()->IsDead()) {
       continue;  // Skip this bytecode since TF won't generate code for it.
     }
 
-    int handler_offset = try_start_matcher.NextHandlerOffsetForRangeStart();
-    while (handler_offset >= 0) {
-      // We may have nested try ranges that nonetheless start at the same
-      // offset. We loop here in order to save the environment for each catch
-      // handler.
-      TRACE_BROKER(broker(),
-                   "Entered try block. Handler at offset " << handler_offset);
+    if (handler_offset >= 0) {
+      // If there is no jump target set up, do it.
       ContributeToJumpTargetEnvironment(handler_offset);
-      handler_offset = try_start_matcher.NextHandlerOffsetForRangeStart();
     }
 
     if (bytecode_analysis.IsLoopHeader(current_offset)) {
