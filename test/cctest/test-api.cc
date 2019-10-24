@@ -19284,20 +19284,29 @@ bool CodeGenerationDisallowed(Local<Context> context, Local<String> source) {
   return false;
 }
 
-v8::MaybeLocal<String> ModifyCodeGeneration(Local<Context> context,
-                                            Local<Value> source) {
-  // For testing purposes, deny all odd-length strings and replace '2' with '3'
+v8::ModifyCodeGenerationFromStringsResult ModifyCodeGeneration(
+    Local<Context> context, Local<Value> source) {
+  // Allow (passthrough, unmodified) all objects that are not strings.
+  if (!source->IsString()) {
+    return {v8::MaybeLocal<String>(), /* allow_codegen= */ true};
+  }
+
   String::Utf8Value utf8(context->GetIsolate(), source);
   DCHECK(utf8.length());
-  if (utf8.length() == 0 || utf8.length() % 2 != 0)
-    return v8::MaybeLocal<String>();
 
+  // Deny all odd-length strings.
+  if (utf8.length() == 0 || utf8.length() % 2 != 0) {
+    return {v8::MaybeLocal<String>(), /* allow_codegen= */ false};
+  }
+
+  // Allow even-length strings and replace '2' with '3'.
   for (char* i = *utf8; *i != '\0'; i++) {
     if (*i == '2') *i = '3';
   }
-  return String::NewFromUtf8(context->GetIsolate(), *utf8,
-                             v8::NewStringType::kNormal)
-      .ToLocalChecked();
+  return {String::NewFromUtf8(context->GetIsolate(), *utf8,
+                              v8::NewStringType::kNormal)
+              .ToLocalChecked(),
+          /* allow_codegen= */ true};
 }
 
 THREADED_TEST(AllowCodeGenFromStrings) {
@@ -19347,6 +19356,9 @@ TEST(ModifyCodeGenFromStrings) {
   CHECK_EQ(43, result->Int32Value(context.local()).FromJust());
 
   result = CompileRun("var f = new Function('return 42;'); f()");
+  CHECK_EQ(43, result->Int32Value(context.local()).FromJust());
+
+  result = CompileRun("eval(43)");
   CHECK_EQ(43, result->Int32Value(context.local()).FromJust());
 
   // Test 'disallowed' cases.
