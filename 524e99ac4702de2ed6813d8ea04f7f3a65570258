@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef5efebe_bdddab10",
+        "filename": "test/cctest/test-api-array-buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-10-24T09:47:28Z",
+      "side": 1,
+      "message": "Thanks, done :) I wasn’t actually quite sure what exactly which variant does – if there’s any documentation on that, I’d be happy to read up on it",
+      "parentUuid": "fea86667_4ed82684",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 13
+      },
+      "revId": "524e99ac4702de2ed6813d8ea04f7f3a65570258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fcf2e39_977f4ca2",
         "filename": "test/cctest/test-api-array-buffer.cc",
         "patchSetId": 5
