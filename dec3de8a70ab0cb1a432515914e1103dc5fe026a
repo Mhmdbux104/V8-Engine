@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8f25662_6467b3e9",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-24T17:35:41Z",
+      "side": 0,
+      "message": "Hi Michael, this change broke AIX again as \"has_function_descriptor\" is not globally set to true anymore. Using flags, we now have to set \"CallDescriptor::kHasFunctionDescriptor\" wherever we have a \"__ Call()\" function which includes \"effect-control-linearizer\", \"wasm-compiler\" and more. A lot of calls are now being made with \"HasFunctionDescriptor\" returning false (which should be returning true).\n\nShould CallDescriptor::kHasFunctionDescriptor be set in more places?",
+      "revId": "dec3de8a70ab0cb1a432515914e1103dc5fe026a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
