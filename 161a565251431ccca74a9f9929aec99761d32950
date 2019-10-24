@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2ee0337_76fd7e5b",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-10-24T17:33:37Z",
+      "side": 1,
+      "message": "As a separate issue, this should look up options().enable_simulator_code before generating a hlt instruction. But I\u0027m afraid that if we do that then we no longer can call printf from the builtins in a simulator build. The reason is the simulator doesn\u0027t support printf\u0027s complicated variable-length calling convention.\n\nA \"proper\" fix would be to teach `mksnapshot` about simulator builds and allow simulator code in this case, but I\u0027m not quite sure how to approach it.\n\nI though Jakob might have some insight on the best approach here.",
+      "revId": "161a565251431ccca74a9f9929aec99761d32950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
