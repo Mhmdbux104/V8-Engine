@@ -46,6 +46,30 @@
       "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5f20cf0_1f1331f3",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-24T05:47:39Z",
+      "side": 1,
+      "message": "Yes we should get on the same page about our plans here :) My current mental model of this: all operations with only-32-bits-used inputs should be marked. \n\nThe main advantage would be that the optimizer becomes intuitive. Implicit knowledge like \u0027being systematic about inserting truncations\u0027 would not be needed this way.\n\nThe downside is that we\u0027d likely need to handle many opcodes.\n\nTobias, Santiago, what are your thoughts? It\u0027s very possible I\u0027m missing a part of the design. For example, do bottleneck nodes (e.g. 64-to-32-truncations) exist?",
+      "parentUuid": "10d092b8_4f7aa3c1",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
