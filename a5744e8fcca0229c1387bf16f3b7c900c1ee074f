@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9462df64_0af4b604",
+        "filename": "include/v8.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 7320,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-24T13:27:12Z",
+      "side": 1,
+      "message": "I considered adding factory methods for DenyCodegen() which sets {empty, false} and similarly AllowCodegen(modified_source), but I didn\u0027t for simplicity. WDYT?",
+      "range": {
+        "startLine": 7320,
+        "startChar": 7,
+        "endLine": 7320,
+        "endChar": 44
+      },
+      "revId": "a5744e8fcca0229c1387bf16f3b7c900c1ee074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30c7365f_2396a36a",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 29
