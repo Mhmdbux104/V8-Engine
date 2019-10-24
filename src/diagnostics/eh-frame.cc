@@ -9,8 +9,9 @@
 
 #include "src/codegen/code-desc.h"
 
-#if !defined(V8_TARGET_ARCH_X64) && !defined(V8_TARGET_ARCH_ARM) && \
-    !defined(V8_TARGET_ARCH_ARM64)
+#if !defined(V8_TARGET_ARCH_X64) && !defined(V8_TARGET_ARCH_ARM) &&     \
+    !defined(V8_TARGET_ARCH_ARM64) && !defined(V8_TARGET_ARCH_S390X) && \
+    !defined(V8_TARGET_ARCH_PPC64)
 
 // Placeholders for unsupported architectures.
 
@@ -326,6 +327,12 @@ void EhFrameWriter::RecordRegisterNotModified(Register name) {
   WriteULeb128(RegisterToDwarfCode(name));
 }
 
+void EhFrameWriter::RecordRegisterNotModified(int register_code) {
+  DCHECK_EQ(writer_state_, InternalState::kInitialized);
+  WriteOpcode(EhFrameConstants::DwarfOpcodes::kSameValue);
+  WriteULeb128(register_code);
+}
+
 void EhFrameWriter::RecordRegisterFollowsInitialRule(Register name) {
   DCHECK_EQ(writer_state_, InternalState::kInitialized);
   int code = RegisterToDwarfCode(name);
@@ -333,6 +340,14 @@ void EhFrameWriter::RecordRegisterFollowsInitialRule(Register name) {
   WriteByte((EhFrameConstants::kFollowInitialRuleTag
              << EhFrameConstants::kFollowInitialRuleMaskSize) |
             (code & EhFrameConstants::kFollowInitialRuleMask));
+}
+
+void EhFrameWriter::RecordRegisterFollowsInitialRule(int register_code) {
+  DCHECK_EQ(writer_state_, InternalState::kInitialized);
+  DCHECK_LE(register_code, EhFrameConstants::kFollowInitialRuleMask);
+  WriteByte((EhFrameConstants::kFollowInitialRuleTag
+             << EhFrameConstants::kFollowInitialRuleMaskSize) |
+            (register_code & EhFrameConstants::kFollowInitialRuleMask));
 }
 
 void EhFrameWriter::Finish(int code_size) {
