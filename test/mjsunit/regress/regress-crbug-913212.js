@@ -4,6 +4,7 @@
 
 const globalThis = this;
 Object.setPrototypeOf(this, new Proxy({}, {
+  has() { return true; },
   get(target, prop, receiver) {
     assertTrue(receiver === globalThis);
   }
