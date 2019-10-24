@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30c7365f_2396a36a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-24T13:14:35Z",
+      "side": 1,
+      "message": "Should this be !IsEmpty() \u0026\u0026 codegen_allowed?",
+      "range": {
+        "startLine": 1657,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 42
+      },
+      "revId": "a5744e8fcca0229c1387bf16f3b7c900c1ee074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
