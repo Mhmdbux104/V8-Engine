@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bed5916d_adfa78ac",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-24T15:15:56Z",
+      "side": 1,
+      "message": "How about \"CheckContextExtensionAtDepth\", that sounds more natural.\n\nPlease also expand on the comment, explaining that CheckContextExtensionsSlowPath is taken when we can\u0027t figure out the scope info and that CheckContextExtensionAtDepth is just a helper function.",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 43
+      },
+      "revId": "9c6d9bf1bd06937eb153b6dff1b0570940ca7884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb65de22_f5667b92",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-24T15:15:56Z",
+      "side": 1,
+      "message": "Please move that code out into a separate function such as \nbase::Optional\u003cScopeInfoRef\u003e TryGetScopeInfo()",
+      "revId": "9c6d9bf1bd06937eb153b6dff1b0570940ca7884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb4fc33_027b22e4",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-24T15:15:56Z",
+      "side": 1,
+      "message": "If depth is 0, this is only true if there is at least one scope info for which HasContextExtension() is true. Is that guaranteed?\n\nYou may also want to add a DCHECK_NOT_NULL(slow_environment) to the end of CheckContextExtensionInDepth for clarity.",
+      "revId": "9c6d9bf1bd06937eb153b6dff1b0570940ca7884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c5aae9_48059f50",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-24T15:15:56Z",
+      "side": 1,
+      "message": "Please make the last two also const.",
+      "revId": "9c6d9bf1bd06937eb153b6dff1b0570940ca7884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538f0f90_9e2ebbf6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-24T15:15:56Z",
+      "side": 1,
+      "message": "This means that whenever the heap broker sees a SFI, it will serialize its entire ScopeInfo chain which is probably overkill.\nPlease provide a SerializeScopeInfoChain on SharedFunctionInfoRef and call it on demand in the serializer (when visiting the relevant LdaLookup bytecodes).",
+      "revId": "9c6d9bf1bd06937eb153b6dff1b0570940ca7884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
