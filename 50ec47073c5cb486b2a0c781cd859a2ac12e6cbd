@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9eddea81_4c390225",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-25T13:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aabf16dd_29b5bf8b",
+      "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd85c695_1e6db9ee",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 38
@@ -30,6 +48,24 @@
       "writtenOn": "2019-10-25T13:38:46Z",
       "side": 1,
       "message": "Does IfTrue work instead of the double negation?",
+      "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b74b0d_9bafab27",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-25T13:44:38Z",
+      "side": 1,
+      "message": "I didn\u0027t write this statement, but reading the comment above, no: the expected behaviour is to treat true, undefined etc. as the same.\n\nUnrelated: note that I changed this specific branch from returning always, to returning only when unconditional codegen from strings is allowed, and the source is a string. This allows the modifying hook to work when one is specified in addition to allow_code_gen_from_strings\u003dtrue. Sounds good?",
+      "parentUuid": "dd85c695_1e6db9ee",
       "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
