@@ -1165,17 +1165,18 @@ void Scheduler::PropagateImmediateDominators(BasicBlock* block) {
   }
 }
 
+void Scheduler::GenerateImmediateDominatorTree(Schedule* schedule) {
+  // Seed start block to be the first dominator.
+  schedule->start()->set_dominator_depth(0);
+
+  // Build the block dominator tree resulting from the above seed.
+  PropagateImmediateDominators(schedule->start()->rpo_next());
+}
 
 void Scheduler::GenerateImmediateDominatorTree() {
   TRACE("--- IMMEDIATE BLOCK DOMINATORS -----------------------------\n");
-
-  // Seed start block to be the first dominator.
-  schedule_->start()->set_dominator_depth(0);
-
-  // Build the block dominator tree resulting from the above seed.
-  PropagateImmediateDominators(schedule_->start()->rpo_next());
+  GenerateImmediateDominatorTree(schedule_);
 }
-
 
 // -----------------------------------------------------------------------------
 // Phase 3: Prepare use counts for nodes.

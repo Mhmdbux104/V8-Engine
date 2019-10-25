@@ -42,6 +42,10 @@ class V8_EXPORT_PRIVATE Scheduler {
   // Compute the RPO of blocks in an existing schedule.
   static BasicBlockVector* ComputeSpecialRPO(Zone* zone, Schedule* schedule);
 
+  // Computes the immediate dominator tree on an existing schedule that has
+  // RPO computed.
+  static void GenerateImmediateDominatorTree(Schedule* schedule);
+
  private:
   // Placement of a node changes during scheduling. The placement state
   // transitions over time while the scheduler is choosing a position:
@@ -98,7 +102,7 @@ class V8_EXPORT_PRIVATE Scheduler {
   void IncrementUnscheduledUseCount(Node* node, int index, Node* from);
   void DecrementUnscheduledUseCount(Node* node, int index, Node* from);
 
-  void PropagateImmediateDominators(BasicBlock* block);
+  static void PropagateImmediateDominators(BasicBlock* block);
 
   // Phase 1: Build control-flow graph.
   friend class CFGBuilder;
