@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93ee5f11_b0a6273d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6006,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-25T12:22:06Z",
+      "side": 1,
+      "message": "Yes, great catch! I\u0027ll upload fixed code as soon as I manage to get Chrome to compile after rebase-update :-/",
+      "parentUuid": "e585dba0_ae40b22e",
+      "range": {
+        "startLine": 6006,
+        "startChar": 6,
+        "endLine": 6006,
+        "endChar": 12
+      },
+      "revId": "0937e1867e79a8b3ff8412392259cf0263d867b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "402c69c3_e749b0ae",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 9
@@ -59,6 +83,30 @@
       "writtenOn": "2019-10-25T11:35:44Z",
       "side": 1,
       "message": "Yeah that was the idea: If they happen a lot, this project might not work anyway. That\u0027s exactly what we\u0027re trying to find out :)",
+      "parentUuid": "402c69c3_e749b0ae",
+      "range": {
+        "startLine": 2045,
+        "startChar": 4,
+        "endLine": 2045,
+        "endChar": 57
+      },
+      "revId": "0937e1867e79a8b3ff8412392259cf0263d867b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c411b89_82b6d6cf",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-25T12:22:06Z",
+      "side": 1,
+      "message": "I share Ulan\u0027s concern. We chatted and decided to invoke the new V8 API function behind a finch flag. This way we can disable it as soon as we realize that too many people use it.",
       "parentUuid": "402c69c3_e749b0ae",
       "range": {
         "startLine": 2045,
