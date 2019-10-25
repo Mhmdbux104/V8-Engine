@@ -107,6 +107,7 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
       outer_scope->is_class_scope() &&
       outer_scope->AsClassScope()->IsParsingHeritage();
   outer_scope_->AddInnerScope(this);
+  is_repl_mode_scope_ = outer_scope_->is_repl_mode_scope();
 }
 
 DeclarationScope::DeclarationScope(Zone* zone,
@@ -301,6 +302,7 @@ void Scope::SetDefaults() {
   private_name_lookup_skips_outer_class_ = false;
 
   must_use_preparsed_scope_data_ = false;
+  is_repl_mode_scope_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -365,6 +367,9 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
       // avoid nesting script scopes.
       if (deserialization_mode == DeserializationMode::kIncludingVariables) {
         script_scope->SetScriptScopeInfo(handle(scope_info, isolate));
+        // if (scope_info.IsReplModeScope()) {
+        //   script_scope->set_is_repl_mode_scope();
+        // }
       }
       DCHECK(!scope_info.HasOuterScopeInfo());
       break;
@@ -2151,7 +2156,6 @@ bool Scope::MustAllocateInContext(Variable* var) {
   }
   return var->has_forced_context_allocation() || inner_scope_calls_eval_;
 }
-
 
 void Scope::AllocateStackSlot(Variable* var) {
   if (is_block_scope()) {
