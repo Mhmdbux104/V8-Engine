@@ -16,6 +16,24 @@
       "revId": "161a565251431ccca74a9f9929aec99761d32950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ef733b_8be0240a",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-25T11:12:30Z",
+      "side": 1,
+      "message": "Ack, I don\u0027t have a proper fix for this either. Deferring to Jakob.",
+      "parentUuid": "a2ee0337_76fd7e5b",
+      "revId": "161a565251431ccca74a9f9929aec99761d32950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
