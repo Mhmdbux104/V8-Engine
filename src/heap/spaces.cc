@@ -4330,6 +4330,24 @@ OldLargeObjectSpace::OldLargeObjectSpace(Heap* heap)
 OldLargeObjectSpace::OldLargeObjectSpace(Heap* heap, AllocationSpace id)
     : LargeObjectSpace(heap, id) {}
 
+void OldLargeObjectSpace::MergeOffThreadSpace(
+    OffThreadLargeObjectSpace* other) {
+  DCHECK(identity() == other->identity());
+
+  while (!other->memory_chunk_list().Empty()) {
+    LargePage* page = other->first_page();
+
+    other->memory_chunk_list().Remove(page);
+
+    // We don't have a per-page object size, so pretend that the object is size
+    // zero and increment objects_size directly from other's after the loop.
+    AddPage(page, 0);
+  }
+
+  this->objects_size_ += other->objects_size_;
+  other->objects_size_ = 0;
+}
+
 NewLargeObjectSpace::NewLargeObjectSpace(Heap* heap, size_t capacity)
     : LargeObjectSpace(heap, NEW_LO_SPACE),
       pending_object_(0),
@@ -4432,6 +4450,24 @@ void CodeLargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
 void CodeLargeObjectSpace::RemovePage(LargePage* page, size_t object_size) {
   RemoveChunkMapEntries(page);
   OldLargeObjectSpace::RemovePage(page, object_size);
+}
+
+OffThreadLargeObjectSpace::OffThreadLargeObjectSpace(Heap* heap)
+    : LargeObjectSpace(heap, LO_SPACE) {}
+
+AllocationResult OffThreadLargeObjectSpace::AllocateRaw(int object_size) {
+  LargePage* page = AllocateLargePage(object_size, NOT_EXECUTABLE);
+  if (page == nullptr) return AllocationResult::Retry(identity());
+
+  HeapObject object = page->GetObject();
+  page->InitializationMemoryFence();
+  AllocationStep(object_size, object.address(), object_size);
+  return object;
+}
+
+void OffThreadLargeObjectSpace::FreeUnmarkedObjects() {
+  // We should never try to free objects in this space.
+  UNREACHABLE();
 }
 
 }  // namespace internal
