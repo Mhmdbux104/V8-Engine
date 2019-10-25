@@ -118,6 +118,30 @@
       "revId": "5fa823f602c5b90cd27e5bf21545863ee4dea862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77deef1_07d096e5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4595,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-25T13:48:59Z",
+      "side": 1,
+      "message": "If we are to use bitcasts to properly distinguish between tagged and untagged values (which we do in CSA and don\u0027t to in JS-Turbofan), then we need TruncateInt64ToInt32(BitcastTaggedToWordForTagAndSmiBits(x)). TruncateInt64ToInt32 has an bad name, but it is already used beyond signed integers (see  CodeStubAssembler::TruncateWordToInt32).\nIf we don\u0027t use bitcasts, then TruncateInt64ToInt32 alone should be fine.\n\nI don\u0027t think we should add new operators, but renaming TruncateInt64ToInt32 to TruncateWord64ToWord32 would be a good idea.\n\nTaggedEqual is a bit different because it has to handle pointer values too. Adding an explicit truncation node there is actually dangerous: The result of TruncateInt64ToInt32 is untagged and could be scheduled in a way to miss a GC object move. For TaggedEqual, there are three semantically sound options:\n- Using a floating truncation node that\u0027s still considered tagged by the register allocator/GC. I guess ChangeTaggedToCompressed is such a node.\n- Using a non-floating conversion node like BitcastTaggedToWord.\n- Not using any truncation/conversion node.",
+      "parentUuid": "793afc2e_fbdfb773",
+      "range": {
+        "startLine": 4595,
+        "startChar": 37,
+        "endLine": 4595,
+        "endChar": 42
+      },
+      "revId": "5fa823f602c5b90cd27e5bf21545863ee4dea862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
