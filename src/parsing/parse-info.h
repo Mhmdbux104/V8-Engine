@@ -112,6 +112,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
                 set_allow_harmony_nullish)
   FLAG_ACCESSOR(kAllowHarmonyTopLevelAwait, allow_harmony_top_level_await,
                 set_allow_harmony_top_level_await)
+  FLAG_ACCESSOR(kREPLMode, is_repl_mode, set_repl_mode)
 
 #undef FLAG_ACCESSOR
 
@@ -322,6 +323,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
     kCollectSourcePositions = 1 << 28,
     kAllowHarmonyNullish = 1 << 29,
     kAllowHarmonyTopLevelAwait = 1 << 30,
+    kREPLMode = uint32_t{1} << uint32_t{31},
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------
