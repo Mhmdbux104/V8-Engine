@@ -2569,6 +2569,10 @@ void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
     }
     JSObject::LazyRegisterPrototypeUser(new_map, isolate);
   }
+  if (new_map->prototype_info().IsPrototypeInfo()) {
+    PrototypeInfo::cast(new_map->prototype_info())
+        .set_prototype_chain_enum_cache(Object());
+  }
 }
 
 // static
