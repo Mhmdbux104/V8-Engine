@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f10a8e0a_37598c7c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4340,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-25T14:30:40Z",
+      "side": 1,
+      "message": "Let\u0027s use RemovePage here.",
+      "range": {
+        "startLine": 4340,
+        "startChar": 4,
+        "endLine": 4340,
+        "endChar": 44
+      },
+      "revId": "6db30d688a61a6242d629bf53026e88c17fb8f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac7479d_dec11476",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-25T14:30:40Z",
+      "side": 1,
+      "message": "As discussed offline, this should move to Merging code in future with getting the size from the object.",
+      "range": {
+        "startLine": 4463,
+        "startChar": 0,
+        "endLine": 4464,
+        "endChar": 61
+      },
+      "revId": "6db30d688a61a6242d629bf53026e88c17fb8f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
