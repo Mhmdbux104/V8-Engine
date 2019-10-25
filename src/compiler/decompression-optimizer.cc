@@ -77,6 +77,7 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
                                   State::kOnly32BitsObserved);  // value_1
       break;
     // SPECIAL CASES.
+    // SPECIAL CASES - Store.
     case IrOpcode::kStore:           // Fall through.
     case IrOpcode::kProtectedStore:  // Fall through.
     case IrOpcode::kUnalignedStore:
@@ -94,6 +95,7 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
               ? State::kOnly32BitsObserved
               : State::kEverythingObserved);  // value
       break;
+    // SPECIAL CASES - Variable inputs.
     case IrOpcode::kFrameState:  // Fall through.
     // TODO(v8:7703): kStateValues doesn't appear in any test linked to Loads.
     // Do we care about this case?
@@ -104,6 +106,16 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
                                     State::kOnly32BitsObserved);
       }
       break;
+    case IrOpcode::kPhi:
+      // Scope needed for the local variable.
+      {
+        // Replicate the node's state for its inputs.
+        State curr_state = states_.Get(node);
+        for (int i = 0; i < node->op()->ValueInputCount(); ++i) {
+          MaybeMarkAndQueueForRevisit(node->InputAt(i), curr_state);
+        }
+        break;
+      }
     default:
       // To be conservative, we assume that all value inputs need to be 64 bits
       // unless noted otherwise.

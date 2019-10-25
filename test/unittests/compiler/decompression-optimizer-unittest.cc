@@ -306,6 +306,106 @@ TEST_F(DecompressionOptimizerTest, TypedStateValues) {
   }
 }
 
+// -----------------------------------------------------------------------------
+// Phi
+
+TEST_F(DecompressionOptimizerTest, PhiDecompressOrNot) {
+  // Skip test if decompression elimination is enabled.
+  if (FLAG_turbo_decompression_elimination) {
+    return;
+  }
+
+  // Define variables.
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+  const int number_of_inputs = 2;
+
+  // Test for both AnyTagged and TaggedPointer.
+  for (size_t i = 0; i < arraysize(types); ++i) {
+    for (size_t j = 0; j < arraysize(heap_constants); ++j) {
+      // Create the graph.
+      // Base pointer
+      Node* load_1 = graph()->NewNode(machine()->Load(types[i]), object, index,
+                                      effect, control);
+      Node* constant_1 =
+          graph()->NewNode(common()->HeapConstant(heap_constants[j]));
+      Node* phi_1 = graph()->NewNode(
+          common()->Phi(MachineRepresentation::kTagged, number_of_inputs),
+          load_1, constant_1, control);
+
+      // Value
+      Node* load_2 = graph()->NewNode(machine()->Load(types[i]), object, index,
+                                      effect, control);
+      Node* constant_2 =
+          graph()->NewNode(common()->HeapConstant(heap_constants[j]));
+      Node* phi_2 = graph()->NewNode(
+          common()->Phi(MachineRepresentation::kTagged, number_of_inputs),
+          load_2, constant_2, control);
+
+      graph()->SetEnd(
+          graph()->NewNode(machine()->Store(CreateStoreRep(types[i])), phi_1,
+                           index, phi_2, effect, control));
+
+      // Change the nodes, and test the change.
+      Reduce();
+      // Base pointer should not be compressed.
+      EXPECT_EQ(LoadMachRep(load_1), types[i].representation());
+      EXPECT_EQ(constant_1->opcode(), IrOpcode::kHeapConstant);
+      // Value should be compressed.
+      EXPECT_EQ(LoadMachRep(load_2), CompressedMachRep(types[i]));
+      EXPECT_EQ(constant_2->opcode(), IrOpcode::kCompressedHeapConstant);
+    }
+  }
+}
+
+TEST_F(DecompressionOptimizerTest, CascadingPhi) {
+  // Skip test if decompression elimination is enabled.
+  if (FLAG_turbo_decompression_elimination) {
+    return;
+  }
+
+  // Define variables.
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+  const int number_of_inputs = 2;
+
+  // Test for both AnyTagged and TaggedPointer.
+  for (size_t i = 0; i < arraysize(types); ++i) {
+    // Create the graph.
+    Node* load_1 = graph()->NewNode(machine()->Load(types[i]), object, index,
+                                    effect, control);
+    Node* load_2 = graph()->NewNode(machine()->Load(types[i]), object, index,
+                                    effect, control);
+    Node* load_3 = graph()->NewNode(machine()->Load(types[i]), object, index,
+                                    effect, control);
+    Node* load_4 = graph()->NewNode(machine()->Load(types[i]), object, index,
+                                    effect, control);
+
+    Node* phi_1 = graph()->NewNode(
+        common()->Phi(MachineRepresentation::kTagged, number_of_inputs), load_1,
+        load_2, control);
+    Node* phi_2 = graph()->NewNode(
+        common()->Phi(MachineRepresentation::kTagged, number_of_inputs), load_3,
+        load_4, control);
+
+    // Value
+    graph()->SetEnd(graph()->NewNode(
+        common()->Phi(MachineRepresentation::kTagged, number_of_inputs), phi_1,
+        phi_2, control));
+
+    // Change the nodes, and test the change.
+    Reduce();
+    EXPECT_EQ(LoadMachRep(load_1), CompressedMachRep(types[i]));
+    EXPECT_EQ(LoadMachRep(load_2), CompressedMachRep(types[i]));
+    EXPECT_EQ(LoadMachRep(load_3), CompressedMachRep(types[i]));
+    EXPECT_EQ(LoadMachRep(load_4), CompressedMachRep(types[i]));
+  }
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
