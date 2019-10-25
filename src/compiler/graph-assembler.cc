@@ -120,6 +120,10 @@ Node* GraphAssembler::BasicBlockUpdater::AddNode(Node* node, BasicBlock* to) {
 
 Node* GraphAssembler::BasicBlockUpdater::AddClonedNode(Node* node) {
   DCHECK(node->op()->HasProperty(Operator::kPure));
+  if (state_ == kUnchanged) {
+    CopyForChange();
+  }
+
   if (schedule_->IsScheduled(node) &&
       schedule_->block(node) == current_block_) {
     // Node is already scheduled for the current block, don't add it again.
