@@ -13,6 +13,7 @@
 #include "src/snapshot/startup-deserializer.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
+#include "third_party/zlib/zlib.h"
 
 namespace v8 {
 namespace internal {
@@ -206,15 +207,47 @@ uint32_t Snapshot::ExtractNumContexts(const v8::StartupData* data) {
 }
 
 bool Snapshot::VerifyChecksum(const v8::StartupData* data) {
-  base::ElapsedTimer timer;
-  if (FLAG_profile_deserialization) timer.Start();
+  Vector<const byte> content1 = ChecksummedContent(data);
+  byte* result = NewArray<byte>(content1.size()*10);
+    for (size_t i = 0; i < content1.size()*10; i++) result[i] = content1[i/10];
+  Vector<byte> content(result, content1.size()*10);
+
   uint32_t expected_a = GetHeaderValue(data, kChecksumPartAOffset);
   uint32_t expected_b = GetHeaderValue(data, kChecksumPartBOffset);
-  Checksum checksum(ChecksummedContent(data));
-  if (FLAG_profile_deserialization) {
-    double ms = timer.Elapsed().InMillisecondsF();
-    PrintF("[Verifying snapshot checksum took %0.3f ms]\n", ms);
+  Checksum checksum(content1);
+
+  double adler = 0, crc = 0, misaligned = 0, aligned = 0;
+  for (int i = 0; i < 200; i++) {
+    Vector<byte> contentAligned = content.Clone();
+    Vector<byte> contentMisaligned = content.Clone();
+    Vector<byte> contentAdler = content.Clone();
+    Vector<byte> contentCrc = content.Clone();
+    base::ElapsedTimer timerAdler, timerCrc, timerMisaligned, timerAligned;
+    timerAdler.Start();
+    adler32(0, contentAdler.begin()+1, contentAdler.length()-1);
+    adler += timerAdler.Elapsed().InMillisecondsF()/200.0;
+    timerCrc.Start();
+    crc32(0, contentCrc.begin()+1, contentCrc.length()-1);
+    crc += timerCrc.Elapsed().InMillisecondsF()/200.0;
+    timerMisaligned.Start();
+    Checksum misalignedChecksum(contentMisaligned.SubVector(1, contentMisaligned.size()-1));
+    misaligned += timerMisaligned.Elapsed().InMillisecondsF()/200.0;
+    timerAligned.Start();
+    Checksum alignedChecksum(contentAligned);
+    aligned += timerAligned.Elapsed().InMillisecondsF()/200.0;
+    PrintF("[%d]\n", alignedChecksum.a());
+    PrintF("[%d]\n", misalignedChecksum.a());
+    contentAligned.Dispose();
+    contentMisaligned.Dispose();
+    contentAdler.Dispose();
+    contentCrc.Dispose();
   }
+  content.Dispose();
+  PrintF("[Verifying snapshot alder took %0.4f ms]\n", adler);
+  PrintF("[Verifying snapshot crc took %0.4f ms]\n", crc);
+  PrintF("[Verifying snapshot misaligned took %0.4f ms]\n", misaligned);
+  PrintF("[Verifying snapshot aligned took %0.4f ms]\n", aligned);
+
   return checksum.Check(expected_a, expected_b);
 }
 
