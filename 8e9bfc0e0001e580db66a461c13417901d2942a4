@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45eb02d7_3f9b9515",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-10-25T13:14:15Z",
+      "side": 0,
+      "message": "Some API bike-shedding: I am assuming \u0027ThrowOnSideEffect\u0027 implies \u0027DisableBreaks\u0027 and this is statically enforced this way? Unfortunately this prohibits us from using the enum class to also contain the Repl mode bit without duplicating all existing entries.\n\nSecond: I gave the repl_mode bit a default value of false nearly everywhere (its used in a lot of tests). If this is frowned upon, I am happy to update all calls-sites, no strong opinion on this one.",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 2
+      },
+      "revId": "8e9bfc0e0001e580db66a461c13417901d2942a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
