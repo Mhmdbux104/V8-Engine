@@ -33,9 +33,18 @@ RUNTIME_FUNCTION(Runtime_GetPropertyWithReceiver) {
     return ReadOnlyRoots(isolate).exception();
   }
 
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Object::GetProperty(
-                   &it, static_cast<OnNonExistent>(on_non_existent->value())));
+  if (it.state() == LookupIterator::JSPROXY &&
+      static_cast<OnNonExistent>(on_non_existent->value()) ==
+          OnNonExistent::kThrowReferenceError) {
+    Maybe<bool> maybe = JSReceiver::HasProperty(&it);
+    if (maybe.IsNothing() || !maybe.FromJust()) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate, NewReferenceError(MessageTemplate::kNotDefined, key),
+          ReadOnlyRoots(isolate).exception());
+    }
+  }
+
+  RETURN_RESULT_OR_FAILURE(isolate, Object::GetProperty(&it));
 }
 
 RUNTIME_FUNCTION(Runtime_SetPropertyWithReceiver) {
