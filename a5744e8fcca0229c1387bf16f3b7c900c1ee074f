@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "91f64a33_6c27424b",
+        "filename": "include/v8.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 7320,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-25T12:28:40Z",
+      "side": 1,
+      "message": "Yes, exactly. I considered having the following:\n\n... ModifyCodeGenerationFromStringsResult::BlockCodegen() {\n  return {MaybeLocal\u003cString\u003e(), false}\n}\n\n... ModifyCodeGenerationFromStringsResult::AllowCodegen() {\n  return {MaybeLocal\u003cString\u003e(), true}\n}\n\n... ModifyCodeGenerationFromStringsResult::AllowCodegen(Local\u003cString\u003e source) {\n  return {source, true}\n}\n\nbut then I realized that it might be only slightly clearer. So I didn\u0027t. WDYT?",
+      "parentUuid": "3e236596_d5177eca",
+      "range": {
+        "startLine": 7320,
+        "startChar": 7,
+        "endLine": 7320,
+        "endChar": 44
+      },
+      "revId": "a5744e8fcca0229c1387bf16f3b7c900c1ee074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30c7365f_2396a36a",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 29
@@ -93,6 +117,30 @@
       "revId": "a5744e8fcca0229c1387bf16f3b7c900c1ee074f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56f8dfa_a5ea8c84",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-25T12:28:40Z",
+      "side": 1,
+      "message": "I fixed this in the latest snapshot. I also added a DCHECK for better development ergonomics. It\u0027s not really a security feature because the callback is supposed to be trusted (after all, it could very well allow through a rogue value, it doesn\u0027t need to trick v8), but it helps with accidental programming errors.",
+      "parentUuid": "43e60927_c62974e3",
+      "range": {
+        "startLine": 1657,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 42
+      },
+      "revId": "a5744e8fcca0229c1387bf16f3b7c900c1ee074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
