@@ -1832,6 +1832,10 @@ struct ScheduledEffectControlLinearizationPhase {
     Scheduler::ComputeSpecialRPO(temp_zone, data->schedule());
     TraceSchedule(data->info(), data, data->schedule(),
                   "effect linearization schedule");
+    if (FLAG_turbo_verify) {
+      Scheduler::GenerateImmediateDominatorTree(data->schedule());
+      ScheduleVerifier::Run(data->schedule());
+    }
   }
 };
 
@@ -1850,6 +1854,10 @@ struct ScheduledMachineLoweringPhase {
     Scheduler::ComputeSpecialRPO(temp_zone, data->schedule());
     TraceSchedule(data->info(), data, data->schedule(),
                   "machine lowered schedule");
+    if (FLAG_turbo_verify) {
+      Scheduler::GenerateImmediateDominatorTree(data->schedule());
+      ScheduleVerifier::Run(data->schedule());
+    }
   }
 };
 
