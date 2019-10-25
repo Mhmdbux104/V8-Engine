@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aabf16dd_29b5bf8b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-25T13:38:46Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES(!result.codegen_allowed, result.modified_source.IsEmpty());",
+      "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd85c695_1e6db9ee",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-25T13:38:46Z",
+      "side": 1,
+      "message": "Does IfTrue work instead of the double negation?",
+      "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
