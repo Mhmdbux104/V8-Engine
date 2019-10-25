@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90967af1_c9a85c66",
+        "filename": "src/builtins/builtins-global-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:38:36Z",
+      "side": 1,
+      "message": "I think we can share the code for these two builtins by separating is_smi and is_heapnumber. \nFor ex: something like \n\nConvertToNumber(var_num, is_smi, is_heap_number);\n\nBIND(\u0026is_smi);\n// return true / false\n\nBIND(\u0026is_heap_number);\n//  either do Float64Sub or just check for nan.\n\nI am fine landing this as is if we would be converting this to Torque soonish :).",
+      "revId": "cede446e989773e2a853c6afa7a1baba20ce9db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
