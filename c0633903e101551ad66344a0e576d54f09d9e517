@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1bdb10c_c3270f2f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-25T13:52:57Z",
+      "side": 1,
+      "message": "If is_global_ic \u003d true and JSProxy::HasProperty returns true, shouldn\u0027t we pretend that we did find it even if JSProxy::GetProperty says it wasn\u0027t found?",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e325774_ba21378c",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-25T13:52:57Z",
+      "side": 1,
+      "message": "What about calling this is_global_reference or so? Perhaps we should use enums instead of bools.",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78fad27a_064ecd8d",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-25T13:52:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this one be updated now as well? Is this also used for typeof?",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
