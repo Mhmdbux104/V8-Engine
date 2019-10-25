@@ -9839,6 +9839,23 @@ class V8_EXPORT Context {
   void DetachGlobal();
 
   /**
+   * Reason for detaching a window.
+   */
+  enum DetachedWindowReason {
+    kWindowNotDetached = 0,
+    kDetachedWindowByNavigation,
+    kDetachedWindowByClosing,
+    kDetachedWindowByOtherReason
+  };
+
+  /**
+   * Sets a reason for detaching window, for reporting purposes.
+   *
+   * This API is experimental and may change or be deleted. Do not use!
+   */
+  void SetDetachedWindowReason(DetachedWindowReason reason);
+
+  /**
    * Creates a new context and returns a handle to the newly allocated
    * context.
    *
