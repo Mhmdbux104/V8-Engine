@@ -21,9 +21,10 @@ static constexpr bool kNeedI64RegPair = kSystemPointerSize == 4;
 enum RegClass : uint8_t {
   kGpReg,
   kFpReg,
+  kSimdReg,
   // {kGpRegPair} equals {kNoReg} if {kNeedI64RegPair} is false.
   kGpRegPair,
-  kNoReg = kGpRegPair + kNeedI64RegPair
+  kNoReg = kGpRegPair + kNeedI64RegPair,
 };
 
 enum RegPairHalf : uint8_t { kLowWord = 0, kHighWord = 1 };
@@ -41,6 +42,8 @@ static inline constexpr RegClass reg_class_for(ValueType type) {
       return kGpReg;
     case kWasmI64:
       return kNeedI64RegPair ? kGpRegPair : kGpReg;
+    case kWasmS128:
+      return kSimdReg;
     default:
       return kNoReg;  // unsupported type
   }
@@ -54,6 +57,9 @@ static constexpr int kMaxGpRegCode =
 static constexpr int kMaxFpRegCode =
     8 * sizeof(kLiftoffAssemblerFpCacheRegs) -
     base::bits::CountLeadingZeros(kLiftoffAssemblerFpCacheRegs) - 1;
+static constexpr int kMaxSimdRegCode =
+    8 * sizeof(kLiftoffAssemblerSimdCacheRegs) -
+    base::bits::CountLeadingZeros(kLiftoffAssemblerSimdCacheRegs) - 1;
 // LiftoffRegister encodes both gp and fp in a unified index space.
 // [0 .. kMaxGpRegCode] encodes gp registers,
 // [kMaxGpRegCode+1 .. kMaxGpRegCode + kMaxFpRegCode] encodes fp registers.
@@ -62,7 +68,9 @@ static constexpr int kMaxFpRegCode =
 static constexpr int kAfterMaxLiftoffGpRegCode = kMaxGpRegCode + 1;
 static constexpr int kAfterMaxLiftoffFpRegCode =
     kAfterMaxLiftoffGpRegCode + kMaxFpRegCode + 1;
-static constexpr int kAfterMaxLiftoffRegCode = kAfterMaxLiftoffFpRegCode;
+static constexpr int kAfterMaxLiftoffSimdRegCode =
+    kAfterMaxLiftoffFpRegCode + kMaxSimdRegCode + 1;
+static constexpr int kAfterMaxLiftoffRegCode = kAfterMaxLiftoffSimdRegCode;
 static constexpr int kBitsPerLiftoffRegCode =
     32 - base::bits::CountLeadingZeros<uint32_t>(kAfterMaxLiftoffRegCode - 1);
 static constexpr int kBitsPerGpRegCode =
@@ -108,6 +116,8 @@ class LiftoffRegister {
         return LiftoffRegister(Register::from_code(code));
       case kFpReg:
         return LiftoffRegister(DoubleRegister::from_code(code));
+      case kSimdReg:
+        return LiftoffRegister(Simd128Register::from_code(code));
       default:
         UNREACHABLE();
     }
@@ -128,6 +138,10 @@ class LiftoffRegister {
   constexpr bool is_fp() const {
     return code_ >= kAfterMaxLiftoffGpRegCode &&
            code_ < kAfterMaxLiftoffFpRegCode;
+  }
+  constexpr bool is_simd() const {
+    return code_ >= kAfterMaxLiftoffFpRegCode &&
+           code_ < kAfterMaxLiftoffSimdRegCode;
   }
 
   LiftoffRegister low() const { return LiftoffRegister(low_gp()); }
@@ -156,13 +170,19 @@ class LiftoffRegister {
     return DoubleRegister::from_code(code_ - kAfterMaxLiftoffGpRegCode);
   }
 
+  Simd128Register simd() const {
+    DCHECK(is_simd());
+    return Simd128Register::from_code(code_ - kAfterMaxLiftoffFpRegCode);
+  }
+
   int liftoff_code() const {
-    DCHECK(is_gp() || is_fp());
+    DCHECK(is_gp() || is_fp() || is_simd());
     return code_;
   }
 
   RegClass reg_class() const {
-    return is_pair() ? kGpRegPair : is_gp() ? kGpReg : kFpReg;
+    return is_pair() ? kGpRegPair
+                     : is_gp() ? kGpReg : is_fp() ? kFpReg : kSimdReg;
   }
 
   bool operator==(const LiftoffRegister other) const {
@@ -191,8 +211,10 @@ inline std::ostream& operator<<(std::ostream& os, LiftoffRegister reg) {
     return os << "<" << reg.low_gp() << "+" << reg.high_gp() << ">";
   } else if (reg.is_gp()) {
     return os << reg.gp();
-  } else {
+  } else if (reg.is_fp()) {
     return os << reg.fp();
+  } else {
+    return os << reg.simd();
   }
 }
 
@@ -209,6 +231,8 @@ class LiftoffRegList {
   static constexpr storage_t kGpMask = storage_t{kLiftoffAssemblerGpCacheRegs};
   static constexpr storage_t kFpMask = storage_t{kLiftoffAssemblerFpCacheRegs}
                                        << kAfterMaxLiftoffGpRegCode;
+  static constexpr storage_t kSimdMask =
+      storage_t{kLiftoffAssemblerSimdCacheRegs} << kAfterMaxLiftoffFpRegCode;
 
   constexpr LiftoffRegList() = default;
 
@@ -289,18 +313,22 @@ class LiftoffRegList {
 
   RegList GetGpList() { return regs_ & kGpMask; }
   RegList GetFpList() { return (regs_ & kFpMask) >> kAfterMaxLiftoffGpRegCode; }
+  RegList GetSimdList() {
+    return (regs_ & kSimdMask) >> kAfterMaxLiftoffFpRegCode;
+  }
 
   inline Iterator begin() const;
   inline Iterator end() const;
 
   static LiftoffRegList FromBits(storage_t bits) {
-    DCHECK_EQ(bits, bits & (kGpMask | kFpMask));
+    DCHECK_EQ(bits, bits & (kGpMask | kFpMask | kSimdMask));
     return LiftoffRegList(bits);
   }
 
   template <storage_t bits>
   static constexpr LiftoffRegList FromBits() {
-    static_assert(bits == (bits & (kGpMask | kFpMask)), "illegal reg list");
+    static_assert(bits == (bits & (kGpMask | kFpMask | kSimdMask)),
+                  "illegal reg list");
     return LiftoffRegList(bits);
   }
 
@@ -323,6 +351,8 @@ static constexpr LiftoffRegList kGpCacheRegList =
     LiftoffRegList::FromBits<LiftoffRegList::kGpMask>();
 static constexpr LiftoffRegList kFpCacheRegList =
     LiftoffRegList::FromBits<LiftoffRegList::kFpMask>();
+static constexpr LiftoffRegList kSimdCacheRegList =
+    LiftoffRegList::FromBits<LiftoffRegList::kSimdMask>();
 
 class LiftoffRegList::Iterator {
  public:
@@ -349,7 +379,8 @@ LiftoffRegList::Iterator LiftoffRegList::end() const {
 }
 
 static constexpr LiftoffRegList GetCacheRegList(RegClass rc) {
-  return rc == kFpReg ? kFpCacheRegList : kGpCacheRegList;
+  return rc == kFpReg ? kFpCacheRegList
+                      : rc == kSimdReg ? kSimdCacheRegList : kGpCacheRegList;
 }
 
 inline std::ostream& operator<<(std::ostream& os, LiftoffRegList reglist) {

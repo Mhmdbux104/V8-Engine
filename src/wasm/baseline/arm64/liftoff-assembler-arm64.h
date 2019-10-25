@@ -316,6 +316,9 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
       Str(src.fp().D(), dst_op);
       break;
     default:
+    case StoreType::kS128Store:
+      Str(src.simd().Q(), dst_op);
+      break;
       UNREACHABLE();
   }
 }
@@ -1117,6 +1120,12 @@ void LiftoffStackSlots::Construct() {
     }
     slot_index++;
   }
+}
+
+// SIMD
+void LiftoffAssembler::emit_f32x4_splat(Simd128Register dst,
+                                        DoubleRegister src) {
+  Dup(dst.V4S(), src.S(), 0);
 }
 
 }  // namespace wasm

@@ -284,7 +284,7 @@ class LiftoffAssembler : public TurboAssembler {
       Register high = GetUnusedRegister(candidates, pinned).gp();
       return LiftoffRegister::ForPair(low, high);
     }
-    DCHECK(rc == kGpReg || rc == kFpReg);
+    DCHECK(rc == kGpReg || rc == kFpReg || rc == kSimdReg);
     LiftoffRegList candidates = GetCacheRegList(rc);
     return GetUnusedRegister(candidates, pinned);
   }
@@ -577,6 +577,9 @@ class LiftoffAssembler : public TurboAssembler {
                                 DoubleRegister lhs, DoubleRegister rhs);
   inline void emit_f64_set_cond(Condition condition, Register dst,
                                 DoubleRegister lhs, DoubleRegister rhs);
+
+  // SIMD
+  inline void emit_f32x4_splat(DoubleRegister dst, DoubleRegister src);
 
   inline void StackCheck(Label* ool_code, Register limit_address);
 

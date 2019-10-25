@@ -29,6 +29,9 @@ constexpr RegList kLiftoffAssemblerGpCacheRegs =
 constexpr RegList kLiftoffAssemblerFpCacheRegs =
     DoubleRegister::ListOf<xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7>();
 
+constexpr RegList kLiftoffAssemblerSimdCacheRegs =
+    Simd128Register::ListOf<xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7>();
+
 #elif V8_TARGET_ARCH_MIPS
 
 constexpr RegList kLiftoffAssemblerGpCacheRegs =
@@ -72,6 +75,11 @@ constexpr RegList kLiftoffAssemblerFpCacheRegs =
     CPURegister::ListOf<d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12,
                         d13, d14, d16, d17, d18, d19, d20, d21, d22, d23, d24,
                         d25, d26, d27, d28, d29>();
+
+constexpr RegList kLiftoffAssemblerSimdCacheRegs =
+    CPURegister::ListOf<q0, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12,
+                        q13, q14, q15, q19, q20, q21, q22, q23, q24, q25,
+                        q28>();
 
 #else
 
