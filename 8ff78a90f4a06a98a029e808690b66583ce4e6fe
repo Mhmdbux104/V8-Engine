@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44c2c03d_7a166318",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-10-25T05:52:02Z",
+      "side": 1,
+      "message": "All tc39.github.io URLs have moved to tc39.es\n\nhttps://tc39.es/ecma262/#sec-string.prototype.replaceall",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4125e6_5ca5d5d8",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-10-25T05:52:02Z",
+      "side": 1,
+      "message": "Let\u0027s add some tests for search strings that contain special RegExp characters, like `.`, `+`, `*`, `$`, etc. (One of the main pieces of new functionality is that with replaceAll you don\u0027t have to escape these and put them into a RegExp anymore just to do a global replace.)",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4067ef0_e953c650",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-10-25T05:52:02Z",
+      "side": 1,
+      "message": "Let\u0027s explicitly test a sticky (/y) regexp as well.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e8ccf1_1f623b30",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-10-25T05:52:02Z",
+      "side": 1,
+      "message": "Maybe add some tests for \"the stickiness gotcha\" as discussed at TC39 to ensure we get it right:\n\n    \u0027No Uppercase!\u0027.replaceAll(/[A-Z]/g,  \u0027\u0027); // \u0027o ppercase!\u0027\n    \u0027No Uppercase?\u0027.replaceAll(/[A-Z]/gy, \u0027\u0027); // \u0027o Uppercase?\u0027\n    \u0027NO UPPERCASE!\u0027.replaceAll(/[A-Z]/gy, \u0027\u0027); // \u0027 UPPERCASE!\u0027\n\nThat is, since these are all global RegExps, the result is the same as if String.prototype.replace had been used. The presence of the sticky flag doesn\u0027t change that.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
