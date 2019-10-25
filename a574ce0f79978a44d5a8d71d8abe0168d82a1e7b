@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "174c92b9_1aea17e8",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-25T12:20:13Z",
+      "side": 1,
+      "message": "nit: Can all of this have more readable names? \n\n  struct PromiseResolvingFunctions {\n    resolve : ...;\n    reject : ...;\n  }",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14135f4f_a5a5276a",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-25T12:20:13Z",
+      "side": 1,
+      "message": "should this be a typeswitch to branch between Smi and HeapObject?",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df548a8_0aea3f49",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-25T12:20:13Z",
+      "side": 1,
+      "message": "probably define a macro for this so that you can use the operator \u0027\u003d\u003d\u0027?",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d615ebf6_694d467e",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-25T12:20:13Z",
+      "side": 1,
+      "message": "can this be done before creating the NewPromisecapability so you can avoid initializing the promise offset with Undefined and then storing it with the correct promise value here? so that there only one store operation, instead of two",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cba7ef1_03d97ae6",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3711,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-25T12:20:13Z",
+      "side": 1,
+      "message": "Not clear to me either .. looking at other examples like FixedArrayMapConstant, we define an helper in CSA for loading roots and use in torque. Tobias probably knows better",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
