@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab6eb64_8263cd7c",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3661,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-25T21:32:14Z",
+      "side": 1,
+      "message": "nit: for consistency, can these be named dst_dt, src_dt, dst, src?",
+      "range": {
+        "startLine": 3661,
+        "startChar": 0,
+        "endLine": 3661,
+        "endChar": 63
+      },
+      "revId": "f23e8da19539cff3c4c47a2caaa3ab396494af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
