@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8e0c39f2_1df5d194",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 33
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-25T12:31:30Z",
+      "side": 1,
+      "message": "Ah, I take that back. Please pretend I hadn\u0027t said anything.\n\n--------------\n\nEhem. I mis-remembered the reasoning; or actually, confused it with another change. We still need a \"tri-state\" response, but not for the reasons I claimed above.\n\nThe problem isn\u0027t that we have an error and ignore it. (That bit is true, but is easily handled on the embedder side by checking a v8::TryCatch). The reason we need a tri-state response is that we also have _other_ reasons to disallow execution.\n\nSpecifically: When a program evals a TrustedScript instance:\n\n[ CSP \u003d CSP, but without unsafe-eval; TT \u003d Trusted Type enabled ]\n- [!CSP, !TT] The legacy behaviour: return the TrustedScript instance unmodified.\n- [CSP, !TT] Same. (Because the current V8 behaviour is that the return-non-string-unmodified check occurs before the CSP check.)\n- [!CSP, TT]: eval happens. (TT allows it; CSP has no opinion]\n- [CSP, TT]: An Eval Error is throw: TT would have allowed execution \u0026 provides us with a string-to-execute, but CSP script-src tells us not to. Effectively, TT will string-ify the argument, and then CSP tells us \"no\".\n\nNow, for the Modify callback, we have one \u0027success\u0027 case; and three error cases. Unfortunately, the 3 error cases have two different, user-visible behaviours. We need to somehow communicate to V8 that this is so. Otherwise, V8 couldn\u0027t do the right thing for us.\n\n(Btw: The whole drama is documented here:\nhttps://docs.google.com/document/d/1-jCsTqJlcuSN91U3wabk1rjtn1tV03ZdOC_T7PkQAqU/edit  )\n\n\n\nWe _could_ infer \"block execution\" from \"could not transform\". But then we\u0027d still need an extra flag \"block execution anyway\", which we could set in the case where TT processes the callback just fine, but CSP tells us not to.\n\nWe could try to redefine the behaviour (e.g. in the CSP \u0026 TT case) to also just return the instance unmodified, but then we\u0027d have the very odd behaviour that TT is enabled, a proper trusted string is passed in, and then eval would just return the trusted string as-is.\n\n\n[Uh, ok. I hope I got it right this time.]",
+      "parentUuid": "b43f37f1_4b74d59f",
+      "revId": "4a6b8a152609920837fb4194cba0f4e78602f261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac302180_0718e6e4",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 33
