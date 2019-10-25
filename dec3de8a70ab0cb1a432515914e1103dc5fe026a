@@ -16,6 +16,24 @@
       "revId": "dec3de8a70ab0cb1a432515914e1103dc5fe026a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f88441_a9733794",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-25T09:08:09Z",
+      "side": 0,
+      "message": "Would it instead be possible to just invert the semantics of the flag from {CallDescriptor::kHasFunctionDescriptor} to {CallDescriptor::kNoFunctionDescriptor} so that we get on-by-default behavior again (as before my change)? I am thinking along the lines of the following ...\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1879934",
+      "parentUuid": "d8f25662_6467b3e9",
+      "revId": "dec3de8a70ab0cb1a432515914e1103dc5fe026a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
