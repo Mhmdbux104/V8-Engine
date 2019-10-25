@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d03dd626_4cd09f30",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 19362,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-25T11:45:33Z",
+      "side": 1,
+      "message": "Thank you for adding this.\n\nI wonder if we need to add another test case: Given that the API returns a struct with two members, and given that we have two forms of \"eval\" (eval + Function constructor), could we maybe have a sequence of 8 CompileRun-statements with:\n- modified_source: empty/non-empty\n- codegen allowed: true/false\n- eval type: eval, Function()\n\n(I think we presently cover all the sensible types, but I\u0027d be a bit happier if we had all eight cases covered.)",
+      "range": {
+        "startLine": 19361,
+        "startChar": 2,
+        "endLine": 19362,
+        "endChar": 63
+      },
+      "revId": "492e7458a8987b7b1bfeccd9cc07c1b9c2712c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

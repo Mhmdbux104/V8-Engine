@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b43f37f1_4b74d59f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 33
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-25T11:45:33Z",
+      "side": 1,
+      "message": "Unfortunately not. (That would have made our lives easier.)\n\nContent Security Policy supports enforcing (Content-Security-Policy:) and non-enforcing (Content-Security-Policy-Report-Only:) modes. Given that errors in CSP deployments can lead you to self-brick your own site, the idea of *-Report-Only: is that you can safely deploy CSP as report-only; collect the reports of errors that would have happened (but not actually cause errors); and only enforce when the error reports approach zero. That requires us to 1, run the full mechanism; 2, run into all error cases; 3, actually report the error condition; and 4, pretend none of those errors had actually happened.\n\nA significant amount of the complexity that Stefano is trying to deal with here derives from this report-only mechanism, where we have errors, but then pretend we didn\u0027t.\n\nSpecifically: For eval in report-only with a broken default policy, we want to execute the default policy; if it worked use the result; if it didn\u0027t work, use the original value.\n\n(I\u0027m sorry for \"exporting\" this bit of complexity into V8, but given how the mechanism is meant to work I could not figure out a less-invasive way of handling this problem.)",
+      "parentUuid": "fd62b020_bf095adb",
+      "revId": "4a6b8a152609920837fb4194cba0f4e78602f261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac302180_0718e6e4",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 33

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e236596_d5177eca",
+        "filename": "include/v8.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 7320,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-25T11:45:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand what you\u0027re proposing. If this is about having a class with setters, then I suspect for a struct with two fields this is indeed unnecessary, and would keep it this way. (As usual, V8 folks would have the last word here.)",
+      "parentUuid": "9462df64_0af4b604",
+      "range": {
+        "startLine": 7320,
+        "startChar": 7,
+        "endLine": 7320,
+        "endChar": 44
+      },
+      "revId": "a5744e8fcca0229c1387bf16f3b7c900c1ee074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30c7365f_2396a36a",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 29
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-24T13:14:35Z",
       "side": 1,
       "message": "Should this be !IsEmpty() \u0026\u0026 codegen_allowed?",
+      "range": {
+        "startLine": 1657,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 42
+      },
+      "revId": "a5744e8fcca0229c1387bf16f3b7c900c1ee074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e60927_c62974e3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-25T11:45:33Z",
+      "side": 1,
+      "message": "As I read the code, there is no observable difference. The value *source will only be used if the return value is true.\n\nGiven that, I\u0027d find it slightly nicer to \u0026\u0026 codegen_allowed, because... why update a variable that we have no intention of using. That is, admittedly, purely a matter of taste.",
+      "parentUuid": "30c7365f_2396a36a",
       "range": {
         "startLine": 1657,
         "startChar": 0,
