@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "9656f33f_c94609c0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "IIUC, LoadFromPrototype should be fine here.",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efeafa19_0597150f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "I changed this to use LoadGlobalIC::Load, so we just have one path but pass a flag to not update feedback. I think that\u0027s the only difference between LoadGlobalIC_Slow and LoadGlobalIC.",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1bdb10c_c3270f2f",
         "filename": "src/objects/objects.cc",
         "patchSetId": 6
@@ -16,6 +50,24 @@
       "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4817a446_b544d3f7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "Done. Thanks! I missed that case. Also added a test.",
+      "parentUuid": "d1bdb10c_c3270f2f",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -36,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "d2e3a1e8_a80acee4",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e325774_ba21378c",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78fad27a_064ecd8d",
         "filename": "src/runtime/runtime-proxy.cc",
         "patchSetId": 6
@@ -47,6 +117,24 @@
       "writtenOn": "2019-10-25T13:52:57Z",
       "side": 1,
       "message": "Shouldn\u0027t this one be updated now as well? Is this also used for typeof?",
+      "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6321b074_d08da11d",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "We don\u0027t call this for globals at all. This is only used by Reflect.Get, Proxy.GetProperty,  LoadKeyedProperties and GetProperty builtin. Proxy.Get currently is used only for LoadNamedProperties. GetProperty builtin also only handles [[Get]] in the ECMA script specification. So for now, I am adding a DCHECK. Though we could remove passing this parameter or pass a different flag that indicates if it is NonGlobal, GlobalInsideTypeOf and NonGlobalInsideTypeOf if we want to handle this in Proxy.GetProperty.",
+      "parentUuid": "78fad27a_064ecd8d",
       "revId": "c0633903e101551ad66344a0e576d54f09d9e517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

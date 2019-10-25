@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8cc6726_92eda35d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "744e3322_75fba816",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79e54850_8e281b5d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae477b16_2049ebae",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79e54850_8e281b5d",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9dd1ad84_2d74d9c1",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e82a4786_a2e83790",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65586af1_b88f8c54",
         "filename": "test/mjsunit/regress/regress-crbug-913212.js",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d00ff089_4862c34e",
+        "filename": "test/mjsunit/regress/regress-crbug-913212.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-10-25T16:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65586af1_b88f8c54",
+      "revId": "d07741f9ad9f3ed04a4c28f228b8e4b28348ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
