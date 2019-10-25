@@ -3008,6 +3008,12 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
       break;
     }
     case VariableLocation::CONTEXT: {
+      if (variable->IsReplGlobalLet()) {
+        FeedbackSlot slot = GetCachedLoadGlobalICSlot(typeof_mode, variable);
+        builder()->LoadGlobal(variable->raw_name(), feedback_index(slot),
+                              typeof_mode);
+        break;
+      }
       int depth = execution_context()->ContextChainDepth(variable->scope());
       ContextScope* context = execution_context()->Previous(depth);
       Register context_reg;
@@ -3188,6 +3194,24 @@ void BytecodeGenerator::BuildVariableAssignment(
       break;
     }
     case VariableLocation::CONTEXT: {
+      if (variable->IsReplGlobalLet()) {
+        // For the store that we emit for the declaration (e.g. for let x = 7,
+        // we store 7) we need to skip the hole check.
+        if (op == Token::INIT) {
+          RegisterList store_args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->StoreAccumulatorInRegister(store_args[1])
+              .LoadLiteral(variable->raw_name())
+              .StoreAccumulatorInRegister(store_args[0]);
+          builder()->CallRuntime(Runtime::kStoreGlobalNoHoleCheckForReplLet,
+                                 store_args);
+          break;
+        }
+        FeedbackSlot slot =
+            GetCachedStoreGlobalICSlot(language_mode(), variable);
+        builder()->StoreGlobal(variable->raw_name(), feedback_index(slot));
+        break;
+      }
       int depth = execution_context()->ContextChainDepth(variable->scope());
       ContextScope* context = execution_context()->Previous(depth);
       Register context_reg;
