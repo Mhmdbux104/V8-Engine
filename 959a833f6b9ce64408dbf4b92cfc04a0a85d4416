@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "732f5ca4_bf068427",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2019-10-26T05:57:21Z",
+      "side": 1,
+      "message": "Got call adler32() outside of the loop with a null pointer/zero length vector so CPU features detection is performed (i.e. \u0027priming\u0027) for x86.\n\nOn ARM, it doesn\u0027t matter (i.e. its fast path uses NEON and we don\u0027t perform feature detection for it).",
+      "revId": "959a833f6b9ce64408dbf4b92cfc04a0a85d4416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b20bb5_5e15b810",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2019-10-26T05:57:21Z",
+      "side": 1,
+      "message": "Ditto about priming.",
+      "revId": "959a833f6b9ce64408dbf4b92cfc04a0a85d4416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
