@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82e721e4_1a54bdcc",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-10-28T12:26:53Z",
+      "side": 1,
+      "message": "Oh yes, thanks! Switched to `TurboAssembler` as the Assembler doesn\u0027t have scratches, just to avoid confusion.",
+      "parentUuid": "b68f01a0_5c3ca62e",
+      "revId": "161a565251431ccca74a9f9929aec99761d32950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2ee0337_76fd7e5b",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I suppose you mean this:\n\nhttps://cs.chromium.org/chromium/src/v8/src/codegen/assembler.cc?l\u003d65\u0026rcl\u003dbe638514c9876e80c222068059b205d64091c78d\n\n #ifdef USE_SIMULATOR\n   // Don\u0027t generate simulator specific code if we are building a snapshot, which\n   // might be run on real hardware.\n   options.enable_simulator_code \u003d !serializer;\n #endif\n\nSeems tricky and I don\u0027t have further background on this.. The comment sounds like we have some builds in which the generated builtins are intended to run both on a simulator and a real device. \n\nI don\u0027t know if this is still relevant, now that mksnapshot no longer executes jitted code. Exceptions could be if the embedder embeds custom scripts or creates custom snapshots (e.g. chromium\u0027s v8_context_snapshot) in a cross-architecture build.",
       "parentUuid": "31ef733b_8be0240a",
+      "revId": "161a565251431ccca74a9f9929aec99761d32950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0c9dcd_8d40bd77",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-10-28T12:26:53Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t see why we would want to generate builtins for both the simulator and real hardware, but I can take a look at the custom snapshots when I have spare cycles, to make sure if that\u0027s ever the case. Thanks for the pointers!\n\nOtherwise, I think the problem is that USE_SIMULATOR is set when the host `target_cpu` is different from the V8 target `v8_target_cpu`. So when cross-compiling, mksnapshot will have USE_SIMULATOR on, but the final v8 will not.",
+      "parentUuid": "3265940d_d56d548a",
       "revId": "161a565251431ccca74a9f9929aec99761d32950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
