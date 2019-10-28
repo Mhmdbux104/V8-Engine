@@ -18,12 +18,13 @@ FILES_TO_SYNC = [
     'code_generator.py',
     'concatenate_protocols.py',
     'convert_protocol_to_json.py',
-    'encoding/encoding.h',
-    'encoding/encoding.cc',
-    'encoding/encoding_test.cc',
-    'bindings/bindings.h',
-    'bindings/bindings.cc',
-    'bindings/bindings_test.cc',
+    'crdtp/encoding.h',
+    'crdtp/encoding.cc',
+    'crdtp/encoding_test.cc',
+    'crdtp/bindings.h',
+    'crdtp/bindings.cc',
+    'crdtp/bindings_test.cc',
+    'crdtp/export.h',
     'inspector_protocol.gni',
     'inspector_protocol.gypi',
     'lib/*',
@@ -141,17 +142,11 @@ def main(argv):
   for f in to_add + to_copy:
     contents = open(os.path.join(src_dir, f)).read()
     contents = contents.replace(
-        'INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_',
-        'V8_INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_')
+        'CRDTP_',
+        'V8_CRDTP_')
     contents = contents.replace(
-        'namespace inspector_protocol_encoding',
-        'namespace v8_inspector_protocol_encoding')
-    contents = contents.replace(
-        'INSPECTOR_PROTOCOL_BINDINGS_BINDINGS_H_',
-        'V8_INSPECTOR_PROTOCOL_BINDINGS_BINDINGS_H_')
-    contents = contents.replace(
-        'namespace inspector_protocol_bindings',
-        'namespace v8_inspector_protocol_bindings')
+        'namespace crdtp',
+        'namespace v8_crdtp')
     open(os.path.join(dest_dir, f), 'w').write(contents)
     shutil.copymode(os.path.join(src_dir, f), os.path.join(dest_dir, f))
   for f in to_delete:
