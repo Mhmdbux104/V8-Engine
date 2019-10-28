@@ -69,6 +69,24 @@
       "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc60a2f6_eb485d3b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-28T09:17:16Z",
+      "side": 1,
+      "message": "To me either is fine. That\u0027s a (language) design decision that needs to be made by the standards body.",
+      "parentUuid": "d3b74b0d_9bafab27",
+      "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
