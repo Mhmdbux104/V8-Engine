@@ -9179,6 +9179,7 @@ class V8_EXPORT Isolate {
   internal::Address* GetDataFromSnapshotOnce(size_t index);
   void ReportExternalAllocationLimitReached();
   void CheckMemoryPressure();
+  void ReportStackTrace();
 };
 
 class V8_EXPORT StartupData {
@@ -11589,6 +11590,7 @@ int64_t Isolate::AdjustAmountOfExternalAllocatedMemory(
   } else if (change_in_bytes > 0 && amount > *external_memory_limit) {
     ReportExternalAllocationLimitReached();
   }
+  ReportStackTrace();
   return *external_memory;
 }
 

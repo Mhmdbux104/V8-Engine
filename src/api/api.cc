@@ -2,6 +2,25 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "../../base/debug/stack_trace.cc"
+#undef DCHECK
+#undef DCHECK_LE
+#undef DCHECK_LT
+#undef DCHECK_GE
+#undef DCHECK_GT
+#undef DCHECK_NE
+#undef DCHECK_EQ
+#undef CHECK
+#undef CHECK_LE
+#undef CHECK_LT
+#undef CHECK_GE
+#undef CHECK_GT
+#undef CHECK_NE
+#undef CHECK_EQ
+#undef CHECK_OP
+#undef DISABLE_CFI_PERF
+#undef DISALLOW_COPY_AND_ASSIGN
+
 #include "src/api/api.h"
 
 #include <string.h>  // For memcpy, strlen.
@@ -8010,6 +8029,11 @@ void Isolate::CheckMemoryPressure() {
   i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
   if (heap->gc_state() != i::Heap::NOT_IN_GC) return;
   heap->CheckMemoryPressure();
+}
+
+void Isolate::ReportStackTrace() {
+  ::base::debug::StackTrace st;
+  printf("%s\n", st.ToString().c_str());
 }
 
 HeapProfiler* Isolate::GetHeapProfiler() {

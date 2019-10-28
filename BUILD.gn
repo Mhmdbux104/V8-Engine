@@ -3288,6 +3288,8 @@ v8_source_set("v8_base_without_compiler") {
     deps += [ ":postmortem-metadata" ]
   }
 
+  deps += [ "../../base" ]
+
   # Platforms that don't have CAS support need to link atomic library
   # to implement atomic memory access
   if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||
