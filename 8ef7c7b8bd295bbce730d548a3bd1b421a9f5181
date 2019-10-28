@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "41ba479d_e90f6eae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-28T16:04:36Z",
+      "side": 1,
+      "message": "nit: Add some more context, e.g.:\nWhitespace change to trigger builders",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "8ef7c7b8bd295bbce730d548a3bd1b421a9f5181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4fef05_90406e2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-28T16:04:36Z",
+      "side": 1,
+      "message": "In case you can\u0027t press submit, you might need\nNOTRY\u003dtrue\nin a separate line, or a footer:\nNoTry: true",
+      "revId": "8ef7c7b8bd295bbce730d548a3bd1b421a9f5181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05e48511_5924cfba",
         "filename": "tools/whitespace.txt",
         "patchSetId": 1
