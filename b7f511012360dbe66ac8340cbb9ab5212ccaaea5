@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cbf508b_e137f9e2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T17:36:44Z",
+      "side": 1,
+      "message": "I would think that this case can\u0027t happen. You could replace this with\n\nif (a.end \u003c b.end) return true;\nCHECK_GT(a.end, b.end);\nreturn false;\n\nBTW, it might be more natural to reverse this part so that popping never reveals a range with a smaller end. (This would matter if we were to also \"notify\" when a range is exited.)",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb3d5240_f2b38c9f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T17:36:44Z",
+      "side": 1,
+      "message": "You could simplify this quite a bit by not distinguishing between the two cases:\n\nauto save_handler_environments \u003d [\u0026](int handler_offset) {\n  auto it \u003d jump_target_environments_.find(handler_offset);\n  if (it \u003d\u003d jump_target_environments_.end()) {\n    ContributeToJumpTargetEnvironment(handler_offset);\n    TRACE_BROKER(broker(),\n                 \"Handler offset for current pos: \" \u003c\u003c handler_offset);\n  }\n}",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
