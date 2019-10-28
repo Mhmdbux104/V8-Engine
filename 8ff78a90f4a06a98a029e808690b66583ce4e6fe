@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "e6199827_df919919",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "Please mention where the matchAll part of that proposal was implemented.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36061dcf_780b45cc",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "Move this to the use site please (it\u0027s unlikely it\u0027ll be needed anywhere else, no need to dirty global declarations). Same for ReplaceSymbolConstant.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa66100e_5f9e35e2",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "Why not use StringBuiltinsAssembler::StringIndexOf or the StringIndexOf TFS builtin? It looks like it does what we need and is pretty optimized already, e.g. is implemented for multiple string types and calls into memchr and search_string_raw.\n\nIdeally we could remove AbstractStringIndexOf and TryFastAbstractStringIndexOf.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44c2c03d_7a166318",
         "filename": "src/builtins/string-replaceall.tq",
         "patchSetId": 4
@@ -19,6 +70,295 @@
     },
     {
       "key": {
+        "uuid": "aa8ba69d_7c52a006",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "ToString is observable and should happen after step 2. Please add a test for this :)",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "852e1c25_691f7385",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "The condition for step 2 is \u0027neither undefined nor null\u0027, not IsRegExp. Parts of the logic in step 2 also applies if IsRegExp is false. Please add a test for a non-regexp searchValue that does have a non-undefined @@replace.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a9e6b5_44258f82",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "`if (!fastRegExp.global)` should also work.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "939dd7f4_897b12b3",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "nit: Just inline the ToString_Inline call in this line.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab80f93_89f0fc5e",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "It\u0027s slightly confusing that this is part of the regexp namespace; StringIndexOf is defined in builtins-string-gen.h. I\u0027d just repeat the declaration here and remove the regexp:: part.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a037f8ba_a41e44dd",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "Should be GetMethod. Perhaps add a test :)",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c5ca13_5c7567b9",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "This typeswitch won\u0027t be needed once you switch to GetMethod.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "468ade20_c0ac7e4f",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "Unrelated: sometime soon we should make the context arg implicit.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67518036_208e6897",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "This could be non-callable and non-string so the unsafe cast seems incorrect (please add a test).",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ef23fe_93f685da",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": ".length_smi",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa704d8_6fb6f91f",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "I wonder if this growable fixed arrays is necessary at all. For our implementation it might be easier to combine the loop in steps 11 and 14 rather than separating position gathering and processing. \n\nThe only change would be moving the StringIndexOf call into the loop below.\n\nThat way no fixed array allocation, stores and loads are needed.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fde557_b3501206",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s slightly nicer to put the UnsafeCast\u003cString\u003e here (which contains the assertion).",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e33011c_31e9089e",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "length_smi",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b54c7491_a9eea431",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "Maybe leave a TODO; this creates a completely degenerate ConsString tree. We could be smarter here.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a78289_1485bb5e",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": ".length_smi and you could store the result of the string.length read (and reuse it below).",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5146f54_49088b2b",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4445,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "Does this comment add any value? If so \u0027replaceAll\u0027.",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb85c0a_10453a3c",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "IMO the most interesting cases are whatever does *not* call into Symbol.replace and is handled by steps 3-16 in https://tc39.es/proposal-string-replaceall/#sec-string.prototype.replaceall.\n\nMaybe add a test for step 14 with overlapping matches, e.g. \"xxx\".replaceAll(\"xx\", \"y\") should be \"yx\".",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac4125e6_5ca5d5d8",
         "filename": "test/mjsunit/harmony/string-replaceAll.js",
         "patchSetId": 4
@@ -30,6 +370,23 @@
       "writtenOn": "2019-10-25T05:52:02Z",
       "side": 1,
       "message": "Let\u0027s add some tests for search strings that contain special RegExp characters, like `.`, `+`, `*`, `$`, etc. (One of the main pieces of new functionality is that with replaceAll you don\u0027t have to escape these and put them into a RegExp anymore just to do a global replace.)",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9c39cd_09c96a5f",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T11:49:51Z",
+      "side": 1,
+      "message": "nit: 80 char lines please.",
       "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
