@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ed1cba97_9e80a795",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 9876,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T14:12:00Z",
+      "side": 1,
+      "message": "Or \u0027detach global\u0027, given that it\u0027s right below DetachGlobal().",
+      "parentUuid": "fe2a9349_6a76fc2d",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "269c0c9d_97529d2a",
         "filename": "src/api/api.cc",
         "patchSetId": 11
