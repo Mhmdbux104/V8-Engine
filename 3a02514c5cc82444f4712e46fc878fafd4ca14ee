@@ -142,6 +142,30 @@
       "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de978269_cf670d25",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-28T15:33:19Z",
+      "side": 1,
+      "message": "Resolving after the offline discussion.",
+      "parentUuid": "7b65855b_46118fbe",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "3a02514c5cc82444f4712e46fc878fafd4ca14ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
