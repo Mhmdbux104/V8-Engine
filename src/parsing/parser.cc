@@ -437,10 +437,9 @@ Parser::Parser(ParseInfo* info)
 void Parser::InitializeEmptyScopeChain(ParseInfo* info) {
   DCHECK_NULL(original_scope_);
   DCHECK_NULL(info->script_scope());
-  DeclarationScope* script_scope = NewScriptScope();
+  DeclarationScope* script_scope = NewScriptScope(info->is_repl_mode());
   info->set_script_scope(script_scope);
   original_scope_ = script_scope;
-  if (info->is_repl_mode()) script_scope->set_is_repl_mode_scope();
 }
 
 void Parser::DeserializeScopeChain(
@@ -637,6 +636,14 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
     if (info->is_eval()) {
       DCHECK(parsing_on_main_thread_);
       info->ast_value_factory()->Internalize(isolate);
+    }
+    if (info->is_repl_mode()) {
+      PrepareGeneratorVariables();
+      std::vector<void*> buffer;
+      StatementListT statements(&buffer);
+      BlockT block = factory()->NewBlock(true, statements);
+      impl()->RewriteAsyncFunctionBody(
+          &body, block, factory()->NewUndefinedLiteral(kNoSourcePosition));
     }
     CheckConflictingVarDeclarations(scope);
 
