@@ -13501,16 +13501,17 @@ void CodeStubAssembler::PerformStackCheck(TNode<Context> context) {
   BIND(&ok);
 }
 
-void CodeStubAssembler::InitializeSyntheticFunctionContext(Node* native_context,
-                                                           Node* context,
-                                                           int slots) {
+void CodeStubAssembler::InitializeSyntheticFunctionContext(
+    TNode<NativeContext> native_context, TNode<HeapObject> heap_context,
+    int slots) {
   DCHECK_GE(slots, Context::MIN_CONTEXT_SLOTS);
   TNode<Map> map = CAST(
       LoadContextElement(native_context, Context::FUNCTION_CONTEXT_MAP_INDEX));
-  StoreMapNoWriteBarrier(context, map);
-  StoreObjectFieldNoWriteBarrier(context, FixedArray::kLengthOffset,
+  StoreMapNoWriteBarrier(heap_context, map);
+  StoreObjectFieldNoWriteBarrier(heap_context, FixedArray::kLengthOffset,
                                  SmiConstant(slots));
 
+  TNode<Context> context = CAST(heap_context);
   TNode<Object> const empty_scope_info =
       LoadContextElement(native_context, Context::SCOPE_INFO_INDEX);
   StoreContextElementNoWriteBarrier(context, Context::SCOPE_INFO_INDEX,

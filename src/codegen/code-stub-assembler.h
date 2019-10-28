@@ -8,6 +8,7 @@
 #include <functional>
 
 #include "src/base/macros.h"
+#include "src/builtins/builtins-promise.h"
 #include "src/codegen/bailout-reason.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
@@ -2526,7 +2527,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsNotWeakFixedArraySubclass(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsZeroOrContext(SloppyTNode<Object> object);
 
-  inline Node* IsSharedFunctionInfo(Node* object) {
+  inline TNode<BoolT> IsSharedFunctionInfo(Node* object) {
     return IsSharedFunctionInfoMap(LoadMap(object));
   }
 
@@ -3574,6 +3575,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   bool ConstexprInt31Equal(int31_t a, int31_t b) { return a == b; }
   bool ConstexprInt31NotEqual(int31_t a, int31_t b) { return a != b; }
   bool ConstexprInt31GreaterThanEqual(int31_t a, int31_t b) { return a >= b; }
+  bool ConstexprInt32GreaterThanEqual(int32_t a, int32_t b) { return a >= b; }
   uint32_t ConstexprUint32Add(uint32_t a, uint32_t b) { return a + b; }
   int31_t ConstexprInt31Add(int31_t a, int31_t b) {
     int32_t val;
@@ -3698,7 +3700,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                              Label* if_bailout = nullptr,
                              TVariable<Int32T>* var_instance_type = nullptr);
 
-  void InitializeSyntheticFunctionContext(Node* native_context, Node* context,
+  void InitializeSyntheticFunctionContext(TNode<NativeContext> native_context,
+                                          TNode<HeapObject> heap_context,
                                           int slots);
 
   TNode<JSArray> ArrayCreate(TNode<Context> context, TNode<Number> length);
@@ -3706,6 +3709,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Allocate a clone of a mutable primitive, if {object} is a mutable
   // HeapNumber.
   TNode<Object> CloneIfMutablePrimitive(TNode<Object> object);
+
+  constexpr int FixedArraySizeFor(int length) {
+    return FixedArray::SizeFor(length);
+  }
 
  private:
   friend class CodeStubArguments;
