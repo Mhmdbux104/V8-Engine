@@ -109,6 +109,12 @@ void Context::set_extension(HeapObject object) {
   set(EXTENSION_INDEX, object);
 }
 
+void Context::set_detached_window_reason(
+    v8::Context::DetachedWindowReason reason) {
+  DCHECK(IsNativeContext());
+  set_detached_window_reason(Smi::FromEnum(reason));
+}
+
 NativeContext Context::native_context() const {
   return this->map().native_context();
 }
