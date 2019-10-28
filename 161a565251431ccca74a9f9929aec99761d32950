@@ -105,6 +105,24 @@
       "revId": "161a565251431ccca74a9f9929aec99761d32950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c505f3a_f32e4821",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-28T12:33:22Z",
+      "side": 1,
+      "message": "\u003e Yeah I don\u0027t see why we would want to generate builtins for both the simulator and real hardware\n\nPossibly a workflow like:\n\nOn the host:\n1. run mksnapshot\n2. using in a separate binary and the snapshot_blob.bin generated in step 1, run arbitrary code to generate and serialize a new custom snapshot. Note that builtins are not regenerated here, the custom snapshot contains the same builtin code as the snapshot_blob.bin.\n\nOn the target:\n3. Run V8 using the custom snapshot.",
+      "parentUuid": "9c0c9dcd_8d40bd77",
+      "revId": "161a565251431ccca74a9f9929aec99761d32950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
