@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4a215f3_1f4759ae",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-28T15:03:45Z",
+      "side": 1,
+      "message": "This line should go away. I think I commented on the mb_config change that fitted to this. GCMole is only running on a tester connected to the old release builder.",
+      "range": {
+        "startLine": 1873,
+        "startChar": 6,
+        "endLine": 1873,
+        "endChar": 31
+      },
+      "revId": "5e813e61af792602184d524a6077d966c77e5eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
