@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95238ff1_c7fb5d4a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T12:13:28Z",
+      "side": 1,
+      "message": "Could we have some DCHECK here on what are the possible builtin types that we can see?",
+      "revId": "647e447759798cf9046b4da74ee331f7c6874352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b102c13f_23b64827",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T12:13:28Z",
+      "side": 1,
+      "message": "Could we instead keep the original line and add some CHECK that this is the JSTrampolineDescriptor? This might require changing Dummy to JSTrampoline in some builtin definitions.",
+      "revId": "647e447759798cf9046b4da74ee331f7c6874352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
