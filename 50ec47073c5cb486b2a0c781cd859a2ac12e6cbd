@@ -105,6 +105,24 @@
       "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6623f9_00efe64d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-28T13:47:48Z",
+      "side": 1,
+      "message": "[Already discussed off-line, but to keep everyone on the same page.]\n\n1, No, it\u0027s not mandated by the standard(s). The standard mandates the end result - which eval executions are executed, and how errors are signaled to the user script. But how we manifest that in our APIs is entirely our choice.\n\n2, If I remember correctly, I wrote that specific statement, but had cargo-culted it from the previous version of the code, that did the same. My intent was to preserve null/undefined handling. That is, I didn\u0027t want to change the API behaviour when an embedder doesn\u0027t set allow_code_gen_from_strings at all, or resets it, without having an opinion on whether that is a good idea or not.\n\n3, I found the handling of the code gen flags in Blink convoluted, because there are several parts in Blink that set it. There\u0027s v8_initializer.cc, but also LocalWindowProxy::Initialize, or ScriptController::SetEvalForWorld. That made it difficult to figure out whether changing the edge case behaviour is safe or not. (Aside from the fact that node.js or other embedders might have different opinions.)\n\n4, I\u0027m happy with anything, provided the tests pass, which are reasonably good at encoding the mandated behaviour.",
+      "parentUuid": "49538790_948ae08c",
+      "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
