@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09265a48_7b9b4405",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d0a1f0c_1bab5db6",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79e8caf5_b190d3e3",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c8bc28d8_1c42e282",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "This comment was added by Leszek 3 years ago. I guess he meant \u0027because an eval in the same ...\u0027",
+      "parentUuid": "79e8caf5_b190d3e3",
+      "range": {
+        "startLine": 1637,
+        "startChar": 65,
+        "endLine": 1637,
+        "endChar": 71
+      },
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09672c2d_f2b40493",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2625864a_8df6acf6",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09672c2d_f2b40493",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "41d84ad9_588c0ad5",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c41bfc_b8e17409",
+      "range": {
+        "startLine": 815,
+        "startChar": 7,
+        "endLine": 815,
+        "endChar": 25
+      },
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01eaaaf4_5b6f66c6",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -96,6 +180,24 @@
       "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "848f13ba_6208a354",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01eaaaf4_5b6f66c6",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "4f4b84f9_a81ce616",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2907373_0b711b42",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d516a3b_d484a9c6",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "e54dc7b3_28810606",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d516a3b_d484a9c6",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35f54060_8bc20bc2",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -147,6 +285,24 @@
       "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d81d56c_2a10b2d5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "Instead of a loop, I\u0027ve added a SerializeScopeInfoChain to ScopeInfoData and I call it recursively, since one needs to access its private field outer_scope_info_.",
+      "parentUuid": "35f54060_8bc20bc2",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

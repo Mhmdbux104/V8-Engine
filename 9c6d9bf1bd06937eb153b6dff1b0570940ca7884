@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "47065239_6e38c4f8",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2019-10-28T11:21:22Z",
+      "side": 1,
+      "message": "That\u0027s true. If depth is not zero, it is guaranteed that the slow_enviroment is not null. I\u0027ve added the DCHECK_NOT_NULL to CheckContextExtensionAtDepth and change this to an CHECK_IMPLIES.",
+      "parentUuid": "c6cf26f0_c86ebdea",
+      "revId": "9c6d9bf1bd06937eb153b6dff1b0570940ca7884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65c5aae9_48059f50",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 4
