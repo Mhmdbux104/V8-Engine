@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af68f4eb_2593762c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T12:17:49Z",
+      "side": 1,
+      "message": "{ } for multi-line if, but you already check the condition in SerializeScopeInfoChain.",
+      "revId": "5396602ae06b83a995db4b40b8c886e784e6b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
