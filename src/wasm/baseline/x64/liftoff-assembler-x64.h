@@ -330,6 +330,9 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
     case StoreType::kF64Store:
       Movsd(dst_op, src.fp());
       break;
+    case StoreType::kS128Store:
+      Movdqu(dst_op, src.simd());
+      break;
     default:
       UNREACHABLE();
   }
@@ -1685,6 +1688,12 @@ void LiftoffStackSlots::Construct() {
         break;
     }
   }
+}
+
+// SIMD
+void LiftoffAssembler::emit_f32x4_splat(XMMRegister dst, DoubleRegister src) {
+  Movss(dst, src);
+  Shufps(dst, src, static_cast<byte>(0x0));
 }
 
 #undef REQUIRE_CPU_FEATURE

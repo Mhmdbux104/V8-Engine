@@ -397,6 +397,9 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
     case StoreType::kF64Store:
       movsd(dst_op, src.fp());
       break;
+    case StoreType::kS128Store:
+      Movdqu(dst_op, src.simd());
+      break;
     default:
       UNREACHABLE();
   }
@@ -1876,6 +1879,16 @@ void LiftoffStackSlots::Construct() {
                                                     : src.i32_const() >> 31));
         break;
     }
+  }
+}
+
+// SIMD
+void LiftoffAssembler::emit_f32x4_splat(XMMRegister dst, DoubleRegister src) {
+  if (CpuFeatures::IsSupported(AVX)) {
+    CpuFeatureScope scope(this, AVX);
+    vshufps(dst, src, src, static_cast<byte>(0x0));
+  } else {
+    shufps(dst, src, static_cast<byte>(0x0));
   }
 }
 
