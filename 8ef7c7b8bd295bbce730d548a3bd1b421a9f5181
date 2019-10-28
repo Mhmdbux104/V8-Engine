@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "93e4a888_e7599eb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-28T16:05:13Z",
+      "side": 1,
+      "message": "Unless you want to wait for all builders in CQ or are interested in builders in CQ.",
+      "parentUuid": "1a4fef05_90406e2f",
+      "revId": "8ef7c7b8bd295bbce730d548a3bd1b421a9f5181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05e48511_5924cfba",
         "filename": "tools/whitespace.txt",
         "patchSetId": 1
