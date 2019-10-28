@@ -22,6 +22,30 @@
       "revId": "096d7e25b67cf17dec233cac8359acdde9c0ac5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827182d0_1653dcb1",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-10-28T15:57:53Z",
+      "side": 1,
+      "message": "Good point, I made it IsOriginalNode which I think covers what this means better, thanks.",
+      "parentUuid": "1118c81d_cdd766fc",
+      "range": {
+        "startLine": 141,
+        "startChar": 40,
+        "endLine": 141,
+        "endChar": 56
+      },
+      "revId": "096d7e25b67cf17dec233cac8359acdde9c0ac5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
