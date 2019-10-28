@@ -2208,6 +2208,16 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
            Immediate(SharedFunctionInfo::IsNativeBit::kMask |
                      SharedFunctionInfo::IsStrictBit::kMask));
   __ j(not_zero, &done_convert);
+
+  // Check if the window is marked as detached.
+  Label detached_window, after_detached_window;
+  __ LoadNativeContextSlot(Context::DETACHED_WINDOW_REASON_INDEX,
+                           kScratchRegister);
+  __ SmiUntag(kScratchRegister);
+  __ cmpl(kScratchRegister, Immediate(0));
+  __ j(not_zero, &detached_window);
+  __ bind(&after_detached_window);
+
   {
     // ----------- S t a t e -------------
     //  -- rax : the number of arguments (not including the receiver)
@@ -2287,6 +2297,21 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
     __ Push(rdi);
     __ CallRuntime(Runtime::kThrowConstructorNonCallableError);
   }
+
+  __ bind(&detached_window);
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ Push(rax);
+    __ Push(rdx);
+    __ Push(rdi);
+    __ Push(rsi);
+    __ CallRuntime(Runtime::kReportDetachedWindowAccess);
+    __ Pop(rsi);
+    __ Pop(rdi);
+    __ Pop(rdx);
+    __ Pop(rax);
+  }
+  __ jmp(&after_detached_window);
 }
 
 namespace {
