@@ -59,7 +59,11 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
     // TODO(v8:7703): ChangeTaggedToCompressed case to be removed when the
     // TaggedEqual implementation stops using ChangeTaggedToCompressed.
     case IrOpcode::kChangeTaggedToCompressed:  // Fall through.
-    case IrOpcode::kTruncateInt64ToInt32:
+    case IrOpcode::kTruncateInt64ToInt32:      // Fall through.
+    case IrOpcode::kInt32LessThan:             // Fall through.
+    case IrOpcode::kInt32LessThanOrEqual:      // Fall through.
+    case IrOpcode::kUint32LessThan:            // Fall through.
+    case IrOpcode::kUint32LessThanOrEqual:
       DCHECK_EQ(node->op()->ValueInputCount(), 1);
       MaybeMarkAndQueueForRevisit(node->InputAt(0),
                                   State::kOnly32BitsObserved);  // value
