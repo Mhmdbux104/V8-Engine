@@ -2452,7 +2452,8 @@ void JSHeapBroker::InitializeRefsMap() {
     }
   }
   for (int32_t id = 0; id < Builtins::builtin_count; ++id) {
-    if (Builtins::KindOf(id) == Builtins::TFJ) {
+    if (Builtins::KindOf(id) == Builtins::TFJ ||
+        Builtins::KindOf(id) == Builtins::ASM) {
       GetOrCreateData(b->builtin_handle(id));
     }
   }
