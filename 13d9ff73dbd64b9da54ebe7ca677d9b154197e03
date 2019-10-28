@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "602f5b81_a5241a43",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-28T15:33:06Z",
+      "side": 1,
+      "message": "Can you add an extra comment showing the u variant?",
+      "revId": "13d9ff73dbd64b9da54ebe7ca677d9b154197e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c0c2e0e_4a9444b4",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3666,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-28T15:33:06Z",
+      "side": 1,
+      "message": "Can you use DCHECK_IMPLIES here? DCHECK_IMPLIES(NeonU(src_dt), NeonU(dst_dt));\n\nI think this is a bit simpler to read?",
+      "revId": "13d9ff73dbd64b9da54ebe7ca677d9b154197e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5d6904_068a7899",
+        "filename": "src/codegen/arm/assembler-arm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-28T15:33:06Z",
+      "side": 1,
+      "message": "Can you add to/fix this comment to also mention the src_dt.",
+      "revId": "13d9ff73dbd64b9da54ebe7ca677d9b154197e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e06b9af_d1da6952",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5327,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-28T15:33:06Z",
+      "side": 1,
+      "message": "Could use IMPLIES too, if you change the other one.",
+      "revId": "13d9ff73dbd64b9da54ebe7ca677d9b154197e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
