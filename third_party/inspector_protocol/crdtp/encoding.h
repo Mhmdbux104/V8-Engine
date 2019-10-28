@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_
-#define V8_INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_
+#ifndef V8_CRDTP_ENCODING_H_
+#define V8_CRDTP_ENCODING_H_
 
 #include <algorithm>
 #include <cstddef>
@@ -14,7 +14,9 @@
 #include <string>
 #include <vector>
 
-namespace v8_inspector_protocol_encoding {
+#include "export.h"
+
+namespace v8_crdtp {
 // This library is designed to be portable. The only allowed dependency
 // are the C/C++ standard libraries, up to C++11. We support both 32 bit
 // and 64 architectures.
@@ -265,12 +267,14 @@ void EncodeString8(span<uint8_t> in, std::string* out);
 // Encodes the given |latin1| string as STRING8.
 // If any non-ASCII character is present, it will be represented
 // as a 2 byte UTF8 sequence.
-void EncodeFromLatin1(span<uint8_t> latin1, std::vector<uint8_t>* out);
+void EncodeFromLatin1(span<uint8_t> latin1,
+                                   std::vector<uint8_t>* out);
 void EncodeFromLatin1(span<uint8_t> latin1, std::string* out);
 
 // Encodes the given |utf16| string as STRING8 if it's entirely US-ASCII.
 // Otherwise, encodes as STRING16.
-void EncodeFromUTF16(span<uint16_t> utf16, std::vector<uint8_t>* out);
+void EncodeFromUTF16(span<uint16_t> utf16,
+                                  std::vector<uint8_t>* out);
 void EncodeFromUTF16(span<uint16_t> utf16, std::string* out);
 
 // Encodes arbitrary binary data in |in| as a BYTE_STRING (major type 2) with
@@ -322,8 +326,9 @@ class EnvelopeEncoder {
 std::unique_ptr<StreamingParserHandler> NewCBOREncoder(
     std::vector<uint8_t>* out,
     Status* status);
-std::unique_ptr<StreamingParserHandler> NewCBOREncoder(std::string* out,
-                                                       Status* status);
+std::unique_ptr<StreamingParserHandler> NewCBOREncoder(
+    std::string* out,
+    Status* status);
 
 // =============================================================================
 // cbor::CBORTokenizer - for parsing individual CBOR items
@@ -472,23 +477,23 @@ void ParseCBOR(span<uint8_t> bytes, StreamingParserHandler* out);
 // of the map. Patches up the envelope size; Status.ok() iff successful.
 // If not successful, |cbor| may be corrupted after this call.
 Status AppendString8EntryToCBORMap(span<uint8_t> string8_key,
-                                   span<uint8_t> string8_value,
-                                   std::vector<uint8_t>* cbor);
+                                                span<uint8_t> string8_value,
+                                                std::vector<uint8_t>* cbor);
 Status AppendString8EntryToCBORMap(span<uint8_t> string8_key,
-                                   span<uint8_t> string8_value,
-                                   std::string* cbor);
+                                                span<uint8_t> string8_value,
+                                                std::string* cbor);
 
 namespace internals {  // Exposed only for writing tests.
 size_t ReadTokenStart(span<uint8_t> bytes,
-                      cbor::MajorType* type,
-                      uint64_t* value);
+                                   cbor::MajorType* type,
+                                   uint64_t* value);
 
 void WriteTokenStart(cbor::MajorType type,
-                     uint64_t value,
-                     std::vector<uint8_t>* encoded);
+                                  uint64_t value,
+                                  std::vector<uint8_t>* encoded);
 void WriteTokenStart(cbor::MajorType type,
-                     uint64_t value,
-                     std::string* encoded);
+                                  uint64_t value,
+                                  std::string* encoded);
 }  // namespace internals
 }  // namespace cbor
 
@@ -520,43 +525,42 @@ std::unique_ptr<StreamingParserHandler> NewJSONEncoder(
     const Platform* platform,
     std::vector<uint8_t>* out,
     Status* status);
-std::unique_ptr<StreamingParserHandler> NewJSONEncoder(const Platform* platform,
-                                                       std::string* out,
-                                                       Status* status);
+std::unique_ptr<StreamingParserHandler>
+NewJSONEncoder(const Platform* platform, std::string* out, Status* status);
 
 // =============================================================================
 // json::ParseJSON - for receiving streaming parser events for JSON
 // =============================================================================
 
 void ParseJSON(const Platform& platform,
-               span<uint8_t> chars,
-               StreamingParserHandler* handler);
+                            span<uint8_t> chars,
+                            StreamingParserHandler* handler);
 void ParseJSON(const Platform& platform,
-               span<uint16_t> chars,
-               StreamingParserHandler* handler);
+                            span<uint16_t> chars,
+                            StreamingParserHandler* handler);
 
 // =============================================================================
 // json::ConvertCBORToJSON, json::ConvertJSONToCBOR - for transcoding
 // =============================================================================
 Status ConvertCBORToJSON(const Platform& platform,
-                         span<uint8_t> cbor,
-                         std::string* json);
+                                      span<uint8_t> cbor,
+                                      std::string* json);
 Status ConvertCBORToJSON(const Platform& platform,
-                         span<uint8_t> cbor,
-                         std::vector<uint8_t>* json);
+                                      span<uint8_t> cbor,
+                                      std::vector<uint8_t>* json);
 Status ConvertJSONToCBOR(const Platform& platform,
-                         span<uint8_t> json,
-                         std::vector<uint8_t>* cbor);
+                                      span<uint8_t> json,
+                                      std::vector<uint8_t>* cbor);
 Status ConvertJSONToCBOR(const Platform& platform,
-                         span<uint16_t> json,
-                         std::vector<uint8_t>* cbor);
+                                      span<uint16_t> json,
+                                      std::vector<uint8_t>* cbor);
 Status ConvertJSONToCBOR(const Platform& platform,
-                         span<uint8_t> json,
-                         std::string* cbor);
+                                      span<uint8_t> json,
+                                      std::string* cbor);
 Status ConvertJSONToCBOR(const Platform& platform,
-                         span<uint16_t> json,
-                         std::string* cbor);
+                                      span<uint16_t> json,
+                                      std::string* cbor);
 }  // namespace json
-}  // namespace v8_inspector_protocol_encoding
+}  // namespace v8_crdtp
 
-#endif  // V8_INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_
+#endif  // V8_CRDTP_ENCODING_H_
