@@ -189,6 +189,7 @@ Handle<Script> ParseInfo::CreateScript(Isolate* isolate, Handle<String> source,
       break;
   }
   script->set_origin_options(origin_options);
+  script->set_is_repl_mode(this->is_repl_mode());
 
   SetScriptForToplevelCompile(isolate, script);
   return script;

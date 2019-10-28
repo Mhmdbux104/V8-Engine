@@ -562,7 +562,6 @@ MaybeHandle<SharedFunctionInfo> GenerateUnoptimizedCodeForToplevel(
   Handle<SharedFunctionInfo> top_level =
       isolate->factory()->NewSharedFunctionInfoForLiteral(parse_info->literal(),
                                                           script, true);
-
   std::vector<FunctionLiteral*> functions_to_compile;
   functions_to_compile.push_back(parse_info->literal());
 
@@ -922,7 +921,6 @@ bool FailWithPendingException(Isolate* isolate, ParseInfo* parse_info,
 void FinalizeScriptCompilation(Isolate* isolate, ParseInfo* parse_info) {
   Handle<Script> script = parse_info->script();
   script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
-  script->set_is_repl_mode(parse_info->is_repl_mode());
 
   // Register any pending parallel tasks with the associated SFI.
   if (parse_info->parallel_tasks()) {
@@ -2054,15 +2052,16 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
 
   if (maybe_result.is_null()) {
     ParseInfo parse_info(isolate);
+    parse_info.set_repl_mode(repl_mode == REPLMode::kYes);
     // No cache entry found compile the script.
     NewScript(isolate, &parse_info, source, script_details, origin_options,
               natives);
+    DCHECK_EQ(parse_info.is_repl_mode(), parse_info.script()->is_repl_mode());
 
     // Compile the function and add it to the isolate cache.
     if (origin_options.IsModule()) parse_info.set_module();
     parse_info.set_extension(extension);
     parse_info.set_eager(compile_options == ScriptCompiler::kEagerCompile);
-    parse_info.set_repl_mode(repl_mode == REPLMode::kYes);
 
     parse_info.set_language_mode(
         stricter_language_mode(parse_info.language_mode(), language_mode));

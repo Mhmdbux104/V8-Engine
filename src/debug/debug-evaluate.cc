@@ -23,7 +23,8 @@ namespace internal {
 
 MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
                                           Handle<String> source,
-                                          debug::EvaluateGlobalMode mode) {
+                                          debug::EvaluateGlobalMode mode,
+                                          bool repl) {
   // Disable breaks in side-effect free mode.
   DisableBreak disable_break_scope(
       isolate->debug(),
@@ -33,15 +34,18 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
 
   Handle<Context> context = isolate->native_context();
   ScriptOriginOptions origin_options(false, true);
+  Compiler::REPLMode repl_mode =
+      repl ? Compiler::REPLMode::kYes : Compiler::REPLMode::kNo;
   MaybeHandle<SharedFunctionInfo> maybe_function_info =
       Compiler::GetSharedFunctionInfoForScript(
           isolate, source,
           Compiler::ScriptDetails(isolate->factory()->empty_string()),
           origin_options, nullptr, nullptr, ScriptCompiler::kNoCompileOptions,
-          ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE);
+          ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE, repl_mode);
 
   Handle<SharedFunctionInfo> shared_info;
   if (!maybe_function_info.ToHandle(&shared_info)) return MaybeHandle<Object>();
+  DCHECK_EQ(repl, shared_info->is_repl_mode());
 
   Handle<JSFunction> fun =
       isolate->factory()->NewFunctionFromSharedFunctionInfo(shared_info,
@@ -55,30 +59,6 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
   if (mode == debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect) {
     isolate->debug()->StopSideEffectCheckMode();
   }
-  return result;
-}
-
-MaybeHandle<Object> DebugEvaluate::GlobalREPL(Isolate* isolate,
-                                              Handle<String> source) {
-  Handle<Context> context = isolate->native_context();
-  ScriptOriginOptions origin_options(false, true);
-  MaybeHandle<SharedFunctionInfo> maybe_function_info =
-      Compiler::GetSharedFunctionInfoForScript(
-          isolate, source,
-          Compiler::ScriptDetails(isolate->factory()->empty_string()),
-          origin_options, nullptr, nullptr, ScriptCompiler::kNoCompileOptions,
-          ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE,
-          Compiler::REPLMode::kYes);
-
-  Handle<SharedFunctionInfo> shared_info;
-  if (!maybe_function_info.ToHandle(&shared_info)) return MaybeHandle<Object>();
-
-  Handle<JSFunction> fun =
-      isolate->factory()->NewFunctionFromSharedFunctionInfo(shared_info,
-                                                            context);
-  MaybeHandle<Object> result = Execution::Call(
-      isolate, fun, Handle<JSObject>(context->global_proxy(), isolate), 0,
-      nullptr);
   return result;
 }
 
