@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "c6cf26f0_c86ebdea",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Sorry, in my comment I should have said \"if depth is NOT zero\".\n\nI just wanted to make sure it is guaranteed that there is at least one scope info for which HasContextExtension() is true.\n\nNow you have made the DCHECK impossibly strong: if depth is zero, then the DCHECK_NOT_NULL will fail.",
+      "parentUuid": "d8f33ec0_85227716",
+      "revId": "9c6d9bf1bd06937eb153b6dff1b0570940ca7884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65c5aae9_48059f50",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 4

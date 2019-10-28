@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d0a1f0c_1bab5db6",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Please use { } for multi-line if-statements.",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e8caf5_b190d3e3",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Something is wrong here.",
+      "range": {
+        "startLine": 1637,
+        "startChar": 65,
+        "endLine": 1637,
+        "endChar": 71
+      },
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09672c2d_f2b40493",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Please move OuterScopeInfo() to the end and add a comment:\n\n...\nbool HasContextExtension() const;\n\n// Only serialized via SharedFunctionInfoRef::SerializeScopeInfoChain.\nScopeInfoRef OuterScopeInfo() const;",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c41bfc_b8e17409",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Please call that SerializeScopeInfoChain and move it below function_template_info(), together with scope_info():\n\n void SerializeFunctionTemplateInfo();\n base::Optional\u003cFunctionTemplateInfoRef\u003e function_template_info() const;\n\n void SerializeScopeInfoChain();\n ScopeInfoRef scope_info() const;",
+      "range": {
+        "startLine": 815,
+        "startChar": 7,
+        "endLine": 815,
+        "endChar": 25
+      },
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01eaaaf4_5b6f66c6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Let\u0027s move that into SharedFunctionInfoRef::SerializeScopeInfoChain (and only set to outer_scope_info_ to nullptr here).",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2907373_0b711b42",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Please move this down so that it\u0027s grouped with SerializeScopeInfoChain.",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d516a3b_d484a9c6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Please move this down towards the end.",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f54060_8bc20bc2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-28T09:55:27Z",
+      "side": 1,
+      "message": "Let\u0027s do a loop here and serialize the whole chain.",
+      "revId": "0fe1a6e8573222c6320a7e21661102b54199b1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
