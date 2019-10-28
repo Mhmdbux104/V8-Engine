@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f26eaf16_360a29df",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-28T17:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174c92b9_1aea17e8",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14135f4f_a5a5276a",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "affe3a19_cb893558",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-28T17:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14135f4f_a5a5276a",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "cfc6bb33_0ce399f8",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-28T17:24:32Z",
+      "side": 1,
+      "message": "Hmm, I am not sure we can? I tried adding operator \u0027\u003d\u003d\u0027 for HeapObject and Object, but it created \u0027ambiguous callable\u0027 errors. Was there something more specific you had in mind? Or should I just cast?",
+      "parentUuid": "6df548a8_0aea3f49",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d615ebf6_694d467e",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e04402a_68172a97",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-28T17:24:32Z",
+      "side": 1,
+      "message": "I am not 100% sure, but I don\u0027t think so. I tried to do this, but I think PromiseConstruct has a dependency on the capability. This is why the CSA code currently does this today. I added a comment.",
+      "parentUuid": "d615ebf6_694d467e",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +186,24 @@
       "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da01bfe3_63ba9b05",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3711,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-28T17:24:32Z",
+      "side": 1,
+      "message": ":( I should have dug a little deeper on that one. Thanks!",
+      "parentUuid": "aeb6dccf_0da9935d",
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
