@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee6b1500_fd69bf4b",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-29T12:18:04Z",
+      "side": 1,
+      "message": "I feel like the code actually gets simpler by just inlining this method below.",
+      "revId": "b407105c6f81d12e8cc5e9ba0718047f4d496c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411e68ee_6f05cab8",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-29T12:18:04Z",
+      "side": 1,
+      "message": "why not just \"val \u003d\u003d *first\"?",
+      "range": {
+        "startLine": 196,
+        "startChar": 26,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "b407105c6f81d12e8cc5e9ba0718047f4d496c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80fc7ad_f2a58729",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-29T12:18:04Z",
+      "side": 1,
+      "message": "Maybe leave a comment that we just implement the methods needed by the standard library implementations we care about. This might need extension in the future.\nBackground: according to the spec, this iterator is not really a LegacyRandomAccessIterator, since it does not implement all required methods.",
+      "revId": "b407105c6f81d12e8cc5e9ba0718047f4d496c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
