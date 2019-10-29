@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "c8d7df76_e8a7782e",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 9876,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "I see. I have little background here, neis@ does that sound good? \n\nIn any case, please describe this in the CL message and in an extensive comment here. Could we clarify by calling it BlinkWindow or something?",
+      "parentUuid": "a3c0e5f3_998838d6",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "269c0c9d_97529d2a",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -195,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "0691ae09_75a86b39",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "Don\u0027t know. Personally I\u0027d check https://browserbench.org/Speedometer2.0/, but maybe there\u0027s something more suitable out there. If nothing shows up on Speedometer we can land the change and look out for signals on chromeperf.",
+      "parentUuid": "f6d61022_da51c72d",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afd20fa0_17437b7d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -224,6 +260,24 @@
       "side": 1,
       "message": "Cmp had a nasty macro DCHECK_NE(dst, kScratchRegister). If I used another register I\u0027d probably have to push\u0026pop it.\n\nIs my macro addition acceptable?",
       "parentUuid": "afd20fa0_17437b7d",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab2f213_fc66dd4f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "Left a suggestion in the other file, with that Cmp can be used.",
+      "parentUuid": "8f5fc397_83c92343",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -265,6 +319,24 @@
     },
     {
       "key": {
+        "uuid": "bdcc028c_c00d7e6a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "I meant we could be extra safe and save/restore all registers that can be clobbered by CallRuntime. I.e. all C++ caller-saved registers. \n\nI understand if the pragmatic solution is to save/restore only selected registers, as long as we\u0027re aware this will make code above more fragile.\n\nThe assumption is that this code path will be triggered only infrequently, and performance here does not matter, right?",
+      "parentUuid": "34296fa5_14f6fc2c",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c56265e_c5c8b1ba",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -300,6 +372,24 @@
     },
     {
       "key": {
+        "uuid": "78198266_0d0e2c31",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "Ah right, my bad. The reason is that the FrameScope destructor also generates code.",
+      "parentUuid": "565dc734_23aa99f7",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36d225a8_dc69a705",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 11
@@ -329,6 +419,24 @@
       "side": 1,
       "message": "I\u0027m splitting this work into multiple CLs to make faster progress. I figured that part can wait until I draft up the Blink side of the change.",
       "parentUuid": "36d225a8_dc69a705",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9af678_10ef692b",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "I see, makes sense. Please link the associated bug `TODO(bartekn,chromium:1018156)` and also state in the comment when you\u0027re planning to address the TODO.",
+      "parentUuid": "d583f2ea_463d0379",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

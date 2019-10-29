@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "305ca35e_4ad7f8fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "nit: The chromium style guide recommends a one-line title and 72-char lines. https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#uploading-a-change-for-review",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa82b84_51f34e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "Please add how reporting works, i.e. calling Runtime::kReportDetachedWindowAccess in the CallFunction builtin if condition x is met.",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b8c6ca2_dd154718",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T09:07:29Z",
+      "side": 1,
+      "message": "Instead of this change, let\u0027s please move the DCHECK into the else branch where it is needed. SmiCompareToZero could be removed again.",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
