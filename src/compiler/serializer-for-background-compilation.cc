@@ -470,7 +470,8 @@ class SerializerForBackgroundCompilation {
       ZoneStats* zone_stats, JSHeapBroker* broker,
       CompilationDependencies* dependencies, Handle<JSFunction> closure,
       SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset);
-  Hints Run();  // NOTE: Returns empty for an already-serialized function.
+  Hints Run(const HintsVector& arguments);  // NOTE: Returns empty for an
+                                            // already-serialized function.
 
   class Environment;
 
@@ -587,6 +588,13 @@ class SerializerForBackgroundCompilation {
                            const HintsVector& arguments,
                            MissingArgumentsPolicy padding);
 
+  bool ShouldBeSerializedForCompilation(SharedFunctionInfoRef shared,
+                                        FeedbackVectorRef feedback,
+                                        const HintsVector& arguments) const;
+  void SetSerializedForCompilation(SharedFunctionInfoRef shared,
+                                   FeedbackVectorRef feedback,
+                                   const HintsVector& arguments);
+
   // When (forward-)branching bytecodes are encountered, e.g. a conditional
   // jump, we call ContributeToJumpTargetEnvironment to "remember" the current
   // environment, associated with the jump target offset. When serialization
@@ -616,6 +624,26 @@ class SerializerForBackgroundCompilation {
   ZoneUnorderedMap<int, Environment*> jump_target_environments_;
   SerializerForBackgroundCompilationFlags const flags_;
   BailoutId const osr_offset_;
+
+  struct SerializationMemo {
+    SharedFunctionInfoRef shared;
+    FeedbackVectorRef feedback;
+    const HintsVector& arguments;
+
+    bool operator==(const SerializationMemo& other) const {
+      // TODO(mslekova): Implement once bound functions are in.
+      return true;
+    }
+
+    struct Hasher {
+      size_t operator()(const SerializationMemo& memo) const {
+        // TODO(mslekova): Implement once bound functions are in.
+        return 42;
+      }
+    };
+  };
+  ZoneUnorderedSet<SerializationMemo, SerializationMemo::Hasher>
+      serialization_memos_;
 };
 
 void RunSerializerForBackgroundCompilation(
@@ -624,7 +652,7 @@ void RunSerializerForBackgroundCompilation(
     SerializerForBackgroundCompilationFlags flags, BailoutId osr_offset) {
   SerializerForBackgroundCompilation serializer(
       zone_stats, broker, dependencies, closure, flags, osr_offset);
-  serializer.Run();
+  serializer.Run(HintsVector(broker->zone()));
 }
 
 using BytecodeArrayIterator = interpreter::BytecodeArrayIterator;
@@ -1045,7 +1073,8 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
           zone(), CompilationSubject(closure, broker_->isolate(), zone()))),
       jump_target_environments_(zone()),
       flags_(flags),
-      osr_offset_(osr_offset) {
+      osr_offset_(osr_offset),
+      serialization_memos_(zone()) {
   JSFunctionRef(broker, closure).Serialize();
 }
 
@@ -1063,7 +1092,8 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
                                    new_target, arguments, padding)),
       jump_target_environments_(zone()),
       flags_(flags),
-      osr_offset_(BailoutId::None()) {
+      osr_offset_(BailoutId::None()),
+      serialization_memos_(zone()) {
   TraceScope tracer(
       broker_, this,
       "SerializerForBackgroundCompilation::SerializerForBackgroundCompilation");
@@ -1093,19 +1123,20 @@ bool SerializerForBackgroundCompilation::BailoutOnUninitialized(
   return false;
 }
 
-Hints SerializerForBackgroundCompilation::Run() {
+Hints SerializerForBackgroundCompilation::Run(const HintsVector& arguments) {
   TraceScope tracer(broker(), this, "SerializerForBackgroundCompilation::Run");
   TRACE_BROKER_MEMORY(broker(), "[serializer start] Broker zone usage: "
                                     << broker()->zone()->allocation_size());
   SharedFunctionInfoRef shared(broker(), environment()->function().shared());
   FeedbackVectorRef feedback_vector_ref(broker(), feedback_vector());
-  if (shared.IsSerializedForCompilation(feedback_vector_ref)) {
+  if (!ShouldBeSerializedForCompilation(shared, feedback_vector_ref,
+                                        arguments)) {
     TRACE_BROKER(broker(), "Already ran serializer for SharedFunctionInfo "
                                << Brief(*shared.object())
                                << ", bailing out.\n");
     return Hints();
   }
-  shared.SetSerializedForCompilation(feedback_vector_ref);
+  SetSerializedForCompilation(shared, feedback_vector_ref, arguments);
 
   // We eagerly call the {EnsureSourcePositionsAvailable} for all serialized
   // SFIs while still on the main thread. Source positions will later be used
@@ -1934,8 +1965,22 @@ Hints SerializerForBackgroundCompilation::RunChildSerializer(
   // created by the child serializer. Adding those hints to a hints
   // object created in our zone will preserve the information.
   Hints hints;
-  hints.AddFromChildSerializer(child_serializer.Run(), zone());
+  hints.AddFromChildSerializer(child_serializer.Run(arguments), zone());
   return hints;
+}
+
+bool SerializerForBackgroundCompilation::ShouldBeSerializedForCompilation(
+    SharedFunctionInfoRef shared, FeedbackVectorRef feedback,
+    const HintsVector& arguments) const {
+  SerializationMemo memo = {shared, feedback, arguments};
+  return serialization_memos_.find(memo) == serialization_memos_.end();
+}
+
+void SerializerForBackgroundCompilation::SetSerializedForCompilation(
+    SharedFunctionInfoRef shared, FeedbackVectorRef feedback,
+    const HintsVector& arguments) {
+  serialization_memos_.insert({shared, feedback, arguments});
+  shared.SetSerializedForCompilation(feedback);
 }
 
 void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
