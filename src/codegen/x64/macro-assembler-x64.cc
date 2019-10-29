@@ -1197,10 +1197,15 @@ void MacroAssembler::SmiCompare(Register dst, Smi src) {
   Cmp(dst, src);
 }
 
+void MacroAssembler::SmiCompareToZero(Register smi) {
+  AssertSmi(smi);
+  test_tagged(smi, smi);
+}
+
 void MacroAssembler::Cmp(Register dst, Smi src) {
   DCHECK_NE(dst, kScratchRegister);
   if (src.value() == 0) {
-    test_tagged(dst, dst);
+    SmiCompareToZero(dst);
   } else {
     Register constant_reg = GetSmiConstant(src);
     cmp_tagged(dst, constant_reg);
