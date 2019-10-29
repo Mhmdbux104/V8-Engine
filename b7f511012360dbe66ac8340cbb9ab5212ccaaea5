@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3b33be3c_56ef6cfa",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-29T09:10:05Z",
+      "side": 1,
+      "message": "I see now, thanks! Then +1 to this comment as well.",
+      "parentUuid": "df551b8e_bc9af613",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70700b37_7ee49bd0",
         "filename": "test/mjsunit/regress/regress-crbug-1017159.js",
         "patchSetId": 2
