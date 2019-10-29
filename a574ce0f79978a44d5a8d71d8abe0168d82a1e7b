@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a883bec4_42c63164",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-29T14:45:47Z",
+      "side": 1,
+      "message": "Cast both to Constructor and then check? I\u0027m not 100% sure. This is a question for tobias",
+      "parentUuid": "cfc6bb33_0ce399f8",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "a574ce0f79978a44d5a8d71d8abe0168d82a1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d615ebf6_694d467e",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 4

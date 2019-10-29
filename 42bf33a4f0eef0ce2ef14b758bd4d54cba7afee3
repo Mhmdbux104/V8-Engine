@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8738bd16_783636be",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-29T14:45:47Z",
+      "side": 1,
+      "message": "What is this?",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a9b6da7_f4801ca6",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 7
