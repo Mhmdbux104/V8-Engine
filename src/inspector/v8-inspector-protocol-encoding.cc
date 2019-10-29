@@ -5,16 +5,13 @@
 #include "src/inspector/v8-inspector-protocol-encoding.h"
 
 #include <cmath>
-#include "../../third_party/inspector_protocol/encoding/encoding.h"
+#include "../../third_party/inspector_protocol/crdtp/encoding.h"
 #include "src/numbers/conversions.h"
 #include "src/utils/vector.h"
 
 namespace v8_inspector {
 namespace {
-using IPEStatus = ::v8_inspector_protocol_encoding::Status;
-using ::v8_inspector_protocol_encoding::span;
-
-class Platform : public ::v8_inspector_protocol_encoding::json::Platform {
+class Platform : public v8_crdtp::json::Platform {
  public:
   bool StrToD(const char* str, double* result) const override {
     *result = v8::internal::StringToDouble(str, v8::internal::NO_FLAGS);
@@ -33,17 +30,20 @@ class Platform : public ::v8_inspector_protocol_encoding::json::Platform {
 };
 }  // namespace
 
-IPEStatus ConvertCBORToJSON(span<uint8_t> cbor, std::vector<uint8_t>* json) {
+v8_crdtp::Status ConvertCBORToJSON(v8_crdtp::span<uint8_t> cbor,
+                                   std::vector<uint8_t>* json) {
   Platform platform;
   return ConvertCBORToJSON(platform, cbor, json);
 }
 
-IPEStatus ConvertJSONToCBOR(span<uint8_t> json, std::vector<uint8_t>* cbor) {
+v8_crdtp::Status ConvertJSONToCBOR(v8_crdtp::span<uint8_t> json,
+                                   std::vector<uint8_t>* cbor) {
   Platform platform;
   return ConvertJSONToCBOR(platform, json, cbor);
 }
 
-IPEStatus ConvertJSONToCBOR(span<uint16_t> json, std::vector<uint8_t>* cbor) {
+v8_crdtp::Status ConvertJSONToCBOR(v8_crdtp::span<uint16_t> json,
+                                   std::vector<uint8_t>* cbor) {
   Platform platform;
   return ConvertJSONToCBOR(platform, json, cbor);
 }

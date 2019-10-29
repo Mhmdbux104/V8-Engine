@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_
-#define V8_INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_
+#ifndef V8_CRDTP_ENCODING_H_
+#define V8_CRDTP_ENCODING_H_
 
 #include <algorithm>
 #include <cstddef>
@@ -14,7 +14,9 @@
 #include <string>
 #include <vector>
 
-namespace v8_inspector_protocol_encoding {
+#include "export.h"
+
+namespace v8_crdtp {
 // This library is designed to be portable. The only allowed dependency
 // are the C/C++ standard libraries, up to C++11. We support both 32 bit
 // and 64 architectures.
@@ -557,6 +559,6 @@ Status ConvertJSONToCBOR(const Platform& platform,
                          span<uint16_t> json,
                          std::string* cbor);
 }  // namespace json
-}  // namespace v8_inspector_protocol_encoding
+}  // namespace v8_crdtp
 
-#endif  // V8_INSPECTOR_PROTOCOL_ENCODING_ENCODING_H_
+#endif  // V8_CRDTP_ENCODING_H_
