@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92e0ac8b_20ad1a59",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3780,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "Nit: I can\u0027t find it right now, but \"else\" after \"return\" was against the style guide at some point I think.\n\nAnyways, in general we considered it better to remove this \"else\" to reduce indentation depth.",
+      "range": {
+        "startLine": 3780,
+        "startChar": 6,
+        "endLine": 3780,
+        "endChar": 12
+      },
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d9f977_b8e5451e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3783,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 3783,
+        "startChar": 4,
+        "endLine": 3783,
+        "endChar": 8
+      },
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23bbb401_b47c78ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3806,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "Could you inline the call to SetEffect here? E.g.\nNode* load \u003d SetEffect(graph()-\u003eNewNode(\n      mcgraph()-\u003emachine()-\u003eLoadTransform(load_kind, transformation),\n      MemBuffer(offset), index, Effect(), Control()));",
+      "range": {
+        "startLine": 3804,
+        "startChar": 15,
+        "endLine": 3806,
+        "endChar": 52
+      },
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1f9774_d9ba9275",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "Isn\u0027t that exactly the same code as {DecodeLoadSplatMem}? If so, could they share the code?",
+      "range": {
+        "startLine": 2570,
+        "startChar": 6,
+        "endLine": 2570,
+        "endChar": 25
+      },
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7c3e51_fd2ffbc9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "nit: What is the reason why you add this enum here and not in wasm-opcodes.h? I didn\u0027t look at all uses yet, but it seems this is not a type, it\u0027s more something that belongs to the opcode.",
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "086b29e3_2198c264",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "Nit: Would be {LoadTransformationKind} more understandable?",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b96887_b94ddfeb",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3263,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "nit: Typically I prefer to use other constants in tests. \u00270\u0027 is the default value for so many things.",
+      "range": {
+        "startLine": 3263,
+        "startChar": 65,
+        "endLine": 3263,
+        "endChar": 66
+      },
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ee0736_897154ee",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-29T14:33:35Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 3295,
+        "startChar": 66,
+        "endLine": 3295,
+        "endChar": 67
+      },
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
