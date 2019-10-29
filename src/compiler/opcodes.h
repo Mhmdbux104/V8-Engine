@@ -748,6 +748,7 @@
   V(SignExtendWord16ToInt64)                \
   V(SignExtendWord32ToInt64)                \
   V(UnsafePointerAdd)                       \
+  V(LoadStackCheckOffset)                   \
   V(StackPointerGreaterThan)
 
 #define MACHINE_SIMD_OP_LIST(V) \
