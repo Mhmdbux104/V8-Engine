@@ -239,7 +239,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookAfter) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_RejectPromise) {
+RUNTIME_FUNCTION(Runtime_RejectPromiseRT) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
