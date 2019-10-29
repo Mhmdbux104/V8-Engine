@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95ce66ec_047f5c15",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-29T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dab1d216_71571c6f",
+      "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8738bd16_783636be",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "38cade32_64148f5c",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-29T21:21:39Z",
+      "side": 1,
+      "message": "whoops tried to clean up the comment a bit. I\u0027m not exactly sure why exactly it was failing, but it was the PromiseConstructor using the executor which caused problems.",
+      "parentUuid": "8738bd16_783636be",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b135e7_c1fe9b23",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 7
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "78129a29_6ef3cada",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13415,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-29T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b135e7_c1fe9b23",
+      "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a9b6da7_f4801ca6",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78577cf6_f868a458",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-29T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a9b6da7_f4801ca6",
+      "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +201,24 @@
       "side": 1,
       "message": "I see, Torque needs a definition in CSA. Ignore this comment, but I have a suggestion elsewhere that would make exposing this unnecessary.",
       "parentUuid": "86d08427_141a70aa",
+      "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ee98e06_945e6b99",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3697,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-29T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5f70aa_2243ad44",
       "revId": "42bf33a4f0eef0ce2ef14b758bd4d54cba7afee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
