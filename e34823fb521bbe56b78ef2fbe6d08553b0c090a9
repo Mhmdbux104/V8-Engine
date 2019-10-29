@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "323a28ad_155c2316",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-29T07:53:59Z",
+      "side": 1,
+      "message": "I think this should be:\n\u0027predictable\u0027, SKIP",
+      "range": {
+        "startLine": 262,
+        "startChar": 109,
+        "endLine": 262,
+        "endChar": 130
+      },
+      "revId": "e34823fb521bbe56b78ef2fbe6d08553b0c090a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
