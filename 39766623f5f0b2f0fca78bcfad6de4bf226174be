@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0222e7a_8a5c64fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b709ccaf_c79b1a1b",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe2a9349_6a76fc2d",
         "filename": "include/v8.h",
         "patchSetId": 11
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a3c0e5f3_998838d6",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 9876,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "I originally had \"detached context\" throughout but renamed it to \"detached window\" because the former was inaccurate (and so is \"detach global\").\n\n\"window\" is a Blink concept and this function can be called in situations when a window is detached from DOM without necessarily detaching context. In other words SetDetachedWindowReason will be called more often than DetachGlobal.",
+      "parentUuid": "ed1cba97_9e80a795",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "269c0c9d_97529d2a",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -68,6 +104,24 @@
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8d5b81_7d1011b9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6011,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "269c0c9d_97529d2a",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "6f3b322e_ed89a21d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "We didn\u0027t care enough about it to bother. x64 results should be sufficient to make a decision.",
+      "parentUuid": "d510123a_97314aa7",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc52de1_116ba794",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -99,6 +171,24 @@
       "writtenOn": "2019-10-28T14:08:12Z",
       "side": 1,
       "message": "Did you investigate / guesstimate the perf impact? LoadNativeContextSlot is 3 loads, the smi untag + cmp + conditional jmp below are 3 more instructions. \n\nWe should be thoughtful about introducing unconditional overhead, especially for experimental features.",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6d61022_da51c72d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "The 3 more instructions don\u0027t worry me, just a handful cycles. 3 loads are much more time consuming, depending how well the data is packed in a cache line. Is extra 100-200ns a problem on this codepath?\n\nIs there an automated v8 benchmark that I can throw this CL on?",
+      "parentUuid": "7fc52de1_116ba794",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "8f5fc397_83c92343",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "Cmp had a nasty macro DCHECK_NE(dst, kScratchRegister). If I used another register I\u0027d probably have to push\u0026pop it.\n\nIs my macro addition acceptable?",
+      "parentUuid": "afd20fa0_17437b7d",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a507a1e0_664339b4",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -133,6 +241,24 @@
       "writtenOn": "2019-10-28T14:08:12Z",
       "side": 1,
       "message": "q: Why {rax,rdx,rdi,rsi}, is it due to the State comments above? It\u0027d be great if we could be robust against future changes, e.g. by pushing and restoring all caller-saved registers. The reason I ask is that it\u0027s not clear above in L2218 that all registers except {rax,rdx,rdi,rsi} may be clobbered.",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34296fa5_14f6fc2c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "Yes, it was based on the State comment. Happy to tweak that. What do you mean by \"all caller-saved registers\"?",
+      "parentUuid": "a507a1e0_664339b4",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "565dc734_23aa99f7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "I get SIGSEGV when I do that upon function return. I don\u0027t know what the difference is, but I\u0027m following Toon\u0027s advice and he specifically told me to do it after the scope.",
+      "parentUuid": "0c56265e_c5c8b1ba",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36d225a8_dc69a705",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 11
@@ -167,6 +311,24 @@
       "writtenOn": "2019-10-28T14:08:12Z",
       "side": 1,
       "message": "Is this actually a TODO or should it be implemented now?",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d583f2ea_463d0379",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "I\u0027m splitting this work into multiple CLs to make faster progress. I figured that part can wait until I draft up the Blink side of the change.",
+      "parentUuid": "36d225a8_dc69a705",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -187,6 +349,24 @@
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4c82a0_365381b1",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T08:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e64e26_4276f556",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
