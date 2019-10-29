@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33c35025_7d1034d2",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-29T17:04:12Z",
+      "side": 1,
+      "message": "There\u0027s no good way to test that just checks Kind, since there are even TFC builtins that JS linkage. Instead I\u0027ve added Builtins::HasJSLinkage and DCHECKed that.\n\nNote that the new HasJSLinkage call is only called in mksnapshot and debug builds so won\u0027t hit performance or binary size.",
+      "parentUuid": "95238ff1_c7fb5d4a",
+      "revId": "647e447759798cf9046b4da74ee331f7c6874352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b102c13f_23b64827",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "647e447759798cf9046b4da74ee331f7c6874352",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d55d0b3_c13e013b",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-29T17:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b102c13f_23b64827",
+      "revId": "647e447759798cf9046b4da74ee331f7c6874352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
