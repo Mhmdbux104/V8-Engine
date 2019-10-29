@@ -123,6 +123,24 @@
       "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6101b65d_c0f6d5ef",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-29T09:49:16Z",
+      "side": 1,
+      "message": "I tried replacing !IsFalse with IsTrue and broke several cctests. I think we could consider this change, but it\u0027s probably going to have its own bug. Sticking to the old behavior in this CL.\n\nI also reverted to the existing behavior where unconditional \u003d true only attempts to eval strings and ignores any callback.",
+      "parentUuid": "ce6623f9_00efe64d",
+      "revId": "50ec47073c5cb486b2a0c781cd859a2ac12e6cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
