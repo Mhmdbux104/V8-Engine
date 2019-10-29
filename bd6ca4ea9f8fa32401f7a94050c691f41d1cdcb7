@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fef8a9f_16bd6cf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "These lines are still too long.",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb69f6cf_b4f4b6a4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "I think this TODO can be removed now.",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6bde8e0_a6731bae",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "Did you see my earlier comment?\n\n\"I think we should move this condition into ShouldUseCallICFeedback, and give that function a clearer name. We should probably also move the call of that function here, before getting the processed feedback.\"",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "074d0b1f_ccc3c2df",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3786,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be p.feedback_relation(), just like above?",
+      "range": {
+        "startLine": 3786,
+        "startChar": 6,
+        "endLine": 3786,
+        "endChar": 38
+      },
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a16cd765_0c8c2863",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4334,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we don\u0027t pass the feedback slot and why we pass DisallowSpeculation (even if perhaps we haven\u0027t implemented speculation for construct).",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fed0f6e_b80b73cc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "Same as above, except that {feedback} here looks right.",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066035f9_2147f0ce",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec5c522_3fef6b06",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "Please extend this.",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e295c01_8db6fc44",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "Please extend this.",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b29e9dd9_a0995b4b",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "Please add a DCHECK here that enforces that the slot is valid whenever we allow speculation and that the slot is invalid only if we don\u0027t allow speculation. Please also add a comment that feedback relation doesn\u0027t matter when the slot is invalid.\n\nSame below.",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c02885_84577523",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "You need to extend this.",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4b5335_591159c3",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "Hmm, could we reuse CallParameters and ignore the arity?",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b563b6_4afb5768",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T17:20:31Z",
+      "side": 1,
+      "message": "kUnrelated may make more sense as default value, since it\u0027s more conservative (analogous to the other default values).",
+      "range": {
+        "startLine": 878,
+        "startChar": 69,
+        "endLine": 878,
+        "endChar": 77
+      },
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
