@@ -16,6 +16,24 @@
       "revId": "74b1e73bd3b44989b74db8b158f7e13ec74c9933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1fd7de0_ff2fbf4a",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-29T18:37:17Z",
+      "side": 1,
+      "message": "The BUILTIN_LIST macro above has IGNORE_BUILTIN for TFJ, CPP and BCH. Those all fall through to default.\n\nIt\u0027s just a copy of Builtins::CallInterfaceDescriptorFor above.\n\nActually neither should return JSTrampolineDescriptor for BCH, but it doesn\u0027t matter as they should never ever appear in a call to this. I\u0027ll put back the DCHECK_NE(BCH, kind) that\u0027s in the other function which will ensure that.",
+      "parentUuid": "f991b28c_2699f2c9",
+      "revId": "74b1e73bd3b44989b74db8b158f7e13ec74c9933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
