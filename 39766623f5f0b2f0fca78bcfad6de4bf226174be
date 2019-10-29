@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "58d28072_1ac5a55b",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 9876,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T10:01:08Z",
+      "side": 1,
+      "message": "I\u0027m not an API owner and I don\u0027t know how embedder-independent the API is or is supposed to be. In any case, the \"window\" terminology here comes out of nowhere and should at least be explained in a comment.",
+      "parentUuid": "c8d7df76_e8a7782e",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "269c0c9d_97529d2a",
         "filename": "src/api/api.cc",
         "patchSetId": 11
