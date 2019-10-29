@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "df551b8e_bc9af613",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-29T08:45:23Z",
+      "side": 1,
+      "message": "The case is not being omitted, the callback will still get called. We\u0027ll do an unnecessary lookup in jump_target_environments_, but I think that\u0027s good deal for the simpler code we get in return.",
+      "parentUuid": "b41b2dd9_ec10a890",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70700b37_7ee49bd0",
         "filename": "test/mjsunit/regress/regress-crbug-1017159.js",
         "patchSetId": 2
