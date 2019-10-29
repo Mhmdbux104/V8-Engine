@@ -1169,7 +1169,8 @@ bool Compiler::Analyze(ParseInfo* parse_info) {
       parse_info->on_background_thread()
           ? RuntimeCallCounterId::kCompileBackgroundAnalyse
           : RuntimeCallCounterId::kCompileAnalyse);
-  if (!Rewriter::Rewrite(parse_info)) return false;
+  if (!parse_info->is_repl_mode() && !Rewriter::Rewrite(parse_info))
+    return false;
   if (!DeclarationScope::Analyze(parse_info)) return false;
   return true;
 }

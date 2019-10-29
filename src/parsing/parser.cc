@@ -437,10 +437,9 @@ Parser::Parser(ParseInfo* info)
 void Parser::InitializeEmptyScopeChain(ParseInfo* info) {
   DCHECK_NULL(original_scope_);
   DCHECK_NULL(info->script_scope());
-  DeclarationScope* script_scope = NewScriptScope();
+  DeclarationScope* script_scope = NewScriptScope(info->is_repl_mode());
   info->set_script_scope(script_scope);
   original_scope_ = script_scope;
-  if (info->is_repl_mode()) script_scope->set_is_repl_mode_scope();
 }
 
 void Parser::DeserializeScopeChain(
@@ -611,6 +610,23 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
       }
     } else if (info->is_wrapped_as_function()) {
       ParseWrapped(isolate, info, &body, scope, zone());
+    } else if (info->is_repl_mode()) {
+      this->scope()->SetLanguageMode(info->language_mode());
+      PrepareGeneratorVariables();
+
+      BlockT block = impl()->NullBlock();
+      {
+        StatementListT statements(pointer_buffer());
+        ParseStatementList(&statements, Token::EOS);
+        block = factory()->NewBlock(true, statements);
+      }
+
+      Expression* result_value =
+          Rewriter::RewriteBody(info, scope, block->statements());
+      if (!result_value) {
+        result_value = factory()->NewUndefinedLiteral(kNoSourcePosition);
+      }
+      impl()->RewriteAsyncFunctionBody(&body, block, result_value);
     } else {
       // Don't count the mode in the use counters--give the program a chance
       // to enable script-wide strict mode below.

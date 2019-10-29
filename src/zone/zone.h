@@ -354,6 +354,7 @@ class ScopedList final {
   }
 
   int length() const { return static_cast<int>(end_ - start_); }
+  bool is_empty() const { return length() == 0; }
 
   const T& at(int i) const {
     size_t index = start_ + i;
