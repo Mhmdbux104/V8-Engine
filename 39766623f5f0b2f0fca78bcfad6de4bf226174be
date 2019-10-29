@@ -285,6 +285,42 @@
     },
     {
       "key": {
+        "uuid": "1814d981_729cd423",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f64acf71_d814fe43",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca784768_d9fc0d8a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f64acf71_d814fe43",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afd20fa0_17437b7d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -356,6 +392,24 @@
     },
     {
       "key": {
+        "uuid": "bcc732f6_ed021068",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": "Thanks. Left a comment in builtins-arm.cc.",
+      "parentUuid": "37662ecb_b2e13624",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a507a1e0_664339b4",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -421,6 +475,42 @@
       "side": 1,
       "message": "Just realized there exists Push/PopCallerSaved. For a second there I was worried you wanted me to list them all manually :D. PTAL",
       "parentUuid": "bdcc028c_c00d7e6a",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3152a96c_6ce7cd59",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db5e9e70_c1994ae0",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52e2cc89_27634af5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": "Thanks :) Is the assumption above (very infrequent calls) correct? The runtime call will be expensive.",
+      "parentUuid": "db5e9e70_c1994ae0",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

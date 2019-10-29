@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "82b320d7_1e70251d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": ";) Also gerrit wraps somewhere around 72 chars so longer lines look ugly on the web UI.",
+      "parentUuid": "51b733c2_c6402f0c",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fa82b84_51f34e32",
         "filename": "/COMMIT_MSG",
         "patchSetId": 13
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "But then src/api/api.cc will have to cast Context into NativeContext. Not pretty either. I\u0027m fine either way...",
       "parentUuid": "2fb175ea_4b2627eb",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "670bfa5e_0cbb1f85",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": "I\u0027d prefer a cast in api.cc. At least within V8 it\u0027d be clear that this only exists on a NativeContext, and in api.cc it\u0027d be clear the context should actually be a NativeContext.\n\n(It seems like many things that are currently in Context should move to NativeContext, but that\u0027s unrelated to this CL.)",
+      "parentUuid": "06835aa3_488a2d57",
       "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

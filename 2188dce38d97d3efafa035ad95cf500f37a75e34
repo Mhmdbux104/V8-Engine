@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7121cf1b_82a53a75",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T12:03:46Z",
+      "side": 1,
+      "message": "cmp(r3, Operand(Smi::zero())) should work without untagging.",
+      "revId": "2188dce38d97d3efafa035ad95cf500f37a75e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
