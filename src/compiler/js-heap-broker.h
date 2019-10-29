@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/compiler/access-info.h"
 #include "src/compiler/feedback-source.h"
+#include "src/compiler/hints.h"
 #include "src/compiler/processed-feedback.h"
 #include "src/compiler/refs-map.h"
 #include "src/handles/handles.h"
@@ -179,6 +180,13 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   StringRef GetTypedArrayStringTag(ElementsKind kind);
 
+  bool ShouldBeSerializedForCompilation(SharedFunctionInfoRef shared,
+                                        FeedbackVectorRef feedback,
+                                        const HintsVector& arguments) const;
+  void SetSerializedForCompilation(SharedFunctionInfoRef shared,
+                                   FeedbackVectorRef feedback,
+                                   const HintsVector& arguments);
+
   std::ostream& Trace() const;
   void IncrementTracingIndentation();
   void DecrementTracingIndentation();
@@ -239,6 +247,21 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       property_access_infos_;
 
   ZoneVector<ObjectData*> typed_array_string_tags_;
+
+  using SerializedFunction =
+      std::pair<SharedFunctionInfoRef, FeedbackVectorRef>;
+  struct SerializationMemo {
+    SerializedFunction function;
+    HintsVector arguments;
+
+    bool operator==(const SerializationMemo& other) const {
+      if (!function.first.equals(other.function.first) ||
+          !function.second.equals(other.function.second))
+        return false;
+      return arguments == other.arguments;
+    }
+  };
+  ZoneVector<SerializationMemo> serialization_memos_;
 
   static const size_t kMinimalRefsBucketCount = 8;     // must be power of 2
   static const size_t kInitialRefsBucketCount = 1024;  // must be power of 2

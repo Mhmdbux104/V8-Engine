@@ -1721,7 +1721,7 @@ SharedFunctionInfoData::SharedFunctionInfoData(
 
 void SharedFunctionInfoData::SetSerializedForCompilation(
     JSHeapBroker* broker, FeedbackVectorRef feedback) {
-  CHECK(serialized_for_compilation_.insert(feedback.object()).second);
+  serialized_for_compilation_.insert(feedback.object());
   TRACE(broker, "Set function " << this << " with " << feedback
                                 << " as serialized for compilation");
 }
@@ -2292,7 +2292,8 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
       feedback_(zone()),
       bytecode_analyses_(zone()),
       property_access_infos_(zone()),
-      typed_array_string_tags_(zone()) {
+      typed_array_string_tags_(zone()),
+      serialization_memos_(zone()) {
   // Note that this initialization of {refs_} with the minimal initial capacity
   // is redundant in the normal use case (concurrent compilation enabled,
   // standard objects to be serialized), as the map is going to be replaced
@@ -2541,6 +2542,32 @@ StringRef JSHeapBroker::GetTypedArrayStringTag(ElementsKind kind) {
   size_t idx = kind - FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND;
   CHECK_LT(idx, typed_array_string_tags_.size());
   return StringRef(this, typed_array_string_tags_[idx]);
+}
+
+bool JSHeapBroker::ShouldBeSerializedForCompilation(
+    SharedFunctionInfoRef shared, FeedbackVectorRef feedback,
+    const HintsVector& arguments) const {
+  SerializationMemo memo = {std::make_pair(shared, feedback), arguments};
+  return std::all_of(serialization_memos_.begin(), serialization_memos_.end(),
+                     [&memo](const SerializationMemo& serialized_memo) {
+                       return !(memo == serialized_memo);
+                     });
+}
+
+void JSHeapBroker::SetSerializedForCompilation(SharedFunctionInfoRef shared,
+                                               FeedbackVectorRef feedback,
+                                               const HintsVector& arguments) {
+  HintsVector new_arguments_hints(zone());
+  for (auto hint : arguments) {
+    Hints new_arg_hints;
+    new_arg_hints.AddFromChildSerializer(hint, zone());
+    new_arguments_hints.push_back(new_arg_hints);
+  }
+
+  SerializationMemo memo = {std::make_pair(shared, feedback),
+                            new_arguments_hints};
+  serialization_memos_.push_back(memo);
+  shared.SetSerializedForCompilation(feedback);
 }
 
 bool JSHeapBroker::IsArrayOrObjectPrototype(const JSObjectRef& object) const {
