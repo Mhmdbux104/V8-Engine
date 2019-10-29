@@ -50,6 +50,23 @@
       "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb175ea_4b2627eb",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-29T10:19:15Z",
+      "side": 1,
+      "message": "This might be nicer in NativeContext below (then you don\u0027t need the IsNativeContext DCHECK in the implementation).",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
