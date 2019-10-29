@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "51b733c2_c6402f0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "I was about to jokingly asks if it\u0027s needed for 1980 terminals, and sure enough, the link you sent me reads \"wrapped to 72 columns for easier log message viewing in terminals\". Oh progress... :D",
+      "parentUuid": "305ca35e_4ad7f8fd",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fa82b84_51f34e32",
         "filename": "/COMMIT_MSG",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60266af7_4097523e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa82b84_51f34e32",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "33ffcfa8_1f70cf1b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8c6ca2_dd154718",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fb175ea_4b2627eb",
         "filename": "src/objects/contexts.h",
         "patchSetId": 13
@@ -64,6 +118,24 @@
       "writtenOn": "2019-10-29T10:19:15Z",
       "side": 1,
       "message": "This might be nicer in NativeContext below (then you don\u0027t need the IsNativeContext DCHECK in the implementation).",
+      "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06835aa3_488a2d57",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "But then src/api/api.cc will have to cast Context into NativeContext. Not pretty either. I\u0027m fine either way...",
+      "parentUuid": "2fb175ea_4b2627eb",
       "revId": "4fb594bdbb4e8ac770a47ddd757fc3611419923b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

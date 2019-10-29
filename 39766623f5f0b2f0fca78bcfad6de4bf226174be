@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "46008e4f_281323f2",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 9876,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Done. See the comment for SetDetachedWindowReason",
+      "parentUuid": "58d28072_1ac5a55b",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "269c0c9d_97529d2a",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -249,6 +267,24 @@
     },
     {
       "key": {
+        "uuid": "f64acf71_d814fe43",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "ok, will see what I can do",
+      "parentUuid": "0691ae09_75a86b39",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afd20fa0_17437b7d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -296,6 +332,24 @@
       "side": 1,
       "message": "Left a suggestion in the other file, with that Cmp can be used.",
       "parentUuid": "8f5fc397_83c92343",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37662ecb_b2e13624",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Done. Btw, ARM macros don\u0027t seem as advanced as the x64 one, so I kept SmiUntag there. Is it ok?",
+      "parentUuid": "1ab2f213_fc66dd4f",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -355,6 +409,24 @@
     },
     {
       "key": {
+        "uuid": "db5e9e70_c1994ae0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Just realized there exists Push/PopCallerSaved. For a second there I was worried you wanted me to list them all manually :D. PTAL",
+      "parentUuid": "bdcc028c_c00d7e6a",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c56265e_c5c8b1ba",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -402,6 +474,24 @@
       "side": 1,
       "message": "Ah right, my bad. The reason is that the FrameScope destructor also generates code.",
       "parentUuid": "565dc734_23aa99f7",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8508f57e_227f1334",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78198266_0d0e2c31",
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -461,6 +551,24 @@
     },
     {
       "key": {
+        "uuid": "321b16ee_36d814cb",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9af678_10ef692b",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e64e26_4276f556",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 11
@@ -511,6 +619,24 @@
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "427a615b_32829c8e",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-29T10:48:52Z",
+      "side": 1,
+      "message": "Sorry, I\u0027d swear I did that. Should be fixed now.",
+      "parentUuid": "6180be85_ffa6e424",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
