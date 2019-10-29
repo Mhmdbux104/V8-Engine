@@ -124,6 +124,7 @@ class ActualScript : public V8DebuggerScript {
         m_agent(agent),
         m_isLiveEdit(isLiveEdit) {
     Initialize(script);
+    if (script->IsWasm()) SetIsFakeWasm();
   }
 
   bool isLiveEdit() const override { return m_isLiveEdit; }
@@ -500,6 +501,16 @@ bool V8DebuggerScript::setBreakpoint(const String16& condition,
                                      v8::debug::Location* loc, int* id) const {
   v8::HandleScope scope(m_isolate);
   return script()->SetBreakpoint(toV8String(m_isolate, condition), loc, id);
+}
+
+bool V8DebuggerScript::contains(int line, int column) const {
+  // This check preserves previous behavior.
+  if (IsFakeWasm()) return line >= startLine() && line <= endLine();
+  bool after_start =
+      line > startLine() || (line == startLine() && column >= startColumn());
+  bool before_end =
+      line < endLine() || (line == endLine() && column <= endColumn());
+  return after_start && before_end;
 }
 
 }  // namespace v8_inspector
