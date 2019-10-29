@@ -165,8 +165,10 @@ class CallParameters final {
   CallParameters(size_t arity, CallFrequency const& frequency,
                  FeedbackSource const& feedback,
                  ConvertReceiverMode convert_mode,
-                 SpeculationMode speculation_mode)
+                 SpeculationMode speculation_mode,
+                 CallFeedbackRelation feedback_relation)
       : bit_field_(ArityField::encode(arity) |
+                   CallFeedbackRelationField::encode(feedback_relation) |
                    SpeculationModeField::encode(speculation_mode) |
                    ConvertReceiverModeField::encode(convert_mode)),
         frequency_(frequency),
@@ -183,6 +185,10 @@ class CallParameters final {
     return SpeculationModeField::decode(bit_field_);
   }
 
+  CallFeedbackRelation feedback_relation() const {
+    return CallFeedbackRelationField::decode(bit_field_);
+  }
+
   bool operator==(CallParameters const& that) const {
     return this->bit_field_ == that.bit_field_ &&
            this->frequency_ == that.frequency_ &&
@@ -197,7 +203,8 @@ class CallParameters final {
                               feedback_hash(p.feedback_));
   }
 
-  using ArityField = BitField<size_t, 0, 28>;
+  using ArityField = BitField<size_t, 0, 27>;
+  using CallFeedbackRelationField = BitField<CallFeedbackRelation, 27, 1>;
   using SpeculationModeField = BitField<SpeculationMode, 28, 1>;
   using ConvertReceiverModeField = BitField<ConvertReceiverMode, 29, 2>;
 
@@ -212,6 +219,58 @@ std::ostream& operator<<(std::ostream&, CallParameters const&);
 
 const CallParameters& CallParametersOf(const Operator* op);
 
+class CallWithArrayLikeParameters final {
+ public:
+  CallWithArrayLikeParameters(const CallFrequency& frequency,
+                              const FeedbackSource& feedback,
+                              SpeculationMode speculation_mode,
+                              CallFeedbackRelation feedback_relation)
+      : bit_field_(CallFeedbackRelationField::encode(feedback_relation) |
+                   SpeculationModeField::encode(speculation_mode)),
+        frequency_(frequency),
+        feedback_(feedback) {}
+
+  const CallFrequency& frequency() const { return frequency_; }
+
+  const FeedbackSource& feedback() const { return feedback_; }
+
+  SpeculationMode speculation_mode() const {
+    return SpeculationModeField::decode(bit_field_);
+  }
+
+  CallFeedbackRelation feedback_relation() const {
+    return CallFeedbackRelationField::decode(bit_field_);
+  }
+
+  bool operator==(const CallWithArrayLikeParameters& that) const {
+    return this->bit_field_ == that.bit_field_ &&
+           this->frequency_ == that.frequency_ &&
+           this->feedback_ == that.feedback_;
+  }
+  bool operator!=(const CallWithArrayLikeParameters& that) const {
+    return !(*this == that);
+  }
+
+ private:
+  friend size_t hash_value(const CallWithArrayLikeParameters& p) {
+    FeedbackSource::Hash feedback_hash;
+    return base::hash_combine(p.bit_field_, p.frequency_,
+                              feedback_hash(p.feedback_));
+  }
+  using CallFeedbackRelationField = BitField<CallFeedbackRelation, 0, 1>;
+  using SpeculationModeField = BitField<SpeculationMode, 1, 1>;
+
+  const uint32_t bit_field_;
+  const CallFrequency frequency_;
+  const FeedbackSource feedback_;
+};
+
+size_t hash_value(const CallWithArrayLikeParameters&);
+
+std::ostream& operator<<(std::ostream&, const CallWithArrayLikeParameters&);
+
+const CallWithArrayLikeParameters& CallWithArrayLikeParametersOf(
+    const Operator* op);
 
 // Defines the arity and the ID for a runtime function call. This is used as a
 // parameter by JSCallRuntime operators.
@@ -815,12 +874,18 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
       size_t arity, CallFrequency const& frequency = CallFrequency(),
       FeedbackSource const& feedback = FeedbackSource(),
       ConvertReceiverMode convert_mode = ConvertReceiverMode::kAny,
-      SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation);
-  const Operator* CallWithArrayLike(CallFrequency const& frequency);
+      SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation,
+      CallFeedbackRelation feedback_relation = CallFeedbackRelation::kRelated);
+  const Operator* CallWithArrayLike(
+      CallFrequency const& frequency,
+      const FeedbackSource& feedback = FeedbackSource{},
+      SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation,
+      CallFeedbackRelation feedback_relation = CallFeedbackRelation::kRelated);
   const Operator* CallWithSpread(
       uint32_t arity, CallFrequency const& frequency = CallFrequency(),
       FeedbackSource const& feedback = FeedbackSource(),
-      SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation);
+      SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation,
+      CallFeedbackRelation feedback_relation = CallFeedbackRelation::kRelated);
   const Operator* CallRuntime(Runtime::FunctionId id);
   const Operator* CallRuntime(Runtime::FunctionId id, size_t arity);
   const Operator* CallRuntime(const Runtime::Function* function, size_t arity);
