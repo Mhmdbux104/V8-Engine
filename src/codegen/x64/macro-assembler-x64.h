@@ -731,6 +731,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   void SmiCompare(Operand dst, Register src);
   void SmiCompare(Operand dst, Smi src);
 
+  // Simple comparison of smi against zero.
+  void SmiCompareToZero(Register smi);
+
   // Functions performing a check on a known or potential smi. Returns
   // a condition that is satisfied if the check is successful.
 

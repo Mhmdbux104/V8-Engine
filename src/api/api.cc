@@ -6001,6 +6001,18 @@ void Context::DetachGlobal() {
   isolate->bootstrapper()->DetachGlobal(context);
 }
 
+void Context::SetDetachedWindowReason(DetachedWindowReason reason) {
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  i::Isolate* isolate = context->GetIsolate();
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  // Prioritize kDetachedWindowByNavigation over other reasons.
+  if (static_cast<DetachedWindowReason>(
+          context->detached_window_reason().value()) !=
+      kDetachedWindowByNavigation) {
+    context->set_detached_window_reason(reason);
+  }
+}
+
 Local<v8::Object> Context::GetExtrasBindingObject() {
   i::Handle<i::Context> context = Utils::OpenHandle(this);
   i::Isolate* isolate = context->GetIsolate();
