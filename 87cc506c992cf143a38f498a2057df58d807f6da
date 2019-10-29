@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c60345c_52feeb3d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4593,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-29T14:07:36Z",
+      "side": 0,
+      "message": "Let\u0027s remove it in this CL to keep the Active CLs to a minimum.",
+      "range": {
+        "startLine": 4591,
+        "startChar": 0,
+        "endLine": 4593,
+        "endChar": 3
+      },
+      "revId": "87cc506c992cf143a38f498a2057df58d807f6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
