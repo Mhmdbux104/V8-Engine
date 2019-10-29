@@ -94,6 +94,7 @@ class Builtins {
   V8_EXPORT_PRIVATE Handle<Code> builtin_handle(int index);
 
   static CallInterfaceDescriptor CallInterfaceDescriptorFor(Name name);
+  static bool HasJSLinkage(int index);
   V8_EXPORT_PRIVATE static Callable CallableFor(Isolate* isolate, Name name);
 
   static int GetStackParameterCount(Name name);
