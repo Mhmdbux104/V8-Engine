@@ -183,6 +183,27 @@ CallInterfaceDescriptor Builtins::CallInterfaceDescriptorFor(Name name) {
 }
 
 // static
+bool Builtins::HasJSLinkage(int builtin_index) {
+  Name name = static_cast<Name>(builtin_index);
+  switch (name) {
+// This macro is deliberately crafted so as to emit very little code,
+// in order to keep binary size of this function under control.
+#define CASE_OTHER(Name, ...)                                 \
+  case k##Name:                                               \
+    return std::is_same<Builtin_##Name##_InterfaceDescriptor, \
+                        JSTrampolineDescriptor>::value;       \
+    break;
+    BUILTIN_LIST(IGNORE_BUILTIN, IGNORE_BUILTIN, CASE_OTHER, CASE_OTHER,
+                 CASE_OTHER, IGNORE_BUILTIN, CASE_OTHER)
+#undef CASE_OTHER
+    default:
+      // BCH builders should never be passed to this function.
+      DCHECK(Builtins::KindOf(name) == TFJ || Builtins::KindOf(name) == CPP);
+      return true;
+  }
+}
+
+// static
 Callable Builtins::CallableFor(Isolate* isolate, Name name) {
   Handle<Code> code = isolate->builtins()->builtin_handle(name);
   return Callable{code, CallInterfaceDescriptorFor(name)};
