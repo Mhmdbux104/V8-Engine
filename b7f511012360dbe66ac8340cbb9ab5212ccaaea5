@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "854d678f_9cfad4cc",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-29T08:31:11Z",
+      "side": 1,
+      "message": "+1 to the CHECK proposal.",
+      "parentUuid": "9cbf508b_e137f9e2",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb3d5240_f2b38c9f",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -30,6 +48,47 @@
       "writtenOn": "2019-10-28T17:36:44Z",
       "side": 1,
       "message": "You could simplify this quite a bit by not distinguishing between the two cases:\n\nauto save_handler_environments \u003d [\u0026](int handler_offset) {\n  auto it \u003d jump_target_environments_.find(handler_offset);\n  if (it \u003d\u003d jump_target_environments_.end()) {\n    ContributeToJumpTargetEnvironment(handler_offset);\n    TRACE_BROKER(broker(),\n                 \"Handler offset for current pos: \" \u003c\u003c handler_offset);\n  }\n}",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41b2dd9_ec10a890",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-29T08:31:11Z",
+      "side": 1,
+      "message": "@Georg, please help me understand - why is it reasonable to omit the current_offset \u003d\u003d start_range case?",
+      "parentUuid": "eb3d5240_f2b38c9f",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70700b37_7ee49bd0",
+        "filename": "test/mjsunit/regress/regress-crbug-1017159.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-29T08:31:11Z",
+      "side": 1,
+      "message": "As Georg pointed in another review, could we remove this to increase test coverage?",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 54
+      },
       "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
