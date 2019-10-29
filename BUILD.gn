@@ -1733,6 +1733,7 @@ v8_compiler_sources = [
   "src/compiler/graph-visualizer.h",
   "src/compiler/graph.cc",
   "src/compiler/graph.h",
+  "src/compiler/hints.h",
   "src/compiler/int64-lowering.cc",
   "src/compiler/int64-lowering.h",
   "src/compiler/js-call-reducer.cc",
