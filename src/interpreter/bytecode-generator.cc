@@ -3008,6 +3008,12 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
       break;
     }
     case VariableLocation::CONTEXT: {
+      if (variable->IsReplGlobalLet()) {
+        FeedbackSlot slot = GetCachedLoadGlobalICSlot(typeof_mode, variable);
+        builder()->LoadGlobal(variable->raw_name(), feedback_index(slot),
+                              typeof_mode);
+        break;
+      }
       int depth = execution_context()->ContextChainDepth(variable->scope());
       ContextScope* context = execution_context()->Previous(depth);
       Register context_reg;
@@ -3188,6 +3194,32 @@ void BytecodeGenerator::BuildVariableAssignment(
       break;
     }
     case VariableLocation::CONTEXT: {
+      if (variable->IsReplGlobalLet()) {
+        // A let declaration like 'let x = 7' is effectively translated to:
+        //   <top of the script>:
+        //     ScriptContext.x = TheHole;
+        //   ...
+        //   <where the actual 'let' is>:
+        //     ScriptContextTable.x = 7; // no hole check
+        //
+        // The ScriptContext slot for 'x' that we store to here is not
+        // necessarily the ScriptContext of this script, but rather the
+        // first ScriptContext that has a slot for name 'x'.
+        if (op == Token::INIT) {
+          RegisterList store_args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->StoreAccumulatorInRegister(store_args[1])
+              .LoadLiteral(variable->raw_name())
+              .StoreAccumulatorInRegister(store_args[0]);
+          builder()->CallRuntime(Runtime::kStoreGlobalNoHoleCheckForReplLet,
+                                 store_args);
+          break;
+        }
+        FeedbackSlot slot =
+            GetCachedStoreGlobalICSlot(language_mode(), variable);
+        builder()->StoreGlobal(variable->raw_name(), feedback_index(slot));
+        break;
+      }
       int depth = execution_context()->ContextChainDepth(variable->scope());
       ContextScope* context = execution_context()->Previous(depth);
       Register context_reg;
