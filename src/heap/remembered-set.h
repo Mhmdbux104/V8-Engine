@@ -12,6 +12,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/slot-set.h"
 #include "src/heap/spaces.h"
+#include "src/heap/worklist.h"
 
 namespace v8 {
 namespace internal {
@@ -36,6 +37,18 @@ class RememberedSetOperations {
     if (slot_set != nullptr) {
       slots +=
           slot_set->Iterate(chunk->address(), chunk->buckets(), callback, mode);
+    }
+    return slots;
+  }
+
+  template <typename Callback>
+  static int IterateAndTrackEmptyBuckets(
+      SlotSet* slot_set, MemoryChunk* chunk, Callback callback,
+      Worklist<BucketRef, 8>::View empty_buckets) {
+    int slots = 0;
+    if (slot_set != nullptr) {
+      slots += slot_set->IterateAndTrackEmptyBuckets(
+          chunk->address(), chunk->buckets(), callback, empty_buckets);
     }
     return slots;
   }
@@ -147,6 +160,15 @@ class RememberedSet : public AllStatic {
                      SlotSet::EmptyBucketMode mode) {
     SlotSet* slot_set = chunk->slot_set<type>();
     return RememberedSetOperations::Iterate(slot_set, chunk, callback, mode);
+  }
+
+  template <typename Callback>
+  static int IterateAndTrackEmptyBuckets(
+      MemoryChunk* chunk, Callback callback,
+      Worklist<BucketRef, 8>::View empty_buckets) {
+    SlotSet* slots = chunk->slot_set<type>();
+    return RememberedSetOperations::IterateAndTrackEmptyBuckets(
+        slots, chunk, callback, empty_buckets);
   }
 
   static void FreeEmptyBuckets(MemoryChunk* chunk) {
