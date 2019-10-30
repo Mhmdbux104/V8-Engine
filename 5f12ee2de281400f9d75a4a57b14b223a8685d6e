@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfb343bb_30b0cccb",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T12:56:17Z",
+      "side": 1,
+      "message": "Please mark as const.",
+      "revId": "5f12ee2de281400f9d75a4a57b14b223a8685d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0156079_176d0c82",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T12:56:17Z",
+      "side": 1,
+      "message": "The prefix is redundant here. But this is a strange way of returning Smi 0. If you really want to return 0, please do \"return Smi::kZero\". Otherwise please do \"return ReadOnlyRoots(isolate).undefined_value()\".",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "5f12ee2de281400f9d75a4a57b14b223a8685d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
