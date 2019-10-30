@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2af42682_c3972973",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fef8a9f_16bd6cf2",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb69f6cf_b4f4b6a4",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ff8b548b_a039dd23",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb69f6cf_b4f4b6a4",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6bde8e0_a6731bae",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada34f63_51cca82a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6bde8e0_a6731bae",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "5821498e_31880944",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3786,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074d0b1f_ccc3c2df",
+      "range": {
+        "startLine": 3786,
+        "startChar": 6,
+        "endLine": 3786,
+        "endChar": 38
+      },
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a16cd765_0c8c2863",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "6532e727_ced97dd3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4334,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "As discussed: JSConstructWithArrayLike does not have a feedback slot nor speculation mode.",
+      "parentUuid": "a16cd765_0c8c2863",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fed0f6e_b80b73cc",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -107,6 +203,24 @@
       "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a086f8_5be4d0dd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "No speculation mode in JSConstructWithSpread\u0027s parameters.",
+      "parentUuid": "6fed0f6e_b80b73cc",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "10c9e0d9_6e905fa5",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066035f9_2147f0ce",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ec5c522_3fef6b06",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 4
@@ -147,6 +285,24 @@
       "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366d8db0_730f9ef3",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec5c522_3fef6b06",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "c385246c_d17eac2e",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "8e295c01_8db6fc44",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b29e9dd9_a0995b4b",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 4
@@ -181,6 +355,24 @@
       "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaeebbc8_adaef378",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b29e9dd9_a0995b4b",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "1d7a024e_d5359f82",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "What is missing here? Since the FeedbackRelation is encoded in the bitfield the comparison should still be sufficient.",
+      "parentUuid": "86c02885_84577523",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f4b5335_591159c3",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 4
@@ -215,6 +425,24 @@
       "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a1ed23_7834f75d",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4b5335_591159c3",
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -238,6 +466,30 @@
       "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb869430_123a7e31",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T14:31:18Z",
+      "side": 1,
+      "message": "That\u0027s true. Thought about it as well, but using kRelated preserves the semantics of existing calls that don\u0027t explicitly state a feedback relation, so it made sense to me to use this.\n\nWill remove the default arguments all together.",
+      "parentUuid": "c1b563b6_4afb5768",
+      "range": {
+        "startLine": 878,
+        "startChar": 69,
+        "endLine": 878,
+        "endChar": 77
+      },
+      "revId": "bd6ca4ea9f8fa32401f7a94050c691f41d1cdcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
