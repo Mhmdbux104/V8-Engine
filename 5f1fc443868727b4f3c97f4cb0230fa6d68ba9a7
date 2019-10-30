@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "841528c5_a5d08889",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T15:12:58Z",
+      "side": 1,
+      "message": "Let\u0027s be more precise here by saying \"the target feedback\" (the speculation mode is also part of the overall feedback).",
+      "revId": "5f1fc443868727b4f3c97f4cb0230fa6d68ba9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ec9d7f_7a17e1a9",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T15:12:58Z",
+      "side": 1,
+      "message": "Please move this to src/compiler/globals.h if possible.",
+      "revId": "5f1fc443868727b4f3c97f4cb0230fa6d68ba9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ba26be_9fc36fb6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T15:12:58Z",
+      "side": 1,
+      "message": "Maybe we can add a DCHECK here that arity is 2.",
+      "revId": "5f1fc443868727b4f3c97f4cb0230fa6d68ba9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752ec07e_96d16aa0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5911,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T15:12:58Z",
+      "side": 1,
+      "message": "The target has changed, so this should be kUnrelated.",
+      "range": {
+        "startLine": 5911,
+        "startChar": 69,
+        "endLine": 5911,
+        "endChar": 77
+      },
+      "revId": "5f1fc443868727b4f3c97f4cb0230fa6d68ba9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bc856b_fccc6318",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6039,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T15:12:58Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 6039,
+        "startChar": 69,
+        "endLine": 6039,
+        "endChar": 77
+      },
+      "revId": "5f1fc443868727b4f3c97f4cb0230fa6d68ba9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cff8dd4_4413bf56",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T15:12:58Z",
+      "side": 1,
+      "message": "I\u0027m thinking now that we should just enforce that relation is kUnrelated in that case (via a DCHECK) to avoid confusion.",
+      "revId": "5f1fc443868727b4f3c97f4cb0230fa6d68ba9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a22f581_e8f76ec0",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T15:12:58Z",
+      "side": 1,
+      "message": "Please remove the comments.\nAnd maybe reconsider having the default arguments (but with kUnrelated) because some call sites look so bad.",
+      "revId": "5f1fc443868727b4f3c97f4cb0230fa6d68ba9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
