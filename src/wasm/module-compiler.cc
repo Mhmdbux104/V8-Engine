@@ -1230,11 +1230,16 @@ class CompilationTimeCallback {
       // Reset {start_time_} to measure tier-up time.
       start_time_ = now;
       if (compile_mode_ != kSynchronous) {
-        TimedHistogram* histogram =
-            compile_mode_ == kAsync
-                ? async_counters_->wasm_async_compile_wasm_module_time()
-                : async_counters_->wasm_streaming_compile_wasm_module_time();
-        histogram->AddSample(static_cast<int>(duration.InMicroseconds()));
+        int duration_usecs = static_cast<int>(duration.InMicroseconds());
+        if (compile_mode_ == kAsync) {
+          async_counters_->wasm_async_compile_wasm_module_time()->AddSample(
+              duration_usecs);
+        } else {
+          async_counters_->wasm_streaming_compile_wasm_module_time()->AddSample(
+              duration_usecs);
+          async_counters_->wasm_streaming_compile_all_wasm_module_time()
+              ->AddSample(duration_usecs);
+        }
       }
     }
     if (event == CompilationEvent::kFinishedTopTierCompilation) {
@@ -1450,7 +1455,6 @@ class AsyncStreamingProcessor final : public StreamingProcessor {
   AsyncCompileJob* job_;
   WasmEngine* wasm_engine_;
   std::unique_ptr<CompilationUnitBuilder> compilation_unit_builder_;
-  base::TimeTicks start_time_;
   int num_functions_ = 0;
 };
 
@@ -1548,6 +1552,15 @@ void AsyncCompileJob::FinishCompile() {
     compilation_state->FinalizeJSToWasmWrappers(
         isolate_, module_object_->module(), &export_wrappers);
     module_object_->set_export_wrappers(*export_wrappers);
+  } else {
+    // Measure duration for successful deserialization from cache.
+    if (base::TimeTicks::IsHighResolution()) {
+      base::TimeDelta duration = base::TimeTicks::Now() - start_time();
+      int duration_usecs = static_cast<int>(duration.InMicroseconds());
+      isolate_->counters()
+          ->wasm_streaming_compile_all_wasm_module_time()
+          ->AddSample(duration_usecs);
+    }
   }
   // We can only update the feature counts once the entire compile is done.
   compilation_state->PublishDetectedFeatures(isolate_);
@@ -1856,6 +1869,8 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
         Impl(job->native_module_->compilation_state());
     compilation_state->AddCallback(CompilationStateCallback{job});
     if (base::TimeTicks::IsHighResolution()) {
+      // Start timer to measure baseline compilation and deserialization.
+      job->SetStartTime();
       auto compile_mode = job->stream_ == nullptr
                               ? CompilationTimeCallback::kAsync
                               : CompilationTimeCallback::kStreaming;
@@ -1941,8 +1956,7 @@ AsyncStreamingProcessor::AsyncStreamingProcessor(AsyncCompileJob* job)
     : decoder_(job->enabled_features_),
       job_(job),
       wasm_engine_(job_->isolate_->wasm_engine()),
-      compilation_unit_builder_(nullptr),
-      start_time_(base::TimeTicks::Now()) {}
+      compilation_unit_builder_(nullptr) {}
 
 void AsyncStreamingProcessor::FinishAsyncCompileJobWithError(
     const WasmError& error) {
@@ -2171,12 +2185,6 @@ bool AsyncStreamingProcessor::Deserialize(Vector<const uint8_t> module_bytes,
 
   MaybeHandle<WasmModuleObject> result =
       DeserializeNativeModule(job_->isolate_, module_bytes, wire_bytes);
-  if (base::TimeTicks::IsHighResolution()) {
-    base::TimeDelta duration = base::TimeTicks::Now() - start_time_;
-    auto* histogram = job_->isolate_->counters()
-                          ->wasm_streaming_deserialize_wasm_module_time();
-    histogram->AddSample(static_cast<int>(duration.InMicroseconds()));
-  }
 
   if (result.is_null()) return false;
 
