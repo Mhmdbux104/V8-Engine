@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2b1b62d_25b21fcd",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-30T14:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3a9a10_007ad65c",
+      "range": {
+        "startLine": 377,
+        "startChar": 52,
+        "endLine": 377,
+        "endChar": 57
+      },
+      "revId": "ea206004d3d83c21e2d656fb641e993b98d1c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81b2fdd1_24754e55",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "4740c0de_07984f64",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-30T14:52:46Z",
+      "side": 1,
+      "message": "Done. Yep, still not a fan of this style guidance, but giving in to it. :)",
+      "parentUuid": "81b2fdd1_24754e55",
+      "revId": "ea206004d3d83c21e2d656fb641e993b98d1c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b21930_1d024530",
         "filename": "test/mjsunit/wasm/streaming-error-position.js",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "ea206004d3d83c21e2d656fb641e993b98d1c7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8c2a2e_c6e0d7b1",
+        "filename": "test/mjsunit/wasm/streaming-error-position.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-10-30T14:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b21930_1d024530",
+      "revId": "ea206004d3d83c21e2d656fb641e993b98d1c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
