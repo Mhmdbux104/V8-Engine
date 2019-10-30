@@ -1687,9 +1687,10 @@ void DeclarationScope::PrintParameters() {
   PrintF(" (");
   for (int i = 0; i < params_.length(); i++) {
     if (i > 0) PrintF(", ");
-    const AstRawString* name = params_[i]->raw_name();
+    Variable* var = params_[i];
+    const AstRawString* name = var->raw_name();
     if (name->IsEmpty())
-      PrintF(".%p", reinterpret_cast<void*>(params_[i]));
+      PrintF(".%p", static_cast<void*>(var));
     else
       PrintName(name);
   }

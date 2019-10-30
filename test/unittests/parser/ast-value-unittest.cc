@@ -47,5 +47,27 @@ TEST_F(AstValueTest, BigIntToBooleanIsTrue) {
   EXPECT_TRUE(NewBigInt("0x0000D00C0")->ToBooleanIsTrue());
 }
 
+TEST(AstNodeTest, SizeAndAlignment) {
+#define PRINT_SIZE(NodeType)                                   \
+  PrintF(#NodeType " sizeof: %ld, alignof: %ld\n", sizeof(NodeType), \
+         alignof(NodeType));
+
+  AST_NODE_LIST(PRINT_SIZE)
+
+
+  PRINT_SIZE(AggregateLiteral)
+#undef PRINT_SIZE
+  PrintF("==============\n");
+  PrintF("offsetof(ObjectLiteral, boilerplate_properties_): %ld\n", OFFSET_OF(ObjectLiteral, boilerplate_properties_));
+  PrintF("offsetof(ObjectLiteral, properties_): %ld\n", OFFSET_OF(ObjectLiteral, properties_));
+  PrintF("offsetof(ObjectLiteral, constant_properties_): %ld\n", OFFSET_OF(ObjectLiteral, constant_properties_));
+
+  PrintF("offsetof(ArrayLiteral, first_spread_index_): %ld\n", OFFSET_OF(ArrayLiteral, first_spread_index_));
+  PrintF("offsetof(ArrayLiteral, values_): %ld\n", OFFSET_OF(ArrayLiteral, values_));
+  PrintF("offsetof(ArrayLiteral, constant_elements_): %ld\n", OFFSET_OF(ArrayLiteral, constant_elements_));
+
+  CHECK(false);
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -136,6 +136,7 @@ class AstNode: public ZoneObject {
 #undef DECLARE_TYPE_ENUM
 
   void* operator new(size_t size, Zone* zone) { return zone->New(size); }
+  void* operator new(size_t size, Zone* zone, size_t alignment) { return zone->New(size, alignment); }
 
   NodeType node_type() const { return NodeTypeField::decode(bit_field_); }
   int position() const { return position_; }
@@ -298,7 +299,7 @@ class Block : public BreakableStatement {
   friend class AstNodeFactory;
 
   ZonePtrList<Statement> statements_;
-  Scope* scope_;
+  ZonePtrField<Scope> scope_;
 
   class IgnoreCompletionField
       : public BitField<bool, BreakableStatement::kNextBitFieldIndex, 1> {};
@@ -329,7 +330,7 @@ class LabeledBlock final : public Block {
     DCHECK_GT(labels->length(), 0);
   }
 
-  ZonePtrList<const AstRawString>* labels_;
+  ZonePtrField<ZonePtrList<const AstRawString>> labels_;
 };
 
 inline ZonePtrList<const AstRawString>* Block::labels() const {
@@ -353,8 +354,8 @@ class DoExpression final : public Expression {
     DCHECK_NOT_NULL(result_);
   }
 
-  Block* block_;
-  VariableProxy* result_;
+  ZonePtrField<Block> block_;
+  ZonePtrField<VariableProxy> result_;
 };
 
 
@@ -369,7 +370,7 @@ class Declaration : public AstNode {
       : AstNode(pos, type), proxy_(proxy), next_(nullptr) {}
 
  private:
-  VariableProxy* proxy_;
+  ZonePtrField<VariableProxy> proxy_;
   // Declarations list threaded through the declarations.
   Declaration** next() { return &next_; }
   Declaration* next_;
@@ -409,7 +410,7 @@ class NestedVariableDeclaration final : public VariableDeclaration {
       : VariableDeclaration(proxy, pos, true), scope_(scope) {}
 
   // Nested scope from which the declaration originated.
-  Scope* scope_;
+  ZonePtrField<Scope> scope_;
 };
 
 inline NestedVariableDeclaration* VariableDeclaration::AsNested() {
@@ -430,7 +431,7 @@ class FunctionDeclaration final : public Declaration {
     DCHECK_NOT_NULL(fun);
   }
 
-  FunctionLiteral* fun_;
+  ZonePtrField<FunctionLiteral> fun_;
 };
 
 
@@ -453,8 +454,8 @@ class IterationStatement : public BreakableStatement {
       BreakableStatement::kNextBitFieldIndex;
 
  private:
-  ZonePtrList<const AstRawString>* labels_;
-  Statement* body_;
+  ZonePtrField<ZonePtrList<const AstRawString>> labels_;
+  ZonePtrField<Statement> body_;
 };
 
 
@@ -473,7 +474,7 @@ class DoWhileStatement final : public IterationStatement {
   DoWhileStatement(ZonePtrList<const AstRawString>* labels, int pos)
       : IterationStatement(labels, pos, kDoWhileStatement), cond_(nullptr) {}
 
-  Expression* cond_;
+  ZonePtrField<Expression> cond_;
 };
 
 
@@ -492,7 +493,7 @@ class WhileStatement final : public IterationStatement {
   WhileStatement(ZonePtrList<const AstRawString>* labels, int pos)
       : IterationStatement(labels, pos, kWhileStatement), cond_(nullptr) {}
 
-  Expression* cond_;
+  ZonePtrField<Expression> cond_;
 };
 
 
@@ -519,9 +520,9 @@ class ForStatement final : public IterationStatement {
         cond_(nullptr),
         next_(nullptr) {}
 
-  Statement* init_;
-  Expression* cond_;
-  Statement* next_;
+  ZonePtrField<Statement> init_;
+  ZonePtrField<Expression> cond_;
+  ZonePtrField<Statement> next_;
 };
 
 
@@ -573,8 +574,8 @@ class ForInStatement final : public ForEachStatement {
     bit_field_ = ForInTypeField::update(bit_field_, SLOW_FOR_IN);
   }
 
-  Expression* each_;
-  Expression* subject_;
+  ZonePtrField<Expression> each_;
+  ZonePtrField<Expression> subject_;
 
   class ForInTypeField
       : public BitField<ForInType, ForEachStatement::kNextBitFieldIndex, 1> {};
@@ -640,12 +641,12 @@ class ForOfStatement final : public ForEachStatement {
         result_done_(nullptr),
         assign_each_(nullptr) {}
 
-  Variable* iterator_;
-  Expression* assign_iterator_;
-  Expression* assign_next_;
-  Expression* next_result_;
-  Expression* result_done_;
-  Expression* assign_each_;
+  ZonePtrField<Variable> iterator_;
+  ZonePtrField<Expression> assign_iterator_;
+  ZonePtrField<Expression> assign_next_;
+  ZonePtrField<Expression> next_result_;
+  ZonePtrField<Expression> result_done_;
+  ZonePtrField<Expression> assign_each_;
 };
 
 
@@ -661,7 +662,7 @@ class ExpressionStatement final : public Statement {
   ExpressionStatement(Expression* expression, int pos)
       : Statement(pos, kExpressionStatement), expression_(expression) {}
 
-  Expression* expression_;
+  ZonePtrField<Expression> expression_;
 };
 
 
@@ -684,7 +685,7 @@ class ContinueStatement final : public JumpStatement {
   ContinueStatement(IterationStatement* target, int pos)
       : JumpStatement(pos, kContinueStatement), target_(target) {}
 
-  IterationStatement* target_;
+  ZonePtrField<IterationStatement> target_;
 };
 
 
@@ -698,7 +699,7 @@ class BreakStatement final : public JumpStatement {
   BreakStatement(BreakableStatement* target, int pos)
       : JumpStatement(pos, kBreakStatement), target_(target) {}
 
-  BreakableStatement* target_;
+  ZonePtrField<BreakableStatement> target_;
 };
 
 
@@ -722,7 +723,7 @@ class ReturnStatement final : public JumpStatement {
     bit_field_ |= TypeField::encode(type);
   }
 
-  Expression* expression_;
+  ZonePtrField<Expression> expression_;
   int end_position_;
 
   class TypeField
@@ -747,9 +748,9 @@ class WithStatement final : public Statement {
         expression_(expression),
         statement_(statement) {}
 
-  Scope* scope_;
-  Expression* expression_;
-  Statement* statement_;
+  ZonePtrField<Scope> scope_;
+  ZonePtrField<Expression> expression_;
+  ZonePtrField<Statement> statement_;
 };
 
 class CaseClause final : public ZoneObject {
@@ -766,8 +767,8 @@ class CaseClause final : public ZoneObject {
 
   CaseClause(Expression* label, ZonePtrList<Statement>* statements);
 
-  Expression* label_;
-  ZonePtrList<Statement>* statements_;
+  ZonePtrField<Expression> label_;
+  ZonePtrField<ZonePtrList<Statement>> statements_;
 };
 
 
@@ -790,8 +791,8 @@ class SwitchStatement final : public BreakableStatement {
         tag_(tag),
         cases_(4, zone) {}
 
-  ZonePtrList<const AstRawString>* labels_;
-  Expression* tag_;
+  ZonePtrField<ZonePtrList<const AstRawString>> labels_;
+  ZonePtrField<Expression> tag_;
   ZonePtrList<CaseClause> cases_;
 };
 
@@ -828,9 +829,9 @@ class IfStatement final : public Statement {
         then_statement_(then_statement),
         else_statement_(else_statement) {}
 
-  Expression* condition_;
-  Statement* then_statement_;
-  Statement* else_statement_;
+  ZonePtrField<Expression> condition_;
+  ZonePtrField<Statement> then_statement_;
+  ZonePtrField<Statement> else_statement_;
 };
 
 
@@ -844,7 +845,7 @@ class TryStatement : public Statement {
       : Statement(pos, type), try_block_(try_block) {}
 
  private:
-  Block* try_block_;
+  ZonePtrField<Block> try_block_;
 };
 
 
@@ -912,8 +913,8 @@ class TryCatchStatement final : public TryStatement {
         catch_block_(catch_block),
         catch_prediction_(catch_prediction) {}
 
-  Scope* scope_;
-  Block* catch_block_;
+  ZonePtrField<Scope> scope_;
+  ZonePtrField<Block> catch_block_;
   HandlerTable::CatchPrediction catch_prediction_;
 };
 
@@ -930,7 +931,7 @@ class TryFinallyStatement final : public TryStatement {
       : TryStatement(try_block, pos, kTryFinallyStatement),
         finally_block_(finally_block) {}
 
-  Block* finally_block_;
+  ZonePtrField<Block> finally_block_;
 };
 
 
@@ -965,7 +966,7 @@ class SloppyBlockFunctionStatement final : public Statement {
       : Statement(kNoSourcePosition, kSloppyBlockFunctionStatement),
         statement_(statement) {}
 
-  Statement* statement_;
+  ZonePtrField<Statement> statement_;
 };
 
 
@@ -1145,7 +1146,7 @@ class RegExpLiteral final : public MaterializedLiteral {
         pattern_(pattern) {}
 
   int const flags_;
-  const AstRawString* const pattern_;
+  ZonePtrField<const AstRawString> const pattern_;
 };
 
 // Base class for Array and Object literals, providing common code for handling
@@ -1226,8 +1227,8 @@ class LiteralProperty : public ZoneObject {
   LiteralProperty(Expression* key, Expression* value, bool is_computed_name)
       : key_(key), value_(value), is_computed_name_(is_computed_name) {}
 
-  Expression* key_;
-  Expression* value_;
+  ZonePtrField<Expression> key_;
+  ZonePtrField<Expression> value_;
   bool is_computed_name_;
 };
 
@@ -1349,12 +1350,12 @@ class ObjectLiteral final : public AggregateLiteral {
       static_cast<int>(kFastElements));
 
   struct Accessors: public ZoneObject {
-    Accessors() : getter(nullptr), setter(nullptr) {}
+    Accessors(int _ = 0) : getter(nullptr), setter(nullptr) {}
     ObjectLiteralProperty* getter;
     ObjectLiteralProperty* setter;
   };
 
- private:
+// private:
   friend class AstNodeFactory;
 
   ObjectLiteral(ZonePtrList<Property>* properties,
@@ -1382,8 +1383,8 @@ class ObjectLiteral final : public AggregateLiteral {
   }
 
   uint32_t boilerplate_properties_;
+  ZonePtrField<ZonePtrList<Property>> properties_;
   Handle<BoilerplateDescription> constant_properties_;
-  ZonePtrList<Property>* properties_;
 
   class HasElementsField
       : public BitField<bool, AggregateLiteral::kNextBitFieldIndex, 1> {};
@@ -1411,7 +1412,7 @@ class AccessorTable
   Iterator lookup(Literal* literal) {
     Iterator it = find(literal, true, ZoneAllocationPolicy(zone_));
     if (it->second == nullptr) {
-      it->second = new (zone_) ObjectLiteral::Accessors();
+      it->second = ZONE_NEW(zone_, ObjectLiteral::Accessors, 0);
     }
     return it;
   }
@@ -1457,7 +1458,7 @@ class ArrayLiteral final : public AggregateLiteral {
     return AggregateLiteral::ComputeFlags(disable_mementos);
   }
 
- private:
+// private:
   friend class AstNodeFactory;
 
   ArrayLiteral(ZonePtrList<Expression>* values, int first_spread_index, int pos)
@@ -1466,8 +1467,8 @@ class ArrayLiteral final : public AggregateLiteral {
         values_(values) {}
 
   int first_spread_index_;
+  ZonePtrField<ZonePtrList<Expression>> values_;
   Handle<ConstantElementsPair> constant_elements_;
-  ZonePtrList<Expression>* values_;
 };
 
 enum class HoleCheckMode { kRequired, kElided };
@@ -1480,7 +1481,8 @@ class VariableProxy final : public Expression {
 
   Handle<String> name() const { return raw_name()->string(); }
   const AstRawString* raw_name() const {
-    return is_resolved() ? var_->raw_name() : raw_name_;
+    return is_resolved() ? var_->raw_name()
+                         : static_cast<const AstRawString*>(raw_name_);
   }
 
   Variable* var() const {
@@ -1565,10 +1567,10 @@ class VariableProxy final : public Expression {
   class IsPrivateField : public BitField<bool, HoleCheckModeField::kNext, 1> {};
 
   union {
-    const AstRawString* raw_name_;  // if !is_resolved_
-    Variable* var_;                 // if is_resolved_
+    ZonePtrField<const AstRawString> raw_name_;  // if !is_resolved_
+    ZonePtrField<Variable> var_;                 // if is_resolved_
   };
-  VariableProxy* next_unresolved_;
+  ZonePtrField<VariableProxy> next_unresolved_;
 };
 
 
@@ -1607,8 +1609,8 @@ class Property final : public Expression {
       : Expression(pos, kProperty), obj_(obj), key_(key) {
   }
 
-  Expression* obj_;
-  Expression* key_;
+  ZonePtrField<Expression> obj_;
+  ZonePtrField<Expression> key_;
 };
 
 // ResolvedProperty pairs a receiver field with a value field. It allows Call
@@ -1627,8 +1629,8 @@ class ResolvedProperty final : public Expression {
   ResolvedProperty(VariableProxy* obj, VariableProxy* property, int pos)
       : Expression(pos, kResolvedProperty), object_(obj), property_(property) {}
 
-  VariableProxy* object_;
-  VariableProxy* property_;
+  ZonePtrField<VariableProxy> object_;
+  ZonePtrField<VariableProxy> property_;
 };
 
 class Call final : public Expression {
@@ -1693,8 +1695,8 @@ class Call final : public Expression {
   class IsTaggedTemplateField
       : public BitField<bool, IsPossiblyEvalField::kNext, 1> {};
 
-  Expression* expression_;
-  ZonePtrList<Expression>* arguments_;
+  ZonePtrField<Expression> expression_;
+  ZonePtrField<ZonePtrList<Expression>> arguments_;
 };
 
 
@@ -1715,8 +1717,8 @@ class CallNew final : public Expression {
         expression_(expression),
         arguments_(arguments) {}
 
-  Expression* expression_;
-  ZonePtrList<Expression>* arguments_;
+  ZonePtrField<Expression> expression_;
+  ZonePtrField<ZonePtrList<Expression>> arguments_;
 };
 
 // The CallRuntime class does not represent any official JavaScript
@@ -1745,17 +1747,17 @@ class CallRuntime final : public Expression {
   CallRuntime(const Runtime::Function* function,
               ZonePtrList<Expression>* arguments, int pos)
       : Expression(pos, kCallRuntime),
-        function_(function),
-        arguments_(arguments) {}
+        arguments_(arguments),
+        function_(function) {}
   CallRuntime(int context_index, ZonePtrList<Expression>* arguments, int pos)
       : Expression(pos, kCallRuntime),
         context_index_(context_index),
-        function_(nullptr),
-        arguments_(arguments) {}
+        arguments_(arguments),
+        function_(nullptr) {}
 
   int context_index_;
+  ZonePtrField<ZonePtrList<Expression>> arguments_;
   const Runtime::Function* function_;
-  ZonePtrList<Expression>* arguments_;
 };
 
 
@@ -1773,7 +1775,7 @@ class UnaryOperation final : public Expression {
     DCHECK(Token::IsUnaryOp(op));
   }
 
-  Expression* expression_;
+  ZonePtrField<Expression> expression_;
 
   class OperatorField
       : public BitField<Token::Value, Expression::kNextBitFieldIndex, 7> {};
@@ -1799,8 +1801,8 @@ class BinaryOperation final : public Expression {
     DCHECK(Token::IsBinaryOp(op));
   }
 
-  Expression* left_;
-  Expression* right_;
+  ZonePtrField<Expression> left_;
+  ZonePtrField<Expression> right_;
 
   class OperatorField
       : public BitField<Token::Value, Expression::kNextBitFieldIndex, 7> {};
@@ -1852,10 +1854,10 @@ class NaryOperation final : public Expression {
   //    '-.--' '-----------.-----------'
   //    first    subsequent entry list
 
-  Expression* first_;
+  ZonePtrField<Expression> first_;
 
   struct NaryOperationEntry {
-    Expression* expression;
+    ZonePtrField<Expression> expression;
     int op_position;
     NaryOperationEntry(Expression* e, int pos)
         : expression(e), op_position(pos) {}
@@ -1887,7 +1889,7 @@ class CountOperation final : public Expression {
       : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
   class TokenField : public BitField<Token::Value, IsPrefixField::kNext, 7> {};
 
-  Expression* expression_;
+  ZonePtrField<Expression> expression_;
 };
 
 
@@ -1912,8 +1914,8 @@ class CompareOperation final : public Expression {
     DCHECK(Token::IsCompareOp(op));
   }
 
-  Expression* left_;
-  Expression* right_;
+  ZonePtrField<Expression> left_;
+  ZonePtrField<Expression> right_;
 
   class OperatorField
       : public BitField<Token::Value, Expression::kNextBitFieldIndex, 7> {};
@@ -1935,7 +1937,7 @@ class Spread final : public Expression {
         expression_(expression) {}
 
   int expr_pos_;
-  Expression* expression_;
+  ZonePtrField<Expression> expression_;
 };
 
 // The StoreInArrayLiteral node corresponds to the StaInArrayLiteral bytecode.
@@ -1957,9 +1959,9 @@ class StoreInArrayLiteral final : public Expression {
         index_(index),
         value_(value) {}
 
-  Expression* array_;
-  Expression* index_;
-  Expression* value_;
+  ZonePtrField<Expression> array_;
+  ZonePtrField<Expression> index_;
+  ZonePtrField<Expression> value_;
 };
 
 class Conditional final : public Expression {
@@ -1978,9 +1980,9 @@ class Conditional final : public Expression {
         then_expression_(then_expression),
         else_expression_(else_expression) {}
 
-  Expression* condition_;
-  Expression* then_expression_;
-  Expression* else_expression_;
+  ZonePtrField<Expression> condition_;
+  ZonePtrField<Expression> then_expression_;
+  ZonePtrField<Expression> else_expression_;
 };
 
 class Assignment : public Expression {
@@ -2013,8 +2015,8 @@ class Assignment : public Expression {
   class LookupHoistingModeField : public BitField<bool, TokenField::kNext, 1> {
   };
 
-  Expression* target_;
-  Expression* value_;
+  ZonePtrField<Expression> target_;
+  ZonePtrField<Expression> value_;
 };
 
 class CompoundAssignment final : public Assignment {
@@ -2029,7 +2031,7 @@ class CompoundAssignment final : public Assignment {
       : Assignment(kCompoundAssignment, op, target, value, pos),
         binary_operation_(binary_operation) {}
 
-  BinaryOperation* binary_operation_;
+  ZonePtrField<BinaryOperation> binary_operation_;
 };
 
 // The RewritableExpression class is a wrapper for AST nodes that wait
@@ -2077,8 +2079,8 @@ class RewritableExpression final : public Expression {
     DCHECK(!expression->IsRewritableExpression());
   }
 
-  Expression* expr_;
-  Scope* scope_;
+  ZonePtrField<Expression> expr_;
+  ZonePtrField<Scope> scope_;
 
   class IsRewrittenField
       : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
@@ -2119,7 +2121,7 @@ class Suspend : public Expression {
     bit_field_ |= OnAbruptResumeField::encode(on_abrupt_resume);
   }
 
-  Expression* expression_;
+  ZonePtrField<Expression> expression_;
 
   class OnAbruptResumeField
       : public BitField<OnAbruptResume, Expression::kNextBitFieldIndex, 1> {};
@@ -2158,7 +2160,7 @@ class Throw final : public Expression {
   Throw(Expression* exception, int pos)
       : Expression(pos, kThrow), exception_(exception) {}
 
-  Expression* exception_;
+  ZonePtrField<Expression> exception_;
 };
 
 
@@ -2355,12 +2357,12 @@ class FunctionLiteral final : public Expression {
   int suspend_count_;
   int function_literal_id_;
 
-  const AstConsString* raw_name_;
-  DeclarationScope* scope_;
-  ZonePtrList<Statement>* body_;
-  const AstConsString* raw_inferred_name_;
+  ZonePtrField<const AstConsString> raw_name_;
+  ZonePtrField<DeclarationScope> scope_;
+  ZonePtrField<ZonePtrList<Statement>> body_;
+  ZonePtrField<const AstConsString> raw_inferred_name_;
   Handle<String> inferred_name_;
-  ProducedPreParsedScopeData* produced_preparsed_scope_data_;
+  ZonePtrField<ProducedPreParsedScopeData> produced_preparsed_scope_data_;
 };
 
 // Property is used for passing information
@@ -2399,7 +2401,7 @@ class ClassLiteralProperty final : public LiteralProperty {
 
   Kind kind_;
   bool is_static_;
-  Variable* private_or_computed_name_var_;
+  ZonePtrField<Variable> private_or_computed_name_var_;
 };
 
 class InitializeClassFieldsStatement final : public Statement {
@@ -2414,7 +2416,7 @@ class InitializeClassFieldsStatement final : public Statement {
   InitializeClassFieldsStatement(ZonePtrList<Property>* fields, int pos)
       : Statement(pos, kInitializeClassFieldsStatement), fields_(fields) {}
 
-  ZonePtrList<Property>* fields_;
+  ZonePtrField<ZonePtrList<Property>> fields_;
 };
 
 class ClassLiteral final : public Expression {
@@ -2476,13 +2478,13 @@ class ClassLiteral final : public Expression {
   }
 
   int end_position_;
-  Scope* scope_;
-  Variable* class_variable_;
-  Expression* extends_;
-  FunctionLiteral* constructor_;
-  ZonePtrList<Property>* properties_;
-  FunctionLiteral* static_fields_initializer_;
-  FunctionLiteral* instance_fields_initializer_function_;
+  ZonePtrField<Scope> scope_;
+  ZonePtrField<Variable> class_variable_;
+  ZonePtrField<Expression> extends_;
+  ZonePtrField<FunctionLiteral> constructor_;
+  ZonePtrField<ZonePtrList<Property>> properties_;
+  ZonePtrField<FunctionLiteral> static_fields_initializer_;
+  ZonePtrField<FunctionLiteral> instance_fields_initializer_function_;
   class HasNameStaticProperty
       : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
   class HasStaticComputedNames
@@ -2507,7 +2509,7 @@ class NativeFunctionLiteral final : public Expression {
         name_(name),
         extension_(extension) {}
 
-  const AstRawString* name_;
+  ZonePtrField<const AstRawString> name_;
   v8::Extension* extension_;
 };
 
@@ -2536,8 +2538,8 @@ class SuperPropertyReference final : public Expression {
     DCHECK(home_object->IsProperty());
   }
 
-  VariableProxy* this_var_;
-  Expression* home_object_;
+  ZonePtrField<VariableProxy> this_var_;
+  ZonePtrField<Expression> home_object_;
 };
 
 
@@ -2561,9 +2563,9 @@ class SuperCallReference final : public Expression {
     DCHECK(this_function_var->raw_name()->IsOneByteEqualTo(".this_function"));
   }
 
-  VariableProxy* this_var_;
-  VariableProxy* new_target_var_;
-  VariableProxy* this_function_var_;
+  ZonePtrField<VariableProxy> this_var_;
+  ZonePtrField<VariableProxy> new_target_var_;
+  ZonePtrField<VariableProxy> this_function_var_;
 };
 
 // This AST Node is used to represent a dynamic import call --
@@ -2578,7 +2580,7 @@ class ImportCallExpression final : public Expression {
   ImportCallExpression(Expression* argument, int pos)
       : Expression(pos, kImportCallExpression), argument_(argument) {}
 
-  Expression* argument_;
+  ZonePtrField<Expression> argument_;
 };
 
 // This class is produced when parsing the () in arrow functions without any
@@ -2623,12 +2625,12 @@ class GetIterator final : public Expression {
         destructured_iterable_(nullptr) {}
 
   IteratorType hint_;
-  Expression* iterable_;
+  ZonePtrField<Expression> iterable_;
 
   // iterable_ is the variable proxy, while destructured_iterable_ points to
   // the raw value stored in the variable proxy. This is only used for
   // pretty printing error messages.
-  Expression* destructured_iterable_;
+  ZonePtrField<Expression> destructured_iterable_;
 };
 
 // Represents the spec operation `GetTemplateObject(templateLiteral)`
@@ -2653,8 +2655,8 @@ class GetTemplateObject final : public Expression {
         cooked_strings_(cooked_strings),
         raw_strings_(raw_strings) {}
 
-  const ZonePtrList<const AstRawString>* cooked_strings_;
-  const ZonePtrList<const AstRawString>* raw_strings_;
+  ZonePtrField<const ZonePtrList<const AstRawString>> cooked_strings_;
+  ZonePtrField<const ZonePtrList<const AstRawString>> raw_strings_;
 };
 
 class TemplateLiteral final : public Expression {
@@ -2674,8 +2676,8 @@ class TemplateLiteral final : public Expression {
         string_parts_(parts),
         substitutions_(substitutions) {}
 
-  const ZonePtrList<const AstRawString>* string_parts_;
-  const ZonePtrList<Expression>* substitutions_;
+  ZonePtrField<const ZonePtrList<const AstRawString>> string_parts_;
+  ZonePtrField<const ZonePtrList<Expression>> substitutions_;
 };
 
 // ----------------------------------------------------------------------------
@@ -2779,32 +2781,31 @@ class AstNodeFactory final BASE_EMBEDDED {
   AstValueFactory* ast_value_factory() const { return ast_value_factory_; }
 
   VariableDeclaration* NewVariableDeclaration(VariableProxy* proxy, int pos) {
-    return new (zone_) VariableDeclaration(proxy, pos);
+    return ZONE_NEW(zone_, VariableDeclaration, proxy, pos);
   }
 
   NestedVariableDeclaration* NewNestedVariableDeclaration(VariableProxy* proxy,
                                                           Scope* scope,
                                                           int pos) {
-    return new (zone_) NestedVariableDeclaration(proxy, scope, pos);
+    return ZONE_NEW(zone_, NestedVariableDeclaration, proxy, scope, pos);
   }
 
   FunctionDeclaration* NewFunctionDeclaration(VariableProxy* proxy,
                                               FunctionLiteral* fun, int pos) {
-    return new (zone_) FunctionDeclaration(proxy, fun, pos);
+    return ZONE_NEW(zone_, FunctionDeclaration, proxy, fun, pos);
   }
 
   Block* NewBlock(int capacity, bool ignore_completion_value,
                   ZonePtrList<const AstRawString>* labels = nullptr) {
     return labels != nullptr
-               ? new (zone_) LabeledBlock(zone_, labels, capacity,
+               ? ZONE_NEW(zone_, LabeledBlock, zone_, labels, capacity,
                                           ignore_completion_value)
-               : new (zone_)
-                     Block(zone_, labels, capacity, ignore_completion_value);
+               : ZONE_NEW(zone_, Block, zone_, labels, capacity, ignore_completion_value);
   }
 
 #define STATEMENT_WITH_LABELS(NodeType)                                       \
   NodeType* New##NodeType(ZonePtrList<const AstRawString>* labels, int pos) { \
-    return new (zone_) NodeType(labels, pos);                                 \
+    return ZONE_NEW(zone_, NodeType, labels, pos);                                 \
   }
   STATEMENT_WITH_LABELS(DoWhileStatement)
   STATEMENT_WITH_LABELS(WhileStatement)
@@ -2813,7 +2814,7 @@ class AstNodeFactory final BASE_EMBEDDED {
 
   SwitchStatement* NewSwitchStatement(ZonePtrList<const AstRawString>* labels,
                                       Expression* tag, int pos) {
-    return new (zone_) SwitchStatement(zone_, labels, tag, pos);
+    return ZONE_NEW(zone_, SwitchStatement, zone_, labels, tag, pos);
   }
 
   ForEachStatement* NewForEachStatement(ForEachStatement::VisitMode visit_mode,
@@ -2821,10 +2822,10 @@ class AstNodeFactory final BASE_EMBEDDED {
                                         int pos) {
     switch (visit_mode) {
       case ForEachStatement::ENUMERATE: {
-        return new (zone_) ForInStatement(labels, pos);
+        return ZONE_NEW(zone_, ForInStatement, labels, pos);
       }
       case ForEachStatement::ITERATE: {
-        return new (zone_) ForOfStatement(labels, pos);
+        return ZONE_NEW(zone_, ForOfStatement, labels, pos);
       }
     }
     UNREACHABLE();
@@ -2832,30 +2833,30 @@ class AstNodeFactory final BASE_EMBEDDED {
 
   ForOfStatement* NewForOfStatement(ZonePtrList<const AstRawString>* labels,
                                     int pos) {
-    return new (zone_) ForOfStatement(labels, pos);
+    return ZONE_NEW(zone_, ForOfStatement, labels, pos);
   }
 
   ExpressionStatement* NewExpressionStatement(Expression* expression, int pos) {
-    return new (zone_) ExpressionStatement(expression, pos);
+    return ZONE_NEW(zone_, ExpressionStatement, expression, pos);
   }
 
   ContinueStatement* NewContinueStatement(IterationStatement* target, int pos) {
-    return new (zone_) ContinueStatement(target, pos);
+    return ZONE_NEW(zone_, ContinueStatement, target, pos);
   }
 
   BreakStatement* NewBreakStatement(BreakableStatement* target, int pos) {
-    return new (zone_) BreakStatement(target, pos);
+    return ZONE_NEW(zone_, BreakStatement, target, pos);
   }
 
   ReturnStatement* NewReturnStatement(Expression* expression, int pos,
                                       int end_position = kNoSourcePosition) {
-    return new (zone_) ReturnStatement(expression, ReturnStatement::kNormal,
+    return ZONE_NEW(zone_, ReturnStatement, expression, ReturnStatement::kNormal,
                                        pos, end_position);
   }
 
   ReturnStatement* NewAsyncReturnStatement(
       Expression* expression, int pos, int end_position = kNoSourcePosition) {
-    return new (zone_) ReturnStatement(
+    return ZONE_NEW(zone_, ReturnStatement,
         expression, ReturnStatement::kAsyncReturn, pos, end_position);
   }
 
@@ -2863,18 +2864,18 @@ class AstNodeFactory final BASE_EMBEDDED {
                                   Expression* expression,
                                   Statement* statement,
                                   int pos) {
-    return new (zone_) WithStatement(scope, expression, statement, pos);
+    return ZONE_NEW(zone_, WithStatement, scope, expression, statement, pos);
   }
 
   IfStatement* NewIfStatement(Expression* condition, Statement* then_statement,
                               Statement* else_statement, int pos) {
-    return new (zone_)
-        IfStatement(condition, then_statement, else_statement, pos);
+    return ZONE_NEW(zone_,
+        IfStatement, condition, then_statement, else_statement, pos);
   }
 
   TryCatchStatement* NewTryCatchStatement(Block* try_block, Scope* scope,
                                           Block* catch_block, int pos) {
-    return new (zone_) TryCatchStatement(try_block, scope, catch_block,
+    return ZONE_NEW(zone_, TryCatchStatement, try_block, scope, catch_block,
                                          HandlerTable::CAUGHT, pos);
   }
 
@@ -2882,7 +2883,7 @@ class AstNodeFactory final BASE_EMBEDDED {
                                                     Scope* scope,
                                                     Block* catch_block,
                                                     int pos) {
-    return new (zone_) TryCatchStatement(try_block, scope, catch_block,
+    return ZONE_NEW(zone_, TryCatchStatement, try_block, scope, catch_block,
                                          HandlerTable::UNCAUGHT, pos);
   }
 
@@ -2890,7 +2891,7 @@ class AstNodeFactory final BASE_EMBEDDED {
                                                        Scope* scope,
                                                        Block* catch_block,
                                                        int pos) {
-    return new (zone_) TryCatchStatement(try_block, scope, catch_block,
+    return ZONE_NEW(zone_, TryCatchStatement, try_block, scope, catch_block,
                                          HandlerTable::DESUGARING, pos);
   }
 
@@ -2898,219 +2899,218 @@ class AstNodeFactory final BASE_EMBEDDED {
                                                        Scope* scope,
                                                        Block* catch_block,
                                                        int pos) {
-    return new (zone_) TryCatchStatement(try_block, scope, catch_block,
+    return ZONE_NEW(zone_, TryCatchStatement, try_block, scope, catch_block,
                                          HandlerTable::ASYNC_AWAIT, pos);
   }
 
   TryFinallyStatement* NewTryFinallyStatement(Block* try_block,
                                               Block* finally_block, int pos) {
-    return new (zone_) TryFinallyStatement(try_block, finally_block, pos);
+    return ZONE_NEW(zone_, TryFinallyStatement, try_block, finally_block, pos);
   }
 
   DebuggerStatement* NewDebuggerStatement(int pos) {
-    return new (zone_) DebuggerStatement(pos);
+    return ZONE_NEW(zone_, DebuggerStatement, pos);
   }
 
   EmptyStatement* NewEmptyStatement(int pos) {
-    return new (zone_) EmptyStatement(pos);
+    return ZONE_NEW(zone_, EmptyStatement, pos);
   }
 
   SloppyBlockFunctionStatement* NewSloppyBlockFunctionStatement() {
-    return new (zone_)
-        SloppyBlockFunctionStatement(NewEmptyStatement(kNoSourcePosition));
+    return ZONE_NEW(zone_, SloppyBlockFunctionStatement, NewEmptyStatement(kNoSourcePosition));
   }
 
   CaseClause* NewCaseClause(Expression* label,
                             ZonePtrList<Statement>* statements) {
-    return new (zone_) CaseClause(label, statements);
+    return ZONE_NEW(zone_, CaseClause, label, statements);
   }
 
   Literal* NewStringLiteral(const AstRawString* string, int pos) {
-    return new (zone_) Literal(string, pos);
+    return ZONE_NEW(zone_, Literal, string, pos);
   }
 
   // A JavaScript symbol (ECMA-262 edition 6).
   Literal* NewSymbolLiteral(AstSymbol symbol, int pos) {
-    return new (zone_) Literal(symbol, pos);
+    return ZONE_NEW(zone_, Literal, symbol, pos);
   }
 
   Literal* NewNumberLiteral(double number, int pos);
 
   Literal* NewSmiLiteral(int number, int pos) {
-    return new (zone_) Literal(number, pos);
+    return ZONE_NEW(zone_, Literal, number, pos);
   }
 
   Literal* NewBigIntLiteral(AstBigInt bigint, int pos) {
-    return new (zone_) Literal(bigint, pos);
+    return ZONE_NEW(zone_, Literal, bigint, pos);
   }
 
   Literal* NewBooleanLiteral(bool b, int pos) {
-    return new (zone_) Literal(b, pos);
+    return ZONE_NEW(zone_, Literal, b, pos);
   }
 
   Literal* NewNullLiteral(int pos) {
-    return new (zone_) Literal(Literal::kNull, pos);
+    return ZONE_NEW(zone_, Literal, Literal::kNull, pos);
   }
 
   Literal* NewUndefinedLiteral(int pos) {
-    return new (zone_) Literal(Literal::kUndefined, pos);
+    return ZONE_NEW(zone_, Literal, Literal::kUndefined, pos);
   }
 
   Literal* NewTheHoleLiteral() {
-    return new (zone_) Literal(Literal::kTheHole, kNoSourcePosition);
+    return ZONE_NEW(zone_, Literal, Literal::kTheHole, kNoSourcePosition);
   }
 
   ObjectLiteral* NewObjectLiteral(
       ZonePtrList<ObjectLiteral::Property>* properties,
       uint32_t boilerplate_properties, int pos, bool has_rest_property) {
-    return new (zone_) ObjectLiteral(properties, boilerplate_properties, pos,
+    return ZONE_NEW(zone_, ObjectLiteral, properties, boilerplate_properties, pos,
                                      has_rest_property);
   }
 
   ObjectLiteral::Property* NewObjectLiteralProperty(
       Expression* key, Expression* value, ObjectLiteralProperty::Kind kind,
       bool is_computed_name) {
-    return new (zone_)
-        ObjectLiteral::Property(key, value, kind, is_computed_name);
+    return ZONE_NEW(zone_,
+        ObjectLiteral::Property, key, value, kind, is_computed_name);
   }
 
   ObjectLiteral::Property* NewObjectLiteralProperty(Expression* key,
                                                     Expression* value,
                                                     bool is_computed_name) {
-    return new (zone_) ObjectLiteral::Property(ast_value_factory_, key, value,
+    return ZONE_NEW(zone_, ObjectLiteral::Property, ast_value_factory_, key, value,
                                                is_computed_name);
   }
 
   RegExpLiteral* NewRegExpLiteral(const AstRawString* pattern, int flags,
                                   int pos) {
-    return new (zone_) RegExpLiteral(pattern, flags, pos);
+    return ZONE_NEW(zone_, RegExpLiteral, pattern, flags, pos);
   }
 
   ArrayLiteral* NewArrayLiteral(ZonePtrList<Expression>* values, int pos) {
-    return new (zone_) ArrayLiteral(values, -1, pos);
+    return ZONE_NEW(zone_, ArrayLiteral, values, -1, pos);
   }
 
   ArrayLiteral* NewArrayLiteral(ZonePtrList<Expression>* values,
                                 int first_spread_index, int pos) {
-    return new (zone_) ArrayLiteral(values, first_spread_index, pos);
+    return ZONE_NEW(zone_, ArrayLiteral, values, first_spread_index, pos);
   }
 
   VariableProxy* NewVariableProxy(Variable* var,
                                   int start_position = kNoSourcePosition) {
-    return new (zone_) VariableProxy(var, start_position);
+    return ZONE_NEW(zone_, VariableProxy, var, start_position);
   }
 
   VariableProxy* NewVariableProxy(const AstRawString* name,
                                   VariableKind variable_kind,
                                   int start_position = kNoSourcePosition) {
     DCHECK_NOT_NULL(name);
-    return new (zone_) VariableProxy(name, variable_kind, start_position);
+    return ZONE_NEW(zone_, VariableProxy, name, variable_kind, start_position);
   }
 
   // Recreates the VariableProxy in this Zone.
   VariableProxy* CopyVariableProxy(VariableProxy* proxy) {
-    return new (zone_) VariableProxy(proxy);
+    return ZONE_NEW(zone_, VariableProxy, proxy);
   }
 
   Variable* CopyVariable(Variable* variable) {
-    return new (zone_) Variable(variable);
+    return ZONE_NEW(zone_, Variable, variable);
   }
 
   Property* NewProperty(Expression* obj, Expression* key, int pos) {
-    return new (zone_) Property(obj, key, pos);
+    return ZONE_NEW(zone_, Property, obj, key, pos);
   }
 
   ResolvedProperty* NewResolvedProperty(VariableProxy* obj,
                                         VariableProxy* property,
                                         int pos = kNoSourcePosition) {
-    return new (zone_) ResolvedProperty(obj, property, pos);
+    return ZONE_NEW(zone_, ResolvedProperty, obj, property, pos);
   }
 
   Call* NewCall(Expression* expression, ZonePtrList<Expression>* arguments,
                 int pos, Call::PossiblyEval possibly_eval = Call::NOT_EVAL) {
-    return new (zone_) Call(expression, arguments, pos, possibly_eval);
+    return ZONE_NEW(zone_, Call, expression, arguments, pos, possibly_eval);
   }
 
   Call* NewTaggedTemplate(Expression* expression,
                           ZonePtrList<Expression>* arguments, int pos) {
-    return new (zone_)
-        Call(expression, arguments, pos, Call::TaggedTemplateTag::kTrue);
+    return ZONE_NEW(zone_,
+        Call, expression, arguments, pos, Call::TaggedTemplateTag::kTrue);
   }
 
   CallNew* NewCallNew(Expression* expression,
                       ZonePtrList<Expression>* arguments, int pos) {
-    return new (zone_) CallNew(expression, arguments, pos);
+    return ZONE_NEW(zone_, CallNew, expression, arguments, pos);
   }
 
   CallRuntime* NewCallRuntime(Runtime::FunctionId id,
                               ZonePtrList<Expression>* arguments, int pos) {
-    return new (zone_) CallRuntime(Runtime::FunctionForId(id), arguments, pos);
+    return ZONE_NEW(zone_, CallRuntime, Runtime::FunctionForId(id), arguments, pos);
   }
 
   CallRuntime* NewCallRuntime(const Runtime::Function* function,
                               ZonePtrList<Expression>* arguments, int pos) {
-    return new (zone_) CallRuntime(function, arguments, pos);
+    return ZONE_NEW(zone_, CallRuntime, function, arguments, pos);
   }
 
   CallRuntime* NewCallRuntime(int context_index,
                               ZonePtrList<Expression>* arguments, int pos) {
-    return new (zone_) CallRuntime(context_index, arguments, pos);
+    return ZONE_NEW(zone_, CallRuntime, context_index, arguments, pos);
   }
 
   UnaryOperation* NewUnaryOperation(Token::Value op,
                                     Expression* expression,
                                     int pos) {
-    return new (zone_) UnaryOperation(op, expression, pos);
+    return ZONE_NEW(zone_, UnaryOperation, op, expression, pos);
   }
 
   BinaryOperation* NewBinaryOperation(Token::Value op,
                                       Expression* left,
                                       Expression* right,
                                       int pos) {
-    return new (zone_) BinaryOperation(op, left, right, pos);
+    return ZONE_NEW(zone_, BinaryOperation, op, left, right, pos);
   }
 
   NaryOperation* NewNaryOperation(Token::Value op, Expression* first,
                                   size_t initial_subsequent_size) {
-    return new (zone_) NaryOperation(zone_, op, first, initial_subsequent_size);
+    return ZONE_NEW(zone_, NaryOperation, zone_, op, first, initial_subsequent_size);
   }
 
   CountOperation* NewCountOperation(Token::Value op,
                                     bool is_prefix,
                                     Expression* expr,
                                     int pos) {
-    return new (zone_) CountOperation(op, is_prefix, expr, pos);
+    return ZONE_NEW(zone_, CountOperation, op, is_prefix, expr, pos);
   }
 
   CompareOperation* NewCompareOperation(Token::Value op,
                                         Expression* left,
                                         Expression* right,
                                         int pos) {
-    return new (zone_) CompareOperation(op, left, right, pos);
+    return ZONE_NEW(zone_, CompareOperation, op, left, right, pos);
   }
 
   Spread* NewSpread(Expression* expression, int pos, int expr_pos) {
-    return new (zone_) Spread(expression, pos, expr_pos);
+    return ZONE_NEW(zone_, Spread, expression, pos, expr_pos);
   }
 
   StoreInArrayLiteral* NewStoreInArrayLiteral(Expression* array,
                                               Expression* index,
                                               Expression* value, int pos) {
-    return new (zone_) StoreInArrayLiteral(array, index, value, pos);
+    return ZONE_NEW(zone_, StoreInArrayLiteral, array, index, value, pos);
   }
 
   Conditional* NewConditional(Expression* condition,
                               Expression* then_expression,
                               Expression* else_expression,
                               int position) {
-    return new (zone_)
-        Conditional(condition, then_expression, else_expression, position);
+    return ZONE_NEW(zone_,
+        Conditional, condition, then_expression, else_expression, position);
   }
 
   RewritableExpression* NewRewritableExpression(Expression* expression,
                                                 Scope* scope) {
     DCHECK_NOT_NULL(expression);
-    return new (zone_) RewritableExpression(expression, scope);
+    return ZONE_NEW(zone_, RewritableExpression, expression, scope);
   }
 
   Assignment* NewAssignment(Token::Value op,
@@ -3124,10 +3124,10 @@ class AstNodeFactory final BASE_EMBEDDED {
     }
 
     if (op == Token::ASSIGN || op == Token::INIT) {
-      return new (zone_)
-          Assignment(AstNode::kAssignment, op, target, value, pos);
+      return ZONE_NEW(zone_,
+          Assignment, AstNode::kAssignment, op, target, value, pos);
     } else {
-      return new (zone_) CompoundAssignment(
+      return ZONE_NEW(zone_, CompoundAssignment,
           op, target, value, pos,
           NewBinaryOperation(Token::BinaryOpForAssignment(op), target, value,
                              pos + 1));
@@ -3137,21 +3137,21 @@ class AstNodeFactory final BASE_EMBEDDED {
   Suspend* NewYield(Expression* expression, int pos,
                     Suspend::OnAbruptResume on_abrupt_resume) {
     if (!expression) expression = NewUndefinedLiteral(pos);
-    return new (zone_) Yield(expression, pos, on_abrupt_resume);
+    return ZONE_NEW(zone_, Yield, expression, pos, on_abrupt_resume);
   }
 
   YieldStar* NewYieldStar(Expression* expression, int pos) {
     DCHECK_NOT_NULL(expression);
-    return new (zone_) YieldStar(expression, pos);
+    return ZONE_NEW(zone_, YieldStar, expression, pos);
   }
 
   Await* NewAwait(Expression* expression, int pos) {
     if (!expression) expression = NewUndefinedLiteral(pos);
-    return new (zone_) Await(expression, pos);
+    return ZONE_NEW(zone_, Await, expression, pos);
   }
 
   Throw* NewThrow(Expression* exception, int pos) {
-    return new (zone_) Throw(exception, pos);
+    return ZONE_NEW(zone_, Throw, exception, pos);
   }
 
   FunctionLiteral* NewFunctionLiteral(
@@ -3163,7 +3163,7 @@ class AstNodeFactory final BASE_EMBEDDED {
       FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
       bool has_braces, int function_literal_id,
       ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr) {
-    return new (zone_) FunctionLiteral(
+    return ZONE_NEW(zone_, FunctionLiteral,
         zone_, name, ast_value_factory_, scope, body, expected_property_count,
         parameter_count, function_length, function_type,
         has_duplicate_parameters, eager_compile_hint, position, has_braces,
@@ -3177,7 +3177,7 @@ class AstNodeFactory final BASE_EMBEDDED {
                                                   ZonePtrList<Statement>* body,
                                                   int expected_property_count,
                                                   int parameter_count) {
-    return new (zone_) FunctionLiteral(
+    return ZONE_NEW(zone_, FunctionLiteral,
         zone_, ast_value_factory_->empty_string(), ast_value_factory_, scope,
         body, expected_property_count, parameter_count, parameter_count,
         FunctionLiteral::kAnonymousExpression,
@@ -3189,8 +3189,8 @@ class AstNodeFactory final BASE_EMBEDDED {
   ClassLiteral::Property* NewClassLiteralProperty(
       Expression* key, Expression* value, ClassLiteralProperty::Kind kind,
       bool is_static, bool is_computed_name) {
-    return new (zone_)
-        ClassLiteral::Property(key, value, kind, is_static, is_computed_name);
+    return ZONE_NEW(zone_,
+        ClassLiteral::Property, key, value, kind, is_static, is_computed_name);
   }
 
   ClassLiteral* NewClassLiteral(
@@ -3201,7 +3201,7 @@ class AstNodeFactory final BASE_EMBEDDED {
       FunctionLiteral* instance_fields_initializer_function, int start_position,
       int end_position, bool has_name_static_property,
       bool has_static_computed_names, bool is_anonymous) {
-    return new (zone_) ClassLiteral(
+    return ZONE_NEW(zone_, ClassLiteral,
         scope, variable, extends, constructor, properties,
         static_fields_initializer, instance_fields_initializer_function,
         start_position, end_position, has_name_static_property,
@@ -3211,66 +3211,66 @@ class AstNodeFactory final BASE_EMBEDDED {
   NativeFunctionLiteral* NewNativeFunctionLiteral(const AstRawString* name,
                                                   v8::Extension* extension,
                                                   int pos) {
-    return new (zone_) NativeFunctionLiteral(name, extension, pos);
+    return ZONE_NEW(zone_, NativeFunctionLiteral, name, extension, pos);
   }
 
   DoExpression* NewDoExpression(Block* block, Variable* result_var, int pos) {
     VariableProxy* result = NewVariableProxy(result_var, pos);
-    return new (zone_) DoExpression(block, result, pos);
+    return ZONE_NEW(zone_, DoExpression, block, result, pos);
   }
 
   ThisFunction* NewThisFunction(int pos) {
-    return new (zone_) ThisFunction(pos);
+    return ZONE_NEW(zone_, ThisFunction, pos);
   }
 
   SuperPropertyReference* NewSuperPropertyReference(VariableProxy* this_var,
                                                     Expression* home_object,
                                                     int pos) {
-    return new (zone_) SuperPropertyReference(this_var, home_object, pos);
+    return ZONE_NEW(zone_, SuperPropertyReference, this_var, home_object, pos);
   }
 
   SuperCallReference* NewSuperCallReference(VariableProxy* this_var,
                                             VariableProxy* new_target_var,
                                             VariableProxy* this_function_var,
                                             int pos) {
-    return new (zone_)
-        SuperCallReference(this_var, new_target_var, this_function_var, pos);
+    return ZONE_NEW(zone_,
+        SuperCallReference, this_var, new_target_var, this_function_var, pos);
   }
 
   EmptyParentheses* NewEmptyParentheses(int pos) {
-    return new (zone_) EmptyParentheses(pos);
+    return ZONE_NEW(zone_, EmptyParentheses, pos);
   }
 
   GetIterator* NewGetIterator(Expression* iterable,
                               Expression* destructured_iterable,
                               IteratorType hint, int pos) {
-    return new (zone_) GetIterator(iterable, destructured_iterable, hint, pos);
+    return ZONE_NEW(zone_, GetIterator, iterable, destructured_iterable, hint, pos);
   }
 
   GetIterator* NewGetIterator(Expression* iterable, IteratorType hint,
                               int pos) {
-    return new (zone_) GetIterator(iterable, hint, pos);
+    return ZONE_NEW(zone_, GetIterator, iterable, hint, pos);
   }
 
   GetTemplateObject* NewGetTemplateObject(
       const ZonePtrList<const AstRawString>* cooked_strings,
       const ZonePtrList<const AstRawString>* raw_strings, int pos) {
-    return new (zone_) GetTemplateObject(cooked_strings, raw_strings, pos);
+    return ZONE_NEW(zone_, GetTemplateObject, cooked_strings, raw_strings, pos);
   }
 
   TemplateLiteral* NewTemplateLiteral(
       const ZonePtrList<const AstRawString>* string_parts,
       const ZonePtrList<Expression>* substitutions, int pos) {
-    return new (zone_) TemplateLiteral(string_parts, substitutions, pos);
+    return ZONE_NEW(zone_, TemplateLiteral, string_parts, substitutions, pos);
   }
 
   ImportCallExpression* NewImportCallExpression(Expression* args, int pos) {
-    return new (zone_) ImportCallExpression(args, pos);
+    return ZONE_NEW(zone_, ImportCallExpression, args, pos);
   }
 
   InitializeClassFieldsStatement* NewInitializeClassFieldsStatement(
       ZonePtrList<ClassLiteral::Property>* args, int pos) {
-    return new (zone_) InitializeClassFieldsStatement(args, pos);
+    return ZONE_NEW(zone_, InitializeClassFieldsStatement, args, pos);
   }
 
   Zone* zone() const { return zone_; }

@@ -547,23 +547,25 @@ class ParserBase {
           scope(nullptr),
           init_block(parser->impl()->NullStatement()),
           inner_block(parser->impl()->NullStatement()),
-          bound_names(1, parser->zone()) {}
+          //bound_names(1, parser->zone())
+          bound_names(new (parser->zone()) ZonePtrList<const AstRawString>(1, parser->zone()))
+    {}
     IdentifierT name;
     ExpressionT pattern;
     Scope* scope;
     BlockT init_block;
     BlockT inner_block;
-    ZonePtrList<const AstRawString> bound_names;
+    ZonePtrList<const AstRawString>* bound_names;
   };
 
   struct ForInfo {
    public:
     explicit ForInfo(ParserBase* parser)
-        : bound_names(1, parser->zone()),
+        : bound_names(new (parser->zone()) ZonePtrList<const AstRawString>(1, parser->zone())),
           mode(ForEachStatement::ENUMERATE),
           position(kNoSourcePosition),
           parsing_result() {}
-    ZonePtrList<const AstRawString> bound_names;
+    ZonePtrList<const AstRawString>* bound_names;
     ForEachStatement::VisitMode mode;
     int position;
     DeclarationParsingResult parsing_result;
@@ -5725,7 +5727,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     Expect(Token::SEMICOLON, CHECK_OK);
 
     StatementT init = impl()->BuildInitializationBlock(
-        &for_info.parsing_result, &for_info.bound_names, CHECK_OK);
+        &for_info.parsing_result, for_info.bound_names, CHECK_OK);
 
     Scope* finalized = inner_block_scope->FinalizeBlockScope();
     // No variable declarations will have been created in inner_block_scope.
@@ -5941,7 +5943,7 @@ ParserBase<Impl>::ParseStandardForLoopWithLexicalDeclarations(
   }
 
   scope()->set_end_position(scanner()->location().end_pos);
-  if (for_info->bound_names.length() > 0 &&
+  if (for_info->bound_names->length() > 0 &&
       function_state_->contains_function_or_eval()) {
     scope()->set_is_hidden();
     return impl()->DesugarLexicalBindingsInForStatement(

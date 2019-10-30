@@ -11,15 +11,15 @@ namespace internal {
 TEST(Zone, SegmentPoolConstraints) {
   size_t sizes[]{
       0,  // Corner case
-      AccountingAllocator::kMaxPoolSize,
+      MallocAccountingAllocator::kMaxPoolSize,
       GB  // Something really large
   };
 
-  AccountingAllocator allocator;
+  MallocAccountingAllocator allocator;
   for (size_t size : sizes) {
     allocator.ConfigureSegmentPool(size);
     size_t total_size = 0;
-    for (size_t power = 0; power < AccountingAllocator::kNumberBuckets;
+    for (size_t power = 0; power < MallocAccountingAllocator::kNumberBuckets;
          ++power) {
       total_size +=
           allocator.unused_segments_max_sizes_[power] * (size_t(1) << power);

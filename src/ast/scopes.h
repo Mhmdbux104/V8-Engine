@@ -64,9 +64,9 @@ class SloppyBlockFunctionMap : public ZoneHashMap {
     int index() const { return index_; }
 
    private:
-    Scope* scope_;
-    SloppyBlockFunctionStatement* statement_;
-    Delegate* next_;
+    ZonePtrField<Scope> scope_;
+    ZonePtrField<SloppyBlockFunctionStatement> statement_;
+    ZonePtrField<Delegate> next_;
     int index_;
   };
 

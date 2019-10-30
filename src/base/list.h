@@ -67,19 +67,10 @@ class List {
   bool Empty() { return !front_ && !back_; }
 
   T* front() { return front_; }
-  T* back() { return back_; }
+  const T* front() const { return front_; }
 
- private:
-  void AddFirstElement(T* element) {
-    DCHECK(!back_);
-    DCHECK(!front_);
-    DCHECK(!element->list_node().next());
-    DCHECK(!element->list_node().prev());
-    element->list_node().set_prev(nullptr);
-    element->list_node().set_next(nullptr);
-    front_ = element;
-    back_ = element;
-  }
+  T* back() { return back_; }
+  const T* back() const { return back_; }
 
   void InsertAfter(T* element, T* other) {
     T* other_next = other->list_node().next();
@@ -104,6 +95,18 @@ class List {
     }
   }
 
+ private:
+  void AddFirstElement(T* element) {
+    DCHECK(!back_);
+    DCHECK(!front_);
+    DCHECK(!element->list_node().next());
+    DCHECK(!element->list_node().prev());
+    element->list_node().set_prev(nullptr);
+    element->list_node().set_next(nullptr);
+    front_ = element;
+    back_ = element;
+  }
+
   T* front_;
   T* back_;
 };
@@ -114,7 +117,10 @@ class ListNode {
   ListNode() { Initialize(); }
 
   T* next() { return next_; }
+  const T* next() const { return next_; }
+
   T* prev() { return prev_; }
+  const T* prev() const { return prev_; }
 
   void Initialize() {
     next_ = nullptr;
