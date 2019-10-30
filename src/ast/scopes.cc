@@ -301,6 +301,7 @@ void Scope::SetDefaults() {
   private_name_lookup_skips_outer_class_ = false;
 
   must_use_preparsed_scope_data_ = false;
+  is_repl_mode_scope_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -1604,6 +1605,9 @@ void PrintLocation(Variable* var) {
     case VariableLocation::MODULE:
       PrintF("module");
       break;
+    case VariableLocation::REPL_GLOBAL:
+      PrintF("repl global[%d]", var->index());
+      break;
   }
 }
 
@@ -2151,7 +2155,6 @@ bool Scope::MustAllocateInContext(Variable* var) {
   }
   return var->has_forced_context_allocation() || inner_scope_calls_eval_;
 }
-
 
 void Scope::AllocateStackSlot(Variable* var) {
   if (is_block_scope()) {

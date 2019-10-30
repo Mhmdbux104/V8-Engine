@@ -768,6 +768,8 @@ bool ScopeIterator::VisitLocals(const Visitor& visitor, Mode mode) const {
     Handle<Object> value;
     switch (var->location()) {
       case VariableLocation::LOOKUP:
+      case VariableLocation::REPL_GLOBAL:
+        // Local debug evaluate must not use REPL mode.
         UNREACHABLE();
         break;
 
@@ -927,6 +929,11 @@ bool ScopeIterator::SetLocalVariableValue(Handle<String> variable_name,
           // Drop assignments to unallocated locals.
           DCHECK(var->is_this() ||
                  *variable_name == ReadOnlyRoots(isolate_).arguments_string());
+          return false;
+
+        case VariableLocation::REPL_GLOBAL:
+          // Local debug evaluate must not use REPL mode.
+          UNREACHABLE();
           return false;
 
         case VariableLocation::PARAMETER: {

@@ -121,6 +121,9 @@ class Variable final : public ZoneObject {
   bool IsLookupSlot() const { return location() == VariableLocation::LOOKUP; }
   bool IsGlobalObjectProperty() const;
 
+  // True for 'let' variables declared in the script scope of a REPL script.
+  bool IsReplGlobalLet() const;
+
   bool is_dynamic() const { return IsDynamicVariableMode(mode()); }
 
   // Returns the InitializationFlag this Variable was created with.
@@ -217,6 +220,9 @@ class Variable final : public ZoneObject {
     DCHECK(IsUnallocated() ||
            (this->location() == location && this->index() == index));
     DCHECK_IMPLIES(location == VariableLocation::MODULE, index != 0);
+    if (location == VariableLocation::CONTEXT && IsReplGlobalLet()) {
+      location = VariableLocation::REPL_GLOBAL;
+    }
     bit_field_ = LocationField::update(bit_field_, location);
     DCHECK_EQ(location, this->location());
     index_ = index;
