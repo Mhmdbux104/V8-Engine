@@ -1233,11 +1233,16 @@ class CompilationTimeCallback {
       // Reset {start_time_} to measure tier-up time.
       start_time_ = now;
       if (compile_mode_ != kSynchronous) {
-        TimedHistogram* histogram =
-            compile_mode_ == kAsync
-                ? async_counters_->wasm_async_compile_wasm_module_time()
-                : async_counters_->wasm_streaming_compile_wasm_module_time();
-        histogram->AddSample(static_cast<int>(duration.InMicroseconds()));
+        int duration_usecs = static_cast<int>(duration.InMicroseconds());
+        if (compile_mode_ == kAsync) {
+          async_counters_->wasm_async_compile_wasm_module_time()->AddSample(
+              duration_usecs);
+        } else {
+          async_counters_->wasm_streaming_compile_wasm_module_time()->AddSample(
+              duration_usecs);
+          async_counters_->wasm_streaming_finish_wasm_module_time()->AddSample(
+              duration_usecs);
+        }
       }
     }
     if (event == CompilationEvent::kFinishedTopTierCompilation) {
@@ -2188,8 +2193,8 @@ bool AsyncStreamingProcessor::Deserialize(Vector<const uint8_t> module_bytes,
       DeserializeNativeModule(job_->isolate_, module_bytes, wire_bytes);
   if (base::TimeTicks::IsHighResolution()) {
     base::TimeDelta duration = base::TimeTicks::Now() - start_time_;
-    auto* histogram = job_->isolate_->counters()
-                          ->wasm_streaming_deserialize_wasm_module_time();
+    auto* histogram =
+        job_->isolate_->counters()->wasm_streaming_finish_wasm_module_time();
     histogram->AddSample(static_cast<int>(duration.InMicroseconds()));
   }
 
