@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ea877e6_5a355b57",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "Please move these into promise-abstract-operations.tq. I know we may have put many things into base.tq by default in the past, but IMO base should be minimal. Things only used in a single spot (e.g. only relevant to promises) should not be in here.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d592a72d_3d9bb913",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78c8d3a_8cccef13",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e6dd3e3_eb00b020",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "This step can be removed also, it\u0027s already part of InitializeSyntheticFunctionContext.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7e432b_66418cf1",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "I don\u0027t think this is transitioning (it does not call into JS or do anything that might change the state of the world).",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8647d102_8a97cb23",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "Is the implicit context needed here?",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b0cccb_cfe41df9",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "Same here. We should only pass the context if the macro needs it.\n\nAlso this is not transitioning.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a931535_de609e2c",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "Is this resolve/reject?",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "244fc045_33e50a28",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "I think you could mark this @export and remove the CSA version.\n\nSame as above for transitioning. For all macros, please reevaluate whether they should be marked transitioning.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8318d81e_1ea68691",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "nit: please mention the type here for resolve/reject.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b2db2e_0bec5869",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "`constructor \u003d\u003d nativeContext[PROMISE_FUNCTION_INDEX]` doesn\u0027t work? I don\u0027t fully understand why we expose TaggedEqual in torque.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b96a3c_4a6db200",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "nit: please inline in L112 below.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a9ce52_2ae1cbe3",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:51:57Z",
+      "side": 1,
+      "message": "Please type the return value of CreatePromiseCapabilitiesExecutorContext instead of the UnsafeCast since you\u0027re touching that file anyways.",
+      "revId": "030ffa8ae810fcd17969a0dc4dfce2b54258308b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
