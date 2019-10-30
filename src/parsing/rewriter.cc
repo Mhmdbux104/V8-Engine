@@ -382,6 +382,12 @@ bool Rewriter::Rewrite(ParseInfo* info) {
   }
 
   ZonePtrList<Statement>* body = function->body();
+  RewriteBody(info, scope, body);
+  return true;
+}
+
+Expression* Rewriter::RewriteBody(ParseInfo* info, Scope* scope,
+                                  ZonePtrList<Statement>* body) {
   DCHECK_IMPLIES(scope->is_module_scope(), !body->is_empty());
   if (!body->is_empty()) {
     Variable* result = scope->AsDeclarationScope()->NewTemporary(
@@ -395,15 +401,17 @@ bool Rewriter::Rewrite(ParseInfo* info) {
       int pos = kNoSourcePosition;
       Expression* result_value =
           processor.factory()->NewVariableProxy(result, pos);
-      Statement* result_statement =
-          processor.factory()->NewReturnStatement(result_value, pos);
-      body->Add(result_statement, info->zone());
+      if (!info->is_repl_mode()) {
+        Statement* result_statement =
+            processor.factory()->NewReturnStatement(result_value, pos);
+        body->Add(result_statement, info->zone());
+      }
+      return result_value;
     }
 
-    if (processor.HasStackOverflow()) return false;
+    if (processor.HasStackOverflow()) return nullptr;
   }
-
-  return true;
+  return nullptr;
 }
 
 }  // namespace internal

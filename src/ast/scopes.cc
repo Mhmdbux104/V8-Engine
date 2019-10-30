@@ -110,10 +110,14 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
 }
 
 DeclarationScope::DeclarationScope(Zone* zone,
-                                   AstValueFactory* ast_value_factory)
-    : Scope(zone), function_kind_(kNormalFunction), params_(4, zone) {
+                                   AstValueFactory* ast_value_factory,
+                                   bool is_repl_mode)
+    : Scope(zone),
+      function_kind_(is_repl_mode ? kAsyncFunction : kNormalFunction),
+      params_(4, zone) {
   DCHECK_EQ(scope_type_, SCRIPT_SCOPE);
   SetDefaults();
+  is_repl_mode_scope_ = is_repl_mode;
   receiver_ = DeclareDynamicGlobal(ast_value_factory->this_string(),
                                    THIS_VARIABLE, this);
 }
@@ -672,7 +676,8 @@ Variable* DeclarationScope::DeclareFunctionVar(const AstRawString* name,
 
 Variable* DeclarationScope::DeclareGeneratorObjectVar(
     const AstRawString* name) {
-  DCHECK(is_function_scope() || is_module_scope());
+  DCHECK(is_function_scope() || is_module_scope() ||
+         (is_repl_mode_scope() && is_script_scope()));
   DCHECK_NULL(generator_object_var());
 
   Variable* result = EnsureRareData()->generator_object =
