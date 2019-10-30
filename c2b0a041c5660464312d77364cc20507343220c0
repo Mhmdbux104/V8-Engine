@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f279fc8_6ae9df88",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "This needs an update.",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650cf27a_28b8e14a",
+        "filename": "src/compiler/compiler-hints.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "Did you intentionally choose \"compiler-hints\" over \"serializer-hints\"? I think the latter is a better name since \"compiler\" is already in the directory name and the hints really are only used by the serializer component.",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb92edc_e9885e1b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "I think serialized_functions_ is a clearer name, even if the class is called SerializationMemo.",
+      "range": {
+        "startLine": 2276,
+        "startChar": 6,
+        "endLine": 2276,
+        "endChar": 26
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d69c83_6ad7c6d2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "Nit: SerializedFunction function{shared, feedback};",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbdf9ec7_bf13f5fc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "This is not an iterator, so let\u0027s maybe use the name \"entry\" instead.",
+      "range": {
+        "startLine": 2533,
+        "startChar": 48,
+        "endLine": 2533,
+        "endChar": 50
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d695f9_59d2a257",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "I should have suggested find instead of count, so that don\u0027t keep looking after the first match.\n\nToo bad that we need a closure now anyways. But nice use of equal_range!",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b24bfdce_061dee69",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "Nit: hints",
+      "range": {
+        "startLine": 2542,
+        "startChar": 19,
+        "endLine": 2542,
+        "endChar": 23
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e8af07_4e041811",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "Let\u0027s use \u0027find\u0027 here too.",
+      "range": {
+        "startLine": 2560,
+        "startChar": 30,
+        "endLine": 2560,
+        "endChar": 35
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8216b3c_124d5b84",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "Nit: put an empty line before the operator.",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbcc9bc3_ad632813",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "This order is not transitive:\n(1, 2) \u003c (2, 1) \u003c (1, 2)\n\nYou probably want to use the lexicographic ordering.\nBut we could use an unordered map instead.",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "060259df_b9ff745e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "Hmm my earlier comment still holds.",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e28ed4_dfc5aa71",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-30T17:09:54Z",
+      "side": 1,
+      "message": "I still think it would be nicer to have the serializer hold on to the arguments reference instead of passing it again to Run.",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
