@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "110b28b6_9cc4983a",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-10-30T12:15:30Z",
+      "side": 1,
+      "message": "This test will still pass without the missing mov(scratch, 0). Both halves of the comparison compare the same, because it\u0027s  comparing x and y just in different orders.\n\nYou\u0027d need a test with vectors like temp1[0] \u003d y, temp1[1] \u003d x, temp2[0] \u003d y, temp2[1] \u003d y. These two would compare Eq for the first half (y, y) and then Ne for the second half (x, y).",
+      "revId": "35aac88034349010bd3de86a35c0496f2d0c9486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
