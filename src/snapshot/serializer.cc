@@ -543,7 +543,7 @@ void Serializer::ObjectSerializer::Serialize() {
   }
 
   // We don't expect fillers.
-  DCHECK(!object_.IsFreeSpaceOrFiller());
+  DCHECK(!object_.IsFiller());
 
   if (object_.IsScript()) {
     // Clear cached line ends.

@@ -41,6 +41,10 @@ class BigIntBase : public PrimitiveHeapObject {
     return LengthBits::decode(static_cast<uint32_t>(bitfield));
   }
 
+  static inline BigIntBase unchecked_cast(Object o) {
+    return bit_cast<BigIntBase>(o);
+  }
+
   // The maximum kMaxLengthBits that the current implementation supports
   // would be kMaxInt - kSystemPointerSize * kBitsPerByte - 1.
   // Since we want a platform independent limit, choose a nice round number
@@ -72,10 +76,6 @@ class BigIntBase : public PrimitiveHeapObject {
     return FIELD_SIZE(kOptionalPaddingOffset) > 0;
   }
 
-  DECL_CAST(BigIntBase)
-  DECL_VERIFIER(BigIntBase)
-  DECL_PRINTER(BigIntBase)
-
  private:
   friend class ::v8::internal::BigInt;  // MSVC wants full namespace.
   friend class MutableBigInt;
@@ -101,6 +101,9 @@ class BigIntBase : public PrimitiveHeapObject {
   }
 
   bool is_zero() const { return length() == 0; }
+
+  // Only serves to make macros happy; other code should use IsBigInt.
+  bool IsBigIntBase() const { return true; }
 
   OBJECT_CONSTRUCTORS(BigIntBase, PrimitiveHeapObject);
 };
@@ -214,6 +217,8 @@ class BigInt : public BigIntBase {
   void ToWordsArray64(int* sign_bit, int* words64_count, uint64_t* words);
 
   DECL_CAST(BigInt)
+  DECL_VERIFIER(BigInt)
+  DECL_PRINTER(BigInt)
   void BigIntShortPrint(std::ostream& os);
 
   inline static int SizeFor(int length) {
