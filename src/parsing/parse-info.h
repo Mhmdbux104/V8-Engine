@@ -56,6 +56,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   Handle<Script> CreateScript(Isolate* isolate, Handle<String> source,
                               ScriptOriginOptions origin_options,
+                              bool repl_mode = false,
                               NativesFlag natives = NOT_NATIVES_CODE);
 
   // Either returns the ast-value-factory associcated with this ParseInfo, or
@@ -112,6 +113,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
                 set_allow_harmony_nullish)
   FLAG_ACCESSOR(kAllowHarmonyTopLevelAwait, allow_harmony_top_level_await,
                 set_allow_harmony_top_level_await)
+  FLAG_ACCESSOR(kREPLMode, is_repl_mode, set_repl_mode)
 
 #undef FLAG_ACCESSOR
 
@@ -322,6 +324,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
     kCollectSourcePositions = 1 << 28,
     kAllowHarmonyNullish = 1 << 29,
     kAllowHarmonyTopLevelAwait = 1 << 30,
+    kREPLMode = 1 << 31,
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------
