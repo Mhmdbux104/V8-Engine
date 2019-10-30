@@ -2110,7 +2110,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
     }
     case HEAP_NUMBER_TYPE: {
       os << "<HeapNumber ";
-      HeapNumber::cast(*this).HeapNumberShortPrint(os);
+      HeapNumber::cast(*this).HeapNumberPrint(os);
       os << ">";
       break;
     }
