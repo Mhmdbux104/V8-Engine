@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2c1469b_71511059",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-30T09:53:03Z",
+      "side": 1,
+      "message": "Oops, there is a bug here. The {consume_bytes} should always happen, otherwise we will detect an error after this switch, since not all bytes of the section were consumed.\nThis did not trigger in the tests, since you always pass en empty debug info section. Maybe first extend the tests to contain a non-empty debug info section after a source mapping url section, verify that this fails, then fix the bug.",
+      "revId": "4063e95f5eff5a71f6433f89afd98fca3294a283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
