@@ -184,14 +184,14 @@ class Variable final : public ZoneObject {
   typedef ThreadedList<Variable> List;
 
  private:
-  Scope* scope_;
-  const AstRawString* name_;
+  ZonePtrField<Scope> scope_;
+  ZonePtrField<const AstRawString> name_;
 
   // If this field is set, this variable references the stored locally bound
   // variable, but it might be shadowed by variable bindings introduced by
   // sloppy 'eval' calls between the reference scope (inclusive) and the
   // binding scope (exclusive).
-  Variable* local_if_not_shadowed_;
+  ZonePtrField<Variable> local_if_not_shadowed_;
   Variable* next_;
   int index_;
   int initializer_position_;

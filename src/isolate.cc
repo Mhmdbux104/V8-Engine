@@ -2329,11 +2329,14 @@ void Isolate::ThreadDataTable::RemoveAllThreads() {
   table_.clear();
 }
 
-class VerboseAccountingAllocator : public AccountingAllocator {
+template <typename ParentAllocator>
+class VerboseAccountingAllocator : public ParentAllocator {
  public:
+  template <typename... TArgs>
   VerboseAccountingAllocator(Heap* heap, size_t allocation_sample_bytes,
-                             size_t pool_sample_bytes)
-      : heap_(heap),
+                             size_t pool_sample_bytes, TArgs... args)
+      : ParentAllocator(args...),
+        heap_(heap),
         last_memory_usage_(0),
         last_pool_size_(0),
         nesting_deepth_(0),
@@ -2341,10 +2344,10 @@ class VerboseAccountingAllocator : public AccountingAllocator {
         pool_sample_bytes_(pool_sample_bytes) {}
 
   v8::internal::Segment* GetSegment(size_t size) override {
-    v8::internal::Segment* memory = AccountingAllocator::GetSegment(size);
+    v8::internal::Segment* memory = ParentAllocator::GetSegment(size);
     if (memory) {
-      size_t malloced_current = GetCurrentMemoryUsage();
-      size_t pooled_current = GetCurrentPoolSize();
+      size_t malloced_current = ParentAllocator::GetCurrentMemoryUsage();
+      size_t pooled_current = ParentAllocator::GetCurrentPoolSize();
 
       if (last_memory_usage_ + allocation_sample_bytes_ < malloced_current ||
           last_pool_size_ + pool_sample_bytes_ < pooled_current) {
@@ -2357,9 +2360,9 @@ class VerboseAccountingAllocator : public AccountingAllocator {
   }
 
   void ReturnSegment(v8::internal::Segment* memory) override {
-    AccountingAllocator::ReturnSegment(memory);
-    size_t malloced_current = GetCurrentMemoryUsage();
-    size_t pooled_current = GetCurrentPoolSize();
+    ParentAllocator::ReturnSegment(memory);
+    size_t malloced_current = ParentAllocator::GetCurrentMemoryUsage();
+    size_t pooled_current = ParentAllocator::GetCurrentPoolSize();
 
     if (malloced_current + allocation_sample_bytes_ < last_memory_usage_ ||
         pooled_current + pool_sample_bytes_ < last_pool_size_) {
@@ -2444,9 +2447,10 @@ Isolate::Isolate()
       descriptor_lookup_cache_(nullptr),
       handle_scope_implementer_(nullptr),
       unicode_cache_(nullptr),
-      allocator_(FLAG_trace_zone_stats ? new VerboseAccountingAllocator(
-                                             &heap_, 256 * KB, 128 * KB)
-                                       : new AccountingAllocator()),
+      allocator_(FLAG_trace_zone_stats
+                     ? new VerboseAccountingAllocator<AccountingAllocator>(
+                           &heap_, 256 * KB, 128 * KB)
+                     : new AccountingAllocator()),
       inner_pointer_to_code_cache_(nullptr),
       global_handles_(nullptr),
       eternal_handles_(nullptr),

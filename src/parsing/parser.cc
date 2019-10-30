@@ -1626,9 +1626,9 @@ void Parser::RewriteCatchPattern(CatchInfo* catch_info, bool* ok) {
 
     catch_info->init_block = factory()->NewBlock(8, true);
     DeclareAndInitializeVariables(catch_info->init_block, &descriptor, &decl,
-                                  &catch_info->bound_names, ok);
+                                  catch_info->bound_names, ok);
   } else {
-    catch_info->bound_names.Add(catch_info->name, zone());
+    catch_info->bound_names->Add(catch_info->name, zone());
   }
 }
 
@@ -1637,7 +1637,7 @@ void Parser::ValidateCatchBlock(const CatchInfo& catch_info, bool* ok) {
   Scope* inner_block_scope = catch_info.inner_block->scope();
   if (inner_block_scope != nullptr) {
     Declaration* decl = inner_block_scope->CheckLexDeclarationsConflictingWith(
-        catch_info.bound_names);
+        *catch_info.bound_names);
     if (decl != nullptr) {
       const AstRawString* name = decl->proxy()->raw_name();
       int position = decl->proxy()->position();
@@ -1936,7 +1936,7 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
 
     DeclareAndInitializeVariables(
         each_initialization_block, &descriptor, &decl,
-        collect_names ? &for_info->bound_names : nullptr, CHECK_OK_VOID);
+        collect_names ? for_info->bound_names : nullptr, CHECK_OK_VOID);
 
     // Annex B.3.5 prohibits the form
     // `try {} catch(e) { for (var e of {}); }`
@@ -1952,7 +1952,7 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
           auto name = catch_scope->catch_variable()->raw_name();
           // If it's a simple binding and the name is declared in the for loop.
           if (name != ast_value_factory()->dot_catch_string() &&
-              for_info->bound_names.Contains(name)) {
+              for_info->bound_names->Contains(name)) {
             ReportMessageAt(for_info->parsing_result.bindings_loc,
                             MessageTemplate::kVarRedeclaration, name);
             *ok = false;
@@ -1977,12 +1977,12 @@ Block* Parser::CreateForEachStatementTDZ(Block* init_block,
 
     init_block = factory()->NewBlock(1, false);
 
-    for (int i = 0; i < for_info.bound_names.length(); ++i) {
+    for (int i = 0; i < for_info.bound_names->length(); ++i) {
       // TODO(adamk): This needs to be some sort of special
       // INTERNAL variable that's invisible to the debugger
       // but visible to everything else.
       Declaration* tdz_decl =
-          DeclareVariable(for_info.bound_names[i], VariableMode::kLet,
+          DeclareVariable((*for_info.bound_names)[i], VariableMode::kLet,
                           kNoSourcePosition, CHECK_OK);
       tdz_decl->proxy()->var()->set_initializer_position(position());
     }
@@ -2154,11 +2154,11 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
   //    }
   //  }
 
-  DCHECK_GT(for_info.bound_names.length(), 0);
-  ZonePtrList<Variable> temps(for_info.bound_names.length(), zone());
+  DCHECK_GT(for_info.bound_names->length(), 0);
+  ZonePtrList<Variable> temps(for_info.bound_names->length(), zone());
 
   Block* outer_block =
-      factory()->NewBlock(for_info.bound_names.length() + 4, false);
+      factory()->NewBlock(for_info.bound_names->length() + 4, false);
 
   // Add statement: let/const x = i.
   outer_block->statements()->Add(init, zone());
@@ -2167,8 +2167,8 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
 
   // For each lexical variable x:
   //   make statement: temp_x = x.
-  for (int i = 0; i < for_info.bound_names.length(); i++) {
-    VariableProxy* proxy = NewUnresolved(for_info.bound_names[i]);
+  for (int i = 0; i < for_info.bound_names->length(); i++) {
+    VariableProxy* proxy = NewUnresolved((*for_info.bound_names)[i]);
     Variable* temp = NewTemporary(temp_name);
     VariableProxy* temp_proxy = factory()->NewVariableProxy(temp);
     Assignment* assignment = factory()->NewAssignment(Token::ASSIGN, temp_proxy,
@@ -2213,13 +2213,13 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
     BlockState block_state(&scope_, inner_scope);
 
     Block* ignore_completion_block =
-        factory()->NewBlock(for_info.bound_names.length() + 3, true);
-    ZonePtrList<Variable> inner_vars(for_info.bound_names.length(), zone());
+        factory()->NewBlock(for_info.bound_names->length() + 3, true);
+    ZonePtrList<Variable> inner_vars(for_info.bound_names->length(), zone());
     // For each let variable x:
     //    make statement: let/const x = temp_x.
-    for (int i = 0; i < for_info.bound_names.length(); i++) {
+    for (int i = 0; i < for_info.bound_names->length(); i++) {
       Declaration* decl = DeclareVariable(
-          for_info.bound_names[i], for_info.parsing_result.descriptor.mode,
+          (*for_info.bound_names)[i], for_info.parsing_result.descriptor.mode,
           kNoSourcePosition, CHECK_OK);
       inner_vars.Add(decl->proxy()->var(), zone());
       VariableProxy* temp_proxy = factory()->NewVariableProxy(temps.at(i));
@@ -2305,7 +2305,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
 
       // Make the comma-separated list of temp_x = x assignments.
       int inner_var_proxy_pos = scanner()->location().beg_pos;
-      for (int i = 0; i < for_info.bound_names.length(); i++) {
+      for (int i = 0; i < for_info.bound_names->length(); i++) {
         VariableProxy* temp_proxy = factory()->NewVariableProxy(temps.at(i));
         VariableProxy* proxy =
             factory()->NewVariableProxy(inner_vars.at(i), inner_var_proxy_pos);

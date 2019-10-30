@@ -11,14 +11,52 @@
 #endif
 
 #include "src/allocation.h"
+#include "src/utils.h"
 
 namespace v8 {
 namespace internal {
 
-AccountingAllocator::AccountingAllocator() : unused_segments_mutex_() {
+AccountingAllocatorBase::AccountingAllocatorBase()
+  : memory_pressure_level_(MemoryPressureLevel::kNone) {}
+
+size_t AccountingAllocatorBase::GetCurrentMemoryUsage() const {
+  return base::Relaxed_Load(&current_memory_usage_);
+}
+
+size_t AccountingAllocatorBase::GetMaxMemoryUsage() const {
+  return base::Relaxed_Load(&max_memory_usage_);
+}
+
+size_t AccountingAllocatorBase::GetCurrentPoolSize() const {
+  return base::Relaxed_Load(&current_pool_size_);
+}
+
+void AccountingAllocatorBase::IncreaseAllocatedBytes(size_t bytes) {
+  base::AtomicWord current =
+      base::Relaxed_AtomicIncrement(&current_memory_usage_, bytes);
+  base::AtomicWord max = base::Relaxed_Load(&max_memory_usage_);
+  while (current > max) {
+    max = base::Relaxed_CompareAndSwap(&max_memory_usage_, max, current);
+  }
+}
+
+void AccountingAllocatorBase::DecreaseAllocatedBytes(size_t bytes) {
+  base::Relaxed_AtomicIncrement(&current_memory_usage_,
+                                -static_cast<base::AtomicWord>(bytes));
+}
+
+void AccountingAllocatorBase::IncreasePoolSize(size_t bytes) {
+  base::Relaxed_AtomicIncrement(&current_pool_size_, bytes);
+}
+
+void AccountingAllocatorBase::DecreasePoolSize(size_t bytes) {
+  base::Relaxed_AtomicIncrement(
+      &current_pool_size_, -static_cast<base::AtomicWord>(bytes));
+}
+
+MallocAccountingAllocator::MallocAccountingAllocator() : unused_segments_mutex_() {
   static const size_t kDefaultBucketMaxSize = 5;
 
-  memory_pressure_level_.SetValue(MemoryPressureLevel::kNone);
   std::fill(unused_segments_heads_, unused_segments_heads_ + kNumberBuckets,
             nullptr);
   std::fill(unused_segments_sizes_, unused_segments_sizes_ + kNumberBuckets, 0);
@@ -26,9 +64,15 @@ AccountingAllocator::AccountingAllocator() : unused_segments_mutex_() {
             unused_segments_max_sizes_ + kNumberBuckets, kDefaultBucketMaxSize);
 }
 
-AccountingAllocator::~AccountingAllocator() { ClearPool(); }
+MallocAccountingAllocator::~MallocAccountingAllocator() {
+  PrintF("MallocAccountingAllocator stats: current_memory_usage: %ld, max_memory_usage: %ld\n",
+         current_memory_usage_, max_memory_usage_);
+  fflush(stdout);
 
-void AccountingAllocator::MemoryPressureNotification(
+  ClearPool();
+}
+
+void MallocAccountingAllocator::MemoryPressureNotification(
     MemoryPressureLevel level) {
   memory_pressure_level_.SetValue(level);
 
@@ -37,7 +81,7 @@ void AccountingAllocator::MemoryPressureNotification(
   }
 }
 
-void AccountingAllocator::ConfigureSegmentPool(const size_t max_pool_size) {
+void MallocAccountingAllocator::ConfigureSegmentPool(size_t max_pool_size) {
   // The sum of the bytes of one segment of each size.
   static const size_t full_size = (size_t(1) << (kMaxSegmentSizePower + 1)) -
                                   (size_t(1) << kMinSegmentSizePower);
@@ -71,32 +115,23 @@ void AccountingAllocator::ConfigureSegmentPool(const size_t max_pool_size) {
   }
 }
 
-Segment* AccountingAllocator::GetSegment(size_t bytes) {
-  Segment* result = GetSegmentFromPool(bytes);
-  if (result == nullptr) {
-    result = AllocateSegment(bytes);
-    if (result != nullptr) {
-      result->Initialize(bytes);
+Segment* MallocAccountingAllocator::GetSegment(size_t bytes) {
+  Segment* segment = GetSegmentFromPool(bytes);
+  if (segment == nullptr) {
+    segment = reinterpret_cast<Segment*>(AllocWithRetry(bytes));
+    if (segment != nullptr) {
+//      PrintF("AllocateSegment: requested: %ld, allocated: %ld\n", bytes, bytes);
+  //    PrintF("AllocateSegment: address: %p, requested: %ld, allocated: %ld\n",
+  //           segment, requested_bytes, bytes);
+      segment->Initialize(bytes);
+
+      IncreaseAllocatedBytes(bytes);
     }
   }
-
-  return result;
+  return segment;
 }
 
-Segment* AccountingAllocator::AllocateSegment(size_t bytes) {
-  void* memory = AllocWithRetry(bytes);
-  if (memory != nullptr) {
-    base::AtomicWord current =
-        base::Relaxed_AtomicIncrement(&current_memory_usage_, bytes);
-    base::AtomicWord max = base::Relaxed_Load(&max_memory_usage_);
-    while (current > max) {
-      max = base::Relaxed_CompareAndSwap(&max_memory_usage_, max, current);
-    }
-  }
-  return reinterpret_cast<Segment*>(memory);
-}
-
-void AccountingAllocator::ReturnSegment(Segment* segment) {
+void MallocAccountingAllocator::ReturnSegment(Segment* segment) {
   segment->ZapContents();
 
   if (memory_pressure_level_.Value() != MemoryPressureLevel::kNone) {
@@ -106,26 +141,14 @@ void AccountingAllocator::ReturnSegment(Segment* segment) {
   }
 }
 
-void AccountingAllocator::FreeSegment(Segment* memory) {
-  base::Relaxed_AtomicIncrement(&current_memory_usage_,
-                                -static_cast<base::AtomicWord>(memory->size()));
-  memory->ZapHeader();
-  free(memory);
+void MallocAccountingAllocator::FreeSegment(Segment* segment) {
+  DecreaseAllocatedBytes(segment->size());
+
+  segment->ZapHeader();
+  free(segment);
 }
 
-size_t AccountingAllocator::GetCurrentMemoryUsage() const {
-  return base::Relaxed_Load(&current_memory_usage_);
-}
-
-size_t AccountingAllocator::GetMaxMemoryUsage() const {
-  return base::Relaxed_Load(&max_memory_usage_);
-}
-
-size_t AccountingAllocator::GetCurrentPoolSize() const {
-  return base::Relaxed_Load(&current_pool_size_);
-}
-
-Segment* AccountingAllocator::GetSegmentFromPool(size_t requested_size) {
+Segment* MallocAccountingAllocator::GetSegmentFromPool(size_t requested_size) {
   if (requested_size > (1 << kMaxSegmentSizePower)) {
     return nullptr;
   }
@@ -147,8 +170,7 @@ Segment* AccountingAllocator::GetSegmentFromPool(size_t requested_size) {
       segment->set_next(nullptr);
 
       unused_segments_sizes_[power]--;
-      base::Relaxed_AtomicIncrement(
-          &current_pool_size_, -static_cast<base::AtomicWord>(segment->size()));
+      DecreasePoolSize(segment->size());
     }
   }
 
@@ -158,7 +180,7 @@ Segment* AccountingAllocator::GetSegmentFromPool(size_t requested_size) {
   return segment;
 }
 
-bool AccountingAllocator::AddSegmentToPool(Segment* segment) {
+bool MallocAccountingAllocator::AddSegmentToPool(Segment* segment) {
   size_t size = segment->size();
 
   if (size >= (1 << (kMaxSegmentSizePower + 1))) return false;
@@ -181,14 +203,14 @@ bool AccountingAllocator::AddSegmentToPool(Segment* segment) {
 
     segment->set_next(unused_segments_heads_[power]);
     unused_segments_heads_[power] = segment;
-    base::Relaxed_AtomicIncrement(&current_pool_size_, size);
+    IncreasePoolSize(size);
     unused_segments_sizes_[power]++;
   }
 
   return true;
 }
 
-void AccountingAllocator::ClearPool() {
+void MallocAccountingAllocator::ClearPool() {
   base::LockGuard<base::Mutex> lock_guard(&unused_segments_mutex_);
 
   for (size_t power = 0; power <= kMaxSegmentSizePower - kMinSegmentSizePower;
@@ -201,6 +223,50 @@ void AccountingAllocator::ClearPool() {
     }
     unused_segments_heads_[power] = nullptr;
   }
+}
+
+
+BoundedAccountingAllocator::BoundedAccountingAllocator()
+    : page_allocator_(kReservedRegionSize, kReservedRegionAlignment,
+                      AllocatePageSize()) {
+  CHECK(IsAddressAligned(page_allocator_.address(), kReservedRegionAlignment));
+}
+
+BoundedAccountingAllocator::~BoundedAccountingAllocator() {
+//  PrintF("BoundedAccountingAllocator stats: current_memory_usage: %ld, max_memory_usage: %ld\n",
+//         current_memory_usage_, max_memory_usage_);
+//  fflush(stdout);
+}
+
+Segment* BoundedAccountingAllocator::GetSegment(size_t bytes) {
+//  size_t requested_bytes = bytes;
+  Segment* segment =
+      reinterpret_cast<Segment*>(page_allocator_.AllocatePages(&bytes));
+  if (segment != nullptr) {
+//    PrintF("AllocateSegment: requested: %ld, allocated: %ld\n", requested_bytes, bytes);
+//    PrintF("AllocateSegment: address: %p, requested: %ld, allocated: %ld\n",
+//           segment, requested_bytes, bytes);
+    segment->Initialize(bytes);
+
+    IncreaseAllocatedBytes(bytes);
+  }
+  return segment;
+}
+
+void BoundedAccountingAllocator::ReturnSegment(Segment* segment) {
+  segment->ZapContents();
+  DecreaseAllocatedBytes(segment->size());
+
+  segment->ZapHeader();
+  page_allocator_.FreePages(segment);
+}
+
+void BoundedAccountingAllocator::MemoryPressureNotification(MemoryPressureLevel level) {
+  //
+}
+
+void BoundedAccountingAllocator::ConfigureSegmentPool(size_t max_pool_size) {
+
 }
 
 }  // namespace internal

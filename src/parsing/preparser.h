@@ -1438,7 +1438,7 @@ class PreParser : public ParserBase<PreParser> {
       DeclareAndInitializeVariables(
           PreParserStatement::Default(), &for_info->parsing_result.descriptor,
           &for_info->parsing_result.declarations[0],
-          collect_names ? &for_info->bound_names : nullptr, ok);
+          collect_names ? for_info->bound_names : nullptr, ok);
     }
   }
 
@@ -1446,7 +1446,7 @@ class PreParser : public ParserBase<PreParser> {
       PreParserStatement init_block, const ForInfo& for_info, bool* ok) {
     if (track_unresolved_variables_) {
       if (IsLexicalVariableMode(for_info.parsing_result.descriptor.mode)) {
-        for (auto name : for_info.bound_names) {
+        for (auto name : *for_info.bound_names) {
           scope()->DeclareVariableName(name, VariableMode::kLet);
         }
         return PreParserStatement::Default();
@@ -1462,7 +1462,7 @@ class PreParser : public ParserBase<PreParser> {
       bool* ok) {
     // See Parser::DesugarLexicalBindingsInForStatement.
     if (track_unresolved_variables_) {
-      for (auto name : for_info.bound_names) {
+      for (auto name : *for_info.bound_names) {
         inner_scope->DeclareVariableName(
             name, for_info.parsing_result.descriptor.mode);
       }

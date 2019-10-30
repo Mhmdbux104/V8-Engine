@@ -34,7 +34,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   Factory* factory = isolate()->factory();
   AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
                               isolate()->heap()->HashSeed());
-  DeclarationScope scope(zone(), &ast_factory);
+  DeclarationScope* scope = new (zone()) DeclarationScope(zone(), &ast_factory);
 
   CHECK_EQ(builder.locals_count(), 131);
   CHECK_EQ(builder.fixed_register_count(), 131);
@@ -167,11 +167,11 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   builder.CreateClosure(0, 1, NOT_TENURED);
 
   // Emit create context operation.
-  builder.CreateBlockContext(&scope);
-  builder.CreateCatchContext(reg, &scope);
-  builder.CreateFunctionContext(&scope, 1);
-  builder.CreateEvalContext(&scope, 1);
-  builder.CreateWithContext(reg, &scope);
+  builder.CreateBlockContext(scope);
+  builder.CreateCatchContext(reg, scope);
+  builder.CreateFunctionContext(scope, 1);
+  builder.CreateEvalContext(scope, 1);
+  builder.CreateWithContext(reg, scope);
 
   // Emit literal creation operations.
   builder.CreateRegExpLiteral(ast_factory.GetOneByteString("a"), 0, 0);
@@ -430,7 +430,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   builder.Return();
 
   // Generate BytecodeArray.
-  scope.SetScriptScopeInfo(factory->NewScopeInfo(1));
+  scope->SetScriptScopeInfo(factory->NewScopeInfo(1));
   ast_factory.Internalize(isolate());
   Handle<BytecodeArray> the_array = builder.ToBytecodeArray(isolate());
   CHECK_EQ(the_array->frame_size(),
