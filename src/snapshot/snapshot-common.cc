@@ -41,13 +41,14 @@ bool Snapshot::Initialize(Isolate* isolate) {
 
   const v8::StartupData* blob = isolate->snapshot_blob();
   CheckVersion(blob);
-  CHECK(VerifyChecksum(blob));
   Vector<const byte> startup_data = ExtractStartupData(blob);
   SnapshotData startup_snapshot_data(startup_data);
   Vector<const byte> read_only_data = ExtractReadOnlyData(blob);
   SnapshotData read_only_snapshot_data(read_only_data);
   StartupDeserializer startup_deserializer(&startup_snapshot_data);
+  CHECK(startup_deserializer.DecompressSuccessful());
   ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot_data);
+  CHECK(read_only_deserializer.DecompressSuccessful());
   startup_deserializer.SetRehashability(ExtractRehashability(blob));
   read_only_deserializer.SetRehashability(ExtractRehashability(blob));
   bool success =
@@ -124,12 +125,12 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   uint32_t total_length = startup_snapshot_offset;
   DCHECK(IsAligned(total_length, kPointerAlignment));
   total_length += static_cast<uint32_t>(startup_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
+  // DCHECK(IsAligned(total_length, kPointerAlignment));
   total_length += static_cast<uint32_t>(read_only_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
+  // DCHECK(IsAligned(total_length, kPointerAlignment));
   for (const auto context_snapshot : context_snapshots) {
     total_length += static_cast<uint32_t>(context_snapshot->RawData().length());
-    DCHECK(IsAligned(total_length, kPointerAlignment));
+    // DCHECK(IsAligned(total_length, kPointerAlignment));
   }
 
   ProfileDeserialization(read_only_snapshot, startup_snapshot,
@@ -192,10 +193,6 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   DCHECK_EQ(total_length, payload_offset);
   v8::StartupData result = {data, static_cast<int>(total_length)};
 
-  Checksum checksum(ChecksummedContent(&result));
-  SetHeaderValue(data, kChecksumPartAOffset, checksum.a());
-  SetHeaderValue(data, kChecksumPartBOffset, checksum.b());
-
   return result;
 }
 
@@ -203,19 +200,6 @@ uint32_t Snapshot::ExtractNumContexts(const v8::StartupData* data) {
   CHECK_LT(kNumberOfContextsOffset, data->raw_size);
   uint32_t num_contexts = GetHeaderValue(data, kNumberOfContextsOffset);
   return num_contexts;
-}
-
-bool Snapshot::VerifyChecksum(const v8::StartupData* data) {
-  base::ElapsedTimer timer;
-  if (FLAG_profile_deserialization) timer.Start();
-  uint32_t expected_a = GetHeaderValue(data, kChecksumPartAOffset);
-  uint32_t expected_b = GetHeaderValue(data, kChecksumPartBOffset);
-  Checksum checksum(ChecksummedContent(data));
-  if (FLAG_profile_deserialization) {
-    double ms = timer.Elapsed().InMillisecondsF();
-    PrintF("[Verifying snapshot checksum took %0.3f ms]\n", ms);
-  }
-  return checksum.Check(expected_a, expected_b);
 }
 
 uint32_t Snapshot::ExtractContextOffset(const v8::StartupData* data,
@@ -311,12 +295,12 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
       static_cast<uint32_t>(reservations.size()) * kUInt32Size;
   uint32_t payload_offset = kHeaderSize + reservation_size;
   uint32_t padded_payload_offset = POINTER_SIZE_ALIGN(payload_offset);
-  uint32_t size =
-      padded_payload_offset + static_cast<uint32_t>(payload->size());
-  DCHECK(IsAligned(size, kPointerAlignment));
 
-  // Allocate backing store and create result data.
-  AllocateData(size);
+  // Compressesing payload first, since the compressor allocates memory for the
+  // header.
+  uint32_t compressed_size =
+      CompressPayload(payload->data(), static_cast<uint32_t>(payload->size()),
+                      padded_payload_offset);
 
   // Zero out pre-payload data. Part of that is only used for padding.
   memset(data_, 0, padded_payload_offset);
@@ -324,15 +308,11 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
   // Set header values.
   SetMagicNumber();
   SetHeaderValue(kNumReservationsOffset, static_cast<int>(reservations.size()));
-  SetHeaderValue(kPayloadLengthOffset, static_cast<int>(payload->size()));
+  SetHeaderValue(kPayloadLengthOffset, compressed_size);
 
   // Copy reservation chunk sizes.
   CopyBytes(data_ + kHeaderSize, reinterpret_cast<byte*>(reservations.data()),
             reservation_size);
-
-  // Copy serialized data.
-  CopyBytes(data_ + padded_payload_offset, payload->data(),
-            static_cast<size_t>(payload->size()));
 }
 
 std::vector<SerializedData::Reservation> SnapshotData::Reservations() const {
@@ -348,10 +328,9 @@ Vector<const byte> SnapshotData::Payload() const {
       GetHeaderValue(kNumReservationsOffset) * kUInt32Size;
   uint32_t padded_payload_offset =
       POINTER_SIZE_ALIGN(kHeaderSize + reservations_size);
-  const byte* payload = data_ + padded_payload_offset;
   uint32_t length = GetHeaderValue(kPayloadLengthOffset);
-  DCHECK_EQ(data_ + size_, payload + length);
-  return Vector<const byte>(payload, length);
+  DCHECK_EQ(size_, padded_payload_offset + length);
+  return DecompressPayload(padded_payload_offset, length);
 }
 
 namespace {
