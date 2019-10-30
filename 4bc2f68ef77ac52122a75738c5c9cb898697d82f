@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3eef80b_3159c20b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-30T14:51:52Z",
+      "side": 1,
+      "message": "Please add your own title and land this as a separate CL (separate from the roll).\n\nPlease also refer to the bug.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "4bc2f68ef77ac52122a75738c5c9cb898697d82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d544ef_96043b52",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-10-30T14:51:52Z",
+      "side": 1,
+      "message": "nit: Maybe keep an empty line and add a line of comment.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "4bc2f68ef77ac52122a75738c5c9cb898697d82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
