@@ -410,6 +410,24 @@
     },
     {
       "key": {
+        "uuid": "51baead5_759e37b7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-30T06:45:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcc732f6_ed021068",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a507a1e0_664339b4",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
@@ -514,6 +532,24 @@
       "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79aa32b_affea360",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-30T06:45:03Z",
+      "side": 1,
+      "message": "Correct. We\u0027ll also enable this feature behind a finch flag in Chrome, so that we can easily turn it off if we find out that our prediction was incorrect and calls are way more frequent than we thought",
+      "parentUuid": "52e2cc89_27634af5",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

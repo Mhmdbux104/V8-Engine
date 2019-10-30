@@ -16,6 +16,24 @@
       "revId": "2188dce38d97d3efafa035ad95cf500f37a75e34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7284b014_52b9cdfc",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-30T06:45:03Z",
+      "side": 1,
+      "message": "Done. I also did the same thing in arm64. Is it correct?",
+      "parentUuid": "7121cf1b_82a53a75",
+      "revId": "2188dce38d97d3efafa035ad95cf500f37a75e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
