@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "785f6b59_aceed107",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T08:56:47Z",
+      "side": 1,
+      "message": "Please comment what this means. It\u0027s currently slightly unclear since there\u0027s different levels of var-args-ness in V8. For example some builtins have no concept at all of expected arg counts (kDontAdaptArgumentsSentinel). Others do, but may take an arbitrary # of args at the callsite, only to then go through the arguments adaptor. Both of these count as \u0027kAllowVarArgs\u0027, right?",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12964e53_8b532076",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T08:56:47Z",
+      "side": 1,
+      "message": "Is this ever used with return_count !\u003d 1? If not please inline this in DEFINE_PARAMETERS_VARARGS.",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5393edca_cf6edcf7",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T08:56:47Z",
+      "side": 1,
+      "message": "It\u0027s not confusing that CallVarargs is not varargs but CallTrampoline is varargs ;)",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f24ebdb_ca9b4d63",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T08:56:47Z",
+      "side": 1,
+      "message": "#ifdef DEBUG may be nice now that there\u0027s logic outside the DCHECK.",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
