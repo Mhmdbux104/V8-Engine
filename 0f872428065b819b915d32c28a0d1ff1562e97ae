@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85915a23_02264587",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4507,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-30T14:29:20Z",
+      "side": 0,
+      "message": "Smis will ignore top bits anyway. We don\u0027t need to clear them out.",
+      "range": {
+        "startLine": 4506,
+        "startChar": 14,
+        "endLine": 4507,
+        "endChar": 77
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30c95c2f_2c09fd98",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4534,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-30T14:29:20Z",
+      "side": 0,
+      "message": "Smis will ignore top bits anyway. We don\u0027t need to clear them out.",
+      "range": {
+        "startLine": 4534,
+        "startChar": 14,
+        "endLine": 4534,
+        "endChar": 32
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ca7fe52_edc19eec",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-30T14:29:20Z",
+      "side": 0,
+      "message": "Smis will ignore top bits anyway. We don\u0027t need to clear them out.",
+      "range": {
+        "startLine": 4554,
+        "startChar": 14,
+        "endLine": 4554,
+        "endChar": 34
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f859a41e_f799801d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4564,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-30T14:29:20Z",
+      "side": 0,
+      "message": "ChangeInt32ToInt64 will set the top bits accordingly. No need to truncate before that.",
+      "range": {
+        "startLine": 4564,
+        "startChar": 24,
+        "endLine": 4564,
+        "endChar": 44
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d839157_aefc46ed",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4572,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-30T14:29:20Z",
+      "side": 0,
+      "message": "Int32 will ignore top bits anyway.",
+      "range": {
+        "startLine": 4572,
+        "startChar": 27,
+        "endLine": 4572,
+        "endChar": 47
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
