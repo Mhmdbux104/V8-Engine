@@ -22,6 +22,30 @@
       "revId": "afac3ea14967172f184ebe37c0023d9bfbfd36d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8060fb86_19e7bdae",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-30T10:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ffc0d8_70947a67",
+      "range": {
+        "startLine": 60,
+        "startChar": 47,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "afac3ea14967172f184ebe37c0023d9bfbfd36d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
