@@ -9,6 +9,7 @@
 #include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/compiler/access-info.h"
+#include "src/compiler/compiler-hints.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/processed-feedback.h"
 #include "src/compiler/refs-map.h"
@@ -179,6 +180,15 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   StringRef GetTypedArrayStringTag(ElementsKind kind);
 
+  bool ShouldBeSerializedForCompilation(const SharedFunctionInfoRef& shared,
+                                        const FeedbackVectorRef& feedback,
+                                        const HintsVector& arguments) const;
+  void SetSerializedForCompilation(const SharedFunctionInfoRef& shared,
+                                   const FeedbackVectorRef& feedback,
+                                   const HintsVector& arguments);
+  bool IsSerializedForCompilation(const SharedFunctionInfoRef& shared,
+                                  const FeedbackVectorRef& feedback) const;
+
   std::ostream& Trace() const;
   void IncrementTracingIndentation();
   void DecrementTracingIndentation();
@@ -239,6 +249,28 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       property_access_infos_;
 
   ZoneVector<ObjectData*> typed_array_string_tags_;
+
+  struct SerializedFunction {
+    SharedFunctionInfoRef shared;
+    FeedbackVectorRef feedback;
+    bool operator<(const SerializedFunction& other) const {
+      if (shared.object().address() < other.shared.object().address())
+        return true;
+      return feedback.object().address() < other.feedback.object().address();
+    }
+  };
+  ZoneMultimap<SerializedFunction, HintsVector> serialization_memos_;
+  struct SerializationMemo {
+    SerializedFunction function;
+    HintsVector arguments;
+
+    bool operator==(const SerializationMemo& other) const {
+      if (!function.shared.equals(other.function.shared) ||
+          !function.feedback.equals(other.function.feedback))
+        return false;
+      return arguments == other.arguments;
+    }
+  };
 
   static const size_t kMinimalRefsBucketCount = 8;     // must be power of 2
   static const size_t kInitialRefsBucketCount = 1024;  // must be power of 2
