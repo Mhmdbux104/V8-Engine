@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba1755fb_8b133f81",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-30T09:05:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "785f6b59_aceed107",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12964e53_8b532076",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-10-30T08:56:47Z",
       "side": 1,
       "message": "Is this ever used with return_count !\u003d 1? If not please inline this in DEFINE_PARAMETERS_VARARGS.",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d877f5b1_fcd7e01e",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-30T09:05:36Z",
+      "side": 1,
+      "message": "I tried to keep it consistent with DEFINE_PARAMETERS_NO_CONTEXT, which is also never used with return_count !\u003d 1, so I guess I should change it for both?",
+      "parentUuid": "12964e53_8b532076",
       "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -64,6 +100,24 @@
       "writtenOn": "2019-10-30T08:56:47Z",
       "side": 1,
       "message": "#ifdef DEBUG may be nice now that there\u0027s logic outside the DCHECK.",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cef60af_81ca3b14",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-30T09:05:36Z",
+      "side": 1,
+      "message": "How about actually turning DCHECK into CHECK? These are not expensive and run in mksnapshot only anyway.",
+      "parentUuid": "7f24ebdb_ca9b4d63",
       "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
