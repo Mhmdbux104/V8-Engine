@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92d9edd5_f76efa6a",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-30T04:38:52Z",
+      "side": 1,
+      "message": "This is confusing i.e using StackSlot instead of HalfStackSlot method, does this work because GetStackSlot has a fixed default size?",
+      "revId": "27b696aa111d85bbe3d219e70d6eed7a7eb74d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97146d79_5f20dfe5",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-10-30T04:38:52Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this Movss is actually needed here? The src/dst are both XMM Registers.",
+      "revId": "27b696aa111d85bbe3d219e70d6eed7a7eb74d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
