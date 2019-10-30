@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7528f921_9337bccd",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-30T16:59:00Z",
+      "side": 1,
+      "message": "Please delete.\n\nThe Chromium style guide dislikes this, and says: \"Attempting to handle a DCHECK() failure is a statement that the DCHECK() can fail, which contradicts the point of writing the DCHECK().\" The idea is that (D)CHECK are for impossible \u0026 non-recoverable conditions, while this one is 1, possible (all you need is an embedder dev misunderstanding the API). 2, and it\u0027s recovered from just fine.\n\nRef: https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#check_dcheck_and-notreached\n\n\n(I personally am not super fond of that rule, but best as I can tell this is applied consistently in our code base.)",
+      "range": {
+        "startLine": 1657,
+        "startChar": 2,
+        "endLine": 1657,
+        "endChar": 76
+      },
+      "revId": "e19ae7a2dd729e5a350dd48a1040349c4a456797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db7ec5a8_1efd3f17",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-30T16:59:00Z",
+      "side": 1,
+      "message": "This seems wrong. If this if is false, won\u0027t we run straight into the UNREACHABLE?\n\n(I\u0027m surprised the compiler let\u0027s us do this, anyhow.)",
+      "range": {
+        "startLine": 1711,
+        "startChar": 1,
+        "endLine": 1711,
+        "endChar": 44
+      },
+      "revId": "e19ae7a2dd729e5a350dd48a1040349c4a456797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df42324e_34c4b90e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-10-30T16:59:00Z",
+      "side": 1,
+      "message": "Hrm. These are nested ifs, three levels deep. Can we flatten this?\n\n(I take it it\u0027s a bit of a matter of taste whether \"deep\" ifs or sequences of if(..) returns are more easily readable, but I think in this case both I \u0026 our style guide agree on the sequence of if()-returns.",
+      "range": {
+        "startLine": 1713,
+        "startChar": 3,
+        "endLine": 1724,
+        "endChar": 0
+      },
+      "revId": "e19ae7a2dd729e5a350dd48a1040349c4a456797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
