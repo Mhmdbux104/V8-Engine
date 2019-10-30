@@ -11,6 +11,7 @@
 
 #include "src/base/atomic-utils.h"
 #include "src/base/bits.h"
+#include "src/heap/worklist.h"
 #include "src/objects/compressed-slots.h"
 #include "src/objects/slots.h"
 #include "src/utils/allocation.h"
@@ -20,6 +21,19 @@ namespace v8 {
 namespace internal {
 
 enum SlotCallbackResult { KEEP_SLOT, REMOVE_SLOT };
+
+class BucketRef {
+  Address chunk_start_;
+  size_t bucket_index_;
+
+ public:
+  BucketRef(Address chunk_start, size_t bucket_index)
+      : chunk_start_(chunk_start), bucket_index_(bucket_index) {}
+  BucketRef() : chunk_start_(kNullAddress), bucket_index_(0) {}
+
+  Address chunk_start() { return chunk_start_; }
+  size_t bucket_index() { return bucket_index_; }
+};
 
 // Data structure for maintaining a set of slots in a standard (non-large)
 // page.
@@ -250,14 +264,73 @@ class SlotSet {
     return new_count;
   }
 
-  void FreeEmptyBuckets(size_t buckets) {
+  template <typename Callback>
+  size_t IterateAndTrackEmptyBuckets(
+      Address chunk_start, size_t buckets, Callback callback,
+      Worklist<BucketRef, 8>::View empty_buckets) {
+    size_t new_count = 0;
+    for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
+      Bucket* bucket = LoadBucket(bucket_index);
+      if (bucket != nullptr) {
+        size_t in_bucket_count = 0;
+        size_t cell_offset = bucket_index << kBitsPerBucketLog2;
+        for (int i = 0; i < kCellsPerBucket; i++, cell_offset += kBitsPerCell) {
+          uint32_t cell = bucket->LoadCell(i);
+          if (cell) {
+            uint32_t old_cell = cell;
+            uint32_t mask = 0;
+            while (cell) {
+              int bit_offset = base::bits::CountTrailingZeros(cell);
+              uint32_t bit_mask = 1u << bit_offset;
+              Address slot = (cell_offset + bit_offset) << kTaggedSizeLog2;
+              if (callback(MaybeObjectSlot(chunk_start + slot)) == KEEP_SLOT) {
+                ++in_bucket_count;
+              } else {
+                mask |= bit_mask;
+              }
+              cell ^= bit_mask;
+            }
+            uint32_t new_cell = old_cell & ~mask;
+            if (old_cell != new_cell) {
+              bucket->ClearCellBits(i, mask);
+            }
+          }
+        }
+        if (in_bucket_count == 0) {
+          empty_buckets.Push(BucketRef(chunk_start, bucket_index));
+        }
+        new_count += in_bucket_count;
+      }
+    }
+    return new_count;
+  }
+
+  bool FreeEmptyBuckets(size_t buckets) {
     for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
       Bucket* bucket = LoadBucket(bucket_index);
       if (bucket != nullptr) {
         if (bucket->IsEmpty()) {
           ReleaseBucket(bucket_index);
+        } else {
+          return false;
         }
       }
+    }
+
+    return true;
+  }
+
+  bool FreeBucketIfEmpty(size_t bucket_index) {
+    Bucket* bucket = LoadBucket(bucket_index);
+    if (bucket != nullptr) {
+      if (bucket->IsEmpty()) {
+        ReleaseBucket(bucket_index);
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return true;
     }
   }
 
