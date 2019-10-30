@@ -4439,7 +4439,7 @@ void MinorMarkCompactCollector::CollectGarbage() {
 
   RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
       heap(), [](MemoryChunk* chunk) {
-        RememberedSet<OLD_TO_NEW>::FreeEmptyBuckets(chunk);
+        RememberedSet<OLD_TO_NEW>::FreeAllEmptyBuckets(chunk);
       });
 
   heap()->account_external_memory_concurrently_freed();
