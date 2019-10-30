@@ -117,7 +117,7 @@ Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
 
 Node* ProxiesCodeStubAssembler::CreateProxyRevokeFunctionContext(
     Node* proxy, Node* native_context) {
-  TNode<HeapObject> const context =
+  const TNode<HeapObject> context =
       Allocate(FixedArray::SizeFor(kProxyContextLength));
   TNode<Map> map = CAST(
       LoadContextElement(native_context, Context::FUNCTION_CONTEXT_MAP_INDEX));
@@ -130,7 +130,7 @@ Node* ProxiesCodeStubAssembler::CreateProxyRevokeFunctionContext(
 
 TNode<JSFunction> ProxiesCodeStubAssembler::AllocateProxyRevokeFunction(
     TNode<Context> context, TNode<JSProxy> proxy) {
-  TNode<NativeContext> const native_context = LoadNativeContext(context);
+  const TNode<NativeContext> native_context = LoadNativeContext(context);
 
   const TNode<Context> proxy_context =
       CAST(CreateProxyRevokeFunctionContext(proxy, native_context));
