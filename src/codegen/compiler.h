@@ -148,6 +148,8 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
                                  ParseRestriction restriction,
                                  int parameters_end_pos);
 
+  enum class REPLMode { kYes, kNo };
+
   // Create a shared function info object for a String source.
   static MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScript(
       Isolate* isolate, Handle<String> source,
@@ -155,7 +157,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
       v8::Extension* extension, ScriptData* cached_data,
       ScriptCompiler::CompileOptions compile_options,
       ScriptCompiler::NoCacheReason no_cache_reason,
-      NativesFlag is_natives_code);
+      NativesFlag is_natives_code, REPLMode repl_mode = REPLMode::kNo);
 
   // Create a shared function info object for a Script source that has already
   // been parsed and possibly compiled on a background thread while being loaded

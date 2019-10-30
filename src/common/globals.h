@@ -1194,7 +1194,17 @@ enum VariableLocation : uint8_t {
   // A named slot in a module's export table.
   MODULE,
 
-  kLastVariableLocation = MODULE
+  // Same as CONTEXT this is an indexed slot in a script context. index() is
+  // the variable index in the context object on the heap, starting at 0.
+  // Important: REPL_GLOBAL variables from different scripts with the
+  //            same name share a single context slot. Every context will
+  //            reserve a slot, but only one will be used.
+  // REPL_GLOBAL variables are stored in contexts, but accessed like
+  // globals, i.e. they always require a lookup at runtime to find the right
+  // context slot.
+  REPL_GLOBAL,
+
+  kLastVariableLocation = REPL_GLOBAL
 };
 
 // ES6 specifies declarative environment records with mutable and immutable

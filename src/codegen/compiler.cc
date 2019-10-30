@@ -1171,6 +1171,10 @@ bool Compiler::Analyze(ParseInfo* parse_info) {
           : RuntimeCallCounterId::kCompileAnalyse);
   if (!Rewriter::Rewrite(parse_info)) return false;
   if (!DeclarationScope::Analyze(parse_info)) return false;
+
+  if (parse_info->is_repl_mode()) {
+    DeclarationScope::RewriteReplGlobalVariables(parse_info);
+  }
   return true;
 }
 
@@ -1304,6 +1308,7 @@ bool Compiler::Compile(Handle<SharedFunctionInfo> shared_info,
   // Set up parse info.
   ParseInfo parse_info(isolate, shared_info);
   parse_info.set_lazy_compile();
+  parse_info.set_repl_mode(shared_info->is_repl_mode());
 
   // Check if the compiler dispatcher has shared_info enqueued for compile.
   CompilerDispatcher* dispatcher = isolate->compiler_dispatcher();
@@ -1987,7 +1992,8 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     const Compiler::ScriptDetails& script_details,
     ScriptOriginOptions origin_options, v8::Extension* extension,
     ScriptData* cached_data, ScriptCompiler::CompileOptions compile_options,
-    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives) {
+    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives,
+    REPLMode repl_mode) {
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
 
   if (compile_options == ScriptCompiler::kNoCompileOptions ||
@@ -2051,9 +2057,11 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
 
   if (maybe_result.is_null()) {
     ParseInfo parse_info(isolate);
+    parse_info.set_repl_mode(repl_mode == REPLMode::kYes);
     // No cache entry found compile the script.
     NewScript(isolate, &parse_info, source, script_details, origin_options,
               natives);
+    DCHECK_EQ(parse_info.is_repl_mode(), parse_info.script()->is_repl_mode());
 
     // Compile the function and add it to the isolate cache.
     if (origin_options.IsModule()) parse_info.set_module();

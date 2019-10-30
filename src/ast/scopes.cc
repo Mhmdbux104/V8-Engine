@@ -301,6 +301,7 @@ void Scope::SetDefaults() {
   private_name_lookup_skips_outer_class_ = false;
 
   must_use_preparsed_scope_data_ = false;
+  is_repl_mode_scope_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -1555,6 +1556,18 @@ void DeclarationScope::AnalyzePartially(Parser* parser,
   unresolved_list_ = std::move(new_unresolved_list);
 }
 
+void DeclarationScope::RewriteReplGlobalVariables(ParseInfo* info) {
+  DCHECK_NOT_NULL(info->literal());
+  DeclarationScope* scope = info->literal()->scope();
+
+  DCHECK_IMPLIES(scope->is_repl_mode_scope(), scope->is_script_scope());
+  if (!scope->is_repl_mode_scope()) return;
+
+  for (Variable* local : scope->locals_) {
+    local->RewriteLocationForRepl();
+  }
+}
+
 #ifdef DEBUG
 namespace {
 
@@ -1603,6 +1616,9 @@ void PrintLocation(Variable* var) {
       break;
     case VariableLocation::MODULE:
       PrintF("module");
+      break;
+    case VariableLocation::REPL_GLOBAL:
+      PrintF("repl global[%d]", var->index());
       break;
   }
 }
@@ -2151,7 +2167,6 @@ bool Scope::MustAllocateInContext(Variable* var) {
   }
   return var->has_forced_context_allocation() || inner_scope_calls_eval_;
 }
-
 
 void Scope::AllocateStackSlot(Variable* var) {
   if (is_block_scope()) {
