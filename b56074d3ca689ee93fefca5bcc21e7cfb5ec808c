@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b585b42c_a40bbcd1",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Would it be better if this was a kJSPromiseHasHandlerMask check similar Status()?",
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d867437d_42f6d40e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Should this be Zero?",
+      "range": {
+        "startLine": 1184,
+        "startChar": 23,
+        "endLine": 1184,
+        "endChar": 26
+      },
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d08448d_e2495fae",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "this could be part of the typescwitch or the while condition, no?",
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e92c0f_3caae325",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Instead of Undefined, can we goto a NotFound label? Then we can eliminate several WordEqual(UndefinedConstant, maybeContext) in the caller of this",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c358cd1_bbb802d3",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Isn\u0027t this generating code to do this check at runtime? In the CSA version we do the check at compile time, so we generate specialized code for the two cases",
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79033c55_5e635313",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Similar to above this should also be compile time, not runtime",
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ab7474_2ab2b8f1",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Zero?",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c75375_50983af0",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Is current \u003d\u003d kZero a better check than this? WordEqual vs BitShift + compare (for TaggedIsSmi)\n\nAdditionally, can this be while(current !\u003d kZero) instead of while(true)?",
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e7c621_088fbda2",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Can this be while (current !\u003d kZero)",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f29086_4d2babbb",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-10-30T13:59:47Z",
+      "side": 1,
+      "message": "Is this required?",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 10
+      },
+      "revId": "b56074d3ca689ee93fefca5bcc21e7cfb5ec808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
