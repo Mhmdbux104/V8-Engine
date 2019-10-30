@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d7b20dd_bc694cac",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-30T21:55:43Z",
+      "side": 1,
+      "message": "You can write JSAny here. Smi|Object doesn\u0027t really make sense, since Object already contains Smi. What you write here doesn\u0027t matter semantically though, it\u0027s just about readability.",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "085838d3c3fc056bc251393804cc35405e9f1db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
