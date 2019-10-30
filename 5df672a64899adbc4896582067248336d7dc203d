@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ea232f1_e7a8c99c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-30T12:11:24Z",
+      "side": 0,
+      "message": "It seems like the wasm_streaming_deserialize_wasm_module_time counter is dead after this change. Please remove it, and separately remove it from the histograms definition in chromium. This does not need to happen in any specific order, but the data will only show up in UMA if there are matching definitions in v8 and in the histograms.xml.",
+      "revId": "5df672a64899adbc4896582067248336d7dc203d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

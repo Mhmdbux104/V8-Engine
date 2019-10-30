@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9f5b9dd_2f3262a2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-30T12:11:24Z",
+      "side": 1,
+      "message": "WDYT about moving this down into AsyncCompileJob::FinishCompile? It\u0027s called shortly after this code (a few lines below), and it already has a check (\"is_after_deserialization\"). If we move it there, we can use the same {start_time_} as for the other timers, which should give better numbers. That counter will only start running when the start of the code section is reached, so you do not time making the connection and receiving the first few sections.",
+      "revId": "6b3313f16d1e43f89768adecf30bc3634967cc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
