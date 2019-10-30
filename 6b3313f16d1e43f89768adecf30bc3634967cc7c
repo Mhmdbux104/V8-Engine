@@ -16,6 +16,24 @@
       "revId": "6b3313f16d1e43f89768adecf30bc3634967cc7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6daf0e_fe715769",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-30T21:17:10Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a good idea. I added a start_time field to AsyncCompileJob and initialize it when the callback is created, so they should be very close to identical.",
+      "parentUuid": "d9f5b9dd_2f3262a2",
+      "revId": "6b3313f16d1e43f89768adecf30bc3634967cc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

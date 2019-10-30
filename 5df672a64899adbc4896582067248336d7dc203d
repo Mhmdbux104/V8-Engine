@@ -16,6 +16,24 @@
       "revId": "5df672a64899adbc4896582067248336d7dc203d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f00f0f_ef235201",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-30T21:17:10Z",
+      "side": 0,
+      "message": "I wasn\u0027t sure whether this required the histogram to be removed first. Done.",
+      "parentUuid": "7ea232f1_e7a8c99c",
+      "revId": "5df672a64899adbc4896582067248336d7dc203d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
