@@ -58,12 +58,46 @@ std::ostream& operator<<(std::ostream& os, const RuntimeFunction& b) {
 
 std::ostream& operator<<(std::ostream& os, const GenericCallable& g) {
   os << "generic " << g.name() << "<";
-  PrintCommaSeparatedList(
-      os, g.generic_parameters(),
-      [](const Identifier* identifier) { return identifier->value; });
+  PrintCommaSeparatedList(os, g.generic_parameters(),
+                          [](const GenericParameter& identifier) {
+                            return identifier.name->value;
+                          });
   os << ">";
 
   return os;
+}
+
+base::Optional<std::string> FindConstraintViolation(
+    std::vector<const Type*> types,
+    std::vector<base::Optional<const Type*>> constraints) {
+  DCHECK_EQ(constraints.size(), types.size());
+  for (size_t i = 0; i < types.size(); ++i) {
+    if (constraints[i] && !types[i]->IsSubtypeOf(*constraints[i]))
+      return {ToString("Could not instantiate generic, expected ", *types[i],
+                       " to be a subtype of ", **constraints[i], ".")};
+  }
+  return base::nullopt;
+}
+
+void CheckConstraints(std::vector<const Type*> types,
+                      std::vector<base::Optional<const Type*>> constraints) {
+  if (auto violation = FindConstraintViolation(types, constraints)) {
+    Error(*violation);
+  }
+}
+
+std::vector<base::Optional<const Type*>> ComputeConstraints(
+    Scope* scope, const GenericParameters& parameters) {
+  CurrentScope::Scope scope_scope(scope);
+  std::vector<base::Optional<const Type*>> result;
+  for (const GenericParameter& parameter : parameters) {
+    if (parameter.constraint) {
+      result.push_back(TypeVisitor::ComputeType(*parameter.constraint));
+    } else {
+      result.push_back(base::nullopt);
+    }
+  }
+  return result;
 }
 
 TypeArgumentInference GenericCallable::InferSpecializationTypes(
@@ -79,6 +113,12 @@ TypeArgumentInference GenericCallable::InferSpecializationTypes(
   TypeArgumentInference inference(generic_parameters(),
                                   explicit_specialization_types,
                                   explicit_parameters, arguments);
+  if (!inference.HasFailed()) {
+    if (auto violation = FindConstraintViolation(inference.GetResult(),
+                                                 ComputeConstraints())) {
+      inference.Fail(*violation);
+    }
+  }
   return inference;
 }
 
