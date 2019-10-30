@@ -1,4 +1,4 @@
-// Copyright 2017 the V8 project authors. All rights reserved.
+// Copyright 2017 the V8 project authors. All rights reserved.c
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 #include <stdlib.h>
@@ -14,14 +14,12 @@
 
 #include "test/cctest/cctest.h"
 
-using v8::internal::AccountingAllocator;
-
-using v8::IdleTask;
-using v8::Isolate;
-using v8::Task;
-
 #include "src/allocation.h"
+#include "src/bounded-page-allocator.h"
 #include "src/zone/accounting-allocator.h"
+
+namespace v8 {
+namespace internal {
 
 // ASAN isn't configured to return nullptr, so skip all of these tests.
 #if !defined(V8_USE_ADDRESS_SANITIZER) && !defined(MEMORY_SANITIZER) && \
@@ -97,6 +95,15 @@ void OnAlignedAllocOOM(const char* location, const char* message) {
 
 TEST(AccountingAllocatorOOM) {
   AllocationPlatform platform;
+  constexpr bool is_malloc_allocator =
+      std::is_same<AccountingAllocator, MallocAccountingAllocator>::value;
+  constexpr bool is_bounded_region_allocator =
+      std::is_same<AccountingAllocator, BoundedAccountingAllocator>::value;
+
+  CHECK(is_malloc_allocator || is_bounded_region_allocator);
+  // Bounded region allocator does not call platform oom callback.
+  if (is_bounded_region_allocator) return;
+
   v8::internal::AccountingAllocator allocator;
   CHECK(!platform.oom_callback_called);
   v8::internal::Segment* result = allocator.GetSegment(GetHugeMemoryAmount());
@@ -161,5 +168,48 @@ TEST(AlignedAllocVirtualMemoryOOM) {
   CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
 }
 
+struct TestPage {
+  void* memory;
+  size_t size;
+};
+
+TEST(BoundedPageAllocator) {
+  AllocationPlatform platform;
+
+  const size_t kPageSize = 4 * KB;
+  const int kPageCount = 16;
+  std::array<TestPage, kPageCount> allocated_pages;
+  BoundedPageAllocator allocator(kPageCount * kPageSize, kPageSize, kPageSize);
+
+  for (int i = 0; i < kPageCount; i++) {
+    size_t size = kPageSize;
+    void* memory = allocator.AllocatePages(&size);
+    CHECK_NOT_NULL(memory);
+    CHECK_EQ(size, kPageSize);
+    allocated_pages[i] = TestPage{memory, size};
+  }
+  {
+    size_t size = kPageSize;
+    void* memory = allocator.AllocatePages(&size);
+    CHECK_NULL(memory);
+  }
+
+  for (int i = 0; i < kPageCount; i++) {
+    TestPage* page = &allocated_pages[i];
+    allocator.FreePages(page->memory);
+  }
+
+  for (int i = 0; i < kPageCount; i++) {
+    size_t size = kPageSize;
+    void* memory = allocator.AllocatePages(&size);
+    CHECK_NOT_NULL(memory);
+    CHECK_EQ(size, kPageSize);
+    allocated_pages[i] = TestPage{memory, size};
+  }
+}
+
 #endif  // !defined(V8_USE_ADDRESS_SANITIZER) && !defined(MEMORY_SANITIZER) &&
         // !defined(THREAD_SANITIZER)
+
+}  // namespace internal
+}  // namespace v8

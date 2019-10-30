@@ -133,6 +133,7 @@ class AstConsString final : public ZoneObject {
       // We're putting the new string to the head of the list, meaning
       // the string segments will be in reverse order.
       Segment* tmp = new (zone->New(sizeof(Segment))) Segment;
+//      Segment* tmp = ZONE_NEW(zone, Segment);
       *tmp = segment_;
       segment_.next = tmp;
     }

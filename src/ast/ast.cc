@@ -967,7 +967,7 @@ Literal* AstNodeFactory::NewNumberLiteral(double number, int pos) {
   if (DoubleToSmiInteger(number, &int_value)) {
     return NewSmiLiteral(int_value, pos);
   }
-  return new (zone_) Literal(number, pos);
+  return ZONE_NEW(zone_, Literal, number, pos);
 }
 
 const char* CallRuntime::debug_name() {
@@ -993,6 +993,9 @@ ZonePtrList<const AstRawString>* BreakableStatement::labels() const {
 }
 
 #undef RETURN_LABELS
+
+// static_assert(sizeof(VariableProxy) == 4 * kInt32Size,
+//              "Unexpected VariableProxy size");
 
 }  // namespace internal
 }  // namespace v8

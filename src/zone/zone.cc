@@ -49,13 +49,15 @@ Zone::~Zone() {
   DCHECK_EQ(segment_bytes_allocated_, 0);
 }
 
-void* Zone::New(size_t size) {
+void* Zone::New(size_t size, size_t alignment) {
   CHECK(!sealed_);
 
   // Round up the requested size to fit the alignment.
-  size = RoundUp(size, kAlignmentInBytes);
+  alignment = RoundUp(alignment, kMinAlignmentInBytes);
+  size = RoundUp(size, alignment);
 
   // Check if the requested size is available without expanding.
+  position_ = RoundUp(position_, alignment);
   Address result = position_;
 
   const size_t size_with_redzone = size + kASanRedzoneBytes;
@@ -72,7 +74,7 @@ void* Zone::New(size_t size) {
                             kASanRedzoneBytes);
 
   // Check that the result has the proper alignment and return it.
-  DCHECK(IsAddressAligned(result, kAlignmentInBytes, 0));
+  DCHECK(IsAddressAligned(result, kMinAlignmentInBytes));
   allocation_size_ += size;
   return reinterpret_cast<void*>(result);
 }
@@ -114,7 +116,7 @@ Segment* Zone::NewSegment(size_t requested_size) {
 Address Zone::NewExpand(size_t size) {
   // Make sure the requested size is already properly aligned and that
   // there isn't enough room in the Zone to satisfy the request.
-  DCHECK_EQ(size, RoundDown(size, kAlignmentInBytes));
+  DCHECK_EQ(size, RoundDown(size, kMinAlignmentInBytes));
   DCHECK(limit_ - position_ < size);
 
   // Compute the new segment size. We use a 'high water mark'
@@ -123,21 +125,20 @@ Address Zone::NewExpand(size_t size) {
   // is to avoid excessive malloc() and free() overhead.
   Segment* head = segment_head_;
   const size_t old_size = (head == nullptr) ? 0 : head->size();
-  static const size_t kSegmentOverhead = sizeof(Segment) + kAlignmentInBytes;
-  const size_t new_size_no_overhead = size + (old_size << 1);
-  size_t new_size = kSegmentOverhead + new_size_no_overhead;
+  const size_t kSegmentOverhead = RoundUp(sizeof(Segment), kAlignmentInBytes);
   const size_t min_new_size = kSegmentOverhead + size;
+  size_t new_size = Max(kMinimumSegmentSize,
+                        base::bits::RoundUpToPowerOfTwo(min_new_size + old_size));
   // Guard against integer overflow.
-  if (new_size_no_overhead < size || new_size < kSegmentOverhead) {
+  if (min_new_size < kSegmentOverhead || new_size < size) {
     V8::FatalProcessOutOfMemory(nullptr, "Zone");
     return kNullAddress;
   }
   if (segment_size_ == SegmentSize::kLarge) {
     new_size = kMaximumSegmentSize;
   }
-  if (new_size < kMinimumSegmentSize) {
-    new_size = kMinimumSegmentSize;
-  } else if (new_size > kMaximumSegmentSize) {
+  DCHECK_GE(new_size, kMinimumSegmentSize);
+  if (new_size > kMaximumSegmentSize) {
     // Limit the size of new segments to avoid growing the segment size
     // exponentially, thus putting pressure on contiguous virtual address space.
     // All the while making sure to allocate a segment large enough to hold the

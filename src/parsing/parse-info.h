@@ -14,6 +14,7 @@
 #include "src/handles.h"
 #include "src/parsing/preparsed-scope-data.h"
 #include "src/pending-compilation-error-handler.h"
+#include "src/zone/zone.h"
 
 namespace v8 {
 
@@ -21,7 +22,6 @@ class Extension;
 
 namespace internal {
 
-class AccountingAllocator;
 class AstRawString;
 class AstStringConstants;
 class AstValueFactory;

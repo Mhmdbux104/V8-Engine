@@ -7,45 +7,81 @@
 
 #include "include/v8-platform.h"
 #include "include/v8.h"
+#include "src/allocation.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/atomicops.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/semaphore.h"
 #include "src/base/platform/time.h"
+#include "src/bounded-page-allocator.h"
 #include "src/zone/zone-segment.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
 
 namespace v8 {
 namespace internal {
 
-class V8_EXPORT_PRIVATE AccountingAllocator {
+class AccountingAllocatorBase {
  public:
-  static const size_t kMaxPoolSize = 8ul * KB;
+  static constexpr size_t kMaxPoolSize = 8ul * KB;
 
-  AccountingAllocator();
-  virtual ~AccountingAllocator();
+  AccountingAllocatorBase();
+  virtual ~AccountingAllocatorBase() = default;
 
   // Gets an empty segment from the pool or creates a new one.
-  virtual Segment* GetSegment(size_t bytes);
+  virtual Segment* GetSegment(size_t bytes) = 0;
+
   // Return unneeded segments to either insert them into the pool or release
   // them if the pool is already full or memory pressure is high.
-  virtual void ReturnSegment(Segment* memory);
+  virtual void ReturnSegment(Segment* memory) = 0;
 
   size_t GetCurrentMemoryUsage() const;
   size_t GetMaxMemoryUsage() const;
 
   size_t GetCurrentPoolSize() const;
 
-  void MemoryPressureNotification(MemoryPressureLevel level);
+  virtual void MemoryPressureNotification(MemoryPressureLevel level) = 0;
+
   // Configures the zone segment pool size limits so the pool does not
   // grow bigger than max_pool_size.
-  // TODO(heimbuef): Do not accept segments to pool that are larger than
-  // their size class requires. Sometimes the zones generate weird segments.
-  void ConfigureSegmentPool(const size_t max_pool_size);
+  virtual void ConfigureSegmentPool(size_t max_pool_size) = 0;
 
   virtual void ZoneCreation(const Zone* zone) {}
   virtual void ZoneDestruction(const Zone* zone) {}
+
+ protected:
+  inline void IncreaseAllocatedBytes(size_t bytes);
+  inline void DecreaseAllocatedBytes(size_t bytes);
+
+  inline void IncreasePoolSize(size_t bytes);
+  inline void DecreasePoolSize(size_t bytes);
+
+  base::AtomicWord current_memory_usage_ = 0;
+  base::AtomicWord max_memory_usage_ = 0;
+  base::AtomicWord current_pool_size_ = 0;
+
+  base::AtomicValue<MemoryPressureLevel> memory_pressure_level_;
+
+  DISALLOW_COPY_AND_ASSIGN(AccountingAllocatorBase);
+};
+
+class V8_EXPORT_PRIVATE MallocAccountingAllocator : public AccountingAllocatorBase {
+ public:
+  MallocAccountingAllocator();
+  ~MallocAccountingAllocator() override;
+
+  // Gets an empty segment from the pool or creates a new one.
+  Segment* GetSegment(size_t bytes) override;
+
+  // Return unneeded segments to either insert them into the pool or release
+  // them if the pool is already full or memory pressure is high.
+  void ReturnSegment(Segment* memory) override;
+
+  void MemoryPressureNotification(MemoryPressureLevel level) override;
+
+  // TODO(heimbuef): Do not accept segments to pool that are larger than
+  // their size class requires. Sometimes the zones generate weird segments.
+  void ConfigureSegmentPool(size_t max_pool_size) override;
 
  private:
   FRIEND_TEST(Zone, SegmentPoolConstraints);
@@ -58,9 +94,8 @@ class V8_EXPORT_PRIVATE AccountingAllocator {
   static const size_t kNumberBuckets =
       1 + kMaxSegmentSizePower - kMinSegmentSizePower;
 
-  // Allocates a new segment. Returns nullptr on failed allocation.
-  Segment* AllocateSegment(size_t bytes);
-  void FreeSegment(Segment* memory);
+  // Frees segment memory.
+  void FreeSegment(Segment* segment);
 
   // Returns a segment from the pool of at least the requested size.
   Segment* GetSegmentFromPool(size_t requested_size);
@@ -77,13 +112,32 @@ class V8_EXPORT_PRIVATE AccountingAllocator {
 
   base::Mutex unused_segments_mutex_;
 
-  base::AtomicWord current_memory_usage_ = 0;
-  base::AtomicWord max_memory_usage_ = 0;
-  base::AtomicWord current_pool_size_ = 0;
+  DISALLOW_COPY_AND_ASSIGN(MallocAccountingAllocator);
+};
 
-  base::AtomicValue<MemoryPressureLevel> memory_pressure_level_;
+class V8_EXPORT_PRIVATE BoundedAccountingAllocator : public AccountingAllocatorBase {
+ public:
+  static constexpr size_t kReservedRegionSize = 2 * size_t{GB};
+  static constexpr size_t kReservedRegionAlignment = 2 * size_t{GB};
 
-  DISALLOW_COPY_AND_ASSIGN(AccountingAllocator);
+  BoundedAccountingAllocator();
+  ~BoundedAccountingAllocator() override;
+
+  // Gets an empty segment from the pool or creates a new one.
+  Segment* GetSegment(size_t bytes) override;
+
+  // Return unneeded segments to either insert them into the pool or release
+  // them if the pool is already full or memory pressure is high.
+  void ReturnSegment(Segment* memory) override;
+
+  void MemoryPressureNotification(MemoryPressureLevel level) override;
+
+  void ConfigureSegmentPool(size_t max_pool_size) override;
+
+ private:
+  BoundedPageAllocator page_allocator_;
+
+  DISALLOW_COPY_AND_ASSIGN(BoundedAccountingAllocator);
 };
 
 }  // namespace internal
