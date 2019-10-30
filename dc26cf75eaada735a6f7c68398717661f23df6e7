@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c4816b_cc9678cb",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:07:10Z",
+      "side": 1,
+      "message": "So the macro below actually generates a big switch statement. Can we not do something like \n\n CallInterfaceDescriptorFor(builtin_index) \u003d\u003d JSTrampolineDescriptor{}?\n\nThat would also avoid the special case that tries to catch CPP and TFJ builtins below.",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5032a7b5_3585ee38",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:07:10Z",
+      "side": 1,
+      "message": "The comment and DCHECK say slightly different things.",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1af0ea_1f856bb5",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T06:07:10Z",
+      "side": 1,
+      "message": "nit: please move this after CallableFor, right now it\u0027s squeezed between two closely-related declarations.",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
