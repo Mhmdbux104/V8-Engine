@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f2f5c67_283bf488",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T16:06:46Z",
+      "side": 1,
+      "message": "I feel those two should be merged.",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3500e04e_6d2a7395",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T16:06:46Z",
+      "side": 1,
+      "message": "Constraints here sounds very general, but in fact it does only consider subtype relation. \n\nImho we should have an abstract base class (say TypeConstraint) with an evaluate function that takes a type. Then we subclass an SubtypeConstraint (or another name) from that and implement evaluate for subclass relation. Suitable error messages can be provided in a TBD way.",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 58
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45373b6c_6ae80cae",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T16:06:46Z",
+      "side": 1,
+      "message": "If we leave it like that, can you at least add a comment that this function checks constraints and directly reports errors for each violation.",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 4
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c831577_3517633b",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T16:06:46Z",
+      "side": 1,
+      "message": "This looks like something that can be done once for the object.",
+      "range": {
+        "startLine": 468,
+        "startChar": 37,
+        "endLine": 468,
+        "endChar": 57
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6ed02f_21f5f692",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T16:06:46Z",
+      "side": 1,
+      "message": "It is very unintuitiv that CheckConstraints does not return a result nor has any influence on what we do afterwards. I see that it does error reporting already, but how does compilation continue after an error? Why do we add the specialization regardless?",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 54
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a410358e_368b8085",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-10-30T16:06:46Z",
+      "side": 1,
+      "message": "Is this function really necessary? Shouldn\u0027t we just call torque::ComputeConstraints directly at the one call site where ComputeConstraints is called?",
+      "range": {
+        "startLine": 488,
+        "startChar": 2,
+        "endLine": 490,
+        "endChar": 3
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
