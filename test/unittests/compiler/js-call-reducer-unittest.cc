@@ -115,9 +115,9 @@ class JSCallReducerTest : public TypedGraphTest {
     Handle<FeedbackVector> vector =
         FeedbackVector::New(isolate(), shared, closure_feedback_cell_array);
     FeedbackSource feedback(vector, FeedbackSlot(0));
-    return javascript()->Call(arity, CallFrequency(), feedback,
-                              ConvertReceiverMode::kAny,
-                              SpeculationMode::kAllowSpeculation);
+    return javascript()->Call(
+        arity, CallFrequency(), feedback, ConvertReceiverMode::kAny,
+        SpeculationMode::kAllowSpeculation, CallFeedbackRelation::kRelated);
   }
 
  private:
@@ -483,9 +483,12 @@ TEST_F(JSCallReducerTest, NumberIsIntegerWithNumber) {
   Node* context = UndefinedConstant();
   Node* frame_state = graph()->start();
   Node* p0 = Parameter(Type::Any(), 0);
-  Node* call =
-      graph()->NewNode(javascript()->Call(3), function, UndefinedConstant(), p0,
-                       context, frame_state, effect, control);
+  Node* call = graph()->NewNode(
+      javascript()->Call(3, CallFrequency{}, FeedbackSource{},
+                         ConvertReceiverMode::kAny,
+                         SpeculationMode::kDisallowSpeculation,
+                         CallFeedbackRelation::kUnrelated),
+      function, UndefinedConstant(), p0, context, frame_state, effect, control);
   Reduction r = Reduce(call);
 
   ASSERT_TRUE(r.Changed());
@@ -503,9 +506,12 @@ TEST_F(JSCallReducerTest, NumberIsNaNWithNumber) {
   Node* context = UndefinedConstant();
   Node* frame_state = graph()->start();
   Node* p0 = Parameter(Type::Any(), 0);
-  Node* call =
-      graph()->NewNode(javascript()->Call(3), function, UndefinedConstant(), p0,
-                       context, frame_state, effect, control);
+  Node* call = graph()->NewNode(
+      javascript()->Call(3, CallFrequency{}, FeedbackSource{},
+                         ConvertReceiverMode::kAny,
+                         SpeculationMode::kDisallowSpeculation,
+                         CallFeedbackRelation::kUnrelated),
+      function, UndefinedConstant(), p0, context, frame_state, effect, control);
   Reduction r = Reduce(call);
 
   ASSERT_TRUE(r.Changed());
@@ -523,9 +529,12 @@ TEST_F(JSCallReducerTest, NumberIsSafeIntegerWithIntegral32) {
   Node* context = UndefinedConstant();
   Node* frame_state = graph()->start();
   Node* p0 = Parameter(Type::Any(), 0);
-  Node* call =
-      graph()->NewNode(javascript()->Call(3), function, UndefinedConstant(), p0,
-                       context, frame_state, effect, control);
+  Node* call = graph()->NewNode(
+      javascript()->Call(3, CallFrequency{}, FeedbackSource{},
+                         ConvertReceiverMode::kAny,
+                         SpeculationMode::kDisallowSpeculation,
+                         CallFeedbackRelation::kUnrelated),
+      function, UndefinedConstant(), p0, context, frame_state, effect, control);
   Reduction r = Reduce(call);
 
   ASSERT_TRUE(r.Changed());

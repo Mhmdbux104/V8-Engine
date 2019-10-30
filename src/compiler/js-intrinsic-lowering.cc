@@ -321,7 +321,11 @@ Reduction JSIntrinsicLowering::ReduceToString(Node* node) {
 
 Reduction JSIntrinsicLowering::ReduceCall(Node* node) {
   size_t const arity = CallRuntimeParametersOf(node->op()).arity();
-  NodeProperties::ChangeOp(node, javascript()->Call(arity));
+  NodeProperties::ChangeOp(
+      node, javascript()->Call(arity, CallFrequency{}, FeedbackSource{},
+                               ConvertReceiverMode::kAny,
+                               SpeculationMode::kDisallowSpeculation,
+                               CallFeedbackRelation::kUnrelated));
   return Changed(node);
 }
 

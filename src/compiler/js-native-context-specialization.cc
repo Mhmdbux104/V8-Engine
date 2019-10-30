@@ -486,7 +486,9 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
     node->ReplaceInput(5, effect);
     NodeProperties::ChangeOp(
         node, javascript()->Call(3, CallFrequency(), FeedbackSource(),
-                                 ConvertReceiverMode::kNotNullOrUndefined));
+                                 ConvertReceiverMode::kNotNullOrUndefined,
+                                 SpeculationMode::kDisallowSpeculation,
+                                 CallFeedbackRelation::kUnrelated));
 
     // Rewire the value uses of {node} to ToBoolean conversion of the result.
     Node* value = graph()->NewNode(simplified()->ToBoolean(), node);
@@ -1439,7 +1441,8 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
                              : feedback.AsCall().speculation_mode();
   const Operator* call_op =
       javascript()->Call(2, CallFrequency(), p.callFeedback(),
-                         ConvertReceiverMode::kNotNullOrUndefined, mode);
+                         ConvertReceiverMode::kNotNullOrUndefined, mode,
+                         CallFeedbackRelation::kRelated);
   Node* call_property = graph()->NewNode(call_op, load_property, receiver,
                                          context, frame_state, effect, control);
   effect = call_property;
@@ -2095,7 +2098,9 @@ Node* JSNativeContextSpecialization::InlinePropertyGetterCall(
   if (constant.IsJSFunction()) {
     value = *effect = *control = graph()->NewNode(
         jsgraph()->javascript()->Call(2, CallFrequency(), FeedbackSource(),
-                                      ConvertReceiverMode::kNotNullOrUndefined),
+                                      ConvertReceiverMode::kNotNullOrUndefined,
+                                      SpeculationMode::kDisallowSpeculation,
+                                      CallFeedbackRelation::kUnrelated),
         target, receiver, context, frame_state, *effect, *control);
   } else {
     Node* holder = access_info.holder().is_null()
@@ -2132,7 +2137,9 @@ void JSNativeContextSpecialization::InlinePropertySetterCall(
   if (constant.IsJSFunction()) {
     *effect = *control = graph()->NewNode(
         jsgraph()->javascript()->Call(3, CallFrequency(), FeedbackSource(),
-                                      ConvertReceiverMode::kNotNullOrUndefined),
+                                      ConvertReceiverMode::kNotNullOrUndefined,
+                                      SpeculationMode::kDisallowSpeculation,
+                                      CallFeedbackRelation::kUnrelated),
         target, receiver, value, context, frame_state, *effect, *control);
   } else {
     Node* holder = access_info.holder().is_null()
