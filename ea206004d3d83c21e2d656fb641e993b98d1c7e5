@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa3a9a10_007ad65c",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-30T14:37:55Z",
+      "side": 1,
+      "message": "nit: \"others\"",
+      "range": {
+        "startLine": 377,
+        "startChar": 52,
+        "endLine": 377,
+        "endChar": 57
+      },
+      "revId": "ea206004d3d83c21e2d656fb641e993b98d1c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b2fdd1_24754e55",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-30T14:37:55Z",
+      "side": 1,
+      "message": "nit: can you fix this else-after-return while you are here?",
+      "revId": "ea206004d3d83c21e2d656fb641e993b98d1c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b21930_1d024530",
+        "filename": "test/mjsunit/wasm/streaming-error-position.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-30T14:37:55Z",
+      "side": 1,
+      "message": "nit: would it be nicer to put this up, before emitting the second code section, and just to \"let error_pos \u003d bytes.length;\"?",
+      "revId": "ea206004d3d83c21e2d656fb641e993b98d1c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
