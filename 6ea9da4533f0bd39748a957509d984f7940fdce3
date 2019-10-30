@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af4d53e3_d26396dd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6011,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T07:00:07Z",
+      "side": 1,
+      "message": "The \u0027native_context()\u0027 call is not needed, use: Handle\u003cNativeContext\u003e::cast(context).",
+      "revId": "6ea9da4533f0bd39748a957509d984f7940fdce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d209cfaf_3b6f4050",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T07:00:07Z",
+      "side": 1,
+      "message": "arm64 is more complex due to pointer compression, I think CmpTagged would be correct.",
+      "revId": "6ea9da4533f0bd39748a957509d984f7940fdce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
