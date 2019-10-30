@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6726e0b4_56571dd0",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T09:11:01Z",
+      "side": 1,
+      "message": "Changing both sgtm, also okay in a follow-up.",
+      "parentUuid": "d877f5b1_fcd7e01e",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5393edca_cf6edcf7",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 2
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "How about actually turning DCHECK into CHECK? These are not expensive and run in mksnapshot only anyway.",
       "parentUuid": "7f24ebdb_ca9b4d63",
+      "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8fcca4_7f57d982",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-30T09:11:01Z",
+      "side": 1,
+      "message": "I agree in principle, but the same argument holds for all DCHECKS here. For consistency with the remaining codebase I slightly prefer DCHECKs + #ifdefs, or moving the `descriptor.AllowVarArgs()` condition inside the DCHECK.",
+      "parentUuid": "3cef60af_81ca3b14",
       "revId": "8350e707e61fe67e5c9e20eb83e6a7c4e64e31d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
