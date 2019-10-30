@@ -69,6 +69,9 @@ class V8DebuggerScript {
   virtual int startColumn() const = 0;
   virtual int endLine() const = 0;
   virtual int endColumn() const = 0;
+  bool IsFakeWasm() const { return m_isFakeWasm; }
+  void SetIsFakeWasm() { m_isFakeWasm = true; }
+  bool contains(int line, int column) const;
   int executionContextId() const { return m_executionContextId; }
   virtual bool isLiveEdit() const = 0;
   virtual bool isModule() const = 0;
@@ -103,6 +106,7 @@ class V8DebuggerScript {
   String16 m_id;
   String16 m_url;
   bool m_hasSourceURLComment = false;
+  bool m_isFakeWasm = false;
   int m_executionContextId = 0;
 
   v8::Isolate* m_isolate;
