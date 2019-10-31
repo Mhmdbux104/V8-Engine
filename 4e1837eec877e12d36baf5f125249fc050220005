@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3352e3e_7e8a78dc",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-31T15:17:08Z",
+      "side": 1,
+      "message": "On second thought, why is this even initialized here, since the constructor is doing that?",
+      "range": {
+        "startLine": 1422,
+        "startChar": 0,
+        "endLine": 1422,
+        "endChar": 64
+      },
+      "revId": "4e1837eec877e12d36baf5f125249fc050220005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
