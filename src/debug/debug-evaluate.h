@@ -64,11 +64,12 @@ class DebugEvaluate : public AllStatic {
   // context chain, based on a scope chain:
   //   - every With and Catch scope begets a cloned context
   //   - Block scope begets one or two contexts:
-  //       - if a block has context-allocated varaibles, its context is cloned
-  //       - stack locals are materizalized as a With context
-  //   - Local scope begets a With context for materizalized locals, chained to
-  //     original function context. Original function context is the end of
-  //     the chain.
+  //       - if a block has context-allocated variables, its context is cloned
+  //       - stack locals are materialized as a With context
+  //   - Local scope begets a With context for materialized locals.
+  //   - All outer contexts beget a cloned context with all their
+  //     stack-allocated locals serving as a blacklist for variable lookup.
+  //     The original native context is the end of the chain.
   class ContextBuilder {
    public:
     ContextBuilder(Isolate* isolate, JavaScriptFrame* frame,
@@ -80,6 +81,9 @@ class DebugEvaluate : public AllStatic {
     Handle<SharedFunctionInfo> outer_info() const;
 
    private:
+    void CollectContextsFromScopes();
+    void BuildDebugEvaluateContextChain();
+
     struct ContextChainElement {
       Handle<Context> wrapped_context;
       Handle<JSObject> materialized_object;
