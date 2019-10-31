@@ -1015,6 +1015,60 @@ void LiftoffAssembler::emit_i64_shr(LiftoffRegister dst, LiftoffRegister src,
   ShrPair(dst.high_gp(), dst.low_gp(), amount);
 }
 
+void LiftoffAssembler::emit_i64_clz(LiftoffRegister dst, LiftoffRegister src) {
+  // return high == 0 ? 32 + CLZ32(low) : CLZ32(high);
+  Label continuation;
+  if (CpuFeatures::IsSupported(LZCNT)) {
+    CpuFeatureScope scope(this, LZCNT);
+    lzcnt(dst.low_gp(), src.high_gp());         // sets CF if high == 0
+    j(not_carry, &continuation, Label::kNear);  // done
+    lzcnt(dst.low_gp(), src.low_gp());
+    add(dst.low_gp(), Immediate(32));  // 32 + CLZ32(low)
+  } else {
+    // CLZ32(x) =^ x == 0 ? 32 : 31 - BSR32(x)
+    Label high_is_zero;
+    bsr(dst.low_gp(), src.high_gp());  // sets ZF is high == 0
+    j(zero, &high_is_zero, Label::kNear);
+    xor_(dst.low_gp(), Immediate(31));  // for x in [0..31], 31^x == 31-x.
+    jmp(&continuation, Label::kNear);
+
+    bind(&high_is_zero);
+    Label low_not_zero;
+    bsr(dst.low_gp(), src.low_gp());
+    j(not_zero, &low_not_zero, Label::kNear);
+    mov(dst.low_gp(), Immediate(64 ^ 63));  // 64, after the xor below
+    bind(&low_not_zero);
+    xor_(dst.low_gp(), 63);  // for x in [0..31], 63^x == 63-x.
+  }
+
+  bind(&continuation);
+  xor_(dst.high_gp(), dst.high_gp());  // high word of result is always 0.
+}
+
+void LiftoffAssembler::emit_i64_ctz(LiftoffRegister dst, LiftoffRegister src) {
+  // return low == 0 ? 32 + CTZ32(high) : CTZ32(low);
+  Label continuation;
+  if (CpuFeatures::IsSupported(BMI1)) {
+    CpuFeatureScope scope(this, BMI1);
+    tzcnt(dst.low_gp(), src.low_gp());          // sets CF if low == 0
+    j(not_carry, &continuation, Label::kNear);  // done
+    tzcnt(dst.low_gp(), src.high_gp());
+    add(dst.low_gp(), Immediate(32));  // 32 + CTZ32(high)
+  } else {
+    // CTZ32(x) =^ x == 0 ? 32 : BSF32(x)
+    bsf(dst.low_gp(), src.low_gp());  // sets ZF is low == 0
+    j(not_zero, &continuation, Label::kNear);
+
+    Label low_not_zero;
+    bsf(dst.low_gp(), src.high_gp());
+    j(not_zero, &continuation, Label::kNear);
+    mov(dst.low_gp(), 64);  // low == 0 and high == 0
+  }
+
+  bind(&continuation);
+  xor_(dst.high_gp(), dst.high_gp());  // high word of result is always 0.
+}
+
 void LiftoffAssembler::emit_i32_to_intptr(Register dst, Register src) {
   // This is a nop on ia32.
 }

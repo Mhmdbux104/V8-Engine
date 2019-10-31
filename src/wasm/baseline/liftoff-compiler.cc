@@ -742,6 +742,13 @@ class LiftoffCompiler {
           __ emit_##fn(dst.gp(), src.gp());             \
         });                                             \
     break;
+#define CASE_I64_TEST_OP(opcode, fn)                    \
+  case kExpr##opcode:                                   \
+    EmitUnOp<kWasmI64, kWasmI32>(                       \
+        [=](LiftoffRegister dst, LiftoffRegister src) { \
+          __ emit_##fn(dst.gp(), src);                  \
+        });                                             \
+    break;
 #define CASE_I64_UNOP(opcode, fn)                       \
   case kExpr##opcode:                                   \
     EmitUnOp<kWasmI64, kWasmI64>(                       \
@@ -821,6 +828,9 @@ class LiftoffCompiler {
       CASE_I64_UNOP(I64SExtendI8, i64_signextend_i8)
       CASE_I64_UNOP(I64SExtendI16, i64_signextend_i16)
       CASE_I64_UNOP(I64SExtendI32, i64_signextend_i32)
+      CASE_I64_TEST_OP(I64Eqz, i64_eqz)
+      CASE_I64_UNOP(I64Clz, i64_clz)
+      CASE_I64_UNOP(I64Ctz, i64_ctz)
       case kExprI32Eqz:
         DCHECK(decoder->lookahead(0, kExprI32Eqz));
         if (decoder->lookahead(1, kExprBrIf)) {
@@ -837,14 +847,6 @@ class LiftoffCompiler {
         EmitI32UnOpWithCFallback(&LiftoffAssembler::emit_i32_popcnt,
                                  &ExternalReference::wasm_word32_popcnt);
         break;
-      case kExprI64Eqz:
-        EmitUnOp<kWasmI64, kWasmI32>(
-            [=](LiftoffRegister dst, LiftoffRegister src) {
-              __ emit_i64_eqz(dst.gp(), src);
-            });
-        break;
-      case kExprI64Clz:
-      case kExprI64Ctz:
       case kExprI64Popcnt:
         return unsupported(decoder, kComplexOperation,
                            WasmOpcodes::OpcodeName(opcode));
@@ -862,6 +864,7 @@ class LiftoffCompiler {
         UNREACHABLE();
     }
 #undef CASE_I32_UNOP
+#undef CASE_I64_TEST_OP
 #undef CASE_I64_UNOP
 #undef CASE_FLOAT_UNOP
 #undef CASE_FLOAT_UNOP_WITH_CFALLBACK
