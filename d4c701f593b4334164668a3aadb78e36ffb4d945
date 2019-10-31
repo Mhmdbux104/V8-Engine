@@ -50,6 +50,47 @@
       "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ccbf9d_b5ff4203",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-31T12:17:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d1dfa1ba_c9bf27e1",
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d418e9b_a8a05d57",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-10-31T12:17:59Z",
+      "side": 1,
+      "message": "Are you sure that this code is even executed when we load the code from the cache?",
+      "range": {
+        "startLine": 1873,
+        "startChar": 6,
+        "endLine": 1873,
+        "endChar": 26
+      },
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
