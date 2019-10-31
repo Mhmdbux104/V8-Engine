@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40fd3eed_2fb7dbfc",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-31T16:14:30Z",
+      "side": 1,
+      "message": "Do we want to keep this throw? Or should we make receiver a TNode\u003cJSGeneratorObject\u003e?",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 67
+      },
+      "revId": "8fc9b426189bc22ef698df86c1ac32acc1509f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e32033a_e71588ee",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-31T16:14:30Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "8fc9b426189bc22ef698df86c1ac32acc1509f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
