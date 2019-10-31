@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77931308_64d9e69f",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-31T12:28:03Z",
+      "side": 1,
+      "message": "I didn\u0027t think it would matter since the code would never exist in a release build, but I guess in the same vein it\u0027s simpler just to create an operator\u003d\u003d for CallInterfaceDescriptor.\n\nIt just checks that CallInterfaceDescriptor.data is equivalent, which I think is sufficient since it\u0027s the only data member and we just reuse the data for new instances.",
+      "parentUuid": "d9c4816b_cc9678cb",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5032a7b5_3585ee38",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bf7bb1fe_e3099f65",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-31T12:28:03Z",
+      "side": 1,
+      "message": "If the comment said the same thing as the DCHECK, then the comment wouldn\u0027t be very useful:)\n\nMoot now that I\u0027ve rewritten the function.",
+      "parentUuid": "5032a7b5_3585ee38",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb1af0ea_1f856bb5",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56115743_980279ab",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-31T12:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1af0ea_1f856bb5",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
