@@ -34,6 +34,24 @@
       "revId": "dabea2c1893cce217fe873b45e89ccf509e71920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1263fc_19f01c06",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T20:16:04Z",
+      "side": 1,
+      "message": "The first error is obsolete and I should remove it, there is no technical reason for it anymore. Anyway, this should work:\n\nlet primaryHandler: Callable;\nlet secondaryHandler: Callable;\nif constexpr (reactionType \u003d\u003d kPromiseReactionFulfill) {\n  primaryHandler \u003d promiseReaction.fulfill_handler;\n  secondaryHandler \u003d promiseReaction.reject_handler;\n} else {\n  StaticAssert(reactionType \u003d\u003d kPromiseReactionReject);\n  primaryHandler \u003d promiseReaction.reject_handler;\n  secondaryHandler \u003d promiseReaction.fulfill_handler;\n}",
+      "parentUuid": "5621fd15_d79ce370",
+      "revId": "dabea2c1893cce217fe873b45e89ccf509e71920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
