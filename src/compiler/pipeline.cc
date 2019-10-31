@@ -2991,13 +2991,15 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   // violate the machine graph verification rules. So we skip the second
   // verification on a graph that already verified before.
   auto jump_opt = data->jump_optimization_info();
+  bool block_verification = false;
   if (jump_opt && jump_opt->is_optimizing()) {
-    verify_stub_graph = false;
+    block_verification = true;
   }
-  if (verify_stub_graph ||
-      (FLAG_turbo_verify_machine_graph != nullptr &&
-       (!strcmp(FLAG_turbo_verify_machine_graph, "*") ||
-        !strcmp(FLAG_turbo_verify_machine_graph, data->debug_name())))) {
+  if (!block_verification &&
+      (verify_stub_graph ||
+       (FLAG_turbo_verify_machine_graph != nullptr &&
+        (!strcmp(FLAG_turbo_verify_machine_graph, "*") ||
+         !strcmp(FLAG_turbo_verify_machine_graph, data->debug_name()))))) {
     if (FLAG_trace_verify_csa) {
       AllowHandleDereference allow_deref;
       CodeTracer::Scope tracing_scope(data->GetCodeTracer());
