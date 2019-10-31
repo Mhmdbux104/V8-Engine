@@ -169,6 +169,24 @@
       "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d63694f_78ee4378",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-31T15:08:36Z",
+      "side": 1,
+      "message": "Correction, measure from the AsyncCompileJob constructor is a bit more tidy.",
+      "parentUuid": "cd2ecb5e_6ab53e5e",
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
