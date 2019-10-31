@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7912ddef_2447a727",
+        "filename": "tools/turbolizer/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-31T16:03:21Z",
+      "side": 1,
+      "message": "Updated according to the Setup instructions in https://github.com/google/code-prettify",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 104
+      },
+      "revId": "e55733f47fd252d396f611f8526749745fd35862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
