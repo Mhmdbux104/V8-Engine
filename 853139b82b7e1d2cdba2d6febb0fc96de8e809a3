@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea7a968b_e6307652",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6177,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-31T17:01:59Z",
+      "side": 1,
+      "message": "This function is hot as it is invoked for each PC during stack iteration.\n\nLinear search over the whole RO space seem too slow. I expect this will show up in the benchmarks and tests as increase in GC time.\n\nIs it possible to use CodeObjectRegistry in RO space?",
+      "range": {
+        "startLine": 6165,
+        "startChar": 0,
+        "endLine": 6177,
+        "endChar": 16
+      },
+      "revId": "853139b82b7e1d2cdba2d6febb0fc96de8e809a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
