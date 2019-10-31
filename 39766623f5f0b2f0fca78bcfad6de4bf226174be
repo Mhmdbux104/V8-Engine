@@ -321,6 +321,24 @@
     },
     {
       "key": {
+        "uuid": "fe186daf_7afd4e28",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1360234
+      },
+      "writtenOn": "2019-10-31T08:55:49Z",
+      "side": 1,
+      "message": "Ran it by https://browserbench.org/Speedometer2.0/ a few times. Ironically, the new code appears to be a tad faster :D.\n\nOriginal code [runs/min]:\n78.1 ± 1.5 (1.9%)\n77.9 ± 2.3 (2.9%)\n78.0 ± 2.0 (2.6%)\n78.8 ± 1.8 (2.3%)\n\nNew code [runs/min]:\n79.7 ± 1.3 (1.6%)\n79.36 ± 0.71 (0.90%)\n78.7 ± 1.1 (1.4%)",
+      "parentUuid": "ca784768_d9fc0d8a",
+      "revId": "39766623f5f0b2f0fca78bcfad6de4bf226174be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afd20fa0_17437b7d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 11
