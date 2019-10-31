@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4721ff14_7bc8d2db",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-10-31T17:46:58Z",
+      "side": 1,
+      "message": "Hello, There seems to be a bug in Python versions prior to 2.7.9 where above line produces this error:\n\nSyntaxError: unqualified exec is not allowed in function \u0027_ParsePythonTestTemplates\u0027 it contains a nested function with free variables (testcfg.py, line 71)\n\nhttps://bugs.python.org/issue21591\nhttps://github.com/pyinstaller/pyinstaller/issues/1408\n\nIt\u0027s causing an issue on all Ubuntu 14 and RHEL 7 machines. I was wondering if a workaround similar to this can be implanted?\nhttps://github.com/django-extensions/django-extensions/commit/fc963b7211acf5404c8737fcb8f080701bcfca85",
+      "revId": "180f017f50b63ce844ecb8d256c0717c4b9cf9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
