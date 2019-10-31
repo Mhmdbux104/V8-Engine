@@ -12,3 +12,13 @@ function f() {
   x;
 }
 assertThrows(f, RangeError);
+
+function f_store() {
+  var obj = {z: 0};
+  var proxy = new Proxy(obj, {
+    has() { z = 10; },
+  });
+  Object.setPrototypeOf(v_this, proxy);
+  z = 10;
+}
+assertThrows(f_store, RangeError);
