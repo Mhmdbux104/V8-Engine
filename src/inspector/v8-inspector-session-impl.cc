@@ -4,6 +4,7 @@
 
 #include "src/inspector/v8-inspector-session-impl.h"
 
+#include "../../third_party/inspector_protocol/crdtp/json.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/inspector/injected-script.h"
@@ -17,37 +18,36 @@
 #include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-heap-profiler-agent-impl.h"
 #include "src/inspector/v8-inspector-impl.h"
-#include "src/inspector/v8-inspector-protocol-encoding.h"
 #include "src/inspector/v8-profiler-agent-impl.h"
 #include "src/inspector/v8-runtime-agent-impl.h"
 #include "src/inspector/v8-schema-agent-impl.h"
 
 namespace v8_inspector {
 namespace {
-using ::v8_inspector_protocol_encoding::span;
-using ::v8_inspector_protocol_encoding::SpanFrom;
-using IPEStatus = ::v8_inspector_protocol_encoding::Status;
-
 bool IsCBORMessage(const StringView& msg) {
   return msg.is8Bit() && msg.length() >= 2 && msg.characters8()[0] == 0xd8 &&
          msg.characters8()[1] == 0x5a;
 }
 
-IPEStatus ConvertToCBOR(const StringView& state, std::vector<uint8_t>* cbor) {
+v8_crdtp::Status ConvertToCBOR(const StringView& state,
+                               std::vector<uint8_t>* cbor) {
   return state.is8Bit()
-             ? ConvertJSONToCBOR(
-                   span<uint8_t>(state.characters8(), state.length()), cbor)
-             : ConvertJSONToCBOR(
-                   span<uint16_t>(state.characters16(), state.length()), cbor);
+             ? v8_crdtp::json::ConvertJSONToCBOR(
+                   v8_crdtp::span<uint8_t>(state.characters8(), state.length()),
+                   cbor)
+             : v8_crdtp::json::ConvertJSONToCBOR(
+                   v8_crdtp::span<uint16_t>(state.characters16(),
+                                            state.length()),
+                   cbor);
 }
 
 std::unique_ptr<protocol::DictionaryValue> ParseState(const StringView& state) {
   std::vector<uint8_t> converted;
-  span<uint8_t> cbor;
+  v8_crdtp::span<uint8_t> cbor;
   if (IsCBORMessage(state))
-    cbor = span<uint8_t>(state.characters8(), state.length());
+    cbor = v8_crdtp::span<uint8_t>(state.characters8(), state.length());
   else if (ConvertToCBOR(state, &converted).ok())
-    cbor = SpanFrom(converted);
+    cbor = v8_crdtp::SpanFrom(converted);
   if (!cbor.empty()) {
     std::unique_ptr<protocol::Value> value =
         protocol::Value::parseBinary(cbor.data(), cbor.size());
@@ -168,7 +168,8 @@ std::unique_ptr<StringBuffer> V8InspectorSessionImpl::serializeForFrontend(
     return std::unique_ptr<StringBuffer>(
         new BinaryStringBuffer(std::move(cbor)));
   std::vector<uint8_t> json;
-  IPEStatus status = ConvertCBORToJSON(SpanFrom(cbor), &json);
+  v8_crdtp::Status status =
+      v8_crdtp::json::ConvertCBORToJSON(v8_crdtp::SpanFrom(cbor), &json);
   DCHECK(status.ok());
   USE(status);
   String16 string16(reinterpret_cast<const char*>(json.data()), json.size());
@@ -332,26 +333,25 @@ void V8InspectorSessionImpl::reportAllContexts(V8RuntimeAgentImpl* agent) {
 
 void V8InspectorSessionImpl::dispatchProtocolMessage(
     const StringView& message) {
-  using ::v8_inspector_protocol_encoding::span;
-  using ::v8_inspector_protocol_encoding::SpanFrom;
-  span<uint8_t> cbor;
+  v8_crdtp::span<uint8_t> cbor;
   std::vector<uint8_t> converted_cbor;
   if (IsCBORMessage(message)) {
     use_binary_protocol_ = true;
     m_state->setBoolean("use_binary_protocol", true);
-    cbor = span<uint8_t>(message.characters8(), message.length());
+    cbor = v8_crdtp::span<uint8_t>(message.characters8(), message.length());
   } else {
     if (message.is8Bit()) {
       // We're ignoring the return value of these conversion functions
       // intentionally. It means the |parsed_message| below will be nullptr.
-      ConvertJSONToCBOR(span<uint8_t>(message.characters8(), message.length()),
-                        &converted_cbor);
+      v8_crdtp::json::ConvertJSONToCBOR(
+          v8_crdtp::span<uint8_t>(message.characters8(), message.length()),
+          &converted_cbor);
     } else {
-      ConvertJSONToCBOR(
-          span<uint16_t>(message.characters16(), message.length()),
+      v8_crdtp::json::ConvertJSONToCBOR(
+          v8_crdtp::span<uint16_t>(message.characters16(), message.length()),
           &converted_cbor);
     }
-    cbor = SpanFrom(converted_cbor);
+    cbor = v8_crdtp::SpanFrom(converted_cbor);
   }
   int callId;
   std::unique_ptr<protocol::Value> parsed_message =
