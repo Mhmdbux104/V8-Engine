@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85ac7815_115a92da",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T14:50:51Z",
+      "side": 1,
+      "message": "How about LoadNumericFn to be analogous to StoreNumericFn?",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "c8065b893faeee3f11c6beaa8ce65234f134ce6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
