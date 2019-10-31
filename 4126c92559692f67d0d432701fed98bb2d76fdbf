@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28d5a47d_d78b7a6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-31T15:11:25Z",
+      "side": 1,
+      "message": "It\u0027s done to keep MachineGraphVerifier happy.\n\nThe \"When the Tagged Phi has only 32 bits observed, the Phi\u0027s MachineRepresentation changes to the Compressed counterpart\" will still be there even if we do the change proposed above.\n\nWe would get rid of the Change nodes though, so it could be worth doing. WDYT?",
+      "parentUuid": "29c5b1f3_1bcecaed",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "4126c92559692f67d0d432701fed98bb2d76fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a7be234_3f630bd0",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 5
