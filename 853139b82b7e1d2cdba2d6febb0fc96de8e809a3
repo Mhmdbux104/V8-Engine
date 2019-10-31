@@ -22,6 +22,30 @@
       "revId": "853139b82b7e1d2cdba2d6febb0fc96de8e809a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f0bcec_2523f75c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6177,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-31T17:08:41Z",
+      "side": 1,
+      "message": "It would never get to this code for a RO_SPACE code object.\n\nRO_SPACE code objects wouldn\u0027t be executable so they wouldn\u0027t appear as code addresses on the stack IIRC. If it was called for an address in the off-heap builtin it would, it would return on line 6143.\n\nSo this code should only be executed when debugging.\n\nI guess I could change:\nif (code_space()-\u003eContains(inner_pointer)) {\nto:\nif (V8_LIKELY(code_space()-\u003eContains(inner_pointer))) {\n\nto make sure that\u0027s definitely considered the hot path. WDYT?",
+      "parentUuid": "ea7a968b_e6307652",
+      "range": {
+        "startLine": 6165,
+        "startChar": 0,
+        "endLine": 6177,
+        "endChar": 16
+      },
+      "revId": "853139b82b7e1d2cdba2d6febb0fc96de8e809a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
