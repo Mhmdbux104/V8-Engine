@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61e1c39c_5693f406",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6177,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-10-31T13:45:16Z",
+      "side": 1,
+      "message": "I\u0027ve put this back because otherwise it\u0027s not possible to print Code Objects with jco.",
+      "range": {
+        "startLine": 6151,
+        "startChar": 2,
+        "endLine": 6177,
+        "endChar": 16
+      },
+      "revId": "a7b2baccb405d95c2fb10a31ecc8bd78ed81b3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
