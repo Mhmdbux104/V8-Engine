@@ -46,6 +46,30 @@
       "revId": "853139b82b7e1d2cdba2d6febb0fc96de8e809a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e476df5d_fc3b2622",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6177,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-10-31T17:18:12Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation. Could you please add this as a comment in code?",
+      "parentUuid": "c0f0bcec_2523f75c",
+      "range": {
+        "startLine": 6165,
+        "startChar": 0,
+        "endLine": 6177,
+        "endChar": 16
+      },
+      "revId": "853139b82b7e1d2cdba2d6febb0fc96de8e809a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
