@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53510a37_4aa9ece2",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T09:24:06Z",
+      "side": 1,
+      "message": "Is this ever called with something else than kPromiseReactionFulfill and kPromiseReactionReject? If not, you could use a StaticAssert or VerifiedUnreachable() to ensure this. In this case you can type primaryHandler and secondaryHandler with just Callable and not initialize them. Not initializing local variables is safe in Torque: There is a check they get initialized before use.",
+      "revId": "dabea2c1893cce217fe873b45e89ccf509e71920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
