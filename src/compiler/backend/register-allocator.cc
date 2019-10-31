@@ -11,6 +11,7 @@
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/tick-counter.h"
 #include "src/compiler/linkage.h"
+#include "src/compiler/persistent-map.h"
 #include "src/strings/string-stream.h"
 #include "src/utils/vector.h"
 
@@ -95,6 +96,134 @@ int GetByteWidth(MachineRepresentation rep) {
 }
 
 }  // namespace
+
+class LiveSet : public ZoneObject {
+ private:
+  // Switch to a set backing store when this limit is exceeded.
+  static constexpr int kMaxSmallSetSize = 2 * kBitsPerSystemPointer;
+
+  using KeyT = int;
+  using ValueT = bool;  // Emulates set semantics in the map.
+
+  static constexpr ValueT kNotPresent = false;
+  static constexpr ValueT kPresent = true;
+
+  using PersistentLiveSet = PersistentMap<KeyT, ValueT>;
+
+  static PersistentLiveSet* NewPersistentLiveSet(Zone* zone) {
+    return new (zone->New(sizeof(PersistentLiveSet)))
+        PersistentLiveSet(zone, kNotPresent);
+  }
+
+ public:
+  LiveSet(int size, Zone* zone)
+      : vector_(size <= kMaxSmallSetSize ? new (zone) BitVector(size, zone)
+                                         : nullptr),
+        map_(size <= kMaxSmallSetSize ? nullptr : NewPersistentLiveSet(zone)) {}
+
+  void Add(int v) {
+    if (is_small()) {
+      vector_->Add(v);
+    } else {
+      map_->Set(v, kPresent);
+    }
+  }
+
+  bool Contains(int v) const {
+    if (is_small()) return vector_->Contains(v);
+    return map_->Get(v) == kPresent;
+  }
+
+  void Remove(int v) {
+    if (is_small()) {
+      vector_->Remove(v);
+    } else {
+      map_->Set(v, kNotPresent);
+    }
+  }
+
+  void Union(const LiveSet& that) {
+    if (is_small()) {
+      vector_->Union(*that.vector_);
+    } else {
+      DCHECK(!that.is_small());
+
+      // The other map is empty, nothing to do.
+      if (that.map_->begin() == that.map_->end()) return;
+
+      // Note: A possible optimization here would be to reuse the other map if
+      // this map is empty. But this does not interact well with register
+      // allocation, since the usage pattern here is to
+      //
+      //  1. start with an empty map
+      //  2. set a few bits
+      //  3. gradually, as blocks are iterated, remove bits and add them
+      //     elsewhere.
+      //
+      // The effect on persistent map is that the data structure becomes very
+      // large and contains mostly kNotPreset entries. In order to avoid that,
+      // skip this optimization and just construct a fresh map each time.
+
+      // Both are non-empty.
+      for (const auto& entry : *that.map_) {
+        if (entry.second == kPresent) map_->Set(entry.first, kPresent);
+      }
+    }
+  }
+
+  int Count() const {
+    if (is_small()) return vector_->Count();
+
+    // Slow. Use only for debugging purposes.
+    int count = 0;
+    for (const auto& entry : *map_) {
+      if (entry.second == kPresent) count++;
+    }
+    return count;
+  }
+
+  class Iterator {
+   private:
+    BitVector empty_vector_;
+
+   public:
+    explicit Iterator(LiveSet* target)
+        : is_small_(target->is_small()),
+          small_it_(is_small_ ? target->vector_ : &empty_vector_),
+          large_it_(is_small_ ? PersistentLiveSet::iterator::end(kNotPresent)
+                             : target->map_->begin()) {}
+    ~Iterator() = default;
+
+    bool Done() const { return is_small_ ? small_it_.Done() : large_it_.is_end(); }
+
+    void Advance() {
+      if (is_small_) {
+        small_it_.Advance();
+      } else {
+        ++large_it_;
+      }
+    }
+
+    int Current() const {
+      if (is_small_) return small_it_.Current();
+      return (*large_it_).first;
+    }
+
+   private:
+    const bool is_small_;
+    BitVector::Iterator small_it_;
+    PersistentLiveSet::iterator large_it_;
+  };
+
+ private:
+  bool is_small() const { return vector_ != nullptr; }
+
+  // The decision between backing stores is made once when the LiveSet is
+  // constructed. The chosen backing store is set while the other remains
+  // nullptr.
+  BitVector* const vector_;
+  PersistentLiveSet* map_;
+};
 
 class LiveRangeBound {
  public:
@@ -1594,7 +1723,7 @@ RegisterAllocationData::PhiMapValue* RegisterAllocationData::GetPhiMapValueFor(
 
 bool RegisterAllocationData::ExistsUseWithoutDefinition() {
   bool found = false;
-  BitVector::Iterator iterator(live_in_sets()[0]);
+  LiveSet::Iterator iterator(live_in_sets()[0]);
   while (!iterator.Done()) {
     found = true;
     int operand_index = iterator.Current();
@@ -2022,23 +2151,30 @@ LiveRangeBuilder::LiveRangeBuilder(RegisterAllocationData* data,
                                    Zone* local_zone)
     : data_(data), phi_hints_(local_zone) {}
 
-BitVector* LiveRangeBuilder::ComputeLiveOut(const InstructionBlock* block,
-                                            RegisterAllocationData* data) {
+LiveSet* LiveRangeBuilder::ComputeLiveOut(const InstructionBlock* block,
+                                          RegisterAllocationData* data) {
   size_t block_index = block->rpo_number().ToSize();
-  BitVector* live_out = data->live_out_sets()[block_index];
+  LiveSet* live_out = data->live_out_sets()[block_index];
   if (live_out == nullptr) {
     // Compute live out for the given block, except not including backward
     // successor edges.
     Zone* zone = data->allocation_zone();
     const InstructionSequence* code = data->code();
 
-    live_out = new (zone) BitVector(code->VirtualRegisterCount(), zone);
+    live_out = new (zone) LiveSet(code->VirtualRegisterCount(), zone);
+
+    // A cheaper union by maintaining an 'empty' field?
+
+    // TODO: An adaptive data structure that switches between a BitVector
+    // backing store for small sets or high fill ratios, and a PersistentMap
+    // otherwise.
+    // Required operations: add, delete, union, iteration.
 
     // Process all successor blocks.
     for (const RpoNumber& succ : block->successors()) {
       // Add values live on entry to the successor.
       if (succ <= block->rpo_number()) continue;
-      BitVector* live_in = data->live_in_sets()[succ.ToSize()];
+      LiveSet* live_in = data->live_in_sets()[succ.ToSize()];
       if (live_in != nullptr) live_out->Union(*live_in);
 
       // All phi input operands corresponding to this successor edge are live
@@ -2056,7 +2192,7 @@ BitVector* LiveRangeBuilder::ComputeLiveOut(const InstructionBlock* block,
 }
 
 void LiveRangeBuilder::AddInitialIntervals(const InstructionBlock* block,
-                                           BitVector* live_out) {
+                                           LiveSet* live_out) {
   // Add an interval that includes the entire block to the live range for
   // each live_out value.
   LifetimePosition start = LifetimePosition::GapFromInstructionIndex(
@@ -2064,7 +2200,7 @@ void LiveRangeBuilder::AddInitialIntervals(const InstructionBlock* block,
   LifetimePosition end = LifetimePosition::InstructionFromInstructionIndex(
                              block->last_instruction_index())
                              .NextStart();
-  BitVector::Iterator iterator(live_out);
+  LiveSet::Iterator iterator(live_out);
   while (!iterator.Done()) {
     int operand_index = iterator.Current();
     TopLevelLiveRange* range = data()->GetOrCreateLiveRangeFor(operand_index);
@@ -2224,7 +2360,7 @@ UsePosition* LiveRangeBuilder::Use(LifetimePosition block_start,
 }
 
 void LiveRangeBuilder::ProcessInstructions(const InstructionBlock* block,
-                                           BitVector* live) {
+                                           LiveSet* live) {
   int block_start = block->first_instruction_index();
   LifetimePosition block_start_position =
       LifetimePosition::GapFromInstructionIndex(block_start);
@@ -2440,7 +2576,7 @@ void LiveRangeBuilder::ProcessInstructions(const InstructionBlock* block,
 }
 
 void LiveRangeBuilder::ProcessPhis(const InstructionBlock* block,
-                                   BitVector* live) {
+                                   LiveSet* live) {
   for (PhiInstruction* phi : block->phis()) {
     // The live range interval already ends at the first instruction of the
     // block.
@@ -2562,11 +2698,11 @@ void LiveRangeBuilder::ProcessPhis(const InstructionBlock* block,
 }
 
 void LiveRangeBuilder::ProcessLoopHeader(const InstructionBlock* block,
-                                         BitVector* live) {
+                                         LiveSet* live) {
   DCHECK(block->IsLoopHeader());
   // Add a live range stretching from the first loop instruction to the last
   // for each value live on entry to the header.
-  BitVector::Iterator iterator(live);
+  LiveSet::Iterator iterator(live);
   LifetimePosition start = LifetimePosition::GapFromInstructionIndex(
       block->first_instruction_index());
   LifetimePosition end = LifetimePosition::GapFromInstructionIndex(
@@ -2593,12 +2729,15 @@ void LiveRangeBuilder::BuildLiveRanges() {
     data_->tick_counter()->DoTick();
     InstructionBlock* block =
         code()->InstructionBlockAt(RpoNumber::FromInt(block_id));
-    BitVector* live = ComputeLiveOut(block, data());
+    // Here 54K per iteration.
+    LiveSet* live = ComputeLiveOut(block, data());
+
     // Initially consider all live_out values live for the entire block. We
     // will shorten these intervals if necessary.
     AddInitialIntervals(block, live);
     // Process the instructions in reverse order, generating and killing
     // live values.
+    // And possibly here.
     ProcessInstructions(block, live);
     // All phi output operands are killed by this block.
     ProcessPhis(block, live);
@@ -3643,7 +3782,7 @@ void LinearScanAllocator::AllocateRegisters() {
   data()->ResetSpillState();
 
   if (data()->is_trace_alloc()) {
-    PrintRangeOverview(std::cout);
+    // PrintRangeOverview(std::cout);
   }
 
   const size_t live_ranges_size = data()->live_ranges().size();
@@ -3894,7 +4033,7 @@ void LinearScanAllocator::AllocateRegisters() {
   }
 
   if (data()->is_trace_alloc()) {
-    PrintRangeOverview(std::cout);
+    // PrintRangeOverview(std::cout);
   }
 }
 
@@ -4949,11 +5088,11 @@ bool LiveRangeConnector::CanEagerlyResolveControlFlow(
 void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
   // Lazily linearize live ranges in memory for fast lookup.
   LiveRangeFinder finder(data(), local_zone);
-  ZoneVector<BitVector*>& live_in_sets = data()->live_in_sets();
+  ZoneVector<LiveSet*>& live_in_sets = data()->live_in_sets();
   for (const InstructionBlock* block : code()->instruction_blocks()) {
     if (CanEagerlyResolveControlFlow(block)) continue;
-    BitVector* live = live_in_sets[block->rpo_number().ToInt()];
-    BitVector::Iterator iterator(live);
+    LiveSet* live = live_in_sets[block->rpo_number().ToInt()];
+    LiveSet::Iterator iterator(live);
     while (!iterator.Done()) {
       data()->tick_counter()->DoTick();
       int vreg = iterator.Current();
