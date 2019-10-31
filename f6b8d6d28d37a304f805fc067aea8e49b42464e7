@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ff36aa9_18071a4d",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T10:02:54Z",
+      "side": 1,
+      "message": "I removed the second one. The first one is needed to handle failures in overload resolution without reporting an error.",
+      "parentUuid": "3f2f5c67_283bf488",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3500e04e_6d2a7395",
         "filename": "src/torque/declarable.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-30T16:06:46Z",
       "side": 1,
       "message": "Constraints here sounds very general, but in fact it does only consider subtype relation. \n\nImho we should have an abstract base class (say TypeConstraint) with an evaluate function that takes a type. Then we subclass an SubtypeConstraint (or another name) from that and implement evaluate for subclass relation. Suitable error messages can be provided in a TBD way.",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 58
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d4590d_a55a94f7",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T10:02:54Z",
+      "side": 1,
+      "message": "Subtyping polymorphism is a bit heavy in C++ (it requires somethink like std::unique_ptr...). I went for a simple class to represent possibly extensible type constraints. wdyt?",
+      "parentUuid": "3500e04e_6d2a7395",
       "range": {
         "startLine": 449,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8fa648e2_e9f89eef",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T10:02:54Z",
+      "side": 1,
+      "message": "I inlined it just had a single callsite anyway.",
+      "parentUuid": "45373b6c_6ae80cae",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 4
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c831577_3517633b",
         "filename": "src/torque/declarable.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d7b440_bb1b7ba8",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T10:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c831577_3517633b",
+      "range": {
+        "startLine": 468,
+        "startChar": 37,
+        "endLine": 468,
+        "endChar": 57
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5b5bb7c9_3592c333",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T10:02:54Z",
+      "side": 1,
+      "message": "Fixed by inlining it.",
+      "parentUuid": "bb6ed02f_21f5f692",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 54
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a410358e_368b8085",
         "filename": "src/torque/declarable.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41769ac5_01f8c38d",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T10:02:54Z",
+      "side": 1,
+      "message": "Now it is useful by caching the result.",
+      "parentUuid": "a410358e_368b8085",
+      "range": {
+        "startLine": 488,
+        "startChar": 2,
+        "endLine": 490,
+        "endChar": 3
+      },
+      "revId": "f6b8d6d28d37a304f805fc067aea8e49b42464e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
