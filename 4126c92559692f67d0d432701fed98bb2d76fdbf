@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "106e9b36_24c24ae9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T15:25:07Z",
+      "side": 1,
+      "message": "Yes, I think getting rid of the Change nodes would be good. Especially since it wouldn\u0027t sacrifice any safety.",
+      "parentUuid": "28d5a47d_d78b7a6b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "4126c92559692f67d0d432701fed98bb2d76fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a7be234_3f630bd0",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 5
