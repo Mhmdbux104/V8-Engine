@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4ccb98e_c8c0f815",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-10-31T13:05:06Z",
+      "side": 1,
+      "message": "{validate} seems to be constexpr actually so I can static_assert it, as is done in {TypeCheckMergeValues} above. It also looks like this applies to {TypeCheckFallThru} below.",
+      "parentUuid": "51f7ed08_03f83cc3",
+      "revId": "463489aaac93bbb48e991fe979ccc9c43c72dead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89b2a0f2_fc07528d",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "463489aaac93bbb48e991fe979ccc9c43c72dead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e124dc_6152c548",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-10-31T13:05:06Z",
+      "side": 1,
+      "message": "Right, I mixed them up in the error message actually. Adding a test for this is a bit overkill IMO since I will update the error message in the test anyway.",
+      "parentUuid": "89b2a0f2_fc07528d",
+      "range": {
+        "startLine": 3043,
+        "startChar": 11,
+        "endLine": 3043,
+        "endChar": 32
+      },
+      "revId": "463489aaac93bbb48e991fe979ccc9c43c72dead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
