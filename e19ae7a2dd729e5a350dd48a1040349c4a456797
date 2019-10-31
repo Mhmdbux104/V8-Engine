@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6a26165_be361ba8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-31T08:31:36Z",
+      "side": 1,
+      "message": "I don\u0027t have any opinion on this, it\u0027s gone. I take tests both on v8 and the embedder\u0027s side will be enough to prevent this condition from happening.",
+      "parentUuid": "7528f921_9337bccd",
+      "range": {
+        "startLine": 1657,
+        "startChar": 2,
+        "endLine": 1657,
+        "endChar": 76
+      },
+      "revId": "e19ae7a2dd729e5a350dd48a1040349c4a456797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db7ec5a8_1efd3f17",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 48
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7ad5b33d_b8c623ff",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-31T08:31:36Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "db7ec5a8_1efd3f17",
+      "range": {
+        "startLine": 1711,
+        "startChar": 1,
+        "endLine": 1711,
+        "endChar": 44
+      },
+      "revId": "e19ae7a2dd729e5a350dd48a1040349c4a456797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df42324e_34c4b90e",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 48
@@ -68,6 +116,30 @@
       "revId": "e19ae7a2dd729e5a350dd48a1040349c4a456797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070f3ca1_fc49d086",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2019-10-31T08:31:36Z",
+      "side": 1,
+      "message": "Rotated the statements a little, should be better now.",
+      "parentUuid": "df42324e_34c4b90e",
+      "range": {
+        "startLine": 1713,
+        "startChar": 3,
+        "endLine": 1724,
+        "endChar": 0
+      },
+      "revId": "e19ae7a2dd729e5a350dd48a1040349c4a456797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
