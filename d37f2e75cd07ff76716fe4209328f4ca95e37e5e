@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0867f009_71f793f9",
+        "filename": "tools/turbolizer/run_prettify.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-31T15:28:20Z",
+      "side": 1,
+      "message": "Presubmit was requiring a license. Is this one alright?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "d37f2e75cd07ff76716fe4209328f4ca95e37e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "166c2869_47332151",
+        "filename": "tools/turbolizer/src/code-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-10-31T15:28:20Z",
+      "side": 1,
+      "message": "Forward declared to avoid a failure in line 184 below.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "d37f2e75cd07ff76716fe4209328f4ca95e37e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
