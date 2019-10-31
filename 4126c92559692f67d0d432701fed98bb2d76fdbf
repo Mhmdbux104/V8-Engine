@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "29c5b1f3_1bcecaed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-10-31T15:04:34Z",
+      "side": 1,
+      "message": "This is only done to verify the optimization in the MachineGraphVerifier, no? There is no technical need to change the phi representation and inserting these nodes.\nWhy not keep things simple and avoid introducing the compressed machine representation back into the graph?\nIf we really want to verify the optimization in the MachineGraphVerifier, we could just allow Tagged to flow into Compressed nodes since this is always safe, removing the need for the ChangeTaggedToCompressed nodes, but we would still change the MachineRepresentation on the phi nodes.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "4126c92559692f67d0d432701fed98bb2d76fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a7be234_3f630bd0",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 5
