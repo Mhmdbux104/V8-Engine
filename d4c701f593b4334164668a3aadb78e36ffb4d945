@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bca10ea3_7c0f1acc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-31T15:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f96253_9ce07c5c",
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9d6ad01_d1ca6499",
         "filename": "src/logging/counters-definitions.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c79b2cd_ddaf2f70",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-31T15:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d6ad01_d1ca6499",
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +124,48 @@
         "endLine": 1873,
         "endChar": 26
       },
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dfd7898_985eda40",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-31T15:03:28Z",
+      "side": 1,
+      "message": "No! I need to measure from AsyncCompileJob::CreateStreamingDecoder. Thanks.",
+      "parentUuid": "9d418e9b_a8a05d57",
+      "range": {
+        "startLine": 1873,
+        "startChar": 6,
+        "endLine": 1873,
+        "endChar": 26
+      },
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2ecb5e_6ab53e5e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-10-31T15:03:28Z",
+      "side": 1,
+      "message": "I decided to do the timing differently, based on Andreas\u0027 comment below. I restored the callback timing to just measuring Liftoff and Turbofan as before, and the new histogram measures time from CreateStreamingDecoder to FinishCompile.",
+      "parentUuid": "f1ccbf9d_b5ff4203",
       "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
