@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "4d10913f_8f5bb124",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-31T17:02:24Z",
+      "side": 1,
+      "message": "Woops, s/stricter/more permissive/",
+      "parentUuid": "4e5d08c3_1ea63c77",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb1af0ea_1f856bb5",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 5
