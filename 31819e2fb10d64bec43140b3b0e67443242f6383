@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "882280a2_b48db7f6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-31T15:08:21Z",
+      "side": 1,
+      "message": "Nit: within the same class, common practice is to just use the field (\"start_time_\") instead of the accessor (\"start_time()\"). That increases readability, since it\u0027s directly obvious that this is just loading a field.",
+      "revId": "31819e2fb10d64bec43140b3b0e67443242f6383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
