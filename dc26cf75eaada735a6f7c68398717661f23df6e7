@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8d843762_ddb95bb3",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-31T16:50:31Z",
+      "side": 1,
+      "message": "\u003e since the code would never exist in a release build\n\nWhy not? There\u0027s no #ifdef DEBUG and builtins.cc is part of the final binary.",
+      "parentUuid": "77931308_64d9e69f",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5032a7b5_3585ee38",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 5
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "If the comment said the same thing as the DCHECK, then the comment wouldn\u0027t be very useful:)\n\nMoot now that I\u0027ve rewritten the function.",
       "parentUuid": "5032a7b5_3585ee38",
+      "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e5d08c3_1ea63c77",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-10-31T16:50:31Z",
+      "side": 1,
+      "message": "A comment that is a stricter version of the following DCHECK is also not very useful :) Thanks, the new version is 👍",
+      "parentUuid": "bf7bb1fe_e3099f65",
       "revId": "dc26cf75eaada735a6f7c68398717661f23df6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
