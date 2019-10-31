@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82f96253_9ce07c5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-31T12:05:54Z",
+      "side": 1,
+      "message": "nit: This description is outdated now.",
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d6ad01_d1ca6499",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-31T12:05:54Z",
+      "side": 1,
+      "message": "Hm, I think the old name (\"streaming_finish_wasm_module\") was still better, as it carried more semantics. We want to measure how long it takes until the wasm module is finished.",
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1dfa1ba_c9bf27e1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-10-31T12:05:54Z",
+      "side": 1,
+      "message": "Should we just pass this start time also to the CompilationTimeCallback? That way, they would really use exactly the same time.",
+      "revId": "d4c701f593b4334164668a3aadb78e36ffb4d945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
