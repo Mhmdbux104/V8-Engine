@@ -170,13 +170,12 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
       frame_inspector_(frame, inlined_jsframe_index, isolate),
       scope_iterator_(isolate, &frame_inspector_,
                       ScopeIterator::COLLECT_NON_LOCALS) {
-  Handle<Context> outer_context(frame_inspector_.GetFunction()->context(),
-                                isolate);
-  evaluation_context_ = outer_context;
-  Factory* factory = isolate->factory();
+  CollectContextsFromScopes();
+  BuildDebugEvaluateContextChain();
+  DCHECK(!evaluation_context_.is_null());
+}
 
-  if (scope_iterator_.Done()) return;
-
+void DebugEvaluate::ContextBuilder::CollectContextsFromScopes() {
   // To evaluate as if we were running eval at the point of the debug break,
   // we reconstruct the context chain as follows:
   //  - To make stack-allocated variables visible, we materialize them and
@@ -210,20 +209,27 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
     }
     context_chain_.push_back(context_chain_element);
   }
+}
 
-  Handle<ScopeInfo> scope_info =
-      evaluation_context_->IsNativeContext()
-          ? Handle<ScopeInfo>::null()
-          : handle(evaluation_context_->scope_info(), isolate);
+void DebugEvaluate::ContextBuilder::BuildDebugEvaluateContextChain() {
+  // The ContextChain is walked from the native context in-wards, until we hit
+  // the context of the break-point. The inner-most context we find this way
+  // is the evaluation context, in which local debug evaluate will happen.
+
+  Handle<ScopeInfo> scope_info = Handle<ScopeInfo>::null();
+  Handle<Context> context =
+      handle(frame_inspector_.GetFunction()->native_context(), isolate_);
   for (auto rit = context_chain_.rbegin(); rit != context_chain_.rend();
        rit++) {
     ContextChainElement element = *rit;
-    scope_info = ScopeInfo::CreateForWithScope(isolate, scope_info);
+    scope_info = ScopeInfo::CreateForWithScope(isolate_, scope_info);
     scope_info->SetIsDebugEvaluateScope();
-    evaluation_context_ = factory->NewDebugEvaluateContext(
-        evaluation_context_, scope_info, element.materialized_object,
+    context = isolate_->factory()->NewDebugEvaluateContext(
+        context, scope_info, element.materialized_object,
         element.wrapped_context, element.blacklist);
   }
+
+  evaluation_context_ = context;
 }
 
 void DebugEvaluate::ContextBuilder::UpdateValues() {
