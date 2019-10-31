@@ -121,6 +121,8 @@ class AsyncCompileJob {
 
   Handle<Context> context() const { return native_context_; }
 
+  base::TimeTicks start_time() const { return start_time_; }
+
  private:
   class CompileTask;
   class CompileStep;
@@ -191,6 +193,7 @@ class AsyncCompileJob {
   const char* const api_method_name_;
   const WasmFeatures enabled_features_;
   const bool wasm_lazy_compilation_;
+  base::TimeTicks start_time_;
   // Copy of the module wire bytes, moved into the {native_module_} on its
   // creation.
   std::unique_ptr<byte[]> bytes_copy_;
