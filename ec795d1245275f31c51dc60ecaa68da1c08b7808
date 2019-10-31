@@ -16,6 +16,23 @@
       "revId": "ec795d1245275f31c51dc60ecaa68da1c08b7808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403e76be_aaeb24da",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-10-31T14:35:44Z",
+      "side": 1,
+      "message": "Handle\u003cJSObject\u003e object(context-\u003eglobal_object(), isolate);",
+      "revId": "ec795d1245275f31c51dc60ecaa68da1c08b7808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
