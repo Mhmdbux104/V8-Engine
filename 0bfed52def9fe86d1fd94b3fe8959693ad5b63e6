@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a54a052_26075011",
+        "filename": "BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-31T12:15:29Z",
+      "side": 1,
+      "message": "Please keep sorted.",
+      "revId": "0bfed52def9fe86d1fd94b3fe8959693ad5b63e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e864d79d_90cdb60e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-10-31T12:15:29Z",
+      "side": 1,
+      "message": "This should be const.",
+      "revId": "0bfed52def9fe86d1fd94b3fe8959693ad5b63e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
