@@ -16,6 +16,24 @@
       "revId": "dabea2c1893cce217fe873b45e89ccf509e71920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5621fd15_d79ce370",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-10-31T18:29:57Z",
+      "side": 1,
+      "message": "Hmm, I tried \u0027else { VerifiedUnreachable(); }\u0027, but then I get:\neither both or neither branches in a constexpr if statement must reach their end\n\nI tried StaticAssert(false) and a StaticAssert on the enum type explicitly, but then torque complained about \u0027use of uninitialized variable.\u0027\n\nThoughts?",
+      "parentUuid": "53510a37_4aa9ece2",
+      "revId": "dabea2c1893cce217fe873b45e89ccf509e71920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
