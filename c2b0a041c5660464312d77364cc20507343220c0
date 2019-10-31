@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7634e674_03352cea",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f279fc8_6ae9df88",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "650cf27a_28b8e14a",
         "filename": "src/compiler/compiler-hints.h",
         "patchSetId": 15
@@ -33,6 +51,24 @@
       "revId": "c2b0a041c5660464312d77364cc20507343220c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59661c62_c35e19b9",
+        "filename": "src/compiler/compiler-hints.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Not intentional, will fix.",
+      "parentUuid": "650cf27a_28b8e14a",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "cce1a891_c2214e5d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb92edc_e9885e1b",
+      "range": {
+        "startLine": 2276,
+        "startChar": 6,
+        "endLine": 2276,
+        "endChar": 26
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93d69c83_6ad7c6d2",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -73,6 +133,24 @@
       "revId": "c2b0a041c5660464312d77364cc20507343220c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538c84ef_5315a0aa",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93d69c83_6ad7c6d2",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "7b82730a_16b6ac81",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbdf9ec7_bf13f5fc",
+      "range": {
+        "startLine": 2533,
+        "startChar": 48,
+        "endLine": 2533,
+        "endChar": 50
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22d695f9_59d2a257",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -113,6 +215,24 @@
       "revId": "c2b0a041c5660464312d77364cc20507343220c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c728a4b_67adcb36",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Good catch about the early abort, used find_if instead of count_if.",
+      "parentUuid": "22d695f9_59d2a257",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "d598d6c3_c39ad9c1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b24bfdce_061dee69",
+      "range": {
+        "startLine": 2542,
+        "startChar": 19,
+        "endLine": 2542,
+        "endChar": 23
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4e8af07_4e041811",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -162,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "298ffc6d_e11e2c1f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e8af07_4e041811",
+      "range": {
+        "startLine": 2560,
+        "startChar": 30,
+        "endLine": 2560,
+        "endChar": 35
+      },
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8216b3c_124d5b84",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 15
@@ -179,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "3b897282_b96311bc",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8216b3c_124d5b84",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbcc9bc3_ad632813",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 15
@@ -190,6 +376,24 @@
       "writtenOn": "2019-10-30T17:09:54Z",
       "side": 1,
       "message": "This order is not transitive:\n(1, 2) \u003c (2, 1) \u003c (1, 2)\n\nYou probably want to use the lexicographic ordering.\nBut we could use an unordered map instead.",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a45862_b8992367",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "We currently don\u0027t have Zone version of the unordered_multimap, so I can either\n1) fix the ordering (thanks for noticing this!)\n2) implement the unordered_multimap\nFor now I\u0027ll do 1), but I\u0027m also open for 2).",
+      "parentUuid": "fbcc9bc3_ad632813",
       "revId": "c2b0a041c5660464312d77364cc20507343220c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -213,6 +417,24 @@
     },
     {
       "key": {
+        "uuid": "7d7870b6_6aabeb21",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "This whole struct is unused now, should have just removed it.",
+      "parentUuid": "060259df_b9ff745e",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50e28ed4_dfc5aa71",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 15
@@ -227,6 +449,24 @@
       "revId": "c2b0a041c5660464312d77364cc20507343220c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228f315d_5d29f097",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-10-31T09:45:58Z",
+      "side": 1,
+      "message": "Right, forgot about this. Will do it now, thanks!",
+      "parentUuid": "50e28ed4_dfc5aa71",
+      "revId": "c2b0a041c5660464312d77364cc20507343220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
