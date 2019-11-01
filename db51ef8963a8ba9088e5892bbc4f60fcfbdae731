@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d18a8210_283f51d7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-01T23:56:16Z",
+      "side": 1,
+      "message": "Can we also remove the \"weak\" keyword from the beginning of this line?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b001cdc_b2c1848c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-01T23:56:16Z",
+      "side": 1,
+      "message": "This is fine for now, but I\u0027d like to make a follow-up change to verify the type of the thing pointed to by a weak ref. Currently any weak pointer satisfies the verifier, which is much more permissive than the tq-defined field type.",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
