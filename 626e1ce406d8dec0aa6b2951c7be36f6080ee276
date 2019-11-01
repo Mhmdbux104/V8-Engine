@@ -22,6 +22,30 @@
       "revId": "626e1ce406d8dec0aa6b2951c7be36f6080ee276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0edc5197_77ad0a5d",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-01T16:24:58Z",
+      "side": 1,
+      "message": "I was basing it in previous examples (https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-async-iterator-gen.cc?rcl\u003db1ae70fb44e8c526a58c0ff0f523c95b8db0694b\u0026l\u003d111, https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-array-gen.cc?q\u003dGotoIfException\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d612).\n\nWe can also do\nTVARIABLE(Object, var_exception)\nwithout the value in  initialization.",
+      "parentUuid": "240027a9_32f6bbf2",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "626e1ce406d8dec0aa6b2951c7be36f6080ee276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
