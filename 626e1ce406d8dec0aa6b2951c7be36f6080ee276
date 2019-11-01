@@ -46,6 +46,30 @@
       "revId": "626e1ce406d8dec0aa6b2951c7be36f6080ee276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a069acbc_06afe1aa",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-01T16:49:21Z",
+      "side": 1,
+      "message": "TVARIABLE(HeapObject, var_exception) is better still or whatever type you can find.",
+      "parentUuid": "0edc5197_77ad0a5d",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "626e1ce406d8dec0aa6b2951c7be36f6080ee276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
