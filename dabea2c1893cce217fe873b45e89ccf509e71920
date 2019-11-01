@@ -52,6 +52,24 @@
       "revId": "dabea2c1893cce217fe873b45e89ccf509e71920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ec53ab_134e73cc",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-01T12:42:22Z",
+      "side": 1,
+      "message": "Ahh that makes sense, thanks! I had to leave |Undefined because promiseReaction\u0027s handlers can be undefined, but otherwise this works.",
+      "parentUuid": "5d1263fc_19f01c06",
+      "revId": "dabea2c1893cce217fe873b45e89ccf509e71920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
