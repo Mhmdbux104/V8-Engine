@@ -219,25 +219,6 @@ MaybeHandle<JSObject> JSObjectWalkVisitor<ContextObject>::StructureWalk(
   return copy;
 }
 
-class DeprecationUpdateContext {
- public:
-  explicit DeprecationUpdateContext(Isolate* isolate) { isolate_ = isolate; }
-  Isolate* isolate() { return isolate_; }
-  bool ShouldCreateMemento(Handle<JSObject> object) { return false; }
-  inline void ExitScope(Handle<AllocationSite> scope_site,
-                        Handle<JSObject> object) {}
-  Handle<AllocationSite> EnterNewScope() { return Handle<AllocationSite>(); }
-  Handle<AllocationSite> current() {
-    UNREACHABLE();
-    return Handle<AllocationSite>();
-  }
-
-  static const bool kCopying = false;
-
- private:
-  Isolate* isolate_;
-};
-
 // AllocationSiteCreationContext aids in the creation of AllocationSites to
 // accompany object literals.
 class AllocationSiteCreationContext : public AllocationSiteContext {
@@ -294,15 +275,6 @@ class AllocationSiteCreationContext : public AllocationSiteContext {
   }
   static const bool kCopying = false;
 };
-
-MaybeHandle<JSObject> DeepWalk(Handle<JSObject> object,
-                               DeprecationUpdateContext* site_context) {
-  JSObjectWalkVisitor<DeprecationUpdateContext> v(site_context, kNoHints);
-  MaybeHandle<JSObject> result = v.StructureWalk(object);
-  Handle<JSObject> for_assert;
-  DCHECK(!result.ToHandle(&for_assert) || for_assert.is_identical_to(object));
-  return result;
-}
 
 MaybeHandle<JSObject> DeepWalk(Handle<JSObject> object,
                                AllocationSiteCreationContext* site_context) {
@@ -514,14 +486,8 @@ inline DeepCopyHints DecodeCopyHints(int flags) {
 template <typename LiteralHelper>
 MaybeHandle<JSObject> CreateLiteralWithoutAllocationSite(
     Isolate* isolate, Handle<HeapObject> description, int flags) {
-  Handle<JSObject> literal = LiteralHelper::Create(isolate, description, flags,
-                                                   AllocationType::kYoung);
-  DeepCopyHints copy_hints = DecodeCopyHints(flags);
-  if (copy_hints == kNoHints) {
-    DeprecationUpdateContext update_context(isolate);
-    RETURN_ON_EXCEPTION(isolate, DeepWalk(literal, &update_context), JSObject);
-  }
-  return literal;
+  return LiteralHelper::Create(isolate, description, flags,
+                               AllocationType::kYoung);
 }
 
 template <typename LiteralHelper>
