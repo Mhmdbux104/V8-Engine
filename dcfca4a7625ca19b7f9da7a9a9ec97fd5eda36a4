@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c58a0a_9031f117",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-04T15:09:50Z",
+      "side": 1,
+      "message": "typo? \"parameters\"?\nAlso, not sure if \"in favor of\" is used correctly here. Isn\u0027t the \"favored\" thing the one that comes after \"in favor of\"?\nI would propose \"in place of\" or \"instead of\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "dcfca4a7625ca19b7f9da7a9a9ec97fd5eda36a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
