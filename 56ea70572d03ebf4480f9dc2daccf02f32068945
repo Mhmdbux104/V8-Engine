@@ -16,6 +16,24 @@
       "revId": "56ea70572d03ebf4480f9dc2daccf02f32068945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6cf937e_b74aa755",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-04T11:28:59Z",
+      "side": 1,
+      "message": "I will update the code. The gist is that Tagged values are always decompressed (even when they are already decompressed). Since https://chromium-review.googlesource.com/c/v8/v8/+/1890104 we are also handling CompressedHeapConstants correctly.",
+      "parentUuid": "6fa8cda4_f0512d41",
+      "revId": "56ea70572d03ebf4480f9dc2daccf02f32068945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
