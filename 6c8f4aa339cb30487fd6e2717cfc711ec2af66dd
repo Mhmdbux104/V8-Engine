@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26f49ce3_70cf4a30",
+        "filename": "gni/split_static_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-11-04T15:30:04Z",
+      "side": 1,
+      "message": "did you intentionally keep both?",
+      "revId": "6c8f4aa339cb30487fd6e2717cfc711ec2af66dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
