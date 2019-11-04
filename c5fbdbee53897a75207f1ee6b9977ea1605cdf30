@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a36addd9_d24c4e2a",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T13:58:13Z",
+      "side": 1,
+      "message": "kCharCode*One* stores ascii zero? ;) What about kAsciiZero / kAsciiLowerCaseA? Long shot: can torque handle \n\n const kAsciiZero: constexpr int32 \u003d \u00270\u0027;\n\n?",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffaa992e_71888922",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T13:58:13Z",
+      "side": 1,
+      "message": "nit: arguments[0] already contains bounds-check and a fallback to Undefined.",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721924e8_c3ecc569",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T13:58:13Z",
+      "side": 1,
+      "message": "I\u0027d prefer removing this comment, it doesn\u0027t add much value and only describes one of the cases below.",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61946f6_b7200b3d",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T13:58:13Z",
+      "side": 1,
+      "message": "Same, let\u0027s remove this.",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30391a0b_c10aaaf3",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T13:58:13Z",
+      "side": 1,
+      "message": "Let\u0027s put this in INTERNAL or NUMBERS instead of TEST.",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
