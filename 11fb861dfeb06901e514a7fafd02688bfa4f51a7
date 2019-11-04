@@ -22,6 +22,30 @@
       "revId": "11fb861dfeb06901e514a7fafd02688bfa4f51a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe932d18_e6e14af2",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-04T20:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e1705d_c9e3e368",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "11fb861dfeb06901e514a7fafd02688bfa4f51a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
