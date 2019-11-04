@@ -22,6 +22,30 @@
       "revId": "1e42466e7a873f6f77b0196dddb87007fa44b29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8c10d3_1878ff1f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-04T09:35:49Z",
+      "side": 1,
+      "message": "D\u0027oh. Fixed. Thanks for spotting this.",
+      "parentUuid": "9369b0a2_ca069907",
+      "range": {
+        "startLine": 2207,
+        "startChar": 9,
+        "endLine": 2207,
+        "endChar": 19
+      },
+      "revId": "1e42466e7a873f6f77b0196dddb87007fa44b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
