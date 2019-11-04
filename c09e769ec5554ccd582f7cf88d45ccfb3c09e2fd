@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b202543_a2ce2465",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T09:09:44Z",
+      "side": 1,
+      "message": "q: What is the connection between kHeaderSize and @abstract?",
+      "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
