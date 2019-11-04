@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82d1723c_47496f92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-04T13:38:37Z",
+      "side": 1,
+      "message": "From the code, it looks like you\u0027re always inlining the allocation directly into the generated builtins, which i guess is the parenthetical part. Can you update this comment to reflect that?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "61139fc9d328c8a57f17a322bdbd684c244970b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
