@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f00edcd_db9b686c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-04T14:48:11Z",
+      "side": 1,
+      "message": "Interesting! Did this second issue lead to crashes or incorrect behavior, or merely to missed optimization oppoertunities?",
+      "revId": "fccbf9eb16df4aad00d6071fc30cffab51091ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875aca15_658aa9ea",
+        "filename": "src/compiler/backend/instruction-scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-04T14:48:11Z",
+      "side": 1,
+      "message": "The nullptr check here and below is redundant.\n\nBut I\u0027d prefer having random_number_generator_ be of type base::Optional\u003cRandomNumberGenerator\u003e over dynamically allocating the rng.",
+      "revId": "fccbf9eb16df4aad00d6071fc30cffab51091ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
