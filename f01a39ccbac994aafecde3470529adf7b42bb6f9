@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee0b63ce_2a0ad2bc",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6577,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-11-04T23:29:16Z",
+      "side": 1,
+      "message": "This rename isn\u0027t required but I was confused by the original naming and thought it might help others as well to make the name more explicit.",
+      "range": {
+        "startLine": 6577,
+        "startChar": 43,
+        "endLine": 6577,
+        "endChar": 67
+      },
+      "revId": "f01a39ccbac994aafecde3470529adf7b42bb6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ee796f_cad5a768",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6598,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-11-04T23:29:16Z",
+      "side": 1,
+      "message": "HashTable::New takes \u0027int\u0027 for at_least_space_for so used \u0027int\u0027 here as well.",
+      "range": {
+        "startLine": 6598,
+        "startChar": 45,
+        "endLine": 6598,
+        "endChar": 50
+      },
+      "revId": "f01a39ccbac994aafecde3470529adf7b42bb6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9acb1f34_e34408c5",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-11-04T23:29:16Z",
+      "side": 1,
+      "message": "Otherwise it will use minimum default capacity and not reserve a table of larger size.",
+      "range": {
+        "startLine": 6613,
+        "startChar": 6,
+        "endLine": 6613,
+        "endChar": 33
+      },
+      "revId": "f01a39ccbac994aafecde3470529adf7b42bb6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

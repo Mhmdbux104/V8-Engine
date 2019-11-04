@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4caa2008_5d187d40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-11-04T23:29:16Z",
+      "side": 1,
+      "message": "The benchmark I did:\n\tlet a \u003d [42];\n\ta[n] \u003d 42;\n\tlet start \u003d Date.now();\n\ta.fill(0);\n\tlet time_spent \u003d Date.now() - start;\n\n*** PRIOR to this change\nAveraged over 10 iterations (msec)\nn \u003d 10000:    1.8\nn \u003d 100000:   24.9\nn \u003d 1000000:  203.5\nn \u003d 10000000: 2300.7\n\n*** AFTER this change\nAveraged over 10 iterations (msec)\nn \u003d 10000:    1.8\nn \u003d 100000:   25.2\nn \u003d 1000000:  206.7\nn \u003d 10000000: 2314.9\n\nSo it seems that accessing a large dictionary might be slower which would offset the savings of not re-allocating (and copying over)?\n\nFor access, ran a micro-benchmark that compares accessing each element in a 100000*100-size array versus accessing each element 100 times in a 100000-size array. The difference is considerable (about 16%), but I\u0027m not convinced it explains no improvement on the other benchmark.",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "5901bdde80ff46db90e21cee9d3b249008dec4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
