@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ca4476_6f34d2cc",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-11-04T16:24:37Z",
+      "side": 1,
+      "message": "Could this be private?",
+      "revId": "bc5f86e9bb139133279d91ed04cdd444ecb0bc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
