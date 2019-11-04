@@ -278,6 +278,24 @@
     },
     {
       "key": {
+        "uuid": "99d30f44_c08e3d1f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-04T18:03:43Z",
+      "side": 1,
+      "message": "What about moving it to function-body-decoder-impl.h? It seems like it has the same reach as e.g. MemoryAccessImmediate.\n\nI don\u0027t think it fits here because value-type.h is for types that exist in WebAssembly. LoadTransformationKind is more or less just an immediate of an opcode.",
+      "parentUuid": "e85a5ee3_70c46b6b",
+      "revId": "20370f739e5f7ae6fecaf22ca721fbd687f20b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8b96887_b94ddfeb",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 9
