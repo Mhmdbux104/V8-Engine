@@ -9,6 +9,11 @@
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
+
+namespace base {
+class RandomNumberGenerator;
+}
+
 namespace internal {
 namespace compiler {
 
@@ -29,10 +34,11 @@ enum ArchOpcodeFlags {
                    // across such an instruction.
 };
 
-class InstructionScheduler final : public ZoneObject {
+class InstructionScheduler final {
  public:
   V8_EXPORT_PRIVATE InstructionScheduler(Zone* zone,
                                          InstructionSequence* sequence);
+  V8_EXPORT_PRIVATE ~InstructionScheduler();
 
   V8_EXPORT_PRIVATE void StartBlock(RpoNumber rpo);
   V8_EXPORT_PRIVATE void EndBlock(RpoNumber rpo);
@@ -138,7 +144,9 @@ class InstructionScheduler final : public ZoneObject {
     ScheduleGraphNode* PopBestCandidate(int cycle);
 
    private:
-    Isolate* isolate() { return scheduler_->isolate(); }
+    base::RandomNumberGenerator* random_number_generator() {
+      return scheduler_->random_number_generator();
+    }
   };
 
   // Perform scheduling for the current block specifying the queue type to
@@ -200,7 +208,9 @@ class InstructionScheduler final : public ZoneObject {
 
   Zone* zone() { return zone_; }
   InstructionSequence* sequence() { return sequence_; }
-  Isolate* isolate() { return sequence()->isolate(); }
+  base::RandomNumberGenerator* random_number_generator() {
+    return random_number_generator_;
+  }
 
   Zone* zone_;
   InstructionSequence* sequence_;
@@ -230,6 +240,8 @@ class InstructionScheduler final : public ZoneObject {
   // Keep track of definition points for virtual registers. This is used to
   // record operand dependencies in the scheduling graph.
   ZoneMap<int32_t, ScheduleGraphNode*> operands_map_;
+
+  base::RandomNumberGenerator* random_number_generator_ = nullptr;
 };
 
 }  // namespace compiler

@@ -283,6 +283,8 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
           PoisoningMitigationLevel::kDontPoison,
       EnableTraceTurboJson trace_turbo = kDisableTraceTurboJson);
 
+  ~InstructionSelector();
+
   // Visit code for the entire graph with the included schedule.
   bool SelectInstructions();
 

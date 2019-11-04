@@ -69,6 +69,14 @@ InstructionSelector::InstructionSelector(
   if (trace_turbo_ == kEnableTraceTurboJson) {
     instr_origins_.assign(node_count, {-1, 0});
   }
+
+  if (UseInstructionScheduling()) {
+    scheduler_ = new InstructionScheduler(zone, sequence);
+  }
+}
+
+InstructionSelector::~InstructionSelector() {
+  if (scheduler_) delete scheduler_;
 }
 
 bool InstructionSelector::SelectInstructions() {
@@ -94,10 +102,6 @@ bool InstructionSelector::SelectInstructions() {
   }
 
   // Schedule the selected instructions.
-  if (UseInstructionScheduling()) {
-    scheduler_ = new (zone()) InstructionScheduler(zone(), sequence());
-  }
-
   for (auto const block : *blocks) {
     InstructionBlock* instruction_block =
         sequence()->InstructionBlockAt(RpoNumber::FromInt(block->rpo_number()));
