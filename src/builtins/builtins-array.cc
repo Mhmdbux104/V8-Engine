@@ -181,10 +181,31 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> SetLengthProperty(
       Just(ShouldThrow::kThrowOnError));
 }
 
+static void ReserveElements(Isolate* isolate, Handle<JSReceiver> receiver,
+                            uint32_t capacity) {
+  Handle<JSObject> object = Handle<JSObject>::cast(receiver);
+
+  ElementsKind kind = object->GetElementsKind(isolate);
+  if (kind == DICTIONARY_ELEMENTS) {
+    Handle<NumberDictionary> dictionary =
+        handle(NumberDictionary::cast(object->elements()), isolate);
+
+    Handle<NumberDictionary> new_dictionary =
+        NumberDictionary::EnsureTotalCapacity(isolate, dictionary, capacity);
+    if (!dictionary.is_identical_to(new_dictionary)) {
+      object->set_elements(*new_dictionary);
+    }
+  }
+}
+
 V8_WARN_UNUSED_RESULT Object GenericArrayFill(Isolate* isolate,
                                               Handle<JSReceiver> receiver,
                                               Handle<Object> value,
                                               double start, double end) {
+  if (start < end) {
+    ReserveElements(isolate, receiver, end - start + 1);
+  }
+
   // 7. Repeat, while k < final.
   while (start < end) {
     // a. Let Pk be ! ToString(k).
