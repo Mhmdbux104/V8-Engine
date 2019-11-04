@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f63cd36c_1ffd0935",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T06:51:47Z",
+      "side": 1,
+      "message": "nit: Do we need to comment that? I think it\u0027s pretty obvious, and removing the comment would enable the nicer style:\n\n case IrOpcode::kPhi: {\n   ...\n   }",
+      "revId": "7169d1b7327946c2f85b00858c574ecf81cc96b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4084f03_d3d06f76",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T06:51:47Z",
+      "side": 1,
+      "message": "nit: Not sure how helpful this comment is ;) If you keep it, please add a \u0027.\u0027.",
+      "revId": "7169d1b7327946c2f85b00858c574ecf81cc96b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89de445c_56248861",
+        "filename": "src/compiler/decompression-optimizer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T06:51:47Z",
+      "side": 1,
+      "message": "The second part no longer applies, does it?",
+      "revId": "7169d1b7327946c2f85b00858c574ecf81cc96b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
