@@ -16,6 +16,24 @@
       "revId": "6c8f4aa339cb30487fd6e2717cfc711ec2af66dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e603260_6f3fd3c7",
+        "filename": "gni/split_static_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-04T15:32:45Z",
+      "side": 1,
+      "message": "Yes. I saw we did that in some other files that were just moved.",
+      "parentUuid": "26f49ce3_70cf4a30",
+      "revId": "6c8f4aa339cb30487fd6e2717cfc711ec2af66dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
