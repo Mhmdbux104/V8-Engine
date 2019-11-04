@@ -16,6 +16,24 @@
       "revId": "2b7a7eb29c09acda09a68f72e81ed88d5ad641dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b491e57_47865558",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5189,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-04T12:20:59Z",
+      "side": 1,
+      "message": "Added a new function GetTargetForBuiltinCall, which takes a WasmCode::RuntimeStubId and Builtins::Name and returns the correct target based on stub_mode_.\n\nI\u0027ve put the static_assert there.",
+      "parentUuid": "741a54ec_b875257b",
+      "revId": "2b7a7eb29c09acda09a68f72e81ed88d5ad641dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
