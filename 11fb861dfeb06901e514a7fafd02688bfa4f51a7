@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25e1705d_c9e3e368",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-11-04T01:56:11Z",
+      "side": 1,
+      "message": "Super minor but all these `let`s should be `const` per the Google JS style guide",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "11fb861dfeb06901e514a7fafd02688bfa4f51a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
