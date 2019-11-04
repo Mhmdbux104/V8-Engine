@@ -319,6 +319,17 @@ std::string StructType::GetGeneratedTypeNameImpl() const {
   return generated_type_name_;
 }
 
+size_t StructType::PackedSize() const {
+  size_t result = 0;
+  if (!fields_.empty()) {
+    const Field& last = fields_.back();
+    size_t field_size = 0;
+    std::tie(field_size, std::ignore) = last.GetFieldSizeInformation();
+    result = last.offset + field_size;
+  }
+  return result;
+}
+
 // static
 std::string Type::ComputeName(const std::string& basename,
                               MaybeSpecializationKey specialized_from) {
@@ -693,6 +704,9 @@ std::tuple<size_t, std::string> Field::GetFieldSizeInformation() const {
   if (field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
     field_size = TargetArchitecture::TaggedSize();
     size_string = "kTaggedSize";
+  } else if (field_type->IsSubtypeOf(TypeOracle::GetBintType())) {
+    field_size = TargetArchitecture::TaggedSize();
+    size_string = "kTaggedSize";
   } else if (field_type->IsSubtypeOf(TypeOracle::GetRawPtrType())) {
     field_size = TargetArchitecture::RawPtrSize();
     size_string = "kSystemPointerSize";
@@ -717,6 +731,9 @@ std::tuple<size_t, std::string> Field::GetFieldSizeInformation() const {
   } else if (field_type->IsSubtypeOf(TypeOracle::GetUint32Type())) {
     field_size = kInt32Size;
     size_string = "kInt32Size";
+  } else if (field_type->IsSubtypeOf(TypeOracle::GetBoolType())) {
+    field_size = kInt32Size;
+    size_string = "kInt32Size";
   } else if (field_type->IsSubtypeOf(TypeOracle::GetFloat64Type())) {
     field_size = kDoubleSize;
     size_string = "kDoubleSize";
@@ -726,8 +743,13 @@ std::tuple<size_t, std::string> Field::GetFieldSizeInformation() const {
   } else if (field_type->IsSubtypeOf(TypeOracle::GetUIntPtrType())) {
     field_size = TargetArchitecture::RawPtrSize();
     size_string = "kIntptrSize";
+  } else if (const StructType* struct_type =
+                 StructType::DynamicCast(field_type)) {
+    field_size = struct_type->PackedSize();
+    size_string = std::to_string(field_size);
   } else {
-    ReportError("fields of type ", *field_type, " are not (yet) supported");
+    Error("fields of type ", *field_type, " are not (yet) supported")
+        .Position(pos);
   }
   return std::make_tuple(field_size, size_string);
 }

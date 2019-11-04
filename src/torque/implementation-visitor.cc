@@ -2873,7 +2873,10 @@ class FieldOffsetsGenerator {
       // Allow void type for marker constants of size zero.
       return current_section_;
     }
-    if (f.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+    // Currently struct-valued fields are only allowed to have tagged data; see
+    // TypeVisitor::VisitClassFieldsAndMethods.
+    if (f.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType()) ||
+        f.name_and_type.type->IsStructType()) {
       if (f.is_weak) {
         return FieldSectionType::kWeakSection;
       } else {
@@ -3437,6 +3440,52 @@ void ImplementationVisitor::GeneratePrintDefinitions(
 
 namespace {
 
+// Generate verification code for a single piece of class data, which might be
+// nested within a struct or might be a single element in an indexed field (or
+// both).
+void GenerateFieldValueVerifier(const std::string& class_name,
+                                const Field& class_field,
+                                const Field& leaf_field, size_t struct_offset,
+                                std::string field_size,
+                                std::ostream& cc_contents) {
+  const Type* field_type = leaf_field.name_and_type.type;
+
+  const char* object_type = class_field.is_weak ? "MaybeObject" : "Object";
+  const char* verify_fn =
+      class_field.is_weak ? "VerifyMaybeObjectPointer" : "VerifyPointer";
+  std::string index_offset = std::to_string(struct_offset);
+  if (class_field.index) {
+    index_offset += " + i * " + field_size;
+  }
+  // Name the local var based on the field name for nicer CHECK output.
+  const std::string value = leaf_field.name_and_type.name + "__value";
+
+  // Read the field.
+  cc_contents << "    " << object_type << " " << value << " = TaggedField<"
+              << object_type << ", " << class_name << "::k"
+              << CamelifyString(class_field.name_and_type.name)
+              << "Offset>::load(o, " << index_offset << ");\n";
+
+  // Call VerifyPointer or VerifyMaybeObjectPointer on it.
+  cc_contents << "    " << object_type << "::" << verify_fn << "(isolate, "
+              << value << ");\n";
+
+  // Check that the value is of an appropriate type. We can skip this part for
+  // the Object type because it would not check anything beyond what we already
+  // checked with VerifyPointer.
+  if (leaf_field.name_and_type.type != TypeOracle::GetObjectType()) {
+    std::string type_check =
+        class_field.is_weak ? value + ".IsWeakOrCleared()" : "";
+    std::string strong_value =
+        value + (class_field.is_weak ? ".GetHeapObjectOrSmi()" : "");
+    for (const std::string& runtime_type : field_type->GetRuntimeTypes()) {
+      if (!type_check.empty()) type_check += " || ";
+      type_check += strong_value + ".Is" + runtime_type + "()";
+    }
+    cc_contents << "    CHECK(" << type_check << ");\n";
+  }
+}
+
 void GenerateClassFieldVerifier(const std::string& class_name,
                                 const ClassType& class_type, const Field& f,
                                 std::ostream& h_contents,
@@ -3447,51 +3496,44 @@ void GenerateClassFieldVerifier(const std::string& class_name,
   // We only verify tagged types, not raw numbers or pointers. Note that this
   // must check against GetObjectType not GetTaggedType, because Uninitialized
   // is a Tagged but should not be verified.
-  if (!field_type->IsSubtypeOf(TypeOracle::GetObjectType())) return;
+  if (!field_type->IsSubtypeOf(TypeOracle::GetObjectType()) &&
+      !field_type->IsStructType())
+    return;
 
   if (f.index) {
-    if (f.index->type != TypeOracle::GetSmiType()) {
-      ReportError("Non-SMI values are not (yet) supported as indexes.");
+    std::string index_offset =
+        class_name + "::k" + CamelifyString(f.index->name) + "Offset";
+    cc_contents << "  for (int i = 0; i < ";
+    if (f.index->type == TypeOracle::GetSmiType()) {
+      // We already verified the index field because it was listed earlier, so
+      // we can assume it's safe to read here.
+      cc_contents << "TaggedField<Smi, " << index_offset
+                  << ">::load(o).value()";
+    } else {
+      const Type* constexpr_version = f.index->type->ConstexprVersion();
+      if (constexpr_version == nullptr) {
+        Error("constexpr representation for type ", f.index->type->ToString(),
+              " is required due to usage as index")
+            .Position(f.pos);
+      }
+      cc_contents << "o.ReadField<" << constexpr_version->GetGeneratedTypeName()
+                  << ">(" << index_offset << ")";
     }
-    // We already verified the index field because it was listed earlier, so we
-    // can assume it's safe to read here.
-    cc_contents << "  for (int i = 0; i < TaggedField<Smi, " << class_name
-                << "::k" << CamelifyString(f.index->name)
-                << "Offset>::load(o).value(); ++i) {\n";
+    cc_contents << "; ++i) {\n";
   } else {
     cc_contents << "  {\n";
   }
 
-  const char* object_type = f.is_weak ? "MaybeObject" : "Object";
-  const char* verify_fn =
-      f.is_weak ? "VerifyMaybeObjectPointer" : "VerifyPointer";
-  const char* index_offset = f.index ? "i * kTaggedSize" : "0";
-  // Name the local var based on the field name for nicer CHECK output.
-  const std::string value = f.name_and_type.name + "__value";
-
-  // Read the field.
-  cc_contents << "    " << object_type << " " << value << " = TaggedField<"
-              << object_type << ", " << class_name << "::k"
-              << CamelifyString(f.name_and_type.name) << "Offset>::load(o, "
-              << index_offset << ");\n";
-
-  // Call VerifyPointer or VerifyMaybeObjectPointer on it.
-  cc_contents << "    " << object_type << "::" << verify_fn << "(isolate, "
-              << value << ");\n";
-
-  // Check that the value is of an appropriate type. We can skip this part for
-  // the Object type because it would not check anything beyond what we already
-  // checked with VerifyPointer.
-  if (f.name_and_type.type != TypeOracle::GetObjectType()) {
-    std::string type_check = f.is_weak ? value + ".IsWeakOrCleared()" : "";
-    std::string strong_value =
-        value + (f.is_weak ? ".GetHeapObjectOrSmi()" : "");
-    for (const std::string& runtime_type : field_type->GetRuntimeTypes()) {
-      if (!type_check.empty()) type_check += " || ";
-      type_check += strong_value + ".Is" + runtime_type + "()";
+  if (const StructType* struct_type = StructType::DynamicCast(field_type)) {
+    for (const Field& field : struct_type->fields()) {
+      GenerateFieldValueVerifier(class_name, f, field, field.offset,
+                                 std::to_string(struct_type->PackedSize()),
+                                 cc_contents);
     }
-    cc_contents << "    CHECK(" << type_check << ");\n";
+  } else {
+    GenerateFieldValueVerifier(class_name, f, f, 0, "kTaggedSize", cc_contents);
   }
+
   cc_contents << "  }\n";
 }
 

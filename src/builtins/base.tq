@@ -329,7 +329,7 @@ extern class SourcePositionTableWithFrameCache extends Struct {
 struct DescriptorEntry {
   key: Name|Undefined;
   details: Smi|Undefined;
-  value: JSAny|Map;  // TODO(v8:9108): Should be Weak<Map>.
+  value: Object;  // TODO(v8:9108): Should include Weak<Map>.
 }
 
 // We make this class abstract because kHeaderSize is a more natural name for
@@ -342,7 +342,7 @@ extern class DescriptorArray extends HeapObject {
   raw_number_of_marked_descriptors: uint16;
   filler16_bits: uint16;
   enum_cache: EnumCache;
-  descriptors[number_of_all_descriptors]: DescriptorEntry;
+  weak descriptors[number_of_all_descriptors]: DescriptorEntry;  // TODO !weak
 }
 
 // These intrinsics should never be called from Torque code. They're used
@@ -1039,7 +1039,7 @@ extern class PropertyCell extends HeapObject {
 
 extern class JSDataView extends JSArrayBufferView { data_pointer: RawPtr; }
 
-type ElementsKind generates 'TNode<Int32T>' constexpr 'ElementsKind';
+type ElementsKind extends int32 constexpr 'ElementsKind';
 type LanguageMode extends Smi constexpr 'LanguageMode';
 type ExtractFixedArrayFlags
     generates 'TNode<Smi>'
