@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a34bf07d_ace1e34f",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-04T09:04:11Z",
+      "side": 1,
+      "message": "How about \"CLEAR\" or \"FREE\". Otherwise it seems that we are iterating remembered set to find old-to-new pointers.",
+      "range": {
+        "startLine": 608,
+        "startChar": 43,
+        "endLine": 608,
+        "endChar": 51
+      },
+      "revId": "8ddc9e106db78adda8e9f007ccef4904b3e668b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
