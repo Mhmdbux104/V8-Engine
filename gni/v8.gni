@@ -69,8 +69,7 @@ if (v8_use_multi_snapshots) {
   # Silently disable multi snapshots if they're incompatible with the current
   # build configuration. This allows us to set v8_use_multi_snapshots=true on
   # all bots, and e.g. no-snapshot bots will automatically do the right thing.
-  v8_use_multi_snapshots =
-      v8_use_external_startup_data && !build_with_chromium
+  v8_use_multi_snapshots = v8_use_external_startup_data && !build_with_chromium
 }
 
 if (v8_enable_backtrace == "") {
@@ -136,7 +135,7 @@ if (!build_with_chromium && is_clang) {
 # All templates should be kept in sync.
 template("v8_source_set") {
   if (defined(invoker.split_count) && invoker.split_count > 1 &&
-      defined(v8_static_library) && v8_static_library && is_win) {
+      defined(v8_static_library) && v8_static_library && is_win && !is_clang) {
     link_target_type = "split_static_library"
   } else if (defined(v8_static_library) && v8_static_library) {
     link_target_type = "static_library"
