@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "8cae436e_59c53e7f",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "I see, we\u0027re running into the zero_length_needle condition\n\n GotoIf(IntPtrEqual(int_zero, search_length), \u0026zero_length_needle);\n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/builtins-string-gen.cc?l\u003d911\u0026rcl\u003d53ede12e867e12ed12a5d257cf69bd2c6abe9ab9\n\nI think the proper fix is to move this check after the OOB check (and then use StringBuiltinsAssembler::StringIndexOf). I don\u0027t think we\u0027ll run into problems elsewhere due to this change, the position should have been sanitized prior to calling this builtin.",
+      "parentUuid": "b027ed84_4dd61e2f",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44c2c03d_7a166318",
         "filename": "src/builtins/string-replaceall.tq",
         "patchSetId": 4
@@ -661,6 +679,24 @@
       "side": 1,
       "message": "unfortunately, SubString takes a length_intptr :(",
       "parentUuid": "d3a78289_1485bb5e",
+      "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87da89af_93773777",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "Yup. It doesn\u0027t matter much, but I suspect a smi-\u003euintptr conversion will be cheaper then repeating the length load.",
+      "parentUuid": "3899e548_7e3b2f48",
       "revId": "8ff78a90f4a06a98a029e808690b66583ce4e6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

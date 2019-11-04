@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc141dda_9a43c538",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "Just fyi (you\u0027re probably already aware of this), this will emit the code for ThrowTypeErrorTwice. Could be avoided by storing and branching based on a bool variable.",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578ba56a_59a96bfd",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "This may still be missing the RequireObjectCoercible step.",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6121409f_8ebe3aaf",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "A nit: Please rename to ThrowIfNotGlobal.",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476319a1_ab2364a7",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "Your initial implementation with a fast path for fast regexps was actually fine! I think we should definitely have a fast path for strings (with unmodified String prototypes) and potentially fast regexps here. Especially string search values should not have to go through GetMethod.\n\nPlease leave a TODO and let\u0027s address this in a follow-up.",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd47118_3a64ff5a",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "nit: ReplaceSymbolIsNullOrUndefined",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4427b246_73ca8f88",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "nit: rename the replaceValueAny arg to replaceValue",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "774a77d9_59187c17",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "I meant, define a `const replaceValueString : String` variable here and use that below in the GetSubstitution call.",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1daa21_f8b21a34",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "Could you use searchLength? It\u0027s alive at this point anyways due to the use in L198 below. (Alternatively, replace L198 with a .length_smi load.)",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cab7424_214bb128",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:12:57Z",
+      "side": 1,
+      "message": "assertEquals? ;)",
+      "revId": "ad20601bb2df3523446749b4fb67a1a40f991039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
