@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fa8cda4_f0512d41",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T08:56:55Z",
+      "side": 1,
+      "message": "What is the reasoning behind marking these inputs 32-bit-only? That frame state values are always tagged, and that deopt code knows how to handle compressed inputs? Might be worth a short comment.",
+      "revId": "56ea70572d03ebf4480f9dc2daccf02f32068945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
