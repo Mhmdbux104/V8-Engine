@@ -11,6 +11,7 @@
 
 #include "src/base/atomic-utils.h"
 #include "src/base/bits.h"
+#include "src/heap/worklist.h"
 #include "src/objects/compressed-slots.h"
 #include "src/objects/slots.h"
 #include "src/utils/allocation.h"
@@ -36,11 +37,15 @@ class SlotSet {
   SlotSet() = delete;
 
   static SlotSet* Allocate(size_t buckets) {
+    size_t potentially_empty_size = (buckets + (kSystemPointerSize - 1)) /
+                                    kSystemPointerSize * kSystemPointerSize;
     size_t buckets_size = buckets * sizeof(Bucket*);
-    void* allocation =
-        AlignedAlloc(kInitialBucketsSize + buckets_size, kSystemPointerSize);
+    void* allocation = AlignedAlloc(
+        potentially_empty_size + kInitialBucketsSize + buckets_size,
+        kSystemPointerSize);
     SlotSet* slot_set = reinterpret_cast<SlotSet*>(
-        reinterpret_cast<uint8_t*>(allocation) + kInitialBucketsSize);
+        reinterpret_cast<uint8_t*>(allocation) + potentially_empty_size +
+        kInitialBucketsSize);
 #ifdef DEBUG
     *slot_set->initial_buckets() = buckets;
 #endif
@@ -63,7 +68,10 @@ class SlotSet {
     }
 #endif
 
-    AlignedFree(reinterpret_cast<uint8_t*>(slot_set) - kInitialBucketsSize);
+    size_t potentially_empty_size = (buckets + (kSystemPointerSize - 1)) /
+                                    kSystemPointerSize * kSystemPointerSize;
+    AlignedFree(reinterpret_cast<uint8_t*>(slot_set) - kInitialBucketsSize -
+                potentially_empty_size);
   }
 
   static size_t BucketsForSize(size_t size) {
@@ -250,15 +258,101 @@ class SlotSet {
     return new_count;
   }
 
-  void FreeEmptyBuckets(size_t buckets) {
+  template <typename Callback>
+  size_t IterateAndTrackEmptyBuckets(Address chunk_start, size_t buckets,
+                                     Callback callback,
+                                     bool* empty_bucket_found) {
+    size_t new_count = 0;
     for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
       Bucket* bucket = LoadBucket(bucket_index);
       if (bucket != nullptr) {
-        if (bucket->IsEmpty()) {
-          ReleaseBucket(bucket_index);
+        size_t in_bucket_count = 0;
+        size_t cell_offset = bucket_index << kBitsPerBucketLog2;
+        for (int i = 0; i < kCellsPerBucket; i++, cell_offset += kBitsPerCell) {
+          uint32_t cell = bucket->LoadCell(i);
+          if (cell) {
+            uint32_t old_cell = cell;
+            uint32_t mask = 0;
+            while (cell) {
+              int bit_offset = base::bits::CountTrailingZeros(cell);
+              uint32_t bit_mask = 1u << bit_offset;
+              Address slot = (cell_offset + bit_offset) << kTaggedSizeLog2;
+              if (callback(MaybeObjectSlot(chunk_start + slot)) == KEEP_SLOT) {
+                ++in_bucket_count;
+              } else {
+                mask |= bit_mask;
+              }
+              cell ^= bit_mask;
+            }
+            uint32_t new_cell = old_cell & ~mask;
+            if (old_cell != new_cell) {
+              bucket->ClearCellBits(i, mask);
+            }
+          }
+        }
+        if (in_bucket_count == 0) {
+          *potentially_empty(bucket_index) = true;
+          *empty_bucket_found = true;
+        }
+        new_count += in_bucket_count;
+      }
+    }
+    return new_count;
+  }
+
+  bool FreeAllEmptyBuckets(size_t buckets) {
+    bool empty = true;
+    for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
+      if (!FreeBucketIfEmpty(bucket_index)) {
+        empty = false;
+      }
+    }
+
+    return empty;
+  }
+
+  bool CheckPotentiallyEmptyBuckets(size_t buckets) {
+    bool empty = true;
+    for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
+      Bucket* bucket = LoadBucket<AccessMode::NON_ATOMIC>(bucket_index);
+      if (bucket) {
+        if (*potentially_empty(bucket_index)) {
+          if (bucket->IsEmpty()) {
+            ReleaseBucket<AccessMode::NON_ATOMIC>(bucket_index);
+          } else {
+            empty = false;
+          }
+          *potentially_empty(bucket_index) = false;
+        } else {
+          empty = false;
         }
       }
     }
+
+    return empty;
+  }
+
+  bool AreAllBucketsNull(size_t buckets) {
+    for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
+      if (LoadBucket<AccessMode::NON_ATOMIC>(bucket_index) != nullptr) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  bool FreeBucketIfEmpty(size_t bucket_index) {
+    Bucket* bucket = LoadBucket<AccessMode::NON_ATOMIC>(bucket_index);
+    if (bucket != nullptr) {
+      if (bucket->IsEmpty()) {
+        ReleaseBucket<AccessMode::NON_ATOMIC>(bucket_index);
+      } else {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   static const int kCellsPerBucket = 32;
@@ -332,9 +426,10 @@ class SlotSet {
     }
   }
 
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void ReleaseBucket(size_t bucket_index) {
-    Bucket* bucket = LoadBucket(bucket_index);
-    StoreBucket(bucket_index, nullptr);
+    Bucket* bucket = LoadBucket<access_mode>(bucket_index);
+    StoreBucket<access_mode>(bucket_index, nullptr);
     delete bucket;
   }
 
@@ -390,6 +485,10 @@ class SlotSet {
 
   Bucket** buckets() { return reinterpret_cast<Bucket**>(this); }
   Bucket** bucket(size_t bucket_index) { return buckets() + bucket_index; }
+  uint8_t* potentially_empty(size_t bucket_index) {
+    return reinterpret_cast<uint8_t*>(buckets()) - kInitialBucketsSize - 1 -
+           bucket_index;
+  }
 
 #ifdef DEBUG
   size_t* initial_buckets() { return reinterpret_cast<size_t*>(this) - 1; }
