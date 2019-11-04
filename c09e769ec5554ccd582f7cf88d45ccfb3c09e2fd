@@ -16,6 +16,24 @@
       "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa6cfdb_5f35fab0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-04T17:14:23Z",
+      "side": 1,
+      "message": "The current behavior is summed up in the following chunk:\n\n    if (type_-\u003eIsAbstract()) {\n      WriteMarker(\"kHeaderSize\");\n    }\n    if (!type_-\u003eIsAbstract() || type_-\u003eIsInstantiatedAbstractClass()) {\n      WriteMarker(\"kSize\");\n    }\n\nI\u0027m not particularly enthused about any of the options I see here; I\u0027d appreciate any feedback on the best direction to go in. A few options (please add any others you\u0027d like):\n\n- Keep this ugly hack as-is.\n- Remove these annotations and update the users of DescriptorArray::kHeaderSize to use kSize instead. (I would make sure I don\u0027t miss any usages by temporarily redefining DescriptorArray::kHeaderSize to be some other type like a method, thereby hiding the inherited HeapObject::kHeaderSize.)\n- Never emit kSize for things with array fields, only kHeaderSize. I think this would be fine for the current batch of classes with array fields defined, but I wonder about the churn involved once we define the array of in-object property slots for JSObject and its descendants.",
+      "parentUuid": "5b202543_a2ce2465",
+      "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
