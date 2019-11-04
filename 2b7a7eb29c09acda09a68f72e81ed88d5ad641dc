@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "741a54ec_b875257b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T11:10:26Z",
+      "side": 1,
+      "message": "For safety, please consider static-asserting that BuiltinPtr (defined in tnode.h) is Smi. Also in other similar NumberConstant calls below.",
+      "revId": "2b7a7eb29c09acda09a68f72e81ed88d5ad641dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
