@@ -16,6 +16,24 @@
       "revId": "a2020a14b088d1ea90ff86a7f8e0f8489bdfdb21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0977b01a_74872fbd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5660,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-04T13:44:04Z",
+      "side": 1,
+      "message": "I\u0027ve created another helper function that always returns a BuiltinPointer target and have changed the original function to use that too.",
+      "parentUuid": "74e47f80_5c4753fd",
+      "revId": "a2020a14b088d1ea90ff86a7f8e0f8489bdfdb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
