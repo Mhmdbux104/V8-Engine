@@ -373,7 +373,6 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
     // Check if rhs is an oddball. At this point we know lhs is either a
     // Smi or number or oddball and rhs is not a number or Smi.
     TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(rhs));
-    GotoIf(IsBigIntInstanceType(rhs_instance_type), &if_bigint);
     TNode<BoolT> rhs_is_oddball =
         InstanceTypeEqual(rhs_instance_type, ODDBALL_TYPE);
     GotoIfNot(rhs_is_oddball, &call_with_any_feedback);
@@ -382,15 +381,22 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
     Goto(&call_stub);
   }
 
-  // This handles the case where at least one input is a BigInt.
+  // This handles the case where both inputs are BigInt.
   BIND(&if_bigint);
   {
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kBigInt);
-    if (op == Operation::kAdd) {
-      var_result = CallBuiltin(Builtins::kBigIntAdd, context, lhs, rhs);
-    } else {
-      var_result = CallRuntime(Runtime::kBigIntBinaryOp, context, lhs, rhs,
-                               SmiConstant(op));
+    switch (op) {
+      case Operation::kAdd:
+        var_result = CallBuiltin(Builtins::kBigIntAdd, context, lhs, rhs);
+        break;
+      case Operation::kSubtract:
+        var_result =
+            CallBuiltin(Builtins::kBigIntSubtractNoThrow, context, lhs, rhs);
+        break;
+      default:
+        var_result = CallRuntime(Runtime::kBigIntBinaryOp, context, lhs, rhs,
+                                 SmiConstant(op));
+        break;
     }
     Goto(&end);
   }
