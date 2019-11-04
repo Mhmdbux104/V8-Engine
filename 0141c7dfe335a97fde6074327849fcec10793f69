@@ -22,6 +22,30 @@
       "revId": "0141c7dfe335a97fde6074327849fcec10793f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c236be7c_65255f61",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-11-04T15:41:56Z",
+      "side": 1,
+      "message": "No, it\u0027s lld-link specific. The file you\u0027re copying already does this: https://cs.chromium.org/chromium/src/build/split_static_library.gni?q\u003dsplit_static\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d15\n\nSo you don\u0027t need to duplicate this. Maybe you always want to use split_static_library and put the rest of the logic into the template, now that you control it. The split_count check is in both places now.\n\nOr you can remove the lld check from the template and put it here. But having the check in both places is a bit belt-and-suspenders.",
+      "parentUuid": "d9acf0ba_2ae0f0e9",
+      "range": {
+        "startLine": 138,
+        "startChar": 63,
+        "endLine": 138,
+        "endChar": 76
+      },
+      "revId": "0141c7dfe335a97fde6074327849fcec10793f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
