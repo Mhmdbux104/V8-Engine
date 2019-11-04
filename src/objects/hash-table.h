@@ -189,7 +189,12 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   }
 
   // Ensure enough space for n additional elements.
-  V8_WARN_UNUSED_RESULT static Handle<Derived> EnsureCapacity(
+  V8_WARN_UNUSED_RESULT static Handle<Derived> EnsureAdditionalCapacity(
+      Isolate* isolate, Handle<Derived> table, int n,
+      AllocationType allocation = AllocationType::kYoung);
+
+  // Ensure enough space for n elements total.
+  V8_WARN_UNUSED_RESULT static Handle<Derived> EnsureTotalCapacity(
       Isolate* isolate, Handle<Derived> table, int n,
       AllocationType allocation = AllocationType::kYoung);
 
