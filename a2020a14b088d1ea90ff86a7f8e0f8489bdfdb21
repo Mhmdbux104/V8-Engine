@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74e47f80_5c4753fd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5660,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-04T12:29:20Z",
+      "side": 1,
+      "message": "nit: There\u0027s 3 more raw NumberConstant uses here and below. Maybe wrap just the `graph()-\u003eNewNode(NumberConstant(builtin_id))` part plus the static assert?",
+      "revId": "a2020a14b088d1ea90ff86a7f8e0f8489bdfdb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
