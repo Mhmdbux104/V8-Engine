@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c75eafcd_1b1640e4",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-04T10:43:23Z",
+      "side": 1,
+      "message": "nit: High",
+      "range": {
+        "startLine": 1003,
+        "startChar": 38,
+        "endLine": 1003,
+        "endChar": 42
+      },
+      "revId": "0b358f282bae03f595414030d3f4586a7c5ed963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b844e235_89dbb787",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-04T10:43:23Z",
+      "side": 1,
+      "message": "nit: Capitalization and punctuation please. Again below.",
+      "range": {
+        "startLine": 1023,
+        "startChar": 51,
+        "endLine": 1023,
+        "endChar": 71
+      },
+      "revId": "0b358f282bae03f595414030d3f4586a7c5ed963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb811ac_44091e97",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-04T10:43:23Z",
+      "side": 1,
+      "message": "How do we make sure that this branch is getting test coverage?",
+      "range": {
+        "startLine": 1027,
+        "startChar": 2,
+        "endLine": 1027,
+        "endChar": 10
+      },
+      "revId": "0b358f282bae03f595414030d3f4586a7c5ed963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
