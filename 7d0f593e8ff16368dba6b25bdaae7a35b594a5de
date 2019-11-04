@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83a729a2_230c2446",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1310632
+      },
+      "writtenOn": "2019-11-04T16:58:10Z",
+      "side": 1,
+      "message": "It sounds to me like silent should cover mentioned use case. If it does not work for pause scheduled using Debugger.pause - I think that we should fix it instead of adding new flag.",
+      "revId": "7d0f593e8ff16368dba6b25bdaae7a35b594a5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
