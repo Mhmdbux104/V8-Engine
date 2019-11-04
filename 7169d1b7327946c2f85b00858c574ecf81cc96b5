@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1c1db5a9_414af1f4",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-04T11:57:12Z",
+      "side": 1,
+      "message": "Not really. Removed comment.",
+      "parentUuid": "f63cd36c_1ffd0935",
+      "revId": "7169d1b7327946c2f85b00858c574ecf81cc96b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4084f03_d3d06f76",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9dfd0ec4_97cd7a0b",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-04T11:57:12Z",
+      "side": 1,
+      "message": "Same here. The comment is not that important.",
+      "parentUuid": "d4084f03_d3d06f76",
+      "revId": "7169d1b7327946c2f85b00858c574ecf81cc96b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89de445c_56248861",
         "filename": "src/compiler/decompression-optimizer.h",
         "patchSetId": 8
@@ -50,6 +86,24 @@
       "revId": "7169d1b7327946c2f85b00858c574ecf81cc96b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d1866ec_c5aa44b3",
+        "filename": "src/compiler/decompression-optimizer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-04T11:57:12Z",
+      "side": 1,
+      "message": "True. Updated.",
+      "parentUuid": "89de445c_56248861",
+      "revId": "7169d1b7327946c2f85b00858c574ecf81cc96b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
