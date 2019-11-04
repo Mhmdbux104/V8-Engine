@@ -406,11 +406,7 @@ class MachineRepresentationChecker {
                 inferrer_->GetRepresentation(node->InputAt(0))));
             break;
           case IrOpcode::kChangeTaggedToCompressed:
-            if (FLAG_turbo_decompression_elimination) {
-              CheckValueInputIsTagged(node, 0);
-            } else {
               CheckValueInputIsCompressedOrTagged(node, 0);
-            }
             break;
           case IrOpcode::kChangeTaggedPointerToCompressedPointer:
             CHECK(CanBeTaggedPointer(
@@ -622,7 +618,6 @@ class MachineRepresentationChecker {
               case MachineRepresentation::kTaggedPointer:
               case MachineRepresentation::kTaggedSigned:
                 if (COMPRESS_POINTERS_BOOL &&
-                    !FLAG_turbo_decompression_elimination &&
                     node->opcode() == IrOpcode::kStore &&
                     CanBeTaggedPointer(
                         StoreRepresentationOf(node->op()).representation())) {
