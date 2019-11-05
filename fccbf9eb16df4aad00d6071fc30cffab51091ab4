@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e0d1ca4_e68acb2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-11-05T12:35:09Z",
+      "side": 1,
+      "message": "It was failing the check in PipelineImpl::VerifyGeneratedCodeIsIdempotent(). \n\nWithout the check, the following would happen: the first time the backend was run, it would collect info on which branches could be replaced with near ones. The second time it would try to use that information for a different schedule, so some of those near branches were out of range, and it would fail in the assembler.",
+      "parentUuid": "9f00edcd_db9b686c",
+      "revId": "fccbf9eb16df4aad00d6071fc30cffab51091ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "875aca15_658aa9ea",
         "filename": "src/compiler/backend/instruction-scheduler.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "fccbf9eb16df4aad00d6071fc30cffab51091ab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa830ad1_e3696dd3",
+        "filename": "src/compiler/backend/instruction-scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-11-05T12:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875aca15_658aa9ea",
+      "revId": "fccbf9eb16df4aad00d6071fc30cffab51091ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
