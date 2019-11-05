@@ -34,6 +34,7 @@ namespace torque {
   V(StringLiteralExpression)             \
   V(NumberLiteralExpression)             \
   V(FieldAccessExpression)               \
+  V(ReferenceFieldAccessExpression)      \
   V(ElementAccessExpression)             \
   V(DereferenceExpression)               \
   V(AssignmentExpression)                \
@@ -455,6 +456,21 @@ struct FieldAccessExpression : LocationExpression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(FieldAccessExpression)
   FieldAccessExpression(SourcePosition pos, Expression* object,
                         Identifier* field)
+      : LocationExpression(kKind, pos), object(object), field(field) {}
+
+  void VisitAllSubExpressions(VisitCallback callback) override {
+    object->VisitAllSubExpressions(callback);
+    callback(this);
+  }
+
+  Expression* object;
+  Identifier* field;
+};
+
+struct ReferenceFieldAccessExpression : LocationExpression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(ReferenceFieldAccessExpression)
+  ReferenceFieldAccessExpression(SourcePosition pos, Expression* object,
+                                 Identifier* field)
       : LocationExpression(kKind, pos), object(object), field(field) {}
 
   void VisitAllSubExpressions(VisitCallback callback) override {
