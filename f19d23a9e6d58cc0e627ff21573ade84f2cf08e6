@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "313863e6_571b2cf9",
+        "filename": "include/v8-testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-05T17:44:39Z",
+      "side": 1,
+      "message": "@Clemens: Adding V8_DEPRECATED at the class doesn\u0027t work. There are complains from different bots dependent on the order (see older patchsets). Maybe this doesn\u0027t work since: https://crrev.com/c/1847361 ?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "f19d23a9e6d58cc0e627ff21573ade84f2cf08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa65e99e_d43c3148",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-05T17:44:39Z",
+      "side": 1,
+      "message": "The content here is c/p of the original methods, including their comments. I\u0027ll remove the originals in a cycle.",
+      "range": {
+        "startLine": 3448,
+        "startChar": 6,
+        "endLine": 3448,
+        "endChar": 15
+      },
+      "revId": "f19d23a9e6d58cc0e627ff21573ade84f2cf08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
