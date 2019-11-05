@@ -34,6 +34,24 @@
       "revId": "fbbf602dc31199ee6113951794f1b92628fbc8a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbcbde7_b60a8391",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T10:19:10Z",
+      "side": 0,
+      "message": "Ack, thanks sgtm.",
+      "parentUuid": "1000b5ee_38535553",
+      "revId": "fbbf602dc31199ee6113951794f1b92628fbc8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
