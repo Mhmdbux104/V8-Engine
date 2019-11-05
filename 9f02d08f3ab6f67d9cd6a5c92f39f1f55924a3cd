@@ -16,6 +16,24 @@
       "revId": "9f02d08f3ab6f67d9cd6a5c92f39f1f55924a3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f1ac91_f01b72fa",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-05T17:14:52Z",
+      "side": 0,
+      "message": "This is implementation for 64-bit archs where (kMaxSafeInteger + kMaxSafeInteger) fits into uintptr without overflow.",
+      "parentUuid": "abbb1af3_72e70040",
+      "revId": "9f02d08f3ab6f67d9cd6a5c92f39f1f55924a3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
