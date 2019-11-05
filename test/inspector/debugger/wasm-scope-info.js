@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-let {session, contextGroup, Protocol} = InspectorTest.start(
-    'Test retrieving scope information when pausing in wasm functions');
+let { session, contextGroup, Protocol } = InspectorTest.start(
+  'Test retrieving scope information when pausing in wasm functions');
 session.setupScriptMap();
 Protocol.Debugger.enable();
 
-let evaluate = code => Protocol.Runtime.evaluate({expression: code});
+let evaluate = code => Protocol.Runtime.evaluate({ expression: code });
 
 (async function test() {
   let scriptIds = await instantiateWasm();
@@ -111,7 +111,7 @@ async function waitForWasmScripts() {
   while (wasm_script_ids.length < 2) {
     let script_msg = await Protocol.Debugger.onceScriptParsed();
     let url = script_msg.params.url;
-    if (url.startsWith('wasm://')) {
+    if (url.startsWith('wasm://') && url.split('/').length == 5) {
       InspectorTest.log('Got wasm script!');
       wasm_script_ids.push(script_msg.params.scriptId);
     }
@@ -126,10 +126,10 @@ async function getScopeValues(value) {
     return;
   }
 
-  let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
+  let msg = await Protocol.Runtime.getProperties({ objectId: value.objectId });
   printFailure(msg);
   let printProperty = elem => '"' + elem.name + '"' +
-      ': ' + elem.value.value + ' (' + elem.value.type + ')';
+    ': ' + elem.value.value + ' (' + elem.value.type + ')';
   return msg.result.result.map(printProperty).join(', ');
 }
 
@@ -157,7 +157,7 @@ async function dumpScopeChainsOnPause(message) {
         continue;
       }
       var properties = await Protocol.Runtime.getProperties(
-          {'objectId': scope.object.objectId});
+        { 'objectId': scope.object.objectId });
       await dumpScopeProperties(properties);
     }
   }
