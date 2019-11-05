@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02eb0d8c_32bdc485",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-05T11:21:31Z",
+      "side": 1,
+      "message": "Does it makes sense to keep this with value being a TNode\u003cObject\u003e?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "f7478c4e397b4966f7baba0540c8e83f513efb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
