@@ -69,6 +69,24 @@
       "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b96bc79_4875b676",
+        "filename": "src/builtins/typed-array-set.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-05T17:42:47Z",
+      "side": 1,
+      "message": "This case should be caught by Cast\u003cFastJSArray\u003e at line 169 which will fail in a holey case. \nI guess the bots are failing because we passed the fast checks but inside CopyFastNumberJSArrayElementsToTypedArray() the --force-slow-path makes it return false here: https://cs.chromium.org/chromium/src/v8/src/objects/elements.cc?q\u003delements.cc:3550\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d3550",
+      "parentUuid": "dc321ccb_13973996",
+      "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
