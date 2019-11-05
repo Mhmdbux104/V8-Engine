@@ -138,6 +138,24 @@
     },
     {
       "key": {
+        "uuid": "07dc99e2_f6c1244d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-05T15:37:47Z",
+      "side": 1,
+      "message": "No, because DataHandler can be allocated at different sizes for different usages. The more Torquey way to define this class would be to split it into several classes where each defines only fields that will actually be present at runtime.",
+      "parentUuid": "e4be0726_4da8a52f",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "faa5593e_2b9fa32d",
         "filename": "src/builtins/object.tq",
         "patchSetId": 4
