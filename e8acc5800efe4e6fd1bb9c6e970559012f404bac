@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3614bf53_83872dab",
+        "filename": "src/builtins/bigint.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-05T13:39:43Z",
+      "side": 1,
+      "message": "Why is there a builtin BigIntAdd but no counterpart for subtraction?",
+      "revId": "e8acc5800efe4e6fd1bb9c6e970559012f404bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57109cd_98a532ac",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-05T13:39:43Z",
+      "side": 1,
+      "message": "Nit: I\u0027d rename the label to if_both_bigint and drop the comment.\n\nDoes the BigIntAdd builtin still need to check its arguments or can it now assume they are always BigInt?",
+      "revId": "e8acc5800efe4e6fd1bb9c6e970559012f404bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab0c76c_e6b54bba",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-05T13:39:43Z",
+      "side": 1,
+      "message": "Why is it okay to return 0 here when the value gets too big?",
+      "revId": "e8acc5800efe4e6fd1bb9c6e970559012f404bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
