@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "134ab238_a3c39abc",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1378519
+      },
+      "writtenOn": "2019-11-05T08:32:57Z",
+      "side": 1,
+      "message": "Done\nSorry for my typo.\nSadly torque can not handle \n\n  const kAsciiZero: constexpr int32 \u003d \u00270\u0027;\n\nI\u0027ve also tried\n\n  const kAsciiZero: constexpr int32 generates \"\u00270\u0027\"; \n\nand \n\n  const kAsciiZero: constexpr int32 generates \u0027\\\u00270\\\u0027\u0027; \n\nThough both of them passed the compilation and worked well, the presubmit formater forbids me using double quote and \\\u0027 in torque. 😕 Maybe using 48 and 97 directly is the only solution temporarily.",
+      "parentUuid": "a36addd9_d24c4e2a",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffaa992e_71888922",
         "filename": "src/builtins/number.tq",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be0f237_6ce53f3d",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378519
+      },
+      "writtenOn": "2019-11-05T08:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffaa992e_71888922",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b7a0cec7_6c525fdf",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1378519
+      },
+      "writtenOn": "2019-11-05T08:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "721924e8_c3ecc569",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c61946f6_b7200b3d",
         "filename": "src/builtins/number.tq",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "99d94850_95de3af1",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378519
+      },
+      "writtenOn": "2019-11-05T08:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c61946f6_b7200b3d",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30391a0b_c10aaaf3",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8113cd69_4530907e",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1378519
+      },
+      "writtenOn": "2019-11-05T08:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30391a0b_c10aaaf3",
+      "revId": "c5fbdbee53897a75207f1ee6b9977ea1605cdf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
