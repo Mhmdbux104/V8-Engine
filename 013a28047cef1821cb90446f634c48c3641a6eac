@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bad785a6_4bcc7593",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10617,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-05T09:43:22Z",
+      "side": 1,
+      "message": "It\u0027s actually pointless to call this before each run. I\u0027ll maybe try a follow up with one initialization method before the first run and one method to call before the last run.",
+      "range": {
+        "startLine": 10617,
+        "startChar": 4,
+        "endLine": 10617,
+        "endChar": 47
+      },
+      "revId": "013a28047cef1821cb90446f634c48c3641a6eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
