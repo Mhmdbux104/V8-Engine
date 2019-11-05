@@ -23,6 +23,7 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/ic/stub-cache.h"
 #include "src/logging/counters.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
