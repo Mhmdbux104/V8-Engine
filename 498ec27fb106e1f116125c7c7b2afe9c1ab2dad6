@@ -87,6 +87,24 @@
       "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59612258_09c6a516",
+        "filename": "src/builtins/typed-array-set.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-05T18:08:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we move this into Cast\u003cFastJSArray\u003e? It sounds like force-slow-path should fail to treat an array fast :)",
+      "parentUuid": "3b96bc79_4875b676",
+      "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
