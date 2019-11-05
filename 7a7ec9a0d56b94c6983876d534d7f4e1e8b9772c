@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3ee6b48_add7c789",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4440,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-11-05T12:19:09Z",
+      "side": 0,
+      "message": "Minor MC shouldn\u0027t need to do this, since we can free empty buckets immediately.",
+      "revId": "7a7ec9a0d56b94c6983876d534d7f4e1e8b9772c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5839422b_c9e3a8bf",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-11-05T12:19:09Z",
+      "side": 1,
+      "message": "We could parallelize this in a subsequent CL.",
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cbd26fd_de1facf4",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2019-11-05T12:19:09Z",
+      "side": 1,
+      "message": "We now need initial_buckets also in release-mode to get back to the start of the allocation (needed for freeing).",
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
