@@ -4095,7 +4095,7 @@ void OldLargeObjectSpace::ClearMarkingStateOfLiveObjects() {
     if (marking_state->IsBlackOrGrey(obj)) {
       Marking::MarkWhite(marking_state->MarkBitFrom(obj));
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(obj);
-      RememberedSet<OLD_TO_NEW>::FreeEmptyBuckets(chunk);
+      RememberedSet<OLD_TO_NEW>::FreeAllEmptyBuckets(chunk);
       chunk->ResetProgressBar();
       marking_state->SetLiveBytes(chunk, 0);
     }
