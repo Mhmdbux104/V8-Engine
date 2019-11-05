@@ -22,6 +22,30 @@
       "revId": "26a17ba1ff0e01e2bb303fba54c543429839d7a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adef1da_1093811c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-05T10:36:23Z",
+      "side": 1,
+      "message": "Yes, I think it\u0027s cleaner to apply this mask when generating code. It does not cost us much :)",
+      "parentUuid": "0a494cc4_0e3966c0",
+      "range": {
+        "startLine": 765,
+        "startChar": 18,
+        "endLine": 765,
+        "endChar": 22
+      },
+      "revId": "26a17ba1ff0e01e2bb303fba54c543429839d7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
