@@ -836,7 +836,7 @@ class Heap {
   // Iterates over weak global handles.
   void IterateWeakGlobalHandles(RootVisitor* v);
   // Iterates over builtins.
-  void IterateBuiltins(RootVisitor* v);
+  void IterateBuiltins(RootVisitor* v, VisitMode mode);
 
   // ===========================================================================
   // Store buffer API. =========================================================
