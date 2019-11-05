@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "083f639a_9694fa6f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-05T11:56:00Z",
+      "side": 1,
+      "message": "Did you consider using a variant instead to prevent double indirection?",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 26
+      },
+      "revId": "e857223d80a4a0a5735bdfb2a4bdc836b2815acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
