@@ -34,6 +34,24 @@
       "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29c2236_73ae613a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T08:55:51Z",
+      "side": 1,
+      "message": "Hmm I see, I wasn\u0027t aware of the kSize/kHeaderSize distinction. It sounds like something we could clean up together with the (slightly related) in-object property topic. See also https://crbug.com/v8/8944, which says \"[...] correctly define kHeaderSize and kSize (where size contains in-object fields, header size does not)\".\n\nI currently don\u0027t have opinions but it should be crystal clear what each size constant means and how it behaves for various class types. Let\u0027s defer this to follow-up work.",
+      "parentUuid": "4aa6cfdb_5f35fab0",
+      "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
