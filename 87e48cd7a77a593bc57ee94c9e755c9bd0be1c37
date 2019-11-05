@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbb15bb2_caa8d71a",
+        "filename": "test/mjsunit/harmony/string-replaceAll.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T06:29:20Z",
+      "side": 1,
+      "message": "nit: 80 chars :)",
+      "revId": "87e48cd7a77a593bc57ee94c9e755c9bd0be1c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
