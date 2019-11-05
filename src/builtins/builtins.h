@@ -136,9 +136,6 @@ class Builtins {
     return kAllBuiltinsAreIsolateIndependent;
   }
 
-  // Wasm runtime stubs are treated specially by wasm. To guarantee reachability
-  // through near jumps, their code is completely copied into a fresh off-heap
-  // area.
   static bool IsWasmRuntimeStub(int index);
 
   // Initializes the table of builtin entry points based on the current contents
@@ -187,6 +184,9 @@ class Builtins {
   // trampoline Code object. The remaining builtins have non-executable Code
   // objects.
   static bool CodeObjectIsExecutable(int builtin_index);
+  static bool IsInReadOnlySpace(int builtin_index) {
+    return !CodeObjectIsExecutable(builtin_index);
+  }
 
   static bool IsJSEntryVariant(int builtin_index) {
     switch (builtin_index) {
