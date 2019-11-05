@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a494cc4_0e3966c0",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-05T10:30:59Z",
+      "side": 1,
+      "message": "Strictly speaking, you don\u0027t need the mask here and on x64, because that\u0027s what x86 hardware does anyway. I\u0027m fine with keeping it for clarity though.",
+      "range": {
+        "startLine": 765,
+        "startChar": 18,
+        "endLine": 765,
+        "endChar": 22
+      },
+      "revId": "26a17ba1ff0e01e2bb303fba54c543429839d7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
