@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "48be0993_68e1e09a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "nit: 72-line CL messages please for proper formatting in gerrit.",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70844467_0e6f1ac3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "MaybeObject a supertype of MaybeObject?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e43f20c_11728ce7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "nit: suggest moving this up to just below the Smi definition, the derived PositiveSmi/Zero/Uninitialized types seem less important than the fundamental type hierarchy of Tagged/StrongTagged/Smi/WeakHeapObject/Weak\u003cT\u003e.\n\nAlso I\u0027m very looking forward to the split of cast definitions into a separate file :)",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0fd4f5_a8ac2106",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57f78bb_63d3c8cb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "I also ask this in the .tq file; what is typeswitch behavior when no case matches?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d18a8210_283f51d7",
         "filename": "src/builtins/base.tq",
         "patchSetId": 4
@@ -13,6 +98,125 @@
       "writtenOn": "2019-11-01T23:56:16Z",
       "side": 1,
       "message": "Can we also remove the \"weak\" keyword from the beginning of this line?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3502b27d_eae13859",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "q: How do const assignments at top-level work? Does this only generate code when the constant is used? Handled by dead code elimination?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4be0726_4da8a52f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "Can @noVerifier be removed?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa5593e_2b9fa32d",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "Here and below, why not operator[]?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bf10c0_797ab0ce",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "Let\u0027s either preserve all comments (also the null and runtime case) or none.",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c50545b_90313fa1",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "Should this be prototype.map?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b053dd3d_d12c6e50",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "What happens in the non-undefined, non-weak-map case? Should we add a default case with \u0027unreachable;\u0027?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3bd7a3_1a5093f1",
+        "filename": "src/codegen/tnode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:45:53Z",
+      "side": 1,
+      "message": "Is this still up to date now that MaybeObject exists?",
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
