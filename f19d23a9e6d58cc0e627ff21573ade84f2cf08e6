@@ -45,6 +45,30 @@
       "revId": "f19d23a9e6d58cc0e627ff21573ade84f2cf08e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3207338_c14402ac",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T17:53:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa65e99e_d43c3148",
+      "range": {
+        "startLine": 3448,
+        "startChar": 6,
+        "endLine": 3448,
+        "endChar": 15
+      },
+      "revId": "f19d23a9e6d58cc0e627ff21573ade84f2cf08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
