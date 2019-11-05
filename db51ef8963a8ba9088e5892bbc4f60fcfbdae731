@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "cd71c0c0_d2d5a4cf",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-05T09:27:22Z",
+      "side": 1,
+      "message": "field",
+      "range": {
+        "startLine": 3455,
+        "startChar": 43,
+        "endLine": 3455,
+        "endChar": 48
+      },
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b001cdc_b2c1848c",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 4
@@ -30,6 +53,29 @@
       "writtenOn": "2019-11-01T23:56:16Z",
       "side": 1,
       "message": "This is fine for now, but I\u0027d like to make a follow-up change to verify the type of the thing pointed to by a weak ref. Currently any weak pointer satisfies the verifier, which is much more permissive than the tq-defined field type.",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d532632e_4edc1125",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-05T09:27:22Z",
+      "side": 1,
+      "message": "Is this correct? It looks like it would print both error messages when using a weak field type.",
+      "range": {
+        "startLine": 286,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 7
+      },
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
