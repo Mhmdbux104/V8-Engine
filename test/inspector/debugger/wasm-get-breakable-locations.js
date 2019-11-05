@@ -4,7 +4,7 @@
 
 // Flags: --expose-wasm
 
-let {session, contextGroup, Protocol} = InspectorTest.start('Tests breakable locations in wasm');
+let { session, contextGroup, Protocol } = InspectorTest.start('Tests breakable locations in wasm');
 
 utils.load('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -12,7 +12,7 @@ var builder = new WasmModuleBuilder();
 
 // clang-format off
 var func_idx = builder.addFunction('helper', kSig_v_v)
-    .addLocals({i32_count: 1})
+    .addLocals({ i32_count: 1 })
     .addBody([
         kExprNop,
         kExprI32Const, 12,
@@ -23,9 +23,9 @@ builder.addFunction('main', kSig_v_i)
     .addBody([
         kExprLocalGet, 0,
         kExprIf, kWasmStmt,
-          kExprBlock, kWasmStmt,
-            kExprCallFunction, func_idx,
-          kExprEnd,
+        kExprBlock, kWasmStmt,
+        kExprCallFunction, func_idx,
+        kExprEnd,
         kExprEnd
     ]).exportAs('main');
 // clang-format on
@@ -76,8 +76,12 @@ function handleScriptParsed(messageObject) {
   ++numScripts;
 
   if (url.startsWith('wasm://')) {
-    InspectorTest.log('This is a wasm script (nr ' + wasmScripts.length + ').');
-    wasmScripts.push(scriptId);
+    // Only want the fake (function specific) scripts, not the one for the full
+    // module.
+    if (url.split('/').length == 5) {
+      InspectorTest.log('This is a wasm script (nr ' + wasmScripts.length + ').');
+      wasmScripts.push(scriptId);
+    }
   }
 }
 
@@ -114,10 +118,10 @@ function printBreakableLocations(message, expectedScriptId, source) {
 
 function checkGetBreakableLocations(wasmScriptNr) {
   InspectorTest.log(
-      'Requesting all breakable locations in wasm script ' + wasmScriptNr);
+     'Requesting all breakable locations in wasm script ' + wasmScriptNr);
   var scriptId = wasmScripts[wasmScriptNr];
   var source;
-  return Protocol.Debugger.getScriptSource({scriptId: scriptId})
+  return Protocol.Debugger.getScriptSource({ scriptId: scriptId })
       .then(msg => source = msg.result.scriptSource)
       .then(
           () => Protocol.Debugger.getPossibleBreakpoints(
@@ -138,8 +142,8 @@ function checkGetBreakableLocations(wasmScriptNr) {
           () => InspectorTest.log(
               'Requesting breakable locations in lines [4,6)'))
       .then(() => Protocol.Debugger.getPossibleBreakpoints({
-        start: {lineNumber: 4, columnNumber: 0, scriptId: scriptId},
-        end: {lineNumber: 6, columnNumber: 0, scriptId: scriptId}
+        start: { lineNumber: 4, columnNumber: 0, scriptId: scriptId },
+        end: { lineNumber: 6, columnNumber: 0, scriptId: scriptId }
       }))
       .then(printFailure)
       .then(msg => printBreakableLocations(msg, scriptId, source));
@@ -174,7 +178,7 @@ function setBreakpoint(loc) {
       InspectorTest.logMessage(msg);
     }
   }
-  return Protocol.Debugger.setBreakpoint({'location': loc})
+  return Protocol.Debugger.setBreakpoint({ 'location': loc })
       .then(printFailure)
       .then(check);
 }

@@ -24,7 +24,7 @@ let {session, contextGroup, Protocol} =
     function test(moduleBytes) {
       let module = new WebAssembly.Module((new Uint8Array(moduleBytes)).buffer);
       let global = 'hello, world';
-      instance = new WebAssembly.Instance(module, {m: {global}});
+      instance = new WebAssembly.Instance(module, {m: { global }});
     }
 
     Protocol.Debugger.enable();
@@ -39,7 +39,8 @@ let {session, contextGroup, Protocol} =
     let scriptId;
     while (true) {
       let msg = await Protocol.Debugger.onceScriptParsed();
-      if (msg.params.url.startsWith('wasm://')) {
+      if (msg.params.url.startsWith('wasm://') &&
+        msg.params.url.split('/').length == 5) {
         scriptId = msg.params.scriptId;
         break;
       }
@@ -47,7 +48,7 @@ let {session, contextGroup, Protocol} =
 
     InspectorTest.log('Setting breakpoint in wasm.');
     await Protocol.Debugger.setBreakpoint(
-        {location: {scriptId, lineNumber: 2}});
+      {location: {scriptId, lineNumber: 2}});
 
     InspectorTest.log('Running main.');
     Protocol.Runtime.evaluate({expression: 'instance.exports.main()'});

@@ -52,9 +52,9 @@ Protocol.Debugger.enable()
     .then(
         () =>
             (evalWithUrl(
-                 'instantiate(' + JSON.stringify(module_a_bytes) + ')',
-                 'instantiateA'),
-             0))
+                'instantiate(' + JSON.stringify(module_a_bytes) + ')',
+                'instantiateA'),
+            0))
     .then(() => InspectorTest.log('Waiting for wasm script to be parsed.'))
     .then(waitForWasmScript)
     .then(url => (InspectorTest.log('Setting breakpoint in line 1:'), url))
@@ -101,7 +101,8 @@ function printFailure(message) {
 }
 
 function waitForWasmScript(msg) {
-  if (!msg || !msg.params.url.startsWith('wasm://')) {
+  if (!msg || !msg.params.url.startsWith('wasm://') ||
+    msg.params.url.split('/').length != 5) {
     return Protocol.Debugger.onceScriptParsed().then(waitForWasmScript);
   }
   InspectorTest.log('Got wasm script!');

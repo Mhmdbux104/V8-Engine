@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-let {session, contextGroup, Protocol} = InspectorTest.start('Tests stepping through wasm scripts');
+let { session, contextGroup, Protocol } = InspectorTest.start('Tests stepping through wasm scripts');
 
 utils.load('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -45,7 +45,7 @@ function instantiate(bytes) {
 }
 
 let evalWithUrl = (code, url) => Protocol.Runtime.evaluate(
-    {'expression': code + '\n//# sourceURL=v8://test/' + url});
+  {'expression': code + '\n//# sourceURL=v8://test/' + url});
 
 Protocol.Debugger.onPaused(handlePaused);
 let wasm_B_scriptId;
@@ -117,7 +117,7 @@ async function waitForTwoWasmScripts() {
   while (num < 2) {
     let msg = await Protocol.Debugger.onceScriptParsed();
     let url = msg.params.url;
-    if (!url.startsWith('wasm://')) {
+    if (!url.startsWith('wasm://') || url.split('/').length != 5) {
       InspectorTest.log('Ignoring script with url ' + url);
       continue;
     }
