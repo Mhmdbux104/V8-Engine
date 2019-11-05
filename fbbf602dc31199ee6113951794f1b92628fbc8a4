@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e7d2b49_63dbc4d7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T09:54:10Z",
+      "side": 0,
+      "message": "So does this comment no longer apply / is there no deopt stress run? If so, why not unify int Testing::GetStressRuns() as well? Or at least reduce release-mode run count from 5 to 4?",
+      "revId": "fbbf602dc31199ee6113951794f1b92628fbc8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
