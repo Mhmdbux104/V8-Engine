@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e11a915_1c7ec84b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 3735,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-05T16:51:02Z",
+      "side": 1,
+      "message": "What about index1\u003dkMaxSafeIntegerUint64 and index2\u003d1? That\u0027ll return kMaxSafeIntegerUint64?",
+      "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

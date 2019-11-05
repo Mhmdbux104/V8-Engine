@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbb1af3_72e70040",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-05T16:51:02Z",
+      "side": 0,
+      "message": "You probably want to do getIndex \u003e viewSize - elementSize ?",
+      "revId": "9f02d08f3ab6f67d9cd6a5c92f39f1f55924a3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
