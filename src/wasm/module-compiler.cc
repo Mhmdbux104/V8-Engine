@@ -965,7 +965,8 @@ bool ExecuteJSToWasmWrapperCompilationUnits(
 }
 
 bool NeedsDeterministicCompile() {
-  return FLAG_trace_wasm_decoder || FLAG_wasm_num_compilation_tasks <= 1;
+  int compile_tasks = FLAG_wasm_num_compilation_tasks;
+  return FLAG_trace_wasm_decoder || compile_tasks == 0 || compile_tasks == 1;
 }
 
 // Run by the main thread and background tasks to take part in compilation.
@@ -1726,10 +1727,10 @@ void AsyncCompileJob::StartBackgroundTask() {
 
   // If --wasm-num-compilation-tasks=0 is passed, do only spawn foreground
   // tasks. This is used to make timing deterministic.
-  if (FLAG_wasm_num_compilation_tasks > 0) {
-    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
-  } else {
+  if (FLAG_wasm_num_compilation_tasks == 0) {
     foreground_task_runner_->PostTask(std::move(task));
+  } else {
+    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
   }
 }
 
@@ -2200,7 +2201,11 @@ bool AsyncStreamingProcessor::Deserialize(Vector<const uint8_t> module_bytes,
 int GetMaxBackgroundTasks() {
   if (NeedsDeterministicCompile()) return 0;
   int num_worker_threads = V8::GetCurrentPlatform()->NumberOfWorkerThreads();
-  return std::min(FLAG_wasm_num_compilation_tasks, num_worker_threads);
+  int flag_limit = FLAG_wasm_num_compilation_tasks;
+  if (flag_limit >= 0) {
+    num_worker_threads = std::min(num_worker_threads, flag_limit);
+  }
+  return num_worker_threads;
 }
 
 CompilationStateImpl::CompilationStateImpl(
