@@ -19,6 +19,93 @@
     },
     {
       "key": {
+        "uuid": "e642375f_37feb5b7",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T12:58:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5839422b_c9e3a8bf",
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f5b7d5_cc6823ed",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T12:58:15Z",
+      "side": 1,
+      "message": "In debug mode can we iterate all memory chunks and assert that possible empty array is cleared?",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 3
+      },
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae40764_899be638",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T12:58:15Z",
+      "side": 1,
+      "message": "Maybe kNoOrNull?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ebbda2_44a66317",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T12:58:15Z",
+      "side": 1,
+      "message": "Let\u0027s assert that this is system pointer aligned.",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cbd26fd_de1facf4",
         "filename": "src/heap/slot-set.h",
         "patchSetId": 10
@@ -30,6 +117,70 @@
       "writtenOn": "2019-11-05T12:19:09Z",
       "side": 1,
       "message": "We now need initial_buckets also in release-mode to get back to the start of the allocation (needed for freeing).",
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "616f01e8_8169fd94",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T12:58:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6cbd26fd_de1facf4",
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2175713_bc425b21",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T12:58:15Z",
+      "side": 1,
+      "message": "Also mention that it assumes that possible_empty array is cleared before this call?",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 77
+      },
+      "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf6faa6_e9f31e5c",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-05T12:58:15Z",
+      "side": 1,
+      "message": "Please add a comment describing that it also clears possible_empty array.",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 279,
+        "endChar": 32
+      },
       "revId": "31ad63766d9db92d1e23664cb31d0d264c22aae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
