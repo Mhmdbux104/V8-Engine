@@ -34,6 +34,24 @@
       "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85bbe907_d056a130",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 3735,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-05T17:22:00Z",
+      "side": 1,
+      "message": "Ack. Oops, it\u0027s a uintptr at this point. Nice.",
+      "parentUuid": "2998339b_ca07d8ac",
+      "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
