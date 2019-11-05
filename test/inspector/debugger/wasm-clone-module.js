@@ -4,8 +4,8 @@
 
 // Flags: --allow-natives-syntax
 
-let {session, contextGroup, Protocol} =
-    InspectorTest.start('Tests that cloning a module notifies the debugger');
+let { session, contextGroup, Protocol } =
+  InspectorTest.start('Tests that cloning a module notifies the debugger');
 
 utils.load('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -29,7 +29,7 @@ Protocol.Debugger.onScriptParsed(msg => {
   let url = msg.params.url;
   if (url.startsWith('wasm://')) {
     InspectorTest.log(`Got URL: ${url}`);
-    if (++scriptsSeen == 3) {
+    if (++scriptsSeen == 6) {
       InspectorTest.log('Done!');
       InspectorTest.completeTest();
     }
@@ -37,4 +37,4 @@ Protocol.Debugger.onScriptParsed(msg => {
 });
 
 Protocol.Debugger.enable();
-Protocol.Runtime.evaluate({expression: `test(${moduleBytes});`});
+Protocol.Runtime.evaluate({ expression: `test(${moduleBytes});` });

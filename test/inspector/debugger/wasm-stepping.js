@@ -2,33 +2,33 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-let {session, contextGroup, Protocol} = InspectorTest.start('Tests stepping through wasm scripts');
+let { session, contextGroup, Protocol } = InspectorTest.start('Tests stepping through wasm scripts');
 
 utils.load('test/mjsunit/wasm/wasm-module-builder.js');
 
 let builder = new WasmModuleBuilder();
 
 let func_a_idx =
-    builder.addFunction('wasm_A', kSig_v_v).addBody([kExprNop, kExprNop]).index;
+  builder.addFunction('wasm_A', kSig_v_v).addBody([kExprNop, kExprNop]).index;
 
 // wasm_B calls wasm_A <param0> times.
 builder.addFunction('wasm_B', kSig_v_i)
-    .addBody([
-      // clang-format off
-      kExprLoop, kWasmStmt,               // while
-        kExprLocalGet, 0,                 // -
-        kExprIf, kWasmStmt,               // if <param0> != 0
-          kExprLocalGet, 0,               // -
-          kExprI32Const, 1,               // -
-          kExprI32Sub,                    // -
-          kExprLocalSet, 0,               // decrease <param0>
-          kExprCallFunction, func_a_idx,  // -
-          kExprBr, 1,                     // continue
-          kExprEnd,                       // -
-        kExprEnd,                         // break
-      // clang-format on
-    ])
-    .exportAs('main');
+  .addBody([
+    // clang-format off
+    kExprLoop, kWasmStmt,               // while
+    kExprLocalGet, 0,                 // -
+    kExprIf, kWasmStmt,               // if <param0> != 0
+    kExprLocalGet, 0,               // -
+    kExprI32Const, 1,               // -
+    kExprI32Sub,                    // -
+    kExprLocalSet, 0,               // decrease <param0>
+    kExprCallFunction, func_a_idx,  // -
+    kExprBr, 1,                     // continue
+    kExprEnd,                       // -
+    kExprEnd,                         // break
+    // clang-format on
+  ])
+  .exportAs('main');
 
 let module_bytes = builder.toArray();
 
@@ -45,7 +45,7 @@ function instantiate(bytes) {
 }
 
 let evalWithUrl = (code, url) => Protocol.Runtime.evaluate(
-    {'expression': code + '\n//# sourceURL=v8://test/' + url});
+  { 'expression': code + '\n//# sourceURL=v8://test/' + url });
 
 Protocol.Debugger.onPaused(handlePaused);
 let wasm_B_scriptId;
@@ -82,13 +82,13 @@ let afterTwoSourcesCallback;
   await evalWithUrl('var instance;\n' + instantiate.toString(), 'setup');
   InspectorTest.log('Calling instantiate function.');
   evalWithUrl(
-      'instantiate(' + JSON.stringify(module_bytes) + ')', 'callInstantiate');
+    'instantiate(' + JSON.stringify(module_bytes) + ')', 'callInstantiate');
   await waitForTwoWasmScripts();
   InspectorTest.log(
-      'Setting breakpoint on line 7 (on the setlocal before the call), url ' +
-      urls[wasm_B_scriptId]);
+    'Setting breakpoint on line 7 (on the setlocal before the call), url ' +
+    urls[wasm_B_scriptId]);
   let msg = await Protocol.Debugger.setBreakpoint(
-      {'location': {'scriptId': wasm_B_scriptId, 'lineNumber': 7}});
+    { 'location': { 'scriptId': wasm_B_scriptId, 'lineNumber': 7 } });
   printFailure(msg);
   InspectorTest.logMessage(msg.result.actualLocation);
   await evalWithUrl('instance.exports.main(4)', 'runWasm');
@@ -109,7 +109,7 @@ async function waitForTwoWasmScripts() {
   InspectorTest.log('Waiting for two wasm scripts to be parsed.');
   let source_promises = [];
   async function getWasmSource(scriptId) {
-    let msg = await Protocol.Debugger.getScriptSource({scriptId: scriptId});
+    let msg = await Protocol.Debugger.getScriptSource({ scriptId: scriptId });
     printFailure(msg);
     InspectorTest.log(msg.result.scriptSource);
     sources[scriptId] = msg.result.scriptSource;
@@ -117,7 +117,7 @@ async function waitForTwoWasmScripts() {
   while (num < 2) {
     let msg = await Protocol.Debugger.onceScriptParsed();
     let url = msg.params.url;
-    if (!url.startsWith('wasm://')) {
+    if (!url.startsWith('wasm://') || url.split('/').length != 5) {
       InspectorTest.log('Ignoring script with url ' + url);
       continue;
     }
@@ -142,8 +142,8 @@ function printPauseLocation(scriptId, lineNr, columnNr) {
     }
   }
   InspectorTest.log(
-      'Paused at ' + urls[scriptId] + ':' + lineNr + ':' + columnNr + ': ' +
-      line);
+    'Paused at ' + urls[scriptId] + ':' + lineNr + ':' + columnNr + ': ' +
+    line);
 }
 
 async function getValueString(value) {
@@ -178,7 +178,7 @@ async function dumpScopeChainsOnPause(message) {
         InspectorTest.logObject('   -- skipped');
       } else {
         let properties = await Protocol.Runtime.getProperties(
-            {'objectId': scope.object.objectId});
+          { 'objectId': scope.object.objectId });
         await dumpProperties(properties);
       }
     }

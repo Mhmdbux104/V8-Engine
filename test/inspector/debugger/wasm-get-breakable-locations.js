@@ -4,7 +4,7 @@
 
 // Flags: --expose-wasm
 
-let {session, contextGroup, Protocol} = InspectorTest.start('Tests breakable locations in wasm');
+let { session, contextGroup, Protocol } = InspectorTest.start('Tests breakable locations in wasm');
 
 utils.load('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -12,22 +12,22 @@ var builder = new WasmModuleBuilder();
 
 // clang-format off
 var func_idx = builder.addFunction('helper', kSig_v_v)
-    .addLocals({i32_count: 1})
-    .addBody([
-        kExprNop,
-        kExprI32Const, 12,
-        kExprLocalSet, 0,
-    ]).index;
+  .addLocals({ i32_count: 1 })
+  .addBody([
+    kExprNop,
+    kExprI32Const, 12,
+    kExprLocalSet, 0,
+  ]).index;
 
 builder.addFunction('main', kSig_v_i)
-    .addBody([
-        kExprLocalGet, 0,
-        kExprIf, kWasmStmt,
-          kExprBlock, kWasmStmt,
-            kExprCallFunction, func_idx,
-          kExprEnd,
-        kExprEnd
-    ]).exportAs('main');
+  .addBody([
+    kExprLocalGet, 0,
+    kExprIf, kWasmStmt,
+    kExprBlock, kWasmStmt,
+    kExprCallFunction, func_idx,
+    kExprEnd,
+    kExprEnd
+  ]).exportAs('main');
 // clang-format on
 
 var module_bytes = builder.toArray();
@@ -45,23 +45,23 @@ function testFunction(bytes) {
 }
 
 var evalWithUrl = (code, url) => Protocol.Runtime.evaluate(
-    {'expression': code + '\n//# sourceURL=v8://test/' + url});
+  { 'expression': code + '\n//# sourceURL=v8://test/' + url });
 
 var setupCode = testFunction.toString() + ';\nvar module_bytes = ' +
-    JSON.stringify(module_bytes) + ';\nvar instance;';
+  JSON.stringify(module_bytes) + ';\nvar instance;';
 
 Protocol.Debugger.enable();
 Protocol.Debugger.onScriptParsed(handleScriptParsed);
 InspectorTest.log('Running testFunction...');
 evalWithUrl(setupCode, 'setup')
-    .then(() => evalWithUrl('testFunction(module_bytes)', 'runTestFunction'))
-    .then(getBreakableLocationsForAllWasmScripts)
-    .then(setAllBreakableLocations)
-    .then(() => InspectorTest.log('Running wasm code...'))
-    .then(() => (evalWithUrl('instance.exports.main(1)', 'runWasm'), 0))
-    .then(waitForAllPauses)
-    .then(() => InspectorTest.log('Finished!'))
-    .then(InspectorTest.completeTest);
+  .then(() => evalWithUrl('testFunction(module_bytes)', 'runTestFunction'))
+  .then(getBreakableLocationsForAllWasmScripts)
+  .then(setAllBreakableLocations)
+  .then(() => InspectorTest.log('Running wasm code...'))
+  .then(() => (evalWithUrl('instance.exports.main(1)', 'runWasm'), 0))
+  .then(waitForAllPauses)
+  .then(() => InspectorTest.log('Finished!'))
+  .then(InspectorTest.completeTest);
 
 var allBreakableLocations = [];
 
@@ -76,8 +76,12 @@ function handleScriptParsed(messageObject) {
   ++numScripts;
 
   if (url.startsWith('wasm://')) {
-    InspectorTest.log('This is a wasm script (nr ' + wasmScripts.length + ').');
-    wasmScripts.push(scriptId);
+    // Only want the fake (function specific) scripts, not the one for the full
+    // module.
+    if (url.split('/').length == 5) {
+      InspectorTest.log('This is a wasm script (nr ' + wasmScripts.length + ').');
+      wasmScripts.push(scriptId);
+    }
   }
 }
 
@@ -95,61 +99,61 @@ function printBreakableLocations(message, expectedScriptId, source) {
   for (var i = 0; i < locations.length; ++i) {
     if (locations[i].scriptId != expectedScriptId) {
       InspectorTest.log(
-          'SCRIPT ID MISMATCH!! ' + locations[i].scriptId + ' != ' +
-          expectedScriptId);
+        'SCRIPT ID MISMATCH!! ' + locations[i].scriptId + ' != ' +
+        expectedScriptId);
     }
     var line = '<illegal line number>';
     if (locations[i].lineNumber < lines.length) {
       line = lines[locations[i].lineNumber];
       if (locations[i].columnNumber < line.length) {
         line = line.substr(0, locations[i].columnNumber) + '>' +
-            line.substr(locations[i].columnNumber);
+          line.substr(locations[i].columnNumber);
       }
     }
     InspectorTest.log(
-        '[' + i + '] ' + locations[i].lineNumber + ':' +
-        locations[i].columnNumber + ' || ' + line);
+      '[' + i + '] ' + locations[i].lineNumber + ':' +
+      locations[i].columnNumber + ' || ' + line);
   }
 }
 
 function checkGetBreakableLocations(wasmScriptNr) {
   InspectorTest.log(
-      'Requesting all breakable locations in wasm script ' + wasmScriptNr);
+    'Requesting all breakable locations in wasm script ' + wasmScriptNr);
   var scriptId = wasmScripts[wasmScriptNr];
   var source;
-  return Protocol.Debugger.getScriptSource({scriptId: scriptId})
-      .then(msg => source = msg.result.scriptSource)
-      .then(
-          () => Protocol.Debugger.getPossibleBreakpoints(
-              {start: {lineNumber: 0, columnNumber: 0, scriptId: scriptId}}))
-      .then(printFailure)
-      .then(msg => (allBreakableLocations.push(...msg.result.locations), msg))
-      .then(msg => printBreakableLocations(msg, scriptId, source))
-      .then(
-          () => InspectorTest.log(
-              'Requesting breakable locations in lines [0,3)'))
-      .then(() => Protocol.Debugger.getPossibleBreakpoints({
-        start: {lineNumber: 0, columnNumber: 0, scriptId: scriptId},
-        end: {lineNumber: 3, columnNumber: 0, scriptId: scriptId}
-      }))
-      .then(printFailure)
-      .then(msg => printBreakableLocations(msg, scriptId, source))
-      .then(
-          () => InspectorTest.log(
-              'Requesting breakable locations in lines [4,6)'))
-      .then(() => Protocol.Debugger.getPossibleBreakpoints({
-        start: {lineNumber: 4, columnNumber: 0, scriptId: scriptId},
-        end: {lineNumber: 6, columnNumber: 0, scriptId: scriptId}
-      }))
-      .then(printFailure)
-      .then(msg => printBreakableLocations(msg, scriptId, source));
+  return Protocol.Debugger.getScriptSource({ scriptId: scriptId })
+    .then(msg => source = msg.result.scriptSource)
+    .then(
+      () => Protocol.Debugger.getPossibleBreakpoints(
+        { start: { lineNumber: 0, columnNumber: 0, scriptId: scriptId } }))
+    .then(printFailure)
+    .then(msg => (allBreakableLocations.push(...msg.result.locations), msg))
+    .then(msg => printBreakableLocations(msg, scriptId, source))
+    .then(
+      () => InspectorTest.log(
+        'Requesting breakable locations in lines [0,3)'))
+    .then(() => Protocol.Debugger.getPossibleBreakpoints({
+      start: { lineNumber: 0, columnNumber: 0, scriptId: scriptId },
+      end: { lineNumber: 3, columnNumber: 0, scriptId: scriptId }
+    }))
+    .then(printFailure)
+    .then(msg => printBreakableLocations(msg, scriptId, source))
+    .then(
+      () => InspectorTest.log(
+        'Requesting breakable locations in lines [4,6)'))
+    .then(() => Protocol.Debugger.getPossibleBreakpoints({
+      start: { lineNumber: 4, columnNumber: 0, scriptId: scriptId },
+      end: { lineNumber: 6, columnNumber: 0, scriptId: scriptId }
+    }))
+    .then(printFailure)
+    .then(msg => printBreakableLocations(msg, scriptId, source));
 }
 
 function getBreakableLocationsForAllWasmScripts() {
   InspectorTest.log('Querying breakable locations for all wasm scripts now...');
   var promise = Promise.resolve();
   for (var wasmScriptNr = 0; wasmScriptNr < wasmScripts.length;
-       ++wasmScriptNr) {
+    ++wasmScriptNr) {
     promise = promise.then(checkGetBreakableLocations.bind(null, wasmScriptNr));
   }
   return promise;
@@ -157,7 +161,7 @@ function getBreakableLocationsForAllWasmScripts() {
 
 function locationMatches(loc1, loc2) {
   return loc1.scriptId == loc2.scriptId && loc1.lineNumber == loc2.lineNumber &&
-      loc1.columnNumber == loc2.columnNumber;
+    loc1.columnNumber == loc2.columnNumber;
 }
 
 function locationStr(loc) {
@@ -174,9 +178,9 @@ function setBreakpoint(loc) {
       InspectorTest.logMessage(msg);
     }
   }
-  return Protocol.Debugger.setBreakpoint({'location': loc})
-      .then(printFailure)
-      .then(check);
+  return Protocol.Debugger.setBreakpoint({ 'location': loc })
+    .then(printFailure)
+    .then(check);
 }
 
 function setAllBreakableLocations() {
@@ -203,7 +207,7 @@ function waitForAllPauses() {
   InspectorTest.log('Missing breakpoints: ' + allBreakableLocations.length);
   if (allBreakableLocations.length == 0) return;
   return Protocol.Debugger.oncePaused()
-      .then(removePausedLocation)
-      .then(Protocol.Debugger.resume())
-      .then(waitForAllPauses);
+    .then(removePausedLocation)
+    .then(Protocol.Debugger.resume())
+    .then(waitForAllPauses);
 }
