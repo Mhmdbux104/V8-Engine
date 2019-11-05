@@ -52,6 +52,23 @@
       "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc321ccb_13973996",
+        "filename": "src/builtins/typed-array-set.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-05T17:25:43Z",
+      "side": 1,
+      "message": "What if holey prototype lookup is required?",
+      "revId": "498ec27fb106e1f116125c7c7b2afe9c1ab2dad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
