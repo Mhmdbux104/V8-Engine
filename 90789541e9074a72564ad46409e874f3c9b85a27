@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec01c3c4_6bc81c85",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-05T11:00:03Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "revId": "90789541e9074a72564ad46409e874f3c9b85a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "991c70b6_34398777",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-05T11:00:03Z",
+      "side": 1,
+      "message": "suggestion: For other operators we use the \"Parameters\" postfix for these structs. How would you feel about naming this \"LoadTransformParameters\" instead?",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "90789541e9074a72564ad46409e874f3c9b85a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "162fe1e7_88a5ff3b",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-05T11:00:03Z",
+      "side": 1,
+      "message": "suggestion: Likewise \"LoadTransformParametersOf\" here.",
+      "range": {
+        "startLine": 83,
+        "startChar": 43,
+        "endLine": 83,
+        "endChar": 62
+      },
+      "revId": "90789541e9074a72564ad46409e874f3c9b85a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adae5a5a_c7a00e1a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-05T11:00:03Z",
+      "side": 1,
+      "message": "nit: Why not just use {load_kind \u003d\u003d LoadKind::kProtected} directly here?",
+      "range": {
+        "startLine": 3807,
+        "startChar": 6,
+        "endLine": 3807,
+        "endChar": 42
+      },
+      "revId": "90789541e9074a72564ad46409e874f3c9b85a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
