@@ -16,6 +16,24 @@
       "revId": "fbbf602dc31199ee6113951794f1b92628fbc8a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1000b5ee_38535553",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10616,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-05T10:11:58Z",
+      "side": 0,
+      "message": "This comment does not make much sense to me, particularly because the debug and the release code are the same (so I claim). I think it made sense before https://chromiumcodereview.appspot.com/9365015.\n\nChanging the number of runs might change meaning, however. Possibly we could do that, but I wanted to gather production data first, see: https://crbug.com/v8/9940#c1",
+      "parentUuid": "3e7d2b49_63dbc4d7",
+      "revId": "fbbf602dc31199ee6113951794f1b92628fbc8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
