@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "216ed3c1_3538aa7b",
+        "filename": "test/debugger/regress/regress-crbug-840288.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-11-05T21:05:43Z",
+      "side": 1,
+      "message": "Can it be really either one in the same test? What does it depend on?",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de4ffae_c1b950ce",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-11-05T21:05:43Z",
+      "side": 1,
+      "message": "Let\u0027s just use `async` functions in new tests for clarity (I suspect `then`-chain-based code was written before this JS feature existed).",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d62e4be_4fa4c9e5",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-11-05T21:05:43Z",
+      "side": 1,
+      "message": "Same re:isWasm.",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d439b99_c26c7dcf",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-11-05T21:05:43Z",
+      "side": 1,
+      "message": "Same re:async functions.",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fefbc25a_27b603de",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-11-05T21:05:43Z",
+      "side": 1,
+      "message": "Same here regarding `isWasm`.",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b83a900_33d9973b",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1370170
+      },
+      "writtenOn": "2019-11-05T21:05:43Z",
+      "side": 1,
+      "message": "I\u0027d suggest to instead add `isWasm` to Script interface in CDP to indicate raw Wasm modules. I was thinking about it before, but it wasn\u0027t that useful until changes like this one where we can have a mix of two different representations in one module.",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
