@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "775fbd87_d70ded8e",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-05T08:32:11Z",
+      "side": 1,
+      "message": "So only in JSCallReducer::ReduceArrayPrototypeShift and ReduceBuiltin (js-typed-lowering), right? Oh, and additionally all calls to Linkage::GetRuntimeCallDescriptor.\n\nIMO conversion to CallBuiltinPointer is not the obvious solution, rather these callsites should inline the off-heap trampoline. Don\u0027t they already do that currently? If not, that is likely a bug and should be fixed. \n\nCallBuiltinPointer was originally intended only for Torque function pointers, we should discuss before extending it to builtin calls in general.\n\nPlease mention \u0027inlining the off-heap trampoline\u0027 in the comment, otherwise it sounds like CallBuiltinPointer is the definite plan.",
+      "revId": "5d5fcf98103839e97eee265a04b6779d4a4619da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
