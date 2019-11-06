@@ -117,7 +117,7 @@ class LiveSet : public ZoneObject {
   // The threshold is fairly arbitrary, picked s.t. benchmarks do not regress.
   // It should be a good tradeoff between wasted space and fast/simple bit
   // operations on small bit vectors sizes.
-  static constexpr int kMaxSmallSetSize = 4 * kBitsPerSystemPointer;
+  static constexpr int kMaxSmallSetSize = std::numeric_limits<int>::max();
 
   using KeyT = int;
   using ValueT = bool;  // Emulates set semantics in the map.
@@ -134,28 +134,28 @@ class LiveSet : public ZoneObject {
 
  public:
   LiveSet(int size, Zone* zone)
-      : vector_(size <= kMaxSmallSetSize ? new (zone) BitVector(size, zone)
-                                         : nullptr),
-        map_(size <= kMaxSmallSetSize ? nullptr : NewPersistentLiveSet(zone)) {}
+      : vector_(size <= kMaxSmallSetSize ? size : 0, zone),
+        map_(zone, kNotPresent),
+        is_small_(size <= kMaxSmallSetSize) {}
 
   void Add(int v) {
     if (is_small()) {
-      vector_->Add(v);
+      vector_.Add(v);
     } else {
-      map_->Set(v, kPresent);
+      map_.Set(v, kPresent);
     }
   }
 
   bool Contains(int v) const {
-    if (is_small()) return vector_->Contains(v);
-    return map_->Get(v) == kPresent;
+    if (is_small()) return vector_.Contains(v);
+    return map_.Get(v) == kPresent;
   }
 
   void Remove(int v) {
     if (is_small()) {
-      vector_->Remove(v);
+      vector_.Remove(v);
     } else {
-      map_->Set(v, kNotPresent);
+      map_.Set(v, kNotPresent);
       deletions_++;
       MaybePrune();
     }
@@ -163,49 +163,45 @@ class LiveSet : public ZoneObject {
 
   void Union(const LiveSet& that) {
     if (is_small()) {
-      vector_->Union(*that.vector_);
+      vector_.Union(that.vector_);
     } else {
       DCHECK(!that.is_small());
 
       // The other map is empty, nothing to do.
-      if (that.map_->begin() == that.map_->end()) return;
+      if (that.map_.begin() == that.map_.end()) return;
 
       // This map is empty, copy the other map. Note that PersistentMap copies
       // have only low, constant memory cost.
-      if (map_->begin() == map_->end()) {
-        *map_ = *that.map_;
+      if (map_.begin() == map_.end()) {
+        map_ = that.map_;
         deletions_ = that.deletions_;
         return;
       }
 
       // Both are non-empty.
-      for (const auto& entry : *that.map_) {
-        if (entry.second == kPresent) map_->Set(entry.first, kPresent);
+      for (const auto& entry : that.map_) {
+        if (entry.second == kPresent) map_.Set(entry.first, kPresent);
       }
     }
   }
 
   int Count() const {
-    if (is_small()) return vector_->Count();
+    if (is_small()) return vector_.Count();
 
     // Slow. Use only for debugging purposes.
     int count = 0;
-    for (const auto& entry : *map_) {
+    for (const auto& entry : map_) {
       if (entry.second == kPresent) count++;
     }
     return count;
   }
 
   class Iterator {
-   private:
-    BitVector empty_vector_;
-
    public:
     explicit Iterator(LiveSet* target)
         : is_small_(target->is_small()),
-          small_it_(is_small_ ? target->vector_ : &empty_vector_),
-          large_it_(is_small_ ? PersistentLiveSet::iterator::end(kNotPresent)
-                              : target->map_->begin()) {}
+          small_it_(&target->vector_),
+          large_it_(target->map_.begin()) {}
     ~Iterator() = default;
 
     bool Done() const {
@@ -232,7 +228,7 @@ class LiveSet : public ZoneObject {
   };
 
  private:
-  bool is_small() const { return vector_ != nullptr; }
+  bool is_small() const { return is_small_; }
 
   void MaybePrune() {
     DCHECK(!is_small());
@@ -252,21 +248,21 @@ class LiveSet : public ZoneObject {
     static constexpr uint16_t kMaxDeletionsBeforePrune = 128;
     if (deletions_ < kMaxDeletionsBeforePrune) return;
 
-    PersistentLiveSet* new_map = NewPersistentLiveSet(map_->zone());
-    for (const auto& entry : *map_) {
+    PersistentLiveSet* new_map = NewPersistentLiveSet(map_.zone());
+    for (const auto& entry : map_) {
       if (entry.second == kPresent) new_map->Set(entry.first, kPresent);
     }
 
-    map_ = new_map;
+    map_ = *new_map;
     deletions_ = 0;
   }
 
   // The decision between backing stores is made once when the LiveSet is
-  // constructed. The chosen backing store is set while the other remains
-  // nullptr.
-  BitVector* const vector_;
-  PersistentLiveSet* map_;
+  // constructed.
+  BitVector vector_;
+  PersistentLiveSet map_;
   uint16_t deletions_ = 0;
+  const bool is_small_;
 };
 
 class LiveRangeBound {
