@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f4254d5_1cdca418",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-06T14:28:26Z",
+      "side": 0,
+      "message": "We need this; {shift} could be 0 at this point.",
+      "range": {
+        "startLine": 297,
+        "startChar": 51,
+        "endLine": 297,
+        "endChar": 56
+      },
+      "revId": "add50f20f64711846f1b74cef88249d3325b63cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
