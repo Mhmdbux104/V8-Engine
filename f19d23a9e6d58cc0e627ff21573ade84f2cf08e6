@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1614a3f4_763f638d",
+        "filename": "include/v8-testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-06T10:03:23Z",
+      "side": 1,
+      "message": "Ack, for now this is fine, even though it\u0027s really strange that there is no way to deprecate an exported class.\nI tried all possible positions of V8_EXPORT locally, and didn\u0027t find any that works (see https://godbolt.org/z/UVL52Z).\n\nSo I guess the general policy is to just deprecate all class members, and hope that no one references the class type otherwise.",
+      "parentUuid": "3c992967_0f73e873",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "f19d23a9e6d58cc0e627ff21573ade84f2cf08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa65e99e_d43c3148",
         "filename": "src/d8/d8.cc",
         "patchSetId": 6
