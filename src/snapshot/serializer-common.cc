@@ -4,6 +4,7 @@
 
 #include "src/snapshot/serializer-common.h"
 
+#include "src/base/macros.h"
 #include "src/codegen/external-reference-table.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/objects-inl.h"
@@ -92,14 +93,6 @@ const char* ExternalReferenceEncoder::NameOfAddress(Isolate* isolate,
   Value value(maybe_index.FromJust());
   if (value.is_from_api()) return "<from api>";
   return isolate->external_reference_table()->name(value.index());
-}
-
-void SerializedData::AllocateData(uint32_t size) {
-  DCHECK(!owns_data_);
-  data_ = NewArray<byte>(size);
-  size_ = size;
-  owns_data_ = true;
-  DCHECK(IsAligned(reinterpret_cast<intptr_t>(data_), kPointerAlignment));
 }
 
 // static

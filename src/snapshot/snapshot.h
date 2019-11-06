@@ -5,6 +5,7 @@
 #ifndef V8_SNAPSHOT_SNAPSHOT_H_
 #define V8_SNAPSHOT_SNAPSHOT_H_
 
+#include "src/snapshot/compressed-data.h"
 #include "src/snapshot/partial-serializer.h"
 #include "src/snapshot/startup-serializer.h"
 
@@ -19,18 +20,21 @@ class PartialSerializer;
 class StartupSerializer;
 
 // Wrapper around reservation sizes and the serialization payload.
-class V8_EXPORT_PRIVATE SnapshotData : public SerializedData {
+class V8_EXPORT_PRIVATE SnapshotData : public CompressedData {
  public:
   // Used when producing.
-  explicit SnapshotData(const Serializer* serializer);
+  explicit SnapshotData(const Serializer* serializer)
+      : CompressedData(serializer->Payload(), serializer, kHeaderSize,
+                       kNumReservationsOffset, kPayloadLengthOffset) {}
 
   // Used when consuming.
   explicit SnapshotData(const Vector<const byte> snapshot)
-      : SerializedData(const_cast<byte*>(snapshot.begin()), snapshot.length()) {
-  }
+      : CompressedData(const_cast<byte*>(snapshot.begin()), snapshot.length(),
+                       kHeaderSize, kNumReservationsOffset,
+                       kPayloadLengthOffset) {}
 
   std::vector<Reservation> Reservations() const;
-  virtual Vector<const byte> Payload() const;
+  Vector<const byte> Payload() const;
 
   Vector<const byte> RawData() const {
     return Vector<const byte>(data_, size_);
@@ -111,8 +115,8 @@ class Snapshot : public AllStatic {
   // Snapshot blob layout:
   // [0] number of contexts N
   // [1] rehashability
-  // [2] checksum part A
-  // [3] checksum part B
+  // [2] checksum of compressed data part A
+  // [3] checksum of compressed data part B
   // [4] (128 bytes) version string
   // [5] offset to readonly
   // [6] offset to context 0
