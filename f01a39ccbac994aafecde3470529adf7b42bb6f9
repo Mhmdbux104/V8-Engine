@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e464f658_2a847c38",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-06T17:24:50Z",
+      "side": 1,
+      "message": "This seems like a bigger issue for GenericArrayFill: We always convert the index to a number and that to a string. SetPropertyOrELement below will convert the string back to a number and then to an index (if it\u0027s an index).\n\nThis function runs after start and end are guaranteed to be within [0, kMaxSafeInteger]; so we should probably change all signatures to be uint64_t; same in ToLength etc.\n\nAt that point for non typed arrays we can simply call SetElement(...) for anything up to maxUint32-1 (anything above that becomes a named property and needs a different call where we do pass in strings); for typed arrays for all values.\n\nThe above also means that the \"ReserveElements\" call above is actually wrong. If you fill between maxUint32+3 and maxUint32+7, you won\u0027t add 4 elements. You will add 4 named properties.\n\nOnce you change this, you might be able to see the improvement in this CL as well :)",
+      "revId": "f01a39ccbac994aafecde3470529adf7b42bb6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee0b63ce_2a0ad2bc",
         "filename": "src/objects/objects.cc",
         "patchSetId": 2
