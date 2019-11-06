@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54f851c6_c34bb8d2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3873,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-06T18:50:27Z",
+      "side": 1,
+      "message": "I think this wasn\u0027t quite right before and still isn\u0027t quite right. Have a look at https://tc39.es/ecma262/#sec-object-value",
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f40d0b4_96ba98c4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-06T18:50:27Z",
+      "side": 1,
+      "message": "Please call this ProcessNewTargetForConstruct.",
+      "range": {
+        "startLine": 1973,
+        "startChar": 4,
+        "endLine": 1973,
+        "endChar": 29
+      },
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157144b2_76c7b66c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-06T18:50:27Z",
+      "side": 1,
+      "message": "Nit for easier readability:\nwhile (target-\u003eIsJSBoundFunction()) {\n ...\n}",
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602fd6b6_b1b96192",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-06T18:50:27Z",
+      "side": 1,
+      "message": "auto const\u0026",
+      "range": {
+        "startLine": 1998,
+        "startChar": 7,
+        "endLine": 1998,
+        "endChar": 11
+      },
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779e6ddb_248936d7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-06T18:50:27Z",
+      "side": 1,
+      "message": "Why these two changes?",
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
