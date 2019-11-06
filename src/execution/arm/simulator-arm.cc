@@ -3924,6 +3924,16 @@ void AddSaturate(Simulator* simulator, int Vd, int Vm, int Vn) {
   simulator->set_neon_register(Vd, src1);
 }
 
+template <typename T, std::enable_if_t<std::is_signed<T>::value, int> = 0>
+T Sub(T x, T y) {
+  return base::SubWithWraparound(x, y);
+}
+
+template <typename T, std::enable_if_t<std::is_unsigned<T>::value, int> = 0>
+T Sub(T x, T y) {
+  return Clamp<T>(Widen<T, int64_t>(x) - Widen<T, int64_t>(y));
+}
+
 template <typename T>
 void SubSaturate(Simulator* simulator, int Vd, int Vm, int Vn) {
   static const int kLanes = 16 / sizeof(T);
@@ -3931,7 +3941,7 @@ void SubSaturate(Simulator* simulator, int Vd, int Vm, int Vn) {
   simulator->get_neon_register(Vn, src1);
   simulator->get_neon_register(Vm, src2);
   for (int i = 0; i < kLanes; i++) {
-    src1[i] = Clamp<T>(Widen<T, int64_t>(src1[i]) - Widen<T, int64_t>(src2[i]));
+    src1[i] = Sub<T>(src1[i], src2[i]);
   }
   simulator->set_neon_register(Vd, src1);
 }
@@ -4293,6 +4303,9 @@ void Simulator::DecodeSpecialCondition(Instruction* instr) {
                 break;
               case Neon32:
                 SubSaturate<int32_t>(this, Vd, Vm, Vn);
+                break;
+              case Neon64:
+                SubSaturate<int64_t>(this, Vd, Vm, Vn);
                 break;
               default:
                 UNREACHABLE();
