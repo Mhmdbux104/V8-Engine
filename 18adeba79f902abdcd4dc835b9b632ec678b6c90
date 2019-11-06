@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8e2b3e03_56150474",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8447,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-06T14:43:03Z",
+      "side": 1,
+      "message": "Nit: \"heap_\" is unrelated",
+      "range": {
+        "startLine": 8447,
+        "startChar": 57,
+        "endLine": 8447,
+        "endChar": 72
+      },
+      "revId": "18adeba79f902abdcd4dc835b9b632ec678b6c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a28ca63_cba0a6a6",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -18,6 +41,53 @@
         "startChar": 2,
         "endLine": 8480,
         "endChar": 70
+      },
+      "revId": "18adeba79f902abdcd4dc835b9b632ec678b6c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "851301f3_69b7af52",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8480,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-06T14:43:03Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "4a28ca63_cba0a6a6",
+      "range": {
+        "startLine": 8480,
+        "startChar": 2,
+        "endLine": 8480,
+        "endChar": 70
+      },
+      "revId": "18adeba79f902abdcd4dc835b9b632ec678b6c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f02d4b8_ee637e8a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8552,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-06T14:43:03Z",
+      "side": 1,
+      "message": "How about adding V8_SHARED_RO_HEAP_BOOL that can be used in expression and using ordinary if statement here? I think that is easier to read than macros.\n\nif (allocation_space \u003d\u003d i::RO_SPACE \u0026\u0026 V8_SHARED_RO_HEAP_BOOL) {\n   // Shared RO space is accounted in SharedMemoryStatistics.\n   *_size_ \u003d 0;\n} else {\n   existing code.\n}",
+      "range": {
+        "startLine": 8543,
+        "startChar": 0,
+        "endLine": 8552,
+        "endChar": 17
       },
       "revId": "18adeba79f902abdcd4dc835b9b632ec678b6c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
