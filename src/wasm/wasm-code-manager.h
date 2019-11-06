@@ -692,7 +692,10 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
     return total_committed_code_space_.load();
   }
 
+  // Estimate the needed code space from a completely decoded module.
   static size_t EstimateNativeModuleCodeSize(const WasmModule* module);
+  // Estimate the C++ heap space needed for the NativeModule, excluding
+  // generated code.
   static size_t EstimateNativeModuleNonCodeSize(const WasmModule* module);
 
  private:
