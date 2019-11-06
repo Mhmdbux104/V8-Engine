@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4193d438_7ea4e5a4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7491,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-06T14:33:06Z",
+      "side": 1,
+      "message": "Ha, you can look at this for inspiration :-)",
+      "range": {
+        "startLine": 7491,
+        "startChar": 2,
+        "endLine": 7491,
+        "endChar": 74
+      },
+      "revId": "56b06dae3c6bbe97c229344c78e3f33c4051ff8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04687bfa_97a8a58a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7509,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-06T14:33:06Z",
+      "side": 1,
+      "message": "I think this should use JSArrayBuffer::kMaxByteLength, otherwise it\u0027ll be too aggressive with 31-bit Smis (which make TypedArray::kMaxLength smaller than JSAB::kMaxByteLength).",
+      "range": {
+        "startLine": 7509,
+        "startChar": 24,
+        "endLine": 7509,
+        "endChar": 50
+      },
+      "revId": "56b06dae3c6bbe97c229344c78e3f33c4051ff8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
