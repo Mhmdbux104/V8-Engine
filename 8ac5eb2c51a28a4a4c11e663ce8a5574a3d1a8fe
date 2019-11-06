@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db007618_0a4a117a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-06T12:35:20Z",
+      "side": 1,
+      "message": "What is block_verification supposed to mean?\n\nCan we do it like this:\n\n  bool verify_stub_graph \u003d data-\u003everify_graph() ||\n      (FLAG_turbo_verify_machine_graph !\u003d nullptr \u0026\u0026\n       (!strcmp(FLAG_turbo_verify_machine_graph, \"*\") ||\n        !strcmp(FLAG_turbo_verify_machine_graph, data-\u003edebug_name())));\n  ...\n  if (jump_opt \u0026\u0026 jump_opt-\u003eis_optimizing()) {\n    verify_stub_graph \u003d false;\n  }\n  if (verify_stub_graph) {\n  ...",
+      "revId": "8ac5eb2c51a28a4a4c11e663ce8a5574a3d1a8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
