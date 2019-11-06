@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd17a8b5_45208b58",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-06T08:46:53Z",
+      "side": 1,
+      "message": "Also add here:\n{\u0027name\u0027: \u0027v8testing\u0027, \u0027variant\u0027: \u0027stress_instruction_scheduling\u0027},\n\nIf you only want to run this in debug, then only add it to the v8_linux64_dbg_ng_triggered and \"V8 Linux64 - debug\" - if you only want it in release, then add to \"v8_linux64_nodcheck_rel_ng_triggered\" and \"V8 Linux64\". Otherwise, please add at all of them.",
+      "revId": "1c47a7d9f870b3a4aee9258422e859c2ba287faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417f9a90_ff5f3191",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-06T08:46:53Z",
+      "side": 1,
+      "message": "Also add here:\n{\u0027name\u0027: \u0027v8testing\u0027, \u0027variant\u0027: \u0027stress_instruction_scheduling\u0027},",
+      "revId": "1c47a7d9f870b3a4aee9258422e859c2ba287faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c2b7e8_12f0d156",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-06T08:46:53Z",
+      "side": 1,
+      "message": "Also add here:\n{\u0027name\u0027: \u0027v8testing\u0027, \u0027variant\u0027: \u0027stress_instruction_scheduling\u0027},",
+      "revId": "1c47a7d9f870b3a4aee9258422e859c2ba287faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
