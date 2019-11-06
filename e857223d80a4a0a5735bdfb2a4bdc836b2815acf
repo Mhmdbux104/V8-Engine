@@ -22,6 +22,30 @@
       "revId": "e857223d80a4a0a5735bdfb2a4bdc836b2815acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7eb19ab_2461682f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-06T12:59:27Z",
+      "side": 1,
+      "message": "To save an indirection, you could also pass around LiveSet by value instead of by pointer.",
+      "parentUuid": "083f639a_9694fa6f",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 26
+      },
+      "revId": "e857223d80a4a0a5735bdfb2a4bdc836b2815acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
