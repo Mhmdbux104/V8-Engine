@@ -402,7 +402,6 @@ bool Rewriter::Rewrite(ParseInfo* info) {
 
     if (processor.HasStackOverflow()) return false;
   }
-
   return true;
 }
 
