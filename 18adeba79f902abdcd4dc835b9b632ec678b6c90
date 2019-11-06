@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a28ca63_cba0a6a6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8480,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-06T13:38:43Z",
+      "side": 1,
+      "message": "Is this the right stat to surface?",
+      "range": {
+        "startLine": 8480,
+        "startChar": 2,
+        "endLine": 8480,
+        "endChar": 70
+      },
+      "revId": "18adeba79f902abdcd4dc835b9b632ec678b6c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
