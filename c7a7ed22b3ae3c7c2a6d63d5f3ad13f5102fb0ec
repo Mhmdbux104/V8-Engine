@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca8f1d70_6211b16d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-06T15:23:09Z",
+      "side": 0,
+      "message": "Is this going away as part of a separate cleanup?",
+      "range": {
+        "startLine": 1553,
+        "startChar": 37,
+        "endLine": 1553,
+        "endChar": 51
+      },
+      "revId": "c7a7ed22b3ae3c7c2a6d63d5f3ad13f5102fb0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
