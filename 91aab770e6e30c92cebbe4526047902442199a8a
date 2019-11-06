@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33a4f5f3_58e046ed",
+        "filename": "tools/turbolizer/src/graph-view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-06T15:44:16Z",
+      "side": 1,
+      "message": "From 300 down to 120 each. (900 -\u003e 240 total)",
+      "range": {
+        "startLine": 921,
+        "startChar": 29,
+        "endLine": 921,
+        "endChar": 32
+      },
+      "revId": "91aab770e6e30c92cebbe4526047902442199a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
