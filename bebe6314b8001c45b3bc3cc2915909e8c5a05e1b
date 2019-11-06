@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd0b004_5f29b389",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-06T17:19:40Z",
+      "side": 1,
+      "message": "Fly-by comment: Note that this and some other slowness seems to only occur without pointer compression. This could be refined here with this switch:\nhttps://cs.chromium.org/chromium/src/v8/test/mjsunit/mjsunit.status?q\u003dmjsunit.status\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d414\n\n(since pointer compression is on by default ATM, the pointer-compression bot is toggled to run without pointer-compression. And some tests are extremely slow there it seems.)",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 53
+      },
+      "revId": "bebe6314b8001c45b3bc3cc2915909e8c5a05e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
