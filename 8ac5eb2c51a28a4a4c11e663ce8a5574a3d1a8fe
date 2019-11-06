@@ -16,6 +16,24 @@
       "revId": "8ac5eb2c51a28a4a4c11e663ce8a5574a3d1a8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7bbbf8_b8ca80db",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-06T12:47:37Z",
+      "side": 1,
+      "message": "It was supposed to mean that it\u0027s blocking the verify_stub_graph value.\nI like your version better. Updated.",
+      "parentUuid": "db007618_0a4a117a",
+      "revId": "8ac5eb2c51a28a4a4c11e663ce8a5574a3d1a8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
