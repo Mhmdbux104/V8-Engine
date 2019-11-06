@@ -336,17 +336,19 @@ class SerializedData {
       0xC0DE0000 ^ ExternalReferenceTable::kSize;
 
  protected:
+  static uint32_t GetHeaderValue(const byte* data, uint32_t offset) {
+    return base::ReadLittleEndianValue<uint32_t>(
+        reinterpret_cast<Address>(data) + offset);
+  }
+
   void SetHeaderValue(uint32_t offset, uint32_t value) {
     base::WriteLittleEndianValue(reinterpret_cast<Address>(data_) + offset,
                                  value);
   }
 
   uint32_t GetHeaderValue(uint32_t offset) const {
-    return base::ReadLittleEndianValue<uint32_t>(
-        reinterpret_cast<Address>(data_) + offset);
+    return GetHeaderValue(data_, offset);
   }
-
-  void AllocateData(uint32_t size);
 
   void SetMagicNumber() { SetHeaderValue(kMagicNumberOffset, kMagicNumber); }
 
@@ -369,13 +371,6 @@ class Checksum {
     // Fletcher's checksum. Modified to reduce 64-bit sums to 32-bit.
     uintptr_t a = 1;
     uintptr_t b = 0;
-    // TODO(jgruber, v8:9171): The following DCHECK should ideally hold since we
-    // access payload through an uintptr_t pointer later on; and some
-    // architectures, e.g. arm, may generate instructions that expect correct
-    // alignment. However, we do not control alignment for external snapshots.
-    // DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload.begin()),
-    //                  kIntptrSize));
-    DCHECK(IsAligned(payload.length(), kIntptrSize));
     const uintptr_t* cur = reinterpret_cast<const uintptr_t*>(payload.begin());
     const uintptr_t* end = cur + payload.length() / kIntptrSize;
     while (cur < end) {

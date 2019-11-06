@@ -6,6 +6,7 @@
 #define V8_SNAPSHOT_CODE_SERIALIZER_H_
 
 #include "src/base/macros.h"
+#include "src/snapshot/compressed-data.h"
 #include "src/snapshot/serializer.h"
 
 namespace v8 {
@@ -74,7 +75,7 @@ class CodeSerializer : public Serializer {
 };
 
 // Wrapper around ScriptData to provide code-serializer-specific functionality.
-class SerializedCodeData : public SerializedData {
+class SerializedCodeData : public CompressedData {
  public:
   enum SanityCheckResult {
     CHECK_SUCCESS = 0,
@@ -94,8 +95,8 @@ class SerializedCodeData : public SerializedData {
   // [3] flag hash
   // [4] number of reservation size entries
   // [5] payload length
-  // [6] payload checksum part A
-  // [7] payload checksum part B
+  // [6] compressed payload checksum part A
+  // [7] compressed payload checksum part B
   // ...  reservations
   // ...  code stub keys
   // ...  serialized payload
@@ -127,19 +128,24 @@ class SerializedCodeData : public SerializedData {
   ScriptData* GetScriptData();
 
   std::vector<Reservation> Reservations() const;
+
   Vector<const byte> Payload() const;
 
   static uint32_t SourceHash(Handle<String> source,
                              ScriptOriginOptions origin_options);
 
  private:
-  explicit SerializedCodeData(ScriptData* data);
-  SerializedCodeData(const byte* data, int size)
-      : SerializedData(const_cast<byte*>(data), size) {}
-
-  Vector<const byte> ChecksummedContent() const {
-    return Vector<const byte>(data_ + kHeaderSize, size_ - kHeaderSize);
+  static Vector<const byte> ChecksummedContent(const byte* data,
+                                               uint32_t size) {
+    return Vector<const byte>(data + kHeaderSize, size - kHeaderSize);
   }
+
+  SerializedCodeData(const byte* data, int size)
+      : CompressedData(const_cast<byte*>(data), size, kHeaderSize,
+                       kNumReservationsOffset, kPayloadLengthOffset) {}
+  explicit SerializedCodeData(ScriptData* data)
+      : CompressedData(data->data(), data->length(), kHeaderSize,
+                       kNumReservationsOffset, kPayloadLengthOffset) {}
 
   SanityCheckResult SanityCheck(Isolate* isolate,
                                 uint32_t expected_source_hash) const;
