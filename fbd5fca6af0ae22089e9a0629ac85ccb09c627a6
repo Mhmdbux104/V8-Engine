@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "025cc539_4dc019a6",
+        "filename": "test/debugger/regress/regress-crbug-840288.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-06T15:52:06Z",
+      "side": 1,
+      "message": "Added comment to clarify.",
+      "parentUuid": "216ed3c1_3538aa7b",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1de4ffae_c1b950ce",
         "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b8acba_244eff5a",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-06T15:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de4ffae_c1b950ce",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "049c25ab_11411580",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-06T15:52:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d62e4be_4fa4c9e5",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d439b99_c26c7dcf",
         "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec790c6b_9b77ee1f",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations-byte-offsets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-06T15:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d439b99_c26c7dcf",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "af886970_e13405c4",
+        "filename": "test/inspector/debugger/wasm-get-breakable-locations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-06T15:52:06Z",
+      "side": 1,
+      "message": "Here we only want the scripts representing functions, whereas in some other instances we only want the script representing the module.",
+      "parentUuid": "fefbc25a_27b603de",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b83a900_33d9973b",
         "filename": "test/inspector/debugger/wasm-stepping.js",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2019-11-05T21:05:43Z",
       "side": 1,
       "message": "I\u0027d suggest to instead add `isWasm` to Script interface in CDP to indicate raw Wasm modules. I was thinking about it before, but it wasn\u0027t that useful until changes like this one where we can have a mix of two different representations in one module.",
+      "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4d62e0_35a495c0",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-06T15:52:06Z",
+      "side": 1,
+      "message": "It is not intuitive to me that `isWasm` would be false for a wasm script representing a disassembled function. I\u0027m reluctant to add an API to help with this distinction when I intend to get rid of the function-specific scripts soon.",
+      "parentUuid": "2b83a900_33d9973b",
       "revId": "fbd5fca6af0ae22089e9a0629ac85ccb09c627a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
