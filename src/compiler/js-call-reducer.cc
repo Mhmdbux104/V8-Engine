@@ -3870,9 +3870,11 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
             return Changed(node);
           }
 
-          // Otherwise we can only lower to JSCreate if we know that
+          // Otherwise we should only lower to JSCreate if we know that
           // the value parameter is ignored, which is only the case if
-          // the {new_target} and {target} are definitely not identical.
+          // the {new_target} and {target} are definitely not identical
+          // (if they are identical, then the JSCreateLowering will not
+          // be able to do a lot with the JSCreate anyways).
           HeapObjectMatcher mnew_target(new_target);
           if (mnew_target.HasValue() &&
               !mnew_target.Ref(broker()).equals(function)) {

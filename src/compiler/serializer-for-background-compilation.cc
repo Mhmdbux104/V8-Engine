@@ -395,6 +395,7 @@ class SerializerForBackgroundCompilation {
   void ProcessCallOrConstruct(Hints callee, base::Optional<Hints> new_target,
                               const HintsVector& arguments, FeedbackSlot slot,
                               MissingArgumentsPolicy padding);
+  void ProcessTargetForConstruct(Hints const& target);
   void ProcessCallVarArgs(
       ConvertReceiverMode receiver_mode, Hints const& callee,
       interpreter::Register first_reg, int reg_count, FeedbackSlot slot,
@@ -1966,6 +1967,34 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     ProcessCallOrConstruct(hint.bound_target, new_target, new_arguments, slot,
                            padding);
   }
+
+  // For JSNativeContextSpecialization::InferReceiverRootMap
+  if (new_target.has_value()) {
+    ProcessTargetForConstruct(*new_target);
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessTargetForConstruct(
+    Hints const& target_hints) {
+  for (Handle<Object> target : target_hints.constants()) {
+    if (target->IsJSBoundFunction()) {
+      // Unroll the bound function
+      for (; target->IsJSBoundFunction();
+           target = handle(
+               Handle<JSBoundFunction>::cast(target)->bound_target_function(),
+               broker()->isolate())) {
+      }
+    }
+    if (target->IsJSFunction()) {
+      Handle<JSFunction> new_target(Handle<JSFunction>::cast(target));
+      environment()->accumulator_hints().AddMap(
+          handle(new_target->initial_map(), broker()->isolate()), zone());
+    }
+  }
+
+  for (auto virtual_bound_function : target_hints.virtual_bound_functions()) {
+    ProcessTargetForConstruct(virtual_bound_function.bound_target);
+  }
 }
 
 void SerializerForBackgroundCompilation::ProcessCallVarArgs(
@@ -2510,7 +2539,7 @@ void SerializerForBackgroundCompilation::Environment::ExportRegisterHints(
 
 void SerializerForBackgroundCompilation::VisitConstruct(
     BytecodeArrayIterator* iterator) {
-  Hints const& new_target = environment()->accumulator_hints();
+  Hints new_target = environment()->accumulator_hints();
   Hints const& callee =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
@@ -2526,7 +2555,7 @@ void SerializerForBackgroundCompilation::VisitConstruct(
 
 void SerializerForBackgroundCompilation::VisitConstructWithSpread(
     BytecodeArrayIterator* iterator) {
-  Hints const& new_target = environment()->accumulator_hints();
+  Hints new_target = environment()->accumulator_hints();
   Hints const& callee =
       environment()->register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
