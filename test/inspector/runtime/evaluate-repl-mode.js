@@ -20,5 +20,6 @@ async function evaluateRepl(expression) {
   InspectorTest.logMessage(await Protocol.Runtime.evaluate({
     expression: expression,
     replMode: true,
+    awaitPromise: true,
   }));
 }
