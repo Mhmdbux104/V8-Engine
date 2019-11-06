@@ -21,6 +21,8 @@
 #include "src/heap/item-parallel-job.h"
 #include "src/heap/local-allocator-inl.h"
 #include "src/heap/mark-compact-inl.h"
+#include "src/heap/marking-visitor-inl.h"
+#include "src/heap/marking-visitor.h"
 #include "src/heap/object-stats.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/read-only-heap.h"
@@ -367,11 +369,6 @@ class FullEvacuationVerifier : public EvacuationVerifier {
 // =============================================================================
 // MarkCompactCollectorBase, MinorMarkCompactCollector, MarkCompactCollector
 // =============================================================================
-
-using MarkCompactMarkingVisitor =
-    MarkingVisitor<FixedArrayVisitationMode::kRegular,
-                   TraceRetainingPathMode::kEnabled,
-                   MarkCompactCollector::MarkingState>;
 
 namespace {
 
@@ -1740,7 +1737,11 @@ void MarkCompactCollector::ProcessMarkingWorklist() {
 template <MarkCompactCollector::MarkingWorklistProcessingMode mode>
 void MarkCompactCollector::ProcessMarkingWorklistInternal() {
   HeapObject object;
-  MarkCompactMarkingVisitor visitor(this, marking_state());
+  MarkingVisitor visitor(marking_state(), marking_worklist()->shared(),
+                         marking_worklist()->embedder(), weak_objects(), heap_,
+                         epoch(), Heap::GetBytecodeFlushMode(),
+                         heap_->local_embedder_heap_tracer()->InUse(),
+                         heap_->is_current_gc_forced());
   while (!(object = marking_worklist()->Pop()).is_null()) {
     // Left trimming may result in grey or black filler objects on the marking
     // worklist. Ignore these objects.
@@ -1760,14 +1761,11 @@ void MarkCompactCollector::ProcessMarkingWorklistInternal() {
     DCHECK(object.IsHeapObject());
     DCHECK(heap()->Contains(object));
     DCHECK(!(marking_state()->IsWhite(object)));
-    marking_state()->GreyToBlack(object);
     if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
                     kTrackNewlyDiscoveredObjects) {
       AddNewlyDiscovered(object);
     }
-    Map map = object.map();
-    MarkObject(object, map);
-    visitor.Visit(map, object);
+    visitor.Visit(object.map(), object);
   }
 }
 
