@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "438af42f_17a4ed67",
+        "filename": "src/diagnostics/eh-frame.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-11-06T13:59:14Z",
+      "side": 1,
+      "message": "Our intern who is writing this is out of office for a few months. So I will have to upload a new CL under my account to fix this. Thanks for pointing this out.",
+      "parentUuid": "e68b4224_8e7a4431",
+      "revId": "5ffb1b31196399ff4db86f345b8f90cdcb2737bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a92859b1_9a0bd54a",
         "filename": "src/diagnostics/eh-frame.h",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-05T06:22:57Z",
       "side": 1,
       "message": "Is it necessary to expose this previously-private method (honest question, I haven\u0027t looked at the ports implementations)? In any case, please preserve relevant parts of the previous comment, and fix the typo.",
+      "revId": "5ffb1b31196399ff4db86f345b8f90cdcb2737bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff502335_6b60ca9c",
+        "filename": "src/diagnostics/eh-frame.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-11-06T13:59:14Z",
+      "side": 1,
+      "message": "The reason for that is the LR register in PPC is not a \"regular register\". It\u0027s DWARF code is 65. If we declare it as GPR, as PPC already has 32 GPRs, we would also hit the max number register DCHECK.",
+      "parentUuid": "a92859b1_9a0bd54a",
       "revId": "5ffb1b31196399ff4db86f345b8f90cdcb2737bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
