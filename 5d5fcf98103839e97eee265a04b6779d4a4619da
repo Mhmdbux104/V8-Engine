@@ -16,6 +16,24 @@
       "revId": "5d5fcf98103839e97eee265a04b6779d4a4619da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a765e0aa_f48832b3",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-07T11:40:05Z",
+      "side": 1,
+      "message": "You\u0027re right. CallBuiltinPointer is one way to achieve the same end but inlining the trampoline is preferable.\n\nI just did a test with Builtin removed from the allow-list and got 231 failures. I think they\u0027re all to do with wasm and are probably due to https://cs.chromium.org/chromium/src/v8/src/compiler/wasm-compiler.cc?l\u003d3332\u0026rcl\u003d67d4bf7ade77f8a3910c6861ad512b6f0fcbe4fa",
+      "parentUuid": "775fbd87_d70ded8e",
+      "revId": "5d5fcf98103839e97eee265a04b6779d4a4619da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
