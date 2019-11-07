@@ -22,6 +22,30 @@
       "revId": "17e01bc7f9539793d0d78024ecab6e3595686bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d1e7ea2_7b2bb916",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-07T14:42:49Z",
+      "side": 0,
+      "message": "Please just replace this with this line:\nV8_DEPRECATE_SOON(\"use as_uint ? true : false\") bool as_bool;\n\nAlternatively, remove all remaining uses of \"as_bool\", and replace it with this line:\nV8_DEPRECATED(\"use as_uint ? true : false\") bool as_bool;",
+      "parentUuid": "3d6cdfed_77736cbe",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "17e01bc7f9539793d0d78024ecab6e3595686bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
