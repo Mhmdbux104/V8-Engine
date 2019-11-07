@@ -46,6 +46,30 @@
       "revId": "e857223d80a4a0a5735bdfb2a4bdc836b2815acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c9fec9e_a114b59b",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-07T10:24:25Z",
+      "side": 1,
+      "message": "Local measurements (I used --turbo-stats and Octane2/crypto since time spent in register allocation is fairly stable there) didn\u0027t show any benefits from reduced indirections. The only major factor for runtime performance was whether the PersistentMap was used or not. \n\nWith kMaxSmallSetSize \u003d 16 * kBitsPerSystemPointer (\u003d 1024) we reach parity with before on crypto. It\u0027s suboptimal that the limit must be set so high..",
+      "parentUuid": "a7eb19ab_2461682f",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 26
+      },
+      "revId": "e857223d80a4a0a5735bdfb2a4bdc836b2815acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
