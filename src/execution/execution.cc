@@ -152,6 +152,56 @@ Handle<Code> JSEntry(Isolate* isolate, Execution::Target execution_target,
   UNREACHABLE();
 }
 
+std::unique_ptr<v8::tracing::TracedValue> coverageToTracedValue(
+    v8::Isolate* isolate, const v8::debug::Coverage& coverage) {
+  auto result = v8::tracing::TracedValue::Create();
+  result->BeginArray("scripts");
+  for (size_t i = 0; i < coverage.ScriptCount(); i++) {
+    result->BeginDictionary();
+    v8::debug::Coverage::ScriptData script_data = coverage.GetScriptData(i);
+    v8::Local<v8::debug::Script> script = script_data.GetScript();
+    std::stringstream s;
+    s << script->Id();
+    result->SetString("scriptId", s.str());
+    result->BeginArray("functions");
+    for (size_t j = 0; j < script_data.FunctionCount(); j++) {
+      result->BeginDictionary();
+      v8::debug::Coverage::FunctionData function_data =
+          script_data.GetFunctionData(j);
+      result->SetBoolean("isBlockCoverage", function_data.HasBlockCoverage());
+      result->BeginArray("ranges");
+      result->BeginDictionary();
+      result->SetInteger("startOffset", function_data.StartOffset());
+      result->SetInteger("endOffset", function_data.EndOffset());
+      result->SetInteger("count", function_data.Count());
+      result->EndDictionary();
+      // Process inner blocks.
+      for (size_t k = 0; k < function_data.BlockCount(); k++) {
+        v8::debug::Coverage::BlockData block_data =
+            function_data.GetBlockData(k);
+        result->BeginDictionary();
+        result->SetInteger("startOffset", block_data.StartOffset());
+        result->SetInteger("endOffset", block_data.EndOffset());
+        result->SetInteger("count", block_data.Count());
+        result->EndDictionary();
+      }
+      result->EndArray();
+      result->EndDictionary();
+    }
+    result->EndArray();
+    result->EndDictionary();
+  }
+  result->EndArray();
+  return result;
+}
+
+std::unique_ptr<v8::tracing::TracedValue> CoverageTrace(Isolate* isolate) {
+  v8::debug::Coverage coverage = v8::debug::Coverage::CollectPrecise(
+      reinterpret_cast<v8::Isolate*>(isolate));
+  return coverageToTracedValue(reinterpret_cast<v8::Isolate*>(isolate),
+                               coverage);
+}
+
 V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
                                                  const InvokeParams& params) {
   RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kInvoke);
@@ -301,6 +351,9 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     isolate->clear_pending_message();
   }
 
+  TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.coverage"),
+                       "CoverageAfterInvoke", TRACE_EVENT_SCOPE_THREAD, "data",
+                       CoverageTrace(isolate));
   return Handle<Object>(value, isolate);
 }
 

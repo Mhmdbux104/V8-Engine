@@ -55,6 +55,9 @@ TEST(TestTraceConfig) {
   CHECK_EQ(trace_config->IsCategoryGroupEnabled(
                "v8_cpu_profile,v8.cpu_profile.hires"),
            false);
+  CHECK_EQ(trace_config->IsCategoryGroupEnabled(
+               TRACE_DISABLED_BY_DEFAULT("v8.coverage")),
+           false);
 
   delete trace_config;
 }
