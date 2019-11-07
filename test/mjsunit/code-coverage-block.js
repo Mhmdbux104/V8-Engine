@@ -1083,4 +1083,33 @@ TestCoverage(
  {"start":16,"end":33,"count":0}]
 );
 
+TestCoverage(
+"https://crbug.com/v8/9952",
+`function test(foo = "foodef") {
+  return {bar};
+
+  function bar() {
+    console.log("test");
+  }
+}
+
+test().bar();`,
+[{"start":0,"end":113,"count":1},
+ {"start":0,"end":98,"count":1},
+ {"start":51,"end":96,"count":1}]
+);
+
+TestCoverage(
+"https://crbug.com/v8/9952",
+`function test(foo = (()=>{})) {
+  return {foo};
+}
+
+test(()=>{}).foo();`,
+[{"start":0,"end":70,"count":1},
+ {"start":0,"end":49,"count":1},
+ {"start":21,"end":27,"count":0},
+ {"start":56,"end":62,"count":1}]
+);
+
 %DebugToggleBlockCoverage(false);
