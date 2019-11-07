@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16188c22_a8ecd2df",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3873,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-07T09:46:09Z",
+      "side": 1,
+      "message": "Added a reference to the spec and reworded, PTAL again.",
+      "parentUuid": "54f851c6_c34bb8d2",
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f40d0b4_96ba98c4",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4a950cef_5bf2e8b0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-07T09:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f40d0b4_96ba98c4",
+      "range": {
+        "startLine": 1973,
+        "startChar": 4,
+        "endLine": 1973,
+        "endChar": 29
+      },
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "157144b2_76c7b66c",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9650a2aa_a1246776",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-07T09:46:09Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "157144b2_76c7b66c",
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "8a3b16b7_66e61947",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-07T09:46:09Z",
+      "side": 1,
+      "message": "I shouldn\u0027t be allowed near \"auto\" :D Thanks!",
+      "parentUuid": "602fd6b6_b1b96192",
+      "range": {
+        "startLine": 1998,
+        "startChar": 7,
+        "endLine": 1998,
+        "endChar": 11
+      },
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "779e6ddb_248936d7",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -96,6 +180,24 @@
       "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464fd8e0_db37a496",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-07T09:46:09Z",
+      "side": 1,
+      "message": "Leftover from the previous implementation, thanks for spotting them!",
+      "parentUuid": "779e6ddb_248936d7",
+      "revId": "266a3dce4d15d31302b710ddb6f6acb6497ab87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
