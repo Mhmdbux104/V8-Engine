@@ -19,25 +19,16 @@ class Snapper {
     this.disassemblyExpand = document.getElementById(C.DISASSEMBLY_EXPAND_ID);
     this.disassemblyCollapse = document.getElementById(C.DISASSEMBLY_COLLAPSE_ID);
 
-    document.getElementById("source-collapse").addEventListener("click", () => {
+    document.getElementById("show-hide-source").addEventListener("click", () => {
       this.setSourceExpanded(!this.sourceExpand.classList.contains("invisible"));
+      this.resizer.resizerLeft.classed("snapped", !this.resizer.resizerLeft.classed("snapped"));
       this.resizer.updatePanes();
     });
-    document.getElementById("disassembly-collapse").addEventListener("click", () => {
+    document.getElementById("show-hide-disassembly").addEventListener("click", () => {
       this.setDisassemblyExpanded(!this.disassemblyExpand.classList.contains("invisible"));
+      this.resizer.resizerRight.classed("snapped", !this.resizer.resizerRight.classed("snapped"));
       this.resizer.updatePanes();
     });
-  }
-
-  restoreExpandedState(): void {
-    this.setSourceExpanded(this.getLastExpandedState("source", true));
-    this.setDisassemblyExpanded(this.getLastExpandedState("disassembly", false));
-  }
-
-  getLastExpandedState(type: string, defaultState: boolean): boolean {
-    const state = window.sessionStorage.getItem("expandedState-" + type);
-    if (state === null) return defaultState;
-    return state === 'true';
   }
 
   sourceExpandUpdate(newState: boolean): void {
@@ -77,12 +68,6 @@ class Snapper {
       resizer.sepRight = resizer.clientWidth;
     }
   }
-
-  panesUpdated(): void {
-    this.sourceExpandUpdate(this.resizer.sepLeft > this.resizer.deadWidth);
-    this.disassemblyExpandUpdate(this.resizer.sepRight <
-      (this.resizer.clientWidth - this.resizer.deadWidth));
-  }
 }
 
 export class Resizer {
@@ -99,6 +84,9 @@ export class Resizer {
   resizerRight: d3.Selection<HTMLDivElement, any, any, any>;
   resizerLeft: d3.Selection<HTMLDivElement, any, any, any>;
 
+  private readonly SOURCE_PANE_DEFAULT_PERCENT = 1 / 3;
+  private readonly DISASSEMBLY_PANE_DEFAULT_PERCENT = 2 / 3;
+
   constructor(panesUpdatedCallback: () => void, deadWidth: number) {
     const resizer = this;
     resizer.panesUpdatedCallback = panesUpdatedCallback;
@@ -109,24 +97,29 @@ export class Resizer {
     resizer.resizerRight = d3.select('#resizer-right');
     resizer.sepLeftSnap = 0;
     resizer.sepRightSnap = 0;
+    window.sessionStorage.setItem("source-pane-percent", `${this.SOURCE_PANE_DEFAULT_PERCENT}`);
+    window.sessionStorage.setItem("disassembly-pane-percent", `${this.DISASSEMBLY_PANE_DEFAULT_PERCENT}`);
     this.updateWidths();
 
     const dragResizeLeft = d3.drag()
       .on('drag', function () {
         const x = d3.mouse(this.parentElement)[0];
+        resizer.clientWidth = document.body.getBoundingClientRect().width;
         resizer.sepLeft = Math.min(Math.max(0, x), resizer.sepRight);
         resizer.updatePanes();
       })
       .on('start', function () {
         resizer.resizerLeft.classed("dragged", true);
         const x = d3.mouse(this.parentElement)[0];
+        resizer.clientWidth = document.body.getBoundingClientRect().width;
         if (x > deadWidth) {
           resizer.sepLeftSnap = resizer.sepLeft;
         }
       })
       .on('end', function () {
-        if (!resizer.isRightSnapped()) {
-          window.sessionStorage.setItem("source-pane-width", `${resizer.sepLeft / resizer.clientWidth}`);
+        resizer.clientWidth = document.body.getBoundingClientRect().width;
+        if (!resizer.isLeftSnapped()) {
+          window.sessionStorage.setItem("source-pane-percent", `${resizer.sepLeft / resizer.clientWidth}`);
         }
         resizer.resizerLeft.classed("dragged", false);
       });
@@ -135,20 +128,22 @@ export class Resizer {
     const dragResizeRight = d3.drag()
       .on('drag', function () {
         const x = d3.mouse(this.parentElement)[0];
+        resizer.clientWidth = document.body.getBoundingClientRect().width;
         resizer.sepRight = Math.max(resizer.sepLeft, Math.min(x, resizer.clientWidth));
         resizer.updatePanes();
       })
       .on('start', function () {
         resizer.resizerRight.classed("dragged", true);
         const x = d3.mouse(this.parentElement)[0];
+        resizer.clientWidth = document.body.getBoundingClientRect().width;
         if (x < (resizer.clientWidth - deadWidth)) {
           resizer.sepRightSnap = resizer.sepRight;
         }
       })
       .on('end', function () {
+        resizer.clientWidth = document.body.getBoundingClientRect().width;
         if (!resizer.isRightSnapped()) {
-          console.log(`disassembly-pane-width ${resizer.sepRight}`);
-          window.sessionStorage.setItem("disassembly-pane-width", `${resizer.sepRight / resizer.clientWidth}`);
+          window.sessionStorage.setItem("disassembly-pane-percent", `${resizer.sepRight / resizer.clientWidth}`);
         }
         resizer.resizerRight.classed("dragged", false);
       });
@@ -158,36 +153,38 @@ export class Resizer {
       resizer.updatePanes();
     };
     resizer.snapper = new Snapper(resizer);
-    resizer.snapper.restoreExpandedState();
   }
 
   isLeftSnapped() {
-    return this.sepLeft === 0;
+    return this.resizerLeft.classed("snapped");
   }
 
   isRightSnapped() {
-    return this.sepRight >= this.clientWidth - 1;
+    return this.resizerRight.classed("snapped");
   }
 
   updatePanes() {
-    const leftSnapped = this.isLeftSnapped();
-    const rightSnapped = this.isRightSnapped();
-    this.resizerLeft.classed("snapped", leftSnapped);
-    this.resizerRight.classed("snapped", rightSnapped);
     this.left.style.width = this.sepLeft + 'px';
-    this.right.style.width = (this.clientWidth - this.sepRight) + 'px';
     this.resizerLeft.style('left', this.sepLeft + 'px');
+    this.right.style.width = (this.clientWidth - this.sepRight) + 'px';
     this.resizerRight.style('right', (this.clientWidth - this.sepRight - 1) + 'px');
 
-    this.snapper.panesUpdated();
     this.panesUpdatedCallback();
   }
 
   updateWidths() {
     this.clientWidth = document.body.getBoundingClientRect().width;
-    const sepLeft = window.sessionStorage.getItem("source-pane-width");
-    this.sepLeft = this.clientWidth * (sepLeft ? Number.parseFloat(sepLeft) : (1 / 3));
-    const sepRight = window.sessionStorage.getItem("disassembly-pane-width");
-    this.sepRight = this.clientWidth * (sepRight ? Number.parseFloat(sepRight) : (2 / 3));
+    const sepLeft = window.sessionStorage.getItem("source-pane-percent");
+    if (this.isLeftSnapped()) {
+      this.sepLeft = 0;
+    } else {
+      this.sepLeft = this.clientWidth * Number.parseFloat(sepLeft);
+    }
+    const sepRight = window.sessionStorage.getItem("disassembly-pane-percent");
+    if (this.isRightSnapped()) {
+      this.sepRight = this.clientWidth;
+    } else {
+      this.sepRight = this.clientWidth * Number.parseFloat(sepRight);
+    }
   }
 }
