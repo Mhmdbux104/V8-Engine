@@ -119,4 +119,21 @@ new Foo().timeout().next();               // 0400
   {"start":184,"end":302,"count":0},
   {"start":158,"end":182,"count":1}] );
 
+TestCoverage(
+"https://crbug.com/v8/9952",
+`async function test(foo) {
+  return {bar};
+
+  function bar() {
+    console.log("test");
+  }
+}
+
+test().then(r => r.bar());
+%PerformMicrotaskCheckpoint();`,
+[{"start":0,"end":166,"count":1},
+ {"start":0,"end":103,"count":1},
+ {"start":50,"end":99,"count":1},
+ {"start":119,"end":131,"count":1}]);
+
 %DebugToggleBlockCoverage(false);
