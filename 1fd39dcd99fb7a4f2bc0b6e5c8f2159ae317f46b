@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e75a35d_6f1b2490",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-07T17:17:01Z",
+      "side": 1,
+      "message": "Ack, I like the new name. I extended the comment to include both the term \"meta data\" and \"C++ heap\". I think the latter is important since this method is only used for calculating the size passed to the Managed (for AdjustAmountOfExternalAllocatedData).",
+      "parentUuid": "906fcc58_dcf9cfbe",
+      "range": {
+        "startLine": 699,
+        "startChar": 16,
+        "endLine": 699,
+        "endChar": 47
+      },
+      "revId": "1fd39dcd99fb7a4f2bc0b6e5c8f2159ae317f46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2212246e_5191bc60",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1fd39dcd99fb7a4f2bc0b6e5c8f2159ae317f46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7248a893_f92a17a7",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-07T17:17:01Z",
+      "side": 1,
+      "message": "Done, changed to \"TODO(wasm)\".",
+      "parentUuid": "2212246e_5191bc60",
+      "range": {
+        "startLine": 180,
+        "startChar": 10,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "1fd39dcd99fb7a4f2bc0b6e5c8f2159ae317f46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
