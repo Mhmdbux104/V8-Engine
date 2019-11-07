@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3366081f_83ec58ce",
+        "filename": "src/diagnostics/eh-frame.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-07T06:51:07Z",
+      "side": 1,
+      "message": "Why is it valid to change `RegisterToDwarfCode(name)` to `name.code()`? Without specific knowledge of this area I\u0027d assume they are possibly different things.",
+      "revId": "93475dfcb9192827b051a4b4ad2fe564379dff3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
