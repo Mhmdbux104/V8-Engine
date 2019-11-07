@@ -356,11 +356,11 @@ input:hover,
 }
 
 
-#disassembly-collapse {
+#show-hide-disassembly {
   right: 0;
 }
 
-#source-collapse {
+#show-hide-source {
   left: 0;
 }
 
