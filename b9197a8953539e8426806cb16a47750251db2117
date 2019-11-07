@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa234b69_ab3d245a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-07T09:35:08Z",
+      "side": 1,
+      "message": "nit: continuation.\n\nPlease briefly explain how the wrapped block coverage output. Is my understanding still correct that this was not actually a bug in V8 coverage output, it just caused us to miss the trailing-range-after-return optimization in one case?",
+      "revId": "b9197a8953539e8426806cb16a47750251db2117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
