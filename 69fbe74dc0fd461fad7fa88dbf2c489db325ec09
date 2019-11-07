@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "463e048c_ba8c4e54",
+        "filename": "tools/turbolizer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 1,
+      "message": "Since they not only collapse but also un-collapse, I thought a rename was in order.",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "69fbe74dc0fd461fad7fa88dbf2c489db325ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "850c9d8f_ca1d05c2",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 1,
+      "message": "Previously the buttons that show/hide the side panels weren\u0027t (un)setting the \"snapped\" property.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 96
+      },
+      "revId": "69fbe74dc0fd461fad7fa88dbf2c489db325ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f417b23_5a281328",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 1,
+      "message": "Removed magic numbers from updateWidths()",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "69fbe74dc0fd461fad7fa88dbf2c489db325ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c2fc040_2f3cd4b9",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 1,
+      "message": "We were using the previous clientWidth, which could have changed by this stage.",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "69fbe74dc0fd461fad7fa88dbf2c489db325ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e210fec_54562820",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 1,
+      "message": "Let\u0027s use the actual property instead of doing comparisons with the width.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 3
+      },
+      "revId": "69fbe74dc0fd461fad7fa88dbf2c489db325ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23ffbeb1_6efec53f",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 1,
+      "message": "Special case (and below with right) when it\u0027s snapped to the border.",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 31
+      },
+      "revId": "69fbe74dc0fd461fad7fa88dbf2c489db325ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

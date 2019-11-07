@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3f57bd8_7f5e0854",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 0,
+      "message": "We were asking about the other resizer",
+      "range": {
+        "startLine": 128,
+        "startChar": 21,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "1bafcc6b999b23ea1d394f5d267a08183e3c4e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d14b4e7e_769c0a98",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 0,
+      "message": "This and disassembly-pane-width were percentages (and not the actual width). Renamed.",
+      "range": {
+        "startLine": 129,
+        "startChar": 41,
+        "endLine": 129,
+        "endChar": 58
+      },
+      "revId": "1bafcc6b999b23ea1d394f5d267a08183e3c4e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b89b4a9_b47881fa",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T18:09:45Z",
+      "side": 0,
+      "message": "Magic numbers removed",
+      "range": {
+        "startLine": 189,
+        "startChar": 78,
+        "endLine": 189,
+        "endChar": 85
+      },
+      "revId": "1bafcc6b999b23ea1d394f5d267a08183e3c4e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
