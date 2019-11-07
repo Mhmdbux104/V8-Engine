@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "090a1a10_b4fb3115",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-07T06:56:08Z",
+      "side": 1,
+      "message": "Note: this remains.",
+      "revId": "486afe0c2fec4b5b9b8049250c0d048e8ae88d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
