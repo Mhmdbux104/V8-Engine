@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c96a3fe3_2f2945a9",
+        "filename": "src/base/bits.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-07T19:47:11Z",
+      "side": 1,
+      "message": "Can we have a unit test?",
+      "range": {
+        "startLine": 137,
+        "startChar": 21,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "6790ad6ba3fdf84d6fa550fd21425d6524190d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
