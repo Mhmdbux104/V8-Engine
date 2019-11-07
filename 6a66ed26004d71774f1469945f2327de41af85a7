@@ -22,6 +22,30 @@
       "revId": "6a66ed26004d71774f1469945f2327de41af85a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea83c0b2_61375f47",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-11-07T14:57:45Z",
+      "side": 1,
+      "message": "I was referring to the int32_t vs uint32_t difference but I see what you mean. Removed.",
+      "parentUuid": "fef2c0a5_8c7dc1b8",
+      "range": {
+        "startLine": 328,
+        "startChar": 32,
+        "endLine": 329,
+        "endChar": 61
+      },
+      "revId": "6a66ed26004d71774f1469945f2327de41af85a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
