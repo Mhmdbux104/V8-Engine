@@ -34,13 +34,43 @@ const int kTraceMaxNumArgs = 2;
 
 class V8_PLATFORM_EXPORT TraceObject {
  public:
+  // TODO(clemensb): Deprecate this. Plan:
+  //   1. Wait for one branch cut.
+  //   2. Remove all members except for {as_uint}.
+  //   3. Introduce private field, constructor initializes both {as_uint} and
+  //      the private field.
+  //   4. Deprecate {as_uint}.
+  //   5. Wait for one branch cut.
+  //   6. Make {ArgValue} a class, remove {as_uint}.
+  //   7. Introduce {XX} method for each {val_XX}, deprecate {val_XX}.
+  //   8. Wait for one branch cut.
+  //   9. Remove {val_XX} methods.
   union ArgValue {
-    bool as_bool;
-    uint64_t as_uint;
-    int64_t as_int;
-    double as_double;
-    const void* as_pointer;
-    const char* as_string;
+    ArgValue() = default;
+    explicit ArgValue(uint64_t val) : as_uint(val) {}
+
+    uint64_t as_uint = 0;
+    V8_DEPRECATED("use as<bool>()") bool as_bool;
+    V8_DEPRECATED("use as<int64_t>()") int64_t as_int;
+    V8_DEPRECATED("use as<double>()") double as_double;
+    V8_DEPRECATED("use as<void*>()") const void* as_pointer;
+    V8_DEPRECATED("use as<char*>()") const char* as_string;
+
+    bool val_as_bool() const { return as_uint; }
+    int64_t val_as_int() const { return static_cast<int64_t>(as_uint); }
+    uint64_t val_as_uint() const { return static_cast<uint64_t>(as_uint); }
+    double val_as_double() const { return static_cast<double>(as_uint); }
+    const void* val_as_pointer() const { return reinterpret_val<void*>(); }
+    const char* val_as_string() const { return reinterpret_val<char*>(); }
+
+   private:
+    template <typename T>
+    T reinterpret_val() const {
+      T ret;
+      static_assert(sizeof(ret) <= sizeof(as_uint), "value has <= 8 bytes");
+      memcpy(&ret, &as_uint, sizeof(ret));
+      return ret;
+    }
   };
 
   TraceObject() = default;

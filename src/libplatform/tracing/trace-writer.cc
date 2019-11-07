@@ -59,17 +59,17 @@ void JSONTraceWriter::AppendArgValue(uint8_t type,
                                      TraceObject::ArgValue value) {
   switch (type) {
     case TRACE_VALUE_TYPE_BOOL:
-      stream_ << (value.as_bool ? "true" : "false");
+      stream_ << (value.val_as_bool() ? "true" : "false");
       break;
     case TRACE_VALUE_TYPE_UINT:
-      stream_ << value.as_uint;
+      stream_ << value.val_as_uint();
       break;
     case TRACE_VALUE_TYPE_INT:
-      stream_ << value.as_int;
+      stream_ << value.val_as_int();
       break;
     case TRACE_VALUE_TYPE_DOUBLE: {
       std::string real;
-      double val = value.as_double;
+      double val = value.val_as_double();
       if (std::isfinite(val)) {
         std::ostringstream convert_stream;
         convert_stream << val;
@@ -97,14 +97,14 @@ void JSONTraceWriter::AppendArgValue(uint8_t type,
     case TRACE_VALUE_TYPE_POINTER:
       // JSON only supports double and int numbers.
       // So as not to lose bits from a 64-bit pointer, output as a hex string.
-      stream_ << "\"" << value.as_pointer << "\"";
+      stream_ << "\"" << value.val_as_pointer() << "\"";
       break;
     case TRACE_VALUE_TYPE_STRING:
     case TRACE_VALUE_TYPE_COPY_STRING:
-      if (value.as_string == nullptr) {
+      if (value.val_as_string() == nullptr) {
         stream_ << "\"nullptr\"";
       } else {
-        WriteJSONStringToStream(value.as_string, stream_);
+        WriteJSONStringToStream(value.val_as_string(), stream_);
       }
       break;
     default:

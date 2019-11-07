@@ -55,7 +55,7 @@ void TraceObject::Initialize(
   num_args_ = (num_args > kTraceMaxNumArgs) ? kTraceMaxNumArgs : num_args;
   for (int i = 0; i < num_args_; ++i) {
     arg_names_[i] = arg_names[i];
-    arg_values_[i].as_uint = arg_values[i];
+    arg_values_[i] = ArgValue(arg_values[i]);
     arg_types_[i] = arg_types[i];
     if (arg_types[i] == TRACE_VALUE_TYPE_CONVERTABLE)
       arg_convertables_[i] = std::move(arg_convertables[i]);
@@ -77,7 +77,9 @@ void TraceObject::Initialize(
   for (int i = 0; i < num_args_; ++i) {
     // We only take a copy of arg_vals if they are of type COPY_STRING.
     arg_is_copy[i] = (arg_types_[i] == TRACE_VALUE_TYPE_COPY_STRING);
-    if (arg_is_copy[i]) alloc_size += GetAllocLength(arg_values_[i].as_string);
+    if (arg_is_copy[i]) {
+      alloc_size += GetAllocLength(arg_values_[i].val_as_string());
+    }
   }
 
   if (alloc_size) {
@@ -94,7 +96,8 @@ void TraceObject::Initialize(
     }
     for (int i = 0; i < num_args_; ++i) {
       if (arg_is_copy[i]) {
-        CopyTraceObjectParameter(&ptr, &arg_values_[i].as_string);
+        const char* val = arg_values_[i].val_as_string();
+        CopyTraceObjectParameter(&ptr, &val);
       }
     }
   }
