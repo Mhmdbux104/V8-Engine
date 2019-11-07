@@ -4085,7 +4085,8 @@ void ParserBase<Impl>::ParseFunctionBody(
     }
   }
 
-  scope()->set_end_position(end_position());
+  int block_end_position = end_position();
+  scope()->set_end_position(block_end_position);
 
   bool allow_duplicate_parameters = false;
 
@@ -4114,6 +4115,7 @@ void ParserBase<Impl>::ParseFunctionBody(
       inner_body.Rewind();
       inner_body.Add(inner_block);
       inner_block->set_scope(inner_scope);
+      impl()->RecordBlockSourceRange(inner_block, block_end_position);
       if (!impl()->HasCheckedSyntax()) {
         const AstRawString* conflict = inner_scope->FindVariableDeclaredIn(
             function_scope, VariableMode::kLastLexicalVariableMode);
