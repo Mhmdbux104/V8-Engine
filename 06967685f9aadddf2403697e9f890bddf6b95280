@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e057d76c_ebce9d2e",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T13:08:56Z",
+      "side": 1,
+      "message": "Drive-by fix: Tagged -\u003e TaggedPointer",
+      "range": {
+        "startLine": 198,
+        "startChar": 39,
+        "endLine": 198,
+        "endChar": 53
+      },
+      "revId": "06967685f9aadddf2403697e9f890bddf6b95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7916812c_85e6d79d",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T13:08:56Z",
+      "side": 0,
+      "message": "Case not needed since CompressedSigned doesn\u0027t appear in the pipeline anymore.",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 5
+      },
+      "revId": "40c68c36dcb6bb15a5eb33b469e67da14f0b591e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "479524bd_dcd70231",
+        "filename": "test/unittests/compiler/decompression-optimizer-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T13:08:56Z",
+      "side": 0,
+      "message": "drive-by cleanup.",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 35
+      },
+      "revId": "40c68c36dcb6bb15a5eb33b469e67da14f0b591e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
