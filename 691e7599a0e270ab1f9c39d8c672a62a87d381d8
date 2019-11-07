@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "effdd94a_37a3baf1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8477,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-07T09:44:01Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be ifdef instead of ifndef?",
+      "range": {
+        "startLine": 8477,
+        "startChar": 1,
+        "endLine": 8477,
+        "endChar": 7
+      },
+      "revId": "691e7599a0e270ab1f9c39d8c672a62a87d381d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20e77c26_c341f876",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8503,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-07T09:44:01Z",
+      "side": 1,
+      "message": "This should be outside the ifndef",
+      "range": {
+        "startLine": 8502,
+        "startChar": 1,
+        "endLine": 8503,
+        "endChar": 40
+      },
+      "revId": "691e7599a0e270ab1f9c39d8c672a62a87d381d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
