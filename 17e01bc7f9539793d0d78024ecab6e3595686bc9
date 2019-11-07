@@ -94,6 +94,30 @@
       "revId": "17e01bc7f9539793d0d78024ecab6e3595686bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b06c25d7_c794c682",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-11-07T17:08:20Z",
+      "side": 0,
+      "message": "Thanks, I have now changed it with V8_DEPRECATED.",
+      "parentUuid": "f886ea12_3ce02fdf",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "17e01bc7f9539793d0d78024ecab6e3595686bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
