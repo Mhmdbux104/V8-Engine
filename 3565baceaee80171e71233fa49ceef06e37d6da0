@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c9a74e9_193f1783",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-07T11:43:36Z",
+      "side": 1,
+      "message": "If they are the same, then I think we should delete one and rename the use-sites. Also, it\u0027s not clear to me what CompressedSigned is supposed to mean here.",
+      "range": {
+        "startLine": 2367,
+        "startChar": 31,
+        "endLine": 2367,
+        "endChar": 62
+      },
+      "revId": "3565baceaee80171e71233fa49ceef06e37d6da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2917eeb_ed75bd6c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-07T11:43:36Z",
+      "side": 1,
+      "message": "nit: Why is one called ToTaggedSigned, while the other is called ToSmi? I think \"TaggedSigned\" is just used in MachineRepresentation as a special case of Tagged, so in general, I think using Smi makes more sense.",
+      "range": {
+        "startLine": 2398,
+        "startChar": 11,
+        "endLine": 2398,
+        "endChar": 42
+      },
+      "revId": "3565baceaee80171e71233fa49ceef06e37d6da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
