@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "511445cb_816b4712",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-07T16:16:30Z",
+      "side": 1,
+      "message": "If {target} is not the same as {new_target} (i.e. the Object constructor), {value} will be ignored and therefore we can lower to {JSCreate}. See https://tc39.es/ecma262/#sec-object-value.",
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33bafc3_aeaaf3e6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-07T16:16:30Z",
+      "side": 1,
+      "message": "new_target",
+      "range": {
+        "startLine": 398,
+        "startChar": 49,
+        "endLine": 398,
+        "endChar": 55
+      },
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e0af6c_7d41e12a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-07T16:16:30Z",
+      "side": 1,
+      "message": "new_target_hints",
+      "range": {
+        "startLine": 1978,
+        "startChar": 17,
+        "endLine": 1978,
+        "endChar": 29
+      },
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8641e993_6642e477",
+        "filename": "test/mjsunit/compiler/construct-bound-function.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-07T16:16:30Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed at the moment.\n\nBut all tests right now don\u0027t actually check that we succeed to optimize c.bla. Could you try to do that? A static assert might be the right tool.",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
