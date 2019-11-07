@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e42b932d_f8574720",
+        "filename": "test/mjsunit/code-coverage-block.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-07T10:10:43Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t notice before: for readability of the expectations it would be nice to return to the constant-length-line style with \u0027// 0150\u0027 like above. Up to you.",
+      "revId": "8174c49867040819b72d57e004aaa38ee6226289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
