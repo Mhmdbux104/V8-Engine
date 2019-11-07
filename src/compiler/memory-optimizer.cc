@@ -24,11 +24,6 @@ bool CanAllocate(const Node* node) {
     case IrOpcode::kAbortCSAAssert:
     case IrOpcode::kBitcastTaggedToWord:
     case IrOpcode::kBitcastWordToTagged:
-    case IrOpcode::kChangeCompressedPointerToTaggedPointer:
-    case IrOpcode::kChangeCompressedSignedToTaggedSigned:
-    case IrOpcode::kChangeCompressedToTagged:
-    case IrOpcode::kChangeTaggedPointerToCompressedPointer:
-    case IrOpcode::kChangeTaggedSignedToCompressedSigned:
     case IrOpcode::kChangeTaggedToCompressed:
     case IrOpcode::kComment:
     case IrOpcode::kDebugBreak:
