@@ -22,6 +22,30 @@
       "revId": "c7a7ed22b3ae3c7c2a6d63d5f3ad13f5102fb0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57fc01ad_cd20f610",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-11-07T06:18:59Z",
+      "side": 0,
+      "message": "This is a bug fix for local debug evaluate. In the initial REPL mode CL I was too over-eager with REPL mode being inherited.\n\nLeaving this code in would cause local debug-evaluate to also be parsed and executed in REPL mode when you break inside another REPL mode script. Doing local debug-evaluate in REPL mode would mean that we return a promise thats added to the microtask queue. It can only resolve after we continue from the break point and the script is done running, essentially breaking local debug evaluate.",
+      "parentUuid": "ca8f1d70_6211b16d",
+      "range": {
+        "startLine": 1553,
+        "startChar": 37,
+        "endLine": 1553,
+        "endChar": 51
+      },
+      "revId": "c7a7ed22b3ae3c7c2a6d63d5f3ad13f5102fb0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
