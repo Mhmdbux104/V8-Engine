@@ -2592,15 +2592,15 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToArrayIndex(
   Node* value = node->InputAt(0);
 
   auto if_not_smi = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kWord32);
+  auto done = __ MakeLabel(MachineType::PointerRepresentation());
 
   __ GotoIfNot(ObjectIsSmi(value), &if_not_smi);
-  // In the Smi case, just convert to int32.
-  __ Goto(&done, ChangeSmiToInt32(value));
+  // In the Smi case, just convert to intptr_t.
+  __ Goto(&done, ChangeSmiToIntPtr(value));
 
   __ Bind(&if_not_smi);
   MachineSignature::Builder builder(graph()->zone(), 1, 1);
-  builder.AddReturn(MachineType::Int32());
+  builder.AddReturn(MachineType::IntPtr());
   builder.AddParam(MachineType::TaggedPointer());
   Node* object_to_array_index_function = __ ExternalConstant(
       ExternalReference::object_to_array_index_slow_function());
@@ -2609,8 +2609,11 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToArrayIndex(
   Node* index = __ Call(common()->Call(call_descriptor),
                         object_to_array_index_function, value);
 
-  __ DeoptimizeIf(DeoptimizeReason::kNotAnArrayIndex, params.feedback(),
-                  __ Int32LessThan(index, __ Int32Constant(0)), frame_state);
+  __ DeoptimizeIf(
+      DeoptimizeReason::kNotAnArrayIndex, params.feedback(),
+      __ IntPtrEqual(index,
+                     __ IntPtrConstant(std::numeric_limits<intptr_t>::min())),
+      frame_state);
 
   __ Goto(&done, index);
 

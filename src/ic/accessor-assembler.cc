@@ -366,7 +366,13 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
       // in case of typed arrays, where integer indexed properties
       // aren't looked up in the prototype chain.
       GotoIf(IsJSTypedArray(holder), &return_undefined);
-      GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), miss);
+      if (Is64()) {
+        GotoIfNot(UintPtrLessThan(intptr_index,
+                                  IntPtrConstant(JSArray::kMaxArrayIndex)),
+                  miss);
+      } else {
+        GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), miss);
+      }
 
       // For all other receivers we need to check that the prototype chain
       // doesn't contain any elements.
@@ -977,7 +983,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
     ICMode ic_mode, ElementSupport support_elements) {
   Label if_smi_handler(this), if_nonsmi_handler(this);
-  Label if_proto_handler(this), if_element_handler(this), call_handler(this),
+  Label if_proto_handler(this), call_handler(this),
       store_transition_or_global(this);
 
   Branch(TaggedIsSmi(handler), &if_smi_handler, &if_nonsmi_handler);
@@ -1999,11 +2005,9 @@ Node* AccessorAssembler::ExtendPropertiesBackingStore(Node* object,
   }
 }
 
-void AccessorAssembler::EmitFastElementsBoundsCheck(Node* object,
-                                                    Node* elements,
-                                                    Node* intptr_index,
-                                                    Node* is_jsarray_condition,
-                                                    Label* miss) {
+void AccessorAssembler::EmitFastElementsBoundsCheck(
+    Node* object, TNode<FixedArrayBase> elements, TNode<IntPtrT> intptr_index,
+    Node* is_jsarray_condition, Label* miss) {
   VARIABLE(var_length, MachineType::PointerRepresentation());
   Comment("Fast elements bounds check");
   Label if_array(this), length_loaded(this, &var_length);
@@ -2022,11 +2026,11 @@ void AccessorAssembler::EmitFastElementsBoundsCheck(Node* object,
 }
 
 void AccessorAssembler::EmitElementLoad(
-    Node* object, TNode<Word32T> elements_kind,
-    SloppyTNode<IntPtrT> intptr_index, Node* is_jsarray_condition,
-    Label* if_hole, Label* rebox_double, Variable* var_double_value,
-    Label* unimplemented_elements_kind, Label* out_of_bounds, Label* miss,
-    ExitPoint* exit_point, LoadAccessMode access_mode) {
+    Node* object, TNode<Word32T> elements_kind, TNode<IntPtrT> intptr_index,
+    Node* is_jsarray_condition, Label* if_hole, Label* rebox_double,
+    Variable* var_double_value, Label* unimplemented_elements_kind,
+    Label* out_of_bounds, Label* miss, ExitPoint* exit_point,
+    LoadAccessMode access_mode) {
   Label if_typed_array(this), if_fast(this), if_fast_packed(this),
       if_fast_holey(this), if_fast_double(this), if_fast_holey_double(this),
       if_nonfast(this), if_dictionary(this);
@@ -2123,7 +2127,13 @@ void AccessorAssembler::EmitElementLoad(
     BIND(&if_dictionary);
     {
       Comment("dictionary elements");
-      GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), out_of_bounds);
+      if (Is64()) {
+        GotoIf(UintPtrLessThan(IntPtrConstant(JSArray::kMaxArrayIndex),
+                               intptr_index),
+               out_of_bounds);
+      } else {
+        GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), out_of_bounds);
+      }
 
       TNode<FixedArrayBase> elements = LoadJSObjectElements(CAST(object));
       TNode<Object> value = BasicLoadNumberDictionaryElement(
@@ -2282,19 +2292,19 @@ void AccessorAssembler::InvalidateValidityCellIfPrototype(Node* map,
 
 void AccessorAssembler::GenericElementLoad(Node* receiver,
                                            TNode<Map> receiver_map,
-                                           SloppyTNode<Int32T> instance_type,
-                                           Node* index, Label* slow) {
+                                           TNode<Int32T> instance_type,
+                                           TNode<IntPtrT> index, Label* slow) {
   Comment("integer index");
 
   ExitPoint direct_exit(this);
 
   Label if_custom(this), if_element_hole(this), if_oob(this);
+  Label return_undefined(this);
   // Receivers requiring non-standard element accesses (interceptors, access
   // checks, strings and string wrappers, proxies) are handled in the runtime.
   GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &if_custom);
   TNode<Int32T> elements_kind = LoadMapElementsKind(receiver_map);
-  TNode<BoolT> is_jsarray_condition =
-      InstanceTypeEqual(instance_type, JS_ARRAY_TYPE);
+  TNode<BoolT> is_jsarray_condition = IsJSArrayInstanceType(instance_type);
   VARIABLE(var_double_value, MachineRepresentation::kFloat64);
   Label rebox_double(this, &var_double_value);
 
@@ -2311,22 +2321,23 @@ void AccessorAssembler::GenericElementLoad(Node* receiver,
   BIND(&if_oob);
   {
     Comment("out of bounds");
-    // Positive OOB indices are effectively the same as hole loads.
-    GotoIf(IntPtrGreaterThanOrEqual(index, IntPtrConstant(0)),
-           &if_element_hole);
-    // Negative keys can't take the fast OOB path, except for typed arrays.
-    GotoIfNot(InstanceTypeEqual(instance_type, JS_TYPED_ARRAY_TYPE), slow);
-    Return(UndefinedConstant());
+    // On TypedArrays, all OOB loads (positive and negative) return undefined
+    // without ever checking the prototype chain.
+    GotoIf(IsJSTypedArrayInstanceType(instance_type), &return_undefined);
+    // Positive OOB indices within JSArray index range are effectively the same
+    // as hole loads. Larger keys and negative keys are named loads.
+    if (Is64()) {
+      Branch(UintPtrLessThan(index, IntPtrConstant(JSArray::kMaxArrayIndex)),
+             &if_element_hole, slow);
+    } else {
+      Branch(IntPtrLessThan(index, IntPtrConstant(0)), slow, &if_element_hole);
+    }
   }
 
   BIND(&if_element_hole);
   {
     Comment("found the hole");
-    Label return_undefined(this);
     BranchIfPrototypesHaveNoElements(receiver_map, &return_undefined, slow);
-
-    BIND(&return_undefined);
-    Return(UndefinedConstant());
   }
 
   BIND(&if_custom);
@@ -2340,10 +2351,13 @@ void AccessorAssembler::GenericElementLoad(Node* receiver,
     TailCallBuiltin(Builtins::kStringCharAt, NoContextConstant(), receiver,
                     index);
   }
+
+  BIND(&return_undefined);
+  Return(UndefinedConstant());
 }
 
 void AccessorAssembler::GenericPropertyLoad(
-    Node* receiver, TNode<Map> receiver_map, SloppyTNode<Int32T> instance_type,
+    Node* receiver, TNode<Map> receiver_map, TNode<Int32T> instance_type,
     const LoadICParameters* p, Label* slow, UseStubCache use_stub_cache) {
   ExitPoint direct_exit(this);
 
@@ -4030,7 +4044,7 @@ void AccessorAssembler::GenerateCloneObjectIC() {
       GotoIf(TaggedIsSmi(source_properties), &allocate_object);
       GotoIf(IsEmptyFixedArray(source_properties), &allocate_object);
 
-      // This IC requires that the source object has fast properties
+      // This IC requires that the source object has fast properties.
       CSA_SLOW_ASSERT(this, IsPropertyArray(CAST(source_properties)));
       TNode<IntPtrT> length = LoadPropertyArrayLength(
           UncheckedCast<PropertyArray>(source_properties));

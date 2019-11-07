@@ -730,7 +730,12 @@ TEST(TryToName) {
     // array index>) => is_keyisunique: <internalized string>.
     Handle<Object> key =
         isolate->factory()->InternalizeUtf8String("4294967296");
+#if V8_TARGET_ARCH_32_BIT
     ft.CheckTrue(key, expect_unique, key);
+#else
+    Handle<Object> index = isolate->factory()->NewHeapNumber(4294967296);
+    ft.CheckTrue(key, expect_index, index);
+#endif
   }
 
   {
@@ -738,7 +743,12 @@ TEST(TryToName) {
     // INT_MAX but less than array index>) => bailout.
     Handle<Object> key =
         isolate->factory()->InternalizeUtf8String("4294967294");
+#if V8_TARGET_ARCH_32_BIT
     ft.CheckTrue(key, expect_bailout);
+#else
+    Handle<Object> index = isolate->factory()->NewHeapNumber(4294967294);
+    ft.CheckTrue(key, expect_index, index);
+#endif
   }
 
   {

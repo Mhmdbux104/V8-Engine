@@ -600,35 +600,37 @@ Object Object::ToBoolean(Isolate* isolate) {
   return isolate->heap()->ToBoolean(BooleanValue(isolate));
 }
 
-int32_t Object::ToArrayIndexSlow(Address addr) {
+namespace {
+bool TryToIntPtr(HeapNumber number, intptr_t* out) {
+  double num = number.value();
+  // Negation to catch NaNs.
+  if (!(num >= std::numeric_limits<intptr_t>::min())) return false;
+  if (num > std::numeric_limits<intptr_t>::max()) return false;
+  *out = static_cast<intptr_t>(num);
+  return (num == *out);  // Check if the conversion lost fractional precision.
+}
+}  // namespace
+
+intptr_t Object::ToArrayIndexSlow(Address addr) {
   DisallowHeapAllocation no_gc;
   Object key(addr);
 
-  // Smi case should be handled by the fast path.
+  // Smis should be handled by the fast path.
   DCHECK(!key.IsSmi());
 
-  uint32_t index;
+  intptr_t index;
   bool success = false;
   if (key.IsHeapNumber()) {
-    double num = HeapNumber::cast(key).value();
-    success = DoubleToUint32IfEqualToSelf(num, &index);
+    success = TryToIntPtr(HeapNumber::cast(key), &index);
   } else if (key.IsString()) {
-    success = String::cast(key).AsArrayIndex(&index);
+    size_t unsigned_index;
+    success = (String::cast(key).AsIntegerIndex(&unsigned_index) &&
+               unsigned_index <= std::numeric_limits<intptr_t>::max());
+    index = static_cast<intptr_t>(unsigned_index);
   }
 
-  if (!success) return -1;
-  if (index <= INT_MAX) return index;
-
-  // TODO(gsathya): This check exists because we only support upto
-  // INT_MAX for element access in the builtins. We return -2 to
-  // distinguish the case where index <= JSArray::kMaxArrayIndex and
-  // index > INT_MAX so the builtin can handle this appropriately.
-  //
-  // Once we change the builtins to correctly support element access
-  // for indices up to JSArray::kMaxArrayIndex, this check can go
-  // away.
-  if (index <= JSArray::kMaxArrayIndex) return -2;
-  return -1;
+  if (!success) return std::numeric_limits<intptr_t>::min();
+  return index;
 }
 
 namespace {
@@ -2796,10 +2798,10 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
         NewTypeError(MessageTemplate::kObjectNotExtensible, it->GetName()));
   }
 
-  if (it->IsElement()) {
+  if (it->IsElement(*receiver)) {
     if (receiver->IsJSArray()) {
       Handle<JSArray> array = Handle<JSArray>::cast(receiver);
-      if (JSArray::WouldChangeReadOnlyLength(array, it->index())) {
+      if (JSArray::WouldChangeReadOnlyLength(array, it->array_index())) {
         RETURN_FAILURE(isolate, GetShouldThrow(it->isolate(), should_throw),
                        NewTypeError(MessageTemplate::kStrictReadOnlyProperty,
                                     isolate->factory()->length_string(),
@@ -2808,7 +2810,8 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
     }
 
     Handle<JSObject> receiver_obj = Handle<JSObject>::cast(receiver);
-    JSObject::AddDataElement(receiver_obj, it->index(), value, attributes);
+    JSObject::AddDataElement(receiver_obj, it->array_index(), value,
+                             attributes);
     JSObject::ValidateElements(*receiver_obj);
     return Just(true);
   } else {

@@ -315,17 +315,12 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   V8_EXPORT_PRIVATE bool ToInt32(int32_t* value);
   inline bool ToUint32(uint32_t* value) const;
 
-  // Converts a HeapNumber or String to an int32. Negative numbers are
-  // not supported. This is used for calculating array indices but
-  // differs from an Array Index in the regard that this does not
-  // support the full array index range. This only supports positive
-  // numbers less than INT_MAX.
-  //
-  // if val < 0, returns -1
-  // if 0 <= val <= INT_MAX, returns val
-  // if INT_MAX < val <= JSArray::kMaxArrayIndex, returns -2
-  // if JSArray::kMaxArrayIndex < val, returns -1
-  static int32_t ToArrayIndexSlow(Address addr);
+  // Converts a HeapNumber or String to an intptr. Returns the minimum
+  // intptr_t on failure. Failure cases are:
+  // - input objects that are not a String or a HeapNumber
+  // - Strings that are not indices
+  // - Strings and HeapNumbers that are out of intptr range.
+  static intptr_t ToArrayIndexSlow(Address addr);
 
   inline Representation OptimalRepresentation(Isolate* isolate) const;
 
@@ -579,6 +574,10 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   // output parameter if it succeeds. Equivalent to ToArrayLength, but does not
   // allow kMaxUInt32.
   V8_WARN_UNUSED_RESULT inline bool ToArrayIndex(uint32_t* index) const;
+
+  // Tries to convert an object to an index (in the range 0..size_t::max).
+  // Returns true and sets the output parameter if it succeeds.
+  inline bool ToIntegerIndex(size_t* index) const;
 
   // Returns true if the result of iterating over the object is the same
   // (including observable effects) as simply accessing the properties between 0

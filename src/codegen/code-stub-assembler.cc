@@ -9279,9 +9279,15 @@ void CodeStubAssembler::TryLookupElement(Node* object, Node* map,
   }
   BIND(&if_oob);
   {
-    // Positive OOB indices mean "not found", negative indices must be
-    // converted to property names.
-    GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), if_bailout);
+    // Positive OOB indices mean "not found", negative indices and indices
+    // out of array index range must be converted to property names.
+    if (Is64()) {
+      GotoIf(UintPtrLessThan(IntPtrConstant(JSArray::kMaxArrayIndex),
+                             intptr_index),
+             if_bailout);
+    } else {
+      GotoIf(IntPtrLessThan(intptr_index, IntPtrConstant(0)), if_bailout);
+    }
     Goto(if_not_found);
   }
 }
@@ -9772,7 +9778,7 @@ TNode<IntPtrT> CodeStubAssembler::TryToIntptr(
     SloppyTNode<Object> key, Label* if_not_intptr, Label* if_bailout,
     TVariable<Int32T>* var_instance_type) {
   TVARIABLE(IntPtrT, var_intptr_key);
-  Label done(this, &var_intptr_key), key_is_smi(this), key_is_heapnumber(this);
+  Label done(this, &var_intptr_key), key_is_smi(this);
   GotoIf(TaggedIsSmi(key), &key_is_smi);
 
   if (var_instance_type != nullptr) {
@@ -9781,14 +9787,12 @@ TNode<IntPtrT> CodeStubAssembler::TryToIntptr(
 
   Node* function = ExternalConstant(
       ExternalReference::object_to_array_index_slow_function());
-  TNode<Int32T> result = UncheckedCast<Int32T>(
-      CallCFunction(function, MachineType::Int32(),
+  var_intptr_key = UncheckedCast<IntPtrT>(
+      CallCFunction(function, MachineType::IntPtr(),
                     std::make_pair(MachineType::AnyTagged(), key)));
-  GotoIf(Word32Equal(Int32Constant(-1), result), if_not_intptr);
-  if (if_bailout == nullptr) if_bailout = if_not_intptr;
-  GotoIf(Word32Equal(Int32Constant(-2), result), if_bailout);
-  var_intptr_key = ChangeInt32ToIntPtr(result);
-  Goto(&done);
+  Branch(WordEqual(IntPtrConstant(std::numeric_limits<intptr_t>::min()),
+                   var_intptr_key.value()),
+         if_not_intptr, &done);
 
   BIND(&key_is_smi);
   {
@@ -10262,7 +10266,7 @@ Node* CodeStubAssembler::CheckForCapacityGrow(Node* object, Node* elements,
     {
       Node* tagged_key = mode == SMI_PARAMETERS
                              ? static_cast<Node*>(key)
-                             : ChangeInt32ToTagged(TruncateWordToInt32(key));
+                             : ChangeUintPtrToTagged(Unsigned(key));
       TNode<Object> maybe_elements = CallRuntime(
           Runtime::kGrowArrayElements, NoContextConstant(), object, tagged_key);
       GotoIf(TaggedIsSmi(maybe_elements), bailout);
