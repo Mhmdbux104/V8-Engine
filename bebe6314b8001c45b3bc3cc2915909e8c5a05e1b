@@ -22,6 +22,30 @@
       "revId": "bebe6314b8001c45b3bc3cc2915909e8c5a05e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f3e270_5f60d64f",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-07T15:24:50Z",
+      "side": 1,
+      "message": "SGTM. I will handle it in a follow-up CL.",
+      "parentUuid": "7cd0b004_5f29b389",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 53
+      },
+      "revId": "bebe6314b8001c45b3bc3cc2915909e8c5a05e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
