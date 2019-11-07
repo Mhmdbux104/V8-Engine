@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "906fcc58_dcf9cfbe",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-07T15:05:14Z",
+      "side": 1,
+      "message": "Could you say in the comment that this function estimates the size of the meta data of a NativeModule? What about also renaming this function to \"EstimateNativeModuleMetaDataSize\"?",
+      "range": {
+        "startLine": 699,
+        "startChar": 16,
+        "endLine": 699,
+        "endChar": 47
+      },
+      "revId": "1fd39dcd99fb7a4f2bc0b6e5c8f2159ae317f46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2212246e_5191bc60",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-07T15:05:14Z",
+      "side": 1,
+      "message": "drive-by: could you change the TODO here?",
+      "range": {
+        "startLine": 180,
+        "startChar": 10,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "1fd39dcd99fb7a4f2bc0b6e5c8f2159ae317f46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
