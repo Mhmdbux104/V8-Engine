@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47ccc269_d0f5abff",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-07T15:23:03Z",
+      "side": 1,
+      "message": "Could we not instead add a {length} getter to WireBytesStorage?\nThis additional parameter feels like a hack. wire_bytes_storage already has all the information, it is just not accessible yet.",
+      "range": {
+        "startLine": 2044,
+        "startChar": 8,
+        "endLine": 2044,
+        "endChar": 27
+      },
+      "revId": "0fe6d64fc04a909ed013be8b90145a4bf9e2b323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb11cd13_966a4f08",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-07T15:23:03Z",
+      "side": 1,
+      "message": "Nit: just use {num_imported_functions}",
+      "range": {
+        "startLine": 1548,
+        "startChar": 14,
+        "endLine": 1548,
+        "endChar": 44
+      },
+      "revId": "0fe6d64fc04a909ed013be8b90145a4bf9e2b323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
