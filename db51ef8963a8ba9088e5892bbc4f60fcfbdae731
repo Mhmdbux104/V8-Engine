@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "195cc9cf_851da879",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Yes, like in Torque, (MaybeObject | Object) and MaybeObject are the same type. Or one could say that it\u0027s the least-upper-bound in the subtyping lattice. I\u0027m thinking of subtyping as a reflexive relation. Do you have an idea how I can say it in a less confusing way?",
+      "parentUuid": "70844467_0e6f1ac3",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e43f20c_11728ce7",
         "filename": "src/builtins/base.tq",
         "patchSetId": 4
@@ -50,6 +68,24 @@
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac986e63_59604327",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e43f20c_11728ce7",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "e3c91dc8_ca849400",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0fd4f5_a8ac2106",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c57f78bb_63d3c8cb",
         "filename": "src/builtins/base.tq",
         "patchSetId": 4
@@ -84,6 +138,24 @@
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09cb574c_5a6fc306",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "As discussed offline, this is exhaustive and Torque checks it.",
+      "parentUuid": "c57f78bb_63d3c8cb",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "c65c5ea3_dbb0b7b1",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "I wish we could. The only real semantic meaning of the weak keyword is where the offset regions start and end, and the definition of the GC visitor uses that at the moment to visit this weak pointer differently. To keep the CL focused, I chose not to touch this at the moment, but eventually I think we should generate such GC visitors automatically anyway, and then the weak keyword could be reserved for custom weakness (weak fields that contain the normal bitpattern and get cleared to a custom default value via custom GC handling).",
+      "parentUuid": "d18a8210_283f51d7",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3502b27d_eae13859",
         "filename": "src/builtins/base.tq",
         "patchSetId": 4
@@ -115,6 +205,24 @@
       "writtenOn": "2019-11-05T09:45:53Z",
       "side": 1,
       "message": "q: How do const assignments at top-level work? Does this only generate code when the constant is used? Handled by dead code elimination?",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9b7813_83862f0a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "This is just special syntax for a zero-argument macro that emits code to generate the constant whenever the constant is named in the code (that is, we\u0027re inlining the macro there).",
+      "parentUuid": "3502b27d_eae13859",
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "242114ca_f7fe2899",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "07dc99e2_f6c1244d",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faa5593e_2b9fa32d",
         "filename": "src/builtins/object.tq",
         "patchSetId": 4
@@ -170,6 +296,24 @@
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424a190c_f070781c",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "No good reason, I switched to it.",
+      "parentUuid": "faa5593e_2b9fa32d",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "770309dc_523cdde9",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "I chose to remove the comments, since we don\u0027t do this anywhere else and eventually this should be replaced with mapping generated code to source code somehow.",
+      "parentUuid": "76bf10c0_797ab0ce",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c50545b_90313fa1",
         "filename": "src/builtins/object.tq",
         "patchSetId": 4
@@ -204,6 +366,24 @@
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1950dae_782d3066",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Yes, thank you!",
+      "parentUuid": "7c50545b_90313fa1",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -224,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "97b00126_81663ee2",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "As above, it\u0027s exhaustive and Torque knows that.",
+      "parentUuid": "b053dd3d_d12c6e50",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3bd7a3_1a5093f1",
         "filename": "src/codegen/tnode.h",
         "patchSetId": 4
@@ -238,6 +436,24 @@
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00125be3_c96bc56e",
+        "filename": "src/codegen/tnode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Thanks! Updated.",
+      "parentUuid": "4b3bd7a3_1a5093f1",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +480,30 @@
     },
     {
       "key": {
+        "uuid": "0e6ee822_29d4dba6",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd71c0c0_d2d5a4cf",
+      "range": {
+        "startLine": 3455,
+        "startChar": 43,
+        "endLine": 3455,
+        "endChar": 48
+      },
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b001cdc_b2c1848c",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 4
@@ -281,6 +521,24 @@
     },
     {
       "key": {
+        "uuid": "60fd26fe_dea485c9",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Yes, good point.",
+      "parentUuid": "6b001cdc_b2c1848c",
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d532632e_4edc1125",
         "filename": "src/torque/type-visitor.cc",
         "patchSetId": 4
@@ -292,6 +550,30 @@
       "writtenOn": "2019-11-05T09:27:22Z",
       "side": 1,
       "message": "Is this correct? It looks like it would print both error messages when using a weak field type.",
+      "range": {
+        "startLine": 286,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 7
+      },
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f10541_d7d7336d",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-08T16:25:27Z",
+      "side": 1,
+      "message": "Not quite, the first checks for a type like MaybeObject, whereas the second checks for the \"weak\" keyword in the field definition. But I improved the first message to include the new meaning of tagged/weak.",
+      "parentUuid": "d532632e_4edc1125",
       "range": {
         "startLine": 286,
         "startChar": 6,
