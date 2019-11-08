@@ -22,6 +22,30 @@
       "revId": "6790ad6ba3fdf84d6fa550fd21425d6524190d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657e17ac_ceb9c0f3",
+        "filename": "src/base/bits.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T08:54:45Z",
+      "side": 1,
+      "message": "Great idea, thanks!\nDone.",
+      "parentUuid": "c96a3fe3_2f2945a9",
+      "range": {
+        "startLine": 137,
+        "startChar": 21,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "6790ad6ba3fdf84d6fa550fd21425d6524190d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
