@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf81e79a_56e93c42",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "nit: I would propose to move this before the \"IsBlackboxed\" check, to avoid the nesting (which increases indentation unneccessarily).",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c81c100_a033e08c",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "nit: punctuation (missing dot at the end).",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7348a3_7a0e7115",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "Can you add a short comment why we need to reset all this?",
+      "range": {
+        "startLine": 869,
+        "startChar": 6,
+        "endLine": 876,
+        "endChar": 33
+      },
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d7e026_447ea8f2",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "Is there a difference to setting \"next_step_action_\" to \"StepIn\"?",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8d6604_5eadfd0c",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "Please fix this to say what {enabled} does. It does not look like a correct sentence currently.",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920bf24a_80efa03c",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "nit: punctuation.",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f151f0_0fb0cb29",
+        "filename": "test/debugger/debug/wasm/debug-step-into-wasm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "Which \"for statement\" (I don\u0027t see any)?",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edee2c97_c39251dd",
+        "filename": "test/debugger/debug/wasm/debug-step-into-wasm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "If we need this variable, please introduce it with \"let bp1 \u003d ...\", but I don\u0027t see any use of it, so we don\u0027t need to introduce it here.",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e8e9b1_26618218",
+        "filename": "test/debugger/debug/wasm/debug-step-into-wasm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e4b179_7506259a",
+        "filename": "test/debugger/debug/wasm/debug-step-into-wasm.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a129cd7c_98fb7ff7",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "Can you simplify this test please to only test what the name sais? The wasm module could be much simpler, we don\u0027t need to print its source, and we don\u0027t need to step through that module really. That is already covered by other tests.",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14eb4e48_003769c8",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-08T09:42:13Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
