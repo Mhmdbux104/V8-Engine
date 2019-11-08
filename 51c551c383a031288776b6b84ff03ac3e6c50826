@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a61fc8e4_32983291",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-08T16:17:03Z",
+      "side": 1,
+      "message": "nit: If the line is getting to long, then maybe move the entire exit_code_string into output? And let it return:\n\"%d [%s]\" % (...)",
+      "range": {
+        "startLine": 97,
+        "startChar": 38,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "51c551c383a031288776b6b84ff03ac3e6c50826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6f02c7_c7d3ac41",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-08T16:17:03Z",
+      "side": 1,
+      "message": "nit: Also keep output.exit_code inlined?",
+      "range": {
+        "startLine": 252,
+        "startChar": 38,
+        "endLine": 252,
+        "endChar": 43
+      },
+      "revId": "51c551c383a031288776b6b84ff03ac3e6c50826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
