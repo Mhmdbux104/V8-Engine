@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baf50387_2bd239a2",
+        "filename": "test/mjsunit/compiler/js-create-arguments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-08T10:44:58Z",
+      "side": 1,
+      "message": "Still can\u0027t find a propert assertion condition for this one.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "268886f3897986084e963a6122dab3df9c6f51a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

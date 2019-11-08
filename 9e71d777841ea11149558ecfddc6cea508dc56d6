@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4af8c316_75acd422",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-08T10:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "511445cb_816b4712",
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e33bafc3_aeaaf3e6",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1959a0_3c0154fb",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-08T10:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e33bafc3_aeaaf3e6",
+      "range": {
+        "startLine": 398,
+        "startChar": 49,
+        "endLine": 398,
+        "endChar": 55
+      },
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "87e417df_86563b7c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-08T10:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e0af6c_7d41e12a",
+      "range": {
+        "startLine": 1978,
+        "startChar": 17,
+        "endLine": 1978,
+        "endChar": 29
+      },
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8641e993_6642e477",
         "filename": "test/mjsunit/compiler/construct-bound-function.js",
         "patchSetId": 3
@@ -76,6 +142,30 @@
       "writtenOn": "2019-11-07T16:16:30Z",
       "side": 1,
       "message": "This shouldn\u0027t be needed at the moment.\n\nBut all tests right now don\u0027t actually check that we succeed to optimize c.bla. Could you try to do that? A static assert might be the right tool.",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "9e71d777841ea11149558ecfddc6cea508dc56d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba48eb7c_5b061478",
+        "filename": "test/mjsunit/compiler/construct-bound-function.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-08T10:44:58Z",
+      "side": 1,
+      "message": "--opt should be needed, as we rely on %OptimizeFunctionOnNextCall. Besides, I\u0027ll add static asserts.",
+      "parentUuid": "8641e993_6642e477",
       "range": {
         "startLine": 5,
         "startChar": 35,
