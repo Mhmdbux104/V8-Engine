@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20d39c6a_eeb4e9cf",
+        "filename": "src/compiler/backend/mips/code-generator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1989,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2019-11-08T03:09:08Z",
+      "side": 1,
+      "message": "should be double.",
+      "range": {
+        "startLine": 1989,
+        "startChar": 9,
+        "endLine": 1989,
+        "endChar": 15
+      },
+      "revId": "c8015d7df5cb52ad39e6e989bc9b8465457bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
