@@ -22,6 +22,30 @@
       "revId": "406852a1d2fcdf6cffd5c1b6ae818c730cc620f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "360a736e_c9780469",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-08T09:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d0f975d_1d6e5e58",
+      "range": {
+        "startLine": 55,
+        "startChar": 41,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "406852a1d2fcdf6cffd5c1b6ae818c730cc620f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
