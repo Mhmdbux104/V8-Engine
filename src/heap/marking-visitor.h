@@ -146,7 +146,7 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
  public:
   MarkingVisitorBase(int task_id, MarkingWorklist* marking_worklist,
                      EmbedderTracingWorklist* embedder_worklist,
-                     WeakObjects* weak_objects, unsigned mark_compact_epoch,
+                     WeakObjects* weak_objects, uintptr_t mark_compact_epoch,
                      BytecodeFlushMode bytecode_flush_mode,
                      bool is_embedder_tracing_enabled, bool is_forced_gc)
       : marking_worklist_(marking_worklist),
@@ -236,7 +236,7 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   EmbedderTracingWorklist* const embedder_worklist_;
   WeakObjects* const weak_objects_;
   const int task_id_;
-  const unsigned mark_compact_epoch_;
+  const uintptr_t mark_compact_epoch_;
   const BytecodeFlushMode bytecode_flush_mode_;
   const bool is_embedder_tracing_enabled_;
   const bool is_forced_gc_;

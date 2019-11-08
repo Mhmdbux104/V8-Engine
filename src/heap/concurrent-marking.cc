@@ -82,7 +82,7 @@ class ConcurrentMarkingVisitor final
   ConcurrentMarkingVisitor(int task_id, MarkingWorklist* marking_worklist,
                            EmbedderTracingWorklist* embedder_worklist,
                            WeakObjects* weak_objects,
-                           unsigned mark_compact_epoch,
+                           uintptr_t mark_compact_epoch,
                            BytecodeFlushMode bytecode_flush_mode,
                            bool embedder_tracing_enabled, bool is_forced_gc,
                            MemoryChunkDataMap* memory_chunk_data)
