@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "693b1248_8e4e2575",
+        "filename": "test/mjsunit/compiler/construct-object.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T13:38:20Z",
+      "side": 1,
+      "message": "bla",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "a0a024247b1149ef9f4700819775043df2f4d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
