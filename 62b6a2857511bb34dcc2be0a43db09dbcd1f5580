@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a00502f3_789f0dec",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-08T13:52:26Z",
+      "side": 1,
+      "message": "Could you move this logic into output class? E.g. as @property?",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 67
+      },
+      "revId": "62b6a2857511bb34dcc2be0a43db09dbcd1f5580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c36092f_6f08ecd3",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-08T13:52:26Z",
+      "side": 1,
+      "message": "Lets not change the format here. Please just keep the decimal and improve output separately at the infra side:\nhttps://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/testing.py?l\u003d929",
+      "range": {
+        "startLine": 365,
+        "startChar": 22,
+        "endLine": 365,
+        "endChar": 64
+      },
+      "revId": "62b6a2857511bb34dcc2be0a43db09dbcd1f5580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
