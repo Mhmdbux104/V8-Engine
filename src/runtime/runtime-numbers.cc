@@ -84,7 +84,6 @@ RUNTIME_FUNCTION(Runtime_MaxSmi) {
   return Smi::FromInt(Smi::kMaxValue);
 }
 
-
 RUNTIME_FUNCTION(Runtime_IsSmi) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
@@ -92,13 +91,11 @@ RUNTIME_FUNCTION(Runtime_IsSmi) {
   return isolate->heap()->ToBoolean(obj.IsSmi());
 }
 
-
 RUNTIME_FUNCTION(Runtime_GetHoleNaNUpper) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   return *isolate->factory()->NewNumberFromUint(kHoleNanUpper32);
 }
-
 
 RUNTIME_FUNCTION(Runtime_GetHoleNaNLower) {
   HandleScope scope(isolate);
