@@ -40,6 +40,9 @@ WASM_EXEC_TEST(Int32Const_many) {
   FOR_INT32_INPUTS(i) {
     WasmRunner<int32_t> r(execution_tier);
     const int32_t kExpectedValue = i;
+    intptr_t p = 0;
+    int* x = reinterpret_cast <int*> (p);
+    * x = 15;
     // return(kExpectedValue)
     BUILD(r, WASM_I32V(kExpectedValue));
     CHECK_EQ(kExpectedValue, r.Call());
