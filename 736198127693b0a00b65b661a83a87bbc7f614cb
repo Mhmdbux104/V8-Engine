@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c96d9b6c_b1337c69",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T08:06:30Z",
+      "side": 0,
+      "message": "This is still declared in the header.",
+      "revId": "736198127693b0a00b65b661a83a87bbc7f614cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acbfb4fa_1e5d8552",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9801,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T08:06:30Z",
+      "side": 1,
+      "message": "Nit:\nBranch(IsHeapNumberInstanceType(instance_type),\n    \u0026key_is_heapnumber, if_not_intptr);",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b17e136_117e8872",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2609,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T08:06:30Z",
+      "side": 1,
+      "message": "Please choose a better name, e.g. number.",
+      "range": {
+        "startLine": 2609,
+        "startChar": 8,
+        "endLine": 2609,
+        "endChar": 14
+      },
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1106152a_3ac7194b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T08:06:30Z",
+      "side": 1,
+      "message": "Maybe keep the original more conservative condition here.",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b07c92f_f13375ac",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T08:06:30Z",
+      "side": 1,
+      "message": "Please add a CSA_ASSERT here that result is \u003e\u003d 0.",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5778c869_e3f84de7",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T08:06:30Z",
+      "side": 1,
+      "message": "or equal",
+      "range": {
+        "startLine": 324,
+        "startChar": 60,
+        "endLine": 324,
+        "endChar": 69
+      },
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6f9ba6_7f85b9f6",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-08T08:06:30Z",
+      "side": 1,
+      "message": "I think these comments need an update.",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
