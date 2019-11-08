@@ -4,10 +4,12 @@
 
 #include "src/snapshot/serializer-common.h"
 
+#include "src/base/macros.h"
 #include "src/codegen/external-reference-table.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
+#include "third_party/zlib/google/compression_utils_portable.h"
 
 namespace v8 {
 namespace internal {
@@ -94,14 +96,6 @@ const char* ExternalReferenceEncoder::NameOfAddress(Isolate* isolate,
   return isolate->external_reference_table()->name(value.index());
 }
 
-void SerializedData::AllocateData(uint32_t size) {
-  DCHECK(!owns_data_);
-  data_ = NewArray<byte>(size);
-  size_ = size;
-  owns_data_ = true;
-  DCHECK(IsAligned(reinterpret_cast<intptr_t>(data_), kPointerAlignment));
-}
-
 // static
 constexpr uint32_t SerializedData::kMagicNumber;
 
@@ -143,6 +137,17 @@ void SerializerDeserializer::RestoreExternalReferenceRedirectors(
     Foreign::cast(info.js_callback())
         .set_foreign_address(info.redirected_callback());
   }
+}
+
+V8_EXPORT_PRIVATE extern uint32_t Checksum(Vector<const byte> payload) {
+#ifdef MEMORY_SANITIZER
+  // Computing the checksum includes padding bytes for objects like strings.
+  // Mark every object as initialized in the code serializer.
+  MSAN_MEMORY_IS_INITIALIZED(payload.begin(), payload.length());
+#endif  // MEMORY_SANITIZER
+
+  adler32(0, NULL, 0);
+  return static_cast<uint32_t>(adler32(0, payload.begin(), payload.length()));
 }
 
 }  // namespace internal
