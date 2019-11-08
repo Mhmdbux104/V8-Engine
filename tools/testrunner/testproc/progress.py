@@ -32,6 +32,10 @@ def print_failure_header(test):
   })
 
 
+def hex2(n):
+  return hex (n & 0xffffffff)
+
+
 class ResultsTracker(base.TestProcObserver):
   """Tracks number of results and stops to run tests if max_failures reached."""
   def __init__(self, max_failures):
@@ -93,6 +97,7 @@ class SimpleProgressIndicator(ProgressIndicator):
         print(result.output.stdout.strip())
       print("Command: %s" % result.cmd.to_string())
       if result.output.HasCrashed():
+        print(1234)
         print("exit code: %d" % result.output.exit_code)
         print("--- CRASHED ---")
         crashed += 1
@@ -247,11 +252,12 @@ class CompactProgressIndicator(ProgressIndicator):
         print(self._templates['stderr'] % stderr)
       print("Command: %s" % result.cmd.to_string(relative=True))
       if output.HasCrashed():
-        print("exit code: %d" % output.exit_code)
+        print("exit code: %d <%s>" % (output.exit_code, hex2(output.exit_code)))
         print("--- CRASHED ---")
       if output.HasTimedOut():
         print("--- TIMEOUT ---")
 
+ 
   def finished(self):
     self._print_progress('Done')
     print()
