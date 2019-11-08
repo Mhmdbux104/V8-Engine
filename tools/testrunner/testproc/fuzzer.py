@@ -8,6 +8,27 @@ import time
 from . import base
 
 
+# Extra flags randomly added to all fuzz tests with numfuzz. List of tuples
+# (probability, flag).
+EXTRA_FLAGS = [
+  (0.1, '--no-enable-sse3'),
+  (0.1, '--no-enable-ssse3'),
+  (0.1, '--no-enable-sse4_1'),
+  (0.1, '--no-enable-sse4_2'),
+  (0.1, '--no-enable-sahf'),
+  (0.1, '--no-enable-avx'),
+  (0.1, '--no-enable-fma3'),
+  (0.1, '--no-enable-bmi1'),
+  (0.1, '--no-enable-bmi2'),
+  (0.1, '--no-enable-lzcnt'),
+  (0.1, '--no-enable-popcnt'),
+]
+
+def extra_flags_generator(rng):
+    while True:
+      yield [flag for prob, flag in EXTRA_FLAGS if rng.random() < prob]
+
+
 class FuzzerConfig(object):
   def __init__(self, probability, analyzer, fuzzer):
     """
@@ -92,7 +113,6 @@ class FuzzerProc(base.TestProcProducer):
       return self._create_subtest(test, 'analysis', flags=analysis_flags,
                                   keep_output=True)
 
-
   def _result_for(self, test, subtest, result):
     if not self._disable_analysis:
       if result is not None:
@@ -127,12 +147,15 @@ class FuzzerProc(base.TestProcProducer):
       # No fuzzers for this test, skip it
       return
 
+    # Always generate extra-flags and combine with other randomly chosen ones.
+    flags_gen = extra_flags_generator(self._rng)
+
     i = 0
     while not self._count or i < self._count:
       main_index = self._rng.choice(indexes)
       _, main_gen = gens[main_index]
 
-      flags = next(main_gen)
+      flags = next(flags_gen) + next(main_gen)
       for index, (p, gen) in enumerate(gens):
         if index == main_index:
           continue
