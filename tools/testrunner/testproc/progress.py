@@ -93,7 +93,8 @@ class SimpleProgressIndicator(ProgressIndicator):
         print(result.output.stdout.strip())
       print("Command: %s" % result.cmd.to_string())
       if result.output.HasCrashed():
-        print("exit code: %d" % result.output.exit_code)
+        xcode = result.output.exit_code
+        print("exit code: %d [%02X]" % (xcode, (xcode & 0xffffffff)))
         print("--- CRASHED ---")
         crashed += 1
       if result.output.HasTimedOut():
@@ -247,7 +248,8 @@ class CompactProgressIndicator(ProgressIndicator):
         print(self._templates['stderr'] % stderr)
       print("Command: %s" % result.cmd.to_string(relative=True))
       if output.HasCrashed():
-        print("exit code: %d" % output.exit_code)
+        xcode = output.exit_code
+        print("exit code: %d [%02X]" % (xcode, (xcode & 0xffffffff)))
         print("--- CRASHED ---")
       if output.HasTimedOut():
         print("--- TIMEOUT ---")
@@ -352,6 +354,7 @@ class JsonTestProgressIndicator(ProgressIndicator):
       if not result.has_unexpected_output and run == 0:
         continue
 
+      xcode = output.exit_code
       self.results.append({
         "name": str(test),
         "flags": result.cmd.args,
@@ -359,7 +362,8 @@ class JsonTestProgressIndicator(ProgressIndicator):
         "run": run + 1,
         "stdout": output.stdout,
         "stderr": output.stderr,
-        "exit_code": output.exit_code,
+        "exit_code": "%d [%02X]" % (xcode, (xcode & 0xffffffff)),
+
         "result": test.output_proc.get_outcome(output),
         "expected": test.expected_outcomes,
         "duration": output.duration,
