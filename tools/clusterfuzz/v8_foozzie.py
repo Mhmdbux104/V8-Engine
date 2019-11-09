@@ -20,6 +20,8 @@ import re
 import sys
 import traceback
 
+from collections import namedtuple
+
 import v8_commands
 import v8_suppressions
 
@@ -88,9 +90,6 @@ CONFIGS = dict(
   ],
 )
 
-# Timeout in seconds for one d8 run.
-TIMEOUT = 3
-
 # Return codes.
 RETURN_PASS = 0
 RETURN_FAIL = 2
@@ -158,40 +157,85 @@ ORIGINAL_SOURCE_HASH_LENGTH = 3
 ORIGINAL_SOURCE_DEFAULT = 'none'
 
 
-def infer_arch(d8):
-  """Infer the V8 architecture from the build configuration next to the
-  executable.
-  """
-  with open(os.path.join(os.path.dirname(d8), 'v8_build_config.json')) as f:
-    arch = json.load(f)['v8_current_cpu']
-  return 'ia32' if arch == 'x86' else arch
+class ArgumentConfig(object):
+  ArgumentOptions = namedtuple(
+    'ArgumentOptions',
+    [
+      'arch',
+      'config',
+      'd8',
+      'extra_flags',
+    ],
+  )
+
+  def __init__(self, label):
+    self.label = label
+
+  def add_arguments(self, parser, default_config):
+    parser.add_argument(
+        '--%s-config' % self.label,
+        default=default_config,
+        help='%s configuration' % self.label,
+    )
+    parser.add_argument(
+        '--%s-config-extra-flags' % self.label,
+        action='append',
+        default=[],
+        help='Additional flags passed to the %s run' % self.label,
+    )
+    parser.add_argument(
+        '--%s-d8' % self.label,
+        default='d8',
+        help='optional path to %s d8 executable, '
+             'default: bundled in the same directory as this script' % self.label,
+    )
+
+  def _infer_arch(self, d8):
+    """Infer the V8 architecture from the build configuration next to the
+    executable.
+    """
+    with open(os.path.join(os.path.dirname(d8), 'v8_build_config.json')) as f:
+      gn_arch = json.load(f)['v8_current_cpu']
+      arch = 'ia32' if gn_arch == 'x86' else gn_arch
+      assert arch in SUPPORTED_ARCHS
+      return arch
+
+  def make_options(self, options):
+    def get_option(template):
+      return getattr(options, template % self.label)
+
+    # Ensure absolute paths.
+    d8 = get_option('%s_d8')
+    if not os.path.isabs(d8):
+      d8 = os.path.join(BASE_PATH, d8)
+
+    # Ensure executables exist.
+    assert os.path.exists(d8)
+
+    config = get_option('%s_config')
+    assert config in CONFIGS
+
+    return self.ArgumentOptions(
+        arch=self._infer_arch(d8),
+        config=config,
+        d8=d8,
+        extra_flags=get_option('%s_config_extra_flags'),
+    )
 
 
 def parse_args():
+  first_config_arguments = ArgumentConfig('first')
+  second_config_arguments = ArgumentConfig('second')
+
   parser = argparse.ArgumentParser()
   parser.add_argument(
     '--random-seed', type=int, required=True,
     help='random seed passed to both runs')
   parser.add_argument(
-      '--first-config', help='first configuration', default='ignition')
-  parser.add_argument(
-      '--second-config', help='second configuration', default='ignition_turbo')
-  parser.add_argument(
-      '--first-config-extra-flags', action='append', default=[],
-      help='Additional flags to pass to the run of the first configuration')
-  parser.add_argument(
-      '--second-config-extra-flags', action='append', default=[],
-      help='Additional flags to pass to the run of the second configuration')
-  parser.add_argument(
-      '--first-d8', default='d8',
-      help='optional path to first d8 executable, '
-           'default: bundled in the same directory as this script')
-  parser.add_argument(
-      '--second-d8',
-      help='optional path to second d8 executable, default: same as first')
-  parser.add_argument(
       '--skip-sanity-checks', default=False, action='store_true',
       help='skip sanity checks for testing purposes')
+  first_config_arguments.add_arguments(parser, 'ignition')
+  second_config_arguments.add_arguments(parser, 'ignition_turbo')
   parser.add_argument('testcase', help='path to test case')
   options = parser.parse_args()
 
@@ -200,32 +244,13 @@ def parse_args():
           os.path.isfile(options.testcase)), (
       'Test case %s doesn\'t exist' % options.testcase)
 
-  # Use first d8 as default for second d8.
-  options.second_d8 = options.second_d8 or options.first_d8
-
-  # Ensure absolute paths.
-  if not os.path.isabs(options.first_d8):
-    options.first_d8 = os.path.join(BASE_PATH, options.first_d8)
-  if not os.path.isabs(options.second_d8):
-    options.second_d8 = os.path.join(BASE_PATH, options.second_d8)
-
-  # Ensure executables exist.
-  assert os.path.exists(options.first_d8)
-  assert os.path.exists(options.second_d8)
+  options.first = first_config_arguments.make_options(options)
+  options.second = second_config_arguments.make_options(options)
 
   # Ensure we make a sane comparison.
-  if (options.first_d8 == options.second_d8 and
-      options.first_config == options.second_config):
+  if (options.first.d8 == options.second.d8 and
+      options.first.config == options.second.config):
     parser.error('Need either executable or config difference.')
-
-  # Infer architecture from build artifacts.
-  options.first_arch = infer_arch(options.first_d8)
-  options.second_arch = infer_arch(options.second_d8)
-
-  assert options.first_arch in SUPPORTED_ARCHS
-  assert options.second_arch in SUPPORTED_ARCHS
-  assert options.first_config in CONFIGS
-  assert options.second_config in CONFIGS
 
   return options
 
@@ -278,8 +303,8 @@ def print_difference(
     first_config_output, second_config_output, difference, source=None):
   # The first three entries will be parsed by clusterfuzz. Format changes
   # will require changes on the clusterfuzz side.
-  first_config_label = '%s,%s' % (options.first_arch, options.first_config)
-  second_config_label = '%s,%s' % (options.second_arch, options.second_config)
+  first_config_label = '%s,%s' % (options.first.arch, options.first.config)
+  second_config_label = '%s,%s' % (options.second.arch, options.second.config)
   source_file_text = SOURCE_FILE_TEMPLATE % source if source else ''
   print((FAILURE_TEMPLATE % dict(
       configs='%s:%s' % (first_config_label, second_config_label),
@@ -299,13 +324,22 @@ def print_difference(
   )).encode('utf-8', 'replace'))
 
 
+def create_command(options, label, d8, config_flags):
+  common_flags = FLAGS + ['--random-seed', str(options.random_seed)]
+  preamble_files = PREAMBLE[:]
+  if options.first.arch != options.second.arch:
+    preamble_files.append(ARCH_MOCKS)
+  return v8_commands.Command(
+      label, d8, common_flags, config_flags, preamble_files)
+
+
 def main():
   options = parse_args()
 
   # Suppressions are architecture and configuration specific.
   suppress = v8_suppressions.get_suppression(
-      options.first_arch, options.first_config,
-      options.second_arch, options.second_config,
+      options.first.arch, options.first.config,
+      options.second.arch, options.second.config
   )
 
   # Static bailout based on test case content or metadata.
@@ -317,36 +351,21 @@ def main():
     return RETURN_FAIL
 
   # Set up runtime arguments.
-  common_flags = FLAGS + ['--random-seed', str(options.random_seed)]
-  first_config_flags = (common_flags + CONFIGS[options.first_config] +
-                        options.first_config_extra_flags)
-  second_config_flags = (common_flags + CONFIGS[options.second_config] +
-                         options.second_config_extra_flags)
+  first_config_flags = (CONFIGS[options.first.config] +
+                        options.first.extra_flags)
+  second_config_flags = (CONFIGS[options.second.config] +
+                         options.second.extra_flags)
 
-  def run_d8(d8, config_flags, config_label=None, testcase=options.testcase):
-    preamble = PREAMBLE[:]
-    if options.first_arch != options.second_arch:
-      preamble.append(ARCH_MOCKS)
-    args = [d8] + config_flags + preamble + [testcase]
-    if config_label:
-      print('# Command line for %s comparison:' % config_label)
-      print(' '.join(args))
-    if d8.endswith('.py'):
-      # Wrap with python in tests.
-      args = [sys.executable] + args
-    return v8_commands.Execute(
-        args,
-        cwd=os.path.dirname(os.path.abspath(testcase)),
-        timeout=TIMEOUT,
-    )
+  first_cmd = create_command(
+      options, 'first', options.first.d8, first_config_flags)
+  second_cmd = create_command(
+      options, 'second', options.second.d8, second_config_flags)
 
   # Sanity checks. Run both configurations with the sanity-checks file only and
   # bail out early if different.
   if not options.skip_sanity_checks:
-    first_config_output = run_d8(
-        options.first_d8, first_config_flags, testcase=SANITY_CHECKS)
-    second_config_output = run_d8(
-        options.second_d8, second_config_flags, testcase=SANITY_CHECKS)
+    first_config_output = first_cmd.run(SANITY_CHECKS)
+    second_config_output = second_cmd.run(SANITY_CHECKS)
     difference, _ = suppress.diff(
         first_config_output.stdout, second_config_output.stdout)
     if difference:
@@ -354,18 +373,17 @@ def main():
       # cases on this in case it's hit.
       source_key = 'sanity check failed'
       print_difference(
-          options, source_key, first_config_flags, second_config_flags,
+          options, source_key, first_cmd.flags, second_cmd.flags,
           first_config_output, second_config_output, difference)
       return RETURN_FAIL
 
-  first_config_output = run_d8(options.first_d8, first_config_flags, 'first')
+  first_config_output = first_cmd.run(options.testcase, verbose=True)
 
   # Early bailout based on first run's output.
   if pass_bailout(first_config_output, 1):
     return RETURN_PASS
 
-  second_config_output = run_d8(
-      options.second_d8, second_config_flags, 'second')
+  second_config_output = second_cmd.run(options.testcase, verbose=True)
 
   # Bailout based on second run's output.
   if pass_bailout(second_config_output, 2):
@@ -389,7 +407,7 @@ def main():
       return RETURN_FAIL
 
     print_difference(
-        options, source_key, first_config_flags, second_config_flags,
+        options, source_key, first_cmd.flags, second_cmd.flags,
         first_config_output, second_config_output, difference, source)
     return RETURN_FAIL
 
