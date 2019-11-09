@@ -244,7 +244,7 @@ void ScavengerCollector::CollectGarbage() {
   const bool is_logging = isolate_->LogObjectRelocation();
   const int num_scavenge_tasks = NumberOfScavengeTasks();
   OneshotBarrier barrier(base::TimeDelta::FromMilliseconds(kMaxWaitTimeMs));
-  Worklist<MemoryChunk*, 64> empty_chunks;
+  Worklist<std::pair<MemoryChunk*, PossiblyEmptyBuckets>, 64> empty_chunks;
   Scavenger::CopiedList copied_list(num_scavenge_tasks);
   Scavenger::PromotionList promotion_list(num_scavenge_tasks);
   EphemeronTableList ephemeron_table_list(num_scavenge_tasks);
@@ -364,10 +364,12 @@ void ScavengerCollector::CollectGarbage() {
 
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_FREE_REMEMBERED_SET);
-    MemoryChunk* chunk;
+    std::pair<MemoryChunk*, PossiblyEmptyBuckets> pair;
 
-    while (empty_chunks.Pop(kMainThreadId, &chunk)) {
-      RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(chunk);
+    while (empty_chunks.Pop(kMainThreadId, &pair)) {
+      MemoryChunk* chunk = pair.first;
+      RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(
+          chunk, std::move(pair.second));
     }
 
 #ifdef DEBUG
@@ -422,10 +424,11 @@ int ScavengerCollector::NumberOfScavengeTasks() {
   return tasks;
 }
 
-Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
-                     Worklist<MemoryChunk*, 64>* empty_chunks,
-                     CopiedList* copied_list, PromotionList* promotion_list,
-                     EphemeronTableList* ephemeron_table_list, int task_id)
+Scavenger::Scavenger(
+    ScavengerCollector* collector, Heap* heap, bool is_logging,
+    Worklist<std::pair<MemoryChunk*, PossiblyEmptyBuckets>, 64>* empty_chunks,
+    CopiedList* copied_list, PromotionList* promotion_list,
+    EphemeronTableList* ephemeron_table_list, int task_id)
     : collector_(collector),
       heap_(heap),
       empty_chunks_(empty_chunks, task_id),
