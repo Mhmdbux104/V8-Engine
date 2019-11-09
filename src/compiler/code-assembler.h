@@ -263,63 +263,66 @@ class CodeAssemblerParameterizedLabel;
 
 TNode<Float64T> Float64Add(TNode<Float64T> a, TNode<Float64T> b);
 
-#define CODE_ASSEMBLER_UNARY_OP_LIST(V)                        \
-  V(Float64Abs, Float64T, Float64T)                            \
-  V(Float64Acos, Float64T, Float64T)                           \
-  V(Float64Acosh, Float64T, Float64T)                          \
-  V(Float64Asin, Float64T, Float64T)                           \
-  V(Float64Asinh, Float64T, Float64T)                          \
-  V(Float64Atan, Float64T, Float64T)                           \
-  V(Float64Atanh, Float64T, Float64T)                          \
-  V(Float64Cos, Float64T, Float64T)                            \
-  V(Float64Cosh, Float64T, Float64T)                           \
-  V(Float64Exp, Float64T, Float64T)                            \
-  V(Float64Expm1, Float64T, Float64T)                          \
-  V(Float64Log, Float64T, Float64T)                            \
-  V(Float64Log1p, Float64T, Float64T)                          \
-  V(Float64Log2, Float64T, Float64T)                           \
-  V(Float64Log10, Float64T, Float64T)                          \
-  V(Float64Cbrt, Float64T, Float64T)                           \
-  V(Float64Neg, Float64T, Float64T)                            \
-  V(Float64Sin, Float64T, Float64T)                            \
-  V(Float64Sinh, Float64T, Float64T)                           \
-  V(Float64Sqrt, Float64T, Float64T)                           \
-  V(Float64Tan, Float64T, Float64T)                            \
-  V(Float64Tanh, Float64T, Float64T)                           \
-  V(Float64ExtractLowWord32, Uint32T, Float64T)                \
-  V(Float64ExtractHighWord32, Uint32T, Float64T)               \
-  V(BitcastTaggedToWord, IntPtrT, Object)                      \
-  V(BitcastTaggedToWordForTagAndSmiBits, IntPtrT, AnyTaggedT)  \
-  V(BitcastMaybeObjectToWord, IntPtrT, MaybeObject)            \
-  V(BitcastWordToTagged, Object, WordT)                        \
-  V(BitcastWordToTaggedSigned, Smi, WordT)                     \
-  V(TruncateFloat64ToFloat32, Float32T, Float64T)              \
-  V(TruncateFloat64ToWord32, Uint32T, Float64T)                \
-  V(TruncateInt64ToInt32, Int32T, Int64T)                      \
-  V(ChangeFloat32ToFloat64, Float64T, Float32T)                \
-  V(ChangeFloat64ToUint32, Uint32T, Float64T)                  \
-  V(ChangeFloat64ToUint64, Uint64T, Float64T)                  \
-  V(ChangeInt32ToFloat64, Float64T, Int32T)                    \
-  V(ChangeInt32ToInt64, Int64T, Int32T)                        \
-  V(ChangeUint32ToFloat64, Float64T, Word32T)                  \
-  V(ChangeUint32ToUint64, Uint64T, Word32T)                    \
-  V(ChangeTaggedToCompressed, TaggedT, AnyTaggedT)             \
-  V(BitcastInt32ToFloat32, Float32T, Word32T)                  \
-  V(BitcastFloat32ToInt32, Uint32T, Float32T)                  \
-  V(RoundFloat64ToInt32, Int32T, Float64T)                     \
-  V(RoundInt32ToFloat32, Float32T, Int32T)                     \
-  V(Float64SilenceNaN, Float64T, Float64T)                     \
-  V(Float64RoundDown, Float64T, Float64T)                      \
-  V(Float64RoundUp, Float64T, Float64T)                        \
-  V(Float64RoundTiesEven, Float64T, Float64T)                  \
-  V(Float64RoundTruncate, Float64T, Float64T)                  \
-  V(Word32Clz, Int32T, Word32T)                                \
-  V(Word32BitwiseNot, Word32T, Word32T)                        \
-  V(WordNot, WordT, WordT)                                     \
-  V(Int32AbsWithOverflow, PAIR_TYPE(Int32T, BoolT), Int32T)    \
-  V(Int64AbsWithOverflow, PAIR_TYPE(Int64T, BoolT), Int64T)    \
-  V(IntPtrAbsWithOverflow, PAIR_TYPE(IntPtrT, BoolT), IntPtrT) \
-  V(Word32BinaryNot, BoolT, Word32T)                           \
+#define CODE_ASSEMBLER_UNARY_OP_LIST(V)                       \
+  V(Float64Abs, Float64T, Float64T)                           \
+  V(Float64Acos, Float64T, Float64T)                          \
+  V(Float64Acosh, Float64T, Float64T)                         \
+  V(Float64Asin, Float64T, Float64T)                          \
+  V(Float64Asinh, Float64T, Float64T)                         \
+  V(Float64Atan, Float64T, Float64T)                          \
+  V(Float64Atanh, Float64T, Float64T)                         \
+  V(Float64Cos, Float64T, Float64T)                           \
+  V(Float64Cosh, Float64T, Float64T)                          \
+  V(Float64Exp, Float64T, Float64T)                           \
+  V(Float64Expm1, Float64T, Float64T)                         \
+  V(Float64Log, Float64T, Float64T)                           \
+  V(Float64Log1p, Float64T, Float64T)                         \
+  V(Float64Log2, Float64T, Float64T)                          \
+  V(Float64Log10, Float64T, Float64T)                         \
+  V(Float64Cbrt, Float64T, Float64T)                          \
+  V(Float64Neg, Float64T, Float64T)                           \
+  V(Float64Sin, Float64T, Float64T)                           \
+  V(Float64Sinh, Float64T, Float64T)                          \
+  V(Float64Sqrt, Float64T, Float64T)                          \
+  V(Float64Tan, Float64T, Float64T)                           \
+  V(Float64Tanh, Float64T, Float64T)                          \
+  V(Float64ExtractLowWord32, Uint32T, Float64T)               \
+  V(Float64ExtractHighWord32, Uint32T, Float64T)              \
+  V(BitcastTaggedToWord, IntPtrT, Object)                     \
+  V(BitcastTaggedToWordForTagAndSmiBits, IntPtrT, AnyTaggedT) \
+  V(BitcastMaybeObjectToWord, IntPtrT, MaybeObject)           \
+  V(BitcastWordToTagged, Object, WordT)                       \
+  V(BitcastWordToTaggedSigned, Smi, WordT)                    \
+  V(TruncateFloat64ToFloat32, Float32T, Float64T)             \
+  V(TruncateFloat64ToWord32, Uint32T, Float64T)               \
+  V(TruncateInt64ToInt32, Int32T, Int64T)                     \
+  V(ChangeFloat32ToFloat64, Float64T, Float32T)               \
+  V(ChangeFloat64ToUint32, Uint32T, Float64T)                 \
+  V(ChangeFloat64ToUint64, Uint64T, Float64T)                 \
+  V(ChangeInt32ToFloat64, Float64T, Int32T)                   \
+  V(ChangeInt32ToInt64, Int64T, Int32T)                       \
+  V(ChangeUint32ToFloat64, Float64T, Word32T)                 \
+  V(ChangeUint32ToUint64, Uint64T, Word32T)                   \
+  V(ChangeTaggedToCompressed, TaggedT, AnyTaggedT)            \
+  V(BitcastInt32ToFloat32, Float32T, Word32T)                 \
+  V(BitcastFloat32ToInt32, Uint32T, Float32T)                 \
+  V(RoundFloat64ToInt32, Int32T, Float64T)                    \
+  V(RoundInt32ToFloat32, Float32T, Int32T)                    \
+  V(Float64SilenceNaN, Float64T, Float64T)                    \
+  V(Float64RoundDown, Float64T, Float64T)                     \
+  V(Float64RoundUp, Float64T, Float64T)                       \
+  V(Float64RoundTiesEven, Float64T, Float64T)                 \
+  V(Float64RoundTruncate, Float64T, Float64T)                 \
+  V(Word32Clz, Int32T, Word32T)                               \
+  V(Word32BitwiseNot, Word32T, Word32T)                       \
+  V(WordNot, WordT, WordT)                                    \
+  /* TODO(s390): These AbsWithOverflow functions look like */ \
+  /* they should take IntPtrT, but based on usage they     */ \
+  /* instead take Smis.                                    */ \
+  V(Int32AbsWithOverflow, PAIR_TYPE(Int32T, BoolT), Smi)      \
+  V(Int64AbsWithOverflow, PAIR_TYPE(Int64T, BoolT), Smi)      \
+  V(IntPtrAbsWithOverflow, PAIR_TYPE(IntPtrT, BoolT), Smi)    \
+  V(Word32BinaryNot, BoolT, Word32T)                          \
   V(StackPointerGreaterThan, BoolT, WordT)
 
 // A "public" interface used by components outside of compiler directory to
