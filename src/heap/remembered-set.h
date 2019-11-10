@@ -47,10 +47,11 @@ class RememberedSetOperations {
       Worklist<MemoryChunk*, 64>::View empty_chunks) {
     int slots = 0;
     if (slot_set != nullptr) {
-      bool found_empty_bucket = false;
+      PossiblyEmptyBuckets* possibly_empty_buckets =
+          chunk->possibly_empty_buckets();
       slots += slot_set->IterateAndTrackEmptyBuckets(
-          chunk->address(), chunk->buckets(), callback, &found_empty_bucket);
-      if (found_empty_bucket) empty_chunks.Push(chunk);
+          chunk->address(), chunk->buckets(), callback, possibly_empty_buckets);
+      if (!possibly_empty_buckets->IsEmpty()) empty_chunks.Push(chunk);
     }
     return slots;
   }
@@ -169,10 +170,8 @@ class RememberedSet : public AllStatic {
       MemoryChunk* chunk, Callback callback,
       Worklist<MemoryChunk*, 64>::View empty_chunks) {
     SlotSet* slots = chunk->slot_set<type>();
-    bool empty_bucket_found = false;
     int slot_count = RememberedSetOperations::IterateAndTrackEmptyBuckets(
         slots, chunk, callback, empty_chunks);
-    if (empty_bucket_found) empty_chunks.Push(chunk);
     return slot_count;
   }
 
@@ -188,7 +187,8 @@ class RememberedSet : public AllStatic {
     DCHECK(type == OLD_TO_NEW);
     SlotSet* slot_set = chunk->slot_set<type, AccessMode::NON_ATOMIC>();
     if (slot_set != nullptr &&
-        slot_set->CheckPossiblyEmptyBuckets(chunk->buckets())) {
+        slot_set->CheckPossiblyEmptyBuckets(chunk->buckets(),
+                                            chunk->possibly_empty_buckets())) {
       chunk->ReleaseSlotSet<type>();
       return true;
     }
