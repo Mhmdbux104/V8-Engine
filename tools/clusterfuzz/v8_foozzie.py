@@ -19,6 +19,8 @@ import re
 import sys
 import traceback
 
+from collections import namedtuple
+
 import v8_commands
 import v8_suppressions
 
@@ -142,31 +144,64 @@ ORIGINAL_SOURCE_HASH_LENGTH = 3
 ORIGINAL_SOURCE_DEFAULT = 'none'
 
 
+class ExecutionArgumentsConfig(object):
+  def __init__(self, label):
+    self.label = label
+
+  def add_arguments(self, parser, default_config):
+    def add_argument(flag_template, help_template, **kwargs):
+      parser.add_argument(
+          flag_template % self.label,
+          help=help_template % self.label,
+          **kwargs)
+
+    add_argument(
+        '--%s-config',
+        '%s configuration',
+        default=default_config)
+    add_argument(
+        '--%s-config-extra-flags',
+        'additional flags passed to the %s run',
+        action='append',
+        default=[])
+    add_argument(
+        '--%s-d8',
+        'optional path to %s d8 executable, '
+        'default: bundled in the directory of this script',
+        default='d8')
+
+  def make_options(self, options):
+    def get(name):
+      return getattr(options, '%s_%s' % (self.label, name))
+
+    config = get('config')
+    assert config in CONFIGS
+
+    RunOptions = namedtuple('RunOptions', ['config', 'd8', 'flags'])
+
+    return RunOptions(
+        config=config,
+        d8=get('d8'),
+        flags=get('config_extra_flags'),
+    )
+
+
 def parse_args():
+  first_config_arguments = ExecutionArgumentsConfig('first')
+  second_config_arguments = ExecutionArgumentsConfig('second')
+
   parser = argparse.ArgumentParser()
   parser.add_argument(
     '--random-seed', type=int, required=True,
     help='random seed passed to both runs')
   parser.add_argument(
-      '--first-config', help='first configuration', default='ignition')
-  parser.add_argument(
-      '--second-config', help='second configuration', default='ignition_turbo')
-  parser.add_argument(
-      '--first-config-extra-flags', action='append', default=[],
-      help='Additional flags to pass to the run of the first configuration')
-  parser.add_argument(
-      '--second-config-extra-flags', action='append', default=[],
-      help='Additional flags to pass to the run of the second configuration')
-  parser.add_argument(
-      '--first-d8', default='d8',
-      help='optional path to first d8 executable, '
-           'default: bundled in the same directory as this script')
-  parser.add_argument(
-      '--second-d8',
-      help='optional path to second d8 executable, default: same as first')
-  parser.add_argument(
       '--skip-sanity-checks', default=False, action='store_true',
       help='skip sanity checks for testing purposes')
+
+  # Add arguments for each run configuration.
+  first_config_arguments.add_arguments(parser, 'ignition')
+  second_config_arguments.add_arguments(parser, 'ignition_turbo')
+
   parser.add_argument('testcase', help='path to test case')
   options = parser.parse_args()
 
@@ -175,16 +210,13 @@ def parse_args():
           os.path.isfile(options.testcase)), (
       'Test case %s doesn\'t exist' % options.testcase)
 
-  # Use first d8 as default for second d8.
-  options.second_d8 = options.second_d8 or options.first_d8
+  options.first = first_config_arguments.make_options(options)
+  options.second = second_config_arguments.make_options(options)
 
   # Ensure we make a sane comparison.
-  if (options.first_d8 == options.second_d8 and
-      options.first_config == options.second_config):
+  if (options.first.d8 == options.second.d8 and
+      options.first.config == options.second.config):
     parser.error('Need either executable or config difference.')
-
-  assert options.first_config in CONFIGS
-  assert options.second_config in CONFIGS
 
   return options
 
@@ -237,8 +269,8 @@ def print_difference(
     first_config_output, second_config_output, difference, source=None):
   # The first three entries will be parsed by clusterfuzz. Format changes
   # will require changes on the clusterfuzz side.
-  first_config_label = '%s,%s' % (first_command.arch, options.first_config)
-  second_config_label = '%s,%s' % (second_command.arch, options.second_config)
+  first_config_label = '%s,%s' % (first_command.arch, options.first.config)
+  second_config_label = '%s,%s' % (second_command.arch, options.second.config)
   source_file_text = SOURCE_FILE_TEMPLATE % source if source else ''
   print((FAILURE_TEMPLATE % dict(
       configs='%s:%s' % (first_config_label, second_config_label),
@@ -262,20 +294,20 @@ def main():
   options = parse_args()
 
   # Set up runtime arguments.
-  first_config_flags = (CONFIGS[options.first_config] +
-                        options.first_config_extra_flags)
-  second_config_flags = (CONFIGS[options.second_config] +
-                         options.second_config_extra_flags)
+  first_config_flags = (CONFIGS[options.first.config] +
+                        options.first.flags)
+  second_config_flags = (CONFIGS[options.second.config] +
+                         options.second.flags)
 
   first_cmd = v8_commands.Command(
-      'first', options.first_d8, options.random_seed, first_config_flags)
+      'first', options.first.d8, options.random_seed, first_config_flags)
   second_cmd = v8_commands.Command(
-      'second', options.second_d8, options.random_seed, second_config_flags)
+      'second', options.second.d8, options.random_seed, second_config_flags)
 
   # Suppressions are architecture and configuration specific.
   suppress = v8_suppressions.get_suppression(
-      first_cmd.arch, options.first_config,
-      second_cmd.arch, options.second_config,
+      first_cmd.arch, options.first.config,
+      second_cmd.arch, options.second.config,
   )
 
   # Static bailout based on test case content or metadata.
