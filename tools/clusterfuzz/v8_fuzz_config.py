@@ -2,7 +2,23 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import os
 import random
+
+BASE_PATH = os.path.dirname(os.path.abspath(__file__))
+
+# List of default flags passed to each d8 run.
+DEFAULT_FLAGS = [
+  '--correctness-fuzzer-suppressions',
+  '--expose-gc',
+  '--allow-natives-syntax',
+  '--invoke-weak-callbacks',
+  '--omit-quit',
+  '--es-staging',
+  '--wasm-staging',
+  '--no-wasm-async-compilation',
+  '--suppress-asm-messages',
+]
 
 # List of configuration experiments for correctness fuzzing.
 # List of <probability>, <1st config name>, <2nd config name>, <2nd d8>.
