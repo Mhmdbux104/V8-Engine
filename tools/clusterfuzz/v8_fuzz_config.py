@@ -2,7 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import os
 import random
+
 
 # List of configuration experiments for correctness fuzzing.
 # List of <probability>, <1st config name>, <2nd config name>, <2nd d8>.
