@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "375a8c6f_84f0effb",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-11-10T17:29:21Z",
+      "side": 1,
+      "message": "Why does `IsBlackboxed` returns true anyways here? That seems like a bug to me.",
+      "parentUuid": "cf81e79a_56e93c42",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c81c100_a033e08c",
         "filename": "src/debug/debug.cc",
         "patchSetId": 8
@@ -59,6 +77,23 @@
     },
     {
       "key": {
+        "uuid": "c1c88678_39af8954",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-11-10T17:29:21Z",
+      "side": 1,
+      "message": "It\u0027d be more uniform to have `FloodWithOneShoot` do the work for Wasm like we do it for JS. Can we refactor it to that?\n\nMaybe Yang can help with concrete design here?",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53d7e026_447ea8f2",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 8
@@ -70,6 +105,24 @@
       "writtenOn": "2019-11-08T09:42:13Z",
       "side": 1,
       "message": "Is there a difference to setting \"next_step_action_\" to \"StepIn\"?",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26205025_1ffb2151",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-11-10T17:29:21Z",
+      "side": 1,
+      "message": "I\u0027d also prefer to not introduce another state here.",
+      "parentUuid": "53d7e026_447ea8f2",
       "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
