@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aead0ba6_f14453da",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T11:36:22Z",
+      "side": 1,
+      "message": "We talked with Igor offline and have plans to remove ChangeTaggedToCompressed in the near future in TurboFan.\nIn CSA it\u0027s still necessary and should be replaced by a better name (e.g BitcastTaggedToComprssed)",
+      "parentUuid": "9896fdc4_3e57d780",
+      "revId": "06967685f9aadddf2403697e9f890bddf6b95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e057d76c_ebce9d2e",
         "filename": "src/compiler/machine-graph-verifier.cc",
         "patchSetId": 4
@@ -56,6 +74,24 @@
       "revId": "06967685f9aadddf2403697e9f890bddf6b95280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e7dafd_f3d2dcf4",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T11:36:22Z",
+      "side": 1,
+      "message": "I\u0027m not expecting new ones.\nUpdating the call sites.",
+      "parentUuid": "737ae8f3_1d109a32",
+      "revId": "06967685f9aadddf2403697e9f890bddf6b95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
