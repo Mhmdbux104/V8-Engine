@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3ab7ae3_fd587066",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-11T14:41:56Z",
+      "side": 1,
+      "message": "This should be HeapObject presumably (since you are immediately casting it to that anyway, and bytecode_array is definitely a HeapObject)",
+      "range": {
+        "startLine": 2825,
+        "startChar": 12,
+        "endLine": 2825,
+        "endChar": 18
+      },
+      "revId": "fc62a887a8bfd59eb73c7cd10f5d1c260b9d5833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
