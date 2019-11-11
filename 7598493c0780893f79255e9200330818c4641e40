@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76bf4d92_3c533500",
+        "filename": "src/codegen/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-11-11T23:04:35Z",
+      "side": 1,
+      "message": "nit: Update comment to explain why this numbering is required (top bit represents signed/unsigned).",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 49
+      },
+      "revId": "7598493c0780893f79255e9200330818c4641e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4992cfb0_76c6bc3b",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3944,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-11-11T23:04:35Z",
+      "side": 1,
+      "message": "Could we just use SaturateSub\u003cT\u003e here? It looks like it handles signed-ness already.",
+      "range": {
+        "startLine": 3944,
+        "startChar": 0,
+        "endLine": 3944,
+        "endChar": 39
+      },
+      "revId": "7598493c0780893f79255e9200330818c4641e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
