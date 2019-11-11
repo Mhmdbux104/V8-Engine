@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4950dd34_8dc24f32",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-11T07:40:53Z",
+      "side": 0,
+      "message": "Instead of this I added the same default to both. In theory this is a minor functional change, but in practice that\u0027s never used.",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 59
+      },
+      "revId": "8535dbf1435f709197fc9e58ac87e27c454a1d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
