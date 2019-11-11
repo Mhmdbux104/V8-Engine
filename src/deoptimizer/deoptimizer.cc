@@ -823,7 +823,8 @@ void Deoptimizer::DoComputeOutputFrames() {
   // applying an offset to stack checks (see kArchStackPointerGreaterThan in the
   // code generator).
   CHECK_GT(static_cast<uintptr_t>(caller_frame_top_) - total_output_frame_size,
-           stack_guard->real_jslimit());
+           stack_guard->real_jslimit() -
+               (kStackLimitSlackForDeoptimizationInKB * KB));
 }
 
 void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
