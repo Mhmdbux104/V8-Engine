@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "b6cd68f2_b27c8259",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4564,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T16:06:35Z",
+      "side": 0,
+      "message": "Ack. I think this case (and below) can be solved with the CanCover in the instruction selection.",
+      "parentUuid": "a603cb04_7e791356",
+      "range": {
+        "startLine": 4564,
+        "startChar": 24,
+        "endLine": 4564,
+        "endChar": 44
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d839157_aefc46ed",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 2
@@ -153,6 +177,30 @@
       "side": 0,
       "message": "Again, it\u0027s Word32Sar that has to ignore the upper bits.",
       "parentUuid": "4d839157_aefc46ed",
+      "range": {
+        "startLine": 4572,
+        "startChar": 27,
+        "endLine": 4572,
+        "endChar": 47
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d68e61c6_584b2360",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4572,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T16:06:35Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "48480cc7_7b164cdc",
       "range": {
         "startLine": 4572,
         "startChar": 27,
