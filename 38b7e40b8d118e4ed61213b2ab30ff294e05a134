@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c66b5ce9_86fada6f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-11T08:06:27Z",
+      "side": 1,
+      "message": "It would be better if we could fix PersistentMap to no longer have this behavior. I think it\u0027s quite possible to do that. I\u0027ll give it a try in a separate CL.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 57
+      },
+      "revId": "38b7e40b8d118e4ed61213b2ab30ff294e05a134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366893a1_d24ec519",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-11T08:06:27Z",
+      "side": 1,
+      "message": "I should change PersistentMap\u003c\u003e so it\u0027s only a single pointer and move the other data in it (Zone*, default value) to a shared datastructure. Then this indirection would become unnecessary and we\u0027d allocate less.",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 26
+      },
+      "revId": "38b7e40b8d118e4ed61213b2ab30ff294e05a134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
