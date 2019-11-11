@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b979541_aa891fe4",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-11T08:10:15Z",
+      "side": 1,
+      "message": "What we return here doesn\u0027t really matter as long as it\u0027s deterministic.",
+      "range": {
+        "startLine": 84,
+        "startChar": 51,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "eadf44753df456942da12eb895b0bd41cc6fe08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
