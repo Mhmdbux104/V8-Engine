@@ -1793,6 +1793,9 @@ LocationReference ImplementationVisitor::GetLocationReference(
     case AstNode::Kind::kFieldAccessExpression:
       return GetLocationReference(
           static_cast<FieldAccessExpression*>(location));
+    case AstNode::Kind::kReferenceFieldAccessExpression:
+      return GetLocationReference(
+          static_cast<ReferenceFieldAccessExpression*>(location));
     case AstNode::Kind::kElementAccessExpression:
       return GetLocationReference(
           static_cast<ElementAccessExpression*>(location));
@@ -1885,6 +1888,40 @@ LocationReference ImplementationVisitor::GetLocationReference(
     }
   }
   return LocationReference::FieldAccess(object_result, fieldname);
+}
+
+LocationReference ImplementationVisitor::GetLocationReference(
+    ReferenceFieldAccessExpression* expr) {
+  VisitResult ref = Visit(expr->object);
+  auto generic_type = StructType::MatchUnaryGeneric(
+      ref.type(), TypeOracle::GetReferenceGeneric());
+  if (!generic_type) {
+    ReportError("Operator -> expects a reference but found a value of type ",
+                *ref.type());
+  }
+  const StructType* struct_type = StructType::DynamicCast(*generic_type);
+  if (!struct_type) {
+    ReportError(
+        "Operator -> expects a reference to a struct but found a reference to "
+        "type ",
+        *generic_type);
+  }
+  const Field& field = struct_type->LookupField(expr->field->value);
+  // Update the Reference's type to refer to the field type within the struct.
+  ref.SetType(TypeOracle::GetReferenceType(field.name_and_type.type));
+  if (field.offset != 0) {
+    // Update the Reference's offset to point to the struct field. This depends
+    // on the fact that we have our own copy of the Reference struct to modify
+    // as we see fit for this operation.
+    VisitResult ref_offset = ProjectStructField(ref, "offset");
+    VisitResult struct_offset{TypeOracle::GetIntPtrType()->ConstexprVersion(),
+                              std::to_string(field.offset)};
+    VisitResult updated_offset =
+        GenerateCall("+", {{ref_offset, struct_offset}, {}});
+    assembler().Poke(ref_offset.stack_range(), updated_offset.stack_range(),
+                     ref_offset.type());
+  }
+  return LocationReference::HeapReference(ref);
 }
 
 LocationReference ImplementationVisitor::GetLocationReference(
