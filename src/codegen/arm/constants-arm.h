@@ -300,10 +300,12 @@ enum NeonDataType {
   NeonS8 = 0,
   NeonS16 = 1,
   NeonS32 = 2,
+  NeonS64 = 3,
   // Gap to make it easier to extract U and size.
   NeonU8 = 4,
   NeonU16 = 5,
-  NeonU32 = 6
+  NeonU32 = 6,
+  NeonU64 = 7
 };
 
 inline int NeonU(NeonDataType dt) { return static_cast<int>(dt) >> 2; }
