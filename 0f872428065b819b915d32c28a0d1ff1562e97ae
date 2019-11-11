@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "a603cb04_7e791356",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4564,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-11T15:48:34Z",
+      "side": 0,
+      "message": "This actually relies on Word32Sar not observing upper bits when applied to a 64bit register. This is usually the case, but we\u0027re starting to bake in platform-dependent assumptions here. I think the platform-dependent instruction selector would really be a better place to do this kind of optimization.",
+      "parentUuid": "f859a41e_f799801d",
+      "range": {
+        "startLine": 4564,
+        "startChar": 24,
+        "endLine": 4564,
+        "endChar": 44
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d839157_aefc46ed",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 2
@@ -105,6 +129,30 @@
       "writtenOn": "2019-10-30T14:29:20Z",
       "side": 0,
       "message": "Int32 will ignore top bits anyway.",
+      "range": {
+        "startLine": 4572,
+        "startChar": 27,
+        "endLine": 4572,
+        "endChar": 47
+      },
+      "revId": "0f872428065b819b915d32c28a0d1ff1562e97ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48480cc7_7b164cdc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4572,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-11T15:48:34Z",
+      "side": 0,
+      "message": "Again, it\u0027s Word32Sar that has to ignore the upper bits.",
+      "parentUuid": "4d839157_aefc46ed",
       "range": {
         "startLine": 4572,
         "startChar": 27,
