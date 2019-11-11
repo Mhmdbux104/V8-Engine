@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "245abf73_27490a09",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T12:13:39Z",
+      "side": 1,
+      "message": "In a future CL we should change this to return the pair \u003ccell, mask\u003e rather than using them as arguments.",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb09d54d_1ecd03c3",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 3
@@ -13,6 +36,93 @@
       "writtenOn": "2019-11-11T11:52:05Z",
       "side": 1,
       "message": "These (and the rest of these casts in this function) need to be UncheckedCast, the code crashes if the are CAST, I think because the casts them self use this RecordWrite builtin and so there ends up being a circular dependency.",
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfbdd1f_54ec07ce",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T12:13:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb09d54d_1ecd03c3",
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f35a374_7d5c254f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9325,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T12:13:39Z",
+      "side": 1,
+      "message": "nit: rename this to heap_object. Then object_arg can also go back to being object.",
+      "range": {
+        "startLine": 9325,
+        "startChar": 20,
+        "endLine": 9325,
+        "endChar": 26
+      },
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5158dfed_3a63ece0",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T12:13:39Z",
+      "side": 1,
+      "message": "Type is IntPtr in the definition below.",
+      "range": {
+        "startLine": 3143,
+        "startChar": 11,
+        "endLine": 3143,
+        "endChar": 16
+      },
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5088e241_7d48b581",
+        "filename": "src/codegen/tnode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-11T12:13:39Z",
+      "side": 1,
+      "message": "Why do we need it for ExternalReference when we don\u0027t need it for all the other types?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 62
+      },
       "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
