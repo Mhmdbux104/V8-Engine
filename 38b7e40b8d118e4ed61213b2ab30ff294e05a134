@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "361e683d_ce128fd9",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-11T08:17:52Z",
+      "side": 1,
+      "message": "Another aspect is balancing, iiuc the map currently relies on variance in hash bits to avoid degenerate trees?",
+      "parentUuid": "c66b5ce9_86fada6f",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 57
+      },
+      "revId": "38b7e40b8d118e4ed61213b2ab30ff294e05a134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "366893a1_d24ec519",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "38b7e40b8d118e4ed61213b2ab30ff294e05a134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde4dd48_15d40d67",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-11T08:17:52Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "366893a1_d24ec519",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 26
+      },
+      "revId": "38b7e40b8d118e4ed61213b2ab30ff294e05a134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
