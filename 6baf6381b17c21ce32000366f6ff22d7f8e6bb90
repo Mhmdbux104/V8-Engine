@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9187c218_76215e17",
+        "filename": "tools/clusterfuzz/v8_commands.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-11T07:32:11Z",
+      "side": 1,
+      "message": "These checks and inferences were previously done when parsing the options. The order doesn\u0027t really matter as long as things are checked before they are needed first time.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "6baf6381b17c21ce32000366f6ff22d7f8e6bb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e42c431_1bb7f997",
+        "filename": "tools/clusterfuzz/v8_commands.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-11T07:32:11Z",
+      "side": 1,
+      "message": "This is mostly copied code from the old run_d8.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "6baf6381b17c21ce32000366f6ff22d7f8e6bb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
