@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb09d54d_1ecd03c3",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-11T11:52:05Z",
+      "side": 1,
+      "message": "These (and the rest of these casts in this function) need to be UncheckedCast, the code crashes if the are CAST, I think because the casts them self use this RecordWrite builtin and so there ends up being a circular dependency.",
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
