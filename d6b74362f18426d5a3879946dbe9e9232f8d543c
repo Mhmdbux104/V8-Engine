@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5d56c17_f7c2b217",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-11T12:48:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "245abf73_27490a09",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb09d54d_1ecd03c3",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 3
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f5a44ed4_e97fa077",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9325,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-11T12:48:41Z",
+      "side": 1,
+      "message": "I prefer this way, heap_object is a bit confusing to me (unclear it\u0027s the object being passed to the function or another heap_object",
+      "parentUuid": "3f35a374_7d5c254f",
+      "range": {
+        "startLine": 9325,
+        "startChar": 20,
+        "endLine": 9325,
+        "endChar": 26
+      },
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5158dfed_3a63ece0",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 3
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "207bd5ea_56900c96",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-11T12:48:41Z",
+      "side": 1,
+      "message": "Yeah it is represented as IntPtr but is semantically an Int32 since it can\u0027t ever be larger than Int32 via the spec, I wanted to keep this specific in the comment (otherwise I\u0027d have removed the sentence entirely since the type now specifies it\u0027s IntPtr representation).",
+      "parentUuid": "5158dfed_3a63ece0",
+      "range": {
+        "startLine": 3143,
+        "startChar": 11,
+        "endLine": 3143,
+        "endChar": 16
+      },
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5088e241_7d48b581",
         "filename": "src/codegen/tnode.cc",
         "patchSetId": 3
@@ -126,6 +198,30 @@
       "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0994153_f406941e",
+        "filename": "src/codegen/tnode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-11T12:48:41Z",
+      "side": 1,
+      "message": "I wish I knew, doesn\u0027t work without it though.",
+      "parentUuid": "5088e241_7d48b581",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "d6b74362f18426d5a3879946dbe9e9232f8d543c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
