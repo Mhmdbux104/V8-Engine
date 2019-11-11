@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f781a44_2129473d",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-11-11T08:41:00Z",
+      "side": 1,
+      "message": "nit: I would extract method config_flags(option.nth)",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 300,
+        "endChar": 46
+      },
+      "revId": "66e32008bb0d7f3c4cff0a8c8da0965c92e36714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
