@@ -4807,6 +4807,8 @@ bool Genesis::InstallABunchOfRandomThings() {
     // cached_indices_or_match_info descriptor.
     {
       PropertyAttributes attribs = DONT_ENUM;
+
+      //
       {
         Descriptor d = Descriptor::DataField(
             isolate(),
@@ -4821,6 +4823,24 @@ bool Genesis::InstallABunchOfRandomThings() {
         Descriptor d = Descriptor::DataField(
             isolate(), factory()->regexp_result_names_symbol(),
             JSRegExpResult::kNamesIndex, attribs, Representation::Tagged());
+        initial_map->AppendDescriptor(isolate(), &d);
+      }
+
+      // regexp_input_index descriptor.
+      {
+        Descriptor d = Descriptor::DataField(
+            isolate(), factory()->regexp_result_regexp_input_symbol(),
+            JSRegExpResult::kRegExpInputIndex, attribs,
+            Representation::Tagged());
+        initial_map->AppendDescriptor(isolate(), &d);
+      }
+
+      // regexp_last_index descriptor.
+      {
+        Descriptor d = Descriptor::DataField(
+            isolate(), factory()->regexp_result_regexp_last_index_symbol(),
+            JSRegExpResult::kRegExpLastIndex, attribs,
+            Representation::Tagged());
         initial_map->AppendDescriptor(isolate(), &d);
       }
     }

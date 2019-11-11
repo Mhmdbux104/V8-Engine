@@ -1651,6 +1651,8 @@ extern class JSRegExpResult extends JSArray {
   // The below fields are for internal use only.
   cached_indices_or_match_info: JSRegExpResultIndices|RegExpMatchInfo;
   names: FixedArray|Undefined;
+  regexp_input: JSAny;
+  regexp_last_index: JSAny;
 }
 
 @hasSameInstanceTypeAsParent
