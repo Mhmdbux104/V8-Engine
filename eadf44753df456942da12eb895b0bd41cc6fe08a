@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43bb64b2_bd18fc02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-11T08:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b68b8a18_7065e106",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "eadf44753df456942da12eb895b0bd41cc6fe08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b979541_aa891fe4",
         "filename": "tools/clusterfuzz/v8_mock.js",
         "patchSetId": 1
