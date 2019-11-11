@@ -121,6 +121,9 @@ void ReadOnlyHeap::OnHeapTearDown() {
 }
 
 // static
+const ReadOnlyHeap* ReadOnlyHeap::Instance() { return shared_ro_heap_; }
+
+// static
 void ReadOnlyHeap::ClearSharedHeapForTest() {
 #ifdef V8_SHARED_RO_HEAP
   DCHECK_NOT_NULL(shared_ro_heap_);
