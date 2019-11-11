@@ -52,7 +52,8 @@ namespace regexp {
   }
 
   extern macro RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
-      implicit context: Context)(JSReceiver, RegExpMatchInfo, String):
+      implicit context:
+          Context)(JSReceiver, RegExpMatchInfo, String, constexpr bool):
       JSRegExpResult;
 
   extern transitioning macro
@@ -74,7 +75,8 @@ namespace regexp {
       isFastPath: constexpr bool): JSAny {
     const matchIndices: RegExpMatchInfo = RegExpPrototypeExecBodyWithoutResult(
         maybeRegexp, string, isFastPath) otherwise return Null;
-    return ConstructNewResultFromMatchInfo(maybeRegexp, matchIndices, string);
+    return ConstructNewResultFromMatchInfo(
+        maybeRegexp, matchIndices, string, isFastPath);
   }
 
   macro IsReceiverInitialRegExpPrototype(implicit context:

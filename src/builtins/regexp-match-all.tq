@@ -168,7 +168,7 @@ namespace regexp {
                   UnsafeCast<JSRegExp>(iteratingRegExp), iteratingString)
               otherwise IfNoMatch;
           match = ConstructNewResultFromMatchInfo(
-              iteratingRegExp, matchIndices, iteratingString);
+              iteratingRegExp, matchIndices, iteratingString, true);
           isFastRegExp = true;
         } else {
           match = RegExpExec(iteratingRegExp, iteratingString);

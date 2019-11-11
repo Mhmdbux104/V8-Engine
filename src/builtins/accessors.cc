@@ -851,9 +851,14 @@ void Accessors::RegExpResultIndicesGetter(
   HandleScope scope(isolate);
   Handle<JSRegExpResult> regexp_result(
       Handle<JSRegExpResult>::cast(Utils::OpenHandle(*info.Holder())));
-  Handle<Object> indices(
+  MaybeHandle<Object> indices(
       JSRegExpResult::GetAndCacheIndices(isolate, regexp_result));
-  info.GetReturnValue().Set(Utils::ToLocal(indices));
+  if (indices.is_null()) {
+    Handle<Object> result = isolate->factory()->undefined_value();
+    info.GetReturnValue().Set(Utils::ToLocal(result));
+  } else {
+    info.GetReturnValue().Set(Utils::ToLocal(indices.ToHandleChecked()));
+  }
 }
 
 Handle<AccessorInfo> Accessors::MakeRegExpResultIndicesInfo(Isolate* isolate) {
