@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9896fdc4_3e57d780",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-11T07:47:13Z",
+      "side": 1,
+      "message": "q: will this be removed as well in the future?",
+      "revId": "06967685f9aadddf2403697e9f890bddf6b95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e057d76c_ebce9d2e",
         "filename": "src/compiler/machine-graph-verifier.cc",
         "patchSetId": 4
@@ -22,6 +39,23 @@
       "revId": "06967685f9aadddf2403697e9f890bddf6b95280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "737ae8f3_1d109a32",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-11T07:47:13Z",
+      "side": 1,
+      "message": "Do you expect additional ones in the future? If not, should we change callsites to just check against kChangeTaggedToCompressed directly?",
+      "revId": "06967685f9aadddf2403697e9f890bddf6b95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
