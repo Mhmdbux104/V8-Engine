@@ -349,6 +349,8 @@
   V(_, promise_handled_by_symbol)                         \
   V(_, regexp_result_cached_indices_or_match_info_symbol) \
   V(_, regexp_result_names_symbol)                        \
+  V(_, regexp_result_regexp_input_symbol)                 \
+  V(_, regexp_result_regexp_last_index_symbol)            \
   V(_, sealed_symbol)                                     \
   V(_, stack_trace_symbol)                                \
   V(_, strict_function_transition_symbol)                 \

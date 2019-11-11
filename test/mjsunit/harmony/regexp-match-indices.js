@@ -104,6 +104,13 @@
   assertEquals(m.indices.groups, {'Z': [4, 5]})
 }
 
+// Test atomic regexp.
+{
+  const m = /undefined/.exec();
+
+  assertEquals(m.indices [[0, 9]]);
+}
+
 // Test deleting unrelated fields does not break.
 {
   const m = /undefined/.exec();
