@@ -3565,6 +3565,21 @@ void BytecodeGraphBuilder::VisitResumeGenerator() {
     }
   }
 
+  if (!skip_first_stack_check()) {
+    // Due to multiple conflicting ordering constraints in bytecode construction
+    // for generator functions, it is not possible to properly insert
+    // function-entry stack checks at all resume points there. Instead, we
+    // manually insert them here.
+    //
+    // TODO(chromium:1020031): A more systematic solution. Consider generating
+    // all function-entry stack checks during graph construction rather than in
+    // bytecode.
+    PrepareEagerCheckpoint();
+    Node* node =
+        NewNode(javascript()->StackCheck(StackCheckKind::kJSFunctionEntry));
+    environment()->RecordAfterState(node, Environment::kAttachFrameState);
+  }
+
   // Update the accumulator with the generator's input_or_debug_pos.
   Node* input_or_debug_pos =
       NewNode(javascript()->GeneratorRestoreInputOrDebugPos(), generator);
