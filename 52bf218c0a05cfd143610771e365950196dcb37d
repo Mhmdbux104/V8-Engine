@@ -22,6 +22,30 @@
       "revId": "52bf218c0a05cfd143610771e365950196dcb37d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f20c4598_edcb84fd",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-11T14:27:08Z",
+      "side": 1,
+      "message": "They don\u0027t really convert from Smi, they just happen to work for the bitpattern of Smi values. So I think the names and types are fine, we should just insert a corresponding bitcast (BitcastTaggedToWordForTagAndSmiBits) at the use-site. To enforce bitcasts in the future, we might also add a rule for these operators in machine-graph-verifier.cc.",
+      "parentUuid": "da6d7c28_13c50a7a",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 59
+      },
+      "revId": "52bf218c0a05cfd143610771e365950196dcb37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
