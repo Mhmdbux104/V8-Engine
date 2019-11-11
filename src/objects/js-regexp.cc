@@ -6,10 +6,11 @@
 
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/regexp/regexp.h"
 
 namespace v8 {
 namespace internal {
-Handle<JSArray> JSRegExpResult::GetAndCacheIndices(
+MaybeHandle<Object> JSRegExpResult::GetAndCacheIndices(
     Isolate* isolate, Handle<JSRegExpResult> regexp_result) {
   // Check for cached indices. We do a slow lookup and set of
   // the cached_indices_or_match_info and names fields just in
@@ -19,14 +20,39 @@ Handle<JSArray> JSRegExpResult::GetAndCacheIndices(
                   isolate->factory()
                       ->regexp_result_cached_indices_or_match_info_symbol())
           .ToHandleChecked());
-  if (indices_or_match_info->IsRegExpMatchInfo()) {
+  if (indices_or_match_info->IsJSRegExp()) {
     // Build and cache indices for next lookup.
     // TODO(joshualitt): Instead of caching the indices, we could call
     // ReconfigureToDataProperty on 'indices' setting its value to this
     // newly created array. However, care would have to be taken to ensure
     // a new map is not created each time.
-    Handle<RegExpMatchInfo> match_info(
-        RegExpMatchInfo::cast(*indices_or_match_info), isolate);
+    Handle<JSRegExp> regexp(JSRegExp::cast(*indices_or_match_info), isolate);
+    Handle<Object> input_object(
+        GetProperty(isolate, regexp_result,
+                    isolate->factory()->regexp_result_regexp_input_symbol())
+            .ToHandleChecked());
+    Handle<String> subject(String::cast(*input_object), isolate);
+    Handle<Object> last_index_object(
+        GetProperty(
+            isolate, regexp_result,
+            isolate->factory()->regexp_result_regexp_last_index_symbol())
+            .ToHandleChecked());
+
+    int last_index = Smi::ToInt(Smi::cast(*last_index_object));
+    int capture_count = regexp->CaptureCount();
+    int capture_register_count = (capture_count + 1) * 2;
+    Handle<RegExpMatchInfo> match_info =
+        isolate->factory()->NewRegExpMatchInfo();
+    match_info = RegExpMatchInfo::ReserveCaptures(isolate, match_info,
+                                                  capture_register_count);
+    match_info->SetNumberOfCaptureRegisters(capture_register_count);
+
+    Handle<Object> result;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        RegExp::Exec(isolate, regexp, subject, last_index, match_info), Object);
+    DCHECK_EQ(*result, *match_info);
+
     Handle<Object> maybe_names(
         GetProperty(isolate, regexp_result,
                     isolate->factory()->regexp_result_names_symbol())
