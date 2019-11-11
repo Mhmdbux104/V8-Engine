@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90335de7_7f014aae",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9801,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-11-11T20:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acbfb4fa_1e5d8552",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b17e136_117e8872",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "7be33061_7dc23868",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2609,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-11-11T20:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b17e136_117e8872",
+      "range": {
+        "startLine": 2609,
+        "startChar": 8,
+        "endLine": 2609,
+        "endChar": 14
+      },
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1106152a_3ac7194b",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 4
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "4e096f89_b5185500",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-11-11T20:18:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary we\u0027ll never return anything less than -1",
+      "parentUuid": "1106152a_3ac7194b",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b07c92f_f13375ac",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b62633_069ca215",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-11-11T20:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b07c92f_f13375ac",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "12f0e78f_eb2578e6",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-11-11T20:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5778c869_e3f84de7",
+      "range": {
+        "startLine": 324,
+        "startChar": 60,
+        "endLine": 324,
+        "endChar": 69
+      },
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea6f9ba6_7f85b9f6",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 4
@@ -113,6 +215,24 @@
       "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b361023_94813431",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-11-11T20:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6f9ba6_7f85b9f6",
+      "revId": "4c97aed3356411bdf42a71262cfd419854aa40e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
