@@ -1330,20 +1330,8 @@ action("v8_dump_build_config") {
 # Source Sets (aka static libraries)
 #
 
-source_set("v8_maybe_snapshot") {
-  if (v8_use_external_startup_data) {
-    public_deps = [
-      ":v8_external_snapshot",
-    ]
-  } else {
-    public_deps = [
-      ":v8_snapshot",
-    ]
-  }
-}
-
-if (!v8_use_external_startup_data) {
-  v8_source_set("v8_snapshot") {
+v8_source_set("v8_snapshot") {
+  if (!v8_use_external_startup_data) {
     # Only targets in this file and the top-level visibility target can
     # depend on this.
     visibility = [
@@ -1375,11 +1363,7 @@ if (!v8_use_external_startup_data) {
     }
 
     configs = [ ":internal_config" ]
-  }
-}
-
-if (v8_use_external_startup_data) {
-  v8_source_set("v8_external_snapshot") {
+  } else {
     visibility = [ ":*" ]  # Only targets in this file can depend on this.
 
     deps = [
@@ -3716,7 +3700,7 @@ v8_static_library("wee8") {
     ":v8_libbase",
     ":v8_libplatform",
     ":v8_libsampler",
-    ":v8_maybe_snapshot",
+    ":v8_snapshot",
     "//build/win:default_exe_manifest",
   ]
 
@@ -4016,7 +4000,7 @@ if (is_component_build) {
 
     public_deps = [
       ":v8_base",
-      ":v8_maybe_snapshot",
+      ":v8_snapshot",
     ]
 
     configs = [ ":internal_config" ]
@@ -4037,7 +4021,7 @@ if (is_component_build) {
       ":v8_base",
       ":v8_headers",
       ":v8_initializers",
-      ":v8_maybe_snapshot",
+      ":v8_snapshot",
     ]
 
     configs = [ ":internal_config" ]
@@ -4048,7 +4032,7 @@ if (is_component_build) {
   group("v8") {
     public_deps = [
       ":v8_base",
-      ":v8_maybe_snapshot",
+      ":v8_snapshot",
     ]
 
     public_configs = [ ":external_config" ]
@@ -4062,7 +4046,7 @@ if (is_component_build) {
       ":torque_ls_base",
       ":v8_base",
       ":v8_initializers",
-      ":v8_maybe_snapshot",
+      ":v8_snapshot",
     ]
 
     public_configs = [ ":external_config" ]
