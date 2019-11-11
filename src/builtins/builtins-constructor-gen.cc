@@ -185,6 +185,7 @@ TNode<JSObject> ConstructorBuiltinsAssembler::EmitFastNewObject(
   Goto(call_runtime);
 
   BIND(&fast);
+  GotoIfNot(HasPrototypeSlot(CAST(new_target)), call_runtime);
 
   // Load the initial map and verify that it's in fact a map.
   TNode<Object> initial_map_or_proto =
