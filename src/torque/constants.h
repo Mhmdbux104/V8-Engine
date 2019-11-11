@@ -39,6 +39,7 @@ static const char* const CONST_STRING_TYPE_STRING = "constexpr string";
 static const char* const STRING_TYPE_STRING = "String";
 static const char* const NUMBER_TYPE_STRING = "Number";
 static const char* const BUILTIN_POINTER_TYPE_STRING = "BuiltinPtr";
+static const char* const BINT_TYPE_STRING = "bint";
 static const char* const INTPTR_TYPE_STRING = "intptr";
 static const char* const UINTPTR_TYPE_STRING = "uintptr";
 static const char* const INT32_TYPE_STRING = "int32";

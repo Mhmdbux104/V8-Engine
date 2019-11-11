@@ -497,6 +497,9 @@ class StructType final : public AggregateType {
   static base::Optional<const Type*> MatchUnaryGeneric(const StructType* type,
                                                        GenericType* generic);
 
+  // Returns the sum of the size of all members. Does not validate alignment.
+  size_t PackedSize() const;
+
  private:
   friend class TypeOracle;
   StructType(Namespace* nspace, const StructDeclaration* decl,

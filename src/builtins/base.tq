@@ -157,7 +157,7 @@ type CallableJSProxy extends JSProxy;
 
 type Callable = JSFunction|JSBoundFunction|CallableJSProxy|CallableApiObject;
 
-type ElementsKind generates 'TNode<Int32T>' constexpr 'ElementsKind';
+type ElementsKind extends int32 constexpr 'ElementsKind';
 type LanguageMode extends Smi constexpr 'LanguageMode';
 type ExtractFixedArrayFlags
     generates 'TNode<Smi>'
