@@ -46,6 +46,30 @@
       "revId": "52bf218c0a05cfd143610771e365950196dcb37d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb74647b_21696cee",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-11-11T18:11:40Z",
+      "side": 1,
+      "message": "Added the Bitcast, thanks for the pointer.",
+      "parentUuid": "f20c4598_edcb84fd",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 59
+      },
+      "revId": "52bf218c0a05cfd143610771e365950196dcb37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
