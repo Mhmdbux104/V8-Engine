@@ -52,6 +52,24 @@
       "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0985dfad_3323b288",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-11T15:53:14Z",
+      "side": 1,
+      "message": "I think classes that don\u0027t have a fixed size shouldn\u0027t define kSize, so not emitting this for classes with array fields seems right. In-object properties are very different from normal array fields, especially since they always come last, even in sub-classes. I\u0027m not sure we\u0027ll ever be able to express them properly without some baked-in logic.\nFor JSObject, I think we should get what we want by having a concept of shapes (like a subclass of JSObject but with a specific map) that have kSize and everything else doesn\u0027t.",
+      "parentUuid": "e29c2236_73ae613a",
+      "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
