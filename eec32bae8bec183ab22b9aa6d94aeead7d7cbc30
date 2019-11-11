@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13f8469b_a5975b69",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-11T23:42:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you update InvalidateOnePrototypeValidityCellInternal to drop the dependent caches instead?\nPlease add additional tests to check that invalidation properly works.",
+      "revId": "eec32bae8bec183ab22b9aa6d94aeead7d7cbc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb31e4a1_31b45df3",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-11T23:42:39Z",
+      "side": 1,
+      "message": "This can use some comments.",
+      "revId": "eec32bae8bec183ab22b9aa6d94aeead7d7cbc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f57c619_3a1fc229",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-11T23:42:39Z",
+      "side": 1,
+      "message": "Why is result-\u003elength() \u003d\u003d add_keys_num_ necessary? Are you trying to disable this optimization if there are shadowed keys? If so: What about computing the prototype chain enumerable keys (including shadowing) independent of the receiver keys and then merging those afterwards? That would make this apply much more broadly; in particular when you enumerate of class like prototype chains with method overriding. You anyway need to merge later (as you do) since the receiver might acquire more properties later.",
+      "revId": "eec32bae8bec183ab22b9aa6d94aeead7d7cbc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41dd2d97_58e3b9b4",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-11T23:42:39Z",
+      "side": 1,
+      "message": "Handle\u003cMap\u003e map(prototype.map(), isolate_);",
+      "revId": "eec32bae8bec183ab22b9aa6d94aeead7d7cbc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6f0bd9_776775bd",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-11T23:42:39Z",
+      "side": 1,
+      "message": "If you extract this into a helper function you can simplify this code a little:\n\nint add_key(Object key, FixedArray combined_keys, int own, int target) {\n  for (let i \u003d 0; i \u003c own; i++) {\n    if (combined_keys.get(i) \u003d\u003d key) return 0;\n  }\n  combined_keys.set(target, key);\n  return 1;\n}\n\nnon_duplicated_prototype_keys_length +\u003d add_key(key, combined, own, own+non_duplicated...);\n\nYou can use a DisallowHeapAllocation scope to avoid handles while copying around.",
+      "revId": "eec32bae8bec183ab22b9aa6d94aeead7d7cbc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61fa4bb4_f95ad43b",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-11T23:42:39Z",
+      "side": 1,
+      "message": "You can also support the case were EnumLength() !\u003d NumberOfOwnDescriptors() by doing the own/masking lookup in the descriptor array rather than in the \"own\" part of the already generated result. It would be good to broaden the fast path.",
+      "revId": "eec32bae8bec183ab22b9aa6d94aeead7d7cbc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
