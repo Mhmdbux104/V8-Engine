@@ -601,6 +601,30 @@
       "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3349e69d_f3825a91",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-11T09:10:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09f10541_d7d7336d",
+      "range": {
+        "startLine": 286,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 7
+      },
+      "revId": "db51ef8963a8ba9088e5892bbc4f60fcfbdae731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
