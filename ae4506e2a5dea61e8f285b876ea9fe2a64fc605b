@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a91aefa1_f867e854",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-11-12T16:35:49Z",
+      "side": 1,
+      "message": "Did you mean to delete this? It looks unused now?",
+      "revId": "ae4506e2a5dea61e8f285b876ea9fe2a64fc605b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
