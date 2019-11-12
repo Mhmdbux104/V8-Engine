@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d8e01e_e420c001",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-12T00:01:42Z",
+      "side": 1,
+      "message": "Can\u0027t you make the fast case simply dependent on HasPrototypeSlot(...) which implies JS_FUNCTION_TYPE according to the change below?",
+      "revId": "0139374d053d730f439aa00eafd9a36d06d85b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
