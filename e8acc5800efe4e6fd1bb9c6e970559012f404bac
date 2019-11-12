@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab52da29_5cb24365",
+        "filename": "src/builtins/bigint.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-12T16:41:31Z",
+      "side": 1,
+      "message": "The throwing BigIntAdd is used only by the generic Add builtin. I added a corresponding versio nof BigIntSubtract and have the generic Subtract tail call into that. Thanks for the hint!",
+      "parentUuid": "3614bf53_83872dab",
+      "revId": "e8acc5800efe4e6fd1bb9c6e970559012f404bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e57109cd_98a532ac",
         "filename": "src/ic/binary-op-assembler.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1adb4a51_6fdb37ee",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-12T16:41:31Z",
+      "side": 1,
+      "message": "Changed the label. Yes, that should be kBigIntAddNoThrow here, which does not do input checks.",
+      "parentUuid": "e57109cd_98a532ac",
+      "revId": "e8acc5800efe4e6fd1bb9c6e970559012f404bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ab0c76c_e6b54bba",
         "filename": "src/ic/binary-op-assembler.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "e8acc5800efe4e6fd1bb9c6e970559012f404bac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05430cd_3473cb2e",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-12T16:41:31Z",
+      "side": 1,
+      "message": "It\u0027s not. fixed.",
+      "parentUuid": "8ab0c76c_e6b54bba",
+      "revId": "e8acc5800efe4e6fd1bb9c6e970559012f404bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
