@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2acb95fd_cbb7f3d8",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-12T16:17:44Z",
+      "side": 0,
+      "message": "Can we keep this check for non-wasm backing stores? (based on is_wasm_memory) And relax EQ to LE for wasm backing stores?\n\nAlso, how about turning them into CHECKS?",
+      "range": {
+        "startLine": 633,
+        "startChar": 2,
+        "endLine": 633,
+        "endChar": 11
+      },
+      "revId": "c9600b4b3dfc699bfb5f1bf3d7637a28e4942602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
