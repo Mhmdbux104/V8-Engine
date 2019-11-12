@@ -163,12 +163,13 @@ namespace regexp {
       let isFastRegExp: bool = false;
       try {
         if (IsFastRegExpPermissive(iteratingRegExp)) {
+          const regexp = UnsafeCast<JSRegExp>(iteratingRegExp);
+          const lastIndex = LoadLastIndex(regexp, true);
           const matchIndices: RegExpMatchInfo =
-              RegExpPrototypeExecBodyWithoutResultFast(
-                  UnsafeCast<JSRegExp>(iteratingRegExp), iteratingString)
+              RegExpPrototypeExecBodyWithoutResultFast(regexp, iteratingString)
               otherwise IfNoMatch;
           match = ConstructNewResultFromMatchInfo(
-              iteratingRegExp, matchIndices, iteratingString);
+              iteratingRegExp, matchIndices, iteratingString, lastIndex);
           isFastRegExp = true;
         } else {
           match = RegExpExec(iteratingRegExp, iteratingString);

@@ -27,7 +27,7 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   // and input string.
   TNode<JSRegExpResult> AllocateRegExpResult(
       TNode<Context> context, TNode<Smi> length, TNode<Smi> index,
-      TNode<String> input, TNode<RegExpMatchInfo> match_info,
+      TNode<String> input, TNode<JSRegExp> regexp, TNode<Object> last_index,
       TNode<FixedArray>* elements_out = nullptr);
 
   TNode<Object> FastLoadLastIndexBeforeSmiCheck(TNode<JSRegExp> regexp);
@@ -63,11 +63,13 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
 
   TNode<JSRegExpResult> ConstructNewResultFromMatchInfo(
       TNode<Context> context, TNode<JSReceiver> maybe_regexp,
-      TNode<RegExpMatchInfo> match_info, TNode<String> string);
+      TNode<RegExpMatchInfo> match_info, TNode<String> string,
+      TNode<Object> last_index);
 
   TNode<RegExpMatchInfo> RegExpPrototypeExecBodyWithoutResult(
       TNode<Context> context, TNode<JSReceiver> maybe_regexp,
-      TNode<String> string, const bool is_fastpath, Label* if_didnotmatch);
+      TNode<String> string, TNode<Object> last_index, const bool is_fastpath,
+      Label* if_didnotmatch);
 
   // Fast path check logic.
   //

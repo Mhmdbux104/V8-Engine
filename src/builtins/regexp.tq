@@ -52,18 +52,23 @@ namespace regexp {
   }
 
   extern macro RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
-      implicit context: Context)(JSReceiver, RegExpMatchInfo, String):
+      implicit context: Context)(JSReceiver, RegExpMatchInfo, String, Object):
       JSRegExpResult;
 
   extern transitioning macro
+  RegExpBuiltinsAssembler::LoadLastIndex(implicit context: Context)(
+      Object, constexpr bool): Object;
+
+  extern transitioning macro
   RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
-      implicit context: Context)(JSReceiver, String, constexpr bool):
+      implicit context: Context)(JSReceiver, String, Object, constexpr bool):
       RegExpMatchInfo labels IfDidNotMatch;
 
   transitioning macro RegExpPrototypeExecBodyWithoutResultFast(
       implicit context: Context)(regexp: JSRegExp, string: String):
       RegExpMatchInfo labels IfDidNotMatch {
-    return RegExpPrototypeExecBodyWithoutResult(regexp, string, true)
+    const lastIndex = LoadLastIndex(regexp, true);
+    return RegExpPrototypeExecBodyWithoutResult(regexp, string, lastIndex, true)
         otherwise IfDidNotMatch;
   }
 
@@ -72,9 +77,11 @@ namespace regexp {
   transitioning macro RegExpPrototypeExecBody(implicit context: Context)(
       maybeRegexp: JSReceiver, string: String,
       isFastPath: constexpr bool): JSAny {
+    const lastIndex = LoadLastIndex(maybeRegexp, isFastPath);
     const matchIndices: RegExpMatchInfo = RegExpPrototypeExecBodyWithoutResult(
-        maybeRegexp, string, isFastPath) otherwise return Null;
-    return ConstructNewResultFromMatchInfo(maybeRegexp, matchIndices, string);
+        maybeRegexp, string, lastIndex, isFastPath) otherwise return Null;
+    return ConstructNewResultFromMatchInfo(
+        maybeRegexp, matchIndices, string, lastIndex);
   }
 
   macro IsReceiverInitialRegExpPrototype(implicit context:
