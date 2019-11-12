@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eef674fc_e961250c",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-12T11:27:34Z",
+      "side": 1,
+      "message": "This is required on both branches. See errors on previous patchset. Or from local testing without external startup data:\nIn file included from gen/snapshot.cc:6:\nIn file included from ../../src/snapshot/snapshot.h:8:\nIn file included from ../../src/snapshot/partial-serializer.h:9:\nIn file included from ../../src/snapshot/serializer.h:10:\n../../src/execution/isolate.h:40:10: fatal error: \u0027unicode/uversion.h\u0027 file not found\n#include \"unicode/uversion.h\"  // Define U_ICU_NAMESPACE.",
+      "range": {
+        "startLine": 1390,
+        "startChar": 11,
+        "endLine": 1390,
+        "endChar": 26
+      },
+      "revId": "c91c304bba915416eb019bfed8c34ce32baa81d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

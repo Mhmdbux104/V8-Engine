@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cff92771_a7a7ae2e",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-12T11:27:34Z",
+      "side": 0,
+      "message": "I could just drop that testing locally without !v8_use_external_startup_data",
+      "range": {
+        "startLine": 1425,
+        "startChar": 4,
+        "endLine": 1426,
+        "endChar": 40
+      },
+      "revId": "e207845060f877ae4d201778a46d021012509bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
