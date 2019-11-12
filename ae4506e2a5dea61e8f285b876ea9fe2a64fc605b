@@ -16,6 +16,24 @@
       "revId": "ae4506e2a5dea61e8f285b876ea9fe2a64fc605b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71b377f_19efb6c4",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-12T16:45:25Z",
+      "side": 1,
+      "message": "Argh thought I\u0027d deleted it, good catch thanks. I\u0027ll upload another CL.",
+      "parentUuid": "a91aefa1_f867e854",
+      "revId": "ae4506e2a5dea61e8f285b876ea9fe2a64fc605b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
