@@ -5,16 +5,17 @@
 #include "src/inspector/v8-inspector-protocol-encoding.h"
 
 #include <cmath>
-#include "../../third_party/inspector_protocol/encoding/encoding.h"
+#include <locale>
+#include "../../third_party/inspector_protocol/crdtp/json.h"
 #include "src/numbers/conversions.h"
 #include "src/utils/vector.h"
 
 namespace v8_inspector {
 namespace {
-using IPEStatus = ::v8_inspector_protocol_encoding::Status;
-using ::v8_inspector_protocol_encoding::span;
+using IPEStatus = v8_crdtp::Status;
+using v8_crdtp::span;
 
-class Platform : public ::v8_inspector_protocol_encoding::json::Platform {
+class Platform : public v8_crdtp::json::Platform {
  public:
   bool StrToD(const char* str, double* result) const override {
     *result = v8::internal::StringToDouble(str, v8::internal::NO_FLAGS);
