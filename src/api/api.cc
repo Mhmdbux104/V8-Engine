@@ -7352,7 +7352,7 @@ std::shared_ptr<i::BackingStore> LookupOrCreateBackingStore(
   // Try to lookup a previously-registered backing store in the global
   // registry. If found, use that instead of wrapping an embedder allocation.
   std::shared_ptr<i::BackingStore> backing_store =
-      i::GlobalBackingStoreRegistry::Lookup(data, byte_length);
+      i::GlobalBackingStoreRegistry::Lookup(data);
 
   if (backing_store) {
     // Check invariants for a previously-found backing store.

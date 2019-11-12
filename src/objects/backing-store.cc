@@ -621,16 +621,16 @@ void GlobalBackingStoreRegistry::Unregister(BackingStore* backing_store) {
 }
 
 std::shared_ptr<BackingStore> GlobalBackingStoreRegistry::Lookup(
-    void* buffer_start, size_t length) {
+    void* buffer_start) {
   base::MutexGuard scope_lock(&impl()->mutex_);
-  TRACE_BS("BS:lookup   mem=%p (%zu bytes)\n", buffer_start, length);
   const auto& result = impl()->map_.find(buffer_start);
   if (result == impl()->map_.end()) {
     return std::shared_ptr<BackingStore>();
   }
   auto backing_store = result->second.lock();
+  TRACE_BS("BS:lookup   mem=%p (%zu bytes)\n", buffer_start,
+           backing_store->byte_length());
   DCHECK_EQ(buffer_start, backing_store->buffer_start());
-  DCHECK_EQ(length, backing_store->byte_length());
   return backing_store;
 }
 

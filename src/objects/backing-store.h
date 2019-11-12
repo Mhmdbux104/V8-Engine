@@ -200,8 +200,7 @@ class GlobalBackingStoreRegistry {
   static void Register(std::shared_ptr<BackingStore> backing_store);
 
   // Look up a backing store based on the {buffer_start} pointer.
-  static std::shared_ptr<BackingStore> Lookup(void* buffer_start,
-                                              size_t length);
+  static std::shared_ptr<BackingStore> Lookup(void* buffer_start);
 
  private:
   friend class BackingStore;
