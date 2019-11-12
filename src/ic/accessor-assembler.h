@@ -346,12 +346,12 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   // KeyedLoadIC_Generic implementation.
 
   void GenericElementLoad(Node* receiver, TNode<Map> receiver_map,
-                          SloppyTNode<Int32T> instance_type, Node* index,
+                          TNode<Int32T> instance_type, TNode<IntPtrT> index,
                           Label* slow);
 
   enum UseStubCache { kUseStubCache, kDontUseStubCache };
   void GenericPropertyLoad(Node* receiver, TNode<Map> receiver_map,
-                           SloppyTNode<Int32T> instance_type,
+                           TNode<Int32T> instance_type,
                            const LoadICParameters* p, Label* slow,
                            UseStubCache use_stub_cache = kUseStubCache);
 
@@ -382,11 +382,11 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   // returns updated properties backing store.
   Node* ExtendPropertiesBackingStore(Node* object, Node* index);
 
-  void EmitFastElementsBoundsCheck(Node* object, Node* elements,
-                                   Node* intptr_index,
+  void EmitFastElementsBoundsCheck(Node* object, TNode<FixedArrayBase> elements,
+                                   TNode<IntPtrT> intptr_index,
                                    Node* is_jsarray_condition, Label* miss);
   void EmitElementLoad(Node* object, TNode<Word32T> elements_kind,
-                       SloppyTNode<IntPtrT> key, Node* is_jsarray_condition,
+                       TNode<IntPtrT> key, Node* is_jsarray_condition,
                        Label* if_hole, Label* rebox_double,
                        Variable* var_double_value,
                        Label* unimplemented_elements_kind, Label* out_of_bounds,

@@ -189,7 +189,7 @@ class LoadIC : public IC {
  protected:
   // Update the inline cache and the global stub cache based on the
   // lookup result.
-  void UpdateCaches(LookupIterator* lookup);
+  void UpdateCaches(LookupIterator* lookup, Handle<Name> name);
 
  private:
   Handle<Object> ComputeHandler(LookupIterator* lookup);
