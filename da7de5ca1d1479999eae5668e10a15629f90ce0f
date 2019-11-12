@@ -34,6 +34,24 @@
       "revId": "da7de5ca1d1479999eae5668e10a15629f90ce0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74eb8e32_3f1c602a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T11:24:17Z",
+      "side": 1,
+      "message": "A short comment wouldn\u0027t hurt :) Thanks.",
+      "parentUuid": "fb394f5f_82c1fe35",
+      "revId": "da7de5ca1d1479999eae5668e10a15629f90ce0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
