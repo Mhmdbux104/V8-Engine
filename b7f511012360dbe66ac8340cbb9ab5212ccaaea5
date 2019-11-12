@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1cd4cdc2_3e641f3b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-12T13:37:30Z",
+      "side": 1,
+      "message": "Thanks, I made the replacement though didn\u0027t follow up on the reversal idea for now.",
+      "parentUuid": "854d678f_9cfad4cc",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb3d5240_f2b38c9f",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -108,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "aade949a_4242a838",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-12T13:37:30Z",
+      "side": 1,
+      "message": "Right on, I\u0027ll do that, thanks! I made it more complex so I could follow the spirit of the first proposal (\"Only save to the environment at points within the try range if you know you missed the start of the range for whatever reason.\"). I agree it\u0027s simpler just to allow additional merges into the jump target environment.",
+      "parentUuid": "3b33be3c_56ef6cfa",
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70700b37_7ee49bd0",
         "filename": "test/mjsunit/regress/regress-crbug-1017159.js",
         "patchSetId": 2
@@ -128,6 +164,30 @@
       "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "490e335c_86c6e383",
+        "filename": "test/mjsunit/regress/regress-crbug-1017159.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-12T13:37:30Z",
+      "side": 1,
+      "message": "Oh yeah, that\u0027s fine. I momentarily forgot that thx to --future runs we\u0027ll get coverage on this until we turn it on by default.",
+      "parentUuid": "70700b37_7ee49bd0",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "b7f511012360dbe66ac8340cbb9ab5212ccaaea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
