@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2084ec77_cb06b47d",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-12T10:45:59Z",
+      "side": 1,
+      "message": "nit: \"waitForWasmScript\" (it\u0027s just one now).\n\nAlso, you don\u0027t need to get the source here. That will simplify this function a lot (no more explicit promises). Also no need for the \"num\" variable. Just return when you got the wasm script. Instead of storing the id in a global, you can just return that script id.",
+      "revId": "f07e8894580215cfa461e74888ef8280f5434f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

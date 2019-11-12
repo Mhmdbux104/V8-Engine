@@ -137,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "1da8fc5b_be074b97",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-12T10:45:59Z",
+      "side": 1,
+      "message": "Thanks. Can we reuse {ClearStepping} here? Not sure what the effect of {ClearOneShot} would be in JS.",
+      "parentUuid": "ba70253e_d87a3ec6",
+      "range": {
+        "startLine": 869,
+        "startChar": 6,
+        "endLine": 876,
+        "endChar": 33
+      },
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1c88678_39af8954",
         "filename": "src/debug/debug.cc",
         "patchSetId": 8
@@ -219,6 +243,24 @@
       "side": 1,
       "message": "I think we need this to decouple StepIn within Wasm and from Javacsript to Wasm but I\u0027m not strongly against remove it.",
       "parentUuid": "26205025_1ffb2151",
+      "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c22878_b8e86382",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-12T10:45:59Z",
+      "side": 1,
+      "message": "I see that you removed it without apparent issues. Do you still see any (future) problems because of the removal?",
+      "parentUuid": "896a14d3_2ac2a775",
       "revId": "23f7279e94177669cfcd22281cd0aa1c4235d208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
