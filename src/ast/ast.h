@@ -1673,7 +1673,10 @@ class Property final : public Expression {
       }
     }
     bool super_access = property->IsSuperAccess();
-    return (property->key()->IsPropertyName())
+    Expression* key = property->key();
+    bool use_named_load = key->IsStringLiteral() &&
+                          !key->AsLiteral()->AsRawString()->IsIntegerIndex();
+    return use_named_load
                ? (super_access ? NAMED_SUPER_PROPERTY : NAMED_PROPERTY)
                : (super_access ? KEYED_SUPER_PROPERTY : KEYED_PROPERTY);
   }
