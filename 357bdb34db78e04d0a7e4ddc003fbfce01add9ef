@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1232bdad_149a92d3",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T14:49:29Z",
+      "side": 1,
+      "message": "Why not inline this above? The current structure is a bit weird where this updates current_ and Advance updates current_value_.",
+      "revId": "357bdb34db78e04d0a7e4ddc003fbfce01add9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
