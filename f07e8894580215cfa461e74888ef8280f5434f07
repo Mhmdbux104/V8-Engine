@@ -16,6 +16,24 @@
       "revId": "f07e8894580215cfa461e74888ef8280f5434f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "679e5bf6_b193588c",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-12T18:33:37Z",
+      "side": 1,
+      "message": "Done. Thanks for very detailed instruction 😊",
+      "parentUuid": "2084ec77_cb06b47d",
+      "revId": "f07e8894580215cfa461e74888ef8280f5434f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
