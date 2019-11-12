@@ -216,16 +216,15 @@ void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
     }
     OptimizedCompilationInfo* info = job->compilation_info();
     Handle<JSFunction> function(*info->closure(), isolate_);
-    if (function->HasOptimizedCode()) {
-      if (FLAG_trace_concurrent_recompilation) {
-        PrintF("  ** Aborting compilation for ");
-        function->ShortPrint();
-        PrintF(" as it has already been optimized.\n");
-      }
-      DisposeCompilationJob(job, false);
-    } else {
-      Compiler::FinalizeOptimizedCompilationJob(job, isolate_);
-    }
+    // if (function->HasOptimizedCode()) {
+    //   if (FLAG_trace_concurrent_recompilation) {
+    //     PrintF("  ** Aborting compilation for ");
+    //     function->ShortPrint();
+    //     PrintF(" as it has already been optimized.\n");
+    //   }
+    //   DisposeCompilationJob(job, false);
+    // } else
+    { Compiler::FinalizeOptimizedCompilationJob(job, isolate_); }
   }
 }
 

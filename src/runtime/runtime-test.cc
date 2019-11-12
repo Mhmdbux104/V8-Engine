@@ -323,6 +323,70 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_ReoptimizeFunctionOnNextCall) {
+  HandleScope scope(isolate);
+
+  // This function is used by fuzzers, ignore calls with bogus arguments count.
+  if (args.length() != 1) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  // This function is used by fuzzers to get coverage for optimizations
+  // in compiler. Ignore calls on non-function objects to avoid runtime errors.
+  CONVERT_ARG_HANDLE_CHECKED(Object, function_object, 0);
+  if (!function_object->IsJSFunction()) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
+
+  // The following conditions were lifted (in part) from the DCHECK inside
+  // JSFunction::MarkForOptimization().
+
+  if (!function->shared().allows_lazy_compilation()) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  // If function isn't compiled, compile it now.
+  IsCompiledScope is_compiled_scope(function->shared().is_compiled_scope());
+  if (!is_compiled_scope.is_compiled() &&
+      !Compiler::Compile(function, Compiler::CLEAR_EXCEPTION,
+                         &is_compiled_scope)) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  if (!FLAG_opt || (function->shared().optimization_disabled() &&
+                    function->shared().disable_optimization_reason() ==
+                        BailoutReason::kNeverOptimize)) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  if (function->shared().HasAsmWasmData()) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  if (FLAG_testing_d8_test_runner) {
+    PendingOptimizationTable::MarkedForOptimization(isolate, function);
+  }
+
+  if (FLAG_trace_opt) {
+    PrintF("[marking ");
+    function->ShortPrint();
+    PrintF(" for reoptimization]\n");
+  }
+
+  // This function may not have been lazily compiled yet, even though its shared
+  // function has.
+  if (!function->is_compiled()) {
+    DCHECK(function->shared().IsInterpreted());
+    function->set_code(*BUILTIN_CODE(isolate, InterpreterEntryTrampoline));
+  }
+
+  JSFunction::EnsureFeedbackVector(function);
+  Compiler::CompileReoptimized(function);
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 namespace {
 
 bool EnsureFeedbackVector(Handle<JSFunction> function) {

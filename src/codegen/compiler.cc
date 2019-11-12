@@ -799,7 +799,7 @@ bool GetOptimizedCodeLater(OptimizedCompilationJob* job, Isolate* isolate) {
 }
 
 MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
-                                   ConcurrencyMode mode,
+                                   ConcurrencyMode mode, bool use_cache = true,
                                    BailoutId osr_offset = BailoutId::None(),
                                    JavaScriptFrame* osr_frame = nullptr) {
   Isolate* isolate = function->GetIsolate();
@@ -828,8 +828,8 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   }
 
   Handle<Code> cached_code;
-  if (GetCodeFromOptimizedCodeCache(function, osr_offset)
-          .ToHandle(&cached_code)) {
+  if (use_cache && GetCodeFromOptimizedCodeCache(function, osr_offset)
+                       .ToHandle(&cached_code)) {
     if (FLAG_trace_opt) {
       PrintF("[found optimized code for ");
       function->ShortPrint();
@@ -843,6 +843,10 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
 
   // Reset profiler ticks, function is no longer considered hot.
   DCHECK(shared->is_compiled());
+  if (function->feedback_vector().invocations_until_last_tier() > 0) {
+    function->feedback_vector().set_invocations_until_last_tier(
+        function->feedback_vector().invocation_count() * 50);
+  }
   function->feedback_vector().set_profiler_ticks(0);
 
   VMState<COMPILER> state(isolate);
@@ -1463,6 +1467,59 @@ bool Compiler::FinalizeBackgroundCompileTask(
   DCHECK(!isolate->has_pending_exception());
   DCHECK(shared_info->is_compiled());
   return true;
+}
+
+bool Compiler::CompileReoptimized(Handle<JSFunction> function) {
+  Isolate* isolate = function->GetIsolate();
+  ConcurrencyMode mode = (isolate->concurrent_recompilation_enabled() &&
+                          !isolate->bootstrapper()->IsActive())
+                             ? ConcurrencyMode::kConcurrent
+                             : ConcurrencyMode::kNotConcurrent;
+  MaybeHandle<Code> maybe_code = GetOptimizedCode(function, mode, false);
+  Handle<Code> code;
+  if (mode == ConcurrencyMode::kNotConcurrent && maybe_code.ToHandle(&code)) {
+    function->set_code(*code);
+  }
+  return !maybe_code.is_null();
+  // Handle<SharedFunctionInfo> shared(function->shared(), isolate);
+
+  // VMState<COMPILER> state(isolate);
+  // TimerEventScope<TimerEventOptimizeCode> optimize_code_timer(isolate);
+  // RuntimeCallTimerScope runtimeTimer(isolate,
+  //                                    RuntimeCallCounterId::kOptimizeCode);
+  // TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.OptimizeCode");
+
+  // DCHECK(!isolate->has_pending_exception());
+  // PostponeInterruptsScope postpone(isolate);
+
+  // bool has_script = shared->script().IsScript();
+  // // BUG(5946): This DCHECK is necessary to make certain that we won't
+  // // tolerate the lack of a script without bytecode.
+  // DCHECK_IMPLIES(!has_script, shared->HasBytecodeArray());
+  // std::unique_ptr<OptimizedCompilationJob> job(
+  //     compiler::Pipeline::NewCompilationJob(isolate, function, has_script));
+  // OptimizedCompilationInfo* compilation_info = job->compilation_info();
+
+  // // In case of concurrent recompilation, all handles below this point will
+  // be
+  // // allocated in a deferred handle scope that is detached and handed off to
+  // // the background thread when we return.
+  // base::Optional<CompilationHandleScope> compilation;
+  // compilation.emplace(isolate, compilation_info);
+
+  // // All handles below will be canonicalized.
+  // CanonicalHandleScope canonical(isolate);
+
+  // // Reopen handles in the new CompilationHandleScope.
+  // compilation_info->ReopenHandlesInNewHandleScope(isolate);
+
+  // if (GetOptimizedCodeLater(job.get(), isolate)) {
+  //   job.release();  // The background recompile job owns this now.
+  //   return true;
+  // }
+
+  // if (isolate->has_pending_exception()) isolate->clear_pending_exception();
+  // return false;
 }
 
 bool Compiler::CompileOptimized(Handle<JSFunction> function,
@@ -2289,8 +2346,8 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
                                                    JavaScriptFrame* osr_frame) {
   DCHECK(!osr_offset.IsNone());
   DCHECK_NOT_NULL(osr_frame);
-  return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent, osr_offset,
-                          osr_frame);
+  return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent, true,
+                          osr_offset, osr_frame);
 }
 
 bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,

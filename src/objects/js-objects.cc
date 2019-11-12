@@ -4962,6 +4962,10 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
     }
   }
 
+  if (feedback_vector().invocation_count() < 0) {
+    feedback_vector().set_invocations_until_last_tier(-1);
+  }
+
   SetOptimizationMarker(mode == ConcurrencyMode::kConcurrent
                             ? OptimizationMarker::kCompileOptimizedConcurrent
                             : OptimizationMarker::kCompileOptimized);

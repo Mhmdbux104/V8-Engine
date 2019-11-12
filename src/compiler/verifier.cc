@@ -889,6 +889,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
 
     case IrOpcode::kJSStackCheck:
+    case IrOpcode::kCheckTierUp:
     case IrOpcode::kJSDebugger:
       // Type is empty.
       CheckNotTyped(node);

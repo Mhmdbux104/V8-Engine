@@ -176,7 +176,8 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   int ticks_for_optimization =
       kProfilerTicksBeforeOptimization +
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
-  if (ticks >= ticks_for_optimization) {
+  if (ticks >= ticks_for_optimization ||
+      function.feedback_vector().invocations_until_last_tier() <= 0) {
     return OptimizationReason::kHotAndStable;
   } else if (!any_ic_changed_ &&
              bytecode.length() < kMaxBytecodeSizeForEarlyOpt) {

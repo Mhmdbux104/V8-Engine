@@ -947,6 +947,13 @@ struct SimplifiedOperatorGlobalCache final {
   };
   ArgumentsFrameOperator kArgumentsFrame;
 
+  struct CheckTierUpOperator final : public Operator {
+    CheckTierUpOperator()
+        : Operator(IrOpcode::kCheckTierUp, Operator::kNoThrow, "CheckTierUp", 2,
+                   1, 1, 0, 1, 0) {}
+  };
+  CheckTierUpOperator kCheckTierUp;
+
   template <CheckForMinusZeroMode kMode>
   struct ChangeFloat64ToTaggedOperator final
       : public Operator1<CheckForMinusZeroMode> {
@@ -1197,6 +1204,7 @@ GET_FROM_CACHE(ArgumentsFrame)
 GET_FROM_CACHE(FindOrderedHashMapEntry)
 GET_FROM_CACHE(FindOrderedHashMapEntryForInt32Key)
 GET_FROM_CACHE(LoadFieldByIndex)
+GET_FROM_CACHE(CheckTierUp)
 #undef GET_FROM_CACHE
 
 #define GET_FROM_CACHE_WITH_FEEDBACK(Name, value_input_count,               \
