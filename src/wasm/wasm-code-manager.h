@@ -181,6 +181,8 @@ class V8_EXPORT_PRIVATE WasmCode final {
 
   STATIC_ASSERT(kAnonymousFuncIndex > kV8MaxWasmFunctions);
 
+  size_t real_size = 0;
+
  private:
   friend class NativeModule;
 

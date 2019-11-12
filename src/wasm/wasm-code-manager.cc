@@ -1558,6 +1558,7 @@ size_t WasmCodeManager::EstimateNativeModuleCodeSize(const WasmModule* module) {
 size_t WasmCodeManager::EstimateNativeModuleCodeSize(int num_functions,
                                                      int num_imported_functions,
                                                      int code_section_length) {
+  printf("code section length: %d\n", code_section_length);
   constexpr size_t kCodeSizeMultiplier = 4;
   constexpr size_t kCodeOverhead = 32;     // for prologue, stack check, ...
   constexpr size_t kStaticCodeSize = 512;  // runtime stubs, ...
@@ -1656,9 +1657,11 @@ void NativeModule::SampleCodeSize(
   Histogram* histogram = nullptr;
   switch (sampling_time) {
     case kAfterBaseline:
+      printf("code size after baseline: %zu\n", code_size);
       histogram = counters->wasm_module_code_size_mb_after_baseline();
       break;
     case kAfterTopTier:
+      printf("code size after top tier: %zu\n", code_size);
       histogram = counters->wasm_module_code_size_mb_after_top_tier();
       break;
     case kSampling: {
@@ -1715,6 +1718,7 @@ std::vector<WasmCode*> NativeModule::AddCompiledCode(
         result.tagged_parameter_slots, std::move(result.protected_instructions),
         std::move(result.source_positions), GetCodeKind(result),
         result.result_tier, this_code_space, jump_tables_ref));
+    generated_code.back()->real_size = result.code_desc.instr_size;
   }
   DCHECK_EQ(0, code_space.size());
 

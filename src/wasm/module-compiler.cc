@@ -543,6 +543,14 @@ class CompilationStateImpl {
   using RequiredBaselineTierField = BitField8<ExecutionTier, 0, 2>;
   using RequiredTopTierField = BitField8<ExecutionTier, 2, 2>;
   using ReachedTierField = BitField8<ExecutionTier, 4, 2>;
+
+  struct SizeStat {
+    size_t count = 0;
+    size_t min = std::numeric_limits<size_t>::max();
+    size_t max = 0;
+    size_t total = 0;
+  };
+  std::map<size_t, SizeStat> size_stats_;
 };
 
 CompilationStateImpl* Impl(CompilationState* compilation_state) {
@@ -2260,6 +2268,7 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
   compilation_progress_.reserve(module->num_declared_functions);
   int start = module->num_imported_functions;
   int end = start + module->num_declared_functions;
+  printf("imported: %d; declared: %d\n", start, end - start);
   for (int func_index = start; func_index < end; func_index++) {
     ExecutionTierPair requested_tiers = GetRequestedExecutionTiers(
         module, compile_mode(), enabled_features, func_index);
@@ -2378,6 +2387,28 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
 
   base::MutexGuard guard(&callbacks_mutex_);
 
+  for (WasmCode* code : code_vector) {
+    if (code->IsAnonymous()) continue;
+    const WasmFunction& fun =
+        native_module_->module()->functions[code->index()];
+    size_t code_len = code->real_size;
+    size_t bytes_len = fun.code.length();
+    if (bytes_len >= 100000) {
+      bytes_len = bytes_len / 10000 * 10000;
+    } else if (bytes_len >= 10000) {
+      bytes_len = bytes_len / 1000 * 1000;
+    } else if (bytes_len >= 1000) {
+      bytes_len = bytes_len / 100 * 100;
+    } else if (bytes_len >= 100) {
+      bytes_len = bytes_len / 10 * 10;
+    }
+    SizeStat& stat = size_stats_[bytes_len];
+    stat.count++;
+    if (code_len < stat.min) stat.min = code_len;
+    if (code_len > stat.max) stat.max = code_len;
+    stat.total += code_len;
+  }
+
   // In case of no outstanding compilation units we can return early.
   // This is especially important for lazy modules that were deserialized.
   // Compilation progress was not set up in these cases.
@@ -2452,6 +2483,21 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
             compilation_progress_[slot_index], code->tier());
       }
       DCHECK_LE(0, outstanding_baseline_units_);
+    }
+  }
+
+  if (completes_baseline_compilation) {
+    size_t code_size = native_module_->committed_code_space();
+    printf("baseline done: %zu committed.\n", code_size);
+  }
+  if (completes_top_tier_compilation) {
+    size_t code_size = native_module_->committed_code_space();
+    printf("top tier done: %zu committed.\n", code_size);
+
+    printf("\n\nbytes;cnt;min;max;avg\n");
+    for (const auto& e : size_stats_) {
+      printf("%zu;%zu;%zu;%zu;%zu\n", e.first, e.second.count, e.second.min,
+             e.second.max, e.second.total / e.second.count);
     }
   }
 
