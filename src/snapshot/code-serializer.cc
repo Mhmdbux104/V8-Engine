@@ -359,75 +359,40 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
   return scope.CloseAndEscape(result);
 }
 
-
 SerializedCodeData::SerializedCodeData(const std::vector<byte>* payload,
-                                       const CodeSerializer* cs) {
-  DisallowHeapAllocation no_gc;
-  std::vector<Reservation> reservations = cs->EncodeReservations();
-
-  // Calculate sizes.
-  uint32_t reservation_size =
-      static_cast<uint32_t>(reservations.size()) * kUInt32Size;
-  uint32_t num_stub_keys = 0;  // TODO(jgruber): Remove.
-  uint32_t stub_keys_size = num_stub_keys * kUInt32Size;
-  uint32_t payload_offset = kHeaderSize + reservation_size + stub_keys_size;
-  uint32_t padded_payload_offset = POINTER_SIZE_ALIGN(payload_offset);
-  uint32_t size =
-      padded_payload_offset + static_cast<uint32_t>(payload->size());
-  DCHECK(IsAligned(size, kPointerAlignment));
-
-  // Allocate backing store and create result data.
-  AllocateData(size);
-
-  // Zero out pre-payload data. Part of that is only used for padding.
-  memset(data_, 0, padded_payload_offset);
-
-  // Set header values.
-  SetMagicNumber();
+                                       const CodeSerializer* cs)
+    : CompressedData(payload, cs, kHeaderSize, kNumReservationsOffset,
+                     kPayloadLengthOffset) {
   SetHeaderValue(kVersionHashOffset, Version::Hash());
   SetHeaderValue(kSourceHashOffset, cs->source_hash());
   SetHeaderValue(kFlagHashOffset, FlagList::Hash());
-  SetHeaderValue(kNumReservationsOffset,
-                 static_cast<uint32_t>(reservations.size()));
-  SetHeaderValue(kPayloadLengthOffset, static_cast<uint32_t>(payload->size()));
 
   // Zero out any padding in the header.
   memset(data_ + kUnalignedHeaderSize, 0, kHeaderSize - kUnalignedHeaderSize);
 
-  // Copy reservation chunk sizes.
-  CopyBytes(data_ + kHeaderSize,
-            reinterpret_cast<const byte*>(reservations.data()),
-            reservation_size);
-
-  // Copy serialized data.
-  CopyBytes(data_ + padded_payload_offset, payload->data(),
-            static_cast<size_t>(payload->size()));
-
-  Checksum checksum(ChecksummedContent());
-  SetHeaderValue(kChecksumPartAOffset, checksum.a());
-  SetHeaderValue(kChecksumPartBOffset, checksum.b());
+  SetHeaderValue(kChecksumOffset, Checksum(ChecksummedContent(data_, size_)));
 }
 
 SerializedCodeData::SanityCheckResult SerializedCodeData::SanityCheck(
-    Isolate* isolate, uint32_t expected_source_hash) const {
-  if (this->size_ < kHeaderSize) return INVALID_HEADER;
-  uint32_t magic_number = GetMagicNumber();
+    const byte* data, uint32_t size, uint32_t expected_source_hash) {
+  if (size < kHeaderSize) return INVALID_HEADER;
+  uint32_t magic_number = GetHeaderValue(data, kMagicNumberOffset);
   if (magic_number != kMagicNumber) return MAGIC_NUMBER_MISMATCH;
-  uint32_t version_hash = GetHeaderValue(kVersionHashOffset);
-  uint32_t source_hash = GetHeaderValue(kSourceHashOffset);
-  uint32_t flags_hash = GetHeaderValue(kFlagHashOffset);
-  uint32_t payload_length = GetHeaderValue(kPayloadLengthOffset);
-  uint32_t c1 = GetHeaderValue(kChecksumPartAOffset);
-  uint32_t c2 = GetHeaderValue(kChecksumPartBOffset);
+  uint32_t version_hash = GetHeaderValue(data, kVersionHashOffset);
+  uint32_t source_hash = GetHeaderValue(data, kSourceHashOffset);
+  uint32_t flags_hash = GetHeaderValue(data, kFlagHashOffset);
+  uint32_t payload_length = GetHeaderValue(data, kPayloadLengthOffset);
   if (version_hash != Version::Hash()) return VERSION_MISMATCH;
   if (source_hash != expected_source_hash) return SOURCE_MISMATCH;
   if (flags_hash != FlagList::Hash()) return FLAGS_MISMATCH;
   uint32_t max_payload_length =
-      this->size_ -
-      POINTER_SIZE_ALIGN(kHeaderSize +
-                         GetHeaderValue(kNumReservationsOffset) * kInt32Size);
+      size - POINTER_SIZE_ALIGN(kHeaderSize +
+                                GetHeaderValue(data, kNumReservationsOffset) *
+                                    kInt32Size);
   if (payload_length > max_payload_length) return LENGTH_MISMATCH;
-  if (!Checksum(ChecksummedContent()).Check(c1, c2)) return CHECKSUM_MISMATCH;
+  if (Checksum(ChecksummedContent(data, size)) !=
+      GetHeaderValue(data, kChecksumOffset))
+    return CHECKSUM_MISMATCH;
   return CHECK_SUCCESS;
 }
 
@@ -466,26 +431,21 @@ Vector<const byte> SerializedCodeData::Payload() const {
   int payload_offset = kHeaderSize + reservations_size;
   int padded_payload_offset = POINTER_SIZE_ALIGN(payload_offset);
   const byte* payload = data_ + padded_payload_offset;
-  DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload), kPointerAlignment));
-  int length = GetHeaderValue(kPayloadLengthOffset);
-  DCHECK_EQ(data_ + size_, payload + length);
-  return Vector<const byte>(payload, length);
+  return Vector<const byte>(payload, size_ - padded_payload_offset);
 }
-
-SerializedCodeData::SerializedCodeData(ScriptData* data)
-    : SerializedData(const_cast<byte*>(data->data()), data->length()) {}
 
 SerializedCodeData SerializedCodeData::FromCachedData(
     Isolate* isolate, ScriptData* cached_data, uint32_t expected_source_hash,
     SanityCheckResult* rejection_result) {
   DisallowHeapAllocation no_gc;
-  SerializedCodeData scd(cached_data);
-  *rejection_result = scd.SanityCheck(isolate, expected_source_hash);
-  if (*rejection_result != CHECK_SUCCESS) {
+  *rejection_result = SanityCheck(cached_data->data(), cached_data->length(),
+                                  expected_source_hash);
+  if (*rejection_result == CHECK_SUCCESS) {
+    return SerializedCodeData(cached_data);
+  } else {
     cached_data->Reject();
     return SerializedCodeData(nullptr, 0);
   }
-  return scd;
 }
 
 }  // namespace internal
