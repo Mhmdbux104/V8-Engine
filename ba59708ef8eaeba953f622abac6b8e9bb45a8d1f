@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6828bb7_75178df4",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "nit: MaybeHandle::ToHandle may be slightly cleaner.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41a06dc_2d62e33f",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "To be honest I\u0027m not certain how to properly handle exceptions here. Some spots in this file call OptionalRescheduleException, others don\u0027t. Please make sure we have test coverage for the exception case s.t. this path triggers an exception, and we continue executing JS afterwards.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20876741_f96ecff9",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "This is an observable GetProperty call on the slow path, we\u0027ll need to pass the lastIndex in instead of loading it to adhere to the spec.\n\nThat will unfortunately require some refactoring to get access to the final lastIndex value from exec.. It *might* be okay to document this violation for now and fix it up later.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67aede48_722282b3",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "nit: comment must be updated.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "327608bc_184b18c0",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "Please restructure slightly: ConstructNewResultFromMatchInfo should take TNode\u003cJSRegExp\u003e regexp, and a Smi (or Object, if necessary) lastIndex.\n\nThen the cast below and is_fastpath can be removed.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9e06b6_03d00e4d",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d863625e_8fd11f0e",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "Why not stick with JSArray? ASSIGN_RETURN_ON_EXCEPTION can return a typed MaybeHandle on failure.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa6b6c7_6b3d9b8d",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "super-nit: \u0027regexp, its last_index, and the original subject string from the result\u0027",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8e19f09_097bcced",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "Does it make sense to wrap this in a helper that\u0027s used both here and in other similar spots?",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8832d2_03412331",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "typos; in fact I\u0027d just remove this comment, it\u0027s obvious that MaybeHandles must be handled correctly.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d712d008_0d3f8c44",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "Also clear input/lastIndex please.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ef968a_a5c0cd5d",
+        "filename": "src/objects/js-regexp.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "Guaranteed to be String, right? We should also clear up type confusion for the last index field; if it\u0027s Smi-only, the declaration here should reflect that. And otherwise the unconditional cast in js-regexp.cc should be fixed.",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd10e930_34a6964e",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T10:41:30Z",
+      "side": 1,
+      "message": "missing a \u0027,\u0027?",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
