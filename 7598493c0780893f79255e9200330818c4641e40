@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "49bef8cc_305d7dfd",
+        "filename": "src/codegen/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-11-12T10:33:47Z",
+      "side": 1,
+      "message": "Also there isn\u0027t a gap anymore!",
+      "parentUuid": "76bf4d92_3c533500",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 49
+      },
+      "revId": "7598493c0780893f79255e9200330818c4641e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2de4f73_04b26d89",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-11-12T10:33:47Z",
+      "side": 1,
+      "message": "Can you use: vmov dst, #0?",
+      "revId": "7598493c0780893f79255e9200330818c4641e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4992cfb0_76c6bc3b",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 3
