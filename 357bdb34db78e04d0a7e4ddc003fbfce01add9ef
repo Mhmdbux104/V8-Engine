@@ -16,6 +16,24 @@
       "revId": "357bdb34db78e04d0a7e4ddc003fbfce01add9ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f804d6f8_2e4a1f76",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-12T15:35:44Z",
+      "side": 1,
+      "message": "Done: \n\nI actually did do this originally, but I also made the mistake of changing \"val \u003e\u003e\u003d trailing_zeros; val \u003c\u003c\u003d 1\" to \"val \u003e\u003e\u003d (trailing_zeros + 1)\", which is undefined if trailing_zeros is 63, so I thought it was safer to keep it in a separate function, but I agree, doing it all inline seems better.",
+      "parentUuid": "1232bdad_149a92d3",
+      "revId": "357bdb34db78e04d0a7e4ddc003fbfce01add9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
