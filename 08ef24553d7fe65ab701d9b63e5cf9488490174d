@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c43bc90_cda1350b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3586,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-12T12:38:46Z",
+      "side": 1,
+      "message": "Renamed to improve readability.",
+      "range": {
+        "startLine": 3586,
+        "startChar": 24,
+        "endLine": 3586,
+        "endChar": 35
+      },
+      "revId": "08ef24553d7fe65ab701d9b63e5cf9488490174d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13af04da_c4b328f7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-12T12:38:46Z",
+      "side": 1,
+      "message": "This uses the HeapNumber branch when possible because that is cacheable. Caching requires having a HeapObject to use as cache key, so the \"else\" fallback below cannot cache (which should be fine: it\u0027s expected to be a rare case).",
+      "range": {
+        "startLine": 3607,
+        "startChar": 9,
+        "endLine": 3607,
+        "endChar": 38
+      },
+      "revId": "08ef24553d7fe65ab701d9b63e5cf9488490174d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

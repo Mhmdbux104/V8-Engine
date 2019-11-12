@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88ad4269_f97e9345",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-12T12:38:46Z",
+      "side": 0,
+      "message": "TryLookupElement takes care of negative keys, no need to duplicate that check.",
+      "range": {
+        "startLine": 401,
+        "startChar": 6,
+        "endLine": 401,
+        "endChar": 45
+      },
+      "revId": "2d0d184d85e4e7c925860f7b1a58ff13e546df8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d39779f7_41d33529",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-12T12:38:46Z",
+      "side": 0,
+      "message": "Was unused.",
+      "range": {
+        "startLine": 980,
+        "startChar": 32,
+        "endLine": 980,
+        "endChar": 50
+      },
+      "revId": "2d0d184d85e4e7c925860f7b1a58ff13e546df8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ec364db_0e2f4136",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-12T12:38:46Z",
+      "side": 0,
+      "message": "This is only reachable after passing the IsFastElementsKind check above, so we can never see typed arrays here, making the entire if_out_of_bounds block superfluous.",
+      "range": {
+        "startLine": 555,
+        "startChar": 4,
+        "endLine": 555,
+        "endChar": 79
+      },
+      "revId": "2d0d184d85e4e7c925860f7b1a58ff13e546df8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
