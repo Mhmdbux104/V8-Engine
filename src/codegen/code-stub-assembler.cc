@@ -6274,6 +6274,10 @@ TNode<BoolT> CodeStubAssembler::IsContext(SloppyTNode<HeapObject> object) {
       Int32LessThanOrEqual(instance_type, Int32Constant(LAST_CONTEXT_TYPE))));
 }
 
+TNode<BoolT> CodeStubAssembler::IsRegExpMatchInfo(TNode<HeapObject> object) {
+  return IsFixedArray(object);
+}
+
 TNode<BoolT> CodeStubAssembler::IsFixedArray(SloppyTNode<HeapObject> object) {
   return HasInstanceType(object, FIXED_ARRAY_TYPE);
 }

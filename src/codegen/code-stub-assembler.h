@@ -2517,6 +2517,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return IsSharedFunctionInfoMap(LoadMap(object));
   }
 
+  TNode<BoolT> IsRegExpMatchInfo(TNode<HeapObject> object);
+
   TNode<BoolT> IsPromiseResolveProtectorCellInvalid();
   TNode<BoolT> IsPromiseThenProtectorCellInvalid();
   TNode<BoolT> IsArraySpeciesProtectorCellInvalid();
