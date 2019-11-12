@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50fc9b6d_bf8a4b8b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T11:08:09Z",
+      "side": 1,
+      "message": "The CL message says \u0027[...] not needed in the smi-corrupting\nuniverse, we can also skip it.\u0027 It seems I\u0027m not up to date on tagging schemes.. For my understanding, could you explain what happens here in non-ptr-compression 64-bit builds? And is there some flag we can DCHECK to ensure the universe is still smi-corrupting?",
+      "revId": "da7de5ca1d1479999eae5668e10a15629f90ce0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
