@@ -252,6 +252,8 @@ deps = {
     'condition': 'checkout_mac',
     'dep_type': 'cipd',
   },
+  'v8/tools/mb':
+    Var('chromium_url') + '/chromium/src/tools/mb.git' + '@' + '27c7cecfeabe4d28c1261cd08cc5fb815de24edb',
   'v8/third_party/perfetto':
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '12dc10e0278cded35205cf84f80a821348cb6c56',
   'v8/third_party/protobuf':
