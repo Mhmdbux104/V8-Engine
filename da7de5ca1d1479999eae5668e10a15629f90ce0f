@@ -16,6 +16,24 @@
       "revId": "da7de5ca1d1479999eae5668e10a15629f90ce0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb394f5f_82c1fe35",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-12T11:18:48Z",
+      "side": 1,
+      "message": "In 32 bit archs, ChangeInt32ToInt64 is a no-op https://cs.chromium.org/chromium/src/v8/src/compiler/effect-control-linearizer.cc?l\u003d4384\u0026rcl\u003d29cbe0b3c048e7d26e6ad12a15c18654354904e8.\nSince we also have the \"DCHECK(SmiValuesAre31Bits());\", we can assume that.\nThen, removing ChangeInt32ToIntPtr affects only 64 bit archs with 31 bit smis enabled. When this happens, there is no need to do the ChangeInt32ToIntPtr since that would only change the upper bits (e.g for x64 https://cs.chromium.org/chromium/src/v8/src/compiler/backend/x64/instruction-selector-x64.cc?l\u003d1232\u0026rcl\u003d29cbe0b3c048e7d26e6ad12a15c18654354904e8). Those upper bits are not significant since we are smi-corrupting.\n\nAll of this is regardless of pointer compression being enabled. It\u0027s worth noting that pointer compression benefits from this since it\u0027s the 64 bit arch + 31 bit smis combo.\n\nDo you want me to add some comment to the code / the commit message to clarify some point?",
+      "parentUuid": "50fc9b6d_bf8a4b8b",
+      "revId": "da7de5ca1d1479999eae5668e10a15629f90ce0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
