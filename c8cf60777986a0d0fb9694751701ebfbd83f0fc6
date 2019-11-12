@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c23b778f_8097cd52",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T09:44:46Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this deps entry is only necessary in this branch; I think it should either go into deps in both cases (i.e. in L1336) or in neither.",
+      "revId": "c8cf60777986a0d0fb9694751701ebfbd83f0fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14e1430_3394a035",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T09:44:46Z",
+      "side": 1,
+      "message": "\u0027Also\u0027\n\nAnd a question: is this exception needed / does the build fail without extended visibility?",
+      "revId": "c8cf60777986a0d0fb9694751701ebfbd83f0fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964d7dc1_0a1d4ef0",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T09:44:46Z",
+      "side": 1,
+      "message": "Is this really needed? Why should v8_snapshot imply v8_maybe_icu?",
+      "revId": "c8cf60777986a0d0fb9694751701ebfbd83f0fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840a772f_a39fa165",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-12T09:44:46Z",
+      "side": 1,
+      "message": "setup-isolate-deserialize.cc is part of both branches and could be the default contents of the sources array.",
+      "revId": "c8cf60777986a0d0fb9694751701ebfbd83f0fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
