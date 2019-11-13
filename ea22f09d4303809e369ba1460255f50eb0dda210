@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b1643258_89801ad5",
+        "filename": "tools/clusterfuzz/v8_commands.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-13T08:24:40Z",
+      "side": 1,
+      "message": "Done. Though I kept the comment as method doc. Made it static, because I don\u0027t like hidden side effects. E.g. the fact that self.arch needs to be initialized before self.files.",
+      "parentUuid": "52800e31_f7a01e39",
+      "revId": "ea22f09d4303809e369ba1460255f50eb0dda210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d915532_ecca8798",
         "filename": "tools/clusterfuzz/v8_commands.py",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-13T02:38:58Z",
       "side": 1,
       "message": "subroutine for readability instead of a comment?",
+      "revId": "ea22f09d4303809e369ba1460255f50eb0dda210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8abfa9_70389068",
+        "filename": "tools/clusterfuzz/v8_commands.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-13T08:24:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8d915532_ecca8798",
       "revId": "ea22f09d4303809e369ba1460255f50eb0dda210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
