@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a927597b_0bcbee02",
+        "filename": "src/builtins/typed-array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-13T20:19:15Z",
+      "side": 1,
+      "message": "This is the only change.",
+      "revId": "adcda4a6c1c569b9ad7024c8db7b44ae3e04a5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
