@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33a8711c_a5c982a8",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-13T18:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf86e701_1e791d0a",
+      "revId": "81c99a142fe3f154432cc2594f38606f5688dc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb9f3e6_739ca6e7",
         "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "81c99a142fe3f154432cc2594f38606f5688dc3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c306da56_b089fe2d",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-13T18:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb9f3e6_739ca6e7",
+      "revId": "81c99a142fe3f154432cc2594f38606f5688dc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
