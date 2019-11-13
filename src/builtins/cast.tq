@@ -41,6 +41,10 @@ extern macro IsPromiseFulfillReactionJobTask(HeapObject): bool;
 extern macro IsSharedFunctionInfo(HeapObject): bool;
 extern macro IsCustomElementsReceiverInstanceType(int32): bool;
 
+macro IsRegExpMatchInfo(o: HeapObject): bool {
+  return IsFixedArray(o);
+}
+
 extern macro HeapObjectToJSDataView(HeapObject): JSDataView
     labels CastError;
 extern macro HeapObjectToJSProxy(HeapObject): JSProxy
@@ -74,8 +78,6 @@ extern macro HeapObjectToHeapNumber(HeapObject): HeapNumber
 extern macro HeapObjectToSloppyArgumentsElements(HeapObject):
     SloppyArgumentsElements
     labels CastError;
-extern macro HeapObjectToRegExpMatchInfo(HeapObject):
-    RegExpMatchInfo labels CastError;
 extern macro TaggedToNumber(Object): Number
     labels CastError;
 
@@ -418,6 +420,12 @@ Cast<DirectString>(o: HeapObject): DirectString
 Cast<Constructor>(o: HeapObject): Constructor
     labels CastError {
   return HeapObjectToConstructor(o) otherwise CastError;
+}
+
+Cast<RegExpMatchInfo>(o: HeapObject): RegExpMatchInfo
+    labels CastError {
+  if (IsRegExpMatchInfo(o)) return %RawDownCast<RegExpMatchInfo>(o);
+  goto CastError;
 }
 
 Cast<HeapNumber>(o: HeapObject): HeapNumber
