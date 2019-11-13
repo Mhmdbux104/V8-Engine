@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fdd1367_17a15e8b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3594,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-13T22:38:46Z",
+      "side": 1,
+      "message": "How about introducing a constant for this and using it in line 3612 ?",
+      "range": {
+        "startLine": 3594,
+        "startChar": 11,
+        "endLine": 3594,
+        "endChar": 14
+      },
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
