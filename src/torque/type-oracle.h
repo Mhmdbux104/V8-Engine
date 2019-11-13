@@ -181,6 +181,10 @@ class TypeOracle : public ContextualClass<TypeOracle> {
     return Get().GetBuiltinType(SMI_TYPE_STRING);
   }
 
+  static const Type* GetBintType() {
+    return Get().GetBuiltinType(BINT_TYPE_STRING);
+  }
+
   static const Type* GetConstStringType() {
     return Get().GetBuiltinType(CONST_STRING_TYPE_STRING);
   }

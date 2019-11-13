@@ -172,16 +172,26 @@ struct Field {
   // TODO(danno): This likely should be refactored, the handling of the types
   // using the universal grab-bag utility with std::tie, as well as the
   // reliance of string types is quite clunky.
-  std::tuple<size_t, std::string> GetFieldSizeInformation() const;
+  std::tuple<size_t, std::string> GetFieldSizeInformation(
+      bool suppress_error = false) const;
 
   SourcePosition pos;
   const AggregateType* aggregate;
   base::Optional<NameAndType> index;
   NameAndType name_and_type;
+
+  // The byte offset of this field from the beginning of the containing class or
+  // struct. Most structs are never packed together in memory, and are only used
+  // to hold a batch of related CSA TNode values, in which case |offset| is
+  // irrelevant. In structs, this value can be set to kInvalidOffset to indicate
+  // that the struct should never be used in packed form.
   size_t offset;
+
   bool is_weak;
   bool const_qualified;
   bool generate_verify;
+
+  static constexpr size_t kInvalidOffset = SIZE_MAX;
 };
 
 std::ostream& operator<<(std::ostream& os, const Field& name_and_type);
@@ -496,6 +506,9 @@ class StructType final : public AggregateType {
                                                        GenericType* generic);
   static base::Optional<const Type*> MatchUnaryGeneric(const StructType* type,
                                                        GenericType* generic);
+
+  // Returns the sum of the size of all members. Does not validate alignment.
+  size_t PackedSize() const;
 
  private:
   friend class TypeOracle;
