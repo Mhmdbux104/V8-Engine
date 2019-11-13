@@ -16,6 +16,24 @@
       "revId": "813a8ee0754b7608803d1a4df52358f05284a672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343938eb_304e9498",
+        "filename": "test/mjsunit/wasm/exceptions-simd.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-13T09:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88900b3f_51caacf7",
+      "revId": "813a8ee0754b7608803d1a4df52358f05284a672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
