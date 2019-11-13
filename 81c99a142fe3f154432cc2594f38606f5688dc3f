@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf86e701_1e791d0a",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-13T11:52:20Z",
+      "side": 1,
+      "message": "The \u0027num\u0027 variable is not needed. Just make this \"while (true)\".",
+      "revId": "81c99a142fe3f154432cc2594f38606f5688dc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb9f3e6_739ca6e7",
+        "filename": "test/inspector/debugger/wasm-stepping-in-from-js.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-13T11:52:20Z",
+      "side": 1,
+      "message": "This condition is also not needed.",
+      "revId": "81c99a142fe3f154432cc2594f38606f5688dc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
