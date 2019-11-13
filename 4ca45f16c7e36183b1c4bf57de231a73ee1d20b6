@@ -22,6 +22,30 @@
       "revId": "4ca45f16c7e36183b1c4bf57de231a73ee1d20b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdea23cb_54be6e02",
+        "filename": "src/common/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-13T08:40:17Z",
+      "side": 1,
+      "message": "Yes I noticed the missing whitespace, unfortunately this is what git cl format produces.",
+      "parentUuid": "667fd60a_e565cc51",
+      "range": {
+        "startLine": 89,
+        "startChar": 38,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "4ca45f16c7e36183b1c4bf57de231a73ee1d20b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
