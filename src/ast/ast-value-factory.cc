@@ -81,6 +81,10 @@ bool AstRawString::AsArrayIndex(uint32_t* index) const {
   return true;
 }
 
+bool AstRawString::IsIntegerIndex() const {
+  return (hash_field_ & Name::kIsNotIntegerIndexMask) == 0;
+}
+
 bool AstRawString::IsOneByteEqualTo(const char* data) const {
   if (!is_one_byte()) return false;
 
