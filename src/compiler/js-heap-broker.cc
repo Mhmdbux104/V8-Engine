@@ -2527,9 +2527,7 @@ void JSHeapBroker::SetSerializedForCompilation(
     const HintsVector& arguments) {
   HintsVector arguments_copy_in_broker_zone(zone());
   for (auto const& hints : arguments) {
-    Hints hint_copy_in_broker_zone;
-    hint_copy_in_broker_zone.AddFromChildSerializer(hints, zone());
-    arguments_copy_in_broker_zone.push_back(hint_copy_in_broker_zone);
+    arguments_copy_in_broker_zone.push_back(hints.CopyToParentZone(zone()));
   }
 
   SerializedFunction function = {shared, feedback};
