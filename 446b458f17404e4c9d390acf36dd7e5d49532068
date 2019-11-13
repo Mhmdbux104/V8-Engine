@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcc81b1c_6979e7a0",
+        "filename": "src/objects/descriptor-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-13T17:17:05Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what I thought from the comment too. I\u0027ve updated the type here based on all of the types the verifier complained about during a test run, but I don\u0027t have a great deal of confidence in this new union type because I can\u0027t find anywhere in the code that spells out all of the expected types for this value.",
+      "parentUuid": "92c81c65_db8c4ad3",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ea794d_4f83ffdd",
         "filename": "src/torque/types.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "23664be2_459c9049",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-13T17:17:05Z",
+      "side": 1,
+      "message": "Oh yeah, this is already wrong for ptr-compr builds.",
+      "parentUuid": "c2ea794d_4f83ffdd",
+      "range": {
+        "startLine": 708,
+        "startChar": 17,
+        "endLine": 708,
+        "endChar": 49
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "002c5329_bc63556c",
         "filename": "src/torque/types.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-13T15:02:27Z",
       "side": 1,
       "message": "That\u0027s actually the correct behavior according to the MachineType associated with BoolT in src/codegen/tnode.h, but it\u0027s also very surprising behavior, I\u0027d expect people to expect this to be byte-sized like in pretty much any language. Well, it\u0027s unused as of now anyway.\nI think we should really emit some validation code that checks that these sizes coincide with the machine types according to the MachineTypeOf template in tnode.h.",
+      "range": {
+        "startLine": 735,
+        "startChar": 17,
+        "endLine": 735,
+        "endChar": 27
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5848517_7336643e",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-13T17:17:05Z",
+      "side": 1,
+      "message": "I agree that this behavior would be confusing. Maybe instead we could mark the field offsets as invalid with some sentinel value like SIZE_MAX if any fields use data that shouldn\u0027t be supported in a packed struct. What do you think of that approach?",
+      "parentUuid": "002c5329_bc63556c",
       "range": {
         "startLine": 735,
         "startChar": 17,
