@@ -70,6 +70,24 @@
       "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9643f10b_cd8b397a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-13T14:07:26Z",
+      "side": 1,
+      "message": "I\u0027m working on a CL now to clean this up.",
+      "parentUuid": "0985dfad_3323b288",
+      "revId": "c09e769ec5554ccd582f7cf88d45ccfb3c09e2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
