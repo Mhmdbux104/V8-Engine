@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bc29bba_09a2e097",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-13T15:58:02Z",
+      "side": 1,
+      "message": "This mutates the (virtual) stack slot of the original reference, destroying it in the process. Thus it is unsound. Instead, you should create new stack slots and return a LocationReference::HeapReference to those. You might need a StackScope to clean up after yourself:\nA StackScope captures the height of the stack when it comes into scope and makes sure that when StackScope goes out of scope, the stack just consists of these slots  plus possibly the ones passed through scope.Yield. If you call scope.Yield(...), it removes everything from the stack above the initial stack height except for the slots passed to yield. The result of Yield is an updated StackRange since the StackScope might have dropped slots under the yielded range.",
+      "range": {
+        "startLine": 1861,
+        "startChar": 20,
+        "endLine": 1861,
+        "endChar": 24
+      },
+      "revId": "9debdc37964356248a76391b7db189e694c5378d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
