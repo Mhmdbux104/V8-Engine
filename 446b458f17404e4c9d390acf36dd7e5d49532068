@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92c81c65_db8c4ad3",
+        "filename": "src/objects/descriptor-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-13T15:02:27Z",
+      "side": 1,
+      "message": "What except for JSAny and Weak\u003cMap\u003e is stored here?\nThe comment in descriptor-array.h really sounded like JSAny|Weak\u003cMap\u003e...",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ea794d_4f83ffdd",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-13T15:02:27Z",
+      "side": 1,
+      "message": "It\u0027s not clear that this is always true, even though I think it\u0027s true at the moment.",
+      "range": {
+        "startLine": 708,
+        "startChar": 17,
+        "endLine": 708,
+        "endChar": 49
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002c5329_bc63556c",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-13T15:02:27Z",
+      "side": 1,
+      "message": "That\u0027s actually the correct behavior according to the MachineType associated with BoolT in src/codegen/tnode.h, but it\u0027s also very surprising behavior, I\u0027d expect people to expect this to be byte-sized like in pretty much any language. Well, it\u0027s unused as of now anyway.\nI think we should really emit some validation code that checks that these sizes coincide with the machine types according to the MachineTypeOf template in tnode.h.",
+      "range": {
+        "startLine": 735,
+        "startChar": 17,
+        "endLine": 735,
+        "endChar": 27
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
