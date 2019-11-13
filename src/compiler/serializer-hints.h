@@ -33,6 +33,19 @@ class FunctionalSet {
     data_.PushFront(elem, zone);
   }
 
+  void Union(FunctionalSet<T, EqualTo> other, Zone* zone) {
+    if (!data_.IsIdenticalTo(other.data_)) {
+      // Choose the larger side as tail.
+      if (data_.Size() < other.data_.Size()) std::swap(data_, other.data_);
+      for (auto const& elem : other.data_) Add(elem, zone);
+    }
+  }
+
+  void Clear() { data_.Clear(); }
+
+  bool IsEmpty() const { return data_.begin() == data_.end(); }
+
+  // Warning: quadratic time complexity.
   bool Includes(FunctionalSet<T, EqualTo> const& other) const {
     return std::all_of(other.begin(), other.end(), [&](T const& other_elem) {
       return std::any_of(this->begin(), this->end(), [&](T const& this_elem) {
@@ -40,15 +53,10 @@ class FunctionalSet {
       });
     });
   }
-
-  bool IsEmpty() const { return data_.begin() == data_.end(); }
-
-  void Clear() { data_.Clear(); }
-
-  // Warning: quadratic time complexity.
   bool operator==(const FunctionalSet<T, EqualTo>& other) const {
-    return this->data_.Size() == other.data_.Size() && this->Includes(other) &&
-           other.Includes(*this);
+    return this->data_.IsIdenticalTo(other.data_) ||
+           (this->data_.Size() == other.data_.Size() && this->Includes(other) &&
+            other.Includes(*this));
   }
   bool operator!=(const FunctionalSet<T, EqualTo>& other) const {
     return !(*this == other);
@@ -92,17 +100,31 @@ using BlueprintsSet =
 using BoundFunctionsSet =
     FunctionalSet<VirtualBoundFunction, std::equal_to<VirtualBoundFunction>>;
 
+struct HintsImpl;
+
 class Hints {
  public:
-  Hints() = default;
-
+  Hints();  // Empty.
   static Hints SingleConstant(Handle<Object> constant, Zone* zone);
 
-  const ConstantsSet& constants() const;
-  const MapsSet& maps() const;
-  const BlueprintsSet& function_blueprints() const;
-  const VirtualContextsSet& virtual_contexts() const;
-  const BoundFunctionsSet& virtual_bound_functions() const;
+  ConstantsSet constants() const;
+  MapsSet maps() const;
+  BlueprintsSet function_blueprints() const;
+  VirtualContextsSet virtual_contexts() const;
+  BoundFunctionsSet virtual_bound_functions() const;
+
+  bool IsEmpty() const;
+  bool operator==(Hints const& other) const;
+  bool operator!=(Hints const& other) const;
+
+#ifdef ENABLE_SLOW_DCHECKS
+  bool Includes(Hints other) const;
+#endif
+
+  void Reset(Hints* other, Zone* zone);
+
+  Hints Copy(Zone* zone) const;
+  Hints CopyToParentZone(Zone* zone) const;
 
   void AddConstant(Handle<Object> constant, Zone* zone);
   void AddMap(Handle<Map> map, Zone* zone);
@@ -111,27 +133,13 @@ class Hints {
   void AddVirtualContext(VirtualContext const& virtual_context, Zone* zone);
   void AddVirtualBoundFunction(VirtualBoundFunction const& bound_function,
                                Zone* zone);
-
-  void Add(const Hints& other, Zone* zone);
-  void AddFromChildSerializer(const Hints& other, Zone* zone);
-
-  void Clear();
-  bool IsEmpty() const;
-
-  bool operator==(Hints const& other) const;
-  bool operator!=(Hints const& other) const { return !(*this == other); }
-
-#ifdef ENABLE_SLOW_DCHECKS
-  bool Includes(Hints const& other) const;
-  bool Equals(Hints const& other) const;
-#endif
+  void Merge(Hints other, Zone* zone);
+  void Add(Hints other, Zone* zone);
 
  private:
-  VirtualContextsSet virtual_contexts_;
-  ConstantsSet constants_;
-  MapsSet maps_;
-  BlueprintsSet function_blueprints_;
-  BoundFunctionsSet virtual_bound_functions_;
+  HintsImpl* impl_;
+
+  explicit Hints(HintsImpl* impl);
 };
 
 using HintsVector = ZoneVector<Hints>;
