@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58d70b31_0f299961",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-13T18:01:48Z",
+      "side": 1,
+      "message": "Should maybe introduce an IsInRange?",
+      "revId": "d1609f7a5781dbe34c9d8f06e00bf087cf0d47b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
