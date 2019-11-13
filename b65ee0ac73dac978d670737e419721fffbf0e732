@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5809201e_6f30f354",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-13T07:10:06Z",
+      "side": 1,
+      "message": "Moved up because these are needed below; also changed \u0027KB * KB\u0027 to \u0027KB * 1024\u0027 as a drive-by because I was annoyed by the unit mismatch (bytes^2 vs. bytes).",
+      "revId": "b65ee0ac73dac978d670737e419721fffbf0e732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
