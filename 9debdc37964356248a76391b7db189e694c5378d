@@ -22,6 +22,30 @@
       "revId": "9debdc37964356248a76391b7db189e694c5378d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "883eda9a_bda69360",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-13T18:09:35Z",
+      "side": 1,
+      "message": "Thanks for the explanation! Does patchset 6 look more reasonable?",
+      "parentUuid": "2bc29bba_09a2e097",
+      "range": {
+        "startLine": 1861,
+        "startChar": 20,
+        "endLine": 1861,
+        "endChar": 24
+      },
+      "revId": "9debdc37964356248a76391b7db189e694c5378d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
