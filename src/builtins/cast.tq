@@ -437,10 +437,9 @@ Cast<JSRegExp>(o: HeapObject): JSRegExp
   goto CastError;
 }
 
-Cast<FastJSRegExpResult>(implicit context: Context)(o: HeapObject):
-    FastJSRegExpResult
+Cast<JSRegExpResult>(implicit context: Context)(o: HeapObject): JSRegExpResult
     labels CastError {
-  if (regexp::IsFastRegExpResult(o)) return %RawDownCast<FastJSRegExpResult>(o);
+  if (regexp::IsFastRegExpResult(o)) return %RawDownCast<JSRegExpResult>(o);
   goto CastError;
 }
 
@@ -462,20 +461,22 @@ Cast<JSPrimitiveWrapper>(o: HeapObject): JSPrimitiveWrapper
   goto CastError;
 }
 
-Cast<JSArgumentsObjectWithLength>(implicit context: Context)(o: HeapObject):
-    JSArgumentsObjectWithLength
+Cast<JSSloppyArgumentsObject>(implicit context: Context)(o: HeapObject):
+    JSSloppyArgumentsObject
     labels CastError {
   const map: Map = o.map;
-  try {
-    if (IsFastAliasedArgumentsMap(map)) goto True;
-    if (IsSloppyArgumentsMap(map)) goto True;
-    if (IsStrictArgumentsMap(map)) goto True;
-    if (IsSlowAliasedArgumentsMap(map)) goto True;
-    goto CastError;
-  }
-  label True {
-    return %RawDownCast<JSArgumentsObjectWithLength>(o);
-  }
+  if (!IsFastAliasedArgumentsMap(map)) goto CastError;
+  if (!IsSloppyArgumentsMap(map)) goto CastError;
+  if (!IsSlowAliasedArgumentsMap(map)) goto CastError;
+  return %RawDownCast<JSSloppyArgumentsObject>(o);
+}
+
+Cast<JSStrictArgumentsObject>(implicit context: Context)(o: HeapObject):
+    JSStrictArgumentsObject
+    labels CastError {
+  const map: Map = o.map;
+  if (!IsStrictArgumentsMap(map)) goto CastError;
+  return %RawDownCast<JSStrictArgumentsObject>(o);
 }
 
 Cast<FastJSRegExp>(implicit context: Context)(o: HeapObject): FastJSRegExp

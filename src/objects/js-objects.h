@@ -1161,7 +1161,7 @@ class JSFunction : public JSFunctionOrBoundFunction {
                                 TORQUE_GENERATED_JS_FUNCTION_FIELDS)
 
   static constexpr int kSizeWithoutPrototype = kPrototypeOrInitialMapOffset;
-  static constexpr int kSizeWithPrototype = kSize;
+  static constexpr int kSizeWithPrototype = kHeaderSize;
 
   OBJECT_CONSTRUCTORS(JSFunction, JSFunctionOrBoundFunction);
 };
@@ -1362,8 +1362,9 @@ class JSMessageObject : public JSObject {
   // TODO(v8:8989): [torque] Support marker constants.
   static const int kPointerFieldsEndOffset = kStartPositionOffset;
 
-  using BodyDescriptor = FixedBodyDescriptor<HeapObject::kMapOffset,
-                                             kPointerFieldsEndOffset, kSize>;
+  using BodyDescriptor =
+      FixedBodyDescriptor<HeapObject::kMapOffset, kPointerFieldsEndOffset,
+                          kHeaderSize>;
 
  private:
   friend class Factory;
@@ -1416,7 +1417,7 @@ class JSStringIterator
   DECL_PRINTER(JSStringIterator)
   DECL_VERIFIER(JSStringIterator)
 
-  // [index]: The [[StringIteratorNextIndex]] inobject property.
+  // [index]: The [[StringIteratorNextIndex]] slot.
   inline int index() const;
   inline void set_index(int value);
 

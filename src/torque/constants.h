@@ -105,6 +105,7 @@ enum class ClassFlag {
   kHighestInstanceTypeWithinParent = 1 << 9,
   kLowestInstanceTypeWithinParent = 1 << 10,
   kUndefinedLayout = 1 << 11,
+  kIsShape = 1 << 12,
 };
 using ClassFlags = base::Flags<ClassFlag>;
 

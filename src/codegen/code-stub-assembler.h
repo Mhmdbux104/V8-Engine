@@ -1129,7 +1129,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   }
   // Load the length of a JSArray instance.
   TNode<Object> LoadJSArgumentsObjectWithLength(
-      SloppyTNode<JSArgumentsObjectWithLength> array);
+      SloppyTNode<JSArgumentsObject> array);
   // Load the length of a fast JSArray instance. Returns a positive Smi.
   TNode<Smi> LoadFastJSArrayLength(SloppyTNode<JSArray> array);
   // Load the length of a fixed array base instance.
@@ -1801,7 +1801,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<AllocationSite> allocation_site, Node* capacity,
       ParameterMode capacity_mode = INTPTR_PARAMETERS,
       AllocationFlags allocation_flags = kNone,
-      int array_header_size = JSArray::kSize);
+      int array_header_size = JSArray::kHeaderSize);
 
   // Allocate a JSArray and fill elements with the hole.
   // The ParameterMode argument is only used for the capacity parameter.
@@ -1829,7 +1829,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                  TNode<FixedArrayBase> elements,
                                  TNode<Smi> length,
                                  TNode<AllocationSite> allocation_site = {},
-                                 int array_header_size = JSArray::kSize);
+                                 int array_header_size = JSArray::kHeaderSize);
 
   enum class HoleConversionMode { kDontConvert, kConvertToUndefined };
   // Clone a fast JSArray |array| into a new fast JSArray.

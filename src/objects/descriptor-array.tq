@@ -9,10 +9,6 @@ extern class EnumCache extends Struct {
   indices: FixedArray;
 }
 
-// We make this class abstract because it is missing the variable-sized part,
-// which is still impossible to express in Torque.
-@abstract
-@dirtyInstantiatedAbstractClass
 extern class DescriptorArray extends HeapObject {
   number_of_all_descriptors: uint16;
   number_of_descriptors: uint16;
