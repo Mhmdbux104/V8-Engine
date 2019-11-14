@@ -47,6 +47,11 @@ inline Operand GetStackSlot(uint32_t index) {
   return Operand(rbp, -kFirstStackSlotOffset - offset);
 }
 
+inline Operand GetStackSlotByOffset(uint32_t offset, ValueType type) {
+  uint32_t size_type = LiftoffAssembler::SlotSizeForType(type);
+  return Operand(rbp, -kConstantStackSpace - offset - size_type);
+}
+
 // TODO(clemensb): Make this a constexpr variable once Operand is constexpr.
 inline Operand GetInstanceOperand() { return Operand(rbp, -16); }
 
@@ -181,6 +186,10 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset,
 void LiftoffAssembler::FinishCode() {}
 
 void LiftoffAssembler::AbortCompilation() {}
+
+inline uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
+  return ValueTypes::ElementSizeInBytes(type);
+}
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
                                     RelocInfo::Mode rmode) {
@@ -343,10 +352,11 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 }
 
 void LiftoffAssembler::MoveStackValue(uint32_t dst_index, uint32_t src_index,
-                                      ValueType type) {
-  DCHECK_NE(dst_index, src_index);
-  Operand src = liftoff::GetStackSlot(src_index);
-  Operand dst = liftoff::GetStackSlot(dst_index);
+                                      ValueType type, uint32_t dst_offset,
+                                      uint32_t src_offset) {
+  DCHECK_NE(dst_offset, src_offset);
+  Operand dst = liftoff::GetStackSlotByOffset(dst_offset, type);
+  Operand src = liftoff::GetStackSlotByOffset(src_offset, type);
   if (ValueTypes::ElementSizeLog2Of(type) == 2) {
     movl(kScratchRegister, src);
     movl(dst, kScratchRegister);
@@ -379,9 +389,9 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
 }
 
 void LiftoffAssembler::Spill(uint32_t index, LiftoffRegister reg,
-                             ValueType type) {
+                             ValueType type, uint32_t offset) {
   RecordUsedSpillSlot(index);
-  Operand dst = liftoff::GetStackSlot(index);
+  Operand dst = liftoff::GetStackSlotByOffset(offset, type);
   switch (type) {
     case kWasmI32:
       movl(dst, reg.gp());
@@ -400,9 +410,9 @@ void LiftoffAssembler::Spill(uint32_t index, LiftoffRegister reg,
   }
 }
 
-void LiftoffAssembler::Spill(uint32_t index, WasmValue value) {
+void LiftoffAssembler::Spill(uint32_t index, WasmValue value, uint32_t offset) {
   RecordUsedSpillSlot(index);
-  Operand dst = liftoff::GetStackSlot(index);
+  Operand dst = liftoff::GetStackSlotByOffset(offset, value.type());
   switch (value.type()) {
     case kWasmI32:
       movl(dst, Immediate(value.to_i32()));
@@ -427,9 +437,9 @@ void LiftoffAssembler::Spill(uint32_t index, WasmValue value) {
   }
 }
 
-void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t index,
-                            ValueType type) {
-  Operand src = liftoff::GetStackSlot(index);
+void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t index, ValueType type,
+                            uint32_t offset) {
+  Operand src = liftoff::GetStackSlotByOffset(offset, type);
   switch (type) {
     case kWasmI32:
       movl(reg.gp(), src);
@@ -448,11 +458,13 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t index,
   }
 }
 
-void LiftoffAssembler::FillI64Half(Register, uint32_t index, RegPairHalf) {
+void LiftoffAssembler::FillI64Half(Register, uint32_t index, RegPairHalf,
+                                   uint32_t offset) {
   UNREACHABLE();
 }
 
-void LiftoffAssembler::FillStackSlotsWithZero(uint32_t index, uint32_t count) {
+void LiftoffAssembler::FillStackSlotsWithZero(uint32_t index, uint32_t count,
+                                              uint32_t params_size) {
   DCHECK_LT(0, count);
   uint32_t last_stack_slot = index + count - 1;
   RecordUsedSpillSlot(last_stack_slot);
@@ -1678,14 +1690,15 @@ void LiftoffStackSlots::Construct() {
         if (src.type() == kWasmI32) {
           // Load i32 values to a register first to ensure they are zero
           // extended.
-          asm_->movl(kScratchRegister, liftoff::GetStackSlot(slot.src_index_));
+          asm_->movl(kScratchRegister,
+                     liftoff::GetStackSlotByOffset(src.offset(), src.type()));
           asm_->pushq(kScratchRegister);
         } else {
           // For all other types, just push the whole (8-byte) stack slot.
           // This is also ok for f32 values (even though we copy 4 uninitialized
           // bytes), because f32 and f64 values are clearly distinguished in
           // Turbofan, so the uninitialized bytes are never accessed.
-          asm_->pushq(liftoff::GetStackSlot(slot.src_index_));
+          asm_->pushq(liftoff::GetStackSlotByOffset(src.offset(), src.type()));
         }
         break;
       case LiftoffAssembler::VarState::kRegister:

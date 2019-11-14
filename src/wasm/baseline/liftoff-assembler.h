@@ -38,6 +38,8 @@ class LiftoffAssembler : public TurboAssembler {
   static constexpr ValueType kWasmIntPtr =
       kSystemPointerSize == 8 ? kWasmI64 : kWasmI32;
 
+  inline static uint32_t SlotSizeForType(ValueType type);
+
   class VarState {
    public:
     enum Location : uint8_t { kStack, kRegister, kIntConst };
@@ -102,6 +104,18 @@ class LiftoffAssembler : public TurboAssembler {
     RegClass reg_class() const { return reg().reg_class(); }
 
     void MakeStack() { loc_ = kStack; }
+
+    // Copy src to this, except for offset, since src and this could have been
+    // from different stack states.
+    void Copy(VarState src) {
+      loc_ = src.loc();
+      type_ = src.type();
+      if (loc_ == kRegister) {
+        reg_ = src.reg();
+      } else if (loc_ == kIntConst) {
+        i32_const_ = src.i32_const();
+      }
+    }
 
    private:
     Location loc_;
@@ -264,8 +278,7 @@ class LiftoffAssembler : public TurboAssembler {
       return 0;
     }
     VarState last = cache_state_.stack_state.back();
-    uint32_t offset =
-        last.offset() + ValueTypes::ElementSizeInBytes(last.type());
+    uint32_t offset = last.offset() + SlotSizeForType(last.type());
     return offset;
   }
 
@@ -401,18 +414,22 @@ class LiftoffAssembler : public TurboAssembler {
                     bool is_store_mem = false);
   inline void LoadCallerFrameSlot(LiftoffRegister, uint32_t caller_slot_idx,
                                   ValueType);
-  inline void MoveStackValue(uint32_t dst_index, uint32_t src_index, ValueType);
+  inline void MoveStackValue(uint32_t dst_index, uint32_t src_index, ValueType,
+                             uint32_t dst_offset, uint32_t src_offset);
 
   inline void Move(Register dst, Register src, ValueType);
   inline void Move(DoubleRegister dst, DoubleRegister src, ValueType);
 
-  inline void Spill(uint32_t index, LiftoffRegister, ValueType);
-  inline void Spill(uint32_t index, WasmValue);
-  inline void Fill(LiftoffRegister, uint32_t index, ValueType);
+  inline void Spill(uint32_t index, LiftoffRegister, ValueType,
+                    uint32_t offset);
+  inline void Spill(uint32_t index, WasmValue, uint32_t offset);
+  inline void Fill(LiftoffRegister, uint32_t index, ValueType, uint32_t offset);
   // Only used on 32-bit systems: Fill a register from a "half stack slot", i.e.
   // 4 bytes on the stack holding half of a 64-bit value.
-  inline void FillI64Half(Register, uint32_t index, RegPairHalf);
-  inline void FillStackSlotsWithZero(uint32_t index, uint32_t count);
+  inline void FillI64Half(Register, uint32_t index, RegPairHalf,
+                          uint32_t offset);
+  inline void FillStackSlotsWithZero(uint32_t index, uint32_t count,
+                                     uint32_t params_size);
 
   // i32 binops.
   inline void emit_i32_add(Register dst, Register lhs, Register rhs);

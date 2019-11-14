@@ -43,27 +43,30 @@ class StackTransferRecipe {
     LoadKind kind;
     ValueType type;
     int32_t value;  // i32 constant value or stack index, depending on kind.
+    uint32_t offset;  // Slot spill offset, only for loads from stack.
 
     // Named constructors.
     static RegisterLoad Const(WasmValue constant) {
       if (constant.type() == kWasmI32) {
-        return {kConstant, kWasmI32, constant.to_i32()};
+        return {kConstant, kWasmI32, constant.to_i32(), 0};
       }
       DCHECK_EQ(kWasmI64, constant.type());
       DCHECK_EQ(constant.to_i32_unchecked(), constant.to_i64_unchecked());
-      return {kConstant, kWasmI64, constant.to_i32_unchecked()};
+      return {kConstant, kWasmI64, constant.to_i32_unchecked(), 0};
     }
-    static RegisterLoad Stack(int32_t stack_index, ValueType type) {
-      return {kStack, type, stack_index};
+    static RegisterLoad Stack(int32_t stack_index, ValueType type,
+                              int32_t offset) {
+      return {kStack, type, stack_index, offset};
     }
-    static RegisterLoad HalfStack(int32_t stack_index, RegPairHalf half) {
+    static RegisterLoad HalfStack(int32_t stack_index, RegPairHalf half,
+                                  int32_t offset) {
       return {half == kLowWord ? kLowHalfStack : kHighHalfStack, kWasmI32,
-              stack_index};
+              stack_index, offset};
     }
 
    private:
-    RegisterLoad(LoadKind kind, ValueType type, int32_t value)
-        : kind(kind), type(type), value(value) {}
+    RegisterLoad(LoadKind kind, ValueType type, int32_t value, int32_t offset)
+        : kind(kind), type(type), value(value), offset(offset) {}
   };
 
  public:
@@ -90,14 +93,15 @@ class StackTransferRecipe {
       case VarState::kStack:
         switch (src.loc()) {
           case VarState::kStack:
-            if (src_index == dst_index) break;
-            asm_->MoveStackValue(dst_index, src_index, src.type());
+            if (src.offset() == dst.offset()) break;
+            asm_->MoveStackValue(dst_index, src_index, src.type(), dst.offset(),
+                                 src.offset());
             break;
           case VarState::kRegister:
-            asm_->Spill(dst_index, src.reg(), src.type());
+            asm_->Spill(dst_index, src.reg(), src.type(), dst.offset());
             break;
           case VarState::kIntConst:
-            asm_->Spill(dst_index, src.constant());
+            asm_->Spill(dst_index, src.constant(), dst.offset());
             break;
         }
         break;
@@ -105,7 +109,9 @@ class StackTransferRecipe {
         LoadIntoRegister(dst.reg(), src, src_index);
         break;
       case VarState::kIntConst:
-        DCHECK_EQ(dst, src);
+        // Cannot use == here because it depends on offset
+        DCHECK(src.is_const());
+        DCHECK_EQ(src.i32_const(), dst.i32_const());
         break;
     }
   }
@@ -115,7 +121,7 @@ class StackTransferRecipe {
                         uint32_t src_index) {
     switch (src.loc()) {
       case VarState::kStack:
-        LoadStackSlot(dst, src_index, src.type());
+        LoadStackSlot(dst, src_index, src.type(), src.offset());
         break;
       case VarState::kRegister:
         DCHECK_EQ(dst.reg_class(), src.reg_class());
@@ -136,7 +142,7 @@ class StackTransferRecipe {
     DCHECK_EQ(kWasmI64, src.type());
     switch (src.loc()) {
       case VarState::kStack:
-        LoadI64HalfStackSlot(dst, index, half);
+        LoadI64HalfStackSlot(dst, index, half, src.offset());
         break;
       case VarState::kRegister: {
         LiftoffRegister src_half =
@@ -194,8 +200,8 @@ class StackTransferRecipe {
     }
   }
 
-  void LoadStackSlot(LiftoffRegister dst, uint32_t stack_index,
-                     ValueType type) {
+  void LoadStackSlot(LiftoffRegister dst, uint32_t stack_index, ValueType type,
+                     uint32_t offset) {
     if (load_dst_regs_.has(dst)) {
       // It can happen that we spilled the same register to different stack
       // slots, and then we reload them later into the same dst register.
@@ -206,16 +212,16 @@ class StackTransferRecipe {
     if (dst.is_pair()) {
       DCHECK_EQ(kWasmI64, type);
       *register_load(dst.low()) =
-          RegisterLoad::HalfStack(stack_index, kLowWord);
+          RegisterLoad::HalfStack(stack_index, kLowWord, offset);
       *register_load(dst.high()) =
-          RegisterLoad::HalfStack(stack_index, kHighWord);
+          RegisterLoad::HalfStack(stack_index, kHighWord, offset);
     } else {
-      *register_load(dst) = RegisterLoad::Stack(stack_index, type);
+      *register_load(dst) = RegisterLoad::Stack(stack_index, type, offset);
     }
   }
 
   void LoadI64HalfStackSlot(LiftoffRegister dst, uint32_t stack_index,
-                            RegPairHalf half) {
+                            RegPairHalf half, uint32_t offset) {
     if (load_dst_regs_.has(dst)) {
       // It can happen that we spilled the same register to different stack
       // slots, and then we reload them later into the same dst register.
@@ -223,7 +229,7 @@ class StackTransferRecipe {
       return;
     }
     load_dst_regs_.set(dst);
-    *register_load(dst) = RegisterLoad::HalfStack(stack_index, half);
+    *register_load(dst) = RegisterLoad::HalfStack(stack_index, half, offset);
   }
 
  private:
@@ -289,15 +295,21 @@ class StackTransferRecipe {
     // All remaining moves are parts of a cycle. Just spill the first one, then
     // process all remaining moves in that cycle. Repeat for all cycles.
     uint32_t next_spill_slot = asm_->cache_state()->stack_height();
+    uint32_t next_spill_offset = asm_->NextSpillOffset();
     while (!move_dst_regs_.is_empty()) {
+      // since we are spilling we have no stack to check, just do some simple
+      // assertions
+      DCHECK_LE(next_spill_slot * 4, next_spill_offset);
+      DCHECK_GE(next_spill_slot * 8, next_spill_offset);
       // TODO(clemensb): Use an unused register if available.
       LiftoffRegister dst = move_dst_regs_.GetFirstRegSet();
       RegisterMove* move = register_move(dst);
       LiftoffRegister spill_reg = move->src;
-      asm_->Spill(next_spill_slot, spill_reg, move->type);
+      asm_->Spill(next_spill_slot, spill_reg, move->type, next_spill_offset);
       // Remember to reload into the destination register later.
-      LoadStackSlot(dst, next_spill_slot, move->type);
+      LoadStackSlot(dst, next_spill_slot, move->type, next_spill_offset);
       ++next_spill_slot;
+      next_spill_offset += LiftoffAssembler::SlotSizeForType(move->type);
       ClearExecutedMove(dst);
     }
   }
@@ -312,15 +324,15 @@ class StackTransferRecipe {
                                       : WasmValue(int32_t{load->value}));
           break;
         case RegisterLoad::kStack:
-          asm_->Fill(dst, load->value, load->type);
+          asm_->Fill(dst, load->value, load->type, load->offset);
           break;
         case RegisterLoad::kLowHalfStack:
           // Half of a register pair, {dst} must be a gp register.
-          asm_->FillI64Half(dst.gp(), load->value, kLowWord);
+          asm_->FillI64Half(dst.gp(), load->value, kLowWord, load->offset);
           break;
         case RegisterLoad::kHighHalfStack:
           // Half of a register pair, {dst} must be a gp register.
-          asm_->FillI64Half(dst.gp(), load->value, kHighWord);
+          asm_->FillI64Half(dst.gp(), load->value, kHighWord, load->offset);
           break;
       }
     }
@@ -375,6 +387,8 @@ void InitMergeRegion(LiftoffAssembler::CacheState* state,
        ++source, ++target) {
     if ((source->is_stack() && keep_stack_slots) ||
         (source->is_const() && allow_constants)) {
+      // this is okay the slot index stays the same, so the offset is the same
+      // too
       *target = *source;
       continue;
     }
@@ -497,7 +511,7 @@ LiftoffRegister LiftoffAssembler::PopToRegister(LiftoffRegList pinned) {
     case VarState::kStack: {
       LiftoffRegister reg =
           GetUnusedRegister(reg_class_for(slot.type()), pinned);
-      Fill(reg, cache_state_.stack_height(), slot.type());
+      Fill(reg, cache_state_.stack_height(), slot.type(), slot.offset());
       return reg;
     }
     case VarState::kRegister:
@@ -529,9 +543,9 @@ void LiftoffAssembler::MergeStackWith(const CacheState& target,
                                       uint32_t arity) {
   // Before: ----------------|----- (discarded) ----|--- arity ---|
   //                         ^target_stack_height   ^stack_base   ^stack_height
-  // After:  ----|-- arity --|
-  //             ^           ^target_stack_height
-  //             ^target_stack_base
+  // After:  ----------------|-- arity --|
+  //                         ^           ^target_stack_height
+  //                         ^target_stack_base
   uint32_t stack_height = cache_state_.stack_height();
   uint32_t target_stack_height = target.stack_height();
   DCHECK_LE(target_stack_height, stack_height);
@@ -554,11 +568,11 @@ void LiftoffAssembler::Spill(uint32_t index) {
     case VarState::kStack:
       return;
     case VarState::kRegister:
-      Spill(index, slot.reg(), slot.type());
+      Spill(index, slot.reg(), slot.type(), slot.offset());
       cache_state_.dec_used(slot.reg());
       break;
     case VarState::kIntConst:
-      Spill(index, slot.constant());
+      Spill(index, slot.constant(), slot.offset());
       break;
   }
   slot.MakeStack();
@@ -574,7 +588,7 @@ void LiftoffAssembler::SpillAllRegisters() {
   for (uint32_t i = 0, e = cache_state_.stack_height(); i < e; ++i) {
     auto& slot = cache_state_.stack_state[i];
     if (!slot.is_reg()) continue;
-    Spill(i, slot.reg(), slot.type());
+    Spill(i, slot.reg(), slot.type(), slot.offset());
     slot.MakeStack();
   }
   cache_state_.reset_used_registers();
@@ -594,7 +608,7 @@ void LiftoffAssembler::PrepareCall(FunctionSig* sig,
        idx < end; ++idx) {
     VarState& slot = cache_state_.stack_state[idx];
     if (!slot.is_reg()) continue;
-    Spill(idx, slot.reg(), slot.type());
+    Spill(idx, slot.reg(), slot.type(), slot.offset());
     slot.MakeStack();
   }
 
@@ -820,7 +834,7 @@ void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
       cache_state_.dec_used(slot->reg().low());
       cache_state_.dec_used(slot->reg().high());
     }
-    Spill(idx, slot->reg(), slot->type());
+    Spill(idx, slot->reg(), slot->type(), slot->offset());
     slot->MakeStack();
     if (--remaining_uses == 0) break;
   }
@@ -841,9 +855,9 @@ std::ostream& operator<<(std::ostream& os, VarState slot) {
   os << ValueTypes::TypeName(slot.type()) << ":";
   switch (slot.loc()) {
     case VarState::kStack:
-      return os << "s";
+      return os << "s offset: " << slot.offset();
     case VarState::kRegister:
-      return os << slot.reg();
+      return os << slot.reg() << " offset: " << slot.offset();
     case VarState::kIntConst:
       return os << "c" << slot.i32_const();
   }

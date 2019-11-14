@@ -57,11 +57,26 @@ inline MemOperand GetStackSlot(uint32_t index) {
   return MemOperand(fp, -GetStackSlotOffset(index));
 }
 
+inline MemOperand GetStackSlotByOffset(uint32_t offset, ValueType type) {
+  uint32_t size_type = LiftoffAssembler::SlotSizeForType(type);
+  return MemOperand(fp, -kConstantStackSpace - offset - size_type);
+}
+
 inline MemOperand GetHalfStackSlot(uint32_t index, RegPairHalf half) {
   int32_t half_offset =
       half == kLowWord ? 0 : LiftoffAssembler::kStackSlotSize / 2;
   int32_t offset = index * LiftoffAssembler::kStackSlotSize + half_offset;
   return MemOperand(fp, -kFirstStackSlotOffset - offset);
+}
+
+inline MemOperand GetHalfStackSlotByOffset(uint32_t offset, ValueType type,
+                                           RegPairHalf half) {
+  uint32_t size_type = LiftoffAssembler::SlotSizeForType(type);
+  int32_t half_offset =
+      half == kLowWord ? 0 : LiftoffAssembler::kStackSlotSize / 2;
+  /* int32_t offset = index * LiftoffAssembler::kStackSlotSize + half_offset; */
+  return MemOperand(fp,
+                    -kConstantStackSpace - offset - size_type + half_offset);
 }
 
 inline MemOperand GetInstanceOperand() { return MemOperand(fp, -8); }
@@ -305,6 +320,11 @@ void LiftoffAssembler::FinishCode() {}
 
 void LiftoffAssembler::AbortCompilation() {}
 
+inline uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
+  // TODO(zhin): Some MIPS variant do not support unaligned access.
+  return kStackSlotSize;
+}
+
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
                                     RelocInfo::Mode rmode) {
   switch (value.type()) {
@@ -523,11 +543,12 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 }
 
 void LiftoffAssembler::MoveStackValue(uint32_t dst_index, uint32_t src_index,
-                                      ValueType type) {
-  DCHECK_NE(dst_index, src_index);
+                                      ValueType type, uint32_t dst_offset,
+                                      uint32_t src_offset) {
+  DCHECK_NE(dst_offset, src_offset);
   LiftoffRegister reg = GetUnusedRegister(reg_class_for(type));
-  Fill(reg, src_index, type);
-  Spill(dst_index, reg, type);
+  Fill(reg, src_index, type, src_offset);
+  Spill(dst_index, reg, type, dst_offset);
 }
 
 void LiftoffAssembler::Move(Register dst, Register src, ValueType type) {
@@ -542,16 +563,18 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
 }
 
 void LiftoffAssembler::Spill(uint32_t index, LiftoffRegister reg,
-                             ValueType type) {
+                             ValueType type, uint32_t offset) {
   RecordUsedSpillSlot(index);
-  MemOperand dst = liftoff::GetStackSlot(index);
+  MemOperand dst = liftoff::GetStackSlotByOffset(offset, type);
   switch (type) {
     case kWasmI32:
       sw(reg.gp(), dst);
       break;
     case kWasmI64:
-      sw(reg.low_gp(), liftoff::GetHalfStackSlot(index, kLowWord));
-      sw(reg.high_gp(), liftoff::GetHalfStackSlot(index, kHighWord));
+      sw(reg.low_gp(),
+         liftoff::GetHalfStackSlotByOffset(offset, type, kLowWord));
+      sw(reg.high_gp(),
+         liftoff::GetHalfStackSlotByOffset(offset, type, kHighWord));
       break;
     case kWasmF32:
       swc1(reg.fp(), dst);
@@ -564,9 +587,9 @@ void LiftoffAssembler::Spill(uint32_t index, LiftoffRegister reg,
   }
 }
 
-void LiftoffAssembler::Spill(uint32_t index, WasmValue value) {
+void LiftoffAssembler::Spill(uint32_t index, WasmValue value, uint32_t offset) {
   RecordUsedSpillSlot(index);
-  MemOperand dst = liftoff::GetStackSlot(index);
+  MemOperand dst = liftoff::GetStackSlotByOffset(offset, value.type());
   switch (value.type()) {
     case kWasmI32: {
       LiftoffRegister tmp = GetUnusedRegister(kGpReg);
@@ -582,8 +605,10 @@ void LiftoffAssembler::Spill(uint32_t index, WasmValue value) {
       TurboAssembler::li(tmp.low_gp(), Operand(low_word));
       TurboAssembler::li(tmp.high_gp(), Operand(high_word));
 
-      sw(tmp.low_gp(), liftoff::GetHalfStackSlot(index, kLowWord));
-      sw(tmp.high_gp(), liftoff::GetHalfStackSlot(index, kHighWord));
+      sw(tmp.low_gp(),
+         liftoff::GetHalfStackSlotByOffset(offset, value.type(), kLowWord));
+      sw(tmp.high_gp(),
+         liftoff::GetHalfStackSlotByOffset(offset, value.type(), kHighWord));
       break;
     }
     default:
@@ -593,16 +618,18 @@ void LiftoffAssembler::Spill(uint32_t index, WasmValue value) {
   }
 }
 
-void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t index,
-                            ValueType type) {
-  MemOperand src = liftoff::GetStackSlot(index);
+void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t index, ValueType type,
+                            uint32_t offset) {
+  MemOperand src = liftoff::GetStackSlotByOffset(offset, type);
   switch (type) {
     case kWasmI32:
       lw(reg.gp(), src);
       break;
     case kWasmI64:
-      lw(reg.low_gp(), liftoff::GetHalfStackSlot(index, kLowWord));
-      lw(reg.high_gp(), liftoff::GetHalfStackSlot(index, kHighWord));
+      lw(reg.low_gp(),
+         liftoff::GetHalfStackSlotByOffset(offset, type, kLowWord));
+      lw(reg.high_gp(),
+         liftoff::GetHalfStackSlotByOffset(offset, type, kHighWord));
       break;
     case kWasmF32:
       lwc1(reg.fp(), src);
@@ -616,11 +643,12 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t index,
 }
 
 void LiftoffAssembler::FillI64Half(Register reg, uint32_t index,
-                                   RegPairHalf half) {
-  lw(reg, liftoff::GetHalfStackSlot(index, half));
+                                   RegPairHalf half, uint32_t offset) {
+  lw(reg, liftoff::GetHalfStackSlotByOffset(offset, kWasmI64, half));
 }
 
-void LiftoffAssembler::FillStackSlotsWithZero(uint32_t index, uint32_t count) {
+void LiftoffAssembler::FillStackSlotsWithZero(uint32_t index, uint32_t count,
+                                              uint32_t params_size) {
   DCHECK_LT(0, count);
   uint32_t last_stack_slot = index + count - 1;
   RecordUsedSpillSlot(last_stack_slot);
@@ -1609,12 +1637,12 @@ void LiftoffStackSlots::Construct() {
       case LiftoffAssembler::VarState::kStack: {
         if (src.type() == kWasmF64) {
           DCHECK_EQ(kLowWord, slot.half_);
-          asm_->lw(kScratchReg,
-                   liftoff::GetHalfStackSlot(slot.src_index_, kHighWord));
+          asm_->lw(kScratchReg, liftoff::GetHalfStackSlotByOffset(
+                                    src.offset(), src.type(), kHighWord));
           asm_->push(kScratchReg);
         }
-        asm_->lw(kScratchReg,
-                 liftoff::GetHalfStackSlot(slot.src_index_, slot.half_));
+        asm_->lw(kScratchReg, liftoff::GetHalfStackSlotByOffset(
+                                  src.offset(), src.type(), slot.half_));
         asm_->push(kScratchReg);
         break;
       }
