@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ebd64eaa_4bb9639f",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-14T12:00:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d246503_1de02dd5",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a909ff2f_d8bf199e",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 4
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d201d9cc_58c3c6fc",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-14T12:00:06Z",
+      "side": 1,
+      "message": "I thought it should remember the percentage from the last session? Try resizing + reloading to see what I mean.",
+      "parentUuid": "9c92721e_dffdff2c",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 96
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51252f3e_25e6f2e8",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 4
@@ -140,6 +188,30 @@
       "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbada4e_dbb839c5",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-14T12:00:06Z",
+      "side": 1,
+      "message": "OK, so let\u0027s eliminate the field and use local variables everywhere. With all the updates it doesn\u0027t make sense to cache the value in a field.",
+      "parentUuid": "71e7f307_5b5ff719",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 74
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
