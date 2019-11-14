@@ -235,6 +235,8 @@ class InterpreterHandle {
 
     FinishActivation(frame_pointer, activation_id);
 
+    ClearStepping();
+
     return true;
   }
 
