@@ -155,46 +155,29 @@ void GenerateClassDebugReader(const ClassType& type, std::ostream& h_contents,
     const std::string& field_name = field.name_and_type.name;
     bool is_field_tagged = field_type->IsSubtypeOf(TypeOracle::GetTaggedType());
     const StructType* field_struct_type = StructType::DynamicCast(field_type);
-    size_t field_size = 0;
 
-    // If the current field is a struct, create a vector describing its fields
-    // and calculate its total size.
+    // If the current field is a struct, create a vector describing its fields.
     std::string struct_field_list =
         "std::vector<std::unique_ptr<StructProperty>>()";
     if (field_struct_type) {
       struct_field_list = field_name + "_struct_field_list";
       get_props_impl << "  std::vector<std::unique_ptr<StructProperty>> "
                      << struct_field_list << ";\n";
-      size_t struct_offset = 0;
       for (const Field& struct_field : field_struct_type->fields()) {
         DebugFieldType struct_field_type(struct_field);
-        size_t struct_field_size = 0;
-        std::tie(struct_field_size, std::ignore) =
-            struct_field.GetFieldSizeInformation();
-        if (struct_field_size !=
-            static_cast<size_t>(TargetArchitecture::TaggedSize())) {
-          // If we ever actually need different sizes of struct fields, then we
-          // can define the packing and alignment rules. Until then, let's keep
-          // it simple.
-          Error(
-              "Structs with fields of non-tagged size cannot (yet) be used as "
-              "class members")
-              .Position(struct_field.pos);
-        }
         get_props_impl << "  " << struct_field_list
                        << ".push_back(std::make_unique<StructProperty>(\""
                        << struct_field.name_and_type.name << "\", \""
                        << struct_field_type.GetOriginalType(kAsStoredInHeap)
                        << "\", \""
                        << struct_field_type.GetOriginalType(kUncompressed)
-                       << "\", " << struct_offset << "));\n";
-        struct_offset += struct_field_size;
+                       << "\", " << struct_field.offset << "));\n";
       }
       struct_field_list = "std::move(" + struct_field_list + ")";
-      field_size = struct_offset;
-    } else {
-      std::tie(field_size, std::ignore) = field.GetFieldSizeInformation();
     }
+
+    size_t field_size = 0;
+    std::tie(field_size, std::ignore) = field.GetFieldSizeInformation();
 
     const std::string field_getter =
         "Get" + CamelifyString(field_name) + "Value";
