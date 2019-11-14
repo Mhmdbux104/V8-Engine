@@ -2856,11 +2856,17 @@ class FieldOffsetsGenerator {
       End(FieldSectionType::kStrongSection);
     }
     is_finished_ = true;
-    if (type_->IsAbstract()) {
+    if (type_->IsSubtypeOf(TypeOracle::GetJSObjectType()) &&
+        !type_->HasSameInstanceTypeAsParent()) {
+      // TODO(tebbi): That's a minimal hack to be cleaned up soon:
       WriteMarker("kHeaderSize");
-    }
-    if (!type_->IsAbstract() || type_->IsInstantiatedAbstractClass()) {
-      WriteMarker("kSize");
+    } else {
+      if (type_->IsAbstract()) {
+        WriteMarker("kHeaderSize");
+      }
+      if (!type_->IsAbstract() || type_->IsInstantiatedAbstractClass()) {
+        WriteMarker("kSize");
+      }
     }
   }
 
