@@ -78,7 +78,7 @@ TNode<RawPtrT> RegExpBuiltinsAssembler::LoadCodeObjectEntry(TNode<Code> code) {
 
 TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
     TNode<Context> context, TNode<Smi> length, TNode<Smi> index,
-    TNode<String> input, TNode<RegExpMatchInfo> match_info,
+    TNode<String> input, TNode<JSRegExp> regexp, TNode<Number> last_index,
     TNode<FixedArray>* elements_out) {
   CSA_ASSERT(this, SmiLessThanOrEqual(
                        length, SmiConstant(JSArray::kMaxFastArrayLength)));
@@ -117,10 +117,26 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
   StoreObjectFieldNoWriteBarrier(result, JSRegExpResult::kNamesOffset,
                                  undefined_value);
 
-  // Stash match_info in order to build JSRegExpResultIndices lazily when the
-  // 'indices' property is accessed.
-  StoreObjectField(result, JSRegExpResult::kCachedIndicesOrMatchInfoOffset,
-                   match_info);
+  // Stash regexp in order to re-execute and build JSRegExpResultIndices lazily
+  // when the 'indices' property is accessed.
+  StoreObjectField(result, JSRegExpResult::kCachedIndicesOrRegexpOffset,
+                   regexp);
+  StoreObjectField(result, JSRegExpResult::kRegexpInputOffset, input);
+
+  // If non-smi last_index then store an SmiZero instead.
+  {
+    Label next(this), out(this);
+    GotoIfNot(TaggedIsSmi(last_index), &next);
+    StoreObjectField(result, JSRegExpResult::kRegexpLastIndexOffset,
+                     last_index);
+    Goto(&out);
+
+    BIND(&next);
+    StoreObjectField(result, JSRegExpResult::kRegexpLastIndexOffset, SmiZero());
+
+    Goto(&out);
+    Bind(&out);
+  }
 
   // Finish elements initialization.
 
@@ -180,8 +196,9 @@ void RegExpBuiltinsAssembler::StoreLastIndex(TNode<Context> context,
 }
 
 TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
-    TNode<Context> context, TNode<JSReceiver> maybe_regexp,
-    TNode<RegExpMatchInfo> match_info, TNode<String> string) {
+    TNode<Context> context, TNode<JSRegExp> regexp,
+    TNode<RegExpMatchInfo> match_info, TNode<String> string,
+    TNode<Number> last_index) {
   Label named_captures(this), out(this);
 
   TNode<IntPtrT> num_indices = SmiUntag(CAST(UnsafeLoadFixedArrayElement(
@@ -199,8 +216,9 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
       CAST(CallBuiltin(Builtins::kSubString, context, string, start, end));
 
   TNode<FixedArray> result_elements;
-  TNode<JSRegExpResult> result = AllocateRegExpResult(
-      context, num_results, start, string, match_info, &result_elements);
+  TNode<JSRegExpResult> result =
+      AllocateRegExpResult(context, num_results, start, string, regexp,
+                           last_index, &result_elements);
 
   UnsafeStoreFixedArrayElement(result_elements, 0, first);
 
@@ -249,16 +267,14 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
   {
     CSA_ASSERT(this, SmiGreaterThan(num_results, SmiConstant(1)));
 
-    // We reach this point only if captures exist, implying that this is an
-    // IRREGEXP JSRegExp.
-
-    TNode<JSRegExp> regexp = CAST(maybe_regexp);
-
     // Preparations for named capture properties. Exit early if the result does
     // not have any named captures to minimize performance impact.
 
     TNode<FixedArray> data =
         CAST(LoadObjectField(regexp, JSRegExp::kDataOffset));
+
+    // We reach this point only if captures exist, implying that this is an
+    // IRREGEXP JSRegExp.
     CSA_ASSERT(this,
                SmiEqual(CAST(LoadFixedArrayElement(data, JSRegExp::kTagIndex)),
                         SmiConstant(JSRegExp::IRREGEXP)));
@@ -698,46 +714,18 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
 // if_didnotmatch otherwise.
 TNode<RegExpMatchInfo>
 RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
-    TNode<Context> context, TNode<JSReceiver> maybe_regexp,
-    TNode<String> string, const bool is_fastpath, Label* if_didnotmatch) {
+    TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
+    TNode<Number> last_index, const bool is_fastpath, Label* if_didnotmatch) {
   if (!is_fastpath) {
     CallRuntime(Runtime::kIncrementUseCounter, context,
                 SmiConstant(v8::Isolate::kRegExpExecCalledOnSlowRegExp));
-    ThrowIfNotInstanceType(context, maybe_regexp, JS_REG_EXP_TYPE,
-                           "RegExp.prototype.exec");
   }
-
-  TNode<JSRegExp> regexp = CAST(maybe_regexp);
 
   TVARIABLE(HeapObject, var_result);
   Label out(this);
 
-  // Load lastIndex.
   TVARIABLE(Number, var_lastindex);
-  {
-    TNode<Object> regexp_lastindex =
-        LoadLastIndex(context, regexp, is_fastpath);
-
-    if (is_fastpath) {
-      // ToLength on a positive smi is a nop and can be skipped.
-      CSA_ASSERT(this, TaggedIsPositiveSmi(regexp_lastindex));
-      var_lastindex = CAST(regexp_lastindex);
-    } else {
-      // Omit ToLength if lastindex is a non-negative smi.
-      Label call_tolength(this, Label::kDeferred), is_smi(this), next(this);
-      Branch(TaggedIsPositiveSmi(regexp_lastindex), &is_smi, &call_tolength);
-
-      BIND(&call_tolength);
-      var_lastindex = ToLength_Inline(context, regexp_lastindex);
-      Goto(&next);
-
-      BIND(&is_smi);
-      var_lastindex = CAST(regexp_lastindex);
-      Goto(&next);
-
-      BIND(&next);
-    }
-  }
+  var_lastindex = last_index;
 
   // Check whether the regexp is global or sticky, which determines whether we
   // update last index later on.
@@ -1549,9 +1537,13 @@ TNode<Object> RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(
       if (is_fastpath) {
         // On the fast path, grab the matching string from the raw match index
         // array.
+        TNode<JSRegExp> js_regexp = CAST(regexp);
+        TNode<Number> last_index =
+            LoadLastIndexAsNumber(context, js_regexp, true);
         TNode<RegExpMatchInfo> match_indices =
-            RegExpPrototypeExecBodyWithoutResult(context, CAST(regexp), string,
-                                                 true, &if_didnotmatch);
+            RegExpPrototypeExecBodyWithoutResult(context, js_regexp, string,
+                                                 last_index, is_fastpath,
+                                                 &if_didnotmatch);
         Label dosubstring(this), donotsubstring(this);
         Branch(var_atom.value(), &donotsubstring, &dosubstring);
 
