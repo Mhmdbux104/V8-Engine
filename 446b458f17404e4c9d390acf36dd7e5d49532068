@@ -140,6 +140,30 @@
       "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "421090d4_07834a06",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-14T11:59:27Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "parentUuid": "f5848517_7336643e",
+      "range": {
+        "startLine": 735,
+        "startChar": 17,
+        "endLine": 735,
+        "endChar": 27
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
