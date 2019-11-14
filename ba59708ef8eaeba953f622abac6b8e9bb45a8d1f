@@ -317,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "ee7e51b7_e59481ef",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-14T20:01:09Z",
+      "side": 1,
+      "message": "I meant the whole block, roughly lines 45 to 51. Basically RegExpMatchInfo setup.\n\nSmi::ToInt already takes an object arg :)",
+      "parentUuid": "9768bc3b_3fb2f579",
+      "revId": "ba59708ef8eaeba953f622abac6b8e9bb45a8d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de8832d2_03412331",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 7
