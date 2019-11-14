@@ -172,12 +172,8 @@ struct Field {
   // TODO(danno): This likely should be refactored, the handling of the types
   // using the universal grab-bag utility with std::tie, as well as the
   // reliance of string types is quite clunky.
-  std::tuple<size_t, std::string> GetFieldSizeInformation() const;
-
-  // Like GetFieldSizeInformation, but rather than raising an error if the
-  // field's size is unknown, it returns no value.
-  base::Optional<std::tuple<size_t, std::string>>
-  GetOptionalFieldSizeInformation() const;
+  std::tuple<size_t, std::string> GetFieldSizeInformation(
+      bool suppress_error = false) const;
 
   SourcePosition pos;
   const AggregateType* aggregate;

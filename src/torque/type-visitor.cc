@@ -150,11 +150,13 @@ const StructType* TypeVisitor::ComputeType(
             false,
             field.const_qualified,
             false};
-    auto optional_size = f.GetOptionalFieldSizeInformation();
+    size_t field_size = 0;
+    std::tie(field_size, std::ignore) =
+        f.GetFieldSizeInformation(/*suppress_error=*/true);
     // Structs may contain fields that aren't representable in packed form. If
     // so, then this field and any subsequent fields should have their offsets
     // marked as invalid.
-    if (!optional_size.has_value()) {
+    if (field_size == 0) {
       packable = false;
     }
     if (!packable) {
@@ -167,11 +169,7 @@ const StructType* TypeVisitor::ComputeType(
     // CSA TNode values that should be passed around together). For any struct
     // that is used as a class field, we verify its offsets when setting up the
     // class type.
-    if (optional_size.has_value()) {
-      size_t field_size = 0;
-      std::tie(field_size, std::ignore) = *optional_size;
-      offset += field_size;
-    }
+    offset += field_size;
   }
   return struct_type;
 }

@@ -709,19 +709,9 @@ VisitResult VisitResult::NeverResult() {
   return result;
 }
 
-std::tuple<size_t, std::string> Field::GetFieldSizeInformation() const {
-  auto optional = GetOptionalFieldSizeInformation();
-  if (optional.has_value()) {
-    return *optional;
-  }
-  Error("fields of type ", *name_and_type.type, " are not (yet) supported")
-      .Position(pos);
-  return std::make_tuple(0, "#no size");
-}
-
-base::Optional<std::tuple<size_t, std::string>>
-Field::GetOptionalFieldSizeInformation() const {
-  std::string size_string;
+std::tuple<size_t, std::string> Field::GetFieldSizeInformation(
+    bool suppress_error) const {
+  std::string size_string = "#no size";
   const Type* field_type = this->name_and_type.type;
   size_t field_size = 0;
   if (field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
@@ -764,8 +754,9 @@ Field::GetOptionalFieldSizeInformation() const {
                  StructType::DynamicCast(field_type)) {
     field_size = struct_type->PackedSize();
     size_string = std::to_string(field_size);
-  } else {
-    return {};
+  } else if (!suppress_error) {
+    Error("fields of type ", *field_type, " are not (yet) supported")
+        .Position(pos);
   }
   return std::make_tuple(field_size, size_string);
 }
