@@ -13,7 +13,7 @@ extern class EnumCache extends Struct {
 struct DescriptorEntry {
   key: Name|Undefined;
   details: Smi|Undefined;
-  value: JSAny|Weak<Map>;
+  value: JSAny|Weak<Map>|AccessorInfo|AccessorPair|ClassPositions;
 }
 
 // We make this class abstract because kHeaderSize is a more natural name for
