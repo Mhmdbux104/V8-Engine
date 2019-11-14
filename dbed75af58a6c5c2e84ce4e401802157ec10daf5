@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "647486c0_9aa49322",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-14T12:05:24Z",
+      "side": 1,
+      "message": "At the moment I guess it works because there is no junk on the stack, but the safer way to write this is\n\n  ref \u003d scope.Yield(ref)\n\nto handle the case where {ref} is moved on the stack to remove junk.",
+      "range": {
+        "startLine": 1866,
+        "startChar": 8,
+        "endLine": 1866,
+        "endChar": 25
+      },
+      "revId": "dbed75af58a6c5c2e84ce4e401802157ec10daf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
