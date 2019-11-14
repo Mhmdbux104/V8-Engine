@@ -139,6 +139,7 @@ class ThreadLocalTop;
 namespace wasm {
 class NativeModule;
 class StreamingDecoder;
+class InstanceBuilder;
 }  // namespace wasm
 
 }  // namespace internal
@@ -4201,7 +4202,6 @@ class FunctionCallbackInfo {
   int length_;
 };
 
-
 /**
  * The information passed to a property callback about the context
  * of the property access.
@@ -7657,6 +7657,47 @@ enum JitCodeEventOptions {
  */
 typedef void (*JitCodeEventHandler)(const JitCodeEvent* event);
 
+enum class HostCallParamType : uint8_t {
+  kInt32,
+  kInt64,
+  kFloat32,
+  kFloat64,
+  kAnyref,
+  kFuncref,
+  kString,
+};
+
+class V8_EXPORT HostCallSignature {  // NOLINT
+ public:
+  int param_count() const { return param_count_; }
+  HostCallParamType params(int i) const { return params_[i]; }
+  int return_count() const { return return_count_; }
+  HostCallParamType returns(int i) const { return returns_[i]; }
+
+ private:
+  friend class internal::wasm::InstanceBuilder;
+
+  HostCallSignature(int param_count, HostCallParamType* params,
+                    int return_count, HostCallParamType* returns)
+      : param_count_(param_count),
+        params_(params),
+        return_count_(return_count),
+        returns_(returns) {}
+
+  int param_count_;
+  HostCallParamType* params_;
+  int return_count_;
+  HostCallParamType* returns_;
+};
+
+/**
+ * Callback function passed to SetHostCallResolver.
+ *
+ * \param address Address of imported host function.
+ */
+typedef uintptr_t (*HostCallResolver)(uintptr_t address,
+                                      const HostCallSignature& signature);
+
 /**
  * Callback function passed to SetUnhandledExceptionCallback.
  */
@@ -7948,6 +7989,12 @@ class V8_EXPORT Isolate {
      * notified each time code is added, moved or removed.
      */
     JitCodeEventHandler code_event_handler;
+
+    /**
+     * Allows the host application to provide the address of a function that is
+     * imported by a WebAssembly module.
+     */
+    HostCallResolver host_call_resolver;
 
     /**
      * ResourceConstraints to use for the new Isolate.
@@ -8979,6 +9026,8 @@ class V8_EXPORT Isolate {
   void SetJitCodeEventHandler(JitCodeEventOptions options,
                               JitCodeEventHandler event_handler);
 
+  void SetHostCallResolver(HostCallResolver resolver);
+
   /**
    * Modifies the stack limit for this Isolate.
    *
@@ -9226,6 +9275,67 @@ class V8_EXPORT StartupData {
   int raw_size;
 };
 
+class WasmCallbackInfo {
+ public:
+  explicit WasmCallbackInfo(uintptr_t frame);
+
+  V8_INLINE Isolate* GetIsolate() const {
+    return reinterpret_cast<Isolate*>(isolate_);
+  }
+
+  uintptr_t GetMemory();
+
+  template <typename T>
+  V8_INLINE T* ToWasmPtr(uint32_t offset) {
+    return reinterpret_cast<T*>(GetMemory() + offset);
+  }
+
+  template <typename T>
+  V8_INLINE T PopParam() {
+    T* ptr = reinterpret_cast<T*>(param_);
+    constexpr size_t kSlotSize = (sizeof(T) + 3) & 0xc;
+    param_ += kSlotSize;
+    return *ptr;
+  }
+
+  template <>
+  V8_INLINE Local<Value> PopParam() {
+    return ConvertAnyRefToValue(PopParam<uintptr_t>(), isolate_);
+  }
+
+  template <typename T>
+  V8_INLINE T* PopPtrParam() {
+    return ToWasmPtr<T>(PopParam<uint32_t>());
+  }
+
+  template <typename T>
+  V8_INLINE void PushReturn(T value) {
+    *(reinterpret_cast<T*>(return_)) = value;
+    constexpr size_t kSlotSize = (sizeof(T) + 3) & 0xc;
+    return_ += kSlotSize;
+  }
+  template <>
+  V8_INLINE void PushReturn(Local<Value> value) {
+    PushReturn(ConvertValueToAnyRef(value));
+  }
+
+ private:
+  static const size_t kIsolateOffset = 0;
+  static const size_t kInstanceOffset = sizeof(uintptr_t);
+  static const size_t kParameterOffset = kInstanceOffset + sizeof(uintptr_t);
+
+  // Static so we can use these helpers in the constructor.
+  static Local<Value> ConvertAnyRefToValue(uintptr_t ref,
+                                           internal::Isolate* isolate);
+  static uintptr_t ConvertValueToAnyRef(Local<Value> value);
+
+  internal::Isolate* isolate_;
+  HandleScope handle_scope_;
+  Local<Value> instance_;
+
+  uintptr_t param_;
+  uintptr_t return_;
+};
 
 /**
  * EntropySource is used as a callback function when v8 needs a source
@@ -9275,6 +9385,8 @@ class V8_EXPORT V8 {
   /** Set the callback to invoke in case of Dcheck failures. */
   static void SetDcheckErrorHandler(DcheckErrorCallback that);
 
+  static void BillPrint(Local<Value> val, Isolate* isolate);
+  static void BillPrint(Local<Context> val, Isolate* isolate);
 
   /**
    * Sets V8 flags from a string.
