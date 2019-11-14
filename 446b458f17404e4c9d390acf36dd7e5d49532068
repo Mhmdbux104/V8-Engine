@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "97083d7b_6b45efd4",
+        "filename": "src/objects/descriptor-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-14T12:27:10Z",
+      "side": 1,
+      "message": "Yeah, but I still think this list is somewhat valuable, at least better than the existing comment :)",
+      "parentUuid": "fcc81b1c_6979e7a0",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "446b458f17404e4c9d390acf36dd7e5d49532068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ea794d_4f83ffdd",
         "filename": "src/torque/types.cc",
         "patchSetId": 2
