@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e95b96f8_50d91254",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-11-14T10:46:49Z",
+      "side": 1,
+      "message": "I\u0027m still puzzled here: shouldn\u0027t the IsBlackboxed check happen first?",
+      "revId": "2a43ef440e2e96dbde091d56cca66ebdc5dda8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
