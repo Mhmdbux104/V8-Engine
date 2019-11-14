@@ -1,0 +1,77 @@
+Tests stepping from javascript into wasm
+Installing code and global variable.
+Calling instantiate function.
+Waiting for wasm scripts to be parsed.
+Ignoring script with url v8://test/callInstantiate
+Got wasm script: wasm://wasm/485e942e/485e942e-0
+Setting breakpoint on line 2, url wasm://wasm/485e942e/485e942e-0
+{
+    columnNumber : 0
+    lineNumber : 2
+    scriptId : <scriptId>
+}
+Start run 1
+paused
+Debugger.resume
+function test() {
+  #debugger;
+  instance.exports.main();
+
+paused
+Debugger.stepOut
+  nop
+#end
+
+
+paused
+Debugger.resume
+  instance.exports.main();
+  var x = #1;
+  x++;
+
+exports.main returned!
+Finished run 1!
+
+Start run 2
+paused
+Debugger.resume
+function test() {
+  #debugger;
+  instance.exports.main();
+
+paused
+Debugger.stepOver
+  nop
+#end
+
+
+paused
+Debugger.resume
+  instance.exports.main();
+  var x = #1;
+  x++;
+
+exports.main returned!
+Finished run 2!
+
+Start run 3
+paused
+Debugger.resume
+function test() {
+  #debugger;
+  instance.exports.main();
+
+paused
+Debugger.stepInto
+  nop
+#end
+
+
+paused
+Debugger.resume
+  instance.exports.main();
+  var x = #1;
+  x++;
+
+exports.main returned!
+Finished run 3!

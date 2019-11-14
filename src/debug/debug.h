@@ -61,6 +61,12 @@ enum IgnoreBreakMode {
 
 class BreakLocation {
  public:
+  BreakLocation(int position, DebugBreakType type)
+      : code_offset_(0),
+        type_(type),
+        position_(position),
+        generator_obj_reg_index_(0) {}
+
   static BreakLocation FromFrame(Handle<DebugInfo> debug_info,
                                  JavaScriptFrame* frame);
 
@@ -102,12 +108,6 @@ class BreakLocation {
         generator_obj_reg_index_(generator_obj_reg_index) {
     DCHECK_NE(NOT_DEBUG_BREAK, type_);
   }
-
-  BreakLocation(int position, DebugBreakType type)
-      : code_offset_(0),
-        type_(type),
-        position_(position),
-        generator_obj_reg_index_(0) {}
 
   static int BreakIndexFromCodeOffset(Handle<DebugInfo> debug_info,
                                       Handle<AbstractCode> abstract_code,
@@ -250,7 +250,7 @@ class V8_EXPORT_PRIVATE Debug {
                                             int position);
 
   // Stepping handling.
-  void PrepareStep(StepAction step_action);
+  void PrepareStep(StepAction step_action, bool step_back_to_js = false);
   void PrepareStepIn(Handle<JSFunction> function);
   void PrepareStepInSuspendedGenerator();
   void PrepareStepOnThrow();

@@ -235,6 +235,15 @@ class InterpreterHandle {
 
     FinishActivation(frame_pointer, activation_id);
 
+    // If we step back to Javascript then it would be considered as step out.
+    if (next_step_action_ != StepNone) {
+      // Enter the debugger.
+      DebugScope debug_scope(isolate_->debug());
+
+      isolate_->debug()->PrepareStep(StepOut, true);
+      ClearStepping();
+    }
+
     return true;
   }
 
