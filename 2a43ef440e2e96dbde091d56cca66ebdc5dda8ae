@@ -16,6 +16,24 @@
       "revId": "2a43ef440e2e96dbde091d56cca66ebdc5dda8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be900836_406f6f55",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T22:44:07Z",
+      "side": 1,
+      "message": "From what I can see in the code: Wasm functions is considered Blackboxed in Javascript world. As such, IsBlackedBox function check for IsUserJavascript() and don\u0027t have Wasm data. Logically, when we come here, in most cases, the wasm function was Turfan compiled.\n\n@Clemens probably know better what\u0027s going on. Could you shed some lights?",
+      "parentUuid": "e95b96f8_50d91254",
+      "revId": "2a43ef440e2e96dbde091d56cca66ebdc5dda8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
