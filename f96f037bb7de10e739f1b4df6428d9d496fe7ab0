@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d930bf07_a3122ae5",
+        "filename": "src/torque/constants.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-14T18:09:58Z",
+      "side": 1,
+      "message": "Oops, forgot to remove it. Good catch!",
+      "parentUuid": "253df473_ff4e1c33",
+      "revId": "f96f037bb7de10e739f1b4df6428d9d496fe7ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db6eacca_c645de0d",
         "filename": "src/torque/types.cc",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "f96f037bb7de10e739f1b4df6428d9d496fe7ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e289ef3e_2de615e8",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-14T18:09:58Z",
+      "side": 1,
+      "message": "Great point, thanks.",
+      "parentUuid": "db6eacca_c645de0d",
+      "range": {
+        "startLine": 716,
+        "startChar": 22,
+        "endLine": 716,
+        "endChar": 23
+      },
+      "revId": "f96f037bb7de10e739f1b4df6428d9d496fe7ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
