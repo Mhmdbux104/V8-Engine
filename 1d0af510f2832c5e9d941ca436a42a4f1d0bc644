@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d246503_1de02dd5",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-14T11:27:36Z",
+      "side": 1,
+      "message": "There doesn\u0027t seem to be a good way of toggling with d3.Selection though (https://github.com/d3/d3-selection/issues/137).",
+      "parentUuid": "5571b2bb_8a37eeb5",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a909ff2f_d8bf199e",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9c92721e_dffdff2c",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-14T11:27:36Z",
+      "side": 1,
+      "message": "Yes. This sets it up so it\u0027s correctly when it constructs.",
+      "parentUuid": "a909ff2f_d8bf199e",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 96
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51252f3e_25e6f2e8",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e7f307_5b5ff719",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-14T11:27:36Z",
+      "side": 1,
+      "message": "In Left drag and in left start we don\u0027t need it. Updated.\nIn the other ones, they use resizer.clientWidth. However, this is not always up to date.",
+      "parentUuid": "51252f3e_25e6f2e8",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 74
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
