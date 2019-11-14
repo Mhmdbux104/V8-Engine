@@ -2028,8 +2028,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
 
     // First check per-isolate compilation cache.
     maybe_result = compilation_cache->LookupScript(
-        source, script_details.name_obj, script_details.line_offset,
-        script_details.column_offset, origin_options, isolate->native_context(),
+        source, script_details, origin_options, isolate->native_context(),
         language_mode);
     if (!maybe_result.is_null()) {
       compile_timer.set_hit_isolate_cache();
@@ -2195,10 +2194,9 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
   // the code compiled on the background thread.
   CompilationCache* compilation_cache = isolate->compilation_cache();
   MaybeHandle<SharedFunctionInfo> maybe_result =
-      compilation_cache->LookupScript(
-          source, script_details.name_obj, script_details.line_offset,
-          script_details.column_offset, origin_options,
-          isolate->native_context(), parse_info->language_mode());
+      compilation_cache->LookupScript(source, script_details, origin_options,
+                                      isolate->native_context(),
+                                      parse_info->language_mode());
   if (!maybe_result.is_null()) {
     compile_timer.set_hit_isolate_cache();
   }

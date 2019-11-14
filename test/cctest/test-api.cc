@@ -25595,6 +25595,66 @@ UNINITIALIZED_TEST(AllowAtomicsWait) {
   isolate->Dispose();
 }
 
+TEST(ScriptHostDefinedOptionsIdentity) {
+  v8::Isolate* isolate = CcTest::isolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  v8::HandleScope scope(isolate);
+
+  Local<String> source_string =
+      String::NewFromUtf8(isolate, "const a = 1;", v8::NewStringType::kNormal)
+          .ToLocalChecked();
+
+  {
+    Local<v8::PrimitiveArray> host_defined_options =
+        v8::PrimitiveArray::New(isolate, 1);
+    host_defined_options->Set(isolate, 0, v8::Integer::New(isolate, 42));
+    v8::ScriptOrigin origin(Local<Value>(), Local<v8::Integer>(),
+                            Local<v8::Integer>(), Local<Boolean>(),
+                            Local<v8::Integer>(), Local<Value>(),
+                            Local<Boolean>(), Local<Boolean>(),
+                            Local<Boolean>(), host_defined_options);
+    v8::ScriptCompiler::Source source(source_string, origin);
+    Local<v8::UnboundScript> script =
+        v8::ScriptCompiler::CompileUnboundScript(isolate, &source)
+            .ToLocalChecked();
+
+    i::Handle<i::SharedFunctionInfo> obj =
+        i::Handle<i::SharedFunctionInfo>::cast(v8::Utils::OpenHandle(*script));
+    i::Handle<i::FixedArray> host_defined_options_i(
+        i::Script::cast(obj->script()).host_defined_options(), i_isolate);
+    Local<v8::PrimitiveArray> host_defined_options2 =
+        v8::Utils::ToLocal(host_defined_options_i);
+
+    CHECK(host_defined_options2->Get(isolate, 0)
+              ->StrictEquals(v8::Integer::New(isolate, 42)));
+  }
+
+  {
+    Local<v8::PrimitiveArray> host_defined_options =
+        v8::PrimitiveArray::New(isolate, 1);
+    host_defined_options->Set(isolate, 0, v8::Integer::New(isolate, 43));
+    v8::ScriptOrigin origin(Local<Value>(), Local<v8::Integer>(),
+                            Local<v8::Integer>(), Local<Boolean>(),
+                            Local<v8::Integer>(), Local<Value>(),
+                            Local<Boolean>(), Local<Boolean>(),
+                            Local<Boolean>(), host_defined_options);
+    v8::ScriptCompiler::Source source(source_string, origin);
+    Local<v8::UnboundScript> script =
+        v8::ScriptCompiler::CompileUnboundScript(isolate, &source)
+            .ToLocalChecked();
+
+    i::Handle<i::SharedFunctionInfo> obj =
+        i::Handle<i::SharedFunctionInfo>::cast(v8::Utils::OpenHandle(*script));
+    i::Handle<i::FixedArray> host_defined_options_i(
+        i::Script::cast(obj->script()).host_defined_options(), i_isolate);
+    Local<v8::PrimitiveArray> host_defined_options2 =
+        v8::Utils::ToLocal(host_defined_options_i);
+
+    CHECK(host_defined_options2->Get(isolate, 0)
+              ->StrictEquals(v8::Integer::New(isolate, 43)));
+  }
+}
+
 enum ContextId { EnteredContext, CurrentContext };
 
 void CheckContexts(v8::Isolate* isolate) {
