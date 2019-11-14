@@ -250,7 +250,7 @@ class V8_EXPORT_PRIVATE Debug {
                                             int position);
 
   // Stepping handling.
-  void PrepareStep(StepAction step_action);
+  void PrepareStep(StepAction step_action, bool step_back_to_js = false);
   void PrepareStepIn(Handle<JSFunction> function);
   void PrepareStepInSuspendedGenerator();
   void PrepareStepOnThrow();
