@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83a94d46_47eb2e8f",
+        "filename": "src/objects/js-display-names-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: I\u0027d just collapse this into one line:\n\n  set_flags(StyleBits::update(flags(), style));\n\n(But if you prefer to keep separate steps I\u0027m fine with that too. Either way, same situation below.)",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afda3d7_8487b032",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: s/this-\u003eldn/ldn_/",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa2a178e_2d7baa39",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: methods that override virtual superclass methods should use the \"override\" keyword instead of \"virtual\". Note that it goes at the end, i.e. \"icu::Locale locale() const override { ... }\". Again several times below.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44c419d_1245a424",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "The style guide says that data members should be private: https://google.github.io/styleguide/cppguide.html#Access_Control\nYou can use protected accessors to make them available to subclasses.",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa477a7_df4896c8",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: trailing underscores for member variables, i.e.: ldn_, style_",
+      "range": {
+        "startLine": 104,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d25ca98_b454b44d",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: \"explicit\" is not needed for constructors that take more than one parameter. Again below.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a25d72_aff0dacf",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "Is this worth the overhead compared to a simple\n\n  if (strcmp(code, \"era) \u003d\u003d 0) return UDATPG_ERA_FIELD;\n  if (strcmp(code, \"year\") \u003d\u003d 0) ...\n  ...\n  return UDATPG_FIELD_COUNT;  // Not found.\n\ncascade? Given that there are only 12 possible values, I\u0027m not convinced that the std::map tree-based O(log n) lookup is faster than linear scan, and we\u0027d save ourselves the whole \"init once\" business.",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 21
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544c65bb_acccb8e3",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: virtual dtor not needed for classes that have no other virtual members",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 9
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6b5d38_2ffc04fd",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: table_\n\nPlease add trailing underscores to all the member fields of all the classes in this file.",
+      "range": {
+        "startLine": 240,
+        "startChar": 47,
+        "endLine": 240,
+        "endChar": 52
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288e0809_aa77162f",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "This is a form of hand-rolled virtual dispatch, right? I would prefer sticking with one design pattern, i.e. making this a \"virtual int32_t ComputeIndex(const char* code) \u003d 0;\", and overriding it in subclasses WeekdaySymbolNames, MonthSymbolNames etc.",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 37
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551dd5cc_2f04d358",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: our style guide doesn\u0027t like non-const references. Would it be possible to avoid that here, or does the fact that ico::DateFormatSymbols::getXXX() consume {count} as a reference make it hard?",
+      "range": {
+        "startLine": 350,
+        "startChar": 63,
+        "endLine": 350,
+        "endChar": 71
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329484d0_95f4cc0a",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "Please spell out the types here.\n\nIdeally, I\u0027d prefer getting by without these lambdas entirely. For the \"index\" function, that seems quite doable, see my comment above. The \"getter\" function\u0027s purpose, AFAICT, is to avoid duplication of the DateFormatSymbols::createForLocale code. How about doing that getter\u0027s work insider the DateFormatSymbols constructor, which already has {symbols} and {type}? I.e. instead of passing in {array} and {length}, put this into the constructor:\n\n  switch (type) {\n    case Type::kMonth:\n      array_ \u003d symbols-\u003egetMonths(length_, ...STANDALONE, ...DtWidthType\n      break;\n    case ...\n\nWhat do you think? Would that be a simplification?",
+      "range": {
+        "startLine": 389,
+        "startChar": 13,
+        "endLine": 389,
+        "endChar": 17
+      },
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e06f1a_92ffd4da",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: either drop this empty line, or move it above the \"case\" line",
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ae4d6e_e5cf7653",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-14T20:01:11Z",
+      "side": 1,
+      "message": "nit: let\u0027s drop the empty lines here to condense things a bit",
+      "revId": "c9f7f3f75bc5c259513aaba6fc7bce324bd37761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
