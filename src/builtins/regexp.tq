@@ -52,29 +52,65 @@ namespace regexp {
   }
 
   extern macro RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
-      implicit context: Context)(JSReceiver, RegExpMatchInfo, String):
+      implicit context: Context)(JSRegExp, RegExpMatchInfo, String, Number):
       JSRegExpResult;
 
   extern transitioning macro
+  RegExpBuiltinsAssembler::LoadLastIndex(implicit context: Context)(
+      Object, constexpr bool): JSAny;
+
+  @export
+  transitioning macro LoadLastIndexAsNumber(implicit context: Context)(
+      regexp: JSRegExp, isFastPath: constexpr bool): Number {
+    const lastIndex = LoadLastIndex(regexp, isFastPath);
+    if (isFastPath) {
+      // ToLength on a positive smi is a nop and can be skipped.
+      return UnsafeCast<PositiveSmi>(lastIndex);
+    } else {
+      // Omit ToLength if last_index is a non-negative smi.
+      typeswitch (lastIndex) {
+        case (i: PositiveSmi): {
+          return i;
+        }
+        case (o: JSAny): {
+          return ToLength_Inline(o);
+        }
+      }
+    }
+  }
+
+  extern transitioning macro
   RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
-      implicit context: Context)(JSReceiver, String, constexpr bool):
+      implicit context: Context)(JSRegExp, String, Number, constexpr bool):
       RegExpMatchInfo labels IfDidNotMatch;
+
+  transitioning macro RegExpPrototypeExecBodyWithoutResultFast(
+      implicit context:
+          Context)(regexp: JSRegExp, string: String, lastIndex: Number):
+      RegExpMatchInfo labels IfDidNotMatch {
+    return RegExpPrototypeExecBodyWithoutResult(regexp, string, lastIndex, true)
+        otherwise IfDidNotMatch;
+  }
 
   transitioning macro RegExpPrototypeExecBodyWithoutResultFast(
       implicit context: Context)(regexp: JSRegExp, string: String):
       RegExpMatchInfo labels IfDidNotMatch {
-    return RegExpPrototypeExecBodyWithoutResult(regexp, string, true)
+    const lastIndex = LoadLastIndexAsNumber(regexp, true);
+    return RegExpPrototypeExecBodyWithoutResult(regexp, string, lastIndex, true)
         otherwise IfDidNotMatch;
   }
 
   // ES#sec-regexp.prototype.exec
   // RegExp.prototype.exec ( string )
   transitioning macro RegExpPrototypeExecBody(implicit context: Context)(
-      maybeRegexp: JSReceiver, string: String,
-      isFastPath: constexpr bool): JSAny {
+      receiver: JSReceiver, string: String, isFastPath: constexpr bool): JSAny {
+    const regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
+        kIncompatibleMethodReceiver, 'RegExp.prototype.exec', receiver);
+    const lastIndex = LoadLastIndexAsNumber(regexp, isFastPath);
     const matchIndices: RegExpMatchInfo = RegExpPrototypeExecBodyWithoutResult(
-        maybeRegexp, string, isFastPath) otherwise return Null;
-    return ConstructNewResultFromMatchInfo(maybeRegexp, matchIndices, string);
+        regexp, string, lastIndex, isFastPath) otherwise return Null;
+    return ConstructNewResultFromMatchInfo(
+        regexp, matchIndices, string, lastIndex);
   }
 
   macro IsReceiverInitialRegExpPrototype(implicit context:
