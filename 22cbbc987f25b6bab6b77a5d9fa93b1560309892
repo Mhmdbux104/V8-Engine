@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ffa6b4e_246c2978",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T21:43:25Z",
+      "side": 1,
+      "message": "yes, it was hacky since I was trying to do this only when it exit Wasm interpreter. Your suggestion would make it more general :)",
+      "parentUuid": "3e0c3dbc_ce5b5258",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1ab1a3a_f8e881a2",
         "filename": "src/debug/debug.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1cd9167d_9043f28d",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T21:43:25Z",
+      "side": 1,
+      "message": "yes, thanks for the instruction 😊",
+      "parentUuid": "b1ab1a3a_f8e881a2",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8029eba_9f55e2ce",
         "filename": "test/inspector/debugger/wasm-scope-info-expected.txt",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2019-11-14T16:49:15Z",
       "side": 1,
       "message": "Huh? Why did this whitespace change?",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891df7f1_26db3da0",
+        "filename": "test/inspector/debugger/wasm-scope-info-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T21:43:25Z",
+      "side": 1,
+      "message": "Existing file has a whitespace at the end of the line and it got deleted in the new file. Do you want me to put it back?",
+      "parentUuid": "e8029eba_9f55e2ce",
       "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "12e32f8e_df9242f7",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T21:43:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34319e5e_7b10dd75",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66766afd_483a9fe8",
         "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
         "patchSetId": 5
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4b384dc7_6c5a7c66",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T21:43:25Z",
+      "side": 1,
+      "message": "totally agree!",
+      "parentUuid": "66766afd_483a9fe8",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "452bc21f_e3b4267a",
         "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
         "patchSetId": 5
@@ -101,6 +191,24 @@
       "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abfee1e_46af7d4b",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T21:43:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "452bc21f_e3b4267a",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -124,6 +232,30 @@
       "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb47b35_e3d8f9a6",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-14T21:43:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "846f7bdb_ebe4292c",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 39
+      },
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
