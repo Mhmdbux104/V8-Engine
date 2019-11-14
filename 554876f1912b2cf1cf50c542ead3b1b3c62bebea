@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7b0fc04f_bd277720",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "IsPropertyName() shouldn\u0027t be true for IsIntegerIndex cases? If it is, that probably requires another predicate to be updated instead?",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fdd1367_17a15e8b",
         "filename": "src/heap/factory.cc",
         "patchSetId": 4
@@ -19,6 +36,176 @@
         "endLine": 3594,
         "endChar": 14
       },
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c255a3e_811e0301",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "I suppose the important part is that it needs to be an internalized name; which GetName() wouldn\u0027t automatically do.",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dab4b3c_15c25da2",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "Handle\u003cHeapObject\u003e root(...);",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72443bc_e9757519",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "Nice",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64411935_f7ca3828",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "I don\u0027t believe we have objects with interceptor and typed array elements? We used to be able to transition API objects to this state, but I think we got rid of this entirely.",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0593da67_f5e1c584",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "is_array_element() or so to encapsulate this?",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94171c85_2b9e7df9",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "IsElement(holder)?",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4338d6fe_ad70824f",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "Is Min too annoying because of types? If not, it\u0027d be nice to switch to Min here. If it is, leave it as is 😊",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8998134_55491091",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "I think this should be is_array_element(...) as suggested above if interceptor objects can\u0027t have typed elements as I think is the case.",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51beb513_7c71df99",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "DCHECK_LE",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f2e3b5_3bd073cc",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-14T18:16:23Z",
+      "side": 1,
+      "message": "On 32bit it might be slower to read/compare this 64bit value. Can we just check the \"sign\" bit so we don\u0027t need to read the entire value?",
       "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
