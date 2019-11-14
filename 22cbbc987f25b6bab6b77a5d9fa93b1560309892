@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e0c3dbc_ce5b5258",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-14T16:49:15Z",
+      "side": 1,
+      "message": "This new parameter looks a bit hacky. Can\u0027t we detect that situation inside of this method instead? If the top frame is wasm, the second one is JS, and the action is \"StepOut\", then we have this situation, right?",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ab1a3a_f8e881a2",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-14T16:49:15Z",
+      "side": 1,
+      "message": "Is this the only reason why the {BreakLocation} constructor needs to be public? I would vote for having an \"Invalid\" static method instead then.",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8029eba_9f55e2ce",
+        "filename": "test/inspector/debugger/wasm-scope-info-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-14T16:49:15Z",
+      "side": 1,
+      "message": "Huh? Why did this whitespace change?",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34319e5e_7b10dd75",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-14T16:49:15Z",
+      "side": 1,
+      "message": "This message is not correct. Please update.",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66766afd_483a9fe8",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-14T16:49:15Z",
+      "side": 1,
+      "message": "If you put an \"await\" here, the order in the output would make more sense.",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452bc21f_e3b4267a",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-14T16:49:15Z",
+      "side": 1,
+      "message": "It looks like the \"urls\" array is only used for this output. We should just remove it.",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "846f7bdb_ebe4292c",
+        "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-14T16:49:15Z",
+      "side": 1,
+      "message": "Can you make this a loop?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 39
+      },
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
