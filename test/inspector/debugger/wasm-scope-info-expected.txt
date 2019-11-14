@@ -21,7 +21,7 @@ at func (2:2):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "i32Arg": 4 (number), "local#1": 0 (number), "i64_local": 0 (number), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (5:2):
  - scope (global):
    globals: "global#0": 0 (number)
@@ -59,7 +59,7 @@ at func (4:2):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "i32Arg": 11 (number), "local#1": 0 (number), "i64_local": 0 (number), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (5:2):
  - scope (global):
    globals: "global#0": 0 (number)
@@ -97,7 +97,7 @@ at func (6:2):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": 0 (number), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (5:2):
  - scope (global):
    globals: "global#0": 0 (number)
@@ -135,7 +135,7 @@ at func (8:2):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": 9223372036854775807 (string), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (5:2):
  - scope (global):
    globals: "global#0": 0 (number)
@@ -173,7 +173,7 @@ at func (10:2):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": -9223372036854775808 (string), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (5:2):
  - scope (global):
    globals: "global#0": 0 (number)
@@ -287,7 +287,7 @@ at func (16:2):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": -9223372036854775808 (string), "unicode☼f64": 0.14285714285714285 (number)
-   stack: 
+   stack:
 at call_func (5:2):
  - scope (global):
    globals: "global#0": 0 (number)
@@ -325,11 +325,19 @@ at func (18:0):
    globals: "global#0": 15 (number)
  - scope (local):
    locals: "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": -9223372036854775808 (string), "unicode☼f64": 0.14285714285714285 (number)
-   stack: 
+   stack:
 at call_func (5:2):
  - scope (global):
    globals: "global#0": 15 (number)
 at (anonymous) (0:17):
+ - scope (global):
+   -- skipped globals
+
+Paused:
+instance.exports.main(4)#
+
+Scope:
+at (anonymous) (0:24):
  - scope (global):
    -- skipped globals
 
