@@ -25,6 +25,76 @@
     },
     {
       "key": {
+        "uuid": "f0fb7f53_93b8bc6a",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-15T13:03:38Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "f1021d94_d3adfc12",
+      "range": {
+        "startLine": 36,
+        "startChar": 73,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4349fa9_d19db98f",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-15T13:03:38Z",
+      "side": 1,
+      "message": "Is this intended?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75a2fa0_41f60285",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-15T13:03:38Z",
+      "side": 1,
+      "message": "nit: until now, variable names were lowerCase and camlCase. You could use `sourceExpanded`, for example.",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4517672d_9d24ae5f",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 7
@@ -41,6 +111,53 @@
         "startChar": 0,
         "endLine": 83,
         "endChar": 60
+      },
+      "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6be36ec8_83102bfa",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-15T13:03:38Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "4517672d_9d24ae5f",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 60
+      },
+      "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d9f9f22_7259aba0",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-15T13:03:38Z",
+      "side": 1,
+      "message": "This will be false if the pane is snapped, and then a reload occurs, because snapped is not re-set after reload. That is why I used the widths. I\u0027m OK with using snapped, but it needs to be reset after reload correctly.",
+      "range": {
+        "startLine": 161,
+        "startChar": 11,
+        "endLine": 161,
+        "endChar": 46
       },
       "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
