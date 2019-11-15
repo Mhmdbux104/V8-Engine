@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ef15fc0_7e449a33",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-15T01:04:12Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 1832,
+        "startChar": 0,
+        "endLine": 1832,
+        "endChar": 72
+      },
+      "revId": "c5388e8b5c8cf49ff521bd03adcc88e9ce482a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93b5bf3_8995e417",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-15T01:04:12Z",
+      "side": 1,
+      "message": "Looks like there\u0027s not many callsites that have a Smi capacity, shall we just inline the SmiUntag there and get rid of these two overloads?",
+      "range": {
+        "startLine": 1841,
+        "startChar": 44,
+        "endLine": 1841,
+        "endChar": 52
+      },
+      "revId": "c5388e8b5c8cf49ff521bd03adcc88e9ce482a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
