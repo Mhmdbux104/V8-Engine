@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6c18498_545bd1ac",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-11-15T22:30:05Z",
+      "side": 1,
+      "message": "I\u0027ve been trying to follow this GenerateClassDebugReader function for about an hour, and just having real trouble following it for various inputs/paths. I think mainly as it\u0027s a couple hundred lines long with variables used conditionally for different purposes over large spans of code, and doesn\u0027t describe the resulting code it\u0027s trying to generate at any detail. Would it be possible to provide a description (and/or examples) of the code it is generating, and if possible try to break apart the code into simpler structures?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "4687364a617f1ecbb6e7aeef6373c50ea3313a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
