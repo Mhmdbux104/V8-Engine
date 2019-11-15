@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "6a152da1_9ff8a57b",
+        "filename": "test/inspector/debugger/wasm-scope-info-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-15T01:50:25Z",
+      "side": 1,
+      "message": "In fact, on closer look, this file shouldn\u0027t change at all.",
+      "parentUuid": "891df7f1_26db3da0",
+      "revId": "22cbbc987f25b6bab6b77a5d9fa93b1560309892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34319e5e_7b10dd75",
         "filename": "test/inspector/debugger/wasm-stepping-to-js.js",
         "patchSetId": 5
