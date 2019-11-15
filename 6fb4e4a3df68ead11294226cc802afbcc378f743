@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48455396_32ba1ef3",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T16:00:42Z",
+      "side": 1,
+      "message": "This flag is much better than a parameter, but it feels like this should still be simpler. Why can\u0027t we just tell the wasm interpreter that we want to step, and when the interpreter then returns, it triggers the right stepping in the caller JS function?\nThis code here would basically stay unchanged, and there would be some logic around stepping when the interpreter finishes execution.",
+      "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a53203_3ddbde77",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T16:00:42Z",
+      "side": 1,
+      "message": "This would be the place where instead of clearing stepping, you would *set* stepping in the caller function if there is still a next_step_action_ set here.",
+      "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
