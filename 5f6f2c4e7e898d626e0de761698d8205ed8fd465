@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7dd3d93_dc15f68c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-15T10:43:44Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "014ff8bb_52af9e95",
+      "revId": "5f6f2c4e7e898d626e0de761698d8205ed8fd465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98109ca6_38102743",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-15T10:16:59Z",
       "side": 1,
       "message": "I have no idea what this is or was supposed to test, maybe it made more sense in some older version. Do you see any value in this test? Can we drop it?",
+      "revId": "5f6f2c4e7e898d626e0de761698d8205ed8fd465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfe3dd0_4d9da3f9",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-15T10:43:44Z",
+      "side": 1,
+      "message": "I was thinking about the same. I\u0027d suggest we drop it.",
+      "parentUuid": "98109ca6_38102743",
       "revId": "5f6f2c4e7e898d626e0de761698d8205ed8fd465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
