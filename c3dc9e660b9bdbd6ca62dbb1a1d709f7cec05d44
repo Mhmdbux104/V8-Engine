@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1021d94_d3adfc12",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-15T12:15:26Z",
+      "side": 1,
+      "message": "WDYT about keeping disassembly open by default?",
+      "range": {
+        "startLine": 36,
+        "startChar": 73,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4517672d_9d24ae5f",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-15T12:15:26Z",
+      "side": 1,
+      "message": "WDYT about the default sizes. I think 1/4 of the screen each is a good size.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 60
+      },
+      "revId": "c3dc9e660b9bdbd6ca62dbb1a1d709f7cec05d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

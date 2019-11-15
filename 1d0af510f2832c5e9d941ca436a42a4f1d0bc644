@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "51b18bb0_19c71420",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-15T12:15:26Z",
+      "side": 1,
+      "message": "Ah, I see.\nWhen reloading now we restore previous sizes and snaps/unsnaps as well (if any).",
+      "parentUuid": "d201d9cc_58c3c6fc",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 96
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51252f3e_25e6f2e8",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 4
@@ -212,6 +236,30 @@
       "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221b7919_bc533300",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-15T12:15:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bbada4e_dbb839c5",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 74
+      },
+      "revId": "1d0af510f2832c5e9d941ca436a42a4f1d0bc644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
