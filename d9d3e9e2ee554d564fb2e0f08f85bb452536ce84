@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f37d087_f76aad8b",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-15T14:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56a44b6_04b465ef",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "d9d3e9e2ee554d564fb2e0f08f85bb452536ce84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70933e3c_995e6909",
         "filename": "src/builtins/math.tq",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "d9d3e9e2ee554d564fb2e0f08f85bb452536ce84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4570af88_c434b539",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-15T14:50:33Z",
+      "side": 1,
+      "message": "No good reason! Fixed :).",
+      "parentUuid": "70933e3c_995e6909",
+      "revId": "d9d3e9e2ee554d564fb2e0f08f85bb452536ce84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
