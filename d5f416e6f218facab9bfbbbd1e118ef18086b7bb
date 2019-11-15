@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2d8c0e_a477a2d0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3909,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-15T01:09:36Z",
+      "side": 1,
+      "message": "drive-by: not necessary",
+      "range": {
+        "startLine": 3909,
+        "startChar": 9,
+        "endLine": 3909,
+        "endChar": 29
+      },
+      "revId": "d5f416e6f218facab9bfbbbd1e118ef18086b7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3acadb0a_4e8b2cca",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3956,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-15T01:09:36Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but I wonder if we should just add ZeroIntPtr() to CSA...",
+      "range": {
+        "startLine": 3956,
+        "startChar": 31,
+        "endLine": 3956,
+        "endChar": 48
+      },
+      "revId": "d5f416e6f218facab9bfbbbd1e118ef18086b7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21b9548_fb43d84a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4031,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-15T01:09:36Z",
+      "side": 1,
+      "message": "this used to be GreaterThan, is NotEqual enough?",
+      "range": {
+        "startLine": 4031,
+        "startChar": 21,
+        "endLine": 4031,
+        "endChar": 33
+      },
+      "revId": "d5f416e6f218facab9bfbbbd1e118ef18086b7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
