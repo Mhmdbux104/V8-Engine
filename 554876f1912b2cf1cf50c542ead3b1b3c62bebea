@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c18bf6a3_ee98113b",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "This fixed a few test failures when I added it, but looks like by now it\u0027s been subsumed by other fixes. Undone.",
+      "parentUuid": "7b0fc04f_bd277720",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fdd1367_17a15e8b",
         "filename": "src/heap/factory.cc",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "f58b15a4_dfddb49b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3594,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Done (I think the value of 100 was random, 32 should be enough and is nicely aligned.)",
+      "parentUuid": "7fdd1367_17a15e8b",
+      "range": {
+        "startLine": 3594,
+        "startChar": 11,
+        "endLine": 3594,
+        "endChar": 14
+      },
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c255a3e_811e0301",
         "filename": "src/objects/lookup-inl.h",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ffce833_bb77f49e",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Yes. Made that clearer in the comment.",
+      "parentUuid": "2c255a3e_811e0301",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "1252eb26_4920cafe",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dab4b3c_15c25da2",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f72443bc_e9757519",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 4
@@ -90,6 +168,24 @@
       "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b8bec3_7fc98d15",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f72443bc_e9757519",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "09e96ede_fae5c7f7",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Yes, I\u0027m not aware of a way to construct such objects either. Turned it into a DCHECK.",
+      "parentUuid": "64411935_f7ca3828",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0593da67_f5e1c584",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 4
@@ -124,6 +238,24 @@
       "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0207cbb4_5abe2c75",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0593da67_f5e1c584",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "a749bba6_90eeb126",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94171c85_2b9e7df9",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4338d6fe_ad70824f",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 4
@@ -158,6 +308,24 @@
       "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e261758_d7332d96",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "As the TODO comment indicates, this code is temporary, and my next CL will drop it, so I\u0027ll just leave it as-is in the meantime. (We will then simply pass {index_} to GetEntryForIndex below.)",
+      "parentUuid": "4338d6fe_ad70824f",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "93581e6d_8d8e4c62",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8998134_55491091",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51beb513_7c71df99",
         "filename": "src/objects/lookup.h",
         "patchSetId": 4
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "81a84a9d_e46b29ea",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51beb513_7c71df99",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0f2e3b5_3bd073cc",
         "filename": "src/objects/lookup.h",
         "patchSetId": 4
@@ -209,6 +413,24 @@
       "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806b0924_4fdd1b13",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-15T14:50:11Z",
+      "side": 1,
+      "message": "Both {index_} and {kInvalidIndex} have type size_t, so on 32 bit systems they are 32 bits wide. They are also unsigned, so there is no \"sign bit\" to look at. This should have exactly the same performance as the old code. Am I missing something?",
+      "parentUuid": "e0f2e3b5_3bd073cc",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
