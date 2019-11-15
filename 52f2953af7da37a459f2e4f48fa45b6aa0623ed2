@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86771b41_1004f6ab",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "Maybe also DCHECK_LE(..., kMaxInt)?",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f86260d_d14230c3",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6f81f1_5739e832",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3fe8c48_1d7dcd1f",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b349b8e_1a2ed1a4",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "and here, otherwise it\u0027s not obvious why \"count\" can\u0027t overflow",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfb10b8_b74a4202",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e873dd_74d3895c",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "we should probably switch all those getters to size_t too.",
+      "range": {
+        "startLine": 2185,
+        "startChar": 44,
+        "endLine": 2185,
+        "endChar": 63
+      },
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "371bb83f_1b897456",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3959,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T17:18:02Z",
+      "side": 1,
+      "message": "ditto?",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
