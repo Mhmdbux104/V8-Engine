@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55d799ae_bee42705",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T00:07:06Z",
+      "side": 1,
+      "message": "This is value in a positive smi range. I think as some point we should change argc type and allocation size type to an UintPtrT anyway.",
+      "parentUuid": "15781e95_e93d3c70",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "f6010ae51aa286e85b4d8e4f94d0b9ba9b57a143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4360f2aa_cf55a2ee",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f6010ae51aa286e85b4d8e4f94d0b9ba9b57a143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79998cce_5f2a1f01",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T00:07:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4360f2aa_cf55a2ee",
+      "range": {
+        "startLine": 112,
+        "startChar": 52,
+        "endLine": 112,
+        "endChar": 79
+      },
+      "revId": "f6010ae51aa286e85b4d8e4f94d0b9ba9b57a143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
