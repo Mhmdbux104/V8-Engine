@@ -2826,6 +2826,10 @@ class FieldOffsetsGenerator {
   void RecordOffsetFor(const Field& f) {
     CHECK(!is_finished_);
     UpdateSection(f);
+    if (f.index.has_value()) {
+      WriteMarker("kHeaderSize");
+    }
+
     // We don't know statically how much space an indexed field takes, so report
     // it as zero.
     std::string size_string = "0";
@@ -2855,20 +2859,13 @@ class FieldOffsetsGenerator {
       End(FieldSectionType::kStrongSection);
     }
     is_finished_ = true;
-    if (type_->IsSubtypeOf(TypeOracle::GetJSObjectType()) &&
-        !type_->HasSameInstanceTypeAsParent()) {
-      // TODO(tebbi): That's a minimal hack to be cleaned up soon:
-      // @hasSameInstanceTypeAsParent is usually used for classes describing a
-      // specific set of maps instead of a proper class with instance type. This
-      // will be replaced with a proper notion of "shape" in Torque.
+    if (!type_->HasIndexedField()) {
+      // In the presence of indexed fields, we emit kHeaderSize before the
+      // indexed field.
       WriteMarker("kHeaderSize");
-    } else {
-      if (type_->IsAbstract()) {
-        WriteMarker("kHeaderSize");
-      }
-      if (!type_->IsAbstract() || type_->IsInstantiatedAbstractClass()) {
-        WriteMarker("kSize");
-      }
+    }
+    if (type_->HasStaticSize()) {
+      WriteMarker("kSize");
     }
   }
 
@@ -3161,13 +3158,7 @@ void CppClassGenerator::GenerateClassConstructors() {
   inl_ << "template<class D, class P>\n";
   inl_ << "inline " << gen_name_T_ << "::" << gen_name_ << "(Address ptr)\n";
   inl_ << "  : P(ptr) {\n";
-  if (type_->IsInstantiatedAbstractClass()) {
-    // This is a hack to prevent wrong instance type checks.
-    inl_ << "  // Instance check omitted because class is annotated with "
-         << ANNOTATION_INSTANTIATED_ABSTRACT_CLASS << ".\n";
-  } else {
-    inl_ << "  SLOW_DCHECK(this->Is" << name_ << "());\n";
-  }
+  inl_ << "  SLOW_DCHECK(this->Is" << name_ << "());\n";
   inl_ << "}\n";
 }
 
@@ -3600,12 +3591,7 @@ void ImplementationVisitor::GenerateClassVerifiers(
       }
 
       // Second, verify that this object is what it claims to be.
-      if (type->IsInstantiatedAbstractClass()) {
-        cc_contents << "  // Instance type check skipped because\n";
-        cc_contents << "  // it is an instantiated abstract class.\n";
-      } else {
-        cc_contents << "  CHECK(o.Is" << name << "());\n";
-      }
+      cc_contents << "  CHECK(o.Is" << name << "());\n";
 
       // Third, verify its properties.
       for (auto f : type->fields()) {
