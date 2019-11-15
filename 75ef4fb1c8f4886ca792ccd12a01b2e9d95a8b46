@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbdfefc1_29cefe4a",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-15T15:22:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this Convert is necessary, it should already be intptr. Also below.",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 44
+      },
+      "revId": "75ef4fb1c8f4886ca792ccd12a01b2e9d95a8b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
