@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b48b7e88_0f8737bd",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-15T18:38:00Z",
+      "side": 1,
+      "message": "So far I have implemented 2 approaches.\n\n1. (This is more or less my PS1) where it does basically what Clemens suggests, i.e. after the Wasm interpreter return, it would tell the debugger to prepare the right stepping. The issue is that we need to introduce a new flag/state from Wasm interpreter (or so) so that the debugger know that Wasm interpreter returns IMO. Also, debugger don\u0027t know to prepare stepping out from non-javascript frame yet.\n\n2. (This is my PS10) When we are in Wasm frame and the second frame is Javascript and some stepping happens, it can either stay in Wasm interpreter or exit Wasm interpreter. Then we always prepare to handle stepping out of Wasm (and back to Javascript) even if it might not be needed but everything still works properly. The reason is that the stepping would be cleared if the execution is still in Wasm interpreter. The right stepping will only be triggered if it exits Wasm interpreter and it is a real stepping from user (not continue/resume).\n\nIn any cases, this function here only handles stepping withing javascript frame and defer to Wasm interpreter to handle stepping within Wasm frame so we need to change this code here to handle stepping out from non-javascript frame.",
+      "parentUuid": "48455396_32ba1ef3",
+      "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81a53203_3ddbde77",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-15T16:00:42Z",
       "side": 1,
       "message": "This would be the place where instead of clearing stepping, you would *set* stepping in the caller function if there is still a next_step_action_ set here.",
+      "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf46a253_3d323571",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-15T18:38:00Z",
+      "side": 1,
+      "message": "I tried to explain my approach above. Please let me know your opinion.",
+      "parentUuid": "81a53203_3ddbde77",
       "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
