@@ -189,7 +189,7 @@ class LoadIC : public IC {
  protected:
   // Update the inline cache and the global stub cache based on the
   // lookup result.
-  void UpdateCaches(LookupIterator* lookup);
+  void UpdateCaches(LookupIterator* lookup, Handle<Name> name);
 
  private:
   Handle<Object> ComputeHandler(LookupIterator* lookup);
@@ -260,8 +260,8 @@ class StoreIC : public IC {
   // Stub accessors.
   // Update the inline cache and the global stub cache based on the
   // lookup result.
-  void UpdateCaches(LookupIterator* lookup, Handle<Object> value,
-                    StoreOrigin store_origin);
+  void UpdateCaches(LookupIterator* lookup, Handle<Name> name,
+                    Handle<Object> value, StoreOrigin store_origin);
 
  private:
   MaybeObjectHandle ComputeHandler(LookupIterator* lookup);
