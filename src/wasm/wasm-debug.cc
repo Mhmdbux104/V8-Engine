@@ -235,6 +235,16 @@ class InterpreterHandle {
 
     FinishActivation(frame_pointer, activation_id);
 
+    // If it is not a stepping (i.e. resume instead), then we need to clear
+    // stepping in debugger.
+    if (next_step_action_ == StepNone) {
+      // Enter the debugger.
+      DebugScope debug_scope(isolate_->debug());
+
+      isolate_->debug()->ClearStepping();
+    }
+    ClearStepping();
+
     return true;
   }
 
