@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87eb8424_f247050b",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T13:43:22Z",
+      "side": 1,
+      "message": "This looks like something is odd here. We should not need to incorporate the size of the type again here.\nIt seems like NextSpillOffset actually returns the offset of the previous stack slot instead of the offset for the new one (that\u0027s why it returns 0 for the first slot). I think we should pass the type of the new spill slot, and change the logic to roughly this:\nuint32_t last_offset \u003d stack.empty() ? 0 : stack.back().offset();\nreturn last_offset + SlotSizeForType(type);\n\nWDYT?",
+      "revId": "f619d6373cb17920ae7d02722177c1ea712d0b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19cc100d_25f3bfa1",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T13:43:22Z",
+      "side": 1,
+      "message": "nit: no need to repeat the \"inline\" here (we also don\u0027t do it for other methods here).",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 6
+      },
+      "revId": "f619d6373cb17920ae7d02722177c1ea712d0b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e713ed_2dc864f6",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T13:43:22Z",
+      "side": 1,
+      "message": "I think think that this is correct. The target_stack_height is not aligned any more, and target_stack_base in fact is computed as \"target_stack_height - arity\".\nI agree though that the \"(discarded)\" region should extend from target_stack_base to stack_base, and the region before that could be marked \"(merged)\" or something. Not sure though if that all still fits in this ascii diagram :)",
+      "revId": "f619d6373cb17920ae7d02722177c1ea712d0b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
