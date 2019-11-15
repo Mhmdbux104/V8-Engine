@@ -4099,11 +4099,21 @@ WeakArrayList PrototypeUsers::Compact(Handle<WeakArrayList> array, Heap* heap,
 }
 
 Handle<RegExpMatchInfo> RegExpMatchInfo::ReserveCaptures(
-    Isolate* isolate, Handle<RegExpMatchInfo> match_info, int capture_count) {
+    Isolate* isolate, Handle<RegExpMatchInfo> match_info,
+    int capture_register_count) {
   DCHECK_GE(match_info->length(), kLastMatchOverhead);
-  const int required_length = kFirstCaptureIndex + capture_count;
+  const int required_length = kFirstCaptureIndex + capture_register_count;
   return Handle<RegExpMatchInfo>::cast(
       EnsureSpaceInFixedArray(isolate, match_info, required_length));
+}
+
+Handle<RegExpMatchInfo> RegExpMatchInfo::SetupCaptures(
+    Isolate* isolate, Handle<RegExpMatchInfo> match_info, int capture_count) {
+  int capture_register_count = (capture_count + 1) * 2;
+  Handle<RegExpMatchInfo> result = RegExpMatchInfo::ReserveCaptures(
+      isolate, match_info, capture_register_count);
+  result->SetNumberOfCaptureRegisters(capture_register_count);
+  return result;
 }
 
 // static

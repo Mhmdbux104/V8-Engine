@@ -47,6 +47,11 @@ class V8_EXPORT_PRIVATE RegExpMatchInfo : NON_EXPORTED_BASE(public FixedArray) {
 
   // Reserves space for captures.
   static Handle<RegExpMatchInfo> ReserveCaptures(
+      Isolate* isolate, Handle<RegExpMatchInfo> match_info,
+      int capture_register_count);
+
+  // Sets up captures.
+  static Handle<RegExpMatchInfo> SetupCaptures(
       Isolate* isolate, Handle<RegExpMatchInfo> match_info, int capture_count);
 
   DECL_CAST(RegExpMatchInfo)
