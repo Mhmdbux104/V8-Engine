@@ -34,6 +34,24 @@
       "revId": "2a43ef440e2e96dbde091d56cca66ebdc5dda8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15461b4b_610b5916",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T12:24:46Z",
+      "side": 1,
+      "message": "I am not the expert here. Yang or Benedikt should know better. From the name, I would say that IsBlackboxed should be false for wasm now, and IsSubjectToDebugging should be true. But that can be fixed in a separate CL.",
+      "parentUuid": "be900836_406f6f55",
+      "revId": "2a43ef440e2e96dbde091d56cca66ebdc5dda8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
