@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2dc01a29_38dc36d7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3909,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T01:25:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba2d8c0e_a477a2d0",
+      "range": {
+        "startLine": 3909,
+        "startChar": 9,
+        "endLine": 3909,
+        "endChar": 29
+      },
+      "revId": "d5f416e6f218facab9bfbbbd1e118ef18086b7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acadb0a_4e8b2cca",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "05407ad4_5aee088f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3956,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T01:25:48Z",
+      "side": 1,
+      "message": "I guess. But if we port these functions to Torque they all will just be \"0\".",
+      "parentUuid": "3acadb0a_4e8b2cca",
+      "range": {
+        "startLine": 3956,
+        "startChar": 31,
+        "endLine": 3956,
+        "endChar": 48
+      },
+      "revId": "d5f416e6f218facab9bfbbbd1e118ef18086b7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a21b9548_fb43d84a",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "d5f416e6f218facab9bfbbbd1e118ef18086b7bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5635f4c_3f0bbf78",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4031,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-15T01:25:48Z",
+      "side": 1,
+      "message": "Negative capacities do not make sense anyway and I think all size and index related values should be declared as UintPtrT.",
+      "parentUuid": "a21b9548_fb43d84a",
+      "range": {
+        "startLine": 4031,
+        "startChar": 21,
+        "endLine": 4031,
+        "endChar": 33
+      },
+      "revId": "d5f416e6f218facab9bfbbbd1e118ef18086b7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
