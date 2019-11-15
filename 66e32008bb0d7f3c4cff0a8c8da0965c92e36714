@@ -22,6 +22,30 @@
       "revId": "66e32008bb0d7f3c4cff0a8c8da0965c92e36714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32a05b2_5651233a",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-15T08:57:45Z",
+      "side": 1,
+      "message": "Done as https://chromium-review.googlesource.com/c/v8/v8/+/1906372/14..15 - I pulled this code into the options setup, which makes it even simpler.",
+      "parentUuid": "8f781a44_2129473d",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 300,
+        "endChar": 46
+      },
+      "revId": "66e32008bb0d7f3c4cff0a8c8da0965c92e36714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
