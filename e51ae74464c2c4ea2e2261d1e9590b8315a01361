@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d72be4b3_793522a2",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-15T17:53:18Z",
+      "side": 1,
+      "message": "It seems a little backwards to allocate a HeapNumber to be able to get a string, just so we can put it into a cache. The cache should probably simply map from double to string rather than from HeapNumber to string. Adding a TODO is fine for me for now though.\n\nOf course this code was there before :)",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196cafc4_e6e91e3b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-15T17:53:18Z",
+      "side": 1,
+      "message": "The name of this function (that was introduced earlier) is actually incorrect if it outputs size_t. (Also noticed that function uses StringToArrayIndex which is confusing since it\u0027s rather something like StringToIndexOfSize...).",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5048c9a1_8823fb0f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-15T17:53:18Z",
+      "side": 1,
+      "message": "I don\u0027t understand? If we reach this call we decided that we can use the name for the receiver as a name. That will be true forever. If the prototype changes causing us to reconsider, this anyway causes a keyed load miss (it has to be a keyed load for it to be possibly indexed), after which we\u0027ll either come here again or we\u0027ll take an entirely different path.",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6585c9d7_a0b59a26",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-15T17:53:18Z",
+      "side": 1,
+      "message": "That\u0027s pretty nice!",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80871a80_25e1072e",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-15T17:53:18Z",
+      "side": 1,
+      "message": "Why did you change this to pass in the name explicitly? I couldn\u0027t find a good reason. The LookupIterator has the internalized name already; we explicitly removed unnecessary additional arguments from these signatures earlier.",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

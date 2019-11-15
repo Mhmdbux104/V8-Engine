@@ -431,6 +431,41 @@
       "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f10f52f9_ae2bb541",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-15T17:53:18Z",
+      "side": 1,
+      "message": "I see, of course. I didn\u0027t expect this. Also on 32 bit systems indexes above 32bit are valid, they are just not practically accessible (unless we allow overcommitting typed arrays...). This makes IsElement() a slightly odd since it\u0027s really IsAddressableElement or so.",
+      "parentUuid": "806b0924_4fdd1b13",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af4d1dcc_3e0e6225",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-15T17:53:18Z",
+      "side": 1,
+      "message": "Given the comment above, this comment is false.",
+      "revId": "554876f1912b2cf1cf50c542ead3b1b3c62bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
