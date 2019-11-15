@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f628e590_c755b46c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T10:16:59Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "9873025d_ef26128f",
+      "range": {
+        "startLine": 1247,
+        "startChar": 17,
+        "endLine": 1247,
+        "endChar": 27
+      },
+      "revId": "1d493d31cea2f863d292ab84607534336d3b69b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17292bc_febb1d3c",
         "filename": "src/objects/objects.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "491f2264_b794e6d3",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T10:16:59Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d17292bc_febb1d3c",
+      "range": {
+        "startLine": 1248,
+        "startChar": 28,
+        "endLine": 1248,
+        "endChar": 34
+      },
+      "revId": "1d493d31cea2f863d292ab84607534336d3b69b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b91b6304_522052a1",
         "filename": "src/objects/smi.h",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "1d493d31cea2f863d292ab84607534336d3b69b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a684a5_e65852d5",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T10:16:59Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "b91b6304_522052a1",
+      "range": {
+        "startLine": 102,
+        "startChar": 44,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "1d493d31cea2f863d292ab84607534336d3b69b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

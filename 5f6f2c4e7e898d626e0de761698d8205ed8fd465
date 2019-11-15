@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "014ff8bb_52af9e95",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T10:16:59Z",
+      "side": 1,
+      "message": "For consistency, can you make this one, and the one below, a DCHECK_EQ, and switch the argument order, so it matches the method above and below?",
+      "revId": "5f6f2c4e7e898d626e0de761698d8205ed8fd465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98109ca6_38102743",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-15T10:16:59Z",
+      "side": 1,
+      "message": "I have no idea what this is or was supposed to test, maybe it made more sense in some older version. Do you see any value in this test? Can we drop it?",
+      "revId": "5f6f2c4e7e898d626e0de761698d8205ed8fd465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
