@@ -624,6 +624,12 @@ MaybeHandle<Object> SourceTextModule::EvaluateMaybeAsync(
   // 9. If result is an abrupt completion, then
   Handle<Object> unused_result;
   if (!Evaluate(isolate, module).ToHandle(&unused_result)) {
+    // If terminating execution, return an empty handle.
+    // The status should have been set to kErrored and the
+    // exception should be `null`.
+    if (!isolate->is_catchable_by_javascript(isolate->pending_exception())) {
+      return {};
+    }
     //  d. Perform ! Call(capability.[[Reject]], undefined,
     //                    «result.[[Value]]»).
     isolate->clear_pending_exception();
@@ -669,7 +675,14 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
       // iii. Set m.[[EvaluationError]] to result.
       descendant->RecordErrorUsingPendingException(isolate);
     }
-    DCHECK_EQ(module->exception(), isolate->pending_exception());
+
+    // If this is a termination exception, module->exception() will
+    // be set to `null`.
+#ifdef DEBUG
+    if (isolate->is_catchable_by_javascript(isolate->pending_exception())) {
+      CHECK_EQ(module->exception(), isolate->pending_exception());
+    }
+#endif  // DEBUG
   } else {
     // 10. Otherwise,
     //  c. Assert: stack is empty.
@@ -810,9 +823,14 @@ void SourceTextModule::AsyncModuleExecutionRejected(
 
     //  b. Perform ! Call(module.[[TopLevelCapability]].[[Reject]],
     //                    undefined, «error»).
-    Handle<JSPromise> capability(
-        JSPromise::cast(module->top_level_capability()), isolate);
-    JSPromise::Reject(capability, exception);
+    //  If execution is being terminated, do not resume it by
+    //  rejecting this promise. The status should have been set to
+    //  `kErrored` and the exception field should be set to `null`.
+    if (isolate->is_catchable_by_javascript(*exception)) {
+      Handle<JSPromise> capability(
+          JSPromise::cast(module->top_level_capability()), isolate);
+      JSPromise::Reject(capability, exception);
+    }
   }
 
   // 8. Return undefined.
