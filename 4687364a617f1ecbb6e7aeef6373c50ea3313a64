@@ -22,6 +22,30 @@
       "revId": "4687364a617f1ecbb6e7aeef6373c50ea3313a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeec7d91_6d305336",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-16T00:10:33Z",
+      "side": 1,
+      "message": "Good idea, thanks for the feedback. I agree that more documentation would help a lot. I also think I should try swapping the order of this CL and the one that is currently linked after it, because that subsequent CL simplifies this struct field offset computation.",
+      "parentUuid": "f6c18498_545bd1ac",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "4687364a617f1ecbb6e7aeef6373c50ea3313a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
