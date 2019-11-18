@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "641c23e6_be5aac3e",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-11-18T20:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faafa815_d9da2c4f",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5b55e12_24941abf",
         "filename": "src/objects/source-text-module.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-18T17:42:52Z",
       "side": 1,
       "message": "Is termination the only exception uncatchable in JS?",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c960c0_b98b672d",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-11-18T20:59:56Z",
+      "side": 1,
+      "message": "Yeah, I can try to generalize the comment a bit more if needed.",
+      "parentUuid": "a5b55e12_24941abf",
       "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d345624e_efa4b580",
+        "filename": "test/cctest/test-modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-11-18T20:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38280d69_304b5a05",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a2dc7c_d6c7b576",
         "filename": "test/cctest/test-modules.cc",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "448c5e3b_bae40dc7",
+        "filename": "test/cctest/test-modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-11-18T20:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a2dc7c_d6c7b576",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
