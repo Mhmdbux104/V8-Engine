@@ -209,8 +209,7 @@ class FeedbackVector : public HeapObject {
   // runtime profiler.
   DECL_INT32_ACCESSORS(profiler_ticks)
 
-  // Initialize the padding if necessary.
-  inline void clear_padding();
+  DECL_INT32_ACCESSORS(reoptimization_countdown)
 
   inline void clear_invocation_count();
 

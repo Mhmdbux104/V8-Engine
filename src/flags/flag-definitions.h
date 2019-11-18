@@ -561,7 +561,7 @@ DEFINE_BOOL(function_context_specialization, false,
 DEFINE_BOOL(turbo_inlining, true, "enable inlining in TurboFan")
 DEFINE_INT(max_inlined_bytecode_size, 500,
            "maximum size of bytecode for a single inlining")
-DEFINE_INT(max_inlined_bytecode_size_cumulative, 1000,
+DEFINE_INT(max_inlined_bytecode_size_cumulative, 3000,
            "maximum cumulative size of bytecode considered for inlining")
 DEFINE_INT(max_inlined_bytecode_size_absolute, 5000,
            "maximum cumulative size of bytecode considered for inlining")
@@ -622,6 +622,10 @@ DEFINE_BOOL(turbo_rewrite_far_jumps, true,
 DEFINE_BOOL(
     stress_gc_during_compilation, false,
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
+DEFINE_INT(turbo_reoptimization_delay, 30000,
+           "invocations and loop iterations until reoptimization")
+DEFINE_INT(turbo_skip_mid_tier, 30,
+           "skip mid-tier if invocations below threshold")
 
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,
