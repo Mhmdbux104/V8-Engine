@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cd375e5_a8bca0dd",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-18T18:31:15Z",
+      "side": 1,
+      "message": "nit: should compile without explicit \"this-\u003e\"? (Again several times below.)",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "29cba91832b187c589ae30fcb7207b7e7052913e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693ecec4_4477b7c0",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-18T18:31:15Z",
+      "side": 1,
+      "message": "nit: C++ uses snake_style for accessors, i.e. \"locale_display_names\"",
+      "range": {
+        "startLine": 104,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "29cba91832b187c589ae30fcb7207b7e7052913e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e45b6451_477ab103",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-18T18:31:15Z",
+      "side": 1,
+      "message": "nit: should compile without explicit \"this-\u003e\"?",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 10
+      },
+      "revId": "29cba91832b187c589ae30fcb7207b7e7052913e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112c8e34_15936be7",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-18T18:31:15Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need the V8_FALLTHROUGH annotation for empty cases (where you\u0027re just grouping several labels to be handled the same).",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 471,
+        "endChar": 21
+      },
+      "revId": "29cba91832b187c589ae30fcb7207b7e7052913e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
