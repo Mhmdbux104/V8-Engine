@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "44eeb4b0_8472170f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-18T13:07:56Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "138375d8_efa42a2e",
+      "range": {
+        "startLine": 2003,
+        "startChar": 0,
+        "endLine": 2003,
+        "endChar": 61
+      },
+      "revId": "83fbf221f0a276ce30c4af456509bec0e8716182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d385112_d9154253",
         "filename": "test/mjsunit/compiler/construct-receiver.js",
         "patchSetId": 5
