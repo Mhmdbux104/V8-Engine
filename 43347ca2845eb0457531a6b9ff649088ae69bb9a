@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af1e5dd5_8b5e3309",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-18T11:29:01Z",
+      "side": 1,
+      "message": "Do we want to use the same value all the time? Is there a way to randomize it?\n\nIf we corrupt two values in the same way, we might not get the failure when we are (mistakenly) checking the top bits since those corrupted top bits are the same.",
+      "range": {
+        "startLine": 2648,
+        "startChar": 34,
+        "endLine": 2648,
+        "endChar": 48
+      },
+      "revId": "43347ca2845eb0457531a6b9ff649088ae69bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
