@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7f7fb10_629ac775",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-18T09:18:12Z",
+      "side": 1,
+      "message": "Do you have details of the crash? If there\u0027s a specific builtin that\u0027s causing issues then perhaps we just need to add it to the allow-list here?\n\nAlso please try patching this change (currently under review) to see if it resolves it:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1916600",
+      "range": {
+        "startLine": 454,
+        "startChar": 5,
+        "endLine": 466,
+        "endChar": 37
+      },
+      "revId": "38b5d337d5bf48b33d102f4e9f5c4c3fb7afbdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
