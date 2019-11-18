@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68dc2272_a5004318",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-11-18T23:38:53Z",
+      "side": 1,
+      "message": "nit: c_type, m_type are a little cryptic, could these have better names?",
+      "range": {
+        "startLine": 2668,
+        "startChar": 0,
+        "endLine": 2668,
+        "endChar": 62
+      },
+      "revId": "724649a1c182cd96f857882e2109812e1111abc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
