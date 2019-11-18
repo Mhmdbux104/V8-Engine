@@ -22,6 +22,30 @@
       "revId": "38b5d337d5bf48b33d102f4e9f5c4c3fb7afbdff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705343d4_c589cf2b",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2019-11-18T10:11:12Z",
+      "side": 1,
+      "message": "Thanks for reply.\n1. On MIPS machine, run the test, got segmentation fault, I can\u0027t find useful information; on \nMIPS simulator, program seems goes into the \u0027Trap\u0027 function.\n\n2. There are some builtins that causing issues, but I can\u0027t give a number or a list currently. \nAnd according to my test on index 0-50 builtins, nearly half of them cause problem, such as \nindex 0, 2, 11-14, 19-26, etc. I think the list may be very long, and need much time to test.\n\n3. I patched the under review change, and did\u0027t work.",
+      "parentUuid": "b7f7fb10_629ac775",
+      "range": {
+        "startLine": 454,
+        "startChar": 5,
+        "endLine": 466,
+        "endChar": 37
+      },
+      "revId": "38b5d337d5bf48b33d102f4e9f5c4c3fb7afbdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
