@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcc93c82_0516eadf",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-18T09:43:20Z",
+      "side": 1,
+      "message": "Maybe a direct AllocateHeapNumber is better here. The conversion function will do a smicheck, but random numbers aren\u0027t ever going to be smis!",
+      "revId": "9a84a1bc5c88bdf5f220f8c11b276380afad371b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
