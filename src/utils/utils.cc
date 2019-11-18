@@ -133,57 +133,6 @@ void StrNCpy(Vector<char> dest, const char* src, size_t n) {
   base::OS::StrNCpy(dest.begin(), dest.length(), src, n);
 }
 
-void Flush(FILE* out) { fflush(out); }
-
-char* ReadLine(const char* prompt) {
-  char* result = nullptr;
-  char line_buf[256];
-  size_t offset = 0;
-  bool keep_going = true;
-  fprintf(stdout, "%s", prompt);
-  fflush(stdout);
-  while (keep_going) {
-    if (fgets(line_buf, sizeof(line_buf), stdin) == nullptr) {
-      // fgets got an error. Just give up.
-      if (result != nullptr) {
-        DeleteArray(result);
-      }
-      return nullptr;
-    }
-    size_t len = strlen(line_buf);
-    if (len > 1 && line_buf[len - 2] == '\\' && line_buf[len - 1] == '\n') {
-      // When we read a line that ends with a "\" we remove the escape and
-      // append the remainder.
-      line_buf[len - 2] = '\n';
-      line_buf[len - 1] = 0;
-      len -= 1;
-    } else if ((len > 0) && (line_buf[len - 1] == '\n')) {
-      // Since we read a new line we are done reading the line. This
-      // will exit the loop after copying this buffer into the result.
-      keep_going = false;
-    }
-    if (result == nullptr) {
-      // Allocate the initial result and make room for the terminating '\0'
-      result = NewArray<char>(len + 1);
-    } else {
-      // Allocate a new result with enough room for the new addition.
-      size_t new_len = offset + len + 1;
-      char* new_result = NewArray<char>(new_len);
-      // Copy the existing input into the new array and set the new
-      // array as the result.
-      MemCopy(new_result, result, offset * kCharSize);
-      DeleteArray(result);
-      result = new_result;
-    }
-    // Copy the newly read line into the result.
-    MemCopy(result + offset, line_buf, len * kCharSize);
-    offset += len;
-  }
-  DCHECK_NOT_NULL(result);
-  result[offset] = '\0';
-  return result;
-}
-
 namespace {
 
 std::vector<char> ReadCharsFromFile(FILE* file, bool* exists, bool verbose,
@@ -229,18 +178,6 @@ std::string VectorToString(const std::vector<char>& chars) {
   return std::string(chars.begin(), chars.end());
 }
 
-}  // namespace
-
-std::string ReadFile(const char* filename, bool* exists, bool verbose) {
-  std::vector<char> result = ReadCharsFromFile(filename, exists, verbose);
-  return VectorToString(result);
-}
-
-std::string ReadFile(FILE* file, bool* exists, bool verbose) {
-  std::vector<char> result = ReadCharsFromFile(file, exists, verbose, "");
-  return VectorToString(result);
-}
-
 int WriteCharsToFile(const char* str, int size, FILE* f) {
   int total = 0;
   while (total < size) {
@@ -254,17 +191,16 @@ int WriteCharsToFile(const char* str, int size, FILE* f) {
   return total;
 }
 
-int AppendChars(const char* filename, const char* str, int size, bool verbose) {
-  FILE* f = base::OS::FOpen(filename, "ab");
-  if (f == nullptr) {
-    if (verbose) {
-      base::OS::PrintError("Cannot open file %s for writing.\n", filename);
-    }
-    return 0;
-  }
-  int written = WriteCharsToFile(str, size, f);
-  fclose(f);
-  return written;
+}  // namespace
+
+std::string ReadFile(const char* filename, bool* exists, bool verbose) {
+  std::vector<char> result = ReadCharsFromFile(filename, exists, verbose);
+  return VectorToString(result);
+}
+
+std::string ReadFile(FILE* file, bool* exists, bool verbose) {
+  std::vector<char> result = ReadCharsFromFile(file, exists, verbose, "");
+  return VectorToString(result);
 }
 
 int WriteChars(const char* filename, const char* str, int size, bool verbose) {
