@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36e2789f_27923491",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-18T17:18:09Z",
+      "side": 1,
+      "message": "This one is still used: https://cs.chromium.org/search/?q\u003d%22__+DecompressTaggedPointer(value_,+value_);%22\u0026sq\u003dpackage:chromium\u0026type\u003dcs in both arm64 and x64.",
+      "range": {
+        "startLine": 1293,
+        "startChar": 2,
+        "endLine": 1294,
+        "endChar": 55
+      },
+      "revId": "66bced4701d346a10149451d8211a1a6fca517b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
