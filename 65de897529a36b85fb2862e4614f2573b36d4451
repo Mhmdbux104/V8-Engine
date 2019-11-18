@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faafa815_d9da2c4f",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-18T17:42:52Z",
+      "side": 1,
+      "message": "This feels a bit brittle unfortunately, but that isn\u0027t really related to this cl. At least you added the dchecks.",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5b55e12_24941abf",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-18T17:42:52Z",
+      "side": 1,
+      "message": "Is termination the only exception uncatchable in JS?",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38280d69_304b5a05",
+        "filename": "test/cctest/test-modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-18T17:42:52Z",
+      "side": 1,
+      "message": "nit: typo",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a2dc7c_d6c7b576",
+        "filename": "test/cctest/test-modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-18T17:42:52Z",
+      "side": 1,
+      "message": "nit: maybe change \u0027infinitely evaluated\u0027 to something which explains why the module\u0027s status is not errored?",
+      "revId": "65de897529a36b85fb2862e4614f2573b36d4451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
