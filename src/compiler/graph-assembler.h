@@ -109,6 +109,7 @@ class BasicBlock;
   V(NaN)                                   \
   V(NoContext)                             \
   V(Null)                                  \
+  V(One)                                   \
   V(TheHole)                               \
   V(ToNumberBuiltin)                       \
   V(True)                                  \
@@ -269,8 +270,31 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* NumberLessThan(Node* lhs, Node* rhs);
   Node* NumberAdd(Node* lhs, Node* rhs);
   Node* StringSubstring(Node* string, Node* from, Node* to);
+  Node* ObjectIsCallable(Node* value);
+  Node* CheckBounds(Node* value, Node* limit, FeedbackSource const& feedback);
+  Node* NumberIsFloat64Hole(Node* value);
 
   Node* TypeGuard(Type type, Node* value);
+  Node* Checkpoint(Node* frame_state);
+
+  // Used for exceptional control flow.
+  // TODO(jgruber): A better way to handle exception control flow.
+  Node* IfException(Node* effect, Node* control);
+  Node* IfSuccess(Node* control);
+  // Returns {value, effect, control}.
+  std::tuple<Node*, Node*, Node*> MergeExceptionalPaths(Node* effect0,
+                                                        Node* control0,
+                                                        Node* effect1,
+                                                        Node* control1);
+
+  // TODO: Naming, placement.
+  Node* JSCall5(const CallParameters& p, Node* arg0, Node* arg1, Node* arg2,
+                Node* arg3, Node* arg4, Node* context, Node* frame_state,
+                ConvertReceiverMode convert_mode = ConvertReceiverMode::kAny,
+                CallFeedbackRelation feedback_relation =
+                    CallFeedbackRelation::kUnrelated);
+  Node* JSCallRuntime2(Runtime::FunctionId function_id, Node* arg0, Node* arg1,
+                       Node* context, Node* frame_state);
 
   Node* Store(StoreRepresentation rep, Node* object, Node* offset, Node* value);
   Node* Load(MachineType type, Node* object, Node* offset);
@@ -370,6 +394,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   SimplifiedOperatorBuilder* simplified() const {
     return jsgraph()->simplified();
   }
+  JSOperatorBuilder* javascript() const { return jsgraph()->javascript(); }
 
   SetOncePointer<Operator const> to_number_operator_;
   Zone* temp_zone_;
