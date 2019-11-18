@@ -1639,6 +1639,8 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
   // Use & instead of && so the clamp is not short-circuited.
   ok &= base::ClampToBounds<size_t>(src, &count, elem_segment.entries.size());
 
+  if (!ok) return false;
+
   const WasmModule* module = instance->module();
   for (size_t i = 0; i < count; ++i) {
     uint32_t func_index = elem_segment.entries[src + i];
