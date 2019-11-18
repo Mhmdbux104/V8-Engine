@@ -46,6 +46,30 @@
       "revId": "38b5d337d5bf48b33d102f4e9f5c4c3fb7afbdff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4388c0f4_86e8876b",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-18T11:41:30Z",
+      "side": 1,
+      "message": "It sounds like on MIPS, it\u0027s not inlining the trampolines for the builtins you mentioned. I think all of those builtins have non-executable trampolines now so they shouldn\u0027t be called directly (and it shouldn\u0027t be necessary to as we should always know we\u0027re going to call that specific builtin and can therefore skip the trampoline).",
+      "parentUuid": "705343d4_c589cf2b",
+      "range": {
+        "startLine": 454,
+        "startChar": 5,
+        "endLine": 466,
+        "endChar": 37
+      },
+      "revId": "38b5d337d5bf48b33d102f4e9f5c4c3fb7afbdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
