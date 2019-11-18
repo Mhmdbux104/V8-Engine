@@ -16,6 +16,24 @@
       "revId": "9a84a1bc5c88bdf5f220f8c11b276380afad371b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fc4e7de_216718a8",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-18T10:00:30Z",
+      "side": 1,
+      "message": "Yeah, it has probability 0 to be a Smi :)",
+      "parentUuid": "dcc93c82_0516eadf",
+      "revId": "9a84a1bc5c88bdf5f220f8c11b276380afad371b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

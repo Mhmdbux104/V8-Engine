@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa0c1eba_8425f1d2",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-18T10:00:30Z",
+      "side": 1,
+      "message": "Why not implicit context? It won\u0027t affect how it\u0027s exported to CSA.",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "3e0e81d4b53f4c7f58b3badfd7107e032f067f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
