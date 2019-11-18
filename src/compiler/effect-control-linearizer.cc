@@ -228,6 +228,7 @@ class EffectControlLinearizer {
   Node* BuildTypedArrayDataPointer(Node* base, Node* external);
 
   Node* ChangeInt32ToSmi(Node* value);
+  Node* ChangeTaggedInt32ToTaggedIntPtr(Node* value);
   Node* ChangeInt32ToIntPtr(Node* value);
   Node* ChangeInt64ToSmi(Node* value);
   Node* ChangeIntPtrToInt32(Node* value);
@@ -1343,7 +1344,7 @@ Node* EffectControlLinearizer::LowerChangeFloat64ToTagged(Node* node) {
       Node* ovf = __ Projection(1, add);
       __ GotoIf(ovf, &if_heapnumber);
       Node* value_smi = __ Projection(0, add);
-      value_smi = ChangeInt32ToIntPtr(value_smi);
+      value_smi = ChangeTaggedInt32ToTaggedIntPtr(value_smi);
       __ Goto(&done, value_smi);
     }
   }
@@ -1399,7 +1400,7 @@ Node* EffectControlLinearizer::LowerChangeInt32ToTagged(Node* node) {
   Node* ovf = __ Projection(1, add);
   __ GotoIf(ovf, &if_overflow);
   Node* value_smi = __ Projection(0, add);
-  value_smi = ChangeInt32ToIntPtr(value_smi);
+  value_smi = ChangeTaggedInt32ToTaggedIntPtr(value_smi);
   __ Goto(&done, value_smi);
 
   __ Bind(&if_overflow);
@@ -1427,7 +1428,7 @@ Node* EffectControlLinearizer::LowerChangeInt64ToTagged(Node* node) {
     Node* add = __ Int32AddWithOverflow(value32, value32);
     Node* ovf = __ Projection(1, add);
     __ GotoIf(ovf, &if_not_in_smi_range);
-    Node* value_smi = ChangeInt32ToIntPtr(__ Projection(0, add));
+    Node* value_smi = ChangeTaggedInt32ToTaggedIntPtr(__ Projection(0, add));
     __ Goto(&done, value_smi);
   }
 
@@ -2265,12 +2266,14 @@ Node* EffectControlLinearizer::LowerCheckedInt32ToTaggedSigned(
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
 
+  // Check for the lost precision at the same time that we are smi tagging.
   Node* add = __ Int32AddWithOverflow(value, value);
   Node* check = __ Projection(1, add);
   __ DeoptimizeIf(DeoptimizeReason::kLostPrecision, params.feedback(), check,
                   frame_state);
+  // Since smi tagging shifts left by one, it's the same as adding value twice.
   Node* result = __ Projection(0, add);
-  result = ChangeInt32ToIntPtr(result);
+  result = ChangeTaggedInt32ToTaggedIntPtr(result);
   return result;
 }
 
@@ -2304,7 +2307,7 @@ Node* EffectControlLinearizer::LowerCheckedInt64ToTaggedSigned(
     __ DeoptimizeIf(DeoptimizeReason::kLostPrecision, params.feedback(), check,
                     frame_state);
     Node* result = __ Projection(0, add);
-    result = ChangeInt32ToIntPtr(result);
+    result = ChangeTaggedInt32ToTaggedIntPtr(result);
     return result;
   }
 }
@@ -4379,6 +4382,18 @@ Node* EffectControlLinearizer::ChangeIntPtrToSmi(Node* value) {
         __ Word32Shl(__ TruncateInt64ToInt32(value), SmiShiftBitsConstant()));
   }
   return __ WordShl(value, SmiShiftBitsConstant());
+}
+
+Node* EffectControlLinearizer::ChangeTaggedInt32ToTaggedIntPtr(Node* value) {
+  // In the 31 bit smis world, we can be in a 32 bit architecture (in which this
+  // becomes a no-op), or we are in a 64 bit architecture. In the latter case,
+  // we can also ignore it since the ChangeInt32ToInt64 would only change the
+  // upper bits and those upper bits are not relevant since we are
+  // smi-corrupting.
+  if (SmiValuesAre32Bits()) {
+    value = __ ChangeInt32ToInt64(value);
+  }
+  return value;
 }
 
 Node* EffectControlLinearizer::ChangeInt32ToIntPtr(Node* value) {
