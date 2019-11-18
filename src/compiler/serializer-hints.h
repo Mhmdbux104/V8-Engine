@@ -23,6 +23,8 @@ class Map;
 
 namespace compiler {
 
+struct ScopedZone;
+
 template <typename T, typename EqualTo>
 class FunctionalSet {
  public:
@@ -33,6 +35,19 @@ class FunctionalSet {
     data_.PushFront(elem, zone);
   }
 
+  void Union(FunctionalSet<T, EqualTo> other, Zone* zone) {
+    if (!data_.TriviallyEquals(other.data_)) {
+      // Choose the larger side as tail.
+      if (data_.Size() < other.data_.Size()) std::swap(data_, other.data_);
+      for (auto const& elem : other.data_) Add(elem, zone);
+    }
+  }
+
+  void Clear() { data_.Clear(); }
+
+  bool IsEmpty() const { return data_.begin() == data_.end(); }
+
+  // Warning: quadratic time complexity.
   bool Includes(FunctionalSet<T, EqualTo> const& other) const {
     return std::all_of(other.begin(), other.end(), [&](T const& other_elem) {
       return std::any_of(this->begin(), this->end(), [&](T const& this_elem) {
@@ -40,15 +55,10 @@ class FunctionalSet {
       });
     });
   }
-
-  bool IsEmpty() const { return data_.begin() == data_.end(); }
-
-  void Clear() { data_.Clear(); }
-
-  // Warning: quadratic time complexity.
   bool operator==(const FunctionalSet<T, EqualTo>& other) const {
-    return this->data_.Size() == other.data_.Size() && this->Includes(other) &&
-           other.Includes(*this);
+    return this->data_.TriviallyEquals(other.data_) ||
+           (this->data_.Size() == other.data_.Size() && this->Includes(other) &&
+            other.Includes(*this));
   }
   bool operator!=(const FunctionalSet<T, EqualTo>& other) const {
     return !(*this == other);
@@ -92,46 +102,55 @@ using BlueprintsSet =
 using BoundFunctionsSet =
     FunctionalSet<VirtualBoundFunction, std::equal_to<VirtualBoundFunction>>;
 
+struct HintsImpl;
+
 class Hints {
  public:
-  Hints() = default;
+  Hints() = default;  // Empty.
+  static Hints SingleConstant(Handle<Object> constant, ScopedZone* zone);
 
-  static Hints SingleConstant(Handle<Object> constant, Zone* zone);
+  // For inspection only.
+  ConstantsSet constants() const;
+  MapsSet maps() const;
+  BlueprintsSet function_blueprints() const;
+  VirtualContextsSet virtual_contexts() const;
+  BoundFunctionsSet virtual_bound_functions() const;
 
-  const ConstantsSet& constants() const;
-  const MapsSet& maps() const;
-  const BlueprintsSet& function_blueprints() const;
-  const VirtualContextsSet& virtual_contexts() const;
-  const BoundFunctionsSet& virtual_bound_functions() const;
-
-  void AddConstant(Handle<Object> constant, Zone* zone);
-  void AddMap(Handle<Map> map, Zone* zone);
-  void AddFunctionBlueprint(FunctionBlueprint const& function_blueprint,
-                            Zone* zone);
-  void AddVirtualContext(VirtualContext const& virtual_context, Zone* zone);
-  void AddVirtualBoundFunction(VirtualBoundFunction const& bound_function,
-                               Zone* zone);
-
-  void Add(const Hints& other, Zone* zone);
-  void AddFromChildSerializer(const Hints& other, Zone* zone);
-
-  void Clear();
   bool IsEmpty() const;
-
   bool operator==(Hints const& other) const;
-  bool operator!=(Hints const& other) const { return !(*this == other); }
+  bool operator!=(Hints const& other) const;
 
 #ifdef ENABLE_SLOW_DCHECKS
   bool Includes(Hints const& other) const;
-  bool Equals(Hints const& other) const;
 #endif
 
+  Hints Copy(ScopedZone* zone) const;
+  Hints CopyToParentZone(ScopedZone* zone) const;
+
+  bool IsAllocated() const;
+  void EnsureAllocated(ScopedZone* zone, bool check_zone_equality = true);
+
+  void Reset(Hints* other, ScopedZone* zone);
+  void Merge(Hints const& other, ScopedZone* zone);
+
+  // Destructive updates: if the hints are shared by several registers,
+  // then the following updates will be seen by all of them:
+  void AddConstant(Handle<Object> constant, ScopedZone* zone);
+  void AddMap(Handle<Map> map, ScopedZone* zone,
+              bool check_zone_equality = true);
+  void AddFunctionBlueprint(FunctionBlueprint const& function_blueprint,
+                            ScopedZone* zone);
+  void AddVirtualContext(VirtualContext const& virtual_context,
+                         ScopedZone* zone);
+  void AddVirtualBoundFunction(VirtualBoundFunction const& bound_function,
+                               ScopedZone* zone);
+  void Add(Hints const& other, ScopedZone* zone);
+
  private:
-  VirtualContextsSet virtual_contexts_;
-  ConstantsSet constants_;
-  MapsSet maps_;
-  BlueprintsSet function_blueprints_;
-  BoundFunctionsSet virtual_bound_functions_;
+  HintsImpl* impl_ = nullptr;
+
+  // Helper for Add and Merge.
+  void Union(Hints const& other);
 };
 
 using HintsVector = ZoneVector<Hints>;
