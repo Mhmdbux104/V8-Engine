@@ -1445,12 +1445,9 @@ bool WasmInstanceObject::CopyTableEntries(Isolate* isolate,
   uint32_t max_src = static_cast<uint32_t>(table_src->entries().length());
   bool copy_backward = src < dst;
   bool ok = base::ClampToBounds(dst, &count, max_dst);
-  // Use & instead of && so the clamp is not short-circuited.
-  ok &= base::ClampToBounds(src, &count, max_src);
+  ok = ok && base::ClampToBounds(src, &count, max_src);
 
-  // If performing a partial copy when copying backward, then the first access
-  // will be out-of-bounds, so no entries should be copied.
-  if (copy_backward && !ok) return ok;
+  if (!ok) return false;
 
   // no-op
   if ((dst == src && table_dst_index == table_src_index) || count == 0) {
