@@ -255,7 +255,7 @@ void PromiseBuiltinsAssembler::PromiseSetHandledHint(Node* promise) {
 }
 
 // ES #sec-performpromisethen
-void PromiseBuiltinsAssembler::PerformPromiseThen(
+/*void PromiseBuiltinsAssembler::PerformPromiseThen(
     TNode<Context> context, TNode<JSPromise> promise,
     TNode<HeapObject> on_fulfilled, TNode<HeapObject> on_rejected,
     TNode<HeapObject> result_promise_or_capability) {
@@ -352,26 +352,7 @@ void PromiseBuiltinsAssembler::PerformPromiseThen(
 
   BIND(&done);
   PromiseSetHasHandler(promise);
-}
-
-// ES #sec-performpromisethen
-TF_BUILTIN(PerformPromiseThen, PromiseBuiltinsAssembler) {
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  const TNode<JSPromise> promise = CAST(Parameter(Descriptor::kPromise));
-  const TNode<HeapObject> on_fulfilled =
-      CAST(Parameter(Descriptor::kOnFulfilled));
-  const TNode<HeapObject> on_rejected =
-      CAST(Parameter(Descriptor::kOnRejected));
-  const TNode<HeapObject> result_promise =
-      CAST(Parameter(Descriptor::kResultPromise));
-
-  CSA_ASSERT(
-      this, Word32Or(IsJSPromise(result_promise), IsUndefined(result_promise)));
-
-  PerformPromiseThen(context, promise, on_fulfilled, on_rejected,
-                     result_promise);
-  Return(result_promise);
-}
+}*/
 
 TNode<PromiseReaction> PromiseBuiltinsAssembler::AllocatePromiseReaction(
     TNode<Object> next, TNode<HeapObject> promise_or_capability,
@@ -848,9 +829,9 @@ TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
     Goto(&if_rejected_done);
     BIND(&if_rejected_done);
 
-    PerformPromiseThen(context, js_promise, CAST(var_on_fulfilled.value()),
-                       CAST(var_on_rejected.value()),
-                       var_result_promise_or_capability.value());
+    PerformPromiseThenImpl(context, js_promise, CAST(var_on_fulfilled.value()),
+                           CAST(var_on_rejected.value()),
+                           var_result_promise_or_capability.value());
     Return(var_result_promise.value());
   }
 }
@@ -1721,9 +1702,9 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
       // Register the PromiseReaction immediately on the {next_value}, not
       // passing any chained promise since neither async_hooks nor DevTools
       // are enabled, so there's no use of the resulting promise.
-      PerformPromiseThen(native_context, CAST(next_value),
-                         CAST(resolve_element_fun), CAST(reject_element_fun),
-                         UndefinedConstant());
+      PerformPromiseThenImpl(native_context, CAST(next_value),
+                             CAST(resolve_element_fun),
+                             CAST(reject_element_fun), UndefinedConstant());
       Goto(&loop);
     }
 
