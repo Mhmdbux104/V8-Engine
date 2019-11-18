@@ -199,6 +199,7 @@ class EffectControlLinearizer {
   Node* LowerAssertType(Node* node);
   Node* LowerConvertReceiver(Node* node);
   Node* LowerDateNow(Node* node);
+  void LowerMaybeTriggerReoptimization(Node* node, Node* frame_state);
 
   // Lowering of optional operators.
   Maybe<Node*> LowerFloat64RoundUp(Node* node);
@@ -1281,6 +1282,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kDateNow:
       result = LowerDateNow(node);
+      break;
+    case IrOpcode::kMaybeTriggerReoptimization:
+      LowerMaybeTriggerReoptimization(node, frame_state);
       break;
     default:
       return false;
@@ -5909,6 +5913,36 @@ Node* EffectControlLinearizer::LowerDateNow(Node* node) {
   return __ Call(call_descriptor, __ CEntryStubConstant(1),
                  __ ExternalConstant(ExternalReference::Create(id)),
                  __ Int32Constant(0), __ NoContextConstant());
+}
+
+void EffectControlLinearizer::LowerMaybeTriggerReoptimization(
+    Node* node, Node* frame_state) {
+  Node* vector = NodeProperties::GetValueInput(node, 0);
+  Node* closure = NodeProperties::GetValueInput(node, 1);
+
+  FieldAccess access =
+      AccessBuilder::ForFeedbackVectorInvocationsUntilLastTier();
+  Node* ticks_to_tier_up = __ LoadField(access, vector);
+  Node* ticks_to_tier_up_minus_1 = graph()->NewNode(
+      machine()->Int32Sub(), ticks_to_tier_up, jsgraph()->Int32Constant(1));
+  __ StoreField(access, vector, ticks_to_tier_up_minus_1);
+  Node* do_tier_up = __ Word32Equal(ticks_to_tier_up, __ Int32Constant(0));
+
+  auto if_tier_up = __ MakeDeferredLabel();
+  auto done = __ MakeLabel();
+  __ Branch(do_tier_up, &if_tier_up, &done);
+
+  __ Bind(&if_tier_up);
+  Operator::Properties properties = Operator::kNoDeopt | Operator::kNoThrow;
+  Runtime::FunctionId id = Runtime::kReoptimizeFunctionOnNextCall;
+  auto call_descriptor = Linkage::GetRuntimeCallDescriptor(
+      graph()->zone(), id, 1, properties, CallDescriptor::kNoFlags);
+  __ Call(call_descriptor, __ CEntryStubConstant(1), closure,
+          __ ExternalConstant(ExternalReference::Create(id)),
+          __ Int32Constant(1), __ NoContextConstant());
+  __ Goto(&done);
+
+  __ Bind(&done);
 }
 
 #undef __

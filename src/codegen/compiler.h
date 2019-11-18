@@ -64,6 +64,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   static bool Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
                       IsCompiledScope* is_compiled_scope);
   static bool CompileOptimized(Handle<JSFunction> function, ConcurrencyMode);
+  static bool CompileReoptimized(Handle<JSFunction> function);
 
   // Collect source positions for a function that has already been compiled to
   // bytecode, but for which source positions were not collected (e.g. because

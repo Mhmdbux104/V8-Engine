@@ -65,7 +65,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     kTraceHeapBroker = 1 << 18,
     kWasmRuntimeExceptionSupport = 1 << 19,
     kTurboControlFlowAwareAllocation = 1 << 20,
-    kTurboPreprocessRanges = 1 << 21
+    kTurboPreprocessRanges = 1 << 21,
+    kTFLite = 1 << 22
   };
 
   // Construct a compilation info for optimized compilation.
@@ -172,6 +173,9 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   bool is_allocation_folding_enabled() const {
     return GetFlag(kAllocationFoldingEnabled);
   }
+
+  void MarkAsTFLite() { SetFlag(kTFLite); }
+  bool is_tf_lite() const { return GetFlag(kTFLite); }
 
   void MarkAsAnalyzeEnvironmentLiveness() {
     SetFlag(kAnalyzeEnvironmentLiveness);

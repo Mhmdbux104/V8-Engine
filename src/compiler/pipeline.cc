@@ -999,7 +999,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   if (FLAG_turbo_loop_peeling) {
     compilation_info()->MarkAsLoopPeelingEnabled();
   }
-  if (FLAG_turbo_inlining) {
+  if (FLAG_turbo_inlining && !compilation_info()->is_tf_lite()) {
     compilation_info()->MarkAsInliningEnabled();
   }
   if (FLAG_inline_accessors) {
@@ -1259,6 +1259,9 @@ struct GraphBuilderPhase {
     }
     if (data->info()->is_bailout_on_uninitialized()) {
       flags |= BytecodeGraphBuilderFlag::kBailoutOnUninitialized;
+    }
+    if (data->info()->is_tf_lite()) {
+      flags |= BytecodeGraphBuilderFlag::kTFLite;
     }
 
     JSFunctionRef closure(data->broker(), data->info()->closure());
