@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad321a61_ea2b06ae",
+        "filename": "src/torque/cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-18T15:55:20Z",
+      "side": 1,
+      "message": "How about calling this BlockCount(), since that\u0027s how it\u0027s used.",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "732515449091a17a664681be7e95febb243a5ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
