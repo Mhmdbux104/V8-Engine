@@ -22,6 +22,30 @@
       "revId": "c9600b4b3dfc699bfb5f1bf3d7637a28e4942602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d670756_713dd218",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-11-18T05:33:28Z",
+      "side": 0,
+      "message": "Done for both, and the buffer_start DCHECK above. Removed this initially because to me it looked like the length parameter shouldn\u0027t be necessary for the lookup method as it\u0027s not being used anywhere else, but I can see why this check is being used as additional validation for correctness when JS/Wasm memories are PostMessaged.",
+      "parentUuid": "2acb95fd_cbb7f3d8",
+      "range": {
+        "startLine": 633,
+        "startChar": 2,
+        "endLine": 633,
+        "endChar": 11
+      },
+      "revId": "c9600b4b3dfc699bfb5f1bf3d7637a28e4942602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
