@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1add0f4e_4477dac2",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-18T10:38:18Z",
+      "side": 1,
+      "message": "nit: this could just use the Handle constructor directly:\nHandle\u003cObject\u003e prototype_templ(data-\u003e..., isolate);",
+      "revId": "812d2addc7c85bc09d450a254b4cad8d88fa2524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e385845f_725c287d",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-18T10:38:18Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "812d2addc7c85bc09d450a254b4cad8d88fa2524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9423617b_b463dda2",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-18T10:38:18Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "812d2addc7c85bc09d450a254b4cad8d88fa2524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
