@@ -852,6 +852,7 @@ export class GraphView extends PhaseView {
     newAndOldEdges.attr("d", function (edge) {
       return edge.generatePath(graph, view.state.showTypes);
     });
+    (document.getElementById("graph").childNodes[0] as HTMLElement).focus();
   }
 
   getSvgViewDimensions() {
