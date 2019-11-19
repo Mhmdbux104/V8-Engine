@@ -4375,8 +4375,14 @@ Node* EffectControlLinearizer::AllocateHeapNumberWithValue(Node* value) {
 Node* EffectControlLinearizer::ChangeIntPtrToSmi(Node* value) {
   // Do shift on 32bit values if Smis are stored in the lower word.
   if (machine()->Is64() && SmiValuesAre31Bits()) {
-    return __ ChangeInt32ToInt64(
-        __ Word32Shl(__ TruncateInt64ToInt32(value), SmiShiftBitsConstant()));
+    if (COMPRESS_POINTERS_BOOL) {
+      // In pointer compression, we smi-corrupt. Then, the upper bits are not
+      // important.
+      return __ BitcastInt32ToInt64(
+          __ Word32Shl(value, SmiShiftBitsConstant()));
+    } else {
+      return __ ChangeInt32ToInt64(__ Word32Shl(value, SmiShiftBitsConstant()));
+    }
   }
   return __ WordShl(value, SmiShiftBitsConstant());
 }
@@ -4398,7 +4404,7 @@ Node* EffectControlLinearizer::ChangeIntPtrToInt32(Node* value) {
 Node* EffectControlLinearizer::ChangeInt32ToSmi(Node* value) {
   // Do shift on 32bit values if Smis are stored in the lower word.
   if (machine()->Is64() && SmiValuesAre31Bits()) {
-    return __ ChangeInt32ToInt64(__ Word32Shl(value, SmiShiftBitsConstant()));
+    return ChangeIntPtrToSmi(value);
   }
   return ChangeIntPtrToSmi(ChangeInt32ToIntPtr(value));
 }
