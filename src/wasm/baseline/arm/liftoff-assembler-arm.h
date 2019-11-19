@@ -47,7 +47,7 @@ constexpr int32_t kConstantStackSpace = kSystemPointerSize;
 constexpr int32_t kPatchInstructionsRequired = 3;
 
 inline int GetStackSlotOffset(uint32_t offset) {
-  return kFirstStackSlotOffset + offset;
+  return kInstanceOffset + offset;
 }
 
 inline MemOperand GetStackSlot(uint32_t offset) {
@@ -57,7 +57,7 @@ inline MemOperand GetStackSlot(uint32_t offset) {
 inline MemOperand GetHalfStackSlot(uint32_t offset, RegPairHalf half) {
   int32_t half_offset =
       half == kLowWord ? 0 : LiftoffAssembler::kStackSlotSize / 2;
-  return MemOperand(fp, -kFirstStackSlotOffset - offset + half_offset);
+  return MemOperand(fp, -kInstanceOffset - offset + half_offset);
 }
 
 inline MemOperand GetInstanceOperand() {
