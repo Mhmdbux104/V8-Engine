@@ -22,6 +22,29 @@
       "revId": "196dd9cd5b70c7210099b362bfc7e57e259b0da4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06eba7f1_8a1f2559",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-19T14:21:17Z",
+      "side": 1,
+      "message": "You can ignore builders using multibots like this. They are not checking out or compiling.",
+      "range": {
+        "startLine": 808,
+        "startChar": 5,
+        "endLine": 808,
+        "endChar": 37
+      },
+      "revId": "196dd9cd5b70c7210099b362bfc7e57e259b0da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
