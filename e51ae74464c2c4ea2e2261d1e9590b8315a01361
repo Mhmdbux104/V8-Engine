@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16fa9e33_9f4acab3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T11:04:59Z",
+      "side": 1,
+      "message": "Added a TODO. (It\u0027s a nontrivial change, but I agree that it would be nice to do.)",
+      "parentUuid": "d72be4b3_793522a2",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "196cafc4_e6e91e3b",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937db0cc_1d7724b3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T11:04:59Z",
+      "side": 1,
+      "message": "Well, it\u0027s inspired by what the spec calls \"integer index\", mapped onto C++ types. Happy to rename it if you have a suggestion...?\n\nI did rename the StringToArrayIndex in the next patch set.",
+      "parentUuid": "196cafc4_e6e91e3b",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5d078bb0_768d93c5",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T11:04:59Z",
+      "side": 1,
+      "message": "Looks like I can use lookup-\u003eGetName() instead.\n\n(The case where {lookup-\u003ename()} won\u0027t work is strings representing integers larger than JSArray::kMaxIndex. Per CreateLookupIterator above, we will use a LookupIterator in \"elements\" mode (and the LI has DCHECKs to assert that we get this right); if we find a non-TypedArray holder then per TryConvertKey below we will patch the IC in \"named\" mode. lookup-\u003ename() has a DCHECK asserting that the LookupIterator is *not* in \"elements\" mode.)",
+      "parentUuid": "5048c9a1_8823fb0f",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6585c9d7_a0b59a26",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "631b8495_9fe8c05c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T11:04:59Z",
+      "side": 1,
+      "message": "Glad you like it :-)",
+      "parentUuid": "6585c9d7_a0b59a26",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80871a80_25e1072e",
         "filename": "src/ic/ic.h",
         "patchSetId": 6
@@ -84,6 +156,24 @@
       "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f2f30a_d739f804",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T11:04:59Z",
+      "side": 1,
+      "message": "See answer in ic.cc.",
+      "parentUuid": "80871a80_25e1072e",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
