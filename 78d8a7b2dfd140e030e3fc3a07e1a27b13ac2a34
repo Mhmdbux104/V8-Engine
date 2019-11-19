@@ -62,6 +62,24 @@
       "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb2b4eb_7f3537a2",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-19T14:52:15Z",
+      "side": 1,
+      "message": "Not many actually - when I look for \" object*\" in src/*.*, there are only 11 matches, mostly as function parameters and this is the only place where a pointer is stored as a member:\nhttps://cs.chromium.org/chromium/src/v8/src/codegen/compilation-cache.h?q\u003dCompilationSubCache\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d70",
+      "parentUuid": "ec2af070_d291df20",
+      "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
