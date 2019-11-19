@@ -7552,15 +7552,16 @@ std::unique_ptr<v8::BackingStore> v8::ArrayBuffer::NewBackingStore(
   LOG_API(i_isolate, ArrayBuffer, NewBackingStore);
   CHECK_LE(byte_length, i::JSArrayBuffer::kMaxByteLength);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  std::unique_ptr<i::BackingStoreBase> backing_store =
+  std::unique_ptr<i::BackingStoreBase> i_backing_store =
       i::BackingStore::Allocate(i_isolate, byte_length,
                                 i::SharedFlag::kNotShared,
                                 i::InitializedFlag::kZeroInitialized);
-  if (!backing_store) {
+  std::unique_ptr<v8::BackingStore> backing_store(
+      static_cast<v8::BackingStore*>(i_backing_store.release()));
+  if (!backing_store->Data()) {
     i::FatalProcessOutOfMemory(i_isolate, "v8::ArrayBuffer::NewBackingStore");
   }
-  return std::unique_ptr<v8::BackingStore>(
-      static_cast<v8::BackingStore*>(backing_store.release()));
+  return backing_store;
 }
 
 std::unique_ptr<v8::BackingStore> v8::ArrayBuffer::NewBackingStore(
@@ -7831,7 +7832,7 @@ Local<SharedArrayBuffer> v8::SharedArrayBuffer::New(Isolate* isolate,
       i::BackingStore::Allocate(i_isolate, byte_length, i::SharedFlag::kShared,
                                 i::InitializedFlag::kZeroInitialized);
 
-  if (!backing_store) {
+  if (!backing_store->buffer_start()) {
     // TODO(jbroman): It may be useful in the future to provide a MaybeLocal
     // version that throws an exception or otherwise does not crash.
     i::FatalProcessOutOfMemory(i_isolate, "v8::SharedArrayBuffer::New");
@@ -7881,15 +7882,16 @@ std::unique_ptr<v8::BackingStore> v8::SharedArrayBuffer::NewBackingStore(
   LOG_API(i_isolate, SharedArrayBuffer, NewBackingStore);
   CHECK_LE(byte_length, i::JSArrayBuffer::kMaxByteLength);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  std::unique_ptr<i::BackingStoreBase> backing_store =
+  std::unique_ptr<i::BackingStoreBase> i_backing_store =
       i::BackingStore::Allocate(i_isolate, byte_length, i::SharedFlag::kShared,
                                 i::InitializedFlag::kZeroInitialized);
-  if (!backing_store) {
+  std::unique_ptr<v8::BackingStore> backing_store(
+      static_cast<v8::BackingStore*>(i_backing_store.release()));
+  if (!backing_store->Data()) {
     i::FatalProcessOutOfMemory(i_isolate,
                                "v8::SharedArrayBuffer::NewBackingStore");
   }
-  return std::unique_ptr<v8::BackingStore>(
-      static_cast<v8::BackingStore*>(backing_store.release()));
+  return backing_store;
 }
 
 std::unique_ptr<v8::BackingStore> v8::SharedArrayBuffer::NewBackingStore(

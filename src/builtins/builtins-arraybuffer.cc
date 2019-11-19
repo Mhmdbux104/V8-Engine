@@ -54,7 +54,7 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
 
   auto backing_store =
       BackingStore::Allocate(isolate, byte_length, shared, initialized);
-  if (!backing_store) {
+  if (!backing_store->buffer_start()) {
     // Allocation of backing store failed.
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kArrayBufferAllocationFailed));

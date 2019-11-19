@@ -3093,7 +3093,6 @@ MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
   if (byte_length > 0) {
     backing_store = BackingStore::Allocate(isolate(), byte_length,
                                            SharedFlag::kNotShared, initialized);
-    if (!backing_store) return MaybeHandle<JSArrayBuffer>();
   }
   Handle<Map> map(isolate()->native_context()->array_buffer_fun().initial_map(),
                   isolate());

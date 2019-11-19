@@ -113,7 +113,7 @@ Handle<JSArrayBuffer> JSTypedArray::GetBuffer() {
       BackingStore::Allocate(isolate, byte_length, SharedFlag::kNotShared,
                              InitializedFlag::kUninitialized);
 
-  if (!backing_store) {
+  if (!backing_store->buffer_start()) {
     isolate->heap()->FatalProcessOutOfMemory("JSTypedArray::GetBuffer");
   }
 

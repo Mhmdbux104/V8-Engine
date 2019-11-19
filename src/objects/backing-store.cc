@@ -239,7 +239,7 @@ std::unique_ptr<BackingStore> BackingStore::Allocate(
     if (buffer_start == nullptr) {
       // Allocation failed.
       counters->array_buffer_new_size_failures()->AddSample(mb_length);
-      return {};
+      return EmptyBackingStore(shared);
     }
   }
 
