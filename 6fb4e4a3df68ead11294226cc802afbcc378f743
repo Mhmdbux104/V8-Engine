@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "264fdeca_f572eaf9",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-19T14:55:39Z",
+      "side": 1,
+      "message": "Do we expect performance issues with option 2, by repeatedly flooding the caller JS function with breakpoints? If yes, we should either implement option 1, or find a way to not remove all breakpoints for the caller JS function as long as we are staying in wasm.",
+      "parentUuid": "b48b7e88_0f8737bd",
+      "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81a53203_3ddbde77",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 10
