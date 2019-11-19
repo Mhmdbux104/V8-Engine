@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "658f4a76_de342b56",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-19T15:56:59Z",
+      "side": 1,
+      "message": "Why isn\u0027t this done inside of AddKey as well?\n\nMore importantly: Why do we separate out handling enumerable keys from non-enumerable keys when copying in values from the prototype chain? Both kind of keys on the receiver will mask properties from the prototype chain. My suggestion wasn\u0027t to create a new \"shadowing_keys\" fixed array that copies non-enumerable properties; but rather directly walk the descriptor array to find *any* property (enumerable and non-enumerable) with the same name.",
+      "revId": "4f8ae749be1af702356fd6b666d560c8898153a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
