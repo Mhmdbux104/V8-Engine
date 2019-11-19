@@ -113,7 +113,74 @@ struct Resolver {
     clang::DeclContext::lookup_iterator end = result.end();
     for (clang::DeclContext::lookup_iterator i = result.begin(); i != end;
          i++) {
-      if (llvm::isa<T>(*i)) return llvm::cast<T>(*i);
+      if (llvm::isa<T>(*i)) {
+        return llvm::cast<T>(*i);
+      } else {
+        llvm::errs() << "Didn't match declaration template against "
+                     << (*i)->getNameAsString() << "\n";
+      }
+    }
+
+    return NULL;
+  }
+
+  // TODO(mslekova): Think how to refactor this monster ^(0.0)^
+  clang::CXXRecordDecl* ResolveTemplate(const char* n) {
+    clang::NamedDecl* initial_template = Resolve<clang::NamedDecl>(n);
+
+    if (!initial_template) return NULL;
+
+    clang::NamedDecl* underlying_template =
+        initial_template->getUnderlyingDecl();
+    if (underlying_template &&
+        llvm::isa<clang::TypeAliasDecl>(underlying_template)) {
+      clang::TypeAliasDecl* type_alias_decl =
+          llvm::cast<clang::TypeAliasDecl>(underlying_template);
+      const clang::Type* type = type_alias_decl->getTypeForDecl();
+      if (!type) {
+        llvm::errs() << "Couldn't resolve TypeAliasDecl to Type\n";
+        return NULL;
+      }
+      if (llvm::isa<clang::TypedefType>(type)) {
+        const clang::TypedefType* typedef_type =
+            llvm::cast<clang::TypedefType>(type);
+        const clang::TypedefNameDecl* typedef_name_decl =
+            typedef_type->getDecl();
+        if (!typedef_name_decl) {
+          llvm::errs() << "Couldn't resolve TypedefType to TypedefNameDecl\n";
+          return NULL;
+        }
+        clang::QualType underlying_type =
+            typedef_name_decl->getUnderlyingType();
+        if (llvm::isa<clang::TemplateSpecializationType>(underlying_type)) {
+          const clang::TemplateSpecializationType* templ_specialization_type =
+              llvm::cast<clang::TemplateSpecializationType>(underlying_type);
+          if (llvm::isa<clang::RecordType>(
+                  templ_specialization_type->desugar())) {
+            const clang::RecordType* record_type =
+                llvm::cast<clang::RecordType>(
+                    templ_specialization_type->desugar());
+            if (!record_type) {
+              llvm::errs() << "Couldn't resolve RecordType to CXXRecordDecl\n";
+              return NULL;
+            }
+            if (llvm::isa<clang::CXXRecordDecl>(record_type->getDecl())) {
+              return llvm::cast<clang::CXXRecordDecl>(record_type->getDecl());
+            } else {
+              llvm::errs() << "Couldn't resolve CXXRecordDecl\n";
+            }
+          } else {
+            llvm::errs() << "Couldn't resolve RecordType\n";
+          }
+        } else {
+          llvm::errs() << "Couldn't resolve TemplateSpecializationType\n";
+        }
+      } else {
+        llvm::errs() << "Couldn't resolve TypedefType\n";
+      }
+    } else {
+      llvm::errs() << "Couldn't resolve underlying template or "
+                      " it's not a TypeAliasDecl\n";
     }
 
     return NULL;
@@ -430,7 +497,7 @@ class Environment {
       std::cout << e.first;
       comma = true;
     }
-    std::cout << "}";
+    std::cout << "}" << std::endl;
   }
 
   static Environment* Allocate(const Environment& env) {
@@ -586,15 +653,17 @@ static std::string THIS ("this");
 
 class FunctionAnalyzer {
  public:
-  FunctionAnalyzer(clang::MangleContext* ctx,
-                   clang::CXXRecordDecl* object_decl,
+  FunctionAnalyzer(clang::MangleContext* ctx, clang::CXXRecordDecl* object_decl,
                    clang::CXXRecordDecl* maybe_object_decl,
-                   clang::CXXRecordDecl* smi_decl, clang::DiagnosticsEngine& d,
-                   clang::SourceManager& sm, bool dead_vars_analysis)
+                   clang::CXXRecordDecl* smi_decl,
+                   clang::CXXRecordDecl* no_gc_decl,
+                   clang::DiagnosticsEngine& d, clang::SourceManager& sm,
+                   bool dead_vars_analysis)
       : ctx_(ctx),
         object_decl_(object_decl),
         maybe_object_decl_(maybe_object_decl),
         smi_decl_(smi_decl),
+        no_gc_decl_(no_gc_decl),
         d_(d),
         sm_(sm),
         block_(NULL),
@@ -882,7 +951,13 @@ class FunctionAnalyzer {
                  const std::string& var_name,
                  const Environment& env) {
     if (RepresentsRawPointerType(var_type)) {
-      if (!env.IsAlive(var_name) && dead_vars_analysis_) {
+      // We currently care only about our internal pointer types and not about
+      // raw C++ pointers, because normally special care is taken when storing
+      // raw pointers to the managed heap. Furthermore, checking for raw
+      // pointers produces too many false positives in the dead variable
+      // analysis.
+      if (IsInternalPointerType(var_type) && !env.IsAlive(var_name) &&
+          !GCGuard::HasActiveGuard() && dead_vars_analysis_) {
         ReportUnsafe(parent, DEAD_VAR_MSG);
       }
       return ExprEffect::RawUse();
@@ -1126,6 +1201,7 @@ class FunctionAnalyzer {
   }
 
   DECL_VISIT_STMT(CompoundStmt) {
+    GCGuard::scopes.push_back(GCGuard(stmt, false));
     Environment out = env;
     clang::CompoundStmt::body_iterator end = stmt->body_end();
     for (clang::CompoundStmt::body_iterator s = stmt->body_begin();
@@ -1133,6 +1209,7 @@ class FunctionAnalyzer {
          ++s) {
       out = VisitStmt(*s, out);
     }
+    GCGuard::scopes.pop_back();
     return out;
   }
 
@@ -1225,43 +1302,36 @@ class FunctionAnalyzer {
     return record->getDefinition();
   }
 
-  bool IsRawPointerType(const clang::PointerType* type) {
-    const clang::CXXRecordDecl* record = type->getPointeeCXXRecordDecl();
-
+  bool IsDerivedFromInternalPointer(const clang::CXXRecordDecl* record) {
     const clang::CXXRecordDecl* definition = GetDefinitionOrNull(record);
     if (!definition) {
       return false;
     }
 
-    // TODO(mstarzinger): Unify the common parts of {IsRawPointerType} and
-    // {IsInternalPointerType} once gcmole is up and running again.
     bool result = (IsDerivedFrom(record, object_decl_) &&
                    !IsDerivedFrom(record, smi_decl_)) ||
                   IsDerivedFrom(record, maybe_object_decl_);
     return result;
   }
 
+  // Note: this is currently unused, see note in RepresentsRawPointerType.
+  bool IsRawPointerType(const clang::PointerType* type) {
+    const clang::CXXRecordDecl* record = type->getPointeeCXXRecordDecl();
+    return IsDerivedFromInternalPointer(record);
+  }
+
   bool IsInternalPointerType(clang::QualType qtype) {
+    // Not yet assigned pointers can't get moved by the GC.
     if (qtype.isNull()) {
       return false;
     }
+    // nullptr can't get moved by the GC.
     if (qtype->isNullPtrType()) {
-      return true;
-    }
-
-    const clang::CXXRecordDecl* record = qtype->getAsCXXRecordDecl();
-
-    const clang::CXXRecordDecl* definition = GetDefinitionOrNull(record);
-    if (!definition) {
       return false;
     }
 
-    // TODO(mstarzinger): Unify the common parts of {IsRawPointerType} and
-    // {IsInternalPointerType} once gcmole is up and running again.
-    bool result = (IsDerivedFrom(record, object_decl_) &&
-                   !IsDerivedFrom(record, smi_decl_)) ||
-                  IsDerivedFrom(record, maybe_object_decl_);
-    return result;
+    const clang::CXXRecordDecl* record = qtype->getAsCXXRecordDecl();
+    return IsDerivedFromInternalPointer(record);
   }
 
   // Returns weather the given type is a raw pointer or a wrapper around
@@ -1276,12 +1346,33 @@ class FunctionAnalyzer {
     }
   }
 
-  Environment VisitDecl(clang::Decl* decl, const Environment& env) {
+  bool IsGCGuard(clang::QualType qtype) {
+    if (qtype.isNull()) {
+      return false;
+    }
+    if (qtype->isNullPtrType()) {
+      return false;
+    }
+
+    const clang::CXXRecordDecl* record = qtype->getAsCXXRecordDecl();
+    const clang::CXXRecordDecl* definition = GetDefinitionOrNull(record);
+
+    if (!definition) {
+      return false;
+    }
+
+    return IsDerivedFrom(definition, no_gc_decl_);
+  }
+
+  Environment VisitDecl(clang::Decl* decl, Environment& env) {
     if (clang::VarDecl* var = llvm::dyn_cast<clang::VarDecl>(decl)) {
       Environment out = var->hasInit() ? VisitStmt(var->getInit(), env) : env;
 
       if (RepresentsRawPointerType(var->getType())) {
         out = out.Define(var->getNameAsString());
+      }
+      if (no_gc_decl_ && IsGCGuard(var->getType())) {
+        GCGuard::scopes.back().has_guard = true;
       }
 
       return out;
@@ -1346,14 +1437,32 @@ class FunctionAnalyzer {
   clang::CXXRecordDecl* object_decl_;
   clang::CXXRecordDecl* maybe_object_decl_;
   clang::CXXRecordDecl* smi_decl_;
+  clang::CXXRecordDecl* no_gc_decl_;
 
   clang::DiagnosticsEngine& d_;
   clang::SourceManager& sm_;
 
   Block* block_;
   bool dead_vars_analysis_;
+
+  struct GCGuard {
+    clang::CompoundStmt* stmt = NULL;
+    bool has_guard = false;
+
+    GCGuard(clang::CompoundStmt* stmt_, bool has_guard_)
+        : stmt(stmt_), has_guard(has_guard_) {}
+
+    static bool HasActiveGuard() {
+      for (auto s : scopes) {
+        if (s.has_guard) return true;
+      }
+      return false;
+    }
+    static std::vector<GCGuard> scopes;
+  };
 };
 
+std::vector<FunctionAnalyzer::GCGuard> FunctionAnalyzer::GCGuard::scopes;
 
 class ProblemsFinder : public clang::ASTConsumer,
                        public clang::RecursiveASTVisitor<ProblemsFinder> {
@@ -1370,6 +1479,14 @@ class ProblemsFinder : public clang::ASTConsumer,
 
   virtual void HandleTranslationUnit(clang::ASTContext &ctx) {
     Resolver r(ctx);
+
+    // It is a valid situation that no_gc_decl == NULL when the
+    // DisallowHeapAllocation is not included and can't be resolved.
+    // This is gracefully handled in the FunctionAnalyzer later.
+    clang::CXXRecordDecl* no_gc_decl =
+        r.ResolveNamespace("v8")
+            .ResolveNamespace("internal")
+            .ResolveTemplate("DisallowHeapAllocation");
 
     clang::CXXRecordDecl* object_decl =
         r.ResolveNamespace("v8").ResolveNamespace("internal").
@@ -1392,9 +1509,10 @@ class ProblemsFinder : public clang::ASTConsumer,
     if (smi_decl != NULL) smi_decl = smi_decl->getDefinition();
 
     if (object_decl != NULL && smi_decl != NULL && maybe_object_decl != NULL) {
-      function_analyzer_ = new FunctionAnalyzer(
-          clang::ItaniumMangleContext::create(ctx, d_), object_decl,
-          maybe_object_decl, smi_decl, d_, sm_, dead_vars_analysis_);
+      function_analyzer_ =
+          new FunctionAnalyzer(clang::ItaniumMangleContext::create(ctx, d_),
+                               object_decl, maybe_object_decl, smi_decl,
+                               no_gc_decl, d_, sm_, dead_vars_analysis_);
       TraverseDecl(ctx.getTranslationUnitDecl());
     } else {
       if (object_decl == NULL) {
