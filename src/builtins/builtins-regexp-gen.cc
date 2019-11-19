@@ -103,7 +103,7 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
 
   // Finish result initialization.
 
-  TNode<JSRegExpResult> result = CAST(array);
+  TNode<JSRegExpResult> result = UncheckedCast<JSRegExpResult>(array);
 
   // Load undefined value once here to avoid multiple LoadRoots.
   TNode<Oddball> undefined_value = UncheckedCast<Oddball>(

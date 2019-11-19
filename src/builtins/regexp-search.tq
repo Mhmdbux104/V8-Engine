@@ -73,7 +73,7 @@ namespace regexp {
     }
 
     // Return the index of the match.
-    const fastExecResult = Cast<FastJSRegExpResult>(execResult)
+    const fastExecResult = Cast<JSRegExpResult>(execResult)
         otherwise return GetProperty(execResult, 'index');
     return fastExecResult.index;
   }

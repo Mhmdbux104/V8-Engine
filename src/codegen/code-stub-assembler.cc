@@ -1668,8 +1668,10 @@ TNode<HeapObject> CodeStubAssembler::LoadSlowProperties(
 }
 
 TNode<Object> CodeStubAssembler::LoadJSArgumentsObjectWithLength(
-    SloppyTNode<JSArgumentsObjectWithLength> array) {
-  return LoadObjectField(array, JSArgumentsObjectWithLength::kLengthOffset);
+    SloppyTNode<JSArgumentsObject> array) {
+  constexpr int offset = JSStrictArgumentsObject::kLengthOffset;
+  STATIC_ASSERT(offset == JSSloppyArgumentsObject::kLengthOffset);
+  return LoadObjectField(array, offset);
 }
 
 TNode<Smi> CodeStubAssembler::LoadFastJSArrayLength(
