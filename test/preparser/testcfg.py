@@ -68,7 +68,7 @@ class TestSuite(testsuite.TestSuite):
       return MkTest
     with open(pathname) as f:
       text = f.read()
-    exec(text, {"Test": Test, "Template": Template})
+    eval(compile('exec(text, {"Test": Test, "Template": Template})', '<string>', 'exec'))
 
   def ListTests(self):
     result = []
