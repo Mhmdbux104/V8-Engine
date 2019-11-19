@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f857e918_5bfa6069",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-19T17:55:48Z",
+      "side": 1,
+      "message": "Can these index constants be computed based on the Torque-generated field descriptions, or at least static-asserted to match? Or maybe now that Torque knows about shapes, could it also emit TORQUE_GENERATED_JS_SLOPPY_ARGUMENTS_OBJECT_INDICES to list these values?",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ba16a57_4ea217f7",
+        "filename": "src/objects/descriptor-array.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-19T17:55:48Z",
+      "side": 1,
+      "message": "Nit: this comment can go too. Thanks for cleaning up the kHeaderSize behavior!",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75918cda_39f081fa",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2848,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-19T17:55:48Z",
+      "side": 1,
+      "message": "I think we can remove this chunk and the BeginPrivateOffsets method. Things with indexed fields no longer should be emitting kSize, so there\u0027s not really any point to doing this.",
+      "range": {
+        "startLine": 2842,
+        "startChar": 4,
+        "endLine": 2848,
+        "endChar": 5
+      },
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8777d61_db5a9f10",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-19T17:55:48Z",
+      "side": 1,
+      "message": "If field_type isn\u0027t a subtype of JSAny and class_type is a shape, can we report an error here?",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90cc850c_c6b239bd",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-19T17:55:48Z",
+      "side": 1,
+      "message": "Is it possible for JSProxy to have in-object properties, or are its properties always stored in a separate array?",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
