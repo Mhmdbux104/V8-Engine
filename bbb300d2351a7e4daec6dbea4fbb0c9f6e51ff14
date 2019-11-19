@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46408d2e_70d44fdb",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-19T12:21:07Z",
+      "side": 1,
+      "message": "Please turn the comment into an else-branch.",
+      "revId": "bbb300d2351a7e4daec6dbea4fbb0c9f6e51ff14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
