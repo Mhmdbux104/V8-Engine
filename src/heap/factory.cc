@@ -3598,7 +3598,6 @@ Handle<String> Factory::SizeToString(size_t value, bool check_cache) {
     int32_t int32v = static_cast<int32_t>(static_cast<uint32_t>(value));
     result = SmiToString(Smi::FromInt(int32v), check_cache);
   } else if (value <= kMaxSafeInteger) {
-    // TODO(jkummerow): Refactor the cache to not require Objects as keys.
     double double_value = static_cast<double>(value);
     result =
         HeapNumberToString(NewHeapNumber(double_value), value, check_cache);

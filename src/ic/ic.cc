@@ -442,7 +442,7 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
   if (it.IsFound() || !ShouldThrowReferenceError()) {
     // Update inline cache and stub cache.
     if (use_ic) {
-      UpdateCaches(&it);
+      UpdateCaches(&it, name);
     } else if (state() == NO_FEEDBACK) {
       // Tracing IC stats
       IsLoadGlobalIC() ? TraceIC("LoadGlobalIC", name)
@@ -677,7 +677,7 @@ void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
 // Force function alignment to work around CPU bug: https://crbug.com/968683
 __attribute__((__aligned__(32)))
 #endif
-void LoadIC::UpdateCaches(LookupIterator* lookup) {
+void LoadIC::UpdateCaches(LookupIterator* lookup, Handle<Name> name) {
   Handle<Object> code;
   if (lookup->state() == LookupIterator::ACCESS_CHECK) {
     code = LoadHandler::LoadSlow(isolate());
@@ -711,11 +711,10 @@ void LoadIC::UpdateCaches(LookupIterator* lookup) {
     }
     code = ComputeHandler(lookup);
   }
-  // Can't use {lookup->name()} because the LookupIterator might be in
-  // "elements" mode for keys that are strings representing integers above
-  // JSArray::kMaxIndex.
-  SetCache(lookup->GetName(), code);
-  TraceIC("LoadIC", lookup->GetName());
+  // {name} is not easily replacable by {lookup->name()} because TypedArrays
+  // make the name/index distinction nontrivial.
+  SetCache(name, code);
+  TraceIC("LoadIC", name);
 }
 
 StubCache* IC::stub_cache() {
@@ -1513,7 +1512,7 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
     }
   }
   if (use_ic) {
-    UpdateCaches(&it, value, store_origin);
+    UpdateCaches(&it, name, value, store_origin);
   } else if (state() == NO_FEEDBACK) {
     // Tracing IC Stats for No Feedback State.
     IsStoreGlobalIC() ? TraceIC("StoreGlobalIC", name)
@@ -1524,8 +1523,8 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
   return value;
 }
 
-void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
-                           StoreOrigin store_origin) {
+void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Name> name,
+                           Handle<Object> value, StoreOrigin store_origin) {
   MaybeObjectHandle handler;
   if (LookupForWrite(lookup, value, store_origin)) {
     if (IsStoreGlobalIC()) {
@@ -1534,7 +1533,7 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
         DCHECK(lookup->GetReceiver()->IsJSGlobalObject());
         // Now update the cell in the feedback vector.
         nexus()->ConfigurePropertyCellMode(lookup->GetPropertyCell());
-        TraceIC("StoreGlobalIC", lookup->GetName());
+        TraceIC("StoreGlobalIC", name);
         return;
       }
     }
@@ -1543,11 +1542,11 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
     set_slow_stub_reason("LookupForWrite said 'false'");
     handler = MaybeObjectHandle(StoreHandler::StoreSlow(isolate()));
   }
-  // Can't use {lookup->name()} because the LookupIterator might be in
-  // "elements" mode for keys that are strings representing integers above
-  // JSArray::kMaxIndex.
-  SetCache(lookup->GetName(), handler);
-  TraceIC("StoreIC", lookup->GetName());
+
+  // {name} is not easily replacable by {lookup->name()} because TypedArrays
+  // make the name/index distinction nontrivial.
+  SetCache(name, handler);
+  TraceIC("StoreIC", name);
 }
 
 MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {

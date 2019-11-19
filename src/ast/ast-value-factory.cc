@@ -38,7 +38,7 @@ namespace internal {
 
 namespace {
 
-// For using StringToIndex.
+// For using StringToArrayIndex.
 class OneByteStringStream {
  public:
   explicit OneByteStringStream(Vector<const byte> lb) :
@@ -76,7 +76,7 @@ bool AstRawString::AsArrayIndex(uint32_t* index) const {
     *index = Name::ArrayIndexValueBits::decode(hash_field_);
   } else {
     OneByteStringStream stream(literal_bytes_);
-    CHECK(StringToIndex(&stream, index));
+    CHECK(StringToArrayIndex(&stream, index));
   }
   return true;
 }
