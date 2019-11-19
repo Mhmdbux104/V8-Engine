@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c21af6a_eeb78a99",
+        "filename": "tools/gcmole/gcmole-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-19T13:47:58Z",
+      "side": 1,
+      "message": "Added this just to make sure the problem is *not* the functions being static.",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79de0409_0ac2f423",
+        "filename": "tools/gcmole/gcmole-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-19T13:47:58Z",
+      "side": 1,
+      "message": "This test currently doesn\u0027t produce a warning, because we still haven\u0027t enabled the dead variable analysis. After additional CL and fixing the bugs I\u0027m planning to file, I\u0027ll be able to re-enable it and will update the test expectations.",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 24
+      },
+      "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
