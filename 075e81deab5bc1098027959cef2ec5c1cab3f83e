@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "078d5d9f_24a62eb8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5783,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-19T11:28:58Z",
+      "side": 1,
+      "message": "nit: Lets call this \"native_context\" to avoid confusion. Otherwise people could think this can be an arbitrary context.",
+      "range": {
+        "startLine": 5783,
+        "startChar": 53,
+        "endLine": 5783,
+        "endChar": 60
+      },
+      "revId": "075e81deab5bc1098027959cef2ec5c1cab3f83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35fec04b_0748e600",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-19T11:28:58Z",
+      "side": 1,
+      "message": "nit: Lets use the {LOAD_RAW} macro for this line as well, just to be consistent.",
+      "range": {
+        "startLine": 5790,
+        "startChar": 18,
+        "endLine": 5794,
+        "endChar": 30
+      },
+      "revId": "075e81deab5bc1098027959cef2ec5c1cab3f83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323ce5af_347da234",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5797,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-19T11:28:58Z",
+      "side": 1,
+      "message": "Lets use the combined bit-mask {SharedFunctionInfo::IsNativeBit::kMask | SharedFunctionInfo::IsStrictBit::kMask} so that native functions also get an undefined receiver. This keeps it in sync with the original predicate down in line 6499 before. It is also in sync with the predicate used in the {CallFunction} builtin and other places in the code-base where we check whether the receiver needs to be converted to the global object (the js-inlining.cc:580 line is one other place I am thinking of).\n\nTesting native functions would be more involved as it would require C++ code and is only used for a handful of functions, so I think it is fine to not add tests for the native function case.",
+      "range": {
+        "startLine": 5797,
+        "startChar": 39,
+        "endLine": 5797,
+        "endChar": 77
+      },
+      "revId": "075e81deab5bc1098027959cef2ec5c1cab3f83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5405f093_1d796db3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5808,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-19T11:28:58Z",
+      "side": 1,
+      "message": "nit: Lets use just {MachineRepresentation::kTagged} directly, it\u0027s shorter.",
+      "range": {
+        "startLine": 5808,
+        "startChar": 24,
+        "endLine": 5808,
+        "endChar": 69
+      },
+      "revId": "075e81deab5bc1098027959cef2ec5c1cab3f83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd78d5f_91a717be",
+        "filename": "src/wasm/object-access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-19T11:28:58Z",
+      "side": 1,
+      "message": "nit: \"[...] the offset of the flags in a [...]\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "075e81deab5bc1098027959cef2ec5c1cab3f83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
