@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a3853acc_e18d159e",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-19T16:27:41Z",
+      "side": 1,
+      "message": "Willing to bikeshed the name.\n\nHave you checked out the related follow-up CL (https://chromium-review.googlesource.com/c/v8/v8/+/1921985)? There is something similar in it as well.",
+      "parentUuid": "72bcba15_5e291b2c",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3329e7f_e35283ac",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-19T16:27:41Z",
+      "side": 1,
+      "message": "Forgot to mark as resolved since it\u0027s more of a FYI comment.",
+      "parentUuid": "9eaecdb9_ca8211a8",
+      "range": {
+        "startLine": 4427,
+        "startChar": 14,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
