@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "26f4c7dd_a772d8b4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-19T15:23:57Z",
+      "side": 1,
+      "message": "What I mean is that the spec says:\n\n\"An integer index is a String-valued property key that is a canonical numeric String (see 7.1.16) and whose numeric value is either +0 or a positive integer ≤ 253 - 1\"\n\nWhereas here the upper limit is dependent on whether size_t is 4 or 8 bytes; so arch-specific.",
+      "parentUuid": "937db0cc_1d7724b3",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5048c9a1_8823fb0f",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
