@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76bab4cb_63b9c197",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-11-19T15:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb48a38_a1405ceb",
+      "range": {
+        "startLine": 394,
+        "startChar": 23,
+        "endLine": 394,
+        "endChar": 30
+      },
+      "revId": "196dd9cd5b70c7210099b362bfc7e57e259b0da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06eba7f1_8a1f2559",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "196dd9cd5b70c7210099b362bfc7e57e259b0da4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa63a74e_118bf9d8",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-11-19T15:15:23Z",
+      "side": 1,
+      "message": "OK. Found another one.",
+      "parentUuid": "06eba7f1_8a1f2559",
+      "range": {
+        "startLine": 808,
+        "startChar": 5,
+        "endLine": 808,
+        "endChar": 37
+      },
+      "revId": "196dd9cd5b70c7210099b362bfc7e57e259b0da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
