@@ -7068,11 +7068,17 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
   Node* regexp = NodeProperties::GetValueInput(node, 1);
 
   MapInference inference(broker(), regexp, effect);
-  if (!inference.HaveMaps() ||
-      !inference.AllOfInstanceTypes(InstanceTypeChecker::IsJSRegExp)) {
-    return inference.NoChange();
-  }
+  if (!inference.HaveMaps()) return inference.NoChange();
   MapHandles const& regexp_maps = inference.GetMaps();
+
+  // Only the initial JSRegExp map is valid here, since the following lastIndex
+  // check as well as the lowered builtin call rely on a known location of the
+  // lastIndex field.
+  Handle<Map> regexp_initial_map(isolate()->regexp_function()->initial_map(),
+                                 isolate());
+  for (const auto& map : regexp_maps) {
+    if (!map.equals(regexp_initial_map)) return inference.NoChange();
+  }
 
   ZoneVector<PropertyAccessInfo> access_infos(graph()->zone());
   AccessInfoFactory access_info_factory(broker(), dependencies(),
