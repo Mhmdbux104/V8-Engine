@@ -45,6 +45,23 @@
       "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2af070_d291df20",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-19T14:08:18Z",
+      "side": 1,
+      "message": "I am wondering if this whole concept is outdated after our Object* -\u003e Object refactoring. Where do we still hold actual pointers to heap objects?",
+      "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
