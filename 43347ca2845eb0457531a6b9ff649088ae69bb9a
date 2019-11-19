@@ -22,6 +22,30 @@
       "revId": "43347ca2845eb0457531a6b9ff649088ae69bb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8229edd9_4dc844d1",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-19T09:11:45Z",
+      "side": 1,
+      "message": "I think this should be good enough because the main application for this would be a case of using a corrupted smi as index.",
+      "parentUuid": "af1e5dd5_8b5e3309",
+      "range": {
+        "startLine": 2648,
+        "startChar": 34,
+        "endLine": 2648,
+        "endChar": 48
+      },
+      "revId": "43347ca2845eb0457531a6b9ff649088ae69bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
