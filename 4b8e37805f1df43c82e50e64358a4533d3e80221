@@ -16,6 +16,24 @@
       "revId": "4b8e37805f1df43c82e50e64358a4533d3e80221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba518fc_edd3def6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-19T09:15:35Z",
+      "side": 1,
+      "message": "Please hold this for a while. Let\u0027s remove ParameterModes separately.",
+      "parentUuid": "e291f903_eec8bd26",
+      "revId": "4b8e37805f1df43c82e50e64358a4533d3e80221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
