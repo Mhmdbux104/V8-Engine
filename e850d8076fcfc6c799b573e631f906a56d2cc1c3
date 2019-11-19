@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a538e4b4_a6a4173a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-19T15:06:30Z",
+      "side": 1,
+      "message": "Willing to bikeshed the name. \"ExtendSmi\" maybe?",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
