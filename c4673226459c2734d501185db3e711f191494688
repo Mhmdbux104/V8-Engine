@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4a41a1_29ea7eae",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-19T14:45:31Z",
+      "side": 1,
+      "message": "nit: we could already use {slot.offset()} here. Feel free to do that in a follow-up CL though if you think that\u0027s safer or easier.",
+      "revId": "c4673226459c2734d501185db3e711f191494688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
