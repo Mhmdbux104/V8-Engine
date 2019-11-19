@@ -78,6 +78,48 @@
     },
     {
       "key": {
+        "uuid": "f1b6b4f6_f321ffde",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-19T20:52:00Z",
+      "side": 1,
+      "message": "Thanks for suggestions. I decide to go with option 1 then.",
+      "parentUuid": "264fdeca_f572eaf9",
+      "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fec88c99_3c8e8814",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-11-19T20:52:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b69fb1fb_6df7f3a3",
+      "range": {
+        "startLine": 969,
+        "startChar": 7,
+        "endLine": 969,
+        "endChar": 31
+      },
+      "revId": "6fb4e4a3df68ead11294226cc802afbcc378f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81a53203_3ddbde77",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 10
