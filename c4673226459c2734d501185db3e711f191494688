@@ -16,6 +16,24 @@
       "revId": "c4673226459c2734d501185db3e711f191494688",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111e914e_394452d6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-11-19T18:22:09Z",
+      "side": 1,
+      "message": "Sg, I will do that in a subsequent CL that removes some other GetStackOffsetFromIndex too.",
+      "parentUuid": "ad4a41a1_29ea7eae",
+      "revId": "c4673226459c2734d501185db3e711f191494688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
