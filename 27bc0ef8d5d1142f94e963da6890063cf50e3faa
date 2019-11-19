@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "913dab41_ebdd6519",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-19T06:34:13Z",
+      "side": 1,
+      "message": "nit: this pattern is nicer with SelectConstant(TaggedIsSmi(last_index), last_index, SmiZero())",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f66aeb3_05e4a1db",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-19T06:34:13Z",
+      "side": 1,
+      "message": "Do we need this overload? It seems to be used only once and the other version above in L123 may be nicer there.",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efefbf6d_3af951e9",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-19T06:34:13Z",
+      "side": 1,
+      "message": "The runtime cast is only needed if !isFastPath, otherwise UnsafeCast is enough.",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2182eafc_13a63166",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-19T06:34:13Z",
+      "side": 1,
+      "message": "nit: Maybe \u0027AsLength\u0027 to match the spec operation, or does that sound weird?",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29c5013c_c51dd239",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-19T06:34:13Z",
+      "side": 1,
+      "message": "Nice. One last suggestion: afaict there\u0027s now two callsites, one with an existing RegExpMatchInfo, one without. What about:\n\n- ReserveCaptures looks unused outside SetupCaptures. Wdyt about inlining it into SetupCaptures and then potentially renaming that to ReserveCaptures?\n- Add a RegExpMatchInfo::New method that creates the RegExpMatchInfo and calls ReserveCaptures.\n\nwdyt?",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
