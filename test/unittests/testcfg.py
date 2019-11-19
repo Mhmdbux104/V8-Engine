@@ -11,6 +11,7 @@ from testrunner.local import command
 from testrunner.local import utils
 from testrunner.local import testsuite
 from testrunner.objects import testcase
+import re
 
 
 class VariantsGenerator(testsuite.VariantsGenerator):
@@ -20,8 +21,9 @@ class VariantsGenerator(testsuite.VariantsGenerator):
 
 class TestLoader(testsuite.TestLoader):
   def _list_test_filenames(self):
-    shell = os.path.abspath(
-      os.path.join(self.test_config.shell_dir, "unittests"))
+    # shell = os.path.abspath(
+    #   os.path.join(self.test_config.shell_dir, "unittests"))
+    shell = "out/fuchsia/bin/run_v8_unittests"
     if utils.IsWindows():
       shell += ".exe"
 
@@ -48,8 +50,13 @@ class TestLoader(testsuite.TestLoader):
     # TODO create an ExecutableTestLoader for refactoring this similar to
     # JSTestLoader.
     test_names = []
+    fuchsia_output_re = re.compile(r'\[\d+\.\d+\]')
     for line in output.stdout.splitlines():
       test_desc = line.strip().split()[0]
+      if not (test_desc.endswith('.') or test_desc.startswith('  ') or
+      re.match(fuchsia_output_re, test_desc) is None):
+        continue
+      print(test_desc)
       if test_desc.endswith('.'):
         test_case = test_desc
       elif test_case and test_desc:

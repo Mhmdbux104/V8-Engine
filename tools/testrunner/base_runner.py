@@ -185,6 +185,7 @@ class BuildConfig(object):
       self.arch = build_config['v8_target_cpu']
 
     self.asan = build_config['is_asan']
+    self.target_os = build_config['target_os']
     self.cfi_vptr = build_config['is_cfi']
     self.dcheck_always_on = build_config['dcheck_always_on']
     self.gcov_coverage = build_config['is_gcov_coverage']
