@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24f05f05_c9b1217a",
+        "filename": "test/inspector/debugger/wasm-stepping-byte-offsets-expected.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-19T18:51:10Z",
+      "side": 0,
+      "message": "note: \"scriptId\" is considered a non-deterministic value which could change, hence it\u0027s filtered out by the internal methods (like {InspectorTest.logMessage}). I just dropped this output, since the important part is output below anyway.",
+      "revId": "28f3229a305c00a3b715b71667e6f4990c1eedf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ad89c5_cd5d8fff",
+        "filename": "test/inspector/debugger/wasm-stepping-byte-offsets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-19T18:51:10Z",
+      "side": 0,
+      "message": "note: this test was actually added in 2019. I am not sure if this is something to fix here.",
+      "revId": "28f3229a305c00a3b715b71667e6f4990c1eedf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
