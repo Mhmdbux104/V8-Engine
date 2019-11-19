@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "ec9ad4c2_5f499900",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-19T16:04:22Z",
+      "side": 1,
+      "message": "Actually it already checks based on the holder. I guess I\u0027m confused why this is a problem then.",
+      "parentUuid": "26d5a4dc_79473908",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6585c9d7_a0b59a26",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
