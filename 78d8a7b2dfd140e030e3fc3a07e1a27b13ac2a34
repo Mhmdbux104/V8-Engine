@@ -80,6 +80,24 @@
       "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1ee651_d9e82684",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-19T15:02:40Z",
+      "side": 1,
+      "message": "So do you think we can remove this logic now that we don\u0027t store heap pointers in actual C++ pointers any more?",
+      "parentUuid": "fcb2b4eb_7f3537a2",
+      "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
