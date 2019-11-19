@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c5ece476_b3dc6455",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-19T20:10:48Z",
+      "side": 1,
+      "message": "Good idea! I think they\u0027re only used in bootstrapper.cc, so it would be even better to just generate that code. However, there is additional information in bootstrapper.cc that we currently don\u0027t encode in Torque. But yeah, generating the constants in Torque and using them in bootstrapper.cc would at least tie the two systms somehow together. Let\u0027s do this in a follow-up CL.",
+      "parentUuid": "f857e918_5bfa6069",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ba16a57_4ea217f7",
         "filename": "src/objects/descriptor-array.tq",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c810c453_ea887a79",
+        "filename": "src/objects/descriptor-array.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-19T20:10:48Z",
+      "side": 1,
+      "message": "Oops, yes :)",
+      "parentUuid": "0ba16a57_4ea217f7",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "13e9b45d_d7b3c395",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2848,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-19T20:10:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75918cda_39f081fa",
+      "range": {
+        "startLine": 2842,
+        "startChar": 4,
+        "endLine": 2848,
+        "endChar": 5
+      },
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8777d61_db5a9f10",
         "filename": "src/torque/type-visitor.cc",
         "patchSetId": 5
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "cd2f5340_37c2bedd",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-19T20:10:48Z",
+      "side": 1,
+      "message": "Good point, yes, we should.",
+      "parentUuid": "a8777d61_db5a9f10",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90cc850c_c6b239bd",
         "filename": "src/torque/types.cc",
         "patchSetId": 5
@@ -87,6 +165,24 @@
       "writtenOn": "2019-11-19T17:55:48Z",
       "side": 1,
       "message": "Is it possible for JSProxy to have in-object properties, or are its properties always stored in a separate array?",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "361c1e46_c2349435",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-19T20:10:48Z",
+      "side": 1,
+      "message": "From looking at the code, it seems JSProxy can only have private properties, and these are always stored in dictionary mode in the properties backing-store.",
+      "parentUuid": "90cc850c_c6b239bd",
       "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
