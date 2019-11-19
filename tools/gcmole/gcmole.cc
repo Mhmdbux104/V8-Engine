@@ -882,7 +882,16 @@ class FunctionAnalyzer {
                  const std::string& var_name,
                  const Environment& env) {
     if (RepresentsRawPointerType(var_type)) {
-      if (!env.IsAlive(var_name) && dead_vars_analysis_) {
+      // We currently care only about our internal pointer types and not about
+      // raw C++ pointers, because normally special care is taken when storing
+      // raw pointers to the managed heap. Furthermore, checking for raw
+      // pointers produces too many false positives in the dead variable
+      // analysis.
+      if (IsInternalPointerType(var_type) && !env.IsAlive(var_name) &&
+          dead_vars_analysis_) {
+        d_.Report(clang::FullSourceLoc(parent->getExprLoc(), sm_),
+                  d_.getCustomDiagID(clang::DiagnosticsEngine::Warning, "%0"))
+            << "Var_name: " + var_name;
         ReportUnsafe(parent, DEAD_VAR_MSG);
       }
       return ExprEffect::RawUse();
@@ -1225,43 +1234,36 @@ class FunctionAnalyzer {
     return record->getDefinition();
   }
 
-  bool IsRawPointerType(const clang::PointerType* type) {
-    const clang::CXXRecordDecl* record = type->getPointeeCXXRecordDecl();
-
+  bool IsDerivedFromInternalPointer(const clang::CXXRecordDecl* record) {
     const clang::CXXRecordDecl* definition = GetDefinitionOrNull(record);
     if (!definition) {
       return false;
     }
 
-    // TODO(mstarzinger): Unify the common parts of {IsRawPointerType} and
-    // {IsInternalPointerType} once gcmole is up and running again.
     bool result = (IsDerivedFrom(record, object_decl_) &&
                    !IsDerivedFrom(record, smi_decl_)) ||
                   IsDerivedFrom(record, maybe_object_decl_);
     return result;
   }
 
+  // Note: this is currently unused, see note in RepresentsRawPointerType.
+  bool IsRawPointerType(const clang::PointerType* type) {
+    const clang::CXXRecordDecl* record = type->getPointeeCXXRecordDecl();
+    return IsDerivedFromInternalPointer(record);
+  }
+
   bool IsInternalPointerType(clang::QualType qtype) {
+    // Not yet assigned pointers can't get moved by the GC.
     if (qtype.isNull()) {
       return false;
     }
+    // nullptr can't get moved by the GC.
     if (qtype->isNullPtrType()) {
-      return true;
-    }
-
-    const clang::CXXRecordDecl* record = qtype->getAsCXXRecordDecl();
-
-    const clang::CXXRecordDecl* definition = GetDefinitionOrNull(record);
-    if (!definition) {
       return false;
     }
 
-    // TODO(mstarzinger): Unify the common parts of {IsRawPointerType} and
-    // {IsInternalPointerType} once gcmole is up and running again.
-    bool result = (IsDerivedFrom(record, object_decl_) &&
-                   !IsDerivedFrom(record, smi_decl_)) ||
-                  IsDerivedFrom(record, maybe_object_decl_);
-    return result;
+    const clang::CXXRecordDecl* record = qtype->getAsCXXRecordDecl();
+    return IsDerivedFromInternalPointer(record);
   }
 
   // Returns weather the given type is a raw pointer or a wrapper around
