@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e95eaf4_843a0039",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "GCMole rightly complained about this; fixed :-)",
+      "range": {
+        "startLine": 1107,
+        "startChar": 37,
+        "endLine": 1107,
+        "endChar": 78
+      },
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86771b41_1004f6ab",
         "filename": "src/objects/elements.cc",
         "patchSetId": 1
@@ -16,6 +39,24 @@
       "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd368c0_28fb6bf4",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86771b41_1004f6ab",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -36,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "03cd8f3c_9c69abec",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f86260d_d14230c3",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d6f81f1_5739e832",
         "filename": "src/objects/elements.cc",
         "patchSetId": 1
@@ -50,6 +109,24 @@
       "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed742c93_36396155",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6f81f1_5739e832",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "d16cfb33_9f0e9bfd",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3fe8c48_1d7dcd1f",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b349b8e_1a2ed1a4",
         "filename": "src/objects/elements.cc",
         "patchSetId": 1
@@ -87,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "f896d0be_8de36d5e",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b349b8e_1a2ed1a4",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cfb10b8_b74a4202",
         "filename": "src/objects/elements.cc",
         "patchSetId": 1
@@ -101,6 +214,24 @@
       "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237b72ab_ae2ea02e",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cfb10b8_b74a4202",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +258,30 @@
     },
     {
       "key": {
+        "uuid": "013466aa_f8f1fc22",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "We could, but as long as FixedArray::kMaxLength is comfortably within {int} range, there isn\u0027t much benefit to that project. Of course, we could strive to lift that limitation eventually...",
+      "parentUuid": "67e873dd_74d3895c",
+      "range": {
+        "startLine": 2185,
+        "startChar": 44,
+        "endLine": 2185,
+        "endChar": 63
+      },
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "371bb83f_1b897456",
         "filename": "src/objects/elements.cc",
         "patchSetId": 1
@@ -141,6 +296,24 @@
       "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c7cdf3_c67e0694",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3959,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-19T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371bb83f_1b897456",
+      "revId": "52f2953af7da37a459f2e4f48fa45b6aa0623ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
