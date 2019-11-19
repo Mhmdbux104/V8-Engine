@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47b6fbaa_40744289",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-19T19:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "913dab41_ebdd6519",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f66aeb3_05e4a1db",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a843c9_49d4f79c",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-19T19:33:53Z",
+      "side": 1,
+      "message": "Hmm, this is used in only one case, but unfortunately we do need it because the caller creates the LastIndex to pass into ConstructNewResult. I am happy to change it in a follow on if you have another idea for how to handle this, but I really want to land this cl because it is a pain to keep on TOT with the regexp refactors going on.",
+      "parentUuid": "6f66aeb3_05e4a1db",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "de723e39_5a7a4e5b",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-19T19:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efefbf6d_3af951e9",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2182eafc_13a63166",
         "filename": "src/builtins/regexp.tq",
         "patchSetId": 12
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d10a92d7_d470b184",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-19T19:33:53Z",
+      "side": 1,
+      "message": "I think it does sound a bit funny, but I really don\u0027t have strong feelings about it so I will change it.",
+      "parentUuid": "2182eafc_13a63166",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29c5013c_c51dd239",
         "filename": "src/objects/objects.cc",
         "patchSetId": 12
@@ -84,6 +156,24 @@
       "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1877e5_14e4728b",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4108,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-19T19:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c5013c_c51dd239",
+      "revId": "27bc0ef8d5d1142f94e963da6890063cf50e3faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
