@@ -46,6 +46,30 @@
       "revId": "4687364a617f1ecbb6e7aeef6373c50ea3313a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6a91c6_8e1e75a8",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-11-19T23:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeec7d91_6d305336",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "4687364a617f1ecbb6e7aeef6373c50ea3313a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
