@@ -72,7 +72,9 @@ namespace regexp {
                                                                Context)(
       maybeRegexp: JSReceiver, string: String,
       isFastPath: constexpr bool): RegExpMatchInfo labels IfDidNotMatch {
-    if (!isFastPath) {
+    if (isFastPath) {
+      assert(IsFastRegExpPermissive(maybeRegexp));
+    } else {
       IncrementUseCounter(context, SmiConstant(kRegExpExecCalledOnSlowRegExp));
       if (!Is<JSRegExp>(maybeRegexp)) {
         ThrowTypeError(
