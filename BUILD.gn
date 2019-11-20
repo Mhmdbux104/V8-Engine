@@ -14,6 +14,22 @@ if (is_android) {
   import("//build/config/android/rules.gni")
 }
 
+if (is_fuchsia) {
+  import("//build/config/fuchsia/rules.gni")
+
+  fuchsia_package("v8_unittests_pkg") {
+    testonly = true
+    binary = "//test/unittests:unittests"
+    package_name_override = "v8_unittests"
+  }
+
+  fuchsia_package_runner("v8_unittests_fuchsia") {
+    testonly = true
+    package = ":v8_unittests_pkg"
+    package_name_override = "v8_unittests"
+  }
+}
+
 import("gni/snapshot_toolchain.gni")
 import("gni/v8.gni")
 
@@ -1369,6 +1385,7 @@ action("v8_dump_build_config") {
     "v8_enable_verify_csa=$v8_enable_verify_csa",
     "v8_enable_lite_mode=$v8_enable_lite_mode",
     "v8_enable_pointer_compression=$v8_enable_pointer_compression",
+    "target_os=\"$target_os\""
   ]
 
   if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||

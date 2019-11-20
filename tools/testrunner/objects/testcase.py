@@ -167,7 +167,7 @@ class TestCase(object):
   def get_command(self):
     params = self._get_cmd_params()
     env = self._get_cmd_env()
-    shell = self.get_shell()
+    shell = 'bin/run_v8_unittests' # self.get_shell()
     if utils.IsWindows():
       shell += '.exe'
     shell_flags = self._get_shell_flags()
