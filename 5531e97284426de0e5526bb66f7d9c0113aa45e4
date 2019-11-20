@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cde2b25b_2af5f2e6",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T08:48:34Z",
+      "side": 1,
+      "message": "You\u0027re right, after our discussion I agree there\u0027s no such thing as a \u0027slow\u0027 RegExpResult - any map changes means all bets are off and we need to treat the object as a generic JSObject. Conceptually, a RegExpResult is an array-like object that\u0027s expected to have index/input/groups/indices properties.\n\nRenaming all occurrences of FastRegExpResult to RegExpResult sgtm.",
+      "parentUuid": "80a19466_5e3ee3cb",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ad586f0_87ffdd91",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
