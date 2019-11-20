@@ -98,6 +98,24 @@
       "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e92488_3793f24f",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T16:24:06Z",
+      "side": 1,
+      "message": "After a long discussion offline, the following snippet:\n\n  SomeObject obj;\n  Handle\u003cSomeObject\u003e so \u003d handle(obj, isolate);\n  Handle\u003cJSObject\u003e obj1 \u003d ...;\n  // Should cause warning.\n  so-\u003eMethod(*CauseGC(obj1, isolate));\n\ngenerates the following AST:\n\n    `-CXXMemberCallExpr 0x560d3ee6b478 \u003ccol:3, col:37\u003e \u0027void\u0027\n      |-MemberExpr 0x560d3ee67490 \u003ccol:3, col:7\u003e \u0027\u003cbound member function type\u003e\u0027 -\u003eMethod 0x560d3ee5b680\n      | `-CXXOperatorCallExpr 0x560d3ee67460 \u003ccol:3\u003e \u0027v8::internal::SomeObject *\u0027\n      |   |-ImplicitCastExpr 0x560d3ee67448 \u003ccol:5\u003e \u0027v8::internal::SomeObject *(*)()\u0027 \u003cFunctionToPointerDecay\u003e\n      |   | `-DeclRefExpr 0x560d3ee673d0 \u003ccol:5\u003e \u0027v8::internal::SomeObject *()\u0027 lvalue CXXMethod 0x560d3ee66ef8 \u0027operator-\u003e\u0027 \u0027v8::internal::SomeObject *()\u0027\n      |   `-MaterializeTemporaryExpr 0x560d3ee673b8 \u003ccol:3\u003e \u0027v8::internal::Handle\u003cv8::internal::SomeObject\u003e::ObjectRef\u0027 lvalue\n      |     `-CXXOperatorCallExpr 0x560d3ee66d30 \u003ccol:3\u003e \u0027v8::internal::Handle\u003cv8::internal::SomeObject\u003e::ObjectRef\u0027\n      |       |-ImplicitCastExpr 0x560d3ee66d18 \u003ccol:5\u003e \u0027v8::internal::Handle\u003cv8::internal::SomeObject\u003e::ObjectRef (*)() const\u0027 \u003cFunctionToPointerDecay\u003e\n      |       | `-DeclRefExpr 0x560d3ee66cd0 \u003ccol:5\u003e \u0027v8::internal::Handle\u003cv8::internal::SomeObject\u003e::ObjectRef () const\u0027 lvalue CXXMethod 0x560d3ee5eae8 \u0027operator-\u003e\u0027 \u0027v8::internal::Handle\u003cv8::internal::SomeObject\u003e::ObjectRef () const\u0027\n      |       `-ImplicitCastExpr 0x560d3ee66cb8 \u003ccol:3\u003e \u0027const v8::internal::Handle\u003cv8::internal::SomeObject\u003e\u0027 lvalue \u003cNoOp\u003e\n      |         `-DeclRefExpr 0x560d3ee66c68 \u003ccol:3\u003e \u0027Handle\u003cv8::internal::SomeObject\u003e\u0027:\u0027v8::internal::Handle\u003cv8::internal::SomeObject\u003e\u0027 lvalue Var 0x560d3ee5d2e0 \u0027so\u0027 \u0027Handle\u003cv8::internal::SomeObject\u003e\u0027:\u0027v8::internal::Handle\u003cv8::internal::SomeObject\u003e\u0027\n      `-CXXConstructExpr 0x560d3ee6b4b8 \u003ccol:14, col:36\u003e \u0027v8::internal::Object\u0027 \u0027void (v8::internal::Object \u0026\u0026) noexcept\u0027 elidable\n              ...\n\nSo we get to the CXXOperatorCallExpr (3rd line), which has type SomeObject*. Therefore we still need the raw variable matching.",
+      "parentUuid": "fd1ee651_d9e82684",
+      "revId": "78d8a7b2dfd140e030e3fc3a07e1a27b13ac2a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
