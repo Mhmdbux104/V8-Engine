@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea87b258_3411728e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T10:33:16Z",
+      "side": 1,
+      "message": "Thanks for this nice CL description!\nJust a nit: I would suggest moving this bug reference down to the footer of the description. That\u0027s just convention, so it\u0027s easier to find down there.",
+      "revId": "86a040692217fbe7f13a21e9bece611808a75b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e225ee6d_350d532b",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T10:33:16Z",
+      "side": 1,
+      "message": "nit: is this constant still being used anywhere?",
+      "revId": "86a040692217fbe7f13a21e9bece611808a75b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037a754f_fcabf286",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T10:33:16Z",
+      "side": 1,
+      "message": "nit: should we call this \"last_spill_offset\" now?",
+      "revId": "86a040692217fbe7f13a21e9bece611808a75b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "758e488e_9a0bd198",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T10:33:16Z",
+      "side": 1,
+      "message": "Huh, why is this incremented again here? Should the increment 5 lines above be sufficient?",
+      "revId": "86a040692217fbe7f13a21e9bece611808a75b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
