@@ -293,7 +293,7 @@ WASM_EXEC_TEST(MemoryFillOutOfBoundsData) {
       r,
       WASM_MEMORY_FILL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1), WASM_GET_LOCAL(2)),
       kExprI32Const, 0);
-  const byte v = 123;
+  const byte v = 0;
   CHECK_EQ(0xDEADBEEF, r.Call(kWasmPageSize - 5, v, 999));
   CheckMemoryEquals(&r.builder(), kWasmPageSize - 6, {0, v, v, v, v, v});
 }
@@ -874,7 +874,7 @@ WASM_EXEC_TEST(ElemDropThenTableInit) {
   r.builder().AddIndirectFunctionTable(nullptr, 1);
   r.builder().AddPassiveElementSegment({});
   BUILD(r, WASM_ELEM_DROP(0),
-        WASM_TABLE_INIT(0, 0, WASM_I32V_1(0), WASM_I32V_1(0), WASM_I32V_1(0)),
+        WASM_TABLE_INIT(0, 0, WASM_I32V_1(0), WASM_I32V_1(0), WASM_I32V_1(1)),
         kExprI32Const, 0);
 
   r.CheckCallViaJS(0xDEADBEEF);
