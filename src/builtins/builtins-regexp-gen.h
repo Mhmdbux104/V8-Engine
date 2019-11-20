@@ -119,9 +119,9 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   TNode<BoolT> IsFastRegExpWithOriginalExec(TNode<Context> context,
                                             TNode<JSRegExp> object);
 
-  void BranchIfFastRegExpResult(const TNode<Context> context,
-                                const TNode<Object> object,
-                                Label* if_isunmodified, Label* if_ismodified);
+  void BranchIfRegExpResult(const TNode<Context> context,
+                            const TNode<Object> object, Label* if_isunmodified,
+                            Label* if_ismodified);
 
   TNode<String> FlagsGetter(TNode<Context> context, TNode<Object> regexp,
                             const bool is_fastpath);
