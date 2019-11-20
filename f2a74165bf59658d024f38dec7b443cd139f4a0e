@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0cca170_5666eedc",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T06:27:05Z",
+      "side": 1,
+      "message": "Is this the right way around? I think UnsafeCast should be on the fast path, Cast on the slow path.",
+      "revId": "f2a74165bf59658d024f38dec7b443cd139f4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd989b13_646c654e",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T06:27:05Z",
+      "side": 1,
+      "message": "Nice 😊",
+      "revId": "f2a74165bf59658d024f38dec7b443cd139f4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
