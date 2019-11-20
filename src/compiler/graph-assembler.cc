@@ -532,9 +532,80 @@ Node* GraphAssembler::StringSubstring(Node* string, Node* from, Node* to) {
                                   to, effect(), control()));
 }
 
+Node* GraphAssembler::ObjectIsCallable(Node* value) {
+  return AddNode(graph()->NewNode(simplified()->ObjectIsCallable(), value));
+}
+
+Node* GraphAssembler::CheckBounds(Node* value, Node* limit,
+                                  FeedbackSource const& feedback) {
+  return AddNode(graph()->NewNode(simplified()->CheckBounds(feedback), value,
+                                  limit, effect(), control()));
+}
+
+Node* GraphAssembler::NumberIsFloat64Hole(Node* value) {
+  return AddNode(graph()->NewNode(simplified()->NumberIsFloat64Hole(), value));
+}
+
 Node* GraphAssembler::TypeGuard(Type type, Node* value) {
   return AddNode(
       graph()->NewNode(common()->TypeGuard(type), value, effect(), control()));
+}
+
+Node* GraphAssembler::IfException(Node* effect, Node* control) {
+  return AddNode(graph()->NewNode(common()->IfException(), effect, control));
+}
+
+Node* GraphAssembler::IfSuccess(Node* control) {
+  return AddNode(graph()->NewNode(common()->IfSuccess(), control));
+}
+
+std::tuple<Node*, Node*, Node*> GraphAssembler::MergeExceptionalPaths(
+    Node* effect0, Node* control0, Node* effect1, Node* control1) {
+  Node* if_exception0 = IfException(effect0, control0);
+  Node* if_exception1 = IfException(effect1, control1);
+
+  Node* merge =
+      graph()->NewNode(common()->Merge(2), if_exception0, if_exception1);
+  Node* ephi = graph()->NewNode(common()->EffectPhi(2), if_exception0,
+                                if_exception1, merge);
+  Node* phi = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                               if_exception0, if_exception1, merge);
+
+  return {phi, ephi, merge};
+}
+
+Node* GraphAssembler::Checkpoint(Node* frame_state) {
+  return AddNode(graph()->NewNode(common()->Checkpoint(), frame_state, effect(),
+                                  control()));
+}
+
+Node* GraphAssembler::LoopExit(Node* loop_header) {
+  return AddNode(
+      graph()->NewNode(common()->LoopExit(), control(), loop_header));
+}
+
+Node* GraphAssembler::LoopExitEffect() {
+  return AddNode(
+      graph()->NewNode(common()->LoopExitEffect(), effect(), control()));
+}
+
+Node* GraphAssembler::JSCall5(const CallParameters& p, Node* arg0, Node* arg1,
+                              Node* arg2, Node* arg3, Node* arg4, Node* context,
+                              Node* frame_state,
+                              ConvertReceiverMode convert_mode,
+                              CallFeedbackRelation feedback_relation) {
+  return AddNode(graph()->NewNode(
+      javascript()->Call(5, p.frequency(), p.feedback(), convert_mode,
+                         p.speculation_mode(), feedback_relation),
+      arg0, arg1, arg2, arg3, arg4, context, frame_state, effect(), control()));
+}
+
+Node* GraphAssembler::JSCallRuntime2(Runtime::FunctionId function_id,
+                                     Node* arg0, Node* arg1, Node* context,
+                                     Node* frame_state) {
+  return AddNode(graph()->NewNode(javascript()->CallRuntime(function_id, 2),
+                                  arg0, arg1, context, frame_state, effect(),
+                                  control()));
 }
 
 Node* GraphAssembler::DebugBreak() {
@@ -638,12 +709,18 @@ Node* GraphAssembler::DeoptimizeIfNot(DeoptimizeReason reason,
 void GraphAssembler::Branch(Node* condition, GraphAssemblerLabel<0u>* if_true,
                             GraphAssemblerLabel<0u>* if_false,
                             IsSafetyCheck is_safety_check) {
-  DCHECK_NOT_NULL(control());
-
   BranchHint hint = BranchHint::kNone;
   if (if_true->IsDeferred() != if_false->IsDeferred()) {
     hint = if_false->IsDeferred() ? BranchHint::kTrue : BranchHint::kFalse;
   }
+
+  Branch(condition, if_true, if_false, hint, is_safety_check);
+}
+
+void GraphAssembler::Branch(Node* condition, GraphAssemblerLabel<0u>* if_true,
+                            GraphAssemblerLabel<0u>* if_false, BranchHint hint,
+                            IsSafetyCheck is_safety_check) {
+  DCHECK_NOT_NULL(control());
 
   Node* branch = graph()->NewNode(common()->Branch(hint, is_safety_check),
                                   condition, control());
