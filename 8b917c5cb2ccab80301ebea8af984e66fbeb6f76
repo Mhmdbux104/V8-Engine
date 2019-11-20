@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "923fba8d_ca186b2d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T14:41:16Z",
+      "side": 1,
+      "message": "Good points raised.. I like the idea of debug-mode zap values. No strong opinion on ChangeUint32ToUint64 vs. BitcastInt32ToInt64, but I think we should be consistent (between int and uint versions), and be very clear that we expect this to be a no-op (currently this is an implementation detail for the uint version).",
+      "parentUuid": "cb49af86_983bdd5b",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -135,6 +153,47 @@
       "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55649efe_b2e301f0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T14:41:16Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, I would\u0027ve missed the connection otherwise. I\u0027d like to avoid relying on implementation details like this, it\u0027s super-obscure at this point that some later stage ends up calling EmitIdentity. IMO we should do the same thing for both ChangeUint32ToSmi and ChangeInt32ToSmi.",
+      "parentUuid": "f3329e7f_e35283ac",
+      "range": {
+        "startLine": 4427,
+        "startChar": 14,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5865b4a5_79afb20e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T14:41:16Z",
+      "side": 1,
+      "message": "Please stick to the naming convention used in https://crrev.com/c/1921985/3/src/compiler/effect-control-linearizer.cc.",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
