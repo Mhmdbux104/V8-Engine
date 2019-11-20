@@ -45,6 +45,7 @@ class Block {
     }
   }
 
+  std::vector<Instruction>& instructions() { return instructions_; }
   const std::vector<Instruction>& instructions() const { return instructions_; }
   bool IsComplete() const {
     return !instructions_.empty() && instructions_.back()->IsBlockTerminator();
@@ -74,6 +75,13 @@ class ControlFlowGraph {
     return &blocks_.back();
   }
   void PlaceBlock(Block* block) { placed_blocks_.push_back(block); }
+  void UnplaceBlock(Block* block) {
+    DCHECK_NE(block, start_);
+    DCHECK(!end_ || *end_ != block);
+    auto it = std::find(placed_blocks_.begin(), placed_blocks_.end(), block);
+    DCHECK(it != placed_blocks_.end());
+    placed_blocks_.erase(it);
+  }
   Block* start() const { return start_; }
   base::Optional<Block*> end() const { return end_; }
   void set_end(Block* end) { end_ = end; }
@@ -87,6 +95,7 @@ class ControlFlowGraph {
     }
   }
   const std::vector<Block*>& blocks() const { return placed_blocks_; }
+  size_t NextBlockId() const { return next_block_id_; }
 
  private:
   std::list<Block> blocks_;
@@ -106,6 +115,7 @@ class CfgAssembler {
     if (!CurrentBlockIsComplete()) {
       cfg_.set_end(current_block_);
     }
+    OptimizeCfg();
     return cfg_;
   }
 
@@ -150,6 +160,7 @@ class CfgAssembler {
   void DebugBreak();
 
   void PrintCurrentStack(std::ostream& s) { s << "stack: " << current_stack_; }
+  void OptimizeCfg();
 
  private:
   friend class CfgAssemblerScopedTemporaryBlock;
