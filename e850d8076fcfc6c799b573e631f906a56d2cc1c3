@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b789642b_f01fbfd1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T10:41:48Z",
+      "side": 1,
+      "message": "+1 to ChangeTaggedInt32ToSmi. Jakob WDYT?\nAlso added comment explaining it.",
+      "parentUuid": "614e451f_32c0671b",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ee33827_7a955688",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 2
@@ -87,6 +111,24 @@
       "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669b053b_958c5bcc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T10:41:48Z",
+      "side": 1,
+      "message": "Agreed. Let\u0027s do it in a follow-up CL.",
+      "parentUuid": "4ee33827_7a955688",
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +164,24 @@
       "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc7c245_4eeb132c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4388,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T10:41:48Z",
+      "side": 1,
+      "message": "Both suggestions SGTM. done.",
+      "parentUuid": "1b3f5a4f_65997256",
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
