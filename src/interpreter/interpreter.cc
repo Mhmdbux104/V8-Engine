@@ -156,7 +156,6 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::ExecuteJobImpl() {
       parse_info()->on_background_thread()
           ? RuntimeCallCounterId::kCompileBackgroundIgnition
           : RuntimeCallCounterId::kCompileIgnition);
-  // TODO(lpy): add support for background compilation RCS trace.
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.CompileIgnition");
 
   // Print AST if flag is enabled. Note, if compiling on a background thread

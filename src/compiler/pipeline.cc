@@ -83,6 +83,7 @@
 #include "src/diagnostics/disassembler.h"
 #include "src/execution/isolate-inl.h"
 #include "src/init/bootstrapper.h"
+#include "src/logging/counters.h"
 #include "src/objects/shared-function-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/tracing/trace-event.h"
@@ -3130,6 +3131,18 @@ std::ostream& operator<<(std::ostream& out,
 void PipelineImpl::AssembleCode(Linkage* linkage,
                                 std::unique_ptr<AssemblerBuffer> buffer) {
   PipelineData* data = this->data_;
+  base::Optional<WorkerThreadRuntimeCallStatsScope> worker_scope;
+  if (isolate()) {
+    worker_scope.emplace(
+        isolate()->counters()->worker_thread_runtime_call_stats());
+  }
+
+  RuntimeCallTimerScope scope(
+      worker_scope.has_value() ? worker_scope->Get() : nullptr,
+      /* determine if background thread
+          ? RuntimeCallCounterId::kOptimizeBackgroundAssemble
+          : */
+      RuntimeCallCounterId::kOptimizeAssemble);
   data->BeginPhaseKind("V8.TFCodeGeneration");
   data->InitializeCodeGenerator(linkage, std::move(buffer));
 
