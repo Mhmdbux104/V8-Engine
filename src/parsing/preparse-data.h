@@ -20,6 +20,7 @@ namespace internal {
 template <typename T>
 class PodArray;
 
+class OffThreadFactory;
 class Parser;
 class PreParser;
 class PreparseData;
@@ -140,6 +141,8 @@ class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
     void Finalize(Zone* zone);
 
     Handle<PreparseData> CopyToHeap(Isolate* isolate, int children_length);
+    PreparseData CopyToOffThreadHeap(OffThreadFactory* factory,
+                                     int children_length);
     inline ZonePreparseData* CopyToZone(Zone* zone, int children_length);
 
     void Reserve(size_t bytes);
@@ -208,6 +211,7 @@ class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
   friend class BuilderProducedPreparseData;
 
   Handle<PreparseData> Serialize(Isolate* isolate);
+  PreparseData Serialize(OffThreadFactory* factory);
   ZonePreparseData* Serialize(Zone* zone);
 
   void FinalizeChildren(Zone* zone);
@@ -249,6 +253,11 @@ class ProducedPreparseData : public ZoneObject {
   // the data into the heap and return a Handle to it; otherwise return a null
   // MaybeHandle.
   virtual Handle<PreparseData> Serialize(Isolate* isolate) = 0;
+
+  // If there is data (if the Scope contains skippable inner functions), move
+  // the data into the heap and return a Handle to it; otherwise return a null
+  // MaybeHandle.
+  virtual PreparseData Serialize(OffThreadFactory* factory) = 0;
 
   // If there is data (if the Scope contains skippable inner functions), return
   // an off-heap ZonePreparseData representing the data; otherwise
