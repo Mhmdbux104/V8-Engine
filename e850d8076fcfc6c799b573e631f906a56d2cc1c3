@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "e83817c8_36adc567",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T11:39:17Z",
+      "side": 1,
+      "message": "Sgtm.",
+      "parentUuid": "b789642b_f01fbfd1",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ee33827_7a955688",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 2
