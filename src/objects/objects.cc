@@ -5303,6 +5303,37 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   shared_info->set_uncompiled_data(*data);
 }
 
+// static
+void SharedFunctionInfo::InitFromFunctionLiteral(OffThreadFactory* factory,
+                                                 SharedFunctionInfo shared_info,
+                                                 FunctionLiteral* lit,
+                                                 bool is_toplevel) {
+  shared_info.InitFromFunctionLiteralNoAllocate(lit, is_toplevel);
+
+  // If we're about to eager compile, we'll have the function literal
+  // available, so there's no need to wastefully allocate an uncompiled data.
+  // TODO(leszeks): This should be explicitly passed as a parameter, rather
+  // than relying on a property of the literal.
+  if (lit->ShouldEagerCompile()) return;
+
+  UncompiledData data;
+
+  ProducedPreparseData* scope_data = lit->produced_preparse_data();
+  if (scope_data != nullptr) {
+    PreparseData preparse_data = scope_data->Serialize(factory);
+
+    data = factory->NewUncompiledDataWithPreparseData(
+        lit->raw_inferred_name(), lit->start_position(), lit->end_position(),
+        preparse_data);
+    shared_info.set_uncompiled_data(data);
+  } else {
+    data = factory->NewUncompiledDataWithoutPreparseData(
+        lit->raw_inferred_name(), lit->start_position(), lit->end_position());
+  }
+
+  shared_info.set_uncompiled_data(data);
+}
+
 uint16_t SharedFunctionInfo::get_property_estimate_from_literal(
     FunctionLiteral* literal) {
   int estimate = literal->expected_property_count();

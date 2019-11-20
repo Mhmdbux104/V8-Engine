@@ -3230,7 +3230,7 @@ class LargeObjectSpace : public Space {
   ~LargeObjectSpace() override { TearDown(); }
 
   // Releases internal resources, frees objects in this space.
-  void TearDown();
+  V8_EXPORT_PRIVATE void TearDown();
 
   // Available bytes for objects in this space.
   size_t Available() override;
