@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "81c8684d_42e2f737",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T11:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb145c19_a2659dbe",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a514b3_3ba216ff",
         "filename": "src/builtins/cast.tq",
         "patchSetId": 6
@@ -65,6 +83,24 @@
       "writtenOn": "2019-11-20T08:48:34Z",
       "side": 1,
       "message": "You\u0027re right, after our discussion I agree there\u0027s no such thing as a \u0027slow\u0027 RegExpResult - any map changes means all bets are off and we need to treat the object as a generic JSObject. Conceptually, a RegExpResult is an array-like object that\u0027s expected to have index/input/groups/indices properties.\n\nRenaming all occurrences of FastRegExpResult to RegExpResult sgtm.",
+      "parentUuid": "80a19466_5e3ee3cb",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25b953d8_a9ccff4c",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T11:01:46Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "80a19466_5e3ee3cb",
       "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -139,6 +175,24 @@
       "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb87b96_67d60d14",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T11:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1235e481_e4783a50",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +280,24 @@
       "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c22683bf_2a1d3292",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T11:01:46Z",
+      "side": 1,
+      "message": "Good point. L2857 is used if there are no indexed fields, so they never overlap.\nI also fixed a related bug: We shouldn\u0027t emit kHeaderSize for shapes.",
+      "parentUuid": "972aae9f_335d2288",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
