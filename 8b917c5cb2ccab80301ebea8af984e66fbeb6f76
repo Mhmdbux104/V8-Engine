@@ -163,6 +163,24 @@
     },
     {
       "key": {
+        "uuid": "81fbbcc1_22e360de",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-11-20T15:14:45Z",
+      "side": 1,
+      "message": "I don\u0027t have a very strong opinion here, I thought adding a explicit zero-extension ops may be a good alternative to consider since all uses of this at the moment do it implicitly as far as I can tell. To be clear, we would expect the instruction selector to remove it for performance, but wouldn\u0027t rely on this behaviour, the code would still work.\n\nIf going with BitcastWord32ToWord64(), I agree it may not be 100% clear that the top bits are hands-off so some debug zap values would be nice. That way the requirements are coded in.",
+      "parentUuid": "6897979b_af1dd66c",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
