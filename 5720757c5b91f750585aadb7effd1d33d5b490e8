@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d899fa_f362f597",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5225,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-20T16:19:08Z",
+      "side": 1,
+      "message": "Can you think of a more descriptive name for this?\ne.g.  InitFromFunctionLiteralWithoutUncompiledData\n\nIMHO, \"no-allocate\" should be signaled by instance method and DisallowHeapAllocation scope.",
+      "range": {
+        "startLine": 5225,
+        "startChar": 25,
+        "endLine": 5225,
+        "endChar": 58
+      },
+      "revId": "5720757c5b91f750585aadb7effd1d33d5b490e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e77032_09f5bf1f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5238,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-20T16:19:08Z",
+      "side": 1,
+      "message": "Not in your CL, but can this be removed?",
+      "range": {
+        "startLine": 5238,
+        "startChar": 2,
+        "endLine": 5238,
+        "endChar": 28
+      },
+      "revId": "5720757c5b91f750585aadb7effd1d33d5b490e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f09a51_3ff01900",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5297,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-20T16:19:08Z",
+      "side": 1,
+      "message": "Seems redundant.",
+      "range": {
+        "startLine": 5297,
+        "startChar": 4,
+        "endLine": 5297,
+        "endChar": 44
+      },
+      "revId": "5720757c5b91f750585aadb7effd1d33d5b490e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
