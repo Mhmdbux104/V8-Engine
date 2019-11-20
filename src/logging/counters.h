@@ -963,7 +963,15 @@ class RuntimeCallTimer final {
   V(NamedSetterCallback)                       \
   V(Object_DeleteProperty)                     \
   V(ObjectVerify)                              \
+  V(OptimizeBackground)                        \
   V(OptimizeCode)                              \
+  V(OptimizeConcurrent)                        \
+  V(OptimizeConcurrentFinalize)                \
+  V(OptimizeFinalize)                          \
+  V(OptimizeHeapBrokerInitialization)          \
+  V(OptimizeNonConcurrent)                     \
+  V(OptimizeSerialize)                         \
+  V(OptimizeSerializeMetadata)                 \
   V(ParseArrowFunctionLiteral)                 \
   V(ParseBackgroundArrowFunctionLiteral)       \
   V(ParseBackgroundFunctionLiteral)            \
@@ -980,8 +988,6 @@ class RuntimeCallTimer final {
   V(PrototypeMap_TransitionToAccessorProperty) \
   V(PrototypeMap_TransitionToDataProperty)     \
   V(PrototypeObject_DeleteProperty)            \
-  V(RecompileConcurrent)                       \
-  V(RecompileSynchronous)                      \
   V(ReconfigureToDataProperty)                 \
   V(StringLengthGetter)                        \
   V(TestCounter1)                              \
