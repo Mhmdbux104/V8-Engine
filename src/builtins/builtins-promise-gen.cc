@@ -441,7 +441,8 @@ void PromiseBuiltinsAssembler::BranchIfPromiseThenLookupChainIntact(
 
 void PromiseBuiltinsAssembler::BranchIfAccessCheckFailed(
     SloppyTNode<Context> context, SloppyTNode<Context> native_context,
-    Node* promise_constructor, Node* executor, Label* if_noaccess) {
+    TNode<Object> promise_constructor, TNode<Object> executor,
+    Label* if_noaccess) {
   VARIABLE(var_executor, MachineRepresentation::kTagged);
   var_executor.Bind(executor);
   Label has_access(this), call_runtime(this, Label::kDeferred);
@@ -529,10 +530,8 @@ TF_BUILTIN(PromiseConstructorLazyDeoptContinuation, PromiseBuiltinsAssembler) {
 }
 
 // ES6 #sec-promise-executor
-TF_BUILTIN(PromiseConstructor, PromiseBuiltinsAssembler) {
-  TNode<Object> executor = CAST(Parameter(Descriptor::kExecutor));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+/*TNode<Object> PromiseBuiltinsAssembler::PromiseConstructorImpl(
+  TNode<Context> context, TNode<Object> executor, TNode<Object> new_target) {
   Isolate* isolate = this->isolate();
 
   Label if_targetisundefined(this, Label::kDeferred);
@@ -620,7 +619,7 @@ TF_BUILTIN(PromiseConstructor, PromiseBuiltinsAssembler) {
       Goto(&out);
     }
     BIND(&out);
-    Return(var_result.value());
+    return Cast(var_result.value());
   }
 
   // 1. If NewTarget is undefined, throw a TypeError exception.
@@ -637,9 +636,9 @@ TF_BUILTIN(PromiseConstructor, PromiseBuiltinsAssembler) {
     const TNode<Smi> counter_id =
         SmiConstant(v8::Isolate::kPromiseConstructorReturnedUndefined);
     CallRuntime(Runtime::kIncrementUseCounter, context, counter_id);
-    Return(UndefinedConstant());
+    return UndefinedConstant();
   }
-}
+}*/
 
 // ES#sec-promise.prototype.then
 // Promise.prototype.then ( onFulfilled, onRejected )
