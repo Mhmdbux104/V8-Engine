@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "35d6d5c4_49620ec2",
+        "filename": "test/inspector/debugger/wasm-stepping-byte-offsets-expected.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-20T11:18:13Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "24f05f05_c9b1217a",
+      "revId": "28f3229a305c00a3b715b71667e6f4990c1eedf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45ad89c5_cd5d8fff",
         "filename": "test/inspector/debugger/wasm-stepping-byte-offsets.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "28f3229a305c00a3b715b71667e6f4990c1eedf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a2ad612_d69a4063",
+        "filename": "test/inspector/debugger/wasm-stepping-byte-offsets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-20T11:18:13Z",
+      "side": 0,
+      "message": "Good catch, up to you whether to update the year. As you might guess I wrote this mostly by copying an existing wasm stepping test.",
+      "parentUuid": "45ad89c5_cd5d8fff",
+      "revId": "28f3229a305c00a3b715b71667e6f4990c1eedf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
