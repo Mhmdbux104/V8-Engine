@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d447792d_59cd7c62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T11:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02412c3e_55f779d2",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "f4e853e438758e643cce61ce167169fd8b9cce1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8b12ba0_07f02c4d",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f4e853e438758e643cce61ce167169fd8b9cce1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7480eee9_7dad174b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T11:02:45Z",
+      "side": 1,
+      "message": "Position 0 can never be a breakable position in wasm (because it contains the locals count). Will update this comment to mention that.",
+      "parentUuid": "a8b12ba0_07f02c4d",
+      "range": {
+        "startLine": 665,
+        "startChar": 17,
+        "endLine": 665,
+        "endChar": 38
+      },
+      "revId": "f4e853e438758e643cce61ce167169fd8b9cce1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
