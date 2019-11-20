@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99f657ca_684379eb",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2019-11-20T19:59:13Z",
+      "side": 1,
+      "message": "That is correct for x86() where we will test for SSE3 before enabling the fast path.\n\nFor ARM, since we build with enable_neon \u003d true, there is no need to prime the CPU features detection for Adler-32.\n\nBut for simplicity\u0027s sake, just keep it as it is.\n:-)",
+      "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
