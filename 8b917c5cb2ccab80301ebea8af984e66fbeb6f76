@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "cb49af86_983bdd5b",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-11-20T12:06:32Z",
+      "side": 1,
+      "message": "Yeah it isn\u0027t the same but I\u0027m thinking this way the semantics would be simpler, as it\u0027s not obvious where a int32 -\u003e int64 bitcast operation should be used. If used incorrectly, by having a 64-bit op consume the output for example, it\u0027s likely to just work if the input is zero extended, but then fail in other cases.\n\nIf we change ChangeIntPtrToSmi() to clear the top bits instead of sign extending, we can generate the same code and the expected semantics are clearer. I think it\u0027s OK to expect the instruction selector to remove redundant sign and zero extension operations.\n\nAbout the selector, I saw that it also removes zero extend ops for the result of Int32AddWithOverflow so the next patch should be OK as well: https://cs.chromium.org/chromium/src/v8/src/compiler/backend/x64/instruction-selector-x64.cc?l\u003d1291\u0026rcl\u003dffdf8a9507ca048456565afe84bff5d376a8e339\n\nHowever, the arm64 selector doesn\u0027t do that! I can fix that :-)",
+      "parentUuid": "84b98a12_a356755d",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
