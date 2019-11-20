@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "498b427e_9eaf84ad",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T11:01:00Z",
+      "side": 1,
+      "message": "I am still not convinced that we need this special case. Before suggesting to avoid this, I just tried whether that runs into any unforeseen problems. In fact, it required one more method on the WasmInterpreterEntryFrame, but otherwise works smoothly. I uploaded this CL to demonstrate how I imagined it: https://crrev.com/c/1926148\n\nUnfortunately, I could not upload this to depend on this CL (because Gerrit...), so now it is a modified version of this CL.\nPlease take a look and let me know what you think. You can then either merge it into this CL, or we land the other version (I don\u0027t mean to steal your CL though, so feel free to just merge it into yours).",
+      "revId": "67f8b8a587319800bb7d33d8fcf407902268e8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49bca3c2_4d2fc425",
+        "filename": "test/debugger/debug/wasm/debug-step-into-wasm.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T11:01:00Z",
+      "side": 1,
+      "message": "Can you fix the indentation here please?",
+      "revId": "67f8b8a587319800bb7d33d8fcf407902268e8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
