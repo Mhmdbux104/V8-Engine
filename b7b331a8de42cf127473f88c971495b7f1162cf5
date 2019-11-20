@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "63ede9cd_bcba540b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-20T14:54:07Z",
+      "side": 1,
+      "message": "Ack. Even better, nice catch! :)",
+      "parentUuid": "4c7593ef_b95c4280",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1642,
+        "endChar": 24
+      },
+      "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf977660_d866ade0",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
