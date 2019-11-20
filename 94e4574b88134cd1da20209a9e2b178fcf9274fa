@@ -187,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "5a7e77eb_5c5ccebb",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T17:51:59Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t realize we add them to the front. Please ignore.",
+      "parentUuid": "bbbd925c_876de590",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b4e4669_e1ba6e12",
         "filename": "src/compiler/serializer-hints.h",
         "patchSetId": 9
@@ -245,6 +269,30 @@
       "side": 1,
       "message": "It doesn\u0027t make any extra assumptions actually. It\u0027s a convenience wrapper around assignment.",
       "parentUuid": "c919825f_21d60abe",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1294593c_ee7a5395",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T17:51:59Z",
+      "side": 1,
+      "message": "\"Reset\" can mean a lot of things, so a comment of the purpose at least might be useful.",
+      "parentUuid": "6820d37b_8d002b4d",
       "range": {
         "startLine": 130,
         "startChar": 7,
