@@ -44,6 +44,47 @@ static bool ContainsOnlyValidKeys(Handle<FixedArray> array) {
   return true;
 }
 
+static int AddKey(Object key, Handle<FixedArray> combined_keys, int own,
+                  int target) {
+  for (int i = 0; i < own; i++) {
+    if (combined_keys->get(i) == key) return 0;
+  }
+  combined_keys->set(target, key);
+  return 1;
+}
+
+static Handle<FixedArray> CombineKeys(Isolate* isolate,
+                                      Handle<FixedArray> own_keys,
+                                      Handle<FixedArray> prototype_chain_keys,
+                                      Handle<FixedArray> shadowing_keys) {
+  int own_keys_length = own_keys->length();
+  int prototype_chain_keys_length = prototype_chain_keys->length();
+  //  DisallowHeapAllocation no_gc;
+  Handle<FixedArray> combined_keys = isolate->factory()->NewFixedArray(
+      own_keys_length + prototype_chain_keys_length);
+  own_keys->CopyTo(0, *combined_keys, 0, own_keys_length);
+  int target_keys_length = own_keys_length;
+  for (int i = 0; i < prototype_chain_keys_length; i++) {
+    Object key = prototype_chain_keys->get(i);
+    bool is_shadowing_key = false;
+    if (!shadowing_keys.is_null()) {
+      int shadowing_keys_length = shadowing_keys->length();
+      for (int j = 0; j < shadowing_keys_length; j++) {
+        if (key == shadowing_keys->get(j)) {
+          is_shadowing_key = true;
+          break;
+        }
+      }
+    }
+    if (!is_shadowing_key) {
+      target_keys_length +=
+          AddKey(key, combined_keys, own_keys_length, target_keys_length);
+    }
+  }
+  combined_keys->Shrink(isolate, target_keys_length);
+  return combined_keys;
+}
+
 }  // namespace
 
 // static
@@ -57,22 +98,49 @@ MaybeHandle<FixedArray> KeyAccumulator::GetKeys(
 }
 
 Handle<FixedArray> KeyAccumulator::GetKeys(GetKeysConversion convert) {
-  if (keys_.is_null()) {
+  if (own_keys_.is_null() && prototype_chain_keys_.is_null()) {
     return isolate_->factory()->empty_fixed_array();
   }
-  if (mode_ == KeyCollectionMode::kOwnOnly &&
-      keys_->map() == ReadOnlyRoots(isolate_).fixed_array_map()) {
-    return Handle<FixedArray>::cast(keys_);
+  if (mode_ == KeyCollectionMode::kOwnOnly && !own_keys_.is_null() &&
+      own_keys_->map() == ReadOnlyRoots(isolate_).fixed_array_map()) {
+    return Handle<FixedArray>::cast(own_keys_);
   }
   USE(ContainsOnlyValidKeys);
-  Handle<FixedArray> result =
-      OrderedHashSet::ConvertToKeysArray(isolate(), keys(), convert);
-  DCHECK(ContainsOnlyValidKeys(result));
-  return result;
+  Handle<FixedArray> own_keys_result;
+  if (!own_keys_.is_null() &&
+      own_keys_->map() != ReadOnlyRoots(isolate_).fixed_array_map()) {
+    own_keys_result =
+        OrderedHashSet::ConvertToKeysArray(isolate(), OwnKeys(), convert);
+    DCHECK(ContainsOnlyValidKeys(own_keys_result));
+  } else {
+    own_keys_result = own_keys_;
+  }
+  if (!prototype_chain_keys_.is_null()) {
+    Handle<FixedArray> prototype_chain_keys_result =
+        OrderedHashSet::ConvertToKeysArray(isolate(), PrototypeChainKeys(),
+                                           convert);
+    DCHECK(ContainsOnlyValidKeys(prototype_chain_keys_result));
+    if (!first_prototype_map_.is_null()) {
+      PrototypeInfo::cast(first_prototype_map_->prototype_info())
+          .set_prototype_chain_enum_cache(*prototype_chain_keys_result);
+      first_prototype_map_->set_prototype_validity_cell(
+          Smi::FromInt(Map::kPrototypeChainValid));
+    }
+    if (!own_keys_result.is_null()) {
+      return CombineKeys(isolate_, own_keys_result, prototype_chain_keys_result,
+                         Handle<FixedArray>());
+    }
+    return prototype_chain_keys_result;
+  }
+  return own_keys_result;
 }
 
-Handle<OrderedHashSet> KeyAccumulator::keys() {
-  return Handle<OrderedHashSet>::cast(keys_);
+Handle<OrderedHashSet> KeyAccumulator::OwnKeys() {
+  return Handle<OrderedHashSet>::cast(own_keys_);
+}
+
+Handle<OrderedHashSet> KeyAccumulator::PrototypeChainKeys() {
+  return Handle<OrderedHashSet>::cast(prototype_chain_keys_);
 }
 
 ExceptionStatus KeyAccumulator::AddKey(Object key, AddKeyConversion convert) {
@@ -92,28 +160,40 @@ ExceptionStatus KeyAccumulator::AddKey(Handle<Object> key,
   }
 
   if (IsShadowed(key)) return ExceptionStatus::kSuccess;
-  if (keys_.is_null()) {
-    keys_ = OrderedHashSet::Allocate(isolate_, 16).ToHandleChecked();
+  Handle<FixedArray> keys = collect_own_ ? own_keys_ : prototype_chain_keys_;
+  if (keys.is_null()) {
+    if (collect_own_) {
+      keys = own_keys_ =
+          OrderedHashSet::Allocate(isolate_, 16).ToHandleChecked();
+    } else {
+      keys = prototype_chain_keys_ =
+          OrderedHashSet::Allocate(isolate_, 16).ToHandleChecked();
+    }
   }
   uint32_t index;
   if (convert == CONVERT_TO_ARRAY_INDEX && key->IsString() &&
       Handle<String>::cast(key)->AsArrayIndex(&index)) {
     key = isolate_->factory()->NewNumberFromUint(index);
   }
-  MaybeHandle<OrderedHashSet> new_set_candidate =
-      OrderedHashSet::Add(isolate(), keys(), key);
+  MaybeHandle<OrderedHashSet> new_set_candidate = OrderedHashSet::Add(
+      isolate(), collect_own_ ? OwnKeys() : PrototypeChainKeys(), key);
   Handle<OrderedHashSet> new_set;
   if (!new_set_candidate.ToHandle(&new_set)) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate_, NewRangeError(MessageTemplate::kTooManyProperties),
         ExceptionStatus::kException);
   }
-  if (*new_set != *keys_) {
+  if (*new_set != *keys) {
     // The keys_ Set is converted directly to a FixedArray in GetKeys which can
     // be left-trimmer. Hence the previous Set should not keep a pointer to the
     // new one.
-    keys_->set(OrderedHashSet::NextTableIndex(), Smi::kZero);
-    keys_ = new_set;
+    if (collect_own_) {
+      own_keys_->set(OrderedHashSet::NextTableIndex(), Smi::kZero);
+      own_keys_ = new_set;
+    } else {
+      prototype_chain_keys_->set(OrderedHashSet::NextTableIndex(), Smi::kZero);
+      prototype_chain_keys_ = new_set;
+    }
   }
   return ExceptionStatus::kSuccess;
 }
@@ -178,7 +258,7 @@ Maybe<bool> KeyAccumulator::AddKeysFromJSProxy(Handle<JSProxy> proxy,
         Nothing<bool>());
     if (mode_ == KeyCollectionMode::kOwnOnly) {
       // If we collect only the keys from a JSProxy do not sort or deduplicate.
-      keys_ = keys;
+      own_keys_ = keys;
       return Just(true);
     }
   }
@@ -226,6 +306,7 @@ Maybe<bool> KeyAccumulator::CollectKeys(Handle<JSReceiver> receiver,
         *last_non_empty_prototype_ == *current) {
       break;
     }
+    collect_own_ = false;
   }
   return Just(true);
 }
@@ -241,6 +322,7 @@ void KeyAccumulator::AddShadowingKey(Object key) {
   if (mode_ == KeyCollectionMode::kOwnOnly) return;
   AddShadowingKey(handle(key, isolate_));
 }
+
 void KeyAccumulator::AddShadowingKey(Handle<Object> key) {
   if (mode_ == KeyCollectionMode::kOwnOnly) return;
   if (shadowing_keys_.is_null()) {
@@ -280,6 +362,22 @@ void FastKeyAccumulator::Prepare() {
   has_empty_prototype_ = true;
   JSReceiver last_prototype;
   may_have_elements_ = MayHaveElements(*receiver_);
+  if (!may_have_elements_) {
+    HeapObject prototype = receiver_->map().prototype();
+    if (!prototype.is_null()) {
+      Handle<Map> map(prototype.map(), isolate_);
+      if (map->is_prototype_map()) {
+        first_prototype_map_ = map;
+        if (map->IsPrototypeValidityCellValid() &&
+            PrototypeInfo::cast(map->prototype_info())
+                .prototype_chain_enum_cache()
+                .IsFixedArray()) {
+          has_prototype_info_cache_ = true;
+          return;
+        }
+      }
+    }
+  }
   for (PrototypeIterator iter(isolate_, *receiver_); !iter.IsAtEnd();
        iter.Advance()) {
     JSReceiver current = iter.GetCurrent<JSReceiver>();
@@ -427,6 +525,15 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
   if (filter_ == ENUMERABLE_STRINGS) {
     Handle<FixedArray> keys;
     if (GetKeysFast(keys_conversion).ToHandle(&keys)) {
+      if (has_prototype_info_cache_) {
+        Handle<FixedArray> prototype_chain_keys(
+            FixedArray::cast(
+                PrototypeInfo::cast(first_prototype_map_->prototype_info())
+                    .prototype_chain_enum_cache()),
+            isolate_);
+        return CombineKeys(isolate_, keys, prototype_chain_keys,
+                           shadowing_keys_);
+      }
       return keys;
     }
     if (isolate_->has_pending_exception()) return MaybeHandle<FixedArray>();
@@ -435,11 +542,32 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
   return GetKeysSlow(keys_conversion);
 }
 
+void FastKeyAccumulator::CollectShadowingKeys() {
+  Map map = receiver_->map();
+  int nof_descriptors = map.NumberOfOwnDescriptors();
+  int enum_length = map.EnumLength();
+  if (enum_length != nof_descriptors) {
+    if (map.prototype(isolate_) != ReadOnlyRoots(isolate_).null_value()) {
+      Handle<DescriptorArray> descs =
+          Handle<DescriptorArray>(map.instance_descriptors(), isolate_);
+      shadowing_keys_ =
+          isolate_->factory()->NewFixedArray(nof_descriptors - enum_length);
+      int shadowing_keys_length = 0;
+      for (InternalIndex i : InternalIndex::Range(nof_descriptors)) {
+        PropertyDetails details = descs->GetDetails(i);
+        if (!details.IsDontEnum()) continue;
+        shadowing_keys_->set(shadowing_keys_length++, descs->GetKey(i));
+      }
+    }
+  }
+}
+
 MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
     GetKeysConversion keys_conversion) {
   bool own_only = has_empty_prototype_ || mode_ == KeyCollectionMode::kOwnOnly;
   Map map = receiver_->map();
-  if (!own_only || map.IsCustomElementsReceiverMap()) {
+  if (!(own_only || has_prototype_info_cache_) ||
+      map.IsCustomElementsReceiverMap()) {
     return MaybeHandle<FixedArray>();
   }
 
@@ -461,10 +589,20 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
         PrintF("| strings=%d symbols=0 elements=0 || prototypes>=1 ||\n",
                keys->length());
       }
-      is_receiver_simple_enum_ =
-          object->map().EnumLength() != kInvalidEnumCacheSentinel;
+      if (has_prototype_info_cache_) {
+        CollectShadowingKeys();
+      } else {
+        is_receiver_simple_enum_ =
+            object->map().EnumLength() != kInvalidEnumCacheSentinel;
+      }
       return keys;
     }
+  }
+  if (!may_have_elements_) {
+    if (has_prototype_info_cache_) {
+      CollectShadowingKeys();
+    }
+    return GetFastEnumPropertyKeys(isolate_, object);
   }
   // The properties-only case failed because there were probably elements on the
   // receiver.
@@ -503,6 +641,8 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysSlow(
   accumulator.set_skip_indices(skip_indices_);
   accumulator.set_last_non_empty_prototype(last_non_empty_prototype_);
   accumulator.set_may_have_elements(may_have_elements_);
+  if (!may_have_elements_)
+    accumulator.set_first_prototype_map(first_prototype_map_);
 
   MAYBE_RETURN(accumulator.CollectKeys(receiver_, receiver_),
                MaybeHandle<FixedArray>());

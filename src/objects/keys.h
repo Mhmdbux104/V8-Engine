@@ -87,6 +87,9 @@ class KeyAccumulator final {
   // indices.
   void set_is_for_in(bool value) { is_for_in_ = value; }
   void set_skip_indices(bool value) { skip_indices_ = value; }
+  void set_first_prototype_map(Handle<Map> value) {
+    first_prototype_map_ = value;
+  }
   // The last_non_empty_prototype is used to limit the prototypes for which
   // we have to keep track of non-enumerable keys that can shadow keys
   // repeated on the prototype chain.
@@ -110,13 +113,17 @@ class KeyAccumulator final {
                                  Handle<FixedArray> keys);
   bool IsShadowed(Handle<Object> key);
   bool HasShadowingKeys();
-  Handle<OrderedHashSet> keys();
+  Handle<OrderedHashSet> OwnKeys();
+  Handle<OrderedHashSet> PrototypeChainKeys();
 
   Isolate* isolate_;
-  // keys_ is either an Handle<OrderedHashSet> or in the case of own JSProxy
-  // keys a Handle<FixedArray>. The OrderedHashSet is in-place converted to the
-  // result list, a FixedArray containing all collected keys.
-  Handle<FixedArray> keys_;
+  // own_keys_ and prototype_chain_keys_ are either Handle<OrderedHashSet> or in
+  // the case of own JSProxy keys Handle<FixedArray>. The OrderedHashSet is
+  // in-place converted to the result list, two FixedArray containing all
+  // collected keys.
+  Handle<FixedArray> own_keys_;
+  Handle<FixedArray> prototype_chain_keys_;
+  Handle<Map> first_prototype_map_;
   Handle<JSReceiver> last_non_empty_prototype_;
   Handle<ObjectHashSet> shadowing_keys_;
   KeyCollectionMode mode_;
@@ -127,6 +134,7 @@ class KeyAccumulator final {
   // the shadow check.
   bool skip_shadow_check_ = true;
   bool may_have_elements_ = true;
+  bool collect_own_ = true;
 
   DISALLOW_COPY_AND_ASSIGN(KeyAccumulator);
 };
@@ -158,6 +166,7 @@ class FastKeyAccumulator {
 
  private:
   void Prepare();
+  void CollectShadowingKeys();
   MaybeHandle<FixedArray> GetKeysFast(GetKeysConversion convert);
   MaybeHandle<FixedArray> GetKeysSlow(GetKeysConversion convert);
 
@@ -167,7 +176,9 @@ class FastKeyAccumulator {
 
   Isolate* isolate_;
   Handle<JSReceiver> receiver_;
+  Handle<Map> first_prototype_map_;
   Handle<JSReceiver> last_non_empty_prototype_;
+  Handle<FixedArray> shadowing_keys_;
   KeyCollectionMode mode_;
   PropertyFilter filter_;
   bool is_for_in_ = false;
@@ -175,6 +186,7 @@ class FastKeyAccumulator {
   bool is_receiver_simple_enum_ = false;
   bool has_empty_prototype_ = false;
   bool may_have_elements_ = true;
+  bool has_prototype_info_cache_ = false;
 
   DISALLOW_COPY_AND_ASSIGN(FastKeyAccumulator);
 };
