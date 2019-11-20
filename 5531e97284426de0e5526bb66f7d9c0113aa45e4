@@ -214,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "646f58b0_ef4244f7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T13:16:03Z",
+      "side": 1,
+      "message": "Oh :[ Not part of this CL, but there\u0027s really no reason for offsets to be declared as enums, is there?",
+      "parentUuid": "27e73f2c_b1afc0c5",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c208d9be_e171176e",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 6
