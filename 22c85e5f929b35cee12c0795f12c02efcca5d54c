@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74a42516_ded6ac4c",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 0,
+      "message": "Please keep this warning.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "22c85e5f929b35cee12c0795f12c02efcca5d54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

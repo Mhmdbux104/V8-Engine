@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c89e57c_db4a4dd0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "How about VirtualFunctionBlueprint, to make it clear that we don\u0027t mean any kind of C++ virtual functions here?",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c76d1c_d26c380f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "I know we need consistency, but why are you always up for this reversed notation? I don\u0027t find it in the Chromium style guide.",
+      "range": {
+        "startLine": 559,
+        "startChar": 37,
+        "endLine": 559,
+        "endChar": 49
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49991f95_c9311a51",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "nit:\nif (!IsAllocated()) return true;\n// keep the rest",
+      "range": {
+        "startLine": 710,
+        "startChar": 10,
+        "endLine": 710,
+        "endChar": 21
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d576456_61ece676",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "I\u0027d suggest turning this into a const and the impl_ member into mutable, in order to preserve the constness of arg0, arg1. Similar below.",
+      "range": {
+        "startLine": 1813,
+        "startChar": 7,
+        "endLine": 1813,
+        "endChar": 22
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15694f81_5a24ba5f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 1870,
+        "startChar": 5,
+        "endLine": 1870,
+        "endChar": 8
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a337dbb_87af04ac",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "+1",
+      "range": {
+        "startLine": 2037,
+        "startChar": 20,
+        "endLine": 2037,
+        "endChar": 55
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bae2bcb_a66316a3",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "I guess you meant the smaller?",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4e4669_e1ba6e12",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "Please comment on the purpose of this one and EnsureShareable.",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c919825f_21d60abe",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "A comment on the assumption of this one might be useful.",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398f0997_87c15def",
+        "filename": "test/mjsunit/compiler/serializer-feedback-propagation-1.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-20T13:55:17Z",
+      "side": 1,
+      "message": "nit: can we replace these with object literals instead?",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
