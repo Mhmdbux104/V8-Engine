@@ -46,6 +46,30 @@
       "revId": "732515449091a17a664681be7e95febb243a5ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd45b639_6b6cb027",
+        "filename": "src/torque/cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T14:28:36Z",
+      "side": 1,
+      "message": "My problem with NextBlockId is that it sounds like a function that generates block ids. How about NumberOfBlockIds() then?",
+      "parentUuid": "3d445411_c72fe6a6",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "732515449091a17a664681be7e95febb243a5ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
