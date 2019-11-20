@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4ee6b75_9a469946",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-20T11:09:00Z",
+      "side": 1,
+      "message": "non-actionable: Note that the {AllocateHeapNumberDescriptor} has the {HasContextParameter} flag set to false. So the argument will be ignored anyways. But it is also safe to just pass it, doesn\u0027t make a difference. Just wanted to leave this here as an explanation/clarification.",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 64
+      },
+      "revId": "3d7458006f978050adc60b7790a73719e1f060b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
