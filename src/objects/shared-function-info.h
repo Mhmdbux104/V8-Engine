@@ -33,6 +33,7 @@ class BytecodeArray;
 class CoverageInfo;
 class DebugInfo;
 class IsCompiledScope;
+class OffThreadFactory;
 class WasmCapiFunctionData;
 class WasmExportedFunctionData;
 class WasmJSFunctionData;
@@ -551,6 +552,9 @@ class SharedFunctionInfo : public HeapObject {
   static void InitFromFunctionLiteral(Isolate* isolate,
                                       Handle<SharedFunctionInfo> shared_info,
                                       FunctionLiteral* lit, bool is_toplevel);
+  static void InitFromFunctionLiteral(OffThreadFactory* factory,
+                                      SharedFunctionInfo shared_info,
+                                      FunctionLiteral* lit, bool is_toplevel);
 
   // Updates the expected number of properties based on estimate from parser.
   void UpdateExpectedNofPropertiesFromEstimate(FunctionLiteral* literal);
@@ -685,6 +689,7 @@ class SharedFunctionInfo : public HeapObject {
                                          bool is_toplevel);
 
   friend class Factory;
+  friend class OffThreadFactory;
   friend class V8HeapExplorer;
   FRIEND_TEST(PreParserTest, LazyFunctionLength);
 
