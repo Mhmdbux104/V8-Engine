@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "771f8531_624b662c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T14:54:27Z",
+      "side": 1,
+      "message": "Using ChangeUint32ToUint64 would rely on the implementation details like we talked in the other comment, and are the things we are trying to avoid.\nNot only that, but it would be weird to call an Uint node with an Int input. In fact, it may be a thing to check in the future since the types don\u0027t match (Uint32 vs Int32).",
+      "parentUuid": "923fba8d_ca186b2d",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -180,6 +198,30 @@
     },
     {
       "key": {
+        "uuid": "50481808_08b05fc6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T14:54:27Z",
+      "side": 1,
+      "message": "\"The same\" as in create a ChangeUintPtrToSmi, and BitcastUint32ToUint64? If so, I\u0027m fine with that.\nI don\u0027t think we should call the same ChangeInt32ToSmi with Uint values.",
+      "parentUuid": "55649efe_b2e301f0",
+      "range": {
+        "startLine": 4427,
+        "startChar": 14,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5865b4a5_79afb20e",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 6
@@ -191,6 +233,24 @@
       "writtenOn": "2019-11-20T14:41:16Z",
       "side": 1,
       "message": "Please stick to the naming convention used in https://crrev.com/c/1921985/3/src/compiler/effect-control-linearizer.cc.",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e2c7e4_8c803ab3",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T14:54:27Z",
+      "side": 1,
+      "message": "I don\u0027t know if that\u0027s a good idea. This bitcast does what the ChangeInt32ToInt64 does but without doing the actual change, e.g machine operator reducer replaces the value for an Int64 value (https://chromium-review.googlesource.com/c/v8/v8/+/1924355/8/src/compiler/machine-operator-reducer.cc) and not a \"TaggedSigned/Smi\" value.\nAlso, instruction selector (https://chromium-review.googlesource.com/c/v8/v8/+/1924355/8/src/compiler/backend/instruction-selector.cc) marks it as Word64, and not Tagged.",
+      "parentUuid": "5865b4a5_79afb20e",
       "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
