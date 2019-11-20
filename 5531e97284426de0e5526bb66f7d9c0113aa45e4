@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "80a19466_5e3ee3cb",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T08:35:10Z",
+      "side": 1,
+      "message": "As discussed offline, there is no difference between JSRegExpResult and FastRegExpResult, and I\u0027ll rename the remaining occurrences of FastRegExpResult to RegExpResult.",
+      "parentUuid": "c4a514b3_3ba216ff",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ad586f0_87ffdd91",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "797edaa5_e8549ad4",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T08:35:10Z",
+      "side": 1,
+      "message": "Yes :)",
+      "parentUuid": "2ad586f0_87ffdd91",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a15f30eb_6d7406c7",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -64,6 +100,24 @@
       "writtenOn": "2019-11-20T07:50:47Z",
       "side": 1,
       "message": "The static casts aren\u0027t necessary, are they?",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1235e481_e4783a50",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T08:35:10Z",
+      "side": 1,
+      "message": "I don\u0027t think so, thanks!",
+      "parentUuid": "a15f30eb_6d7406c7",
       "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "609bc4f0_99f9e57c",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T08:35:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c208d9be_e171176e",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de26f395_dc9027ab",
         "filename": "src/objects/arguments.h",
         "patchSetId": 6
@@ -101,6 +173,24 @@
       "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5b9a8d_8adf284a",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T08:35:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de26f395_dc9027ab",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

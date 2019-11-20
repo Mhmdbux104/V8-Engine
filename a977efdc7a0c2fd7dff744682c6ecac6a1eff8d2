@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "18e7bb5a_5abb4261",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T08:35:10Z",
+      "side": 1,
+      "message": "Actually, JSRegExpResult defines internal in-object properties that store FixedArray values...\nWe should probably distinguish between exposed and intrnal properties, or replace the internal ones with header fields, but until then, I guess we can\u0027t check for JSAny. But I\u0027ll add a check for Object.",
+      "parentUuid": "cd2f5340_37c2bedd",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90cc850c_c6b239bd",
         "filename": "src/torque/types.cc",
         "patchSetId": 5
