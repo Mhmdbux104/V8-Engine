@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c7593ef_b95c4280",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-20T14:39:05Z",
+      "side": 1,
+      "message": "I removed the {ClampToBounds} call itself.",
+      "parentUuid": "dc2189a9_7742cc80",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1642,
+        "endChar": 24
+      },
+      "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf977660_d866ade0",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3feb364_d94e732c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-20T14:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf977660_d866ade0",
+      "range": {
+        "startLine": 1818,
+        "startChar": 15,
+        "endLine": 1818,
+        "endChar": 17
+      },
+      "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "88112cf6_627a3740",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-20T14:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64751103_96ec9101",
+      "range": {
+        "startLine": 1842,
+        "startChar": 8,
+        "endLine": 1842,
+        "endChar": 49
+      },
+      "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d0213_ffc3aa9d",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d92d5922_04d7f15c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-20T14:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758d0213_ffc3aa9d",
+      "range": {
+        "startLine": 1848,
+        "startChar": 15,
+        "endLine": 1848,
+        "endChar": 17
+      },
+      "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b2dc7be_4729bb18",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "001069f9_36e83da4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-20T14:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2dc7be_4729bb18",
+      "range": {
+        "startLine": 1447,
+        "startChar": 0,
+        "endLine": 1450,
+        "endChar": 24
+      },
+      "revId": "b7b331a8de42cf127473f88c971495b7f1162cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
