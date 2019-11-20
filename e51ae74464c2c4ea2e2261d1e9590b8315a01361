@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "72119492_89cf9748",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-20T15:55:03Z",
+      "side": 1,
+      "message": "As discussed offline: I\u0027ll rename it in a follow-up.",
+      "parentUuid": "26f4c7dd_a772d8b4",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5048c9a1_8823fb0f",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "Actually it already checks based on the holder. I guess I\u0027m confused why this is a problem then.",
       "parentUuid": "26d5a4dc_79473908",
+      "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753b6a68_a06cdf96",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-20T15:55:03Z",
+      "side": 1,
+      "message": "As discussed offline, the issue is not that the check isn\u0027t holder specific. For loads like:\n\n  my_typed_array[\"4294967295\"]\n\nwe emit a (non-keyed) LoadIC, so the IC expects to have a Name as key, but the LookupIterator is in \"elements\" mode. Let\u0027s use \"GetName()\" for now; we can always improve the logic again when we think of a better way to handle the various situations.",
+      "parentUuid": "ec9ad4c2_5f499900",
       "revId": "e51ae74464c2c4ea2e2261d1e9590b8315a01361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
