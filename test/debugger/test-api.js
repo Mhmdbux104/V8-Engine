@@ -143,6 +143,11 @@ class DebugWrapper {
     this.breakpoints.clear();
   }
 
+  setTerminateOnResumeIfCurrentlyPaused() {
+    this.sendMessageForMethodChecked(
+      "Debugger.setTerminateOnResumeIfCurrentlyPaused", {});
+  }
+
   showBreakPoints(f) {
     if (!%IsFunction(f)) throw new Error("Not passed a Function");
 

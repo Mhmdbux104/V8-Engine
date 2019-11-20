@@ -411,12 +411,12 @@ void Debug::Unload() {
   debug_delegate_ = nullptr;
 }
 
-void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
+bool Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
   // Initialize LiveEdit.
   LiveEdit::InitializeThreadLocal(this);
 
   // Just continue if breaks are disabled or debugger cannot be loaded.
-  if (break_disabled()) return;
+  if (break_disabled()) return false;
 
   // Enter the debugger.
   DebugScope debug_scope(this);
@@ -424,7 +424,7 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
 
   // Return if we fail to retrieve debug info.
   Handle<SharedFunctionInfo> shared(break_target->shared(), isolate_);
-  if (!EnsureBreakInfo(shared)) return;
+  if (!EnsureBreakInfo(shared)) return false;
   PrepareFunctionForDebugExecution(shared);
 
   Handle<DebugInfo> debug_info(shared->GetDebugInfo(), isolate_);
@@ -442,13 +442,13 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
     OnDebugBreak(!break_points_hit.is_null()
                      ? break_points_hit.ToHandleChecked()
                      : isolate_->factory()->empty_fixed_array());
-    return;
+    return debug_scope.should_terminate_on_resume();
   }
 
   // Debug break at function entry, do not worry about stepping.
   if (location.IsDebugBreakAtEntry()) {
     DCHECK(debug_info->BreakAtEntry());
-    return;
+    return false;
   }
 
   DCHECK_NOT_NULL(frame);
@@ -464,24 +464,24 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
   if (thread_local_.fast_forward_to_return_) {
     DCHECK(location.IsReturnOrSuspend());
     // We have to ignore recursive calls to function.
-    if (current_frame_count > target_frame_count) return;
+    if (current_frame_count > target_frame_count) return false;
     ClearStepping();
     PrepareStep(StepOut);
-    return;
+    return false;
   }
 
   bool step_break = false;
   switch (step_action) {
     case StepNone:
-      return;
+      return false;
     case StepOut:
       // Step out should not break in a deeper frame than target frame.
-      if (current_frame_count > target_frame_count) return;
+      if (current_frame_count > target_frame_count) return false;
       step_break = true;
       break;
     case StepNext:
       // Step next should not break in a deeper frame than target frame.
-      if (current_frame_count > target_frame_count) return;
+      if (current_frame_count > target_frame_count) return false;
       V8_FALLTHROUGH;
     case StepIn: {
       // Special case "next" and "in" for generators that are about to suspend.
@@ -490,7 +490,7 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
         thread_local_.suspended_generator_ =
             location.GetGeneratorObjectForSuspendedFrame(frame);
         ClearStepping();
-        return;
+        return false;
       }
 
       FrameSummary summary = FrameSummary::GetTop(frame);
@@ -512,8 +512,8 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
     // Re-prepare to continue.
     PrepareStep(step_action);
   }
+  return debug_scope.should_terminate_on_resume();
 }
-
 
 // Find break point objects for this location, if any, and evaluate them.
 // Return an array of break point objects that evaluated true, or an empty
@@ -1993,18 +1993,18 @@ void Debug::UpdateHookOnFunctionCall() {
       thread_local_.break_on_next_function_call_;
 }
 
-void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
+bool Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
   // Initialize LiveEdit.
   LiveEdit::InitializeThreadLocal(this);
   // Ignore debug break during bootstrapping.
-  if (isolate_->bootstrapper()->IsActive()) return;
+  if (isolate_->bootstrapper()->IsActive()) return false;
   // Just continue if breaks are disabled.
-  if (break_disabled()) return;
+  if (break_disabled()) return false;
   // Ignore debug break if debugger is not active.
-  if (!is_active()) return;
+  if (!is_active()) return false;
 
   StackLimitCheck check(isolate_);
-  if (check.HasOverflowed()) return;
+  if (check.HasOverflowed()) return false;
 
   { JavaScriptFrameIterator it(isolate_);
     DCHECK(!it.done());
@@ -2017,9 +2017,9 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
       bool ignore_break = ignore_break_mode == kIgnoreIfTopFrameBlackboxed
                               ? IsBlackboxed(shared)
                               : AllFramesOnStackAreBlackboxed();
-      if (ignore_break) return;
+      if (ignore_break) return false;
       // Don't stop if the break location is muted.
-      if (IsMutedAtCurrentLocation(it.frame())) return;
+      if (IsMutedAtCurrentLocation(it.frame())) return false;
     }
   }
 
@@ -2030,6 +2030,8 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
   DebugScope debug_scope(this);
 
   OnDebugBreak(isolate_->factory()->empty_fixed_array());
+
+  return debug_scope.should_terminate_on_resume();
 }
 
 #ifdef DEBUG
@@ -2077,12 +2079,12 @@ DebugScope::DebugScope(Debug* debug)
       prev_(reinterpret_cast<DebugScope*>(
           base::Relaxed_Load(&debug->thread_local_.current_debug_scope_))),
       no_interrupts_(debug_->isolate_) {
-  // Link recursive debugger entry.
-  base::Relaxed_Store(&debug_->thread_local_.current_debug_scope_,
-                      reinterpret_cast<base::AtomicWord>(this));
-
   // Store the previous frame id and return value.
   break_frame_id_ = debug_->break_frame_id();
+
+  // Link recursive debugger entry and publish.
+  base::Release_Store(&debug_->thread_local_.current_debug_scope_,
+                      reinterpret_cast<base::AtomicWord>(this));
 
   // Create the new break info. If there is no proper frames there is no break
   // frame id.
@@ -2094,6 +2096,10 @@ DebugScope::DebugScope(Debug* debug)
   debug_->UpdateState();
 }
 
+void DebugScope::set_terminate_on_resume() {
+  terminate_on_resume = true;
+  if (prev_) prev_->set_terminate_on_resume();
+}
 
 DebugScope::~DebugScope() {
   // Leaving this debugger entry.
@@ -2132,6 +2138,14 @@ void Debug::UpdateDebugInfosForExecutionMode() {
       }
     }
     current = current->next();
+  }
+}
+
+void Debug::SetTerminateOnResume() {
+  DebugScope* scope = reinterpret_cast<DebugScope*>(
+      base::Acquire_Load(&thread_local_.current_debug_scope_));
+  if (scope) {
+    scope->set_terminate_on_resume();
   }
 }
 
