@@ -22,6 +22,30 @@
       "revId": "732515449091a17a664681be7e95febb243a5ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d445411_c72fe6a6",
+        "filename": "src/torque/cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-20T14:06:27Z",
+      "side": 1,
+      "message": "Thought about this, but I think this is confusing especially now that we remove blocks. The number of blocks still in the graph can be strictly less than the maximal block id (which is required here).",
+      "parentUuid": "ad321a61_ea2b06ae",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "732515449091a17a664681be7e95febb243a5ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
