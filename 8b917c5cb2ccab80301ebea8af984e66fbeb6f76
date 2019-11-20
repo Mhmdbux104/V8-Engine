@@ -290,6 +290,24 @@
       "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a9c1c55_8a7d315f",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T15:02:25Z",
+      "side": 1,
+      "message": "Fair enough. Although I\u0027m not sure it\u0027s clear that Bitcast from 32 to 64 is completely hands-off with the upper bits. The expectation could also be zero-extension.",
+      "parentUuid": "2417e147_1e17fb7f",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
