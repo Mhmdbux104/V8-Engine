@@ -234,6 +234,15 @@ class InterpreterHandle {
     }
 
     FinishActivation(frame_pointer, activation_id);
+
+    // If we do stepping and it exits wasm interpreter then debugger need to
+    // prepare for it.
+    if (next_step_action_ != StepNone) {
+      // Enter the debugger.
+      DebugScope debug_scope(isolate_->debug());
+
+      isolate_->debug()->PrepareStepOutToJSFromWasm();
+    }
     ClearStepping();
 
     return true;
