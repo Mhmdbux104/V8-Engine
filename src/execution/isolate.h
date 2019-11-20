@@ -1736,7 +1736,7 @@ class Isolate final : private HiddenFactory {
   int next_optimization_id_ = 0;
 
 #if V8_SFI_HAS_UNIQUE_ID
-  int next_unique_sfi_id_ = 0;
+  std::atomic<int> next_unique_sfi_id_;
 #endif
 
   // Vector of callbacks before a Call starts execution.
