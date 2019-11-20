@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "946eef0d_9df9582e",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-20T13:48:38Z",
+      "side": 1,
+      "message": "nit: LoadRegExpFunction ?",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 22
+      },
+      "revId": "e1f9ec33c59147376d276ef2b97ac96a09ee85c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
