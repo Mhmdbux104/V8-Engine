@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02412c3e_55f779d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-20T10:48:50Z",
+      "side": 1,
+      "message": "nit: Typo.",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "f4e853e438758e643cce61ce167169fd8b9cce1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b12ba0_07f02c4d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-20T10:48:50Z",
+      "side": 1,
+      "message": "What if {offset_in_func \u003d\u003d 0} and the next breakable position is actually at offset 0? Is it still possible to set a breakpoint right at the beginning of a function? I have a suspicion we should be using -1 as the sentinel to indicate no breakable position was found.",
+      "range": {
+        "startLine": 665,
+        "startChar": 17,
+        "endLine": 665,
+        "endChar": 38
+      },
+      "revId": "f4e853e438758e643cce61ce167169fd8b9cce1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
