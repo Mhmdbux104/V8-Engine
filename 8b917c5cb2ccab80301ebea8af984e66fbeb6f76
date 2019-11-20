@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8707bc0f_3ee59fd9",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-11-20T11:23:27Z",
+      "side": 1,
+      "message": "Yeah finding a good name is difficult here, I would suggest BitcastInt32ToSmi() also but still,the backend shouldn\u0027t really care about the Smi representations.\n\nAs an alternative to the new node, did you consider removing the sign-extend operation when smi-corrupting is on, and do a zero-extend instead? As in:\n\n```\node* EffectControlLinearizer::ChangeIntPtrToSmi(Node* value) {\n  // Do shift on 32bit values if Smis are stored in the lower word.\n  if (machine()-\u003eIs64() \u0026\u0026 SmiValuesAre31Bits()) {\n    Node* result \u003d __ Word32Shl(value, SmiShiftBitsConstant());\n    if (COMPRESS_POINTERS_BOOL) {\n      // In pointer compression, we smi-corrupt so we do not need to sign-extend the result.\n      return __ ChangeUint32ToUint64(result);\n    } else {\n      return __ ChangeInt32ToInt64(result);\n    }\n  }\n  return __ WordShl(value, SmiShiftBitsConstant());\n}\n```\n\nTechnically this would have the same effect since the instruction selector can remove the zero-extend since Word32Shl already does it on both x64 and Arm64.\n\nWDYT?",
+      "parentUuid": "a3853acc_e18d159e",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
