@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "6897979b_af1dd66c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T14:56:44Z",
+      "side": 1,
+      "message": "I don\u0027t think we should distinguish between ChangeUint32ToUint64 and BitcastInt32ToInt64 since they have the same semantics independently of being signed or not. So I\u0027d propose to call it BitcastWord32ToWord64.",
+      "parentUuid": "923fba8d_ca186b2d",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -250,6 +268,24 @@
       "writtenOn": "2019-11-20T14:54:27Z",
       "side": 1,
       "message": "I don\u0027t know if that\u0027s a good idea. This bitcast does what the ChangeInt32ToInt64 does but without doing the actual change, e.g machine operator reducer replaces the value for an Int64 value (https://chromium-review.googlesource.com/c/v8/v8/+/1924355/8/src/compiler/machine-operator-reducer.cc) and not a \"TaggedSigned/Smi\" value.\nAlso, instruction selector (https://chromium-review.googlesource.com/c/v8/v8/+/1924355/8/src/compiler/backend/instruction-selector.cc) marks it as Word64, and not Tagged.",
+      "parentUuid": "5865b4a5_79afb20e",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2417e147_1e17fb7f",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-20T14:56:44Z",
+      "side": 1,
+      "message": "I actually like the name BitcastInt32ToInt64 (or BitcastWord32ToWord64, as suggested elsewhere), since it doesn\u0027t carry any Smi semantics, it just doesn\u0027t guarantee anything about the upper bits.",
       "parentUuid": "5865b4a5_79afb20e",
       "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
