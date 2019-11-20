@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "bbbd925c_876de590",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-20T15:24:44Z",
+      "side": 1,
+      "message": "No, the larger, so that we need to add fewer elements to the front.",
+      "parentUuid": "4bae2bcb_a66316a3",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b4e4669_e1ba6e12",
         "filename": "src/compiler/serializer-hints.h",
         "patchSetId": 9
@@ -197,6 +221,30 @@
       "writtenOn": "2019-11-20T13:55:17Z",
       "side": 1,
       "message": "A comment on the assumption of this one might be useful.",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6820d37b_8d002b4d",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-20T15:24:44Z",
+      "side": 1,
+      "message": "It doesn\u0027t make any extra assumptions actually. It\u0027s a convenience wrapper around assignment.",
+      "parentUuid": "c919825f_21d60abe",
       "range": {
         "startLine": 130,
         "startChar": 7,
