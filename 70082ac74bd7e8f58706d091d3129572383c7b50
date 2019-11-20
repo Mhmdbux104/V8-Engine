@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d3d664_e41412bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-20T10:46:52Z",
+      "side": 1,
+      "message": "Please reference https://crbug.com/832032 - I\u0027ve linked to the internal issue there.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "70082ac74bd7e8f58706d091d3129572383c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1515877_253515b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-20T10:46:52Z",
+      "side": 1,
+      "message": "You can add\nNo-Try: true",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "70082ac74bd7e8f58706d091d3129572383c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d06d93_d5c45187",
+        "filename": "tools/release/create_release.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-20T10:46:52Z",
+      "side": 1,
+      "message": "Rather just remove this line? Won\u0027t that have the same effect?",
+      "revId": "70082ac74bd7e8f58706d091d3129572383c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
