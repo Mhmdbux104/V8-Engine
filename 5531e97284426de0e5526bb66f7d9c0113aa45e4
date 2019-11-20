@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb145c19_a2659dbe",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "nit: Can \u0027with length\u0027 be removed? Or is it useful?",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a514b3_3ba216ff",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "Why this change? JSRegExpResult and IsFastRegExpResult are not equivalent (objects can be a JSRegExpResult without passing IsFastRegExpResult).",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad586f0_87ffdd91",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "\u0027LoadJSArgumentsObjectLength\u0027",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15f30eb_6d7406c7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "The static casts aren\u0027t necessary, are they?",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c208d9be_e171176e",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "nit: leftover",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de26f395_dc9027ab",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "Please add the static assert for kLengthIndex equality here.",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972aae9f_335d2288",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "Might make sense to preserve part of the earlier comment here, it\u0027s not clear otherwise what the connection between f.index and kHeaderSize is. Also this part must change once multiple indexed things can be in one class, right?\n\nHow does it interact with L2854 below?",
+      "revId": "5531e97284426de0e5526bb66f7d9c0113aa45e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

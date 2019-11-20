@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "278c6e18_556a411a",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T07:50:47Z",
+      "side": 1,
+      "message": "They\u0027re also used outside bootstrapper.cc, e.g. in https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-regexp-gen.cc?l\u003d138\u0026rcl\u003d6ee4df806768fe08287750b9d87e5dec3f1d52a3.",
+      "parentUuid": "c5ece476_b3dc6455",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ba16a57_4ea217f7",
         "filename": "src/objects/descriptor-array.tq",
         "patchSetId": 5
