@@ -16,6 +16,24 @@
       "revId": "4f8ae749be1af702356fd6b666d560c8898153a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd09f75_e3a3c4fc",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-11-20T06:10:53Z",
+      "side": 1,
+      "message": "You are right, both enumerable and non-enumerable own keys should be used to mask prototype_chain_keys. We can move all the showing/masking process inside AddKey. But I guess we do not want to walk the descriptor array repeatedly for masking each key in prototype_chain_keys. So we still need a fix array to store all own properties (so that we only need to walk the descriptor array once) as an overall shadowing_keys. Is my understanding correct?",
+      "parentUuid": "658f4a76_de342b56",
+      "revId": "4f8ae749be1af702356fd6b666d560c8898153a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
