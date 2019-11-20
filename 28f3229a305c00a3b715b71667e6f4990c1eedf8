@@ -69,6 +69,24 @@
       "revId": "28f3229a305c00a3b715b71667e6f4990c1eedf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c7570b_44b51705",
+        "filename": "test/inspector/debugger/wasm-stepping-byte-offsets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-20T11:30:00Z",
+      "side": 0,
+      "message": "Ok, I just updated it now. I am not aware of an explicit policy we have on this, except that new files should mention the current date.",
+      "parentUuid": "7a2ad612_d69a4063",
+      "revId": "28f3229a305c00a3b715b71667e6f4990c1eedf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
