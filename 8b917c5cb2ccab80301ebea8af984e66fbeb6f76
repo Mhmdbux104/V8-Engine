@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "84b98a12_a356755d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T11:34:08Z",
+      "side": 1,
+      "message": "It would have the end same effect but it\u0027s not the same. We now have a Uint32-\u003eUint64 which is not what we want (as well as the input not being a Uint32).\nThat would also make us depend on Word32Shl, and the instruction selector implementation.",
+      "parentUuid": "8707bc0f_3ee59fd9",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
