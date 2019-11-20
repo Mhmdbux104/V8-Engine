@@ -145,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "5c826a82_f199152d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T15:11:14Z",
+      "side": 1,
+      "message": "BitcastWord32ToWord64 SGTM.",
+      "parentUuid": "6897979b_af1dd66c",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -240,6 +258,30 @@
     },
     {
       "key": {
+        "uuid": "514805b9_86e30ead",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T15:11:14Z",
+      "side": 1,
+      "message": "If we continue with BitcastWord32ToWord64, I think it makes sense to update this case as well.",
+      "parentUuid": "50481808_08b05fc6",
+      "range": {
+        "startLine": 4427,
+        "startChar": 14,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5865b4a5_79afb20e",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 6
@@ -322,6 +364,24 @@
       "writtenOn": "2019-11-20T15:06:40Z",
       "side": 1,
       "message": "\u003e Fair enough. Although I\u0027m not sure it\u0027s clear that Bitcast from 32 to 64 is completely hands-off with the upper bits. The expectation could also be zero-extension.\n\nAh I guess then it would be called \u0027Change\u0027.",
+      "parentUuid": "6a9c1c55_8a7d315f",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6c5966_a7c7a68e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-20T15:11:14Z",
+      "side": 1,
+      "message": "Yep, the bitcast shouldn\u0027t modify the value itself, but just change the type/representation. The Change nodes are the ones that modify values as well as modifying the type/representation.\n\nBitcastWord32ToWord64 could be a good alternative. It also sets a precedent for deprecating ChangeTaggedToCompressed in favour of BitcastWord64ToWord32.",
       "parentUuid": "6a9c1c55_8a7d315f",
       "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
