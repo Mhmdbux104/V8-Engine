@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "60ec0170_e58bbcc4",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-20T17:48:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "278c6e18_556a411a",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ba16a57_4ea217f7",
         "filename": "src/objects/descriptor-array.tq",
         "patchSetId": 5
@@ -240,6 +258,24 @@
       "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e997f065_012eb379",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-20T17:48:39Z",
+      "side": 1,
+      "message": "Okay, thanks.",
+      "parentUuid": "361c1e46_c2349435",
+      "revId": "a977efdc7a0c2fd7dff744682c6ecac6a1eff8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
