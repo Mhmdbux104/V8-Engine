@@ -22,6 +22,64 @@
       "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c75d948_5f496ea4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T06:43:38Z",
+      "side": 1,
+      "message": "Bikeshedding: ChangeSmi32ToSmiPtr? ChangeSmi32ToSmi? I do think we should pick a better name :)",
+      "parentUuid": "a538e4b4_a6a4173a",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee33827_7a955688",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T06:43:38Z",
+      "side": 1,
+      "message": "Off-topic: Reading these changed sites, all of them do precisely the same thing, written in slightly different ways, no? Would be nice to refactor into helper methods (one with a deopt, one with a jump-on-overflow).",
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc20e52b_f7ca56c1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4388,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-20T06:43:38Z",
+      "side": 1,
+      "message": "Should the case `machine()-\u003eIs64() \u0026\u0026 !SmiValuesAre31Bits()` also call ChangeInt32ToInt64? What about reformulating this as \n\n if (machine()-\u003eIs64() \u0026\u0026 SmiValuesAre31Bits() \u0026\u0026 COMPRESS_POINTERS_BOOL) {\n  return __ BitcastInt32ToInt64(value);\n }\n return ChangeInt32ToIntPtr(value);",
+      "revId": "e850d8076fcfc6c799b573e631f906a56d2cc1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
