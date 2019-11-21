@@ -76,8 +76,15 @@ class JSCallReducerAssembler : public GraphAssembler {
   TNode<Object> ReduceMathBinary(const Operator* op);
   TNode<String> ReduceStringPrototypeSubstring();
   TNode<String> ReduceStringPrototypeSlice();
+  TNode<Object> ReduceArrayPrototypeForEach(
+      AdvancedReducer* advanced_reducer, MapInference* inference,
+      const bool stability_dependency, ElementsKind kind,
+      const SharedFunctionInfoRef& shared);
 
   using NodeGenerator = std::function<Node*()>;
+  using NodeGenerator1 = std::function<Node*(Node*)>;
+  using VoidGenerator2 = std::function<void(Node*, Node*)>;
+
   class SelectBuilder {
    public:
     SelectBuilder(GraphAssembler* gasm, STNode<Object> cond)
@@ -131,7 +138,7 @@ class JSCallReducerAssembler : public GraphAssembler {
 
     GraphAssembler* const gasm_;
     const STNode<Object> cond_;
-    BranchHint hint_ = BranchHint::kTrue;
+    BranchHint hint_ = BranchHint::kNone;
     NodeGenerator then_body_;
     NodeGenerator else_body_;
   };
@@ -145,6 +152,62 @@ class JSCallReducerAssembler : public GraphAssembler {
   TNode<String> CheckString(STNode<Object> value);
 
   TNode<Smi> TypeGuardUnsignedSmall(STNode<Object> value);
+
+  class ForBuilder {
+   public:
+    ForBuilder(GraphAssembler* gasm, STNode<Object> initial_value,
+               const NodeGenerator1& cond, const NodeGenerator1& step)
+        : gasm_(gasm),
+          initial_value_(initial_value),
+          cond_(cond),
+          step_(step) {}
+
+    void Do(const VoidGenerator2& body) {
+      auto loop_header = gasm_->MakeLoopLabel(kPhiRepresentation);
+      auto loop_body = gasm_->MakeLabel();
+      auto loop_exit = gasm_->MakeLabel();
+
+      gasm_->Goto(&loop_header, initial_value_);
+
+      gasm_->Bind(&loop_header);
+      Node* loop_header_control = gasm_->control();  // For LoopExit below.
+      STNode<Object> i = loop_header.PhiAt(0);
+
+      gasm_->Branch(cond_(i), &loop_body, &loop_exit, BranchHint::kTrue);
+
+      gasm_->Bind(&loop_body);
+      STNode<Object> next_i = step_(i);
+      body(i, next_i);
+      gasm_->Goto(&loop_header, next_i);
+
+      gasm_->Bind(&loop_exit);
+      // Introduce proper LoopExit and LoopExitEffect nodes to mark
+      // {loop_header} as a candidate for loop peeling (crbug.com/v8/8273).
+      gasm_->LoopExit(loop_header_control);
+      gasm_->LoopExitEffect();
+    }
+
+   private:
+    static constexpr MachineRepresentation kPhiRepresentation =
+        MachineRepresentation::kTagged;
+
+    GraphAssembler* const gasm_;
+    const STNode<Object> initial_value_;
+    const NodeGenerator1 cond_;
+    const NodeGenerator1 step_;
+  };
+
+  ForBuilder For(STNode<Object> initial_value, const NodeGenerator1& cond,
+                 const NodeGenerator1& step) {
+    return {this, initial_value, cond, step};
+  }
+
+  ForBuilder ForSmiZeroUntil(STNode<Smi> limit) {
+    STNode<Smi> initial_value = ZeroConstant();
+    auto cond = [=](Node* i) { return NumberLessThan(i, limit); };
+    auto step = [=](Node* i) { return NumberAdd(i, OneConstant()); };
+    return {this, initial_value, cond, step};
+  }
 
  private:
   const FeedbackSource& feedback() const {
@@ -166,6 +229,14 @@ class JSCallReducerAssembler : public GraphAssembler {
     return ToTNode<Object>(node_ptr()->op()->ValueInputCount() > index
                                ? NodeProperties::GetValueInput(node_, index)
                                : UndefinedConstant());
+  }
+
+  STNode<Object> ContextInput() {
+    return NodeProperties::GetContextInput(node_);
+  }
+
+  STNode<Object> FrameStateInput() {
+    return NodeProperties::GetFrameStateInput(node_);
   }
 
  private:
@@ -283,6 +354,191 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
            .Else(_ { return EmptyStringConstant(); })
            .AssumeTrue()
            .Value()));
+}
+
+class CheckpointParametersForArrayBuiltinContinuations {
+ public:
+  CheckpointParametersForArrayBuiltinContinuations(Node* receiver,
+                                                   Node* callback,
+                                                   Node* this_arg,
+                                                   Node* original_length)
+      : params_{receiver, callback, this_arg, nullptr, original_length} {}
+
+  static constexpr int kLength = 5;
+
+  // Result should be used immediately. Clobbered by future calls.
+  Node** WithK(Node* k) {
+    params_[3] = k;
+    return params_;
+  }
+
+ private:
+  Node* params_[kLength];
+};
+
+TNode<Object> JSCallReducerAssembler::ReduceArrayPrototypeForEach(
+    AdvancedReducer* advanced_reducer, MapInference* inference,
+    const bool stability_dependency, ElementsKind kind,
+    const SharedFunctionInfoRef& shared) {
+  DCHECK(FLAG_turbo_inline_array_builtins);
+
+  Node* on_exception = nullptr;
+  const bool is_exceptional_call =
+      NodeProperties::IsExceptionalCall(node_, &on_exception);
+
+  STNode<Object> outer_frame_state = FrameStateInput();
+  STNode<Object> context = ContextInput();
+  STNode<Object> target = ValueInput(0);
+  STNode<Object> receiver = ValueInput(1);
+  STNode<Object> fncallback = ValueInputOrUndefined(2);
+  STNode<Object> this_arg = ValueInputOrUndefined(3);
+
+  STNode<Smi> original_length =
+      LoadField(AccessBuilder::ForJSArrayLength(kind), receiver);
+
+  CheckpointParametersForArrayBuiltinContinuations checkpoint_params(
+      receiver, fncallback, this_arg, original_length);
+
+  // Check whether the given callback function is callable. Note that this has
+  // to happen outside the loop to make sure we also throw on empty arrays.
+  // TODO(jgruber): Use an IfBuilder.
+
+  auto if_fncallback_not_callable = MakeDeferredLabel();
+  GotoIfNot(ObjectIsCallable(fncallback), &if_fncallback_not_callable);
+
+  // Store the post-call {effect,control} state for further processing.
+  // Initialized inside the loop body.
+  Node* effect_after_call = nullptr;
+  Node* control_after_call = nullptr;
+
+  ForSmiZeroUntil(original_length).Do([&](Node* k, Node* next_k) {
+    {
+      STNode<Object> frame_state =
+          CreateJavaScriptBuiltinContinuationFrameState(
+              jsgraph(), shared,
+              Builtins::kArrayForEachLoopEagerDeoptContinuation, target,
+              context, checkpoint_params.WithK(k), checkpoint_params.kLength,
+              outer_frame_state, ContinuationFrameStateMode::EAGER);
+      Checkpoint(frame_state);
+    }
+
+    // Deopt if the map has changed during the iteration.
+    // TODO(jgruber): Investigate removing direct MapInference use.
+    if (!stability_dependency) {
+      Node* e = effect();
+      inference->InsertMapChecks(jsgraph(), &e, control(), feedback());
+      InitializeEffectControl(e, control());
+    }
+
+    // Make sure that the access is still in bounds, since the callback could
+    // have changed the array's size.
+    STNode<Object> length =
+        LoadField(AccessBuilder::ForJSArrayLength(kind), receiver);
+    k = CheckBounds(k, length, feedback());
+
+    // Reload the elements pointer before calling the callback, since the
+    // previous callback might have resized the array causing the elements
+    // buffer to be re-allocated.
+    STNode<Object> elements =
+        LoadField(AccessBuilder::ForJSObjectElements(), receiver);
+    STNode<Object> element = LoadElement(
+        AccessBuilder::ForFixedArrayElement(kind, LoadSensitivity::kCritical),
+        elements, k);
+
+    auto next_iteration = MakeLabel();
+    if (IsHoleyElementsKind(kind)) {
+      // Holes are skipped during iteration.
+      STNode<Object> cond = IsDoubleElementsKind(kind)
+                                ? NumberIsFloat64Hole(element)
+                                : ReferenceEqual(element, TheHoleConstant());
+      GotoIf(cond, &next_iteration);
+
+      // The contract is that we don't leak "the hole" into "user JavaScript",
+      // so we must rename the {element} here to explicitly exclude "the hole"
+      // from the type of {element}.
+      element = TypeGuard(Type::NonInternal(), element);
+    }
+
+    {
+      STNode<Object> frame_state =
+          CreateJavaScriptBuiltinContinuationFrameState(
+              jsgraph(), shared,
+              Builtins::kArrayForEachLoopLazyDeoptContinuation, target, context,
+              checkpoint_params.WithK(next_k), checkpoint_params.kLength,
+              outer_frame_state, ContinuationFrameStateMode::LAZY);
+
+      const CallParameters& p = CallParametersOf(node_ptr()->op());
+      JSCall5(p, fncallback, this_arg, element, k, receiver, context,
+              frame_state);
+
+      effect_after_call = effect();
+      control_after_call = control();
+
+      if (is_exceptional_call) {
+        // The IfException node is appended later in this case.
+        // TODO(jgruber): Helpers for exceptional control flow.
+        IfSuccess(control_after_call);
+      }
+    }
+
+    Goto(&next_iteration);
+    Bind(&next_iteration);
+  });
+
+  // The out label is currently necessary because we generate additional,
+  // non-inline logic below.
+  // TODO(jgruber): Remove this once blocks below are gone.
+  auto out = MakeLabel();
+  Goto(&out);
+
+  // This exceptional case is merged with another one later on in order to be
+  // plugged into possibly existent handlers. Keep the control node for this
+  // purpose.
+  // TODO(jgruber): Helpers for exceptional control flow.
+  Node* control_callback_not_callable;
+  Node* effect_callback_not_callable;
+  Bind(&if_fncallback_not_callable);
+  {
+    STNode<Object> check_frame_state =
+        CreateJavaScriptBuiltinContinuationFrameState(
+            jsgraph(), shared, Builtins::kArrayForEachLoopLazyDeoptContinuation,
+            target, context, checkpoint_params.WithK(ZeroConstant()),
+            checkpoint_params.kLength, outer_frame_state,
+            ContinuationFrameStateMode::LAZY);
+
+    JSCallRuntime2(Runtime::kThrowTypeError,
+                   NumberConstant(static_cast<double>(
+                       MessageTemplate::kCalledNonCallable)),
+                   fncallback, context, check_frame_state);
+    control_callback_not_callable = control();
+    effect_callback_not_callable = effect();
+
+    if (is_exceptional_call) {
+      // The IfException node is appended later in this case.
+      // TODO(jgruber): Helpers for exceptional control flow.
+      IfSuccess(control_callback_not_callable);
+    }
+    Unreachable();
+    ConnectUnreachableToEnd();
+    InitializeEffectControl(nullptr, nullptr);
+  }
+
+  // Rewire potential exception edges.
+  if (is_exceptional_call) {
+    Node* v;
+    Node* e;
+    Node* c;
+    std::tie(v, e, c) = MergeExceptionalPaths(
+        control_callback_not_callable, effect_callback_not_callable,
+        control_after_call, effect_after_call);
+
+    advanced_reducer->ReplaceWithValueForGraphAssembler(on_exception, v, e, c);
+
+    InitializeEffectControl(nullptr, nullptr);
+  }
+
+  Bind(&out);
+  return ToTNode<Object>(UndefinedConstant());
 }
 
 #undef _
@@ -1320,17 +1576,9 @@ Reduction JSCallReducer::ReduceArrayForEach(
     return NoChange();
   }
 
-  Node* outer_frame_state = NodeProperties::GetFrameStateInput(node);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
-  Node* context = NodeProperties::GetContextInput(node);
   Node* receiver = NodeProperties::GetValueInput(node, 1);
-  Node* fncallback = node->op()->ValueInputCount() > 2
-                         ? NodeProperties::GetValueInput(node, 2)
-                         : jsgraph()->UndefinedConstant();
-  Node* this_arg = node->op()->ValueInputCount() > 3
-                       ? NodeProperties::GetValueInput(node, 3)
-                       : jsgraph()->UndefinedConstant();
 
   // Try to determine the {receiver} map.
   MapInference inference(broker(), receiver, effect);
@@ -1342,141 +1590,17 @@ Reduction JSCallReducer::ReduceArrayForEach(
     return inference.NoChange();
   }
   if (!dependencies()->DependOnNoElementsProtector()) UNREACHABLE();
-  bool const stability_dependency = inference.RelyOnMapsPreferStability(
+  const bool stability_dependency = inference.RelyOnMapsPreferStability(
       dependencies(), jsgraph(), &effect, control, p.feedback());
 
-  Node* k = jsgraph()->ZeroConstant();
-  Node* original_length = effect = graph()->NewNode(
-      simplified()->LoadField(AccessBuilder::ForJSArrayLength(kind)), receiver,
-      effect, control);
+  JSCallReducerAssembler a(jsgraph(), temp_zone(), node);
+  a.InitializeEffectControl(effect, control);
 
-  Node* checkpoint_params[] = {receiver, fncallback, this_arg, k,
-                               original_length};
-  const int stack_parameters = arraysize(checkpoint_params);
+  STNode<Object> value = a.ReduceArrayPrototypeForEach(
+      this, &inference, stability_dependency, kind, shared);
 
-  // Check whether the given callback function is callable. Note that this has
-  // to happen outside the loop to make sure we also throw on empty arrays.
-  Node* check_frame_state = CreateJavaScriptBuiltinContinuationFrameState(
-      jsgraph(), shared, Builtins::kArrayForEachLoopLazyDeoptContinuation,
-      node->InputAt(0), context, &checkpoint_params[0], stack_parameters,
-      outer_frame_state, ContinuationFrameStateMode::LAZY);
-  Node* check_fail = nullptr;
-  Node* check_throw = nullptr;
-  WireInCallbackIsCallableCheck(fncallback, context, check_frame_state, effect,
-                                &control, &check_fail, &check_throw);
-
-  // Start the loop.
-  Node* vloop = k = WireInLoopStart(k, &control, &effect);
-  Node *loop = control, *eloop = effect;
-  checkpoint_params[3] = k;
-
-  Node* continue_test =
-      graph()->NewNode(simplified()->NumberLessThan(), k, original_length);
-  Node* continue_branch = graph()->NewNode(common()->Branch(BranchHint::kNone),
-                                           continue_test, control);
-
-  Node* if_true = graph()->NewNode(common()->IfTrue(), continue_branch);
-  Node* if_false = graph()->NewNode(common()->IfFalse(), continue_branch);
-  control = if_true;
-
-  {
-    Node* frame_state = CreateJavaScriptBuiltinContinuationFrameState(
-        jsgraph(), shared, Builtins::kArrayForEachLoopEagerDeoptContinuation,
-        node->InputAt(0), context, &checkpoint_params[0], stack_parameters,
-        outer_frame_state, ContinuationFrameStateMode::EAGER);
-    effect =
-        graph()->NewNode(common()->Checkpoint(), frame_state, effect, control);
-  }
-
-  // Deopt if the map has changed during the iteration.
-  if (!stability_dependency) {
-    inference.InsertMapChecks(jsgraph(), &effect, control, p.feedback());
-  }
-
-  Node* element =
-      SafeLoadElement(kind, receiver, control, &effect, &k, p.feedback());
-  Node* next_k =
-      graph()->NewNode(simplified()->NumberAdd(), k, jsgraph()->OneConstant());
-
-  checkpoint_params[3] = next_k;
-
-  Node* hole_true = nullptr;
-  Node* hole_false = nullptr;
-  Node* effect_true = effect;
-
-  if (IsHoleyElementsKind(kind)) {
-    // Holey elements kind require a hole check and skipping of the element in
-    // the case of a hole.
-    Node* check;
-    if (IsDoubleElementsKind(kind)) {
-      check = graph()->NewNode(simplified()->NumberIsFloat64Hole(), element);
-    } else {
-      check = graph()->NewNode(simplified()->ReferenceEqual(), element,
-                               jsgraph()->TheHoleConstant());
-    }
-    Node* branch =
-        graph()->NewNode(common()->Branch(BranchHint::kFalse), check, control);
-    hole_true = graph()->NewNode(common()->IfTrue(), branch);
-    hole_false = graph()->NewNode(common()->IfFalse(), branch);
-    control = hole_false;
-
-    // The contract is that we don't leak "the hole" into "user JavaScript",
-    // so we must rename the {element} here to explicitly exclude "the hole"
-    // from the type of {element}.
-    element = effect = graph()->NewNode(
-        common()->TypeGuard(Type::NonInternal()), element, effect, control);
-  }
-
-  Node* frame_state = CreateJavaScriptBuiltinContinuationFrameState(
-      jsgraph(), shared, Builtins::kArrayForEachLoopLazyDeoptContinuation,
-      node->InputAt(0), context, &checkpoint_params[0], stack_parameters,
-      outer_frame_state, ContinuationFrameStateMode::LAZY);
-
-  control = effect = graph()->NewNode(
-      javascript()->Call(5, p.frequency(), p.feedback(),
-                         ConvertReceiverMode::kAny, p.speculation_mode(),
-                         CallFeedbackRelation::kUnrelated),
-      fncallback, this_arg, element, k, receiver, context, frame_state, effect,
-      control);
-
-  // Rewire potential exception edges.
-  Node* on_exception = nullptr;
-  if (NodeProperties::IsExceptionalCall(node, &on_exception)) {
-    RewirePostCallbackExceptionEdges(check_throw, on_exception, effect,
-                                     &check_fail, &control);
-  }
-
-  if (IsHoleyElementsKind(kind)) {
-    Node* after_call_control = control;
-    Node* after_call_effect = effect;
-    control = hole_true;
-    effect = effect_true;
-
-    control = graph()->NewNode(common()->Merge(2), control, after_call_control);
-    effect = graph()->NewNode(common()->EffectPhi(2), effect, after_call_effect,
-                              control);
-  }
-
-  WireInLoopEnd(loop, eloop, vloop, next_k, control, effect);
-
-  control = if_false;
-  effect = eloop;
-
-  // Introduce proper LoopExit and LoopExitEffect nodes to mark
-  // {loop} as a candidate for loop peeling (crbug.com/v8/8273).
-  control = graph()->NewNode(common()->LoopExit(), control, loop);
-  effect = graph()->NewNode(common()->LoopExitEffect(), effect, control);
-
-  // Wire up the branch for the case when IsCallable fails for the callback.
-  // Since {check_throw} is an unconditional throw, it's impossible to
-  // return a successful completion. Therefore, we simply connect the successful
-  // completion to the graph end.
-  Node* throw_node =
-      graph()->NewNode(common()->Throw(), check_throw, check_fail);
-  NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
-
-  ReplaceWithValue(node, jsgraph()->UndefinedConstant(), effect, control);
-  return Replace(jsgraph()->UndefinedConstant());
+  ReplaceWithValue(node, value, a.effect(), a.control());
+  return Replace(value);
 }
 
 Reduction JSCallReducer::ReduceArrayReduce(
