@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c0b6500_ccb12309",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-21T15:10:23Z",
+      "side": 1,
+      "message": "nit: local variable?",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 61
+      },
+      "revId": "06b0d26441dd5f686127661b5cdf37243d4f0c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
