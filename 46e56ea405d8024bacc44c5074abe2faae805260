@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d98859e_aa9371c8",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-21T16:54:22Z",
+      "side": 1,
+      "message": "I think this function deserves a (unit)test.",
+      "range": {
+        "startLine": 249,
+        "startChar": 19,
+        "endLine": 249,
+        "endChar": 44
+      },
+      "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d90967_273f0dd2",
+        "filename": "src/heap/off-thread-factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-21T16:54:22Z",
+      "side": 1,
+      "message": "What is the expected number of string_slots?\nstd::map has large memory overhead. Maybe unordered_map or simple vector\u003cpair\u003cAstRawString*,ObjectSlot\u003e\u003e works better here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
