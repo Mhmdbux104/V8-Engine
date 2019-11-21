@@ -109,6 +109,7 @@ class BasicBlock;
   V(NaN)                                   \
   V(NoContext)                             \
   V(Null)                                  \
+  V(One)                                   \
   V(TheHole)                               \
   V(ToNumberBuiltin)                       \
   V(True)                                  \
@@ -264,8 +265,14 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* NumberLessThan(Node* lhs, Node* rhs);
   Node* NumberAdd(Node* lhs, Node* rhs);
   Node* StringSubstring(Node* string, Node* from, Node* to);
+  Node* ObjectIsCallable(Node* value);
+  Node* CheckBounds(Node* value, Node* limit, FeedbackSource const& feedback);
+  Node* NumberIsFloat64Hole(Node* value);
 
   Node* TypeGuard(Type type, Node* value);
+  Node* Checkpoint(Node* frame_state);
+  Node* LoopExit(Node* loop_header);
+  Node* LoopExitEffect();
 
   Node* Store(StoreRepresentation rep, Node* object, Node* offset, Node* value);
   Node* Load(MachineType type, Node* object, Node* offset);
@@ -301,6 +308,9 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 
   void Branch(Node* condition, GraphAssemblerLabel<0u>* if_true,
               GraphAssemblerLabel<0u>* if_false,
+              IsSafetyCheck is_safety_check = IsSafetyCheck::kNoSafetyCheck);
+  void Branch(Node* condition, GraphAssemblerLabel<0u>* if_true,
+              GraphAssemblerLabel<0u>* if_false, BranchHint hint,
               IsSafetyCheck is_safety_check = IsSafetyCheck::kNoSafetyCheck);
 
   // Control helpers.
