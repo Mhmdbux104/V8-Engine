@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e86d564_1a2d3db5",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1286337
+      },
+      "writtenOn": "2019-11-21T16:25:07Z",
+      "side": 1,
+      "message": "Sounds good. Perhaps we could short-circuit this conditionally (when building ARM) from zlib\u0027s side, so all the callers don\u0027t have to think about this?",
+      "parentUuid": "99f657ca_684379eb",
+      "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213108de_4f65d981",
         "filename": "src/snapshot/serializer-common.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "69045243_8046a04e",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1286337
+      },
+      "writtenOn": "2019-11-21T16:25:07Z",
+      "side": 1,
+      "message": "Sorry, it isn\u0027t needed.",
+      "parentUuid": "213108de_4f65d981",
+      "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5659e296_4ad2884a",
         "filename": "src/snapshot/snapshot.h",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d344345_69e2f3d0",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1286337
+      },
+      "writtenOn": "2019-11-21T16:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5659e296_4ad2884a",
+      "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
