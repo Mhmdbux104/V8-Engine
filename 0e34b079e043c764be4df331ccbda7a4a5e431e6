@@ -16,6 +16,40 @@
       "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213108de_4f65d981",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-21T14:04:37Z",
+      "side": 1,
+      "message": "Why extern?",
+      "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5659e296_4ad2884a",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-21T14:04:37Z",
+      "side": 1,
+      "message": "Could you please add a STATIC_ASSERT(kVersionStringOffset \u003d\u003d kChecksumOffset + kUInt32Size)?",
+      "revId": "0e34b079e043c764be4df331ccbda7a4a5e431e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
