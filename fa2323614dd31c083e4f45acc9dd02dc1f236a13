@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899072f7_9a49f41c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-21T13:51:57Z",
+      "side": 1,
+      "message": "One more suggestion, a matter of taste I guess: wdyt about a ChangeOrBitcastInt32ToInt64 helper to make this more readable? Same below for Uint. Or some other code pattern with less repetition, e.g.\n\n Node* n \u003d __ Word32Shl(value, SmiShiftBitsConstant());\n return COMPRESS ? Bitcast(n) : Change(n);",
+      "revId": "fa2323614dd31c083e4f45acc9dd02dc1f236a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18171d0e_bca8a43e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4432,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-21T13:51:57Z",
+      "side": 1,
+      "message": "Logically, I think the other way around is easier to understand: ChangeInt32ToSmi would include the real impl, and ChangeIntPtrToSmi would forward to ChangeInt32ToSmi if `Is64 \u0026\u0026 31-bit-smis`.",
+      "revId": "fa2323614dd31c083e4f45acc9dd02dc1f236a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
