@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7068f0c1_46908d20",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-21T16:29:07Z",
+      "side": 1,
+      "message": "We can use \nCodePageMemoryModificationScope modification_scope(code);\nwithout ifdefs",
+      "range": {
+        "startLine": 1069,
+        "startChar": 2,
+        "endLine": 1070,
+        "endChar": 60
+      },
+      "revId": "e5712edc9978e9a671e1d9036631832ea23b5dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
