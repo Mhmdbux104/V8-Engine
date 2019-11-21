@@ -216,16 +216,16 @@ class V8_EXPORT_PRIVATE Debug {
   // Debug event triggers.
   void OnDebugBreak(Handle<FixedArray> break_points_hit);
 
-  void OnThrow(Handle<Object> exception);
+  bool OnThrow(Handle<Object> exception);
   void OnPromiseReject(Handle<Object> promise, Handle<Object> value);
   void OnCompileError(Handle<Script> script);
   void OnAfterCompile(Handle<Script> script);
 
-  void HandleDebugBreak(IgnoreBreakMode ignore_break_mode);
+  bool HandleDebugBreak(IgnoreBreakMode ignore_break_mode);
 
   // The break target may not be the top-most frame, since we may be
   // breaking before entering a function that cannot contain break points.
-  void Break(JavaScriptFrame* frame, Handle<JSFunction> break_target);
+  bool Break(JavaScriptFrame* frame, Handle<JSFunction> break_target);
 
   // Scripts handling.
   Handle<FixedArray> GetLoadedScripts();
@@ -236,6 +236,8 @@ class V8_EXPORT_PRIVATE Debug {
   void ClearBreakPoint(Handle<BreakPoint> break_point);
   void ChangeBreakOnException(ExceptionBreakType type, bool enable);
   bool IsBreakOnException(ExceptionBreakType type);
+
+  void SetTerminateOnResume();
 
   bool SetBreakPointForScript(Handle<Script> script, Handle<String> condition,
                               int* source_position, int* id);
@@ -413,7 +415,7 @@ class V8_EXPORT_PRIVATE Debug {
 
   bool IsExceptionBlackboxed(bool uncaught);
 
-  void OnException(Handle<Object> exception, Handle<Object> promise,
+  bool OnException(Handle<Object> exception, Handle<Object> promise,
                    v8::debug::ExceptionType exception_type);
 
   void ProcessCompileEvent(bool has_compile_error, Handle<Script> script);
@@ -564,13 +566,18 @@ class DebugScope {
   explicit DebugScope(Debug* debug);
   ~DebugScope();
 
+  bool should_terminate_on_resume() const { return terminate_on_resume; }
+  void set_terminate_on_resume();
+
  private:
   Isolate* isolate() { return debug_->isolate_; }
 
   Debug* debug_;
-  DebugScope* prev_;               // Previous scope if entered recursively.
+  DebugScope* prev_;  // Previous DebugScope* if entered recursively.
   StackFrameId break_frame_id_;    // Previous break frame id.
   PostponeInterruptsScope no_interrupts_;
+  // This is used as a boolean.
+  bool terminate_on_resume = false;
 };
 
 // This scope is used to handle return values in nested debug break points.

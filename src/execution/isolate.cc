@@ -1562,8 +1562,13 @@ Object Isolate::Throw(Object raw_exception, MessageLocation* location) {
   thread_local_top()->rethrowing_message_ = false;
 
   // Notify debugger of exception.
+  bool terminate_on_resume = false;
   if (is_catchable_by_javascript(raw_exception)) {
-    debug()->OnThrow(exception);
+    terminate_on_resume = debug()->OnThrow(exception);
+  }
+
+  if (terminate_on_resume) {
+    return TerminateExecution();
   }
 
   // Generate the message if required.
