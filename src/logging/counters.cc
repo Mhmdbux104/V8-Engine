@@ -125,7 +125,7 @@ Counters::Counters(Isolate* isolate)
       STATS_COUNTER_TS_LIST(SC)
 #undef SC
       // clang format on
-      runtime_call_stats_(),
+      runtime_call_stats_(false),
       worker_thread_runtime_call_stats_() {
   static const struct {
     Histogram Counters::*member;
@@ -426,7 +426,8 @@ void RuntimeCallTimer::Snapshot() {
   Resume(now);
 }
 
-RuntimeCallStats::RuntimeCallStats() : in_use_(false) {
+RuntimeCallStats::RuntimeCallStats(bool is_for_worker_thread)
+    : in_use_(false), is_for_worker_thread_(is_for_worker_thread) {
   static const char* const kNames[] = {
 #define CALL_BUILTIN_COUNTER(name) "GC_" #name,
       FOR_EACH_GC_COUNTER(CALL_BUILTIN_COUNTER)  //
@@ -446,10 +447,40 @@ RuntimeCallStats::RuntimeCallStats() : in_use_(false) {
 #define CALL_BUILTIN_COUNTER(name) #name,
       FOR_EACH_HANDLER_COUNTER(CALL_BUILTIN_COUNTER)  //
 #undef CALL_BUILTIN_COUNTER
+#define THREAD_SPECIFIC_COUNTER(name) #name,
+      FOR_EACH_THREAD_SPECIFIC_COUNTER(THREAD_SPECIFIC_COUNTER)  //
+#undef THREAD_SPECIFIC_COUNTER
   };
   for (int i = 0; i < kNumberOfCounters; i++) {
     this->counters_[i] = RuntimeCallCounter(kNames[i]);
   }
+}
+
+namespace {
+constexpr RuntimeCallCounterId FirstCounter(RuntimeCallCounterId first, ...) {
+  return first;
+}
+constexpr RuntimeCallCounterId kFirstThreadSpecificCounter =
+#define THREAD_SPECIFIC_COUNTER(name) k##name,
+    FirstCounter(FOR_EACH_THREAD_SPECIFIC_COUNTER(THREAD_SPECIFIC_COUNTER) 0);
+#undef THREAD_SPECIFIC_COUNTER
+}  // namespace
+
+bool RuntimeCallStats::IsThreadSpecificCounterId(RuntimeCallCounterId id) {
+#define THREAD_SPECIFIC_COUNTER(name) +1
+  constexpr int count =
+      0 FOR_EACH_THREAD_SPECIFIC_COUNTER(THREAD_SPECIFIC_COUNTER);
+  constexpr auto last_counter = static_cast<RuntimeCallCounterId>(
+      kFirstThreadSpecificCounter + count - 1);
+#undef THREAD_SPECIFIC_COUNTER
+  // Check that it's in the range of the thread-specific counters and also
+  // that it's not one of the background counters.
+  return id >= kFirstThreadSpecificCounter && id <= last_counter;
+}
+
+bool RuntimeCallStats::IsMainThreadSpecificCounterId(RuntimeCallCounterId id) {
+  return IsThreadSpecificCounterId(id) &&
+         (id - kFirstThreadSpecificCounter) % 2 == 0;
 }
 
 void RuntimeCallStats::Enter(RuntimeCallTimer* timer,
@@ -551,7 +582,7 @@ base::Thread::LocalStorageKey WorkerThreadRuntimeCallStats::GetKey() {
 RuntimeCallStats* WorkerThreadRuntimeCallStats::NewTable() {
   DCHECK(TracingFlags::is_runtime_stats_enabled());
   std::unique_ptr<RuntimeCallStats> new_table =
-      std::make_unique<RuntimeCallStats>();
+      std::make_unique<RuntimeCallStats>(true);
   RuntimeCallStats* result = new_table.get();
 
   base::MutexGuard lock(&mutex_);
