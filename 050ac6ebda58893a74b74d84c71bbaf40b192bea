@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f00b23c3_974b8120",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-11-21T09:31:32Z",
+      "side": 1,
+      "message": "Yes, I found a few more builders.",
+      "parentUuid": "6bc65686_4a7cb8ea",
+      "range": {
+        "startLine": 1096,
+        "startChar": 15,
+        "endLine": 1096,
+        "endChar": 18
+      },
+      "revId": "050ac6ebda58893a74b74d84c71bbaf40b192bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "683880f0_edd6a561",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "050ac6ebda58893a74b74d84c71bbaf40b192bea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760401b8_e3ca7928",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2019-11-21T09:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683880f0_edd6a561",
+      "revId": "050ac6ebda58893a74b74d84c71bbaf40b192bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
