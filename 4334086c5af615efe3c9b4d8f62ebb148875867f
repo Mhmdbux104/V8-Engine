@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "268913a2_786b569a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-21T13:07:22Z",
+      "side": 1,
+      "message": "Let\u0027s null it out after the ExecuteJobImpl finishes so we don\u0027t accidentally use it afterwards when we do the finalization on the main thread.",
+      "revId": "4334086c5af615efe3c9b4d8f62ebb148875867f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ae6df16_8f18bfd9",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 4
@@ -18,6 +35,53 @@
         "startChar": 6,
         "endLine": 3147,
         "endChar": 14
+      },
+      "revId": "4334086c5af615efe3c9b4d8f62ebb148875867f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e864239_a05e1e21",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-21T13:07:22Z",
+      "side": 1,
+      "message": "Let\u0027s just add a Flag in OptimizedCompilationInfo for is_optimize_on_background_thread which is set in GetOptimizedCodeLater, that should cover all cases where we are in a background and is easy to interrogate here.",
+      "parentUuid": "9ae6df16_8f18bfd9",
+      "range": {
+        "startLine": 3145,
+        "startChar": 6,
+        "endLine": 3147,
+        "endChar": 14
+      },
+      "revId": "4334086c5af615efe3c9b4d8f62ebb148875867f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d03028_f4374a2c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-21T13:07:22Z",
+      "side": 1,
+      "message": "nit - OptimizeAssembleCode",
+      "range": {
+        "startLine": 3148,
+        "startChar": 29,
+        "endLine": 3148,
+        "endChar": 45
       },
       "revId": "4334086c5af615efe3c9b4d8f62ebb148875867f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
