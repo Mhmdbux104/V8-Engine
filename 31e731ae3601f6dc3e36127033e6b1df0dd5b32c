@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feda9293_b75f470a",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-11-21T15:22:27Z",
+      "side": 1,
+      "message": "Can this be a const char*? I think you can avoid constructing std::string\u0027s here.",
+      "range": {
+        "startLine": 1022,
+        "startChar": 0,
+        "endLine": 1022,
+        "endChar": 31
+      },
+      "revId": "31e731ae3601f6dc3e36127033e6b1df0dd5b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
