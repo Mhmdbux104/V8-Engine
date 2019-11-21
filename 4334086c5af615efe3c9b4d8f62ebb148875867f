@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ae6df16_8f18bfd9",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-21T12:47:17Z",
+      "side": 1,
+      "message": "this is tricky to determine as these jobs don\u0027t know what thread they\u0027re on.\n\nI could probably get hold of the thread ID via TLS and compare that but it\u0027s kind of ugly. I guess ideally the tasks would collect this info when they started on a thread and we\u0027d just query that.\n\nThen we\u0027d have some convenience function\nRuntimeCallStats::CounterIdForThread(RuntimeCallCounterId base_id, bool is_background)",
+      "range": {
+        "startLine": 3145,
+        "startChar": 6,
+        "endLine": 3147,
+        "endChar": 14
+      },
+      "revId": "4334086c5af615efe3c9b4d8f62ebb148875867f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
