@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c93c3835_042680b9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-21T17:21:49Z",
+      "side": 1,
+      "message": "SGTM. Done.",
+      "parentUuid": "899072f7_9a49f41c",
+      "revId": "fa2323614dd31c083e4f45acc9dd02dc1f236a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18171d0e_bca8a43e",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-21T13:51:57Z",
       "side": 1,
       "message": "Logically, I think the other way around is easier to understand: ChangeInt32ToSmi would include the real impl, and ChangeIntPtrToSmi would forward to ChangeInt32ToSmi if `Is64 \u0026\u0026 31-bit-smis`.",
+      "revId": "fa2323614dd31c083e4f45acc9dd02dc1f236a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5a8136_411d476a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4432,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-21T17:21:49Z",
+      "side": 1,
+      "message": "Do you mind if we leave this for a cleanup follow-up CL? ChangeIntPtrToSmi is already called below for the non \"machine()-\u003eIs64() \u0026\u0026 SmiValuesAre31Bits()\" case. It\u0027s not going to be hard to implement but it will make some noise in the diff.",
+      "parentUuid": "18171d0e_bca8a43e",
       "revId": "fa2323614dd31c083e4f45acc9dd02dc1f236a13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
