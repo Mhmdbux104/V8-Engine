@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "556064e8_04ccfa19",
+        "filename": "test/cctest/wasm/test-run-wasm-bulk-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-21T08:42:07Z",
+      "side": 1,
+      "message": "This does not look like a good change. `v` is the sentinel value that we try to write to memory. If `v \u003d\u003d 0`, then the sentinel value is the same as the value that is already in memory, and we cannot distinguish what happened. Instead you want to keep the sentinel value the same, but check below that it did not get written to memory:\n\nCheckMemoryEquals(\u0026r.builder(), kWasmPageSize - 6, {0, 0, 0, 0, 0, 0});",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 19
+      },
+      "revId": "b93f8dcc930bde44e9fd2cc2c7b7757050482b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
