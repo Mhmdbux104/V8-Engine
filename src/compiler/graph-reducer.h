@@ -90,6 +90,11 @@ class AdvancedReducer : public Reducer {
 
   explicit AdvancedReducer(Editor* editor) : editor_(editor) {}
 
+  void ReplaceWithValueForGraphAssembler(Node* node, Node* value, Node* effect,
+                                         Node* control) {
+    ReplaceWithValue(node, value, effect, control);
+  }
+
  protected:
   // Helper functions for subclasses to produce reductions for a node.
   static Reduction Replace(Node* node) { return Reducer::Replace(node); }
