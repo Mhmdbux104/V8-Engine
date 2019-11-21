@@ -19,7 +19,9 @@ namespace {
 FrameStateFunctionInfo const* GetFunctionInfo(Node* checkpoint) {
   DCHECK_EQ(IrOpcode::kCheckpoint, checkpoint->opcode());
   Node* frame_state = NodeProperties::GetFrameStateInput(checkpoint);
-  return FrameStateInfoOf(frame_state->op()).function_info();
+  return frame_state->opcode() == IrOpcode::kFrameState
+             ? FrameStateInfoOf(frame_state->op()).function_info()
+             : nullptr;
 }
 
 // The given checkpoint is redundant if it is effect-wise dominated by another
@@ -39,7 +41,8 @@ bool IsRedundantCheckpoint(Node* node) {
   while (effect->op()->HasProperty(Operator::kNoWrite) &&
          effect->op()->EffectInputCount() == 1) {
     if (effect->opcode() == IrOpcode::kCheckpoint) {
-      return GetFunctionInfo(effect) == function_info;
+      return GetFunctionInfo(effect) == function_info &&
+             function_info != nullptr;
     }
     effect = NodeProperties::GetEffectInput(effect);
   }
