@@ -181,6 +181,24 @@
     },
     {
       "key": {
+        "uuid": "8eecf8d3_d7a462ec",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-21T13:11:02Z",
+      "side": 1,
+      "message": "It is my understanding that bits are always hand off in bitcasts.\n\nIs it okay to zap here? We haven\u0027t done it yet on this file. In fact, there is no debug code path in it.",
+      "parentUuid": "81fbbcc1_22e360de",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eaecdb9_ca8211a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -300,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "d1b1cde1_45b49d75",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-21T13:11:02Z",
+      "side": 1,
+      "message": "Added this case too since I updated the name to BitcastWord32ToWord64.",
+      "parentUuid": "514805b9_86e30ead",
+      "range": {
+        "startLine": 4427,
+        "startChar": 14,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5865b4a5_79afb20e",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 6
@@ -404,6 +446,24 @@
       "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821a6026_971e6e57",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-21T13:11:02Z",
+      "side": 1,
+      "message": "Updated name to BitcastWord32ToWord64.",
+      "parentUuid": "ff6c5966_a7c7a68e",
+      "revId": "8b917c5cb2ccab80301ebea8af984e66fbeb6f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
