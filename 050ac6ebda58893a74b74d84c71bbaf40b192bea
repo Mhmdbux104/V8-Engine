@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bc65686_4a7cb8ea",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-21T09:11:27Z",
+      "side": 1,
+      "message": "There are some more stand-alone builders on FYI. They are not sorted right here, but you can find them when looking at milo cfg file and check the FYI console.",
+      "range": {
+        "startLine": 1096,
+        "startChar": 15,
+        "endLine": 1096,
+        "endChar": 18
+      },
+      "revId": "050ac6ebda58893a74b74d84c71bbaf40b192bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "683880f0_edd6a561",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-21T09:11:27Z",
+      "side": 1,
+      "message": "Add this one too?",
+      "revId": "050ac6ebda58893a74b74d84c71bbaf40b192bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
