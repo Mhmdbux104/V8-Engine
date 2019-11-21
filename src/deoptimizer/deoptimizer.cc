@@ -272,8 +272,8 @@ class ActivationsFinder : public ThreadVisitor {
 // and replace pc on the stack for codes marked for deoptimization.
 void Deoptimizer::DeoptimizeMarkedCodeForContext(NativeContext native_context) {
   DisallowHeapAllocation no_allocation;
-
   Isolate* isolate = native_context.GetIsolate();
+
   Code topmost_optimized_code;
   bool safe_to_deopt_topmost_optimized_code = false;
 #ifdef DEBUG
