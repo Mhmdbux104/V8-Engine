@@ -626,7 +626,7 @@ DEFINE_BOOL(
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
 
 // Favor memory over execution speed.
-DEFINE_BOOL(optimize_for_size, false,
+DEFINE_BOOL(optimize_for_size, true,
             "Enables optimizations which favor memory size over execution "
             "speed")
 DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, 1)
