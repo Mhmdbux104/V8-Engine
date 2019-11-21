@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb5cf5e0_30b62b20",
+        "filename": "tools/turbolizer/src/turbo-visualizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-11-21T14:45:03Z",
+      "side": 0,
+      "message": "100 felt a bit too much. Willing to change it back to 100 if it\u0027s important to keep it.",
+      "range": {
+        "startLine": 21,
+        "startChar": 52,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "25a4f4d997e638f5c594b1693d85907717a89f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
