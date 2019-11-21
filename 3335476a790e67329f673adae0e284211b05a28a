@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3411a98b_8c097789",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-21T18:37:55Z",
+      "side": 1,
+      "message": "This ugly guy here is supposed to help us resolve other types, e.g. Managed\u003c\u003e, which should enable fixing https://bugs.chromium.org/p/v8/issues/detail?id\u003d9321#c13.",
+      "range": {
+        "startLine": 128,
+        "startChar": 24,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "3335476a790e67329f673adae0e284211b05a28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
