@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f9bbe59_a1e8280b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-21T15:49:40Z",
+      "side": 1,
+      "message": "I like the word Blueprint too, already in my mind it maps to SFI+Vector[+context].",
+      "parentUuid": "1c89e57c_db4a4dd0",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3c76d1c_d26c380f",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -134,6 +158,23 @@
         "endLine": 2037,
         "endChar": 55
       },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c9bc73_21a05bee",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-21T15:49:40Z",
+      "side": 1,
+      "message": "+1, thx for the trace.",
       "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -293,6 +334,30 @@
       "side": 1,
       "message": "\"Reset\" can mean a lot of things, so a comment of the purpose at least might be useful.",
       "parentUuid": "6820d37b_8d002b4d",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb035a0_0c8a2152",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-21T15:49:40Z",
+      "side": 1,
+      "message": "I notice we are using it in place of the former convention: Clear(); Add(...);. \n\nI think EnsureAllocated, EnsureShareable, CopyToParentZone... are a sufficiently rich vocabulary as to warrant a large comment atop the Hint class. Maybe make plain the tension between these realities:\n1) continual recursion in serialization (child/parent zone boundaries),\n2) the need to \"spread\" this feedback back into parent zones,\n3) the need to save memory",
+      "parentUuid": "1294593c_ee7a5395",
       "range": {
         "startLine": 130,
         "startChar": 7,
