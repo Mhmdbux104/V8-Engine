@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a83bef8_d8686855",
+        "filename": "src/torque/cfg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-21T09:03:50Z",
+      "side": 1,
+      "message": "This results in a quadratic algorithm. It\u0027s probably OK, but it would be more efficient to mark all the blocks we want to erase and then to unplace\nthem in one go. You could achieve this by passing a predicate/set to UnplaceBlock(s), since you already have all of them at once. You could use a lambda and std::remove_if.",
+      "revId": "0ca63d4bfaa599a5415e3c6c7b1a6bf17c058007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
