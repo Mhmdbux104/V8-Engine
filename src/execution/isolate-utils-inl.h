@@ -23,6 +23,9 @@ inline Isolate* GetIsolateForPtrCompr(HeapObject object) {
 }
 
 V8_INLINE Heap* GetHeapFromWritableObject(HeapObject object) {
+#ifdef V8_ENABLE_THIRD_PARTY_HEAP
+  return GetIsolateFromWritableObject(object)->heap();
+#endif
 #ifdef V8_COMPRESS_POINTERS
   return GetIsolateFromWritableObject(object)->heap();
 #else
@@ -33,6 +36,9 @@ V8_INLINE Heap* GetHeapFromWritableObject(HeapObject object) {
 }
 
 V8_INLINE Isolate* GetIsolateFromWritableObject(HeapObject object) {
+#ifdef V8_ENABLE_THIRD_PARTY_HEAP
+  return Heap::GetIsolateFromWritableObject(object);
+#endif
 #ifdef V8_COMPRESS_POINTERS
   Isolate* isolate = Isolate::FromRoot(GetIsolateRoot(object.ptr()));
   DCHECK_NOT_NULL(isolate);
@@ -43,6 +49,10 @@ V8_INLINE Isolate* GetIsolateFromWritableObject(HeapObject object) {
 }
 
 V8_INLINE bool GetIsolateFromHeapObject(HeapObject object, Isolate** isolate) {
+#ifdef V8_ENABLE_THIRD_PARTY_HEAP
+  *isolate = Heap::GetIsolateFromWritableObject(object);
+  return true;
+#endif
 #ifdef V8_COMPRESS_POINTERS
   *isolate = GetIsolateFromWritableObject(object);
   return true;
