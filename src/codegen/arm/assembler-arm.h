@@ -294,6 +294,30 @@ class NeonListOperand {
   int register_count_;
 };
 
+// Class NeonListOperand represents a list of NEON registers
+class NeonListOperand2 {
+ public:
+  explicit NeonListOperand2(QwNeonRegister q_reg)
+      : base_(q_reg.low()), register_count_(2) {}
+  DoubleRegister base() const { return base_; }
+  int register_count() { return register_count_; }
+  int T() const {
+    switch (register_count_) {
+      default:
+        UNREACHABLE();
+      // Fall through.
+      case 1:
+        return 0;
+      case 2:
+        return 1;
+    }
+  }
+
+ private:
+  DoubleRegister base_;
+  int register_count_;
+};
+
 class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
  public:
   // Create an assembler. Instructions and relocation information are emitted
@@ -839,6 +863,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // All these APIs support D0 to D31 and Q0 to Q15.
   void vld1(NeonSize size, const NeonListOperand& dst,
             const NeonMemOperand& src);
+  void vld1r(NeonSize size, const NeonListOperand2& dst,
+             const NeonMemOperand& src);
   void vst1(NeonSize size, const NeonListOperand& src,
             const NeonMemOperand& dst);
   // dt represents the narrower type
