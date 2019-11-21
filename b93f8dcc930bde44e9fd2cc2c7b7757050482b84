@@ -22,6 +22,30 @@
       "revId": "b93f8dcc930bde44e9fd2cc2c7b7757050482b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6213a17a_34a0cdf7",
+        "filename": "test/cctest/wasm/test-run-wasm-bulk-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2019-11-21T12:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556064e8_04ccfa19",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 19
+      },
+      "revId": "b93f8dcc930bde44e9fd2cc2c7b7757050482b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
