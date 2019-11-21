@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cce19dea_fd539127",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-21T14:01:26Z",
+      "side": 1,
+      "message": "Update commit message please",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "6f38756c913741f7ee3cdafb697867437736023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf3f658_6fd07cd8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-21T14:01:26Z",
+      "side": 1,
+      "message": "I just realized we sometimes do this on the main thread (e.g., during Stop()). Perhaps we just pass whether we are on main thread or background thread to FinalizeJobImpl directly? An alternative would be to have a field on RuntimeCallStats which states whether it is the main thread or a worker, and use that one to select the appropriate counter? If we did that we could maybe followup with your approach that automatically chooses the correct counter based on the table, WDYT?",
+      "revId": "6f38756c913741f7ee3cdafb697867437736023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
