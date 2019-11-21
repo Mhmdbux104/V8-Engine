@@ -74,8 +74,6 @@ export class Resizer {
   right: HTMLElement;
   sepLeft: number;
   sepRight: number;
-  sepLeftSnap: number;
-  sepRightSnap: number;
   panesUpdatedCallback: () => void;
   resizerRight: d3.Selection<HTMLDivElement, any, any, any>;
   resizerLeft: d3.Selection<HTMLDivElement, any, any, any>;
@@ -91,8 +89,6 @@ export class Resizer {
     resizer.right = document.getElementById(C.GENERATED_PANE_ID);
     resizer.resizerLeft = d3.select('#resizer-left');
     resizer.resizerRight = d3.select('#resizer-right');
-    resizer.sepLeftSnap = 0;
-    resizer.sepRightSnap = 0;
     // Set default sizes, if they weren't set.
     if (window.sessionStorage.getItem("source-pane-percent") === null) {
       window.sessionStorage.setItem("source-pane-percent", `${this.SOURCE_PANE_DEFAULT_PERCENT}`);
@@ -112,9 +108,6 @@ export class Resizer {
       .on('start', function () {
         resizer.resizerLeft.classed("dragged", true);
         const x = d3.mouse(this.parentElement)[0];
-        if (x > deadWidth) {
-          resizer.sepLeftSnap = resizer.sepLeft;
-        }
       })
       .on('end', function () {
         // Snap if dragged all the way to the left.
@@ -136,9 +129,6 @@ export class Resizer {
       .on('start', function () {
         resizer.resizerRight.classed("dragged", true);
         const x = d3.mouse(this.parentElement)[0];
-        if (x < (document.body.getBoundingClientRect().width - deadWidth)) {
-          resizer.sepRightSnap = resizer.sepRight;
-        }
       })
       .on('end', function () {
         // Snap if dragged all the way to the right.
