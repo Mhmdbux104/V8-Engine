@@ -65,7 +65,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     kTraceHeapBroker = 1 << 18,
     kWasmRuntimeExceptionSupport = 1 << 19,
     kTurboControlFlowAwareAllocation = 1 << 20,
-    kTurboPreprocessRanges = 1 << 21
+    kTurboPreprocessRanges = 1 << 21,
+    kOptimizedOnBackgroundThread = 1 << 22,
   };
 
   // Construct a compilation info for optimized compilation.
@@ -201,6 +202,13 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   }
 
   bool trace_heap_broker_enabled() const { return GetFlag(kTraceHeapBroker); }
+
+  void MarkAsOptimizeOnBackgroundThread() {
+    SetFlag(kOptimizedOnBackgroundThread);
+  }
+  bool is_optimize_on_background_thread() {
+    return GetFlag(kOptimizedOnBackgroundThread);
+  }
 
   // Code getters and setters.
 
