@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d4fe3f0_7a99b9df",
+        "filename": "test/mjsunit/regress/regress-crbug-1024282.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T08:53:03Z",
+      "side": 1,
+      "message": "Please simplify just a little bit. assertThrows and executeCode can perhaps be removed altogether.",
+      "revId": "3e4d3596fa99fc2fc9ec22e005b2092015d85b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8548c793_d7b5ff37",
         "filename": "test/mjsunit/regress/regress-crbug-1024282.js",
         "patchSetId": 1
