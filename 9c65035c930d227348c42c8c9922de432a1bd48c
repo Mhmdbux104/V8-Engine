@@ -16,6 +16,24 @@
       "revId": "9c65035c930d227348c42c8c9922de432a1bd48c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ebcd9a_2cec858a",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-22T18:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704b9ddb_a70828fb",
+      "revId": "9c65035c930d227348c42c8c9922de432a1bd48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
