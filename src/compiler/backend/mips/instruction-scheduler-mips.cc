@@ -56,6 +56,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kMipsF64x2ExtractLane:
     case kMipsF64x2ReplaceLane:
     case kMipsI64x2Neg:
+    case kMipsI64x2Shl:
+    case kMipsI64x2ShrS:
+    case kMipsI64x2ShrU:
     case kMipsF32x4Abs:
     case kMipsF32x4Add:
     case kMipsF32x4AddHoriz:
