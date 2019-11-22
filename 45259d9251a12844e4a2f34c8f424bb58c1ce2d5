@@ -16,6 +16,24 @@
       "revId": "45259d9251a12844e4a2f34c8f424bb58c1ce2d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667f92df_19c2739d",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2019-11-22T12:00:58Z",
+      "side": 1,
+      "message": "I fixed the dead code issue.    I agree that it would be great to flag an error for any feature unsupported by the third party heap (eg write barriers, etc).   I\u0027m not sure the best way to do this.  Will discuss with Ulan.",
+      "parentUuid": "0f27f1fa_cf8e8b42",
+      "revId": "45259d9251a12844e4a2f34c8f424bb58c1ce2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
