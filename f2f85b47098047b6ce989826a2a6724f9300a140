@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f8bb84_569b2522",
+        "filename": "src/codegen/arm/cpu-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-11-22T16:42:54Z",
+      "side": 1,
+      "message": "Taking a look around there seems to be a `arm_sync_icache()` wrapper to do this: https://reviews.freebsd.org/D20906 and that would be compatible with OpenBSD as well maybe https://man.openbsd.org/arm_sync_icache.2. Should we use that instead?",
+      "revId": "f2f85b47098047b6ce989826a2a6724f9300a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
