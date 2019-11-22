@@ -151,6 +151,24 @@
       "revId": "223b3454ba3605a420da2316a1afd4a85320d734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ee7143_84054eee",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T09:51:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e73fc0f9_7e2b9b74",
+      "revId": "223b3454ba3605a420da2316a1afd4a85320d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
