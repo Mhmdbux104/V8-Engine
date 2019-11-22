@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0eccdcb_f37139a1",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-22T15:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5622cee0_3bf6e5e9",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 26
+      },
+      "revId": "902159c3b5cb198cae75f70d3a7275b13a13877e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4714299d_2722d1a4",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "902159c3b5cb198cae75f70d3a7275b13a13877e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4169cf4b_bc534b43",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-22T15:33:32Z",
+      "side": 1,
+      "message": "I added a comment to ExtractHandlerContext.",
+      "parentUuid": "4714299d_2722d1a4",
+      "range": {
+        "startLine": 447,
+        "startChar": 25,
+        "endLine": 447,
+        "endChar": 46
+      },
+      "revId": "902159c3b5cb198cae75f70d3a7275b13a13877e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
