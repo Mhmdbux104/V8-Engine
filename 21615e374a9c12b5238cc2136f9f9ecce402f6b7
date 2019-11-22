@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe4604ad_dd2aee6b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-22T13:40:28Z",
+      "side": 1,
+      "message": "I think you can use __ IntPtrConstant instead.\nBTW, I\u0027d not be surprised if the TurboFan will optimize this AND operation away. If it does then you may consider trying to use (uintptr_t{-1} \u003e\u003e 1) on 64-bit architectures.\nCould you please check the generated code?",
+      "revId": "21615e374a9c12b5238cc2136f9f9ecce402f6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
