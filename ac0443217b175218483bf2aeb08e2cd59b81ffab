@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5ea7fc88_cc11083e",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-22T11:53:24Z",
+      "side": 1,
+      "message": "Let\u0027s defer that to another CL as they don\u0027t appear to have a consistent naming pattern.",
+      "parentUuid": "29a0261a_9f3a8e6f",
+      "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac614484_9d051700",
         "filename": "src/logging/counters.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb6147f_c3e862a6",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-22T11:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac614484_9d051700",
+      "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a6aca0_69511579",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-22T11:53:24Z",
+      "side": 1,
+      "message": "Renamed to IsCounterIsAppropriateForThread",
+      "parentUuid": "b870a695_4c609157",
+      "range": {
+        "startLine": 1118,
+        "startChar": 7,
+        "endLine": 1118,
+        "endChar": 43
+      },
+      "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
