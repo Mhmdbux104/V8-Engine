@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704b9ddb_a70828fb",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T17:17:28Z",
+      "side": 1,
+      "message": "Can you add a TODO that we should make BackGround Only counters and ensure that all other counters are only ever used on the main isolate thread?",
+      "revId": "9c65035c930d227348c42c8c9922de432a1bd48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
