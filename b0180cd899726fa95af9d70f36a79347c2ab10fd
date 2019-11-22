@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69ed32b2_5daa155a",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T15:30:32Z",
+      "side": 1,
+      "message": "Can we make this an enum instead",
+      "range": {
+        "startLine": 429,
+        "startChar": 35,
+        "endLine": 429,
+        "endChar": 62
+      },
+      "revId": "b0180cd899726fa95af9d70f36a79347c2ab10fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d718ab7c_42b39368",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T15:30:32Z",
+      "side": 1,
+      "message": "Please do the define before the constexpr and leave a newline between the functions",
+      "revId": "b0180cd899726fa95af9d70f36a79347c2ab10fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d94b43_ee5eeda4",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T15:30:32Z",
+      "side": 1,
+      "message": "Delete please",
+      "revId": "b0180cd899726fa95af9d70f36a79347c2ab10fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37ff848_a2ab07f3",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T15:30:32Z",
+      "side": 1,
+      "message": "HasThreadSpecificCounterVariants",
+      "range": {
+        "startLine": 1113,
+        "startChar": 11,
+        "endLine": 1113,
+        "endChar": 42
+      },
+      "revId": "b0180cd899726fa95af9d70f36a79347c2ab10fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c281c254_c7646018",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T15:30:32Z",
+      "side": 1,
+      "message": "nit newline",
+      "revId": "b0180cd899726fa95af9d70f36a79347c2ab10fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89b2686_31c5a042",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T15:30:32Z",
+      "side": 1,
+      "message": "IsCounterIsAppropriateForThread(counter_id); out of if",
+      "revId": "b0180cd899726fa95af9d70f36a79347c2ab10fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
