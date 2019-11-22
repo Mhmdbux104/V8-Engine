@@ -266,8 +266,13 @@ TEST(ModuleEvaluationError1) {
       Local<Value> exception = module->GetException();
       CHECK(exception->StrictEquals(v8_str("boom")));
       ExpectInt32("Object.x", 1);
-      CHECK(inner_try_catch.HasCaught());
-      CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
+      if (i::FLAG_harmony_top_level_await) {
+        // Top level await never throws.
+        CHECK(!inner_try_catch.HasCaught());
+      } else {
+        CHECK(inner_try_catch.HasCaught());
+        CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
+      }
     }
 
     MaybeLocal<Value> result_2;
@@ -349,8 +354,13 @@ TEST(ModuleEvaluationError2) {
       CHECK_EQ(Module::kErrored, failure_module->GetStatus());
       Local<Value> exception = failure_module->GetException();
       CHECK(exception->StrictEquals(v8_str("boom")));
-      CHECK(inner_try_catch.HasCaught());
-      CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
+      if (i::FLAG_harmony_top_level_await) {
+        // Top level await never throws.
+        CHECK(!inner_try_catch.HasCaught());
+      } else {
+        CHECK(inner_try_catch.HasCaught());
+        CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
+      }
     }
 
     Local<String> dependent_text =

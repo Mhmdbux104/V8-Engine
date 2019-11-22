@@ -2338,8 +2338,16 @@ MaybeLocal<Value> Module::Evaluate(Local<Context> context) {
   CHECK_GE(self->status(), i::Module::kInstantiated);
 
   Local<Value> result;
-  has_pending_exception = !ToLocal(i::Module::Evaluate(isolate, self), &result);
-  RETURN_ON_FAILED_EXECUTION(Value);
+  if (i::FLAG_harmony_top_level_await) {
+    // With top level await, we always return a promise. In the event of an
+    // exception, this promise will be rejected.
+    TryCatch try_catch(context->GetIsolate());
+    CHECK(ToLocal(i::Module::Evaluate(isolate, self), &result));
+  } else {
+    has_pending_exception =
+        !ToLocal(i::Module::Evaluate(isolate, self), &result);
+    RETURN_ON_FAILED_EXECUTION(Value);
+  }
   RETURN_ESCAPED(result);
 }
 
