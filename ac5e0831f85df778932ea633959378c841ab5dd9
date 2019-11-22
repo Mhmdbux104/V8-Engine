@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd0741b0_9b73db54",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-11-22T00:59:20Z",
+      "side": 1,
+      "message": "Would 0U or 0u work here instead of the cast?",
+      "range": {
+        "startLine": 2918,
+        "startChar": 26,
+        "endLine": 2918,
+        "endChar": 52
+      },
+      "revId": "ac5e0831f85df778932ea633959378c841ab5dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
