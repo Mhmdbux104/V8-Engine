@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b3644bc_b918fab7",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T08:33:40Z",
+      "side": 1,
+      "message": "I think this code gets a lot more readable if you work with early exits:\n\nif (!...) {\n  llvm::errs() \u003c\u003c \"foo\\n\";\n  return nullptr;\n}\n\n...",
+      "revId": "223b3454ba3605a420da2316a1afd4a85320d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a39401_49f0a5bd",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T08:33:40Z",
+      "side": 1,
+      "message": "I think this code gets a lot more readable if you work more with early exits, as you already do in other part of this method:\n\nif (!...) {\n  llvm::errs() \u003c\u003c \"foo\\n\";\n  return nullptr;\n}\n\n...",
+      "range": {
+        "startLine": 169,
+        "startChar": 12,
+        "endLine": 184,
+        "endChar": 5
+      },
+      "revId": "223b3454ba3605a420da2316a1afd4a85320d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a41d5f_4af0f8f4",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T08:33:40Z",
+      "side": 1,
+      "message": "Can\u0027t this live in the FunctionAnalyzer instead of being a global variable?",
+      "revId": "223b3454ba3605a420da2316a1afd4a85320d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc45607_cc3026ff",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T08:33:40Z",
+      "side": 1,
+      "message": "What about the no_gc_decl here?",
+      "revId": "223b3454ba3605a420da2316a1afd4a85320d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
