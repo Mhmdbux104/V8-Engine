@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36ed0f57_9e9bdfa1",
+        "filename": "tools/gcmole/README",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T13:12:58Z",
+      "side": 1,
+      "message": "can we add \"(assuming that the Foo function was detected as potentially allocating)\"?",
+      "revId": "c7e9acefbe9b3815aa754a004f7f8aae4a4b6609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cec4ab_41118429",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T13:12:58Z",
+      "side": 1,
+      "message": "Since this is not a constant, it should use different naming (probably just \"tracing_enabled\", or \"g_tracing_enabled\").",
+      "revId": "c7e9acefbe9b3815aa754a004f7f8aae4a4b6609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f040ac75_7dcf7832",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T13:12:58Z",
+      "side": 1,
+      "message": "can we avoid the phrase \"internal pointer type\" and say something like \"heap object\" instead?",
+      "revId": "c7e9acefbe9b3815aa754a004f7f8aae4a4b6609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8898f7_a904779f",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T13:12:58Z",
+      "side": 1,
+      "message": "nit: \"if it\u0027s\"?\nAlso, can we make this a full sentence (e.g. \", we do the following:\")?",
+      "range": {
+        "startLine": 907,
+        "startChar": 9,
+        "endLine": 907,
+        "endChar": 13
+      },
+      "revId": "c7e9acefbe9b3815aa754a004f7f8aae4a4b6609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d04c58_f432287e",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T13:12:58Z",
+      "side": 1,
+      "message": "nit: missing dot at the end.",
+      "revId": "c7e9acefbe9b3815aa754a004f7f8aae4a4b6609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920979d1_ec65e32a",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-22T13:12:58Z",
+      "side": 1,
+      "message": "Can we just remove it then?",
+      "revId": "c7e9acefbe9b3815aa754a004f7f8aae4a4b6609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
