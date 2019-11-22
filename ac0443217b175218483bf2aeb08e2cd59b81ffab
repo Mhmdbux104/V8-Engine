@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29a0261a_9f3a8e6f",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T10:13:24Z",
+      "side": 1,
+      "message": "Garbage collection also has background GC buckets, they appear here: \nhttps://cs.chromium.org/chromium/src/v8/src/init/heap-symbols.h?sq\u003dpackage:chromium\u0026q\u003dTRACER_BACKGROUND_SCOPES\u0026g\u003d0\u0026l\u003d493\n\nCould we add them too?",
+      "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac614484_9d051700",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T10:13:24Z",
+      "side": 1,
+      "message": "I also think these names are confusing, all counters are thread specific really, it\u0027s just these have background variants. How about: HasThreadSpecificCounterVariants() and IsBackgroundThreadSpecificVariant() (making the background thread ones special since all the non variant specific ones should be main thread specific)",
+      "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b870a695_4c609157",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-22T10:13:24Z",
+      "side": 1,
+      "message": "This name is a bit confusing to me. Maybe CheckCounterIsAppropriateForThread or similar and invert the checks?",
+      "range": {
+        "startLine": 1118,
+        "startChar": 7,
+        "endLine": 1118,
+        "endChar": 43
+      },
+      "revId": "ac0443217b175218483bf2aeb08e2cd59b81ffab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
