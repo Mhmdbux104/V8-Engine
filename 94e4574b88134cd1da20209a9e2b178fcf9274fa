@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6c82d357_c352e751",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-22T09:46:55Z",
+      "side": 1,
+      "message": "I like the first idea that you propose (the Virtual* names). My point was just to avoid \"VirtualFunction\", VirtualClosure is perfectly fine.\nFeel free to do that as a separate CL or leave it to me to refactor.",
+      "parentUuid": "00d0c12d_592c3cf5",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3c76d1c_d26c380f",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -117,6 +141,30 @@
       "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9febfe39_3a071eee",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-22T09:46:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6994643_505dd928",
+      "range": {
+        "startLine": 559,
+        "startChar": 37,
+        "endLine": 559,
+        "endChar": 49
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +306,30 @@
       "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d53fa33_d6302e18",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-22T09:46:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8eafa7fc_6ee6ef73",
+      "range": {
+        "startLine": 1870,
+        "startChar": 5,
+        "endLine": 1870,
+        "endChar": 8
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
