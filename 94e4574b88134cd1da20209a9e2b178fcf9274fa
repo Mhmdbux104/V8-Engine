@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "00d0c12d_592c3cf5",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T09:26:59Z",
+      "side": 1,
+      "message": "\"Virtual\" and \"Blueprint\" both indicate that it\u0027s not the real function, so VirtualFunctionBlueprint doesn\u0027t make sense to me (there is no non-virtual function blueprint).\n\nMy goal was to have consistency with the other hints. I realized now that I should actually have proposed \"VirtualClosure\" rather than \"VirtualFunction\":\n\n- VirtualBoundFunction is the result hint for CreateBoundFunction\n- VirtualContext is the result hint for Create*Context\n- VirtualClosure is the result hint for CreateClosure\n\nAlternatively we could have BoundFunctionBlueprint, ContextBlueprint, and ClosureBlueprint.",
+      "parentUuid": "1f9bbe59_a1e8280b",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3c76d1c_d26c380f",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -60,6 +84,30 @@
       "writtenOn": "2019-11-20T13:55:17Z",
       "side": 1,
       "message": "I know we need consistency, but why are you always up for this reversed notation? I don\u0027t find it in the Chromium style guide.",
+      "range": {
+        "startLine": 559,
+        "startChar": 37,
+        "endLine": 559,
+        "endChar": 49
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6994643_505dd928",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T09:26:59Z",
+      "side": 1,
+      "message": "I\u0027m not aware that the style guide takes a stance on this. These changes actually are a result of my having changed the type to non-reference and then later back again manually, so it was not intended.\n\nOne reason why I prefer \"T const\u0026\" over \"const T\u0026\" and \"T const\" over \"const T\" is that I like to have the more important information first (T). That also makes lists of member declarations easier to read imho.",
+      "parentUuid": "f3c76d1c_d26c380f",
       "range": {
         "startLine": 559,
         "startChar": 37,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "24cdd5b3_9e520231",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T09:26:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49991f95_c9311a51",
+      "range": {
+        "startLine": 710,
+        "startChar": 10,
+        "endLine": 710,
+        "endChar": 21
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d576456_61ece676",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "34b1707e_4e98495d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T09:26:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure that\u0027s worth it. Since the hints are just pointers to a HintsImpl anyways, that constness doesn\u0027t mean so much.",
+      "parentUuid": "1d576456_61ece676",
+      "range": {
+        "startLine": 1813,
+        "startChar": 7,
+        "endLine": 1813,
+        "endChar": 22
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15694f81_5a24ba5f",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -129,6 +225,30 @@
       "writtenOn": "2019-11-20T13:55:17Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 1870,
+        "startChar": 5,
+        "endLine": 1870,
+        "endChar": 8
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eafa7fc_6ee6ef73",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T09:26:59Z",
+      "side": 1,
+      "message": "Oops, that was a leftover, thanks.\n\nThe point was to use \"Hints const\u0026 callee\" instead of \"Hints callee\" because the former would catch a non-sensical \"callee.EnsureShareable()\".\n\nThat\u0027s also argument against making EnsureShareable const.",
+      "parentUuid": "15694f81_5a24ba5f",
       "range": {
         "startLine": 1870,
         "startChar": 5,
@@ -275,6 +395,30 @@
     },
     {
       "key": {
+        "uuid": "5e4d006d_96f1fef9",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T09:26:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b4e4669_e1ba6e12",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c919825f_21d60abe",
         "filename": "src/compiler/serializer-hints.h",
         "patchSetId": 9
@@ -358,6 +502,30 @@
       "side": 1,
       "message": "I notice we are using it in place of the former convention: Clear(); Add(...);. \n\nI think EnsureAllocated, EnsureShareable, CopyToParentZone... are a sufficiently rich vocabulary as to warrant a large comment atop the Hint class. Maybe make plain the tension between these realities:\n1) continual recursion in serialization (child/parent zone boundaries),\n2) the need to \"spread\" this feedback back into parent zones,\n3) the need to save memory",
       "parentUuid": "1294593c_ee7a5395",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "94e4574b88134cd1da20209a9e2b178fcf9274fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef09cbc_ca12572d",
+        "filename": "src/compiler/serializer-hints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-22T09:26:59Z",
+      "side": 1,
+      "message": "I agree that there should be some documentation. Will work on that.",
+      "parentUuid": "4eb035a0_0c8a2152",
       "range": {
         "startLine": 130,
         "startChar": 7,
