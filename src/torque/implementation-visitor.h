@@ -368,13 +368,17 @@ class ImplementationVisitor {
   InitializerResults VisitInitializerResults(
       const ClassType* class_type,
       const std::vector<NameAndExpression>& expressions);
+  LocationReference GenerateFieldReference(VisitResult object,
+                                           const Field& field);
+  VisitResult GenerateArrayLength(VisitResult object, const Field& field);
+  VisitResult GenerateArrayLength(const ClassType* class_type,
+                                  const InitializerResults& initializer_results,
+                                  const Field& field);
+  VisitResult GenerateObjectSize(const ClassType* class_type,
+                                 const InitializerResults& initializer_results);
 
   void InitializeFieldFromSpread(VisitResult object, const Field& field,
                                  const InitializerResults& initializer_results);
-
-  VisitResult AddVariableObjectSize(
-      VisitResult object_size, const ClassType* current_class,
-      const InitializerResults& initializer_results);
 
   void InitializeClass(const ClassType* class_type, VisitResult allocate_result,
                        const InitializerResults& initializer_results);

@@ -1235,6 +1235,19 @@ InitializerResults ImplementationVisitor::VisitInitializerResults(
   return result;
 }
 
+LocationReference ImplementationVisitor::GenerateFieldReference(
+    VisitResult object, const Field& field) {
+  DCHECK(!field.index);
+  GenerateCopy(object);
+  const ClassType* class_type = *object.type()->ClassSupertype();
+  assembler().Emit(
+      CreateFieldReferenceInstruction{class_type, field.name_and_type.name});
+  VisitResult heap_reference(
+      TypeOracle::GetReferenceType(field.name_and_type.type),
+      assembler().TopRange(2));
+  return LocationReference::HeapReference(heap_reference);
+}
+
 void ImplementationVisitor::InitializeClass(
     const ClassType* class_type, VisitResult allocate_result,
     const InitializerResults& initializer_results) {
@@ -1242,70 +1255,100 @@ void ImplementationVisitor::InitializeClass(
     InitializeClass(super, allocate_result, initializer_results);
   }
 
+  allocate_result.SetType(class_type);
   for (Field f : class_type->fields()) {
     VisitResult current_value =
         initializer_results.field_value_map.at(f.name_and_type.name);
     if (f.index) {
       InitializeFieldFromSpread(allocate_result, f, initializer_results);
     } else {
-      allocate_result.SetType(class_type);
-      GenerateCopy(allocate_result);
-      assembler().Emit(CreateFieldReferenceInstruction{
-          ClassType::cast(class_type), f.name_and_type.name});
-      VisitResult heap_reference(
-          TypeOracle::GetReferenceType(f.name_and_type.type),
-          assembler().TopRange(2));
-      GenerateAssignToLocation(LocationReference::HeapReference(heap_reference),
+      GenerateAssignToLocation(GenerateFieldReference(allocate_result, f),
                                current_value);
     }
   }
 }
 
+VisitResult ImplementationVisitor::GenerateArrayLength(VisitResult object,
+                                                       const Field& field) {
+  DCHECK(field.index);
+  const ClassType* class_type = *object.type()->ClassSupertype();
+
+  StackScope stack_scope(this);
+  // Switch to the namespace where the class was declared.
+  CurrentScope::Scope current_scope_scope(class_type->nspace());
+  // Reset local bindings and install local binding for the preceding fields.
+  BindingsManagersScope bindings_managers_scope;
+  BlockBindings<LocalValue> field_bindings(&ValueBindingsManager::Get());
+  for (Field f : class_type->ComputeAllFields()) {
+    if (f.index) break;
+    field_bindings.Add(f.name_and_type.name,
+                       LocalValue{GenerateFieldReference(object, f)}, true);
+  }
+  return stack_scope.Yield(Visit(*field.index));
+}
+
+VisitResult ImplementationVisitor::GenerateArrayLength(
+    const ClassType* class_type, const InitializerResults& initializer_results,
+    const Field& field) {
+  DCHECK(field.index);
+
+  StackScope stack_scope(this);
+  // Switch to the namespace where the class was declared.
+  CurrentScope::Scope current_scope_scope(class_type->nspace());
+  // Reset local bindings and install local binding for the preceding fields.
+  BindingsManagersScope bindings_managers_scope;
+  BlockBindings<LocalValue> field_bindings(&ValueBindingsManager::Get());
+  for (Field f : class_type->ComputeAllFields()) {
+    if (f.index) break;
+    const std::string& fieldname = f.name_and_type.name;
+    VisitResult value = initializer_results.field_value_map.at(fieldname);
+    field_bindings.Add(fieldname,
+                       LocalValue{LocationReference::Temporary(
+                           value, "initial field " + fieldname)},
+                       true);
+  }
+  return stack_scope.Yield(Visit(*field.index));
+}
+
+VisitResult ImplementationVisitor::GenerateObjectSize(
+    const ClassType* class_type,
+    const InitializerResults& initializer_results) {
+  StackScope stack_scope(this);
+  size_t header_size = class_type->header_size();
+  DCHECK_GT(header_size, 0);
+  VisitResult size =
+      VisitResult(TypeOracle::GetConstInt31Type(), ToString(header_size));
+  for (Field f : class_type->ComputeAllFields()) {
+    if (f.index) {
+      std::string array_element_size_string =
+          std::get<1>(*SizeOf(f.name_and_type.type));
+      VisitResult array_element_size = VisitResult(
+          TypeOracle::GetConstInt31Type(), array_element_size_string);
+      Arguments arguments;
+      arguments.parameters = {
+          size, GenerateArrayLength(class_type, initializer_results, f),
+          array_element_size};
+      size = GenerateCall(QualifiedName({TORQUE_INTERNAL_NAMESPACE_STRING},
+                                        "AddIndexedFieldSizeToObjectSize"),
+                          arguments);
+    }
+  }
+  return stack_scope.Yield(size);
+}
+
 void ImplementationVisitor::InitializeFieldFromSpread(
     VisitResult object, const Field& field,
     const InitializerResults& initializer_results) {
-  const NameAndType& index = *field.index;
   VisitResult iterator =
       initializer_results.field_value_map.at(field.name_and_type.name);
-  VisitResult length = initializer_results.field_value_map.at(index.name);
+  VisitResult length = GenerateArrayLength(object, field);
 
   Arguments assign_arguments;
   assign_arguments.parameters.push_back(object);
   assign_arguments.parameters.push_back(length);
   assign_arguments.parameters.push_back(iterator);
   GenerateCall("%InitializeFieldsFromIterator", assign_arguments,
-               {field.aggregate, index.type, iterator.type()});
-}
-
-VisitResult ImplementationVisitor::AddVariableObjectSize(
-    VisitResult object_size, const ClassType* current_class,
-    const InitializerResults& initializer_results) {
-  while (current_class != nullptr) {
-    auto current_field = current_class->fields().begin();
-    while (current_field != current_class->fields().end()) {
-      if (current_field->index) {
-        if (!current_field->name_and_type.type->IsSubtypeOf(
-                TypeOracle::GetObjectType())) {
-          ReportError(
-              "allocating objects containing indexed fields of non-object "
-              "types is not yet supported");
-        }
-        VisitResult index_field_size =
-            VisitResult(TypeOracle::GetConstInt31Type(), "kTaggedSize");
-        VisitResult initializer_value =
-            initializer_results.field_value_map.at(current_field->index->name);
-        Arguments args;
-        args.parameters.push_back(object_size);
-        args.parameters.push_back(initializer_value);
-        args.parameters.push_back(index_field_size);
-        object_size = GenerateCall("%AddIndexedFieldSizeToObjectSize", args,
-                                   {current_field->index->type}, false);
-      }
-      ++current_field;
-    }
-    current_class = current_class->GetSuperClass();
-  }
-  return object_size;
+               {field.aggregate, length.type(), iterator.type()});
 }
 
 VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
@@ -1326,7 +1369,6 @@ VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
   InitializerResults initializer_results =
       VisitInitializerResults(class_type, expr->initializers);
 
-  VisitResult object_map;
   const Field& map_field = class_type->LookupField("map");
   if (map_field.offset != 0) {
     ReportError("class initializers must have a map as first parameter");
@@ -1334,6 +1376,7 @@ VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
   const std::map<std::string, VisitResult>& initializer_fields =
       initializer_results.field_value_map;
   auto it_object_map = initializer_fields.find(map_field.name_and_type.name);
+  VisitResult object_map;
   if (class_type->IsExtern()) {
     if (it_object_map == initializer_fields.end()) {
       ReportError("Constructor for ", class_type->name(),
@@ -1363,18 +1406,14 @@ VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
                               class_type->ComputeAllFields(),
                               expr->initializers, !class_type->IsExtern());
 
-  Arguments size_arguments;
-  size_arguments.parameters.push_back(object_map);
-  VisitResult object_size = GenerateCall("%GetAllocationBaseSize",
-                                         size_arguments, {class_type}, false);
-
-  object_size =
-      AddVariableObjectSize(object_size, class_type, initializer_results);
+  VisitResult object_size = GenerateObjectSize(class_type, initializer_results);
 
   Arguments allocate_arguments;
   allocate_arguments.parameters.push_back(object_size);
-  VisitResult allocate_result =
-      GenerateCall("%Allocate", allocate_arguments, {class_type}, false);
+  allocate_arguments.parameters.push_back(object_map);
+  VisitResult allocate_result = GenerateCall(
+      QualifiedName({TORQUE_INTERNAL_NAMESPACE_STRING}, "Allocate"),
+      allocate_arguments, {class_type}, false);
   DCHECK(allocate_result.IsOnStack());
 
   InitializeClass(class_type, allocate_result, initializer_results);
@@ -1898,18 +1937,8 @@ LocationReference ImplementationVisitor::GetLocationReference(
         // Fetch the length from the object
         {
           StackScope length_scope(this);
-          // Get a reference to the length
-          const NameAndType& index_field = field.index.value();
-          GenerateCopy(object_result);
-          assembler().Emit(CreateFieldReferenceInstruction{object_result.type(),
-                                                           index_field.name});
-          VisitResult length_reference(
-              TypeOracle::GetReferenceType(index_field.type),
-              assembler().TopRange(2));
-
-          // Load the length from the reference and convert it to intptr
-          VisitResult length = GenerateFetchFromLocation(
-              LocationReference::HeapReference(length_reference));
+          // Load the array length and convert it to intptr
+          VisitResult length = GenerateArrayLength(object_result, field);
           VisitResult converted_length =
               GenerateCall("Convert", {{length}, {}},
                            {TypeOracle::GetIntPtrType(), length.type()}, false);
@@ -3576,24 +3605,32 @@ void GenerateClassFieldVerifier(const std::string& class_name,
   if (TypeOracle::GetUninitializedType()->IsSubtypeOf(field_type)) return;
 
   if (f.index) {
-    const Type* index_type = f.index->type;
-    std::string index_offset =
-        class_name + "::k" + CamelifyString(f.index->name) + "Offset";
+    base::Optional<NameAndType> array_length =
+        ExtractSimpleFieldArraySize(class_type, *f.index);
+    if (!array_length) {
+      Error("Cannot generate verifier for array field with complex length.")
+          .Position((*f.index)->pos)
+          .Throw();
+    }
+
+    std::string length_field_offset =
+        class_name + "::k" + CamelifyString(array_length->name) + "Offset";
     cc_contents << "  for (int i = 0; i < ";
-    if (index_type == TypeOracle::GetSmiType()) {
+    if (array_length->type == TypeOracle::GetSmiType()) {
       // We already verified the index field because it was listed earlier, so
       // we can assume it's safe to read here.
-      cc_contents << "TaggedField<Smi, " << index_offset
+      cc_contents << "TaggedField<Smi, " << length_field_offset
                   << ">::load(o).value()";
     } else {
-      const Type* constexpr_version = index_type->ConstexprVersion();
+      const Type* constexpr_version = array_length->type->ConstexprVersion();
       if (constexpr_version == nullptr) {
-        Error("constexpr representation for type ", index_type->ToString(),
+        Error("constexpr representation for type ",
+              array_length->type->ToString(),
               " is required due to usage as index")
             .Position(f.pos);
       }
       cc_contents << "o.ReadField<" << constexpr_version->GetGeneratedTypeName()
-                  << ">(" << index_offset << ")";
+                  << ">(" << length_field_offset << ")";
     }
     cc_contents << "; ++i) {\n";
   } else {

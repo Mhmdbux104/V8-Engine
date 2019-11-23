@@ -101,24 +101,32 @@ namespace torque_internal {
     unsafeMarker: Unsafe;
   }
 
+  macro AddIndexedFieldSizeToObjectSize<T: type>(
+      baseSize: intptr, indexSize: T, fieldSize: int32): intptr {
+    const convertedIndexSize = Convert<int32>(indexSize);
+    const variableSize: int32 =
+        TryInt32Mul(convertedIndexSize, fieldSize) otherwise unreachable;
+    const convertedVariableSize = Convert<intptr>(variableSize);
+    return TryIntPtrAdd(baseSize, convertedVariableSize) otherwise unreachable;
+  }
+
+  macro ValidAllocationSize(allocatedSize: intptr, map: Map): bool {
+    const instanceSizeInWords = Convert<intptr>(map.instance_size_in_words);
+    return instanceSizeInWords == kVariableSizeSentinel ||
+        instanceSizeInWords * kTaggedSize == allocatedSize;
+  }
+
+  macro Allocate<Class : type extends HeapObject>(size: intptr, map: Map):
+      Class {
+    assert(ValidAllocationSize(size, map));
+    return %Allocate<Class>(size);
+  }
+
 }  // namespace torque_internal
 
-// These intrinsics should never be called from Torque code. They're used
-// internally by the 'new' operator and only declared here because it's simpler
-// than building the definition from C++.
-intrinsic %GetAllocationBaseSize<Class : type extends HeapObject>(map: Map):
-    intptr;
+// Intrinsics for allocation, used for the desugaring of the new operator.
 intrinsic %Allocate<Class : type extends HeapObject>(size: intptr): Class;
 intrinsic %GetStructMap(instanceKind: constexpr InstanceType): Map;
-
-intrinsic %AddIndexedFieldSizeToObjectSize<T: type>(
-    baseSize: intptr, indexSize: T, fieldSize: int32): intptr {
-  const convertedIndexSize = Convert<int32>(indexSize);
-  const variableSize: int32 =
-      TryInt32Mul(convertedIndexSize, fieldSize) otherwise unreachable;
-  const convertedVariableSize = Convert<intptr>(variableSize);
-  return TryIntPtrAdd(baseSize, convertedVariableSize) otherwise unreachable;
-}
 
 intrinsic
 %InitializeFieldsFromIterator<Container: type, Index: type, Iterator: type>(
