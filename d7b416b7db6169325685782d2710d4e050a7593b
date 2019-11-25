@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e99dbbd_419cf073",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-25T13:06:59Z",
+      "side": 1,
+      "message": "This still needs to pass the isolate RCS table. Why didn\u0027t this DCHECK with your new DCHECK?",
+      "revId": "d7b416b7db6169325685782d2710d4e050a7593b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
