@@ -1170,11 +1170,9 @@ void BackgroundCompileTask::Run() {
 
 bool Compiler::Analyze(ParseInfo* parse_info) {
   DCHECK_NOT_NULL(parse_info->literal());
-  RuntimeCallTimerScope runtimeTimer(
-      parse_info->runtime_call_stats(),
-      parse_info->on_background_thread()
-          ? RuntimeCallCounterId::kCompileBackgroundAnalyse
-          : RuntimeCallCounterId::kCompileAnalyse);
+  RuntimeCallTimerScope runtimeTimer(parse_info->runtime_call_stats(),
+                                     RuntimeCallCounterId::kCompileAnalyse,
+                                     RuntimeCallTimerScope::kThreadSpecific);
   if (!Rewriter::Rewrite(parse_info)) return false;
   if (!DeclarationScope::Analyze(parse_info)) return false;
   return true;
