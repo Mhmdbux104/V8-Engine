@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd1a34a4_c97c8540",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-25T15:51:15Z",
+      "side": 1,
+      "message": "suggestion: Will there ever be an entry where the {stack_height} is not set immediately after constructing the entry? We could remove this setter and pass the value into the constructor right away (also getting rid of the \"-1\" initial value and the DCHECK in {ToTableEntry} below).",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "83745af00c3043a8bd3fbd4a0822386ff4db48b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
