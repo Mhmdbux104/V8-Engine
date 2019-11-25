@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e089370_6d4addb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-25T14:12:43Z",
+      "side": 1,
+      "message": "Was it broken, or are you just replacing custom logic with the std:: version?",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "16b787ac70e6152862090a96c643ecf836414857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c4f6e6_f7b3ad38",
+        "filename": "test/unittests/utils/vector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-25T14:12:43Z",
+      "side": 1,
+      "message": "Maybe add an ArrayVector copy of this test for illustrative purposes:\n\n  vec \u003d ArrayVector(\"foo\");\n  EXPECT_EQ(4, vec.size());\n  EXPECT_EQ(0, memcmp(vec.begin(), \"foo\\0\", 4));",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "16b787ac70e6152862090a96c643ecf836414857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def34f8b_1d4dd4ff",
+        "filename": "test/unittests/utils/vector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-11-25T14:12:43Z",
+      "side": 1,
+      "message": "maybe add a comment to this line:  // Includes trailing \\0.",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "16b787ac70e6152862090a96c643ecf836414857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
