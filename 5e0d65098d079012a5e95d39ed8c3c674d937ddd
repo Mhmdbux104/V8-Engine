@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "065616ff_f5716bf7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T12:05:45Z",
+      "side": 1,
+      "message": "... except (now) for the termination exception, right?",
+      "revId": "5e0d65098d079012a5e95d39ed8c3c674d937ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466f7748_ba79d79c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T12:05:45Z",
+      "side": 1,
+      "message": "Hmm is this a leftover?",
+      "revId": "5e0d65098d079012a5e95d39ed8c3c674d937ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3616f174_a9296d51",
+        "filename": "test/cctest/test-modules.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T12:05:45Z",
+      "side": 1,
+      "message": "Can we test that the result is a promise that got rejected with {exception}?",
+      "revId": "5e0d65098d079012a5e95d39ed8c3c674d937ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
