@@ -9,7 +9,7 @@ namespace runtime {
   extern transitioning runtime
   RejectPromise(implicit context: Context)(JSPromise, JSAny, Boolean): JSAny;
 
-  extern transitioning runtime
+  extern runtime
   PromiseRevokeReject(implicit context: Context)(JSPromise): JSAny;
 
   extern transitioning runtime
@@ -50,7 +50,7 @@ namespace promise {
   extern transitioning builtin
   ResolvePromise(Context, JSPromise, JSAny): JSAny;
 
-  extern transitioning builtin
+  extern builtin
   EnqueueMicrotask(Context, PromiseReactionJobTask): Undefined;
 
   macro
@@ -92,7 +92,7 @@ namespace promise {
     }
   }
 
-  transitioning macro MorphAndEnqueuePromiseReaction(implicit context: Context)(
+  macro MorphAndEnqueuePromiseReaction(implicit context: Context)(
       promiseReaction: PromiseReaction, argument: JSAny,
       reactionType: constexpr PromiseReactionType): void {
     let primaryHandler: Callable|Undefined;
@@ -144,7 +144,7 @@ namespace promise {
   }
 
   // https://tc39.es/ecma262/#sec-triggerpromisereactions
-  transitioning macro TriggerPromiseReactions(implicit context: Context)(
+  macro TriggerPromiseReactions(implicit context: Context)(
       reactions: Zero|PromiseReaction, argument: JSAny,
       reactionType: constexpr PromiseReactionType): void {
     // We need to reverse the {reactions} here, since we record them on the
@@ -187,7 +187,7 @@ namespace promise {
   }
 
   // https://tc39.es/ecma262/#sec-fulfillpromise
-  transitioning builtin
+  builtin
   FulfillPromise(implicit context: Context)(promise: JSPromise, value: JSAny):
       Undefined {
     // Assert: The value of promise.[[PromiseState]] is "pending".
@@ -313,7 +313,7 @@ namespace promise {
     return PromiseResolvingFunctions{resolve: resolve, reject: reject};
   }
 
-  transitioning macro
+  macro
   InnerNewPromiseCapability(implicit context: Context)(
       constructor: HeapObject, debugEvent: Object): PromiseCapability {
     const nativeContext = LoadNativeContext(context);
@@ -352,7 +352,7 @@ namespace promise {
   }
 
   // https://tc39.es/ecma262/#sec-newpromisecapability
-  transitioning builtin
+  builtin
   NewPromiseCapability(implicit context: Context)(
       maybeConstructor: Object, debugEvent: Object): PromiseCapability {
     typeswitch (maybeConstructor) {
@@ -428,7 +428,7 @@ namespace promise {
       Map, Context, Object, HeapObject, HeapObject): PromiseReactionJobTask;
 
   @export
-  transitioning macro PerformPromiseThenImpl(implicit context: Context)(
+  macro PerformPromiseThenImpl(implicit context: Context)(
       promise: JSPromise, onFulfilled: Callable|Undefined,
       onRejected: Callable|Undefined,
       resultPromiseOrCapability: JSPromise|PromiseCapability|Undefined): void {
@@ -469,7 +469,7 @@ namespace promise {
   }
 
   // https://tc39.es/ecma262/#sec-performpromisethen
-  transitioning builtin
+  builtin
   PerformPromiseThen(implicit context: Context)(
       promise: JSPromise, onFulfilled: Callable|Undefined,
       onRejected: Callable|Undefined,
