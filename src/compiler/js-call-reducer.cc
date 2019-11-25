@@ -83,6 +83,11 @@ class JSCallReducerAssembler : public GraphAssembler {
   TNode<Object> ReduceArrayPrototypeForEach(
       MapInference* inference, const bool has_stability_dependency,
       ElementsKind kind, const SharedFunctionInfoRef& shared);
+  TNode<Object> ReduceArrayPrototypeReduce(MapInference* inference,
+                                           const bool has_stability_dependency,
+                                           ElementsKind kind,
+                                           ArrayReduceDirection direction,
+                                           const SharedFunctionInfoRef& shared);
 
   bool has_external_exception_handler() const {
     return has_external_exception_handler_;
@@ -238,6 +243,7 @@ class JSCallReducerAssembler : public GraphAssembler {
 
   // Common operators.
   TNode<Smi> TypeGuardUnsignedSmall(STNode<Object> value);
+  TNode<Object> TypeGuardNonInternal(STNode<Object> value);
   Node* IfException();
   Node* IfSuccess();
 
@@ -245,6 +251,10 @@ class JSCallReducerAssembler : public GraphAssembler {
   TNode<Object> JSCall3(STNode<Object> function, STNode<Object> this_arg,
                         STNode<Object> arg0, STNode<Object> arg1,
                         STNode<Object> arg2, TNode<Object> frame_state);
+  TNode<Object> JSCall4(STNode<Object> function, STNode<Object> this_arg,
+                        STNode<Object> arg0, STNode<Object> arg1,
+                        STNode<Object> arg2, STNode<Object> arg3,
+                        TNode<Object> frame_state);
   TNode<Object> JSCallRuntime2(Runtime::FunctionId function_id,
                                STNode<Object> arg0, STNode<Object> arg1,
                                TNode<Object> frame_state);
@@ -262,8 +272,8 @@ class JSCallReducerAssembler : public GraphAssembler {
   // TODO(jgruber): This method should not have to exist as explicit
   // functionality. Instead, the graph assembler should know which nodes can
   // throw, and introduce this logic for affected nodes automatically.
-  void Exceptional(const VoidGenerator& try_body) {
-    try_body();
+  TNode<Object> Exceptional(const NodeGenerator& try_body) {
+    TNode<Object> result = ToTNode<Object>(try_body());
 
     if (has_external_exception_handler()) {
       Node* e = effect();
@@ -275,6 +285,29 @@ class JSCallReducerAssembler : public GraphAssembler {
       InitializeEffectControl(e, c);
       IfSuccess();
     }
+
+    return result;
+  }
+
+  // Returns {index,value}. Assumes that the map has not changed, but possibly
+  // the length and backing store.
+  std::pair<TNode<Number>, TNode<Object>> SafeLoadElement(ElementsKind kind,
+                                                          TNode<Object> o,
+                                                          TNode<Number> index) {
+    // Make sure that the access is still in bounds, since the callback could
+    // have changed the array's size.
+    STNode<Object> length = LoadField(AccessBuilder::ForJSArrayLength(kind), o);
+    index = ToTNode<Number>(CheckBounds(index, length, feedback()));
+
+    // Reload the elements pointer before calling the callback, since the
+    // previous callback might have resized the array causing the elements
+    // buffer to be re-allocated.
+    STNode<Object> elements =
+        LoadField(AccessBuilder::ForJSObjectElements(), o);
+    TNode<Object> value = ToTNode<Object>(LoadElement(
+        AccessBuilder::ForFixedArrayElement(kind, LoadSensitivity::kCritical),
+        elements, index));
+    return std::make_pair(index, value);
   }
 
   class ForBuilder {
@@ -331,6 +364,78 @@ class JSCallReducerAssembler : public GraphAssembler {
     auto cond = [=](Node* i) { return NumberLessThan(i, limit); };
     auto step = [=](Node* i) { return NumberAdd(i, OneConstant()); };
     return {this, initial_value, cond, step};
+  }
+
+  ForBuilder Forever(STNode<Object> initial_value, const NodeGenerator1& step) {
+    STNode<BoolT> true_constant = jsgraph()->BooleanConstant(true);
+    return {this, initial_value, [=](Node*) { return true_constant; }, step};
+  }
+
+  using For1Body = std::function<void(Node*, Node*, Node**)>;
+  class ForBuilder1 {
+   public:
+    ForBuilder1(GraphAssembler* gasm, STNode<Object> initial_value,
+                const NodeGenerator1& cond, const NodeGenerator1& step,
+                STNode<Object> initial_arg0)
+        : gasm_(gasm),
+          initial_value_(initial_value),
+          cond_(cond),
+          step_(step),
+          initial_arg0_(initial_arg0) {}
+
+    ForBuilder1& Do(const For1Body& body) {
+      body_ = body;
+      return *this;
+    }
+
+    TNode<Object> Value() {
+      DCHECK(body_);
+      Node* arg0 = ToNodePtr(initial_arg0_);
+
+      auto loop_header =
+          gasm_->MakeLoopLabel(kPhiRepresentation, kPhiRepresentation);
+      auto loop_body = gasm_->MakeDeferredLabel(kPhiRepresentation);
+      auto loop_exit = gasm_->MakeDeferredLabel(kPhiRepresentation);
+
+      gasm_->Goto(&loop_header, initial_value_, initial_arg0_);
+
+      gasm_->Bind(&loop_header);
+      Node* loop_header_control = gasm_->control();  // For LoopExit below.
+      STNode<Object> i = loop_header.PhiAt(0);
+      arg0 = loop_header.PhiAt(1);
+
+      gasm_->BranchImpl(cond_(i), &loop_body, &loop_exit, BranchHint::kTrue,
+                        IsSafetyCheck::kNoSafetyCheck, arg0);
+
+      gasm_->Bind(&loop_body);
+      STNode<Object> next_i = step_(i);
+      body_(i, next_i, &arg0);
+      gasm_->Goto(&loop_header, next_i, arg0);
+
+      gasm_->Bind(&loop_exit);
+      // Introduce proper LoopExit and LoopExitEffect nodes to mark
+      // {loop_header} as a candidate for loop peeling (crbug.com/v8/8273).
+      gasm_->LoopExit(loop_header_control);
+      gasm_->LoopExitEffect();
+
+      return ToTNode<Object>(loop_exit.PhiAt(0));
+    }
+
+   private:
+    static constexpr MachineRepresentation kPhiRepresentation =
+        MachineRepresentation::kTagged;
+
+    GraphAssembler* const gasm_;
+    const STNode<Object> initial_value_;
+    const NodeGenerator1 cond_;
+    const NodeGenerator1 step_;
+    For1Body body_;
+    const STNode<Object> initial_arg0_;
+  };
+
+  ForBuilder1 For1(STNode<Object> initial_value, const NodeGenerator1& cond,
+                   const NodeGenerator1& step, STNode<Object> initial_arg0) {
+    return {this, initial_value, cond, step, initial_arg0};
   }
 
   const FeedbackSource& feedback() const {
@@ -396,6 +501,11 @@ TNode<Smi> JSCallReducerAssembler::TypeGuardUnsignedSmall(
   return ToTNode<Smi>(TypeGuard(Type::UnsignedSmall(), value));
 }
 
+TNode<Object> JSCallReducerAssembler::TypeGuardNonInternal(
+    STNode<Object> value) {
+  return ToTNode<Object>(TypeGuard(Type::NonInternal(), value));
+}
+
 Node* JSCallReducerAssembler::IfException() {
   Node* result =
       AddNode(graph()->NewNode(common()->IfException(), effect(), control()));
@@ -420,6 +530,23 @@ TNode<Object> JSCallReducerAssembler::JSCall3(
                          p.speculation_mode(), feedback_relation),
       ToNodePtr(function), ToNodePtr(this_arg), ToNodePtr(arg0),
       ToNodePtr(arg1), ToNodePtr(arg2), ToNodePtr(context),
+      ToNodePtr(frame_state), effect(), control())));
+}
+
+TNode<Object> JSCallReducerAssembler::JSCall4(
+    STNode<Object> function, STNode<Object> this_arg, STNode<Object> arg0,
+    STNode<Object> arg1, STNode<Object> arg2, STNode<Object> arg3,
+    TNode<Object> frame_state) {
+  const ConvertReceiverMode convert_mode = ConvertReceiverMode::kAny;
+  const CallFeedbackRelation feedback_relation =
+      CallFeedbackRelation::kUnrelated;
+  CallParameters const& p = CallParametersOf(node_ptr()->op());
+  TNode<Context> context = ContextInput();
+  return ToTNode<Object>(AddNode(graph()->NewNode(
+      javascript()->Call(6, p.frequency(), p.feedback(), convert_mode,
+                         p.speculation_mode(), feedback_relation),
+      ToNodePtr(function), ToNodePtr(this_arg), ToNodePtr(arg0),
+      ToNodePtr(arg1), ToNodePtr(arg2), ToNodePtr(arg3), ToNodePtr(context),
       ToNodePtr(frame_state), effect(), control())));
 }
 
@@ -638,14 +765,15 @@ TNode<Object> JSCallReducerAssembler::ReduceArrayPrototypeForEach(
   IfNot(ObjectIsCallable(fncallback))
       .Then(_ {
         Exceptional(_ {
-          JSCallRuntime2(Runtime::kThrowTypeError,
-                         NumberConstant(static_cast<double>(
-                             MessageTemplate::kCalledNonCallable)),
-                         fncallback,
-                         checkpoint_params.CreateFrameStateWithK(
-                             ZeroConstant(),
-                             Builtins::kArrayForEachLoopLazyDeoptContinuation,
-                             ContinuationFrameStateMode::LAZY));
+          return JSCallRuntime2(
+              Runtime::kThrowTypeError,
+              NumberConstant(
+                  static_cast<double>(MessageTemplate::kCalledNonCallable)),
+              fncallback,
+              checkpoint_params.CreateFrameStateWithK(
+                  ZeroConstant(),
+                  Builtins::kArrayForEachLoopLazyDeoptContinuation,
+                  ContinuationFrameStateMode::LAZY));
         });
 
         Unreachable();  // The runtime call throws unconditionally.
@@ -693,10 +821,11 @@ TNode<Object> JSCallReducerAssembler::ReduceArrayPrototypeForEach(
     }
 
     Exceptional(_ {
-      JSCall3(fncallback, this_arg, element, k, receiver,
-              checkpoint_params.CreateFrameStateWithK(
-                  next_k, Builtins::kArrayForEachLoopLazyDeoptContinuation,
-                  ContinuationFrameStateMode::LAZY));
+      return JSCall3(
+          fncallback, this_arg, element, k, receiver,
+          checkpoint_params.CreateFrameStateWithK(
+              next_k, Builtins::kArrayForEachLoopLazyDeoptContinuation,
+              ContinuationFrameStateMode::LAZY));
     });
 
     Goto(&continue_label);
@@ -704,6 +833,218 @@ TNode<Object> JSCallReducerAssembler::ReduceArrayPrototypeForEach(
   });
 
   return ToTNode<Object>(UndefinedConstant());
+}
+
+namespace {
+
+TNode<Object> CreateArrayReducePreLoopLazyDeoptContinuation(
+    JSGraph* jsgraph, const SharedFunctionInfoRef& shared,
+    ArrayReduceDirection direction, TNode<Object> target,
+    TNode<Context> context, TNode<Object> outer_frame_state,
+    TNode<Object> receiver, TNode<Object> callback, TNode<Object> k,
+    TNode<Smi> original_length) {
+  Builtins::Name builtin =
+      (direction == ArrayReduceDirection::kLeft)
+          ? Builtins::kArrayReduceLoopLazyDeoptContinuation
+          : Builtins::kArrayReduceRightLoopLazyDeoptContinuation;
+  Node* checkpoint_params[] = {receiver, callback, k, original_length};
+  const int stack_parameters = arraysize(checkpoint_params);
+  return ToTNode<Object>(CreateJavaScriptBuiltinContinuationFrameState(
+      jsgraph, shared, builtin, target, context, checkpoint_params,
+      stack_parameters, outer_frame_state, ContinuationFrameStateMode::LAZY));
+}
+
+TNode<Object> CreateArrayReducePreLoopEagerDeoptContinuation(
+    JSGraph* jsgraph, const SharedFunctionInfoRef& shared,
+    ArrayReduceDirection direction, TNode<Object> target,
+    TNode<Context> context, TNode<Object> outer_frame_state,
+    TNode<Object> receiver, TNode<Object> callback,
+    TNode<Smi> original_length) {
+  Builtins::Name builtin =
+      (direction == ArrayReduceDirection::kLeft)
+          ? Builtins::kArrayReducePreLoopEagerDeoptContinuation
+          : Builtins::kArrayReduceRightPreLoopEagerDeoptContinuation;
+  Node* checkpoint_params[] = {receiver, callback, original_length};
+  const int stack_parameters = arraysize(checkpoint_params);
+  return ToTNode<Object>(CreateJavaScriptBuiltinContinuationFrameState(
+      jsgraph, shared, builtin, target, context, checkpoint_params,
+      stack_parameters, outer_frame_state, ContinuationFrameStateMode::EAGER));
+}
+
+TNode<Object> CreateArrayReduceLoopLazyDeoptContinuation(
+    JSGraph* jsgraph, const SharedFunctionInfoRef& shared,
+    ArrayReduceDirection direction, TNode<Object> target,
+    TNode<Context> context, TNode<Object> outer_frame_state,
+    TNode<Object> receiver, TNode<Object> callback, TNode<Object> k,
+    TNode<Smi> original_length) {
+  Builtins::Name builtin =
+      (direction == ArrayReduceDirection::kLeft)
+          ? Builtins::kArrayReduceLoopLazyDeoptContinuation
+          : Builtins::kArrayReduceRightLoopLazyDeoptContinuation;
+  Node* checkpoint_params[] = {receiver, callback, k, original_length};
+  const int stack_parameters = arraysize(checkpoint_params);
+  return ToTNode<Object>(CreateJavaScriptBuiltinContinuationFrameState(
+      jsgraph, shared, builtin, target, context, checkpoint_params,
+      stack_parameters, outer_frame_state, ContinuationFrameStateMode::LAZY));
+}
+
+TNode<Object> CreateArrayReduceLoopEagerDeoptContinuation(
+    JSGraph* jsgraph, const SharedFunctionInfoRef& shared,
+    ArrayReduceDirection direction, TNode<Object> target,
+    TNode<Context> context, TNode<Object> outer_frame_state,
+    TNode<Object> receiver, TNode<Object> callback, TNode<Object> k,
+    TNode<Smi> original_length, TNode<Object> accumulator) {
+  Builtins::Name builtin =
+      (direction == ArrayReduceDirection::kLeft)
+          ? Builtins::kArrayReduceLoopEagerDeoptContinuation
+          : Builtins::kArrayReduceRightLoopEagerDeoptContinuation;
+  Node* checkpoint_params[] = {receiver, callback, k, original_length,
+                               accumulator};
+  const int stack_parameters = arraysize(checkpoint_params);
+  return ToTNode<Object>(CreateJavaScriptBuiltinContinuationFrameState(
+      jsgraph, shared, builtin, target, context, checkpoint_params,
+      stack_parameters, outer_frame_state, ContinuationFrameStateMode::EAGER));
+}
+
+}  // namespace
+
+TNode<Object> JSCallReducerAssembler::ReduceArrayPrototypeReduce(
+    MapInference* inference, const bool has_stability_dependency,
+    ElementsKind kind, ArrayReduceDirection direction,
+    const SharedFunctionInfoRef& shared) {
+  DCHECK(FLAG_turbo_inline_array_builtins);
+
+  TNode<Object> outer_frame_state = FrameStateInput();
+  TNode<Context> context = ContextInput();
+  TNode<Object> target = ValueInput(0);
+  TNode<Object> receiver = ValueInput(1);
+  TNode<Object> fncallback = ValueInputOrUndefined(2);
+
+  STNode<Smi> original_length =
+      LoadField(AccessBuilder::ForJSArrayLength(kind), receiver);
+
+  const bool reduce_left = (direction == ArrayReduceDirection::kLeft);
+  STNode<Number> initial_index =
+      reduce_left ? ZeroConstant()
+                  : NumberSubtract(original_length, OneConstant());
+  STNode<Number> k = initial_index;  // TODO: remove initial_index?
+
+  // Check whether the given callback function is callable. Note that this has
+  // to happen outside the loop to make sure we also throw on empty arrays.
+  IfNot(ObjectIsCallable(fncallback))
+      .Then(_ {
+        TNode<Object> check_frame_state =
+            CreateArrayReducePreLoopLazyDeoptContinuation(
+                jsgraph(), shared, direction, target, context,
+                outer_frame_state, receiver, fncallback, initial_index,
+                original_length);
+
+        Exceptional(_ {
+          return JSCallRuntime2(Runtime::kThrowTypeError,
+                                NumberConstant(static_cast<double>(
+                                    MessageTemplate::kCalledNonCallable)),
+                                fncallback, check_frame_state);
+        });
+
+        Unreachable();  // The runtime call throws unconditionally.
+      })
+      .ExpectTrue()
+      .Build();
+
+  NodeGenerator1 step;
+  NodeGenerator1 cond;
+  if (reduce_left) {
+    step = [&](Node* i) { return NumberAdd(i, OneConstant()); };
+    cond = [&](Node* i) { return NumberLessThan(i, original_length); };
+  } else {
+    step = [&](Node* i) { return NumberSubtract(i, OneConstant()); };
+    cond = [&](Node* i) { return NumberLessThanOrEqual(ZeroConstant(), i); };
+  }
+
+  NodeGenerator1 hole_check;
+  if (IsDoubleElementsKind(kind)) {
+    hole_check = [&](Node* v) { return NumberIsFloat64Hole(v); };
+  } else {
+    hole_check = [&](Node* v) { return IsTheHole(v); };
+  }
+
+  // Set initial accumulator value. If not specified by the user, the first/last
+  // non-holey value of the array is used.
+  TNode<Object> accumulator;
+  if (node_ptr()->op()->ValueInputCount() > 3) {
+    accumulator = ValueInput(3);
+  } else {
+    auto found_initial_element = MakeLabel(MachineRepresentation::kTagged,
+                                           MachineRepresentation::kTagged);
+    Forever(k, step).Do([&](Node* k, Node* next_k) {
+      Checkpoint(CreateArrayReducePreLoopEagerDeoptContinuation(
+          jsgraph(), shared, direction, target, context, outer_frame_state,
+          receiver, fncallback, original_length));
+      CheckIf(cond(k), DeoptimizeReason::kNoInitialElement);
+
+      TNode<Object> element;
+      std::tie(k, element) =
+          SafeLoadElement(kind, receiver, ToTNode<Number>(k));
+
+      GotoIfNot(hole_check(element), &found_initial_element, next_k, element);
+    });
+    Unreachable();  // The loop is exited either by deopt or a jump to below.
+    InitializeEffectControl(nullptr, nullptr);
+
+    Bind(&found_initial_element);
+    k = found_initial_element.PhiAt(0);
+    accumulator = ToTNode<Object>(found_initial_element.PhiAt(1));
+    accumulator = TypeGuardNonInternal(accumulator);
+  }
+
+  // TODO: TNode loop vars.
+  TNode<Object> result =
+      For1(k, cond, step, accumulator)
+          .Do([&](Node* k, Node* next_k, Node** accumulator) {
+            Checkpoint(CreateArrayReduceLoopEagerDeoptContinuation(
+                jsgraph(), shared, direction, target, context,
+                outer_frame_state, receiver, fncallback, ToTNode<Object>(k),
+                original_length, ToTNode<Object>(*accumulator)));
+
+            // Deopt if the map has changed during the iteration.
+            MaybeInsertMapChecks(inference, has_stability_dependency);
+
+            TNode<Object> element;
+            std::tie(k, element) =
+                SafeLoadElement(kind, receiver, ToTNode<Number>(k));
+
+            auto continue_label = MakeLabel(MachineRepresentation::kTagged);
+            if (IsHoleyElementsKind(kind)) {
+              // Holes are skipped during iteration.
+              auto if_not_hole = MakeLabel(MachineRepresentation::kTagged);
+              BranchImpl(hole_check(element), &continue_label, &if_not_hole,
+                         BranchHint::kFalse, IsSafetyCheck::kNoSafetyCheck,
+                         *accumulator);
+
+              // The contract is that we don't leak "the hole" into "user
+              // JavaScript", so we must rename the {element} here to explicitly
+              // exclude "the hole" from the type of {element}.
+              Bind(&if_not_hole);
+              element = TypeGuardNonInternal(element);
+            }
+
+            // TODO: Hide Exceptional in JSCallX.
+            TNode<Object> next_accumulator = Exceptional(_ {
+              return JSCall4(fncallback, UndefinedConstant(), *accumulator,
+                             element, k, receiver,
+                             CreateArrayReduceLoopLazyDeoptContinuation(
+                                 jsgraph(), shared, direction, target, context,
+                                 outer_frame_state, receiver, fncallback,
+                                 ToTNode<Object>(k), original_length));
+            });
+            Goto(&continue_label, next_accumulator);
+
+            Bind(&continue_label);
+            *accumulator = continue_label.PhiAt(0);
+          })
+          .Value();
+
+  return result;
 }
 
 void MaybeRewireExceptions(AdvancedReducer* advanced_reducer,
@@ -1802,16 +2143,10 @@ Reduction JSCallReducer::ReduceArrayReduce(
   if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
     return NoChange();
   }
-  bool left = direction == ArrayReduceDirection::kLeft;
 
-  Node* outer_frame_state = NodeProperties::GetFrameStateInput(node);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
-  Node* context = NodeProperties::GetContextInput(node);
   Node* receiver = NodeProperties::GetValueInput(node, 1);
-  Node* fncallback = node->op()->ValueInputCount() > 2
-                         ? NodeProperties::GetValueInput(node, 2)
-                         : jsgraph()->UndefinedConstant();
 
   // Try to determine the {receiver} map.
   MapInference inference(broker(), receiver, effect);
@@ -1826,232 +2161,14 @@ Reduction JSCallReducer::ReduceArrayReduce(
   bool const stability_dependency = inference.RelyOnMapsPreferStability(
       dependencies(), jsgraph(), &effect, control, p.feedback());
 
-  Node* original_length = effect = graph()->NewNode(
-      simplified()->LoadField(AccessBuilder::ForJSArrayLength(PACKED_ELEMENTS)),
-      receiver, effect, control);
+  JSCallReducerAssembler a(jsgraph(), temp_zone(), node);
+  a.InitializeEffectControl(effect, control);
 
-  Node* initial_index =
-      left ? jsgraph()->ZeroConstant()
-           : graph()->NewNode(simplified()->NumberSubtract(), original_length,
-                              jsgraph()->OneConstant());
-  const Operator* next_op =
-      left ? simplified()->NumberAdd() : simplified()->NumberSubtract();
-  Node* k = initial_index;
+  STNode<Object> subgraph = a.ReduceArrayPrototypeReduce(
+      &inference, stability_dependency, kind, direction, shared);
 
-  Node* check_frame_state;
-  {
-    Builtins::Name builtin_lazy =
-        left ? Builtins::kArrayReduceLoopLazyDeoptContinuation
-             : Builtins::kArrayReduceRightLoopLazyDeoptContinuation;
-    Node* checkpoint_params[] = {receiver, fncallback, k, original_length,
-                                 jsgraph()->UndefinedConstant()};
-    const int stack_parameters = arraysize(checkpoint_params);
-    check_frame_state = CreateJavaScriptBuiltinContinuationFrameState(
-        jsgraph(), shared, builtin_lazy, node->InputAt(0), context,
-        &checkpoint_params[0], stack_parameters - 1, outer_frame_state,
-        ContinuationFrameStateMode::LAZY);
-  }
-  Node* check_fail = nullptr;
-  Node* check_throw = nullptr;
-  // Check whether the given callback function is callable. Note that
-  // this has to happen outside the loop to make sure we also throw on
-  // empty arrays.
-  WireInCallbackIsCallableCheck(fncallback, context, check_frame_state, effect,
-                                &control, &check_fail, &check_throw);
-
-  std::function<Node*(Node*)> hole_check = [this, kind](Node* element) {
-    if (IsDoubleElementsKind(kind)) {
-      return graph()->NewNode(simplified()->NumberIsFloat64Hole(), element);
-    } else {
-      return graph()->NewNode(simplified()->ReferenceEqual(), element,
-                              jsgraph()->TheHoleConstant());
-    }
-  };
-
-  // Set initial accumulator value
-  Node* cur = jsgraph()->TheHoleConstant();
-
-  if (node->op()->ValueInputCount() > 3) {
-    cur = NodeProperties::GetValueInput(node, 3);
-  } else {
-    // Find first/last non holey element. In case the search fails, we need a
-    // deopt continuation.
-    Builtins::Name builtin_eager =
-        left ? Builtins::kArrayReducePreLoopEagerDeoptContinuation
-             : Builtins::kArrayReduceRightPreLoopEagerDeoptContinuation;
-    Node* checkpoint_params[] = {receiver, fncallback, original_length};
-    const int stack_parameters = arraysize(checkpoint_params);
-    Node* find_first_element_frame_state =
-        CreateJavaScriptBuiltinContinuationFrameState(
-            jsgraph(), shared, builtin_eager, node->InputAt(0), context,
-            &checkpoint_params[0], stack_parameters, outer_frame_state,
-            ContinuationFrameStateMode::EAGER);
-
-    Node* vloop = k = WireInLoopStart(k, &control, &effect);
-    Node* loop = control;
-    Node* eloop = effect;
-    effect = graph()->NewNode(common()->Checkpoint(),
-                              find_first_element_frame_state, effect, control);
-    Node* continue_test =
-        left ? graph()->NewNode(simplified()->NumberLessThan(), k,
-                                original_length)
-             : graph()->NewNode(simplified()->NumberLessThanOrEqual(),
-                                jsgraph()->ZeroConstant(), k);
-    effect = graph()->NewNode(
-        simplified()->CheckIf(DeoptimizeReason::kNoInitialElement),
-        continue_test, effect, control);
-
-    cur = SafeLoadElement(kind, receiver, control, &effect, &k, p.feedback());
-    Node* next_k = graph()->NewNode(next_op, k, jsgraph()->OneConstant());
-
-    Node* hole_branch = graph()->NewNode(common()->Branch(BranchHint::kTrue),
-                                         hole_check(cur), control);
-    Node* found_el = graph()->NewNode(common()->IfFalse(), hole_branch);
-    control = found_el;
-    Node* is_hole = graph()->NewNode(common()->IfTrue(), hole_branch);
-
-    WireInLoopEnd(loop, eloop, vloop, next_k, is_hole, effect);
-    // We did the hole-check, so exclude hole from the type.
-    cur = effect = graph()->NewNode(common()->TypeGuard(Type::NonInternal()),
-                                    cur, effect, control);
-    k = next_k;
-  }
-
-  // Start the loop.
-  Node* loop = control = graph()->NewNode(common()->Loop(2), control, control);
-  Node* eloop = effect =
-      graph()->NewNode(common()->EffectPhi(2), effect, effect, loop);
-  Node* terminate = graph()->NewNode(common()->Terminate(), eloop, loop);
-  NodeProperties::MergeControlToEnd(graph(), common(), terminate);
-  Node* kloop = k = graph()->NewNode(
-      common()->Phi(MachineRepresentation::kTagged, 2), k, k, loop);
-  Node* curloop = cur = graph()->NewNode(
-      common()->Phi(MachineRepresentation::kTagged, 2), cur, cur, loop);
-
-  control = loop;
-  effect = eloop;
-
-  Node* continue_test =
-      left
-          ? graph()->NewNode(simplified()->NumberLessThan(), k, original_length)
-          : graph()->NewNode(simplified()->NumberLessThanOrEqual(),
-                             jsgraph()->ZeroConstant(), k);
-
-  Node* continue_branch = graph()->NewNode(common()->Branch(BranchHint::kNone),
-                                           continue_test, control);
-
-  Node* if_true = graph()->NewNode(common()->IfTrue(), continue_branch);
-  Node* if_false = graph()->NewNode(common()->IfFalse(), continue_branch);
-  control = if_true;
-
-  {
-    Builtins::Name builtin_eager =
-        left ? Builtins::kArrayReduceLoopEagerDeoptContinuation
-             : Builtins::kArrayReduceRightLoopEagerDeoptContinuation;
-    Node* checkpoint_params[] = {receiver, fncallback, k, original_length,
-                                 curloop};
-    const int stack_parameters = arraysize(checkpoint_params);
-    Node* frame_state = CreateJavaScriptBuiltinContinuationFrameState(
-        jsgraph(), shared, builtin_eager, node->InputAt(0), context,
-        &checkpoint_params[0], stack_parameters, outer_frame_state,
-        ContinuationFrameStateMode::EAGER);
-    effect =
-        graph()->NewNode(common()->Checkpoint(), frame_state, effect, control);
-    inference.InsertMapChecks(jsgraph(), &effect, control, p.feedback());
-  }
-
-  // Deopt if the map has changed during the iteration.
-  if (!stability_dependency) {
-    inference.InsertMapChecks(jsgraph(), &effect, control, p.feedback());
-  }
-
-  Node* element =
-      SafeLoadElement(kind, receiver, control, &effect, &k, p.feedback());
-  Node* next_k = graph()->NewNode(next_op, k, jsgraph()->OneConstant());
-
-  Node* hole_true = nullptr;
-  Node* hole_false = nullptr;
-  Node* effect_true = effect;
-
-  if (IsHoleyElementsKind(kind)) {
-    // Holey elements kind require a hole check and skipping of the element in
-    // the case of a hole.
-    Node* branch = graph()->NewNode(common()->Branch(BranchHint::kFalse),
-                                    hole_check(element), control);
-    hole_true = graph()->NewNode(common()->IfTrue(), branch);
-    hole_false = graph()->NewNode(common()->IfFalse(), branch);
-    control = hole_false;
-
-    // The contract is that we don't leak "the hole" into "user JavaScript",
-    // so we must rename the {element} here to explicitly exclude "the hole"
-    // from the type of {element}.
-    element = effect = graph()->NewNode(
-        common()->TypeGuard(Type::NonInternal()), element, effect, control);
-  }
-
-  Node* next_cur;
-  {
-    Builtins::Name builtin_lazy =
-        left ? Builtins::kArrayReduceLoopLazyDeoptContinuation
-             : Builtins::kArrayReduceRightLoopLazyDeoptContinuation;
-    Node* checkpoint_params[] = {receiver, fncallback, next_k, original_length,
-                                 curloop};
-    const int stack_parameters = arraysize(checkpoint_params);
-    Node* frame_state = CreateJavaScriptBuiltinContinuationFrameState(
-        jsgraph(), shared, builtin_lazy, node->InputAt(0), context,
-        &checkpoint_params[0], stack_parameters - 1, outer_frame_state,
-        ContinuationFrameStateMode::LAZY);
-
-    next_cur = control = effect = graph()->NewNode(
-        javascript()->Call(6, p.frequency(), p.feedback(),
-                           ConvertReceiverMode::kAny, p.speculation_mode(),
-                           CallFeedbackRelation::kUnrelated),
-        fncallback, jsgraph()->UndefinedConstant(), cur, element, k, receiver,
-        context, frame_state, effect, control);
-  }
-
-  // Rewire potential exception edges.
-  Node* on_exception = nullptr;
-  if (NodeProperties::IsExceptionalCall(node, &on_exception)) {
-    RewirePostCallbackExceptionEdges(check_throw, on_exception, effect,
-                                     &check_fail, &control);
-  }
-
-  if (IsHoleyElementsKind(kind)) {
-    Node* after_call_control = control;
-    Node* after_call_effect = effect;
-    control = hole_true;
-    effect = effect_true;
-
-    control = graph()->NewNode(common()->Merge(2), control, after_call_control);
-    effect = graph()->NewNode(common()->EffectPhi(2), effect, after_call_effect,
-                              control);
-    next_cur =
-        graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2), cur,
-                         next_cur, control);
-  }
-
-  k = next_k;
-  cur = next_cur;
-
-  loop->ReplaceInput(1, control);
-  kloop->ReplaceInput(1, k);
-  curloop->ReplaceInput(1, cur);
-  eloop->ReplaceInput(1, effect);
-
-  control = if_false;
-  effect = eloop;
-
-  // Wire up the branch for the case when IsCallable fails for the callback.
-  // Since {check_throw} is an unconditional throw, it's impossible to
-  // return a successful completion. Therefore, we simply connect the
-  // successful completion to the graph end.
-  Node* throw_node =
-      graph()->NewNode(common()->Throw(), check_throw, check_fail);
-  NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
-
-  ReplaceWithValue(node, curloop, effect, control);
-  return Replace(curloop);
+  ReplaceWithSubgraph(this, &a, subgraph);
+  return Replace(subgraph);
 }
 
 Reduction JSCallReducer::ReduceArrayMap(Node* node,
