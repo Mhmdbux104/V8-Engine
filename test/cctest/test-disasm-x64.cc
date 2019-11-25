@@ -710,6 +710,14 @@ TEST(DisasmX64) {
       __ vcmpnlepd(xmm5, xmm4, xmm1);
       __ vcmpnlepd(xmm5, xmm4, Operand(rbx, rcx, times_4, 10000));
 
+#define EMIT_SSE_AVXINSTR(instruction, notUsed1, notUsed2) \
+  __ v##instruction(xmm10, xmm5, xmm1);                    \
+  __ v##instruction(xmm10, xmm5, Operand(rbx, rcx, times_4, 10000));
+
+      SSE_INSTRUCTION_LIST(EMIT_SSE_AVXINSTR)
+
+#undef EMIT_SSE_AVXINSTR
+
 #define EMIT_SSE2_AVXINSTR(instruction, notUsed1, notUsed2, notUsed3) \
   __ v##instruction(xmm10, xmm5, xmm1);                               \
   __ v##instruction(xmm10, xmm5, Operand(rdx, 4));
@@ -749,9 +757,6 @@ TEST(DisasmX64) {
       __ vpinsrd(xmm1, xmm2, Operand(rbx, rcx, times_4, 10000), 2);
       __ vpshufd(xmm1, xmm2, 85);
       __ vshufps(xmm3, xmm2, xmm3, 3);
-
-      __ vcvtdq2ps(xmm5, xmm1);
-      __ vcvtdq2ps(xmm5, Operand(rdx, 4));
     }
   }
 
