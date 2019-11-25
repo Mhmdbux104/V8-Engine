@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9f81f34_b2abce29",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-11-25T12:06:01Z",
+      "side": 1,
+      "message": "Maybe mark it like this, since it is only slow without pointer compression - once PC ships, this line could be removed again:\n\u0027non-extensible-array-reduce\u0027: [PASS, [\u0027not pointer_compression\u0027, SLOW]],",
+      "revId": "442b4bbe56697c9b702edcfbe257e38a1b765135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
