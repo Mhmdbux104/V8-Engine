@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6c607de_91f71fe0",
+        "filename": "test/debugger/debug/debug-evaluate-repl-mode-await.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-25T12:09:42Z",
+      "side": 1,
+      "message": "I don\u0027t think this test is sufficient.\n\n`await 21` would also pass this? Shall we make sure that the result of `evaluate()` is a Promise?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "fe3c4561741150d4c3b4041acd3304daacff3987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
