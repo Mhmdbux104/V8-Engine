@@ -16,6 +16,24 @@
       "revId": "1a344101301fc93b86e36484823929f5f41517cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9423240_e5439f5b",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-11-25T09:28:37Z",
+      "side": 1,
+      "message": "Changed to NewFromOneByte but left a TODO for caching it in a Persistent handle. Since we can\u0027t use a static variable (due to exit-time destructors) we need to find a suitable place first (probably the inspector or session).",
+      "parentUuid": "574faab1_a53d1e94",
+      "revId": "1a344101301fc93b86e36484823929f5f41517cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
