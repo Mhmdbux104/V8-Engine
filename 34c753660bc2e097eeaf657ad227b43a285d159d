@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "d3773838_5edc6730",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "Like the other Check* operations, the call reducer should only ever use that with the call node\u0027s feedback slot.",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ace002c_02fa112d",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "Please add a comment about where the first version takes its hint from, i.e. about the difference of the two.",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511bd3db_4f4db4be",
+        "filename": "src/compiler/graph-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "ReplaceWithValue is already exposed to all the subclasses and hence a known term. I think adding another name for it creates confusion. It\u0027s fine with me to make it public here.\n\nAlternatively, could you define the ReplaceSubgraph function as a method on JSCallReducer?",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708610cc_ab6e9546",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "Please call this \u0027negate_cond\u0027 (inverse and negation in logic are not the same).",
+      "range": {
+        "startLine": 114,
+        "startChar": 63,
+        "endLine": 114,
+        "endChar": 74
+      },
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1e3f02f_1114fd84",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 25
@@ -31,6 +105,46 @@
       "side": 1,
       "message": "It\u0027s a legacy interface that operates directly on jsgraph (hence the effect/control reinitialization below). The contents of InsertMapChecks could be ported to graph assembler.",
       "parentUuid": "f1e3f02f_1114fd84",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc6065e_dc8a3727",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "Please name this \u0027excluded_limit\u0027 for clarity.",
+      "range": {
+        "startLine": 329,
+        "startChar": 41,
+        "endLine": 329,
+        "endChar": 46
+      },
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55046078_b808ebd9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "Nit: I\u0027d inline those constants, they are readable by themselves and not much longer.",
       "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -101,6 +215,46 @@
       "side": 1,
       "message": "Ack. I think we\u0027ll run into a couple such cases as I take on the next reduction. For example, SafeLoadElement, the prologue in each reduction, ... I was planning to make these changes once I come across the addtl use sites.",
       "parentUuid": "1d35e3c7_82b06c45",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c929ac_e81a732b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "I would just inline that here.",
+      "range": {
+        "startLine": 729,
+        "startChar": 2,
+        "endLine": 729,
+        "endChar": 23
+      },
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c16515_37c6f151",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4618,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T15:07:29Z",
+      "side": 1,
+      "message": "Nit: remove empty line",
       "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
