@@ -69,6 +69,24 @@
       "revId": "fa2323614dd31c083e4f45acc9dd02dc1f236a13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1852aa51_12eafcb1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4432,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T05:52:33Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "6c5a8136_411d476a",
+      "revId": "fa2323614dd31c083e4f45acc9dd02dc1f236a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
