@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd60f341_225a0e19",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-25T10:24:39Z",
+      "side": 1,
+      "message": "As discussed offline, can you just pass the main isolate rcs table here instead of a WorkerThreadRuntimeCallStatsScope. \n\nAlso could you add a DCHECK in WorkerThreadRuntimeCallStats::NewTable to ensure that we don\u0027t create an WorkerThreadRuntimeCallStatsTable on the main isolate thread.",
+      "revId": "8abcc941dd031f94b2a69282f072eeb9ec48bc3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9efd8a0_622b1fea",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-25T10:24:39Z",
+      "side": 1,
+      "message": "Let\u0027s make a scoped variable that does the setting destruction so that this is cleared for all returns (e.g., the return FAILED above).",
+      "revId": "8abcc941dd031f94b2a69282f072eeb9ec48bc3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
