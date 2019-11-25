@@ -1421,6 +1421,9 @@ struct SerializationPhase {
       flags |=
           SerializerForBackgroundCompilationFlag::kAnalyzeEnvironmentLiveness;
     }
+    if (FLAG_turbo_inlining) {
+      flags |= SerializerForBackgroundCompilationFlag::kEnableTurboInlining;
+    }
     RunSerializerForBackgroundCompilation(
         data->zone_stats(), data->broker(), data->dependencies(),
         data->info()->closure(), flags, data->info()->osr_offset());
