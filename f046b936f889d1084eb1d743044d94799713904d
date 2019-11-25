@@ -22,6 +22,30 @@
       "revId": "f046b936f889d1084eb1d743044d94799713904d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe96772_a0105e83",
+        "filename": "src/parsing/rewriter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-25T11:42:31Z",
+      "side": 0,
+      "message": "Done now and found some more counter ids that were dependent on this.\n\nMoved CounterMode into RuntimeCallStats since now CorrectCurrentCounterId needs to use it.",
+      "parentUuid": "e1f6823c_eaaf2211",
+      "range": {
+        "startLine": 369,
+        "startChar": 5,
+        "endLine": 369,
+        "endChar": 34
+      },
+      "revId": "f046b936f889d1084eb1d743044d94799713904d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
