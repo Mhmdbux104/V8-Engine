@@ -27,7 +27,7 @@ void CheckDeterministicCompilation(
   WasmFeatures detected2;
   WasmModule* module = nullptr;
   CompilationEnv env{module, kNoTrapHandler, kNoRuntimeExceptionSupport,
-                     kAllWasmFeatures};
+                     WasmFeatures::All()};
 
   // Check that compilation is deterministic.
   WasmCompilationResult result1 =
@@ -40,8 +40,7 @@ void CheckDeterministicCompilation(
   auto code1 = VectorOf(result1.code_desc.buffer, result1.code_desc.instr_size);
   auto code2 = VectorOf(result2.code_desc.buffer, result2.code_desc.instr_size);
   CHECK_EQ(code1, code2);
-  // TODO(clemensb): Add operator== to WasmFeatures and enable this check.
-  // CHECK_EQ(detected1, detected2);
+  CHECK_EQ(detected1, detected2);
 }
 }  // namespace
 
