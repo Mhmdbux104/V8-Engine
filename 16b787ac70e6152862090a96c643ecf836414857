@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ddc54cee_3b03ee5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:42:32Z",
+      "side": 1,
+      "message": "It was broken, I extended the commit message.",
+      "parentUuid": "6e089370_6d4addb3",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "16b787ac70e6152862090a96c643ecf836414857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71c4f6e6_f7b3ad38",
         "filename": "test/unittests/utils/vector-unittest.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "be4c1a9c_205c461b",
+        "filename": "test/unittests/utils/vector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c4f6e6_f7b3ad38",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "16b787ac70e6152862090a96c643ecf836414857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "def34f8b_1d4dd4ff",
         "filename": "test/unittests/utils/vector-unittest.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "16b787ac70e6152862090a96c643ecf836414857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a7aa2a_2ca126c0",
+        "filename": "test/unittests/utils/vector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def34f8b_1d4dd4ff",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "16b787ac70e6152862090a96c643ecf836414857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
