@@ -146,6 +146,7 @@ class V8_EXPORT V8InspectorSession {
                             const StringView& breakDetails) = 0;
   virtual void setSkipAllPauses(bool) = 0;
   virtual void resume() = 0;
+  virtual void setTerminateOnResumeIfCurrentlyPaused() = 0;
   virtual void stepOver() = 0;
   virtual std::vector<std::unique_ptr<protocol::Debugger::API::SearchMatch>>
   searchInTextByLines(const StringView& text, const StringView& query,
