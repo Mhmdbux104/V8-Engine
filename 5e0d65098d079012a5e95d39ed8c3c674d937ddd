@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "cb1a89b8_4c8defea",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T12:08:09Z",
+      "side": 1,
+      "message": "Oh I think now I understand. We actually throw an exception but here we catch it so that the \"user\" doesn\u0027t see it? That feels like the wrong approach to me, we shouldn\u0027t be throwing in the first place.",
+      "parentUuid": "466f7748_ba79d79c",
+      "revId": "5e0d65098d079012a5e95d39ed8c3c674d937ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3616f174_a9296d51",
         "filename": "test/cctest/test-modules.cc",
         "patchSetId": 2
