@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1e3f02f_1114fd84",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-25T14:27:49Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0fdee50_8f289e3e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-25T14:27:49Z",
+      "side": 1,
+      "message": "+1 to this chaining style!",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d35e3c7_82b06c45",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-25T14:27:49Z",
+      "side": 1,
+      "message": "This whole block (from IfNot(ObjectIsCallable(...)) should be offered as a JSCallReducerAssembler method, as it\u0027ll be repeated in all the higher order array builtins.",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
