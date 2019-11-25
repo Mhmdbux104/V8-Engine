@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d09dc56_05903a3a",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-25T16:04:51Z",
+      "side": 1,
+      "message": "No longer necessary as input_queue_length_ was guaranteed to be 0 due to the wait loop above. Code was removed in another CL.",
+      "parentUuid": "6e99dbbd_419cf073",
+      "revId": "d7b416b7db6169325685782d2710d4e050a7593b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29ff82e7_6e014d85",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 11
@@ -39,6 +57,30 @@
       "revId": "d7b416b7db6169325685782d2710d4e050a7593b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51e91d09_47a45599",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-25T16:04:51Z",
+      "side": 1,
+      "message": "Currently it\u0027s set in all circumstances except when coming via:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1926030/11/src/wasm/function-compiler.cc\n\nSo the circumstances are: the table isn\u0027t easily available. It would be nice to address that case too so I\u0027ll make this a TODO.",
+      "parentUuid": "29ff82e7_6e014d85",
+      "range": {
+        "startLine": 518,
+        "startChar": 19,
+        "endLine": 518,
+        "endChar": 68
+      },
+      "revId": "d7b416b7db6169325685782d2710d4e050a7593b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "2a066505_1c3eb440",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-25T16:04:51Z",
+      "side": 1,
+      "message": "nullptr is fine. It just means there\u0027s no table so don\u0027t record the stats.\n\nThis currently happens for Wasm.",
+      "parentUuid": "9e8c928b_168aacc8",
+      "range": {
+        "startLine": 3150,
+        "startChar": 30,
+        "endLine": 3150,
+        "endChar": 57
+      },
+      "revId": "d7b416b7db6169325685782d2710d4e050a7593b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11b26126_37f6e938",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 11
@@ -85,6 +151,30 @@
       "revId": "d7b416b7db6169325685782d2710d4e050a7593b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0d3465_e8ca82dc",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-11-25T16:04:51Z",
+      "side": 1,
+      "message": "https://cs.chromium.org/chromium/src/v8/src/logging/counters.h?q\u003dAssembleCode+counters.h\u0026sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026l\u003d908\n\nThe change to enable this: https://chromium-review.googlesource.com/c/v8/v8/+/1928863",
+      "parentUuid": "11b26126_37f6e938",
+      "range": {
+        "startLine": 3151,
+        "startChar": 52,
+        "endLine": 3151,
+        "endChar": 73
+      },
+      "revId": "d7b416b7db6169325685782d2710d4e050a7593b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
