@@ -50,9 +50,11 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_DebugBreakOnBytecode) {
 
   // Get the top-most JavaScript frame.
   JavaScriptFrameIterator it(isolate);
+
+  Debug::ResumeAction resume_action = Debug::ResumeAction::kResumeExection;
   if (isolate->debug_execution_mode() == DebugInfo::kBreakpoints) {
-    isolate->debug()->Break(it.frame(),
-                            handle(it.frame()->function(), isolate));
+    resume_action = isolate->debug()->Break(
+        it.frame(), handle(it.frame()->function(), isolate));
   }
 
   // If we are dropping frames, there is no need to get a return value or
@@ -97,6 +99,8 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_DebugBreakOnBytecode) {
     return MakePair(ReadOnlyRoots(isolate).exception(),
                     Smi::FromInt(static_cast<uint8_t>(bytecode)));
   }
+  if (resume_action == Debug::ResumeAction::kTerminateExecutionOnResume)
+    isolate->stack_guard()->RequestTerminateExecution();
   Object interrupt_object = isolate->stack_guard()->HandleInterrupts();
   if (interrupt_object.IsException(isolate)) {
     return MakePair(interrupt_object,
@@ -133,9 +137,13 @@ RUNTIME_FUNCTION(Runtime_DebugBreakAtEntry) {
 RUNTIME_FUNCTION(Runtime_HandleDebuggerStatement) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
+  Debug::ResumeAction resume_action = Debug::ResumeAction::kResumeExection;
   if (isolate->debug()->break_points_active()) {
-    isolate->debug()->HandleDebugBreak(kIgnoreIfTopFrameBlackboxed);
+    resume_action =
+        isolate->debug()->HandleDebugBreak(kIgnoreIfTopFrameBlackboxed);
   }
+  if (resume_action == Debug::ResumeAction::kTerminateExecutionOnResume)
+    isolate->stack_guard()->RequestTerminateExecution();
   return isolate->stack_guard()->HandleInterrupts();
 }
 

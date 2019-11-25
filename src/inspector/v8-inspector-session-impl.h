@@ -77,6 +77,7 @@ class V8InspectorSessionImpl : public V8InspectorSession,
                     const StringView& breakDetails) override;
   void setSkipAllPauses(bool) override;
   void resume() override;
+  void setTerminateOnResumeIfCurrentlyPaused() override;
   void stepOver() override;
   std::vector<std::unique_ptr<protocol::Debugger::API::SearchMatch>>
   searchInTextByLines(const StringView& text, const StringView& query,

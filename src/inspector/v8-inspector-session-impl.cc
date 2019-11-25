@@ -444,6 +444,10 @@ void V8InspectorSessionImpl::setSkipAllPauses(bool skip) {
 
 void V8InspectorSessionImpl::resume() { m_debuggerAgent->resume(); }
 
+void V8InspectorSessionImpl::setTerminateOnResumeIfCurrentlyPaused() {
+  m_debuggerAgent->setTerminateOnResumeIfCurrentlyPaused();
+}
+
 void V8InspectorSessionImpl::stepOver() { m_debuggerAgent->stepOver(); }
 
 std::vector<std::unique_ptr<protocol::Debugger::API::SearchMatch>>
