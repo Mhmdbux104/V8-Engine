@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d92caf6_b1428738",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:43:31Z",
+      "side": 1,
+      "message": "No, I think it makes sense to merge them. Done.\nIf there is ever need to split them again, we can still do that later.",
+      "parentUuid": "14c7d1ce_4960c199",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 6
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7b9f57_73a411d1",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b479e842_13faa553",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:43:31Z",
+      "side": 1,
+      "message": "Ack, done that right away. I am just writing some tests for this, if more missing places pop up I plan to fix them together with the tests then.",
+      "parentUuid": "9e7b9f57_73a411d1",
+      "range": {
+        "startLine": 1879,
+        "startChar": 7,
+        "endLine": 1879,
+        "endChar": 17
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "33bab7f2_8f0fd323",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65433b68_02bdde78",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b20892f_1853ab71",
         "filename": "src/wasm/wasm-debug.h",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e65bb4cd_09d05df7",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b20892f_1853ab71",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87fc7f73_6c5f4532",
         "filename": "src/wasm/wasm-debug.h",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22be4f44_57789237",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-25T15:43:31Z",
+      "side": 1,
+      "message": "Haha, correct. At least that empty vector is sorted 😊\nFixed, thanks for spotting this.",
+      "parentUuid": "87fc7f73_6c5f4532",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
