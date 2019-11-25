@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "574faab1_a53d1e94",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-25T08:57:53Z",
+      "side": 1,
+      "message": "You could cache this. You could also call NewFromOneByte since there are no special characters...",
+      "revId": "1a344101301fc93b86e36484823929f5f41517cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
