@@ -252,6 +252,11 @@ void V8Debugger::continueProgram(int targetContextGroupId) {
   if (isPaused()) m_inspector->client()->quitMessageLoopOnPause();
 }
 
+void V8Debugger::setTerminateOnResume(int targetContextGroupId) {
+  if (m_pausedContextGroupId != targetContextGroupId) return;
+  v8::debug::SetTerminateOnResume(m_isolate);
+}
+
 void V8Debugger::breakProgramOnAssert(int targetContextGroupId) {
   if (!enabled()) return;
   if (m_pauseOnExceptionsState == v8::debug::NoBreakOnException) return;

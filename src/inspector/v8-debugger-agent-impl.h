@@ -99,6 +99,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
                            protocol::Binary* bytecode) override;
   Response pause() override;
   Response resume() override;
+  Response setTerminateOnResumeIfCurrentlyPaused() override;
   Response stepOver() override;
   Response stepInto(Maybe<bool> inBreakOnAsyncCall) override;
   Response stepOut() override;
