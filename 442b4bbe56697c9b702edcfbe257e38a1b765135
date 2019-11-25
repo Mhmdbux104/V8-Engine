@@ -16,6 +16,24 @@
       "revId": "442b4bbe56697c9b702edcfbe257e38a1b765135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b49c31b_57a382e3",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-25T12:09:10Z",
+      "side": 1,
+      "message": "I also saw it being slow (though not enough to fail entirely) on arm64+sim+debug : https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8895824434922466688/+/steps/Check/0/logs/durations/0\n\nWDYT?",
+      "parentUuid": "d9f81f34_b2abce29",
+      "revId": "442b4bbe56697c9b702edcfbe257e38a1b765135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
