@@ -22,6 +22,7 @@
 #include "src/wasm/function-compiler.h"
 #include "src/wasm/memory-tracing.h"
 #include "src/wasm/object-access.h"
+#include "src/wasm/wasm-debug.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-linkage.h"
 #include "src/wasm/wasm-objects.h"
@@ -150,6 +151,64 @@ constexpr Condition GetCompareCondition(WasmOpcode opcode) {
 #endif
   }
 }
+
+// Builds a {DebugSideTable}.
+class DebugSideTableBuilder {
+ public:
+  class Entry {
+   public:
+    explicit Entry(int pc_offset) : pc_offset_(pc_offset) {}
+    void SetStackHeight(int stack_height) {
+      DCHECK_EQ(-1, stack_height_);
+      stack_height_ = stack_height;
+    }
+
+    void SetConstant(int index, int32_t i32_const) {
+      // Add constants in order.
+      DCHECK(constants_.empty() || constants_.back().index < index);
+      constants_.push_back(Constant{index, i32_const});
+    }
+
+    DebugSideTable::Entry ToTableEntry() const {
+      DCHECK_LE(0, stack_height_);
+      std::vector<DebugSideTable::Entry::Constant> constants;
+      constants.reserve(constants_.size());
+      for (auto& c : constants_) constants.push_back({c.index, c.i32_const});
+      return DebugSideTable::Entry(pc_offset_, stack_height_,
+                                   std::move(constants));
+    }
+
+    int pc_offset() const { return pc_offset_; }
+
+   private:
+    struct Constant {
+      int index;
+      int32_t i32_const;
+    };
+
+    int pc_offset_;
+    int stack_height_ = -1;
+    std::vector<Constant> constants_;
+  };
+
+  // Adds a new entry, and returns a reference for modifying that Entry. The
+  // reference can only be used until the next call to {NewEntry}.
+  Entry& NewEntry(int pc_offset) {
+    DCHECK(entries_.empty() || entries_.back().pc_offset() < pc_offset);
+    entries_.emplace_back(pc_offset);
+    return entries_.back();
+  }
+
+  DebugSideTable GenerateDebugSideTable() {
+    std::vector<DebugSideTable::Entry> table_entries;
+    table_entries.reserve(entries_.size());
+    for (auto& entry : entries_) table_entries.push_back(entry.ToTableEntry());
+    return DebugSideTable{std::move(table_entries)};
+  }
+
+ private:
+  std::vector<Entry> entries_;
+};
 
 class LiftoffCompiler {
  public:
@@ -1860,10 +1919,6 @@ class LiftoffCompiler {
           __ pc_offset(), SourcePosition(decoder->position()), false);
 
       __ CallIndirect(imm.sig, call_descriptor, target);
-
-      safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
-
-      __ FinishCall(imm.sig, call_descriptor);
     } else {
       // A direct call within this module just gets the current instance.
       __ PrepareCall(imm.sig, call_descriptor);
@@ -1874,11 +1929,24 @@ class LiftoffCompiler {
       // Just encode the function index. This will be patched at instantiation.
       Address addr = static_cast<Address>(imm.index);
       __ CallNativeWasmCode(addr);
-
-      safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
-
-      __ FinishCall(imm.sig, call_descriptor);
     }
+
+    if (debug_sidetable_builder_) {
+      auto entry = debug_sidetable_builder_->NewEntry(__ pc_offset());
+      // Record the stack height (without the parameters).
+      int stack_height = static_cast<int>(__ cache_state()->stack_height() -
+                                          imm.sig->parameter_count());
+      entry.SetStackHeight(stack_height);
+      // Record all constants on the stack.
+      for (int idx = 0; idx < stack_height; ++idx) {
+        auto& slot = __ cache_state()->stack_state[idx];
+        if (slot.is_const()) entry.SetConstant(idx, slot.i32_const());
+      }
+    }
+
+    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+
+    __ FinishCall(imm.sig, call_descriptor);
   }
 
   void CallIndirect(FullDecoder* decoder, const Value& index_val,
@@ -2110,6 +2178,8 @@ class LiftoffCompiler {
 
   compiler::CallDescriptor* const descriptor_;
   CompilationEnv* const env_;
+  // TODO(clemensb): Provide a DebugSideTableBuilder here.
+  DebugSideTableBuilder* const debug_sidetable_builder_ = nullptr;
   LiftoffBailoutReason bailout_reason_ = kSuccess;
   std::vector<OutOfLineCode> out_of_line_code_;
   SourcePositionTableBuilder source_position_table_builder_;
