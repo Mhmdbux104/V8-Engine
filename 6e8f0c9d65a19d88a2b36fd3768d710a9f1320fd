@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14c7d1ce_4960c199",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-25T14:43:53Z",
+      "side": 1,
+      "message": "suggestion: Could we just resort to {using DebugSideTable::Entry::Constant} here and then even avoid the copying in line 174-176 above? Or do you prefer to keep these separate for abstraction reasons?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 6
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7b9f57_73a411d1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-25T14:43:53Z",
+      "side": 1,
+      "message": "nit: We will need to do the same thing for {CallIndirect} and potentially a couple of call-sites to {CallRuntimeStub} I think. We should probably factor out the logic below into a helper method. Should we leave a TODO or is this on your radar otherwise anyways?",
+      "range": {
+        "startLine": 1879,
+        "startChar": 7,
+        "endLine": 1879,
+        "endChar": 17
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65433b68_02bdde78",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-25T14:43:53Z",
+      "side": 1,
+      "message": "nit: I would go with {IsConstant} since a binary search is more complex than a simple getter.",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b20892f_1853ab71",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-25T14:43:53Z",
+      "side": 1,
+      "message": "nit: I would go with {GetConstant} since a binary search is more complex than a simple getter.",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87fc7f73_6c5f4532",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-25T14:43:53Z",
+      "side": 1,
+      "message": "I have suspicion: Since this is using {entries} and not {entries_} it seems that it will target an empty vector as the content of the vector has been moved out by the above std::move operation which will be evaluated before the constructor body. Could you check if my suspicion is correct?",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "6e8f0c9d65a19d88a2b36fd3768d710a9f1320fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
