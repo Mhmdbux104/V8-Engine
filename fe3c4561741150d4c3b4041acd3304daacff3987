@@ -70,6 +70,30 @@
       "revId": "fe3c4561741150d4c3b4041acd3304daacff3987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c21706c_a8c5f17f",
+        "filename": "test/debugger/debug/debug-evaluate-repl-mode-await.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-11-25T12:33:13Z",
+      "side": 1,
+      "message": "That one should probably be done as an inspector test, which I will add in a follow-up CL.\n\nThe reason for that is the following: The script \u0027await evaluate(\"Promise.resolve(42)\")\u0027\nwould correctly return a Promise from \u0027evaluate\u0027, but {assertPromiseResult} would chain the\npromises again, as would awaiting the evaluate itself.",
+      "parentUuid": "0eda6ace_081c67ec",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "fe3c4561741150d4c3b4041acd3304daacff3987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
