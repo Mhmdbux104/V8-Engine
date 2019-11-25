@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "613af6c3_6a6fd985",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T07:34:35Z",
+      "side": 1,
+      "message": "+tebbi not having an (Object,Object) override is intentional. Please revert this change.",
+      "revId": "aac7575682929774f6a6c059ec220783039e59d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc961e6_506e1814",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T07:34:35Z",
+      "side": 1,
+      "message": "This isn\u0027t transitioning, for BranchIfAccessCheckFailed I\u0027m not sure but it seems unlikely.",
+      "revId": "aac7575682929774f6a6c059ec220783039e59d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fda8b92_6bf08ef8",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T07:34:35Z",
+      "side": 1,
+      "message": "Suggest \u0027HasAccessCheckFailed\u0027.",
+      "revId": "aac7575682929774f6a6c059ec220783039e59d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a0251a_a93b9f77",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T07:34:35Z",
+      "side": 1,
+      "message": "Unless this can call JS it\u0027s not transitioning.",
+      "revId": "aac7575682929774f6a6c059ec220783039e59d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba1812e_b179d79b",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T07:34:35Z",
+      "side": 1,
+      "message": "Not transitioning (only contains StoreObjectField).",
+      "revId": "aac7575682929774f6a6c059ec220783039e59d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e36548_9f3025a8",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T07:34:35Z",
+      "side": 1,
+      "message": "nit: Could cast to JSFunction at this point already. Then the \u0027\u003d\u003d\u0027 comparison would work below instead of TaggedEqual.",
+      "revId": "aac7575682929774f6a6c059ec220783039e59d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c90012_8321e0a3",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-25T07:34:35Z",
+      "side": 1,
+      "message": "Personally I think one-liners would look nicer for these short ifs:\n\n if (isDebugActive) runtime::DebugPushPromise(result);\n\nSame below for pop. Up to you though.",
+      "revId": "aac7575682929774f6a6c059ec220783039e59d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
