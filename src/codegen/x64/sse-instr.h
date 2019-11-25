@@ -15,6 +15,7 @@
   V(xorps, 0F, 57)              \
   V(addps, 0F, 58)              \
   V(mulps, 0F, 59)              \
+  V(cvtdq2ps, 0F, 5B)           \
   V(subps, 0F, 5C)              \
   V(minps, 0F, 5D)              \
   V(divps, 0F, 5E)              \
