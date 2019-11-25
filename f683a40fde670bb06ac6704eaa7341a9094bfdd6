@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a00b14a8_62d4d8d3",
+        "filename": "test/mjsunit/compiler/serializer-transition-propagation.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T13:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4186a078_02e6561f",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "f683a40fde670bb06ac6704eaa7341a9094bfdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbf6d622_b3dd873c",
         "filename": "test/mjsunit/compiler/serializer-transition-propagation.js",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-21T12:40:25Z",
       "side": 1,
       "message": "Are those to ensure megamorphic feedback for the store in C?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "f683a40fde670bb06ac6704eaa7341a9094bfdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19a764a_5c268f9a",
+        "filename": "test/mjsunit/compiler/serializer-transition-propagation.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-25T13:59:46Z",
+      "side": 1,
+      "message": "For the load. Added a comment.",
+      "parentUuid": "bbf6d622_b3dd873c",
       "range": {
         "startLine": 41,
         "startChar": 0,
