@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc999951_a90c06c6",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-26T09:55:26Z",
+      "side": 1,
+      "message": "Name is a bit unwieldy. `setTerminateOnResume` should be good enough, since \"resume\" implies being paused?",
+      "range": {
+        "startLine": 278,
+        "startChar": 10,
+        "endLine": 278,
+        "endChar": 47
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81014a37_b0f89d52",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-26T09:55:26Z",
+      "side": 1,
+      "message": "Why is this hardcoded? Why can\u0027t we always take debug_scope.resume_action()?",
+      "range": {
+        "startLine": 497,
+        "startChar": 15,
+        "endLine": 497,
+        "endChar": 44
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77eff753_9809a922",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-26T09:55:26Z",
+      "side": 1,
+      "message": "Looks like we propagate this flag to every debug scope. Would it not be simpler to have one flag, e.g. in Debug::ThreadLocal, to indicate that we should trigger termination upon exiting any DebugScope?",
+      "range": {
+        "startLine": 2130,
+        "startChar": 20,
+        "endLine": 2130,
+        "endChar": 43
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b2ef97_959a82e3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-26T09:55:26Z",
+      "side": 1,
+      "message": "Can we nest this inside the `is_catchable_by_javascript` condition? And as mentioned above, if we have termination_on_resume as sort of a global flag, we could just check that flag here instead of passing this result around.",
+      "range": {
+        "startLine": 1571,
+        "startChar": 4,
+        "endLine": 1571,
+        "endChar": 32
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6283f983_ee28459d",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-26T09:55:26Z",
+      "side": 1,
+      "message": "Why is this not a call to isolate-\u003eTerminateExecution(), of which the return value we return?\n\nIt seems a bit redundant to schedule a termination and handle it in the line below.\n\nAlso, let\u0027s use braces for the if-body.",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 103,
+        "endChar": 53
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885de0fd_e377bfa6",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-26T09:55:26Z",
+      "side": 1,
+      "message": "braces around if-body.",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
