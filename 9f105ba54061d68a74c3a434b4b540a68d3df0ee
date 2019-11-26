@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "932524e2_060562fa",
+        "filename": "test/mjsunit/regress/regress-1028191.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-26T11:47:25Z",
+      "side": 1,
+      "message": "I think you don\u0027t need that.",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "9f105ba54061d68a74c3a434b4b540a68d3df0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254a2071_d4f3e63a",
+        "filename": "test/mjsunit/regress/regress-1028191.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-26T11:47:25Z",
+      "side": 1,
+      "message": "Can you add some assertion that the right value was computed?",
+      "revId": "9f105ba54061d68a74c3a434b4b540a68d3df0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
