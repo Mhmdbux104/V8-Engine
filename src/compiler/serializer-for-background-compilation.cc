@@ -622,6 +622,12 @@ Hints Hints::SingleConstant(Handle<Object> constant, Zone* zone) {
   return result;
 }
 
+Hints Hints::SingleMap(Handle<Map> map, Zone* zone) {
+  Hints result;
+  result.AddMap(map, zone);
+  return result;
+}
+
 ConstantsSet Hints::constants() const {
   return IsAllocated() ? impl_->constants_ : ConstantsSet();
 }
@@ -2894,6 +2900,11 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
 
       // For JSCallReducer::ReduceJSCall.
       function.Serialize();
+      HintsVector arguments({Hints::SingleMap(receiver_map.object(), zone())},
+                            zone());
+      ProcessCallOrConstruct(Hints::SingleConstant(function.object(), zone()),
+                             base::nullopt, &arguments, FeedbackSlot::Invalid(),
+                             kMissingArgumentsAreUndefined);
 
       // For JSCallReducer::ReduceCallApiFunction.
       Handle<SharedFunctionInfo> sfi = function.shared().object();
