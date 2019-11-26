@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbbe494b_52ced276",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-11-26T09:49:10Z",
+      "side": 1,
+      "message": "Why is this change required?",
+      "range": {
+        "startLine": 2437,
+        "startChar": 23,
+        "endLine": 2437,
+        "endChar": 31
+      },
+      "revId": "52046a09410c30852937fb4a6dbbf2b42981bfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
