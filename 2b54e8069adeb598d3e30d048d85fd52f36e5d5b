@@ -46,6 +46,30 @@
       "revId": "2b54e8069adeb598d3e30d048d85fd52f36e5d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc892614_fb00842e",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T12:21:17Z",
+      "side": 1,
+      "message": "Ack. Ah, missed that. Makes sense. Thanks for the explanation.",
+      "parentUuid": "ce63b4d2_9b037a9b",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "2b54e8069adeb598d3e30d048d85fd52f36e5d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
