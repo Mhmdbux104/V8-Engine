@@ -2568,6 +2568,10 @@ bool JSObject::IsUnmodifiedApiObject(FullObjectSlot o) {
   return constructor.initial_map() == heap_object.map();
 }
 
+namespace {
+static void InvalidateOnePrototypeValidityCellInternal(Map map);
+}
+
 // static
 void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
                                                Handle<Map> new_map,
@@ -2591,6 +2595,9 @@ void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
           .set_registry_slot(PrototypeInfo::UNREGISTERED);
     }
     JSObject::LazyRegisterPrototypeUser(new_map, isolate);
+  }
+  if (new_map->prototype_info().IsPrototypeInfo()) {
+    InvalidateOnePrototypeValidityCellInternal(*new_map);
   }
 }
 
