@@ -46,6 +46,30 @@
       "revId": "64377056ebdc5458d99f9ebcc42c15a615c0e158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83cfd4df_c4f5b366",
+        "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-26T16:21:28Z",
+      "side": 1,
+      "message": "This was a great suggestion, it turned out that there was quite some setup missing.\nThis is fixed in PS6.",
+      "parentUuid": "fd09a041_80d90955",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "64377056ebdc5458d99f9ebcc42c15a615c0e158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
