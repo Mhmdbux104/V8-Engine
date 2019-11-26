@@ -22,6 +22,30 @@
       "revId": "b5d7930444ed76d8f71e2fa1e0df016bfd6d9c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f24245_e8a19e65",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-26T13:08:24Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "546590f5_82bf8589",
+      "range": {
+        "startLine": 1259,
+        "startChar": 0,
+        "endLine": 1260,
+        "endChar": 67
+      },
+      "revId": "b5d7930444ed76d8f71e2fa1e0df016bfd6d9c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
