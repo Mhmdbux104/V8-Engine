@@ -321,7 +321,10 @@ Signature TypeVisitor::MakeSignature(const CallableDeclaration* declaration) {
 void TypeVisitor::VisitClassFieldsAndMethods(
     ClassType* class_type, const ClassDeclaration* class_declaration) {
   const ClassType* super_class = class_type->GetSuperClass();
-  size_t class_offset = super_class ? super_class->size() : 0;
+  size_t class_offset = super_class ? super_class->header_size() : 0;
+  size_t header_size = class_offset;
+  DCHECK_IMPLIES(super_class && !super_class->size(),
+                 class_declaration->fields.empty());
   bool seen_indexed_field = false;
   for (const ClassFieldExpression& field_expression :
        class_declaration->fields) {
@@ -365,7 +368,7 @@ void TypeVisitor::VisitClassFieldsAndMethods(
         }
       }
     }
-    base::Optional<NameAndType> index_field;
+    base::Optional<Expression*> array_length;
     if (field_expression.index) {
       if (seen_indexed_field ||
           (super_class && super_class->HasIndexedField())) {
@@ -373,8 +376,7 @@ void TypeVisitor::VisitClassFieldsAndMethods(
             "only one indexable field is currently supported per class");
       }
       seen_indexed_field = true;
-      index_field = class_type->LookupFieldInternal(*field_expression.index)
-                        .name_and_type;
+      array_length = *field_expression.index;
     } else {
       if (seen_indexed_field) {
         ReportError("cannot declare non-indexable field \"",
@@ -386,7 +388,7 @@ void TypeVisitor::VisitClassFieldsAndMethods(
     const Field& field = class_type->RegisterField(
         {field_expression.name_and_type.name->pos,
          class_type,
-         index_field,
+         array_length,
          {field_expression.name_and_type.name->value, field_type},
          class_offset,
          field_expression.weak,
@@ -403,9 +405,15 @@ void TypeVisitor::VisitClassFieldsAndMethods(
     }
     if (!field_expression.index) {
       class_offset += field_size;
+      header_size = class_offset;
     }
   }
-  class_type->SetSize(class_offset);
+  DCHECK_GT(header_size, 0);
+  class_type->header_size_ = header_size;
+  if ((!super_class || super_class->size()) && !seen_indexed_field) {
+    DCHECK_GE(class_offset, header_size);
+    class_type->size_ = {class_offset};
+  }
   class_type->GenerateAccessors();
   DeclareMethods(class_type, class_declaration->methods);
 }
