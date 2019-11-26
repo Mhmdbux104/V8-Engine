@@ -17,8 +17,6 @@ namespace internal {
 
 /**
  * Source to read snapshot and builtins files from.
- *
- * Note: Memory ownership remains with callee.
  */
 class SnapshotByteSource final {
  public:
@@ -35,7 +33,7 @@ class SnapshotByteSource final {
   bool HasMore() { return position_ < length_; }
 
   byte Get() {
-    DCHECK(position_ < length_);
+    DCHECK_LT(position_, length_);
     return data_[position_++];
   }
 
@@ -98,7 +96,6 @@ class SnapshotByteSource final {
 
   DISALLOW_COPY_AND_ASSIGN(SnapshotByteSource);
 };
-
 
 /**
  * Sink to write snapshot files to.

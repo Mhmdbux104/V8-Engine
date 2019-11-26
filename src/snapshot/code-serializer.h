@@ -6,6 +6,7 @@
 #define V8_SNAPSHOT_CODE_SERIALIZER_H_
 
 #include "src/base/macros.h"
+#include "src/snapshot/compressed-data.h"
 #include "src/snapshot/serializer.h"
 
 namespace v8 {
@@ -74,7 +75,7 @@ class CodeSerializer : public Serializer {
 };
 
 // Wrapper around ScriptData to provide code-serializer-specific functionality.
-class SerializedCodeData : public SerializedData {
+class SerializedCodeData : public CompressedData {
  public:
   enum SanityCheckResult {
     CHECK_SUCCESS = 0,
@@ -128,16 +129,21 @@ class SerializedCodeData : public SerializedData {
                              ScriptOriginOptions origin_options);
 
  private:
-  explicit SerializedCodeData(ScriptData* data);
-  SerializedCodeData(const byte* data, int size)
-      : SerializedData(const_cast<byte*>(data), size) {}
-
-  Vector<const byte> ChecksummedContent() const {
-    return Vector<const byte>(data_ + kHeaderSize, size_ - kHeaderSize);
+  static Vector<const byte> ChecksummedContent(const byte* data,
+                                               uint32_t size) {
+    DCHECK_GT(size, kHeaderSize);
+    return Vector<const byte>(data + kHeaderSize, size - kHeaderSize);
   }
 
-  SanityCheckResult SanityCheck(Isolate* isolate,
-                                uint32_t expected_source_hash) const;
+  static SanityCheckResult SanityCheck(const byte* data, uint32_t size,
+                                       uint32_t expected_source_hash);
+
+  SerializedCodeData(const byte* data, int size)
+      : CompressedData(const_cast<byte*>(data), size, kHeaderSize,
+                       kNumReservationsOffset, kPayloadLengthOffset) {}
+  explicit SerializedCodeData(ScriptData* data)
+      : CompressedData(data->data(), data->length(), kHeaderSize,
+                       kNumReservationsOffset, kPayloadLengthOffset) {}
 };
 
 }  // namespace internal
