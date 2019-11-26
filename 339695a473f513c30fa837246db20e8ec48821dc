@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5b2f08f_fc5ae4be",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-26T23:39:06Z",
+      "side": 1,
+      "message": "nit: SeqOneByteString (and SeqTwoByteString two lines later)",
+      "range": {
+        "startLine": 933,
+        "startChar": 14,
+        "endLine": 933,
+        "endChar": 31
+      },
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34fb43f5_4215ce43",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-26T23:39:06Z",
+      "side": 1,
+      "message": "I agree it\u0027s confusing, but it\u0027s consistent with the naming rules defined in objects-definitions.h:\n\n// The names of the string instance types are intended to systematically\n// mirror their encoding in the instance_type field of the map.  The default\n// encoding is considered TWO_BYTE.  It is not mentioned in the name.  ONE_BYTE\n// encoding is mentioned explicitly in the name.  Likewise, the default\n// representation is considered sequential.  It is not mentioned in the\n// name.  The other representations (e.g. CONS, EXTERNAL) are explicitly\n// mentioned.  Finally, the string is either a STRING_TYPE (if it is a normal\n// string) or a INTERNALIZED_STRING_TYPE (if it is a internalized string).\n\n(There\u0027s also another default value not spelled out in that comment: the default for kUncachedExternalStringTag is false.)\n\nI like the idea of spelling out Seq and TwoByte everywhere rather than having it implicit, but I\u0027m having a hard time articulating why I think that names should include TwoByte and not NonInternalized or CachedExternal everywhere, since those are also just flags.",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b55ca9_7d661b02",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-26T23:39:06Z",
+      "side": 1,
+      "message": "What does this line accomplish? Also, should the Torque compiler allow this code? Is the scope with `let` variables logically inside the scope with parameters, so that this definition hides the parameter? In JS this would be a SyntaxError.",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2449249d_4075b522",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-26T23:39:06Z",
+      "side": 1,
+      "message": "How can class_offset end up greater than header_size? The only places I see that change one of those variables also change the other to match.",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
