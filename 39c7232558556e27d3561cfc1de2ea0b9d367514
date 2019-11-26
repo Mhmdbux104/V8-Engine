@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80e8f437_0f7ea761",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-26T12:28:35Z",
+      "side": 1,
+      "message": "You shouldn\u0027t have to change the prototype chain validation system for this CL.",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ba1185_9d812356",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-26T12:28:35Z",
+      "side": 1,
+      "message": "What about having a fast return for own_keys_length \u003d\u003d 0?",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6becbfc_7841e27d",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-26T12:28:35Z",
+      "side": 1,
+      "message": "If we deal with own_keys_length \u003d\u003d 0 above, this is guaranteed to not be empty (can simply call Shrink).",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17fb197_6fb8c135",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-26T12:28:35Z",
+      "side": 1,
+      "message": "Since you depend on the prototype chain being valid, you should call Map::GetOrCreatePrototypeChainValidityCell(...). That will do the proper dependency registration so you\u0027ll get notified if things change.\n\nPlease add additional tests that would have failed with the current setup, as you\u0027re not properly invalidating the cache as the prototype chain changes (additional properties are added up the chain that mask things; the prototype chain itself changes due to __proto__ being set...)",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd019cf5_2e7eb322",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-26T12:28:35Z",
+      "side": 1,
+      "message": "As mentioned in a previous comment, you still need to update InvalidateOnePrototypeValidityCellInternal to nuke the prototype_chain_enum_cache.",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
