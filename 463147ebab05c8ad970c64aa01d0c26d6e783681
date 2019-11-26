@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d92378d4_6d685a96",
+        "filename": "tools/gcmole/gcmole-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T13:27:17Z",
+      "side": 1,
+      "message": "nit: Lets add a note here explaining that {DisallowHeapAccess} has a {DisallowHeapAllocation} embedded as a member field, and that both are treated equally by gcmole.",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "463147ebab05c8ad970c64aa01d0c26d6e783681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfff4e63_03a276a6",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T13:27:17Z",
+      "side": 1,
+      "message": "question: Why do we have different treatment for {DisallowHeapAllocation} and {DisallowHeapAccess} in this regard? Shouldn\u0027t we be equally lenient if one of these is missing? If we move the null-check into the {IsGCGuard} function above then we could even cope with just one of them missing, which in reality shouldn\u0027t happen since they are declared in the same header.",
+      "range": {
+        "startLine": 1480,
+        "startChar": 0,
+        "endLine": 1482,
+        "endChar": 64
+      },
+      "revId": "463147ebab05c8ad970c64aa01d0c26d6e783681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4e4f46_0534cd61",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T13:27:17Z",
+      "side": 1,
+      "message": "nit: \"v8::internal::DisallowHeapAccess\"",
+      "range": {
+        "startLine": 1534,
+        "startChar": 43,
+        "endLine": 1534,
+        "endChar": 76
+      },
+      "revId": "463147ebab05c8ad970c64aa01d0c26d6e783681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
