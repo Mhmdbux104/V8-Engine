@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92e06601_abd5f9ae",
+        "filename": "tools/gcmole/gcmole-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-26T17:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92378d4_6d685a96",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "463147ebab05c8ad970c64aa01d0c26d6e783681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfff4e63_03a276a6",
         "filename": "tools/gcmole/gcmole.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-26T13:27:17Z",
       "side": 1,
       "message": "question: Why do we have different treatment for {DisallowHeapAllocation} and {DisallowHeapAccess} in this regard? Shouldn\u0027t we be equally lenient if one of these is missing? If we move the null-check into the {IsGCGuard} function above then we could even cope with just one of them missing, which in reality shouldn\u0027t happen since they are declared in the same header.",
+      "range": {
+        "startLine": 1480,
+        "startChar": 0,
+        "endLine": 1482,
+        "endChar": 64
+      },
+      "revId": "463147ebab05c8ad970c64aa01d0c26d6e783681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6079c775_fb97752f",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-26T17:17:23Z",
+      "side": 1,
+      "message": "Good point. We should allow for any of them being NULL.",
+      "parentUuid": "cfff4e63_03a276a6",
       "range": {
         "startLine": 1480,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "463147ebab05c8ad970c64aa01d0c26d6e783681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d972e8e_b63f9f7a",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-11-26T17:17:23Z",
+      "side": 1,
+      "message": "Removed this, as the check is now in IsGCGuard.",
+      "parentUuid": "ba4e4f46_0534cd61",
+      "range": {
+        "startLine": 1534,
+        "startChar": 43,
+        "endLine": 1534,
+        "endChar": 76
+      },
+      "revId": "463147ebab05c8ad970c64aa01d0c26d6e783681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
