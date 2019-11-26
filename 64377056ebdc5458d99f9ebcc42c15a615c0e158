@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d33c185a_86c89765",
+        "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T12:36:11Z",
+      "side": 1,
+      "message": "nit: Lets add \"CHECK(result1.succeeded() \u0026\u0026 result2.succeeded())\" as well.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "64377056ebdc5458d99f9ebcc42c15a615c0e158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
