@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3786f458_bca84037",
+        "filename": "tools/gcmole/README",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T11:08:28Z",
+      "side": 1,
+      "message": "nit: The word \"successors\" confuses me here. Does this refer to classes deriving from Object? If so then I would go with \"subclasses\" instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "81d0f974d8987563cff455e74e7c12daf321b45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345d7111_aed5d05d",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T11:08:28Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest to explicitly say \"[... if it\u0027s a] raw [heap object type ...]\" here.",
+      "range": {
+        "startLine": 907,
+        "startChar": 9,
+        "endLine": 907,
+        "endChar": 35
+      },
+      "revId": "81d0f974d8987563cff455e74e7c12daf321b45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa3a6925_7f96c574",
+        "filename": "tools/gcmole/gcmole.lua",
+        "patchSetId": 6
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-26T11:08:28Z",
+      "side": 1,
+      "message": "nit: I think it would be easier to read if we just wrote (unless I am misunderstanding Lua semantics, which is totally possible) ...\n\n  local plugin_args \u003d {}\n  if FLAGS.dead_vars then table.insert(plugin_args, \"--dead-vars\") end\n  if FLAGS.verbose_trace then table.insert(plugin_args, \u0027--verbose\u0027) end",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 73
+      },
+      "revId": "81d0f974d8987563cff455e74e7c12daf321b45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
