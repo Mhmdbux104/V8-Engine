@@ -225,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "866b3462_8a034736",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "The graph emitted by InsertMapChecks could be produced by gasm instead to avoid the hacky InitializeEffectControl.",
+      "parentUuid": "2bc5e1cf_6467d9c1",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bc6065e_dc8a3727",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 25
@@ -342,6 +360,24 @@
     },
     {
       "key": {
+        "uuid": "d8a012c1_4314ea6f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Updated to the new style now (see PS29).",
+      "parentUuid": "e1a9525f_ad253dfb",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d35e3c7_82b06c45",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 25
@@ -374,6 +410,24 @@
       "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922f5755_de5bc88e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Introducing a helper in the follow-up. https://crrev.com/c/1934329/",
+      "parentUuid": "16bfe2ac_e234e894",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

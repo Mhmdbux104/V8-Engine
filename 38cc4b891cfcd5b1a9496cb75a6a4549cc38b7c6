@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a589ea21_d07b3205",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ae1737_fa707eca",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce16522_603ddf31",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 27
@@ -33,6 +51,24 @@
       "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c9f594_5a9cd691",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce16522_603ddf31",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ff5831c2_3029f072",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Updated to MayThrow.",
+      "parentUuid": "83783b61_ed3c4b2b",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cdb28ee_e22530ab",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 27
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a21c9592_1d014168",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Right, left-over from previous states. Changed to body.",
+      "parentUuid": "0cdb28ee_e22530ab",
+      "range": {
+        "startLine": 272,
+        "startChar": 49,
+        "endLine": 272,
+        "endChar": 57
+      },
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e7b6230_252ff147",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 27
@@ -96,6 +180,24 @@
       "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cb83ad_f7cd932d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Moving the check here would require adding another case to this function s.t. the output is not used as input to ReplaceWithValue. I went with the simpler way of adding a DCHECK for SubgraphContainsExceptionalControlFlow here instead.",
+      "parentUuid": "4e7b6230_252ff147",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "78335bd9_a171ea59",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "958dc727_ca566b37",
+      "range": {
+        "startLine": 466,
+        "startChar": 5,
+        "endLine": 466,
+        "endChar": 11
+      },
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f887ffde_1541572c",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 27
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "ab70fdd6_299a2196",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "I refactored this entire section to a simpler approach based on a params struct + individual methods for eager/lazy frame states. That approach also works well for other array reductions.",
+      "parentUuid": "f887ffde_1541572c",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e8738b_751c9528",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 27
@@ -153,6 +297,24 @@
       "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "939cb690_6ab9e75d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T09:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e8738b_751c9528",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
