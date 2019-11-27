@@ -34,6 +34,24 @@
       "revId": "4e84c703a47b92ad5d79f899a1c1db9cf78d779b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a151ce17_3e64eae0",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-27T11:36:44Z",
+      "side": 1,
+      "message": "3) Yes, but this way we may prohibit write access to the roots table via slots/references.",
+      "parentUuid": "e3174089_006804cd",
+      "revId": "4e84c703a47b92ad5d79f899a1c1db9cf78d779b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
