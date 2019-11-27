@@ -52,6 +52,24 @@
       "revId": "550020b14afa3971d882121253509b6e12a298fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c8d48a_382298ca",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-11-27T15:00:59Z",
+      "side": 1,
+      "message": "Hmm, but it is sort of nice to do it here because it spares us from doing any comparisons in the fast case. Whether or not we also fix it in in the runtime is sort of a separate issue.\n\nI don\u0027t really have strong feelings though. Do you want me to fix it in the runtime and the fast case, or just do the one check here?",
+      "parentUuid": "634d048b_c59085c1",
+      "revId": "550020b14afa3971d882121253509b6e12a298fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
