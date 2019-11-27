@@ -82,6 +82,7 @@ class WasmInstanceNativeAllocations {
     SET(instance, dropped_elem_segments,
         reinterpret_cast<uint8_t*>(calloc(num_elem_segments, sizeof(uint8_t))));
   }
+
   ~WasmInstanceNativeAllocations() {
     ::free(indirect_function_table_sig_ids_);
     indirect_function_table_sig_ids_ = nullptr;
@@ -100,11 +101,21 @@ class WasmInstanceNativeAllocations {
     ::free(dropped_elem_segments_);
     dropped_elem_segments_ = nullptr;
   }
+
+  uint32_t indirect_function_table_size() const {
+    return indirect_function_table_size_;
+  }
+
   // Resizes the indirect function table.
   void resize_indirect_function_table(Isolate* isolate,
                                       Handle<WasmInstanceObject> instance,
                                       uint32_t new_size) {
-    uint32_t old_size = instance->indirect_function_table_size();
+    uint32_t old_size = indirect_function_table_size_;
+    DCHECK_LT(old_size, new_size);
+    // Grow exponentially to support repeated re-allocation.
+    new_size = std::max(new_size, 2 * old_size);
+    CHECK_GE(kMaxInt, old_size);
+    CHECK_GE(kMaxInt, new_size);
     void* new_sig_ids = nullptr;
     void* new_targets = nullptr;
     Handle<FixedArray> new_refs;
@@ -125,19 +136,16 @@ class WasmInstanceNativeAllocations {
       new_refs = isolate->factory()->NewFixedArray(static_cast<int>(new_size));
     }
     // Initialize new entries.
-    instance->set_indirect_function_table_size(new_size);
     SET(instance, indirect_function_table_sig_ids,
         reinterpret_cast<uint32_t*>(new_sig_ids));
     SET(instance, indirect_function_table_targets,
         reinterpret_cast<Address*>(new_targets));
 
     instance->set_indirect_function_table_refs(*new_refs);
-    for (uint32_t j = old_size; j < new_size; j++) {
-      // {WasmInstanceNativeAllocations} only manages the memory of table 0.
-      // Therefore we pass the {table_index} as a constant here.
-      IndirectFunctionTableEntry(instance, 0, static_cast<int>(j)).clear();
-    }
+    indirect_function_table_size_ = new_size;
   }
+
+  uint32_t indirect_function_table_size_ = 0;
   uint32_t* indirect_function_table_sig_ids_ = nullptr;
   Address* indirect_function_table_targets_ = nullptr;
   Address* imported_function_targets_ = nullptr;
@@ -1268,13 +1276,24 @@ bool WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
     WasmIndirectFunctionTable::Resize(isolate, table, minimum_size);
     return true;
   }
+
   uint32_t old_size = instance->indirect_function_table_size();
   if (old_size >= minimum_size) return false;  // Nothing to do.
 
-  HandleScope scope(isolate);
   auto native_allocations = GetNativeAllocations(*instance);
-  native_allocations->resize_indirect_function_table(isolate, instance,
-                                                     minimum_size);
+  if (native_allocations->indirect_function_table_size() < minimum_size) {
+    HandleScope scope(isolate);
+    native_allocations->resize_indirect_function_table(isolate, instance,
+                                                       minimum_size);
+    DCHECK_GE(native_allocations->indirect_function_table_size(), minimum_size);
+  }
+  instance->set_indirect_function_table_size(minimum_size);
+  for (uint32_t j = old_size; j < minimum_size; j++) {
+    // {WasmInstanceNativeAllocations} only manages the memory of table 0.
+    // Therefore we pass the {table_index} as a constant here.
+    IndirectFunctionTableEntry(instance, 0, static_cast<int>(j)).clear();
+  }
+
   return true;
 }
 
