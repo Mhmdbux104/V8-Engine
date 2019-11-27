@@ -22,6 +22,30 @@
       "revId": "3e8802fd614c3a0fe262458d059a7a88571b91d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9908cd93_34c48357",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23824,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-11-27T16:58:36Z",
+      "side": 1,
+      "message": "Sure, done. I’ve added a separate test that crashes locally for me without the fix.",
+      "parentUuid": "8e8ab789_95254302",
+      "range": {
+        "startLine": 23821,
+        "startChar": 2,
+        "endLine": 23824,
+        "endChar": 29
+      },
+      "revId": "3e8802fd614c3a0fe262458d059a7a88571b91d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
