@@ -207,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "2bc5e1cf_6467d9c1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "MapInference is a bottleneck that forces you to insert map checks or record stability dependencies if you make use of the maps it comes up with. I\u0027m not sure what you have in mind here but it should give a similar guarantee.",
+      "parentUuid": "442c962a_35f36e0c",
+      "revId": "34c753660bc2e097eeaf657ad227b43a285d159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bc6065e_dc8a3727",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 25

@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74ae1737_fa707eca",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "DCHECK(has_external_exception_handler())",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce16522_603ddf31",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "Can we do DCHECK_EQ(hint_, BranchHint::kNone) to catch non-sensical calls to ExpectTrue and ExpectFalse?",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83783b61_ed3c4b2b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "Perhaps MayThrow or PrepareForException is a clearer name than Exceptional.",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdb28ee_e22530ab",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand this argument name.",
+      "range": {
+        "startLine": 272,
+        "startChar": 49,
+        "endLine": 272,
+        "endChar": 57
+      },
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7b6230_252ff147",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "This should at least DCHECK that size isn\u0027t 0. But I would actually move the SubgraphContainsExceptionalControlFlow check into the function here and inline it, thus removing the SubgraphContainsExceptionalControlFlow method.",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958dc727_ca566b37",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "These phis",
+      "range": {
+        "startLine": 466,
+        "startChar": 5,
+        "endLine": 466,
+        "endChar": 11
+      },
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f887ffde_1541572c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "Why not move this down to the other private things.",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e8738b_751c9528",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T08:51:35Z",
+      "side": 1,
+      "message": "It\u0027s easy to forget the call to Build() and thus not generating any code for the conditional without noticing. A simple way to avoid that would be to mark all methods on IfBuilder other than Build() as V8_WARN_UNUSED_RESULT.",
+      "revId": "38cc4b891cfcd5b1a9496cb75a6a4549cc38b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
