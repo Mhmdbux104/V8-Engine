@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86fe5dee_a2bde11d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-11-27T13:58:12Z",
+      "side": 1,
+      "message": "How about using collector_ below and remove this line?",
+      "range": {
+        "startLine": 342,
+        "startChar": 24,
+        "endLine": 342,
+        "endChar": 33
+      },
+      "revId": "be8664d97f5e437dd92df09578ae7c23275f27d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9565b7ea_d6d8d30f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-11-27T13:58:12Z",
+      "side": 1,
+      "message": "Should we rename this to FullyProcessMarkingWorklist to make it clear what is does (and distinguish it from the method below)?",
+      "range": {
+        "startLine": 1733,
+        "startChar": 27,
+        "endLine": 1733,
+        "endChar": 49
+      },
+      "revId": "be8664d97f5e437dd92df09578ae7c23275f27d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
