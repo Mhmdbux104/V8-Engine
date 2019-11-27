@@ -52,6 +52,24 @@
       "revId": "4e84c703a47b92ad5d79f899a1c1db9cf78d779b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e118d82_dc149e8a",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-27T11:41:09Z",
+      "side": 1,
+      "message": "As discussed offline, banning creating ReadOnlyRoots from const Isolate* forces users to correctly use GetReadOnlyRoots instead.",
+      "parentUuid": "a151ce17_3e64eae0",
+      "revId": "4e84c703a47b92ad5d79f899a1c1db9cf78d779b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
