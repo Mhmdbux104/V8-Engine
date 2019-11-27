@@ -485,9 +485,16 @@ int WasmTableObject::Grow(Isolate* isolate, Handle<WasmTableObject> table,
   if (max_size - old_size < count) return -1;
 
   uint32_t new_size = old_size + count;
-  auto new_store = isolate->factory()->CopyFixedArrayAndGrow(
-      handle(table->entries(), isolate), count);
-  table->set_entries(*new_store, WriteBarrierMode::UPDATE_WRITE_BARRIER);
+  STATIC_ASSERT(wasm::kV8MaxWasmTableSize <= kMaxInt);
+  DCHECK_GE(kMaxInt, new_size);
+  if (new_size > static_cast<uint32_t>(table->entries().length())) {
+    // Grow at least by the old size, to implement exponential growing.
+    int grow = std::max(static_cast<int>(new_size) - table->entries().length(),
+                        table->entries().length());
+    auto new_store = isolate->factory()->CopyFixedArrayAndGrow(
+        handle(table->entries(), isolate), grow);
+    table->set_entries(*new_store, WriteBarrierMode::UPDATE_WRITE_BARRIER);
+  }
   table->set_current_length_smi(Smi::FromInt(new_size));
 
   Handle<FixedArray> dispatch_tables(table->dispatch_tables(), isolate);
