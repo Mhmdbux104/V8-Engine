@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89e46942_c647cb24",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-11-27T10:46:43Z",
+      "side": 1,
+      "message": "Ideas for a follow-up cleanups: \n1) DCHECK_NOT_NULL(isolate)\n2) maybe this constructor should also get the const Isolate*\n3) return const ReadOnlyRoots from here since root table setup requires valid Isolate* anyway.",
+      "revId": "4e84c703a47b92ad5d79f899a1c1db9cf78d779b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
