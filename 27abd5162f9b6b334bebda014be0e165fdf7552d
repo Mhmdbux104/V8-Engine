@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f49a2d08_09039cc1",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-11-27T08:38:09Z",
+      "side": 1,
+      "message": "That\u0027s a good point. However, the navigation comes from devtools-frontend, so that would also be the best place - imo - to issue this command.\n\nUnless it is feasible to always setTerminateOnResume on every navigation. In that case a V8 API called from Blink is probably good enough.",
+      "parentUuid": "bec3e50d_9443d79f",
+      "range": {
+        "startLine": 278,
+        "startChar": 10,
+        "endLine": 278,
+        "endChar": 47
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81014a37_b0f89d52",
         "filename": "src/debug/debug.cc",
         "patchSetId": 7
