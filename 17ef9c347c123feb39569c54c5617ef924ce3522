@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6607561d_94cd838f",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-27T20:24:08Z",
+      "side": 1,
+      "message": "Could we maybe have HeapObject extend from UninitializedHeapObject rather than the other way around, so we don\u0027t need this special case? I think that logically makes sense: HeapObject would be the subset of UninitializedHeapObject where the object has been initialized.",
+      "revId": "17ef9c347c123feb39569c54c5617ef924ce3522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "23da2ee4_3cb5a574",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-27T20:24:08Z",
+      "side": 1,
+      "message": "Agreed, I like your idea of writing out all flags except any that don\u0027t make sense given other parts (so Cached or Uncached would only be included for External strings). I don\u0027t think we need to mention \"internal\" because it\u0027s kind of confusingly similar to \"internalized\" and also because the external/internal state is not a flag: rather, each string is one of Seq, Cons, External, Sliced, or Thin.\n\nMarking this thread as resolved since this was just a discussion and not relevant to the current CL.",
+      "parentUuid": "b6960683_6c9578ae",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8b55ca9_7d661b02",
         "filename": "src/builtins/torque-internal.tq",
         "patchSetId": 9
@@ -116,6 +134,24 @@
       "revId": "339695a473f513c30fa837246db20e8ec48821dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d72860_2ae018a2",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-27T20:24:08Z",
+      "side": 1,
+      "message": "Okay, thanks for the detailed explanation! Keeping parameters constant makes a lot of sense given your points about typeswitches and label params.",
+      "parentUuid": "13fe4442_e5ef6c52",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +239,24 @@
       "revId": "339695a473f513c30fa837246db20e8ec48821dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18e470e_cc572856",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-27T20:24:08Z",
+      "side": 1,
+      "message": "Got it, thanks.",
+      "parentUuid": "be76149e_c1d784c0",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
