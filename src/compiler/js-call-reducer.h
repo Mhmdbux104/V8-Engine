@@ -35,6 +35,9 @@ class MapInference;
 class NodeProperties;
 class SimplifiedOperatorBuilder;
 
+// TODO(jgruber): Move into the .cc file.
+enum class ArrayReduceDirection { kLeft, kRight };
+
 // Performs strength reduction on {JSConstruct} and {JSCall} nodes,
 // which might allow inlining or other optimizations to be performed afterwards.
 class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
@@ -84,7 +87,6 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Reduction ReduceReflectGetPrototypeOf(Node* node);
   Reduction ReduceReflectHas(Node* node);
   Reduction ReduceArrayForEach(Node* node, const SharedFunctionInfoRef& shared);
-  enum class ArrayReduceDirection { kLeft, kRight };
   Reduction ReduceArrayReduce(Node* node, ArrayReduceDirection direction,
                               const SharedFunctionInfoRef& shared);
   Reduction ReduceArrayMap(Node* node, const SharedFunctionInfoRef& shared);
