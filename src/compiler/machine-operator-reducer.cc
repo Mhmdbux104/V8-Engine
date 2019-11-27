@@ -243,6 +243,8 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kInt64Mul:
+      return ReduceInt64Mul(node);
     case IrOpcode::kInt32Div:
       return ReduceInt32Div(node);
     case IrOpcode::kUint32Div:
@@ -817,6 +819,16 @@ Reduction MachineOperatorReducer::ReduceInt64Sub(Node* node) {
     NodeProperties::ChangeOp(node, machine()->Int64Add());
     Reduction const reduction = ReduceInt64Add(node);
     return reduction.Changed() ? reduction : Changed(node);
+  }
+  return NoChange();
+}
+
+Reduction MachineOperatorReducer::ReduceInt64Mul(Node* node) {
+  DCHECK_EQ(IrOpcode::kInt64Mul, node->opcode());
+  Int64BinopMatcher m(node);
+  if (m.IsFoldable()) {
+    return ReplaceInt64(
+        base::MulWithWraparound(m.left().Value(), m.right().Value()));
   }
   return NoChange();
 }
