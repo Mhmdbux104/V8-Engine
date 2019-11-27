@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad6c0ce3_9eae118f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2902,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T10:59:17Z",
+      "side": 1,
+      "message": "We don\u0027t need this anymore, it\u0027s already done by the new code.",
+      "revId": "3abbbf6c5196d0090e5c63840e63f7a8b46341e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a321ae6_88b1f65b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T10:59:17Z",
+      "side": 1,
+      "message": "We can call ProcessCalleeForCallorConstruct directly, that way we can also get hints for the result.",
+      "revId": "3abbbf6c5196d0090e5c63840e63f7a8b46341e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cdf0e61_ab8215ab",
+        "filename": "test/mjsunit/compiler/serialize-accessors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T10:59:17Z",
+      "side": 1,
+      "message": "I think you don\u0027t need this.",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "3abbbf6c5196d0090e5c63840e63f7a8b46341e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cdbf1f_948239fd",
+        "filename": "test/mjsunit/compiler/serialize-accessors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-27T10:59:17Z",
+      "side": 1,
+      "message": "I\u0027ll try to add a similar check for the setter.",
+      "revId": "3abbbf6c5196d0090e5c63840e63f7a8b46341e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
