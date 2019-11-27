@@ -308,28 +308,21 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   template <typename... Vars>
   void Goto(GraphAssemblerLabel<sizeof...(Vars)>* label, Vars...);
 
-  void Branch(Node* condition, GraphAssemblerLabel<0u>* if_true,
-              GraphAssemblerLabel<0u>* if_false, BranchHint hint,
-              IsSafetyCheck is_safety_check = IsSafetyCheck::kNoSafetyCheck) {
-    BranchImpl(condition, if_true, if_false, hint, is_safety_check);
-  }
-  // Branch hints in this version are inferred from if_true/if_false deferred
-  // states.
-  void Branch(Node* condition, GraphAssemblerLabel<0u>* if_true,
-              GraphAssemblerLabel<0u>* if_false,
-              IsSafetyCheck is_safety_check = IsSafetyCheck::kNoSafetyCheck);
-  // TODO(jgruber): Remove above exposed Branch method and rename BranchImpl to
-  // Branch. Remove the IsSafetyCheck argument and add a dedicated helper for
-  // the special case that uses it.
+  // Branch hints are inferred from if_true/if_false deferred states.
+  void BranchWithCriticalSafetyCheck(Node* condition,
+                                     GraphAssemblerLabel<0u>* if_true,
+                                     GraphAssemblerLabel<0u>* if_false);
+
+  // Branch hints are inferred from if_true/if_false deferred states.
   template <typename... Vars>
-  void BranchImpl(Node* condition,
-                  GraphAssemblerLabel<sizeof...(Vars)>* if_true,
-                  GraphAssemblerLabel<sizeof...(Vars)>* if_false,
-                  BranchHint hint, IsSafetyCheck is_safety_check, Vars...);
-  void RecordBranchInBlockUpdater(Node* branch, Node* if_true_control,
-                                  Node* if_false_control,
-                                  BasicBlock* if_true_block,
-                                  BasicBlock* if_false_block);
+  void Branch(Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* if_true,
+              GraphAssemblerLabel<sizeof...(Vars)>* if_false, Vars...);
+
+  template <typename... Vars>
+  void BranchWithHint(Node* condition,
+                      GraphAssemblerLabel<sizeof...(Vars)>* if_true,
+                      GraphAssemblerLabel<sizeof...(Vars)>* if_false,
+                      BranchHint hint, Vars...);
 
   // Control helpers.
   // {GotoIf(c, l)} is equivalent to {Branch(c, l, templ);Bind(templ)}.
@@ -389,6 +382,17 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   SimplifiedOperatorBuilder* simplified() const {
     return jsgraph()->simplified();
   }
+
+ private:
+  template <typename... Vars>
+  void BranchImpl(Node* condition,
+                  GraphAssemblerLabel<sizeof...(Vars)>* if_true,
+                  GraphAssemblerLabel<sizeof...(Vars)>* if_false,
+                  BranchHint hint, IsSafetyCheck is_safety_check, Vars...);
+  void RecordBranchInBlockUpdater(Node* branch, Node* if_true_control,
+                                  Node* if_false_control,
+                                  BasicBlock* if_true_block,
+                                  BasicBlock* if_false_block);
 
   SetOncePointer<Operator const> to_number_operator_;
   Zone* temp_zone_;
@@ -504,6 +508,29 @@ void GraphAssembler::Bind(GraphAssemblerLabel<VarCount>* label) {
     // Merge node, so that other passes have a control node to start from.
     control_ = AddNode(graph()->NewNode(common()->Merge(1), control()));
   }
+}
+
+template <typename... Vars>
+void GraphAssembler::Branch(Node* condition,
+                            GraphAssemblerLabel<sizeof...(Vars)>* if_true,
+                            GraphAssemblerLabel<sizeof...(Vars)>* if_false,
+                            Vars... vars) {
+  BranchHint hint = BranchHint::kNone;
+  if (if_true->IsDeferred() != if_false->IsDeferred()) {
+    hint = if_false->IsDeferred() ? BranchHint::kTrue : BranchHint::kFalse;
+  }
+
+  BranchImpl(condition, if_true, if_false, hint, IsSafetyCheck::kNoSafetyCheck,
+             vars...);
+}
+
+template <typename... Vars>
+void GraphAssembler::BranchWithHint(
+    Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* if_true,
+    GraphAssemblerLabel<sizeof...(Vars)>* if_false, BranchHint hint,
+    Vars... vars) {
+  BranchImpl(condition, if_true, if_false, hint, IsSafetyCheck::kNoSafetyCheck,
+             vars...);
 }
 
 template <typename... Vars>

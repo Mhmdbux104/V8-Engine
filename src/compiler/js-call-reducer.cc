@@ -313,7 +313,8 @@ class JSCallReducerAssembler : public GraphAssembler {
       Node* loop_header_control = gasm_->control();  // For LoopExit below.
       STNode<Object> i = loop_header.PhiAt(0);
 
-      gasm_->Branch(cond_(i), &loop_body, &loop_exit, BranchHint::kTrue);
+      gasm_->BranchWithHint(cond_(i), &loop_body, &loop_exit,
+                            BranchHint::kTrue);
 
       gasm_->Bind(&loop_body);
       STNode<Object> next_i = step_(i);
@@ -387,8 +388,8 @@ class JSCallReducerAssembler : public GraphAssembler {
       STNode<Object> i = loop_header.PhiAt(0);
       arg0 = loop_header.PhiAt(1);
 
-      gasm_->BranchImpl(cond_(i), &loop_body, &loop_exit, BranchHint::kTrue,
-                        IsSafetyCheck::kNoSafetyCheck, arg0);
+      gasm_->BranchWithHint(cond_(i), &loop_body, &loop_exit, BranchHint::kTrue,
+                            arg0);
 
       gasm_->Bind(&loop_body);
       STNode<Object> next_i = step_(i);
@@ -793,8 +794,8 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeForEach(
     if (IsHoleyElementsKind(kind)) {
       // Holes are skipped during iteration.
       auto if_not_hole = MakeLabel();
-      Branch(HoleCheck(kind, element), &continue_label, &if_not_hole,
-             BranchHint::kFalse);
+      BranchWithHint(HoleCheck(kind, element), &continue_label, &if_not_hole,
+                     BranchHint::kFalse);
 
       // The contract is that we don't leak "the hole" into "user JavaScript",
       // so we must rename the {element} here to explicitly exclude "the hole"
@@ -979,9 +980,8 @@ TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeReduce(
             if (IsHoleyElementsKind(kind)) {
               // Holes are skipped during iteration.
               auto if_not_hole = MakeLabel(MachineRepresentation::kTagged);
-              BranchImpl(HoleCheck(kind, element), &continue_label,
-                         &if_not_hole, BranchHint::kFalse,
-                         IsSafetyCheck::kNoSafetyCheck, *accumulator);
+              BranchWithHint(HoleCheck(kind, element), &continue_label,
+                             &if_not_hole, BranchHint::kFalse, *accumulator);
 
               // The contract is that we don't leak "the hole" into "user
               // JavaScript", so we must rename the {element} here to explicitly
