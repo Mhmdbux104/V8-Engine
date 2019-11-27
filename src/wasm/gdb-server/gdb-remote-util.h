@@ -39,6 +39,31 @@ std::vector<std::string> StringSplit(const std::string& instr,
 std::string Mem2Hex(const uint8_t* mem, size_t count);
 std::string Mem2Hex(const std::string& str);
 
+// For LLDB debugging, an address in a Wasm module code space is represented
+// with 64 bits, where the first 32 bits identify the module id:
+//
+// 63             32               0
+// +---------------+---------------+
+// |   module_id   |     offset    |
+// +---------------+---------------+
+typedef uint64_t wasm_addr_t;
+
+inline wasm_addr_t WasmAddressFromModuleAndOffset(uint32_t module_id,
+                                                  uint32_t offset) {
+  return static_cast<wasm_addr_t>(module_id) << 32 | offset;
+}
+
+inline uint32_t ModuleIdFromWasmAddress(wasm_addr_t address) {
+  return address >> 32;
+}
+
+inline void ModuleIdAndOffsetFromWasmAddress(wasm_addr_t address,
+                                             uint32_t* module_id,
+                                             uint32_t* offset) {
+  *module_id = ModuleIdFromWasmAddress(address);
+  *offset = address & 0xffffffff;
+}
+
 }  // namespace gdb_server
 }  // namespace wasm
 }  // namespace internal
