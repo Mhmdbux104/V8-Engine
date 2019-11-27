@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b065e59_9174f89a",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-11-27T20:38:58Z",
+      "side": 1,
+      "message": "Sure, we can stick it in V8_UNLIKELY. I\u0027m not sure how unlikely it is in absolute terms, but it should be for sure more unlikely than regular property calls.",
+      "parentUuid": "b63c19a2_8b7ac498",
+      "range": {
+        "startLine": 838,
+        "startChar": 6,
+        "endLine": 838,
+        "endChar": 60
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f3a182a_28b0bc58",
         "filename": "src/ast/ast.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bd64077b_27326350",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-11-27T20:38:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f3a182a_28b0bc58",
+      "range": {
+        "startLine": 846,
+        "startChar": 9,
+        "endLine": 846,
+        "endChar": 26
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce6c9868_d2032d87",
         "filename": "src/ast/ast.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-27T13:11:08Z",
       "side": 1,
       "message": "annoyingly, clang doesn\u0027t seem to optimize this down to the obvious bit magic:\n\n    return CallType(NAMED_PROPERTY_CALL + ((!IsPropertyName()) | (is_super \u003c\u003c 1) | (is_optional_chain \u003c\u003c 2)));\n\nhttps://godbolt.org/z/UcJPkc\n\nBut, that\u0027s probably not worth optimising 😊",
+      "range": {
+        "startLine": 850,
+        "startChar": 0,
+        "endLine": 858,
+        "endChar": 5
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba06b8de_4352b111",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-11-27T20:38:58Z",
+      "side": 1,
+      "message": "Heh, I agree I\u0027d rather not check in that piece of bit twiddling.",
+      "parentUuid": "ce6c9868_d2032d87",
       "range": {
         "startLine": 850,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bacccb_5d4ac9c0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4836,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2019-11-27T20:38:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "017992fa_abb039a3",
+      "range": {
+        "startLine": 4833,
+        "startChar": 13,
+        "endLine": 4836,
+        "endChar": 66
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
