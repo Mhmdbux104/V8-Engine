@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c802dd2c_9af3d6be",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-27T10:52:19Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use SMI_ACCESSORS instead.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "de2d8d37a133027d23ea9706021f1eb53ccd4a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954b4629_eefe8e41",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-27T10:52:19Z",
+      "side": 1,
+      "message": "nit: This TODO belongs to \"maximum_length\", lets move it down one line.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "de2d8d37a133027d23ea9706021f1eb53ccd4a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f52833c_e1776ab6",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-27T10:52:19Z",
+      "side": 1,
+      "message": "nit: Can we use DECL_INT_ACCESSORS instead?",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "de2d8d37a133027d23ea9706021f1eb53ccd4a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
