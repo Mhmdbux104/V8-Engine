@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2455797c_756e9d5c",
+        "filename": "test/mjsunit/runtime-call-stats.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-27T11:14:49Z",
+      "side": 1,
+      "message": "Can you add:\n  %GetOptimizationStatus(testConcurrent), \u0027sync\u0027) \nhere to force us to wait for the concurrent optimization to complete",
+      "revId": "6a84bc10b540a79965919658385cc497683ba826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44240965_e1153a55",
+        "filename": "test/mjsunit/runtime-call-stats.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-11-27T11:14:49Z",
+      "side": 1,
+      "message": "Why not just:\n  gc()\n\n?",
+      "revId": "6a84bc10b540a79965919658385cc497683ba826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
