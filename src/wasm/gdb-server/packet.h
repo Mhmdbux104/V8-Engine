@@ -44,6 +44,9 @@ class V8_EXPORT_PRIVATE Packet {
   // followed by NUL or a separator (non hex digit).
   void AddNumberSep(uint64_t val, char sep);
 
+  // Add a raw string.
+  void AddString(const char* str);
+
   // Add a string stored as a stream of ASCII hex digit pairs.  It is safe
   // to use any character in this stream.  If this does not terminate the
   // packet, there should be a sperator (non hex digit) immediately following.
