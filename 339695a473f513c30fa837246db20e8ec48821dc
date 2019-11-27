@@ -59,6 +59,40 @@
     },
     {
       "key": {
+        "uuid": "ed36b9e5_2250bf36",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T06:27:00Z",
+      "side": 1,
+      "message": "Possibly interesting for future work: the \u0027direct string\u0027 concept is fairly restricted (just flat strings, sliced strings, degenerate cons strings with one empty side) since it was complicated to write related logic in CSA. Perhaps in Torque we can pull many more cases onto the fast path? E.g. iteration of all cons strings.",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58478e8b_44d9406d",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T06:27:00Z",
+      "side": 1,
+      "message": "Awesome 😊",
+      "revId": "339695a473f513c30fa837246db20e8ec48821dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2449249d_4075b522",
         "filename": "src/torque/type-visitor.cc",
         "patchSetId": 9
