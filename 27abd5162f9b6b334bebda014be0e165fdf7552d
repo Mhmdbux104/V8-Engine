@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ddbae323_f279a504",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-27T10:41:14Z",
+      "side": 1,
+      "message": "Dmitry, where would I put the API call? I don\u0027t it is OK reach into the main thread isolate from devtools_session.cc? Are you suggesting putting the call into document_loader.cc?\n\nWhat do you think about adding an optional bool argument terminateOnResume to the resume command?",
+      "parentUuid": "dc999951_a90c06c6",
+      "range": {
+        "startLine": 278,
+        "startChar": 10,
+        "endLine": 278,
+        "endChar": 47
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81014a37_b0f89d52",
         "filename": "src/debug/debug.cc",
         "patchSetId": 7
@@ -93,6 +117,30 @@
       "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d51e03_b86a6d1c",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-27T10:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81014a37_b0f89d52",
+      "range": {
+        "startLine": 497,
+        "startChar": 15,
+        "endLine": 497,
+        "endChar": 44
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f1a0d3c5_7c1c6ca9",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-27T10:41:14Z",
+      "side": 1,
+      "message": "After offline discussion: Having the flag on the debug scope ensures that the lifetime of the flag is handled correctly. I\u0027ll add turn resume_action() into get_and_clear_resume_action(), and add a CHECK that the flag has been handled in the outermost debug scope.",
+      "parentUuid": "77eff753_9809a922",
+      "range": {
+        "startLine": 2130,
+        "startChar": 20,
+        "endLine": 2130,
+        "endChar": 43
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8b2ef97_959a82e3",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 7
@@ -139,6 +211,30 @@
       "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547280f6_36c1656f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-27T10:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b2ef97_959a82e3",
+      "range": {
+        "startLine": 1571,
+        "startChar": 4,
+        "endLine": 1571,
+        "endChar": 32
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "932a8fa2_1beeccff",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-27T10:41:14Z",
+      "side": 1,
+      "message": "The handle interrupts bit below seemed to clear the interrupts. I\u0027m defensively preserving the clearing behavior here.",
+      "parentUuid": "6283f983_ee28459d",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 103,
+        "endChar": 53
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "885de0fd_e377bfa6",
         "filename": "src/runtime/runtime-debug.cc",
         "patchSetId": 7
@@ -185,6 +305,30 @@
       "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc95396_154c005e",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-11-27T10:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "885de0fd_e377bfa6",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
