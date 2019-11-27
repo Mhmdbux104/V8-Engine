@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8056d37_32bc2757",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-27T14:07:49Z",
+      "side": 1,
+      "message": "This is correct indeed; it will return a valid cell and register the map with all its prototypes so we\u0027ll get notified if something changes (this latter part was missing). You could DCHECK that it\u0027s set to valid.",
+      "revId": "95fd96329c75f88476c0913c75ec04f1244610b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4955cae8_6ba5cf88",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-27T14:07:49Z",
+      "side": 1,
+      "message": "has_prototype_info_cache_ \u003d map-\u003eIsPrototypeValidityCellValid() \u0026\u0026 ...",
+      "revId": "95fd96329c75f88476c0913c75ec04f1244610b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
