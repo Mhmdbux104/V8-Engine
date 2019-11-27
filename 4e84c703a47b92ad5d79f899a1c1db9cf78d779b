@@ -16,6 +16,24 @@
       "revId": "4e84c703a47b92ad5d79f899a1c1db9cf78d779b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3174089_006804cd",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-27T11:00:08Z",
+      "side": 1,
+      "message": "1) Sounds reasonable, I\u0027ll add it to this one.\n2) I don\u0027t think so, since the constructor only works for valid Isolates\n3) ReadOnlyRoots is returned by value, so making it const makes no difference.",
+      "parentUuid": "89e46942_c647cb24",
+      "revId": "4e84c703a47b92ad5d79f899a1c1db9cf78d779b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
