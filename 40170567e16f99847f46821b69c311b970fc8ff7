@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "118299e2_5cff3c34",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-27T18:20:41Z",
+      "side": 1,
+      "message": "Instead of this, we could also change graph.h to accept anything implicitly convertible to Node* by changing\n\nNode* NewNode(const Operator* op, Nodes*... nodes) {\n    std::array\u003cNode*, sizeof...(nodes)\u003e nodes_arr{{nodes...}};\n\ninto\n\nNode* NewNode(const Operator* op, Nodes... nodes) {\n    std::array\u003cNode*, sizeof...(nodes)\u003e nodes_arr{{static_cast\u003cNode*\u003e(nodes)...}};",
+      "revId": "40170567e16f99847f46821b69c311b970fc8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3454671c_174167d1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-27T18:20:41Z",
+      "side": 1,
+      "message": "This is kind of wrong. BoolT is designed to be a subtype of int32, while Branch nodes expect JavaScript booleans until representation selection, then later they actually do expect BoolT.",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 49
+      },
+      "revId": "40170567e16f99847f46821b69c311b970fc8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56038e71_a73a15a8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-27T18:20:41Z",
+      "side": 1,
+      "message": "I don\u0027t think we should use TNode for frame states, they are not values, and certainly not tagged values as indicated by TNode\u003cObject\u003e. I\u0027d suggest using Node* until we have a better alternative.",
+      "range": {
+        "startLine": 577,
+        "startChar": 4,
+        "endLine": 577,
+        "endChar": 17
+      },
+      "revId": "40170567e16f99847f46821b69c311b970fc8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
