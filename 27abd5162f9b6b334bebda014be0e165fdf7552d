@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6c70abaa_b1f3d179",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-11-27T16:45:32Z",
+      "side": 1,
+      "message": "Sigurd, your current approach with DevToolsSession is very nice. Given that we already have two native calls there, perhaps you can just make this an optional parameter of V8InspectorSessionImpl::resume()?\n\nYang, this is currently done in native to be 100% sure that we catch any navigations (e.g. from a reload button, context menu, extension reload, navigation from chrome://history, who knows what else is possible?). If we do this from the front-end instead, we\u0027ll probably get a stuck page in some cases.",
+      "parentUuid": "ddbae323_f279a504",
+      "range": {
+        "startLine": 278,
+        "startChar": 10,
+        "endLine": 278,
+        "endChar": 47
+      },
+      "revId": "27abd5162f9b6b334bebda014be0e165fdf7552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81014a37_b0f89d52",
         "filename": "src/debug/debug.cc",
         "patchSetId": 7
