@@ -393,7 +393,6 @@ OPTIONAL_ACCESSORS(WasmDebugInfo, c_wasm_entry_map, Managed<wasm::SignatureMap>,
 #undef PRIMITIVE_ACCESSORS
 
 uint32_t WasmTableObject::current_length() {
-  DCHECK_EQ(current_length_smi().value(), entries().length());
   return current_length_smi().value();
 }
 
