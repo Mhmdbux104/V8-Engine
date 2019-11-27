@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9833c463_8f0cda14",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-11-27T08:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e8f437_0f7ea761",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56ba1185_9d812356",
         "filename": "src/objects/keys.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-26T12:28:35Z",
       "side": 1,
       "message": "What about having a fast return for own_keys_length \u003d\u003d 0?",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e50f75_863a3056",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-11-27T08:58:33Z",
+      "side": 1,
+      "message": "Fast returns for prototype_chain_keys_length \u003d\u003d 0 and nof_descriptors \u003d\u003d 0 are created. But I think we can not create a fast return for own_keys_length \u003d\u003d 0 as even if receiver has no own keys, it may still contain non-enumerable keys.",
+      "parentUuid": "56ba1185_9d812356",
       "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7446dd99_e204d91b",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-11-27T08:58:33Z",
+      "side": 1,
+      "message": "As I am not familiar with how PrototypeChainValidityCell works, I simply call Map::GetOrCreatePrototypeChainValidityCell(...) here and assume it will set validity for us. Is it all right?",
+      "parentUuid": "a17fb197_6fb8c135",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd019cf5_2e7eb322",
         "filename": "src/objects/keys.cc",
         "patchSetId": 8
@@ -84,6 +138,24 @@
       "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b52469_779b39f2",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-11-27T08:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd019cf5_2e7eb322",
+      "revId": "39c7232558556e27d3561cfc1de2ea0b9d367514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
