@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b63c19a2_8b7ac498",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-27T13:11:08Z",
+      "side": 1,
+      "message": "can we stick this in a V8_UNLIKELY? Seems like it\u0027ll be an uncommon case (hopefully!).",
+      "range": {
+        "startLine": 838,
+        "startChar": 6,
+        "endLine": 838,
+        "endChar": 60
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3a182a_28b0bc58",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-27T13:11:08Z",
+      "side": 1,
+      "message": "this could be hoisted out to a variable set true by the if above.",
+      "range": {
+        "startLine": 846,
+        "startChar": 9,
+        "endLine": 846,
+        "endChar": 26
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6c9868_d2032d87",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-27T13:11:08Z",
+      "side": 1,
+      "message": "annoyingly, clang doesn\u0027t seem to optimize this down to the obvious bit magic:\n\n    return CallType(NAMED_PROPERTY_CALL + ((!IsPropertyName()) | (is_super \u003c\u003c 1) | (is_optional_chain \u003c\u003c 2)));\n\nhttps://godbolt.org/z/UcJPkc\n\nBut, that\u0027s probably not worth optimising 😊",
+      "range": {
+        "startLine": 850,
+        "startChar": 0,
+        "endLine": 858,
+        "endChar": 5
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "017992fa_abb039a3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4836,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-27T13:11:08Z",
+      "side": 1,
+      "message": "If you re-order CallType to have SUPER after OPTIONAL_CHAIN, then this becomes a simple range check.",
+      "range": {
+        "startLine": 4833,
+        "startChar": 13,
+        "endLine": 4836,
+        "endChar": 66
+      },
+      "revId": "8c5029a79883b5abc4bf1d8ec0917dc52de168db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
