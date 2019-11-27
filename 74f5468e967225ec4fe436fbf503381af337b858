@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94280d30_73f524c6",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-27T18:42:11Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t actually always remove it, but sounds like it.",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 38
+      },
+      "revId": "74f5468e967225ec4fe436fbf503381af337b858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
