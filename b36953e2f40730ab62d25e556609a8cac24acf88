@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "714aefc8_244c0be4",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-27T11:27:31Z",
+      "side": 1,
+      "message": "Instead of overriding PrintParameter, how about avoiding const uint8_t* as a parameter type, I can imagine that using a type identical to const char* can lead to more confusing situations, and it doesn\u0027t fit our usual pattern of doing this, which would be: Define a struct for the parameter, put the uint8_t array in there and override operator\u003c\u003c for the new struct. I\u0027m thinking of something like this:\n\nstruct S8x16ShuffleParameter : std::array\u003cuint8_t, 16\u003e {};\n\nstd::ostream operator\u003c\u003c(const S8x16ShuffleParameter\u0026 p) { ... }\nsize_t hash_value (const S8x16ShuffleParameter\u0026 p) { ... }",
+      "range": {
+        "startLine": 1020,
+        "startChar": 7,
+        "endLine": 1020,
+        "endChar": 21
+      },
+      "revId": "b36953e2f40730ab62d25e556609a8cac24acf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
