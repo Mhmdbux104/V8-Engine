@@ -205,6 +205,7 @@ class V8_EXPORT_PRIVATE WasmTableObject : public JSObject {
 
   DECL_ACCESSORS(entries, FixedArray)
   // TODO(titzer): introduce DECL_I64_ACCESSORS macro
+  DECL_ACCESSORS(current_length_smi, Smi)
   DECL_ACCESSORS(maximum_length, Object)
   DECL_ACCESSORS(dispatch_tables, FixedArray)
   DECL_INT_ACCESSORS(raw_type)
