@@ -70,6 +70,24 @@
       "revId": "550020b14afa3971d882121253509b6e12a298fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e0be8a_49bc56de",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-27T15:38:13Z",
+      "side": 1,
+      "message": "After offline chat, the current fix LGTM. In the future we should merge AbstractStringIndexOf and StringCompareSequence helpers (the latter should be based on the former).",
+      "parentUuid": "26c8d48a_382298ca",
+      "revId": "550020b14afa3971d882121253509b6e12a298fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
