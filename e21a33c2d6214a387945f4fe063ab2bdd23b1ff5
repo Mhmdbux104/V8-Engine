@@ -34,6 +34,47 @@
       "revId": "e21a33c2d6214a387945f4fe063ab2bdd23b1ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb551954_4dae9662",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-28T09:56:03Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to morally treat these node-wrappers as kind of no-op projections of effect and control.",
+      "parentUuid": "70097f54_3360aa80",
+      "revId": "e21a33c2d6214a387945f4fe063ab2bdd23b1ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a31f1a2_1a9ecd29",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-28T09:56:03Z",
+      "side": 1,
+      "message": "Can we add a DCHECK in the constructors that the corresponding nodes have effect/control output or are a Framestate node?",
+      "range": {
+        "startLine": 144,
+        "startChar": 61,
+        "endLine": 144,
+        "endChar": 62
+      },
+      "revId": "e21a33c2d6214a387945f4fe063ab2bdd23b1ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
