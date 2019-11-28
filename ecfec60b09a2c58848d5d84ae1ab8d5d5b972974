@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18f9713b_c29ecec7",
+        "filename": "src/compiler/graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-28T09:47:26Z",
+      "side": 1,
+      "message": "I guess you could also write:\nstd::min({std::is_convertible\u003cNodes, Node*\u003e::value...})",
+      "range": {
+        "startLine": 81,
+        "startChar": 35,
+        "endLine": 81,
+        "endChar": 78
+      },
+      "revId": "ecfec60b09a2c58848d5d84ae1ab8d5d5b972974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
