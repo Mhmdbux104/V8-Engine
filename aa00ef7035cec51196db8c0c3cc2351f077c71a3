@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfb1acf1_b3ed3d5f",
+        "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-28T13:37:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these two arguments be switched?",
+      "range": {
+        "startLine": 87,
+        "startChar": 42,
+        "endLine": 87,
+        "endChar": 76
+      },
+      "revId": "aa00ef7035cec51196db8c0c3cc2351f077c71a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
