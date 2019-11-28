@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7352f036_ff897676",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-28T09:34:04Z",
+      "side": 1,
+      "message": "DBC: this could/(should?) continue throughout the compiler, right? That is, control nodes are always control nodes...frame state nodes are always frame states...maybe they should be so typed right from the start.",
+      "revId": "e21a33c2d6214a387945f4fe063ab2bdd23b1ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
