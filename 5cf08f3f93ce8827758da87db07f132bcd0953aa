@@ -22,6 +22,30 @@
       "revId": "5cf08f3f93ce8827758da87db07f132bcd0953aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211a18f0_436b03fb",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-28T10:48:50Z",
+      "side": 1,
+      "message": "Sorry, meant \"converted to bool\" 😊",
+      "parentUuid": "38d8e611_c83da48d",
+      "range": {
+        "startLine": 84,
+        "startChar": 38,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "5cf08f3f93ce8827758da87db07f132bcd0953aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
