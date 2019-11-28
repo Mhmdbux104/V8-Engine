@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38d8e611_c83da48d",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-28T10:38:22Z",
+      "side": 1,
+      "message": "nit: Should we say \"true\u0027ish\", or expand even more to say that the values will be implicitly converted to true?",
+      "range": {
+        "startLine": 84,
+        "startChar": 38,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "5cf08f3f93ce8827758da87db07f132bcd0953aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
