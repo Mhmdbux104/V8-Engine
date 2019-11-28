@@ -46,6 +46,30 @@
       "revId": "5800238af8740029e4e9d5dbd3c62435031d1dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01d706e_aae02128",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-28T13:33:49Z",
+      "side": 1,
+      "message": "Wow, that\u0027s also nice! Let\u0027s see if all tool chains like this now...",
+      "parentUuid": "1d5cc701_e42d07b6",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 73
+      },
+      "revId": "5800238af8740029e4e9d5dbd3c62435031d1dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
