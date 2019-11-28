@@ -191,18 +191,6 @@ void Sweeper::StartSweeperTasks() {
   }
 }
 
-void Sweeper::SweepOrWaitUntilSweepingCompleted(Page* page) {
-  if (!page->SweepingDone()) {
-    ParallelSweepPage(page, page->owner_identity());
-    if (!page->SweepingDone()) {
-      // We were not able to sweep that page, i.e., a concurrent
-      // sweeper thread currently owns this page. Wait for the sweeper
-      // thread to be done with this page.
-      page->WaitUntilSweepingCompleted();
-    }
-  }
-}
-
 Page* Sweeper::GetSweptPageSafe(PagedSpace* space) {
   base::MutexGuard guard(&mutex_);
   SweptList& list = swept_list_[GetSweepSpaceIndex(space->identity())];
@@ -536,16 +524,6 @@ Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {
     sweeping_list_[space_index].pop_back();
   }
   return page;
-}
-
-void Sweeper::EnsurePageIsIterable(Page* page) {
-  AllocationSpace space = page->owner_identity();
-  if (IsValidSweepingSpace(space)) {
-    SweepOrWaitUntilSweepingCompleted(page);
-  } else {
-    DCHECK(IsValidIterabilitySpace(space));
-    EnsureIterabilityCompleted();
-  }
 }
 
 void Sweeper::EnsureIterabilityCompleted() {
