@@ -19,11 +19,16 @@ namespace gdb_server {
 
 static const int kThreadId = 1;
 
+// Signals.
+static const int kSigTrace = 5;
+static const int kSigSegv = 11;
+
 Target::Target(GdbServer* gdb_server)
     : gdb_server_(gdb_server),
       status_(Status::Running),
-      cur_signal_(0),
-      session_(nullptr) {}
+      session_(nullptr),
+      semaphore_(0),
+      cur_signal_(0) {}
 
 void Target::InitQueryPropertyMap() {
   // Request LLDB to send packets up to 4000 bytes for bulk transfers.
@@ -53,6 +58,34 @@ void Target::InitQueryPropertyMap() {
 void Target::Terminate() {
   // Executed in the Isolate thread.
   status_ = Status::Terminated;
+}
+
+void Target::OnProgramBreak(const std::vector<wasm_addr_t>& call_frames) {
+  OnSuspended(kSigTrace, call_frames);
+}
+void Target::OnException(const std::vector<wasm_addr_t>& call_frames) {
+  OnSuspended(kSigSegv, call_frames);
+}
+void Target::OnSuspended(int signal,
+                         const std::vector<wasm_addr_t>& call_frames) {
+  // This function will be called in the isolate thread, when the wasm
+  // interpreter gets suspended.
+  v8::base::MutexGuard guard(&mutex_);
+
+  // Update the current thread info
+  call_frames_ = call_frames;
+  cur_signal_ = signal;
+
+  bool isWaitingForSuspension = (status_ == Status::WaitingForSuspension);
+  status_ = Status::Suspended;
+
+  if (isWaitingForSuspension) {
+    // Wake the GdbServer thread that was blocked waiting for the Target
+    // to suspend.
+    semaphore_.Signal();
+  } else if (session_) {
+    session_->SignalThreadEvent();
+  }
 }
 
 void Target::Run(Session* session) {
@@ -299,15 +332,14 @@ Target::ProcessPacketResult Target::ProcessPacket(Packet* pkt_in,
     }
 
     // Z: Adds a breakpoint
-    // IN : $Ztype,addr,kind
+    // IN : $Z<type>,<addr>,<kind>
+    //      <type>: 0: sw breakpoint, 1: hw breakpoint, 2: watchpoint
     // OUT: $OK (success) or $Enn (error)
     case 'Z': {
-      // Only software breakpoints are supported.
-      uint64_t breakpoint_type;  // 0: sw breakpoint,
-                                 // 1: hw breakpoint,
-                                 // 2: watchpoint
+      uint64_t breakpoint_type;
       uint64_t breakpoint_address;
-      uint64_t breakpoint_kind;  // Ignored for Wasm.
+      uint64_t breakpoint_kind;
+      // Only software breakpoints are supported.
       if (!pkt_in->GetNumberSep(&breakpoint_type, 0) || breakpoint_type != 0 ||
           !pkt_in->GetNumberSep(&breakpoint_address, 0) ||
           !pkt_in->GetNumberSep(&breakpoint_kind, 0)) {
@@ -327,7 +359,8 @@ Target::ProcessPacketResult Target::ProcessPacket(Packet* pkt_in,
     }
 
     // z: Removes a breakpoint
-    // IN : $ztype,addr,kind
+    // IN : $Z<type>,<addr>,<kind>
+    //      <type>: 0: sw breakpoint, 1: hw breakpoint, 2: watchpoint
     // OUT: $OK (success) or $Enn (error)
     case 'z': {
       uint64_t breakpoint_type;
@@ -491,8 +524,8 @@ Target::ErrorCode Target::ProcessQueryPacket(const Packet* pkt_in,
         return ErrorCode::BadArgs;
       }
       uint8_t buff[Transport::kBufSize];
-      uint32_t read = gdb_server_->GetWasmMemory(
-          module_id, address, buff, length);
+      uint32_t read =
+          gdb_server_->GetWasmMemory(module_id, address, buff, length);
       if (read > 0) {
         pkt_out->AddBlock(buff, read);
         return ErrorCode::None;

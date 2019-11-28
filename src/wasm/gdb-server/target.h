@@ -33,7 +33,17 @@ class Target {
   void Terminate();
   bool IsTerminated() const { return status_ == Status::Terminated; }
 
+  // Notifies that the debuggee thread suspended at a breakpoint.
+  void OnProgramBreak(const std::vector<wasm_addr_t>& call_frames);
+  // Notifies that the debuggee thread suspended because of an unhandled
+  // exception.
+  void OnException(const std::vector<wasm_addr_t>& call_frames);
+  // Returns the call stack at the moment the
+  const std::vector<wasm_addr_t>& GetCallStack() const { return call_frames_; }
+
  private:
+  void OnSuspended(int signal, const std::vector<wasm_addr_t>& call_frames);
+
   // Initializes a map used to make fast lookups when handling query packets
   // that have a constant response.
   void InitQueryPropertyMap();
@@ -73,17 +83,30 @@ class Target {
 
   GdbServer* gdb_server_;
 
-  enum class Status { Running, Terminated };
+  enum class Status { Running, WaitingForSuspension, Suspended, Terminated };
   std::atomic<Status> status_;
-
-  // Signal being processed.
-  int8_t cur_signal_;
 
   Session* session_;  // Session object not owned by the Target.
 
   // Map used to make fast lookups when handling query packets.
   typedef std::map<std::string, std::string> QueryPropertyMap;
   QueryPropertyMap query_properties_;
+
+  // Used to block waiting for suspension
+  v8::base::Semaphore semaphore_;
+
+  v8::base::Mutex mutex_;
+  //////////////////////////////////////////////////////////////////////////////
+  // Protected by {mutex_}:
+
+  // Signal being processed.
+  int8_t cur_signal_;
+
+  // Call stack when the execution is suspended.
+  std::vector<wasm_addr_t> call_frames_;
+
+  // End of fields protected by {mutex_}.
+  //////////////////////////////////////////////////////////////////////////////
 
   DISALLOW_COPY_AND_ASSIGN(Target);
 };
