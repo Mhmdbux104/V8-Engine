@@ -16,6 +16,24 @@
       "revId": "d0ca35523cd9a7a34c86a79915ca784bf4ac5a96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078aee99_7a8074ec",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T13:53:29Z",
+      "side": 1,
+      "message": "Yes, very nice! Done, also below. I added IsMachineRepresentationOf\u003cT\u003e.",
+      "parentUuid": "f6b799f0_bcfbbc63",
+      "revId": "d0ca35523cd9a7a34c86a79915ca784bf4ac5a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
