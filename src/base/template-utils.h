@@ -81,6 +81,12 @@ struct is_same<T> : public std::true_type {};
 template <typename T, typename... Ts>
 struct is_same<T, T, Ts...> : public is_same<T, Ts...> {};
 
+// Returns true iff all arguments are true.
+template <typename... Vars>
+constexpr bool all(Vars... vars) {
+  return std::min(std::initializer_list<bool>{true, vars...});
+}
+
 }  // namespace base
 }  // namespace v8
 
