@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc78fa99_4b8fc3fa",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T11:32:11Z",
+      "side": 1,
+      "message": "Nope, Vars is already variadic, sticking an optional arg on the end doesn\u0027t work unfortunately.",
+      "parentUuid": "3a797489_51e1e14c",
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78b1a19a_c918d5dc",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda35218_2f48d1a0",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T11:32:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78b1a19a_c918d5dc",
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "f4852c10_1406341c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T11:32:11Z",
+      "side": 1,
+      "message": "Yes they could be. I added a TODO to take care of this (trying to avoid rebase hell).",
+      "parentUuid": "96f71d1c_568120cc",
+      "range": {
+        "startLine": 470,
+        "startChar": 6,
+        "endLine": 470,
+        "endChar": 67
+      },
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85e0e6ed_745983b3",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "783907b8_3e04b2e5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T11:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e0e6ed_745983b3",
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c1cbb4_52326097",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
@@ -90,6 +168,24 @@
       "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0747ec0a_d986a8b7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T11:32:11Z",
+      "side": 1,
+      "message": "The reasoning is that this version is typed (okay NonInternal just gives Object back, but e.g. SmallUnsigned gives Smi). Let\u0027s please move this discussion to after landing, I\u0027m okay with removing these custom TypeGuard functions in a follow-up CL if you like.",
+      "parentUuid": "10c1cbb4_52326097",
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "5c21137f_0626890c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T11:32:11Z",
+      "side": 1,
+      "message": "The current \u0027block\u0027 must be closed before starting on a new label (with Bind).\n\nIn theory it could be done in Unreachable, but I think different pipeline stages have different requirements here. E.g. GraphAssembler::ConnectUnreachableToEnd sets effect/control to Dead, not nullptr.\n\nI want to rething continue/break functionality once I get back, this will be cleaned up as part of that.",
+      "parentUuid": "0b0d93f2_810940ed",
+      "range": {
+        "startLine": 951,
+        "startChar": 4,
+        "endLine": 951,
+        "endChar": 27
+      },
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b251e7c_345e2bc4",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
@@ -130,6 +250,24 @@
       "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef43957d_478b669c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T11:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b251e7c_345e2bc4",
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
