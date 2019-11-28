@@ -332,20 +332,16 @@ class JSCallReducerAssembler : public GraphAssembler {
   };
 
   ForBuilder0 ForSmiZeroUntil(TNode<Number> excluded_limit) {
-    TNode<Number> initial_value = ToTNode<Number>(ZeroConstant());
+    TNode<Number> initial_value = ZeroConstant();
     auto cond = [=](TNode<Number> i) {
       return NumberLessThan(i, excluded_limit);
     };
-    auto step = [=](TNode<Number> i) {
-      return NumberAdd(i, ToTNode<Number>(OneConstant()));
-    };
+    auto step = [=](TNode<Number> i) { return NumberAdd(i, OneConstant()); };
     return {this, initial_value, cond, step};
   }
 
   ForBuilder0 Forever(TNode<Number> initial_value, const StepFunction1& step) {
-    TNode<Boolean> true_constant =
-        ToTNode<Boolean>(jsgraph()->BooleanConstant(true));
-    return {this, initial_value, [=](TNode<Number>) { return true_constant; },
+    return {this, initial_value, [=](TNode<Number>) { return TrueConstant(); },
             step};
   }
 
@@ -510,8 +506,9 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
   }
 
   TNode<Boolean> HoleCheck(ElementsKind kind, TNode<Object> v) {
-    return ToTNode<Boolean>(IsDoubleElementsKind(kind) ? NumberIsFloat64Hole(v)
-                                                       : IsTheHole(v));
+    return IsDoubleElementsKind(kind)
+               ? NumberIsFloat64Hole(TNode<Number>::UncheckedCast(v))
+               : IsTheHole(v);
   }
 };
 
@@ -695,7 +692,7 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
 
   return SelectIf<String>(NumberLessThan(from, to))
       .Then(_ { return StringSubstring(receiver_string, from, to); })
-      .Else(_ { return ToTNode<String>(EmptyStringConstant()); })
+      .Else(_ { return EmptyStringConstant(); })
       .ExpectTrue()
       .Value();
 }
@@ -758,9 +755,8 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeForEach(
       jsgraph(), shared,     context,  target,         outer_frame_state,
       receiver,  fncallback, this_arg, original_length};
 
-  ThrowIfNotCallable(
-      fncallback, ForEachLoopLazyFrameState(frame_state_params,
-                                            ToTNode<Object>(ZeroConstant())));
+  ThrowIfNotCallable(fncallback, ForEachLoopLazyFrameState(frame_state_params,
+                                                           ZeroConstant()));
 
   ForSmiZeroUntil(original_length).Do([&](TNode<Number> k) {
     Checkpoint(ForEachLoopEagerFrameState(frame_state_params, k));
@@ -785,7 +781,7 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeForEach(
       element = TypeGuardNonInternal(element);
     }
 
-    TNode<Number> next_k = NumberAdd(k, ToTNode<Number>(OneConstant()));
+    TNode<Number> next_k = NumberAdd(k, OneConstant());
     JSCall3(fncallback, this_arg, element, k, receiver,
             ForEachLoopLazyFrameState(frame_state_params, next_k));
 
@@ -891,8 +887,8 @@ TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeReduce(
   TNode<Number> k;
   StepFunction1 step;
   ConditionFunction1 cond;
-  TNode<Number> zero = ToTNode<Number>(ZeroConstant());
-  TNode<Number> one = ToTNode<Number>(OneConstant());
+  TNode<Number> zero = ZeroConstant();
+  TNode<Number> one = OneConstant();
   if (direction == ArrayReduceDirection::kLeft) {
     k = zero;
     step = [&](TNode<Number> i) { return NumberAdd(i, one); };
