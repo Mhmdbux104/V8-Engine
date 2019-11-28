@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5478b50b_339eaf0f",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-28T12:22:50Z",
+      "side": 1,
+      "message": "How about:\nconstexpr bool all() { return true; }\ntemplate\u003cclass... Rest\u003e\nconstexpr bool all(bool first, Rest... rest) {\n  return first \u0026\u0026 all(rest...);\n}",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 73
+      },
+      "revId": "5800238af8740029e4e9d5dbd3c62435031d1dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
