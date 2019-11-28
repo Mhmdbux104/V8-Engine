@@ -22,6 +22,30 @@
       "revId": "aa00ef7035cec51196db8c0c3cc2351f077c71a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b418a62_e2d03ce3",
+        "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-28T13:57:23Z",
+      "side": 1,
+      "message": "Wow, how do you find those things?\nYes, they should be switched. This is basically a merge error, I had to fix this one (new) occurrence manually after rebase.\nActually, the argument order does not really matter in this test, but yes, it was intended to have them the other way around.\nFixed.",
+      "parentUuid": "dfb1acf1_b3ed3d5f",
+      "range": {
+        "startLine": 87,
+        "startChar": 42,
+        "endLine": 87,
+        "endChar": 76
+      },
+      "revId": "aa00ef7035cec51196db8c0c3cc2351f077c71a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
