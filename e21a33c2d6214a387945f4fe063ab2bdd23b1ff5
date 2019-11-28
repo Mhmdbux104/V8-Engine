@@ -16,6 +16,24 @@
       "revId": "e21a33c2d6214a387945f4fe063ab2bdd23b1ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70097f54_3360aa80",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T09:43:08Z",
+      "side": 1,
+      "message": "Yeah I think consistently typing effect/control throughout would be nice. Are you thinking of something specific?\n\nUnfortunately there\u0027s the impedance mismatch of conceptual Effect/Control *edges* vs. us passing *nodes* around. So a single Node can be used in multiple ways, e.g. both as effect and value.",
+      "parentUuid": "7352f036_ff897676",
+      "revId": "e21a33c2d6214a387945f4fe063ab2bdd23b1ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
