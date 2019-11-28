@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a97c233_a6179c10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-11-28T14:10:32Z",
+      "side": 1,
+      "message": "This is not accurate anymore.",
+      "range": {
+        "startLine": 10,
+        "startChar": 61,
+        "endLine": 11,
+        "endChar": 69
+      },
+      "revId": "02003b7a2b35ac4836ea79225ff4cd9e0305a3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
