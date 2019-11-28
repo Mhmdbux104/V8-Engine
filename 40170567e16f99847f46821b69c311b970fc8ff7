@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ca53560a_3d2793e9",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T04:38:42Z",
+      "side": 1,
+      "message": "Love the idea, with this change it\u0027ll conflict with \n\n Node* NewNode(const Operator*, int, Node* const*, bool)\n\nthough. We\u0027d have to rename one method, or possibly resort to crazy template hackery. I\u0027ll look into it.",
+      "parentUuid": "118299e2_5cff3c34",
+      "revId": "40170567e16f99847f46821b69c311b970fc8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3454671c_174167d1",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-11-27T18:20:41Z",
       "side": 1,
       "message": "This is kind of wrong. BoolT is designed to be a subtype of int32, while Branch nodes expect JavaScript booleans until representation selection, then later they actually do expect BoolT.",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 49
+      },
+      "revId": "40170567e16f99847f46821b69c311b970fc8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "259932b5_aa96732e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T04:38:42Z",
+      "side": 1,
+      "message": "Thanks that\u0027s a great point. Will fix, although I\u0027d prefer something more specific than just Oddball. Maybe just a Boolean typedef for now.",
+      "parentUuid": "3454671c_174167d1",
       "range": {
         "startLine": 103,
         "startChar": 37,
