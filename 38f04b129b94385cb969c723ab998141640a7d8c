@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd3eda3b_727b84c3",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-11-28T13:00:29Z",
+      "side": 1,
+      "message": "Oh. While you are here, can you rename this to \"DECLARE_THROW_RUNTIME_FN\" or something similar?",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 20
+      },
+      "revId": "38f04b129b94385cb969c723ab998141640a7d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
