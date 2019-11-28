@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "301883c3_6daf8f49",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-28T10:43:53Z",
+      "side": 0,
+      "message": "Please keep these explicit at the top of each Reduce method.",
+      "revId": "42a56e038bde1de65162eafdd1785d3f6cc2bc5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379b9187_52da1420",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-11-28T10:43:53Z",
+      "side": 0,
+      "message": "I agree that this InsertMapChecks here makes no sense, I think it was added by mistake.",
+      "revId": "42a56e038bde1de65162eafdd1785d3f6cc2bc5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
