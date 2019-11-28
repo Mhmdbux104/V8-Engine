@@ -9,6 +9,7 @@
 
 // Clients of this interface shouldn't depend on lots of heap internals.
 // Do not include anything from src/heap here!
+#include "src/ast/ast.h"
 #include "src/execution/isolate-inl.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/feedback-cell.h"
@@ -100,6 +101,27 @@ Handle<Object> Factory::NewURIError() {
   return NewError(isolate()->uri_error_function(),
                   MessageTemplate::kURIMalformed);
 }
+
+// static
+MaybeHandle<String> Factory::GetName(FunctionLiteral* lit) {
+  return lit->name();
+}
+// static
+Handle<String> Factory::GetInferredName(FunctionLiteral* lit) {
+  return lit->inferred_name();
+}
+
+Handle<String> Factory::Flatten(Handle<String> string) {
+  return String::Flatten(isolate(), string);
+}
+
+#if V8_SFI_HAS_UNIQUE_ID
+int Factory::GetNextUniqueSharedFunctionInfoId() {
+  return isolate()->GetNextUniqueSharedFunctionInfoId();
+}
+#endif  // V8_SFI_HAS_UNIQUE_ID
+
+ReadOnlyRoots Factory::GetReadOnlyRoots() { return ReadOnlyRoots(isolate()); }
 
 }  // namespace internal
 }  // namespace v8

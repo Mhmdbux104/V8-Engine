@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
+#include "src/heap/off-thread-factory.h"
 #include "src/utils/vector.h"
 #include "src/zone/zone-chunk-list.h"
 #include "src/zone/zone-containers.h"
@@ -20,6 +21,7 @@ namespace internal {
 template <typename T>
 class PodArray;
 
+class OffThreadFactory;
 class Parser;
 class PreParser;
 class PreparseData;
@@ -139,7 +141,9 @@ class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
     void Start(std::vector<uint8_t>* buffer);
     void Finalize(Zone* zone);
 
-    Handle<PreparseData> CopyToHeap(Isolate* isolate, int children_length);
+    Handle<PreparseData> CopyToHeap(Factory* factory, int children_length);
+    OffThreadHandle<PreparseData> CopyToOffThreadHeap(OffThreadFactory* factory,
+                                                      int children_length);
     inline ZonePreparseData* CopyToZone(Zone* zone, int children_length);
 
     void Reserve(size_t bytes);
@@ -207,7 +211,8 @@ class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
  private:
   friend class BuilderProducedPreparseData;
 
-  Handle<PreparseData> Serialize(Isolate* isolate);
+  Handle<PreparseData> Serialize(Factory* factory);
+  OffThreadHandle<PreparseData> Serialize(OffThreadFactory* factory);
   ZonePreparseData* Serialize(Zone* zone);
 
   void FinalizeChildren(Zone* zone);
@@ -248,7 +253,13 @@ class ProducedPreparseData : public ZoneObject {
   // If there is data (if the Scope contains skippable inner functions), move
   // the data into the heap and return a Handle to it; otherwise return a null
   // MaybeHandle.
-  virtual Handle<PreparseData> Serialize(Isolate* isolate) = 0;
+  virtual Handle<PreparseData> Serialize(Factory* factory) = 0;
+
+  // If there is data (if the Scope contains skippable inner functions), move
+  // the data into the heap and return a Handle to it; otherwise return a null
+  // MaybeHandle.
+  virtual OffThreadHandle<PreparseData> Serialize(
+      OffThreadFactory* factory) = 0;
 
   // If there is data (if the Scope contains skippable inner functions), return
   // an off-heap ZonePreparseData representing the data; otherwise

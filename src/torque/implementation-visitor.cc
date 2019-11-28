@@ -11,6 +11,7 @@
 #include "src/torque/parameter-difference.h"
 #include "src/torque/server-data.h"
 #include "src/torque/type-inference.h"
+#include "src/torque/type-oracle.h"
 #include "src/torque/type-visitor.h"
 
 namespace v8 {
@@ -3317,7 +3318,24 @@ void CppClassGenerator::GenerateFieldAccessorForObject(const Field& f) {
   hdr_ << "  inline " << type << " " << name
        << "(const Isolate* isolate) const;\n";
   hdr_ << "  inline void set_" << name << "(" << type
-       << " value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);\n\n";
+       << " value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);\n";
+
+  // Setters for dispatching the setting of strings between Factory and
+  // OffThreadFactory. Only generate this for types that might be strings.
+  if (TypeOracle::GetStringType()->IsSubtypeOf(field_type)) {
+    hdr_ << "  inline void set_" << name
+         << "(Handle<String> value, Factory* factory, WriteBarrierMode mode = "
+            "UPDATE_WRITE_BARRIER);\n";
+    hdr_ << "  inline void set_" << name
+         << "(const AstRawString* value, OffThreadFactory* factory, "
+            "WriteBarrierMode "
+            "mode = UPDATE_WRITE_BARRIER);\n";
+    hdr_ << "  inline void set_" << name
+         << "(const AstConsString* value, OffThreadFactory* factory, "
+            "WriteBarrierMode mode = UPDATE_WRITE_BARRIER);\n\n";
+  } else {
+    hdr_ << "\n";
+  }
 
   std::string type_check;
   for (const RuntimeType& runtime_type : field_type->GetRuntimeTypes()) {
@@ -3354,7 +3372,41 @@ void CppClassGenerator::GenerateFieldAccessorForObject(const Field& f) {
   inl_ << "  WRITE_FIELD(*this, " << offset << ", value);\n";
   inl_ << "  CONDITIONAL_WRITE_BARRIER(*this, " << offset
        << ", value, mode);\n";
-  inl_ << "}\n\n";
+  inl_ << "}\n";
+
+  // Setters for dispatching the setting of strings between Factory and
+  // OffThreadFactory. Only generate this for types that might be strings.
+  if (TypeOracle::GetStringType()->IsSubtypeOf(field_type)) {
+    inl_ << "template <class D, class P>\n";
+    inl_ << "void " << gen_name_ << "<D, P>::set_" << name
+         << "(Handle<String> value, Factory* factory, WriteBarrierMode mode) "
+            "{\n";
+    inl_ << "  set_" << name << "(*value, mode);\n";
+    inl_ << "}\n";
+
+    inl_ << "template <class D, class P>\n";
+    inl_ << "void " << gen_name_ << "<D, P>::set_" << name
+         << "(const AstRawString* value, OffThreadFactory* factory, "
+            "WriteBarrierMode "
+            "mode) {\n";
+    inl_ << "  set_" << name
+         << "(factory->read_only_roots().empty_string(), mode);\n";
+    inl_ << "  factory->RegisterString(D::RawField(" << offset
+         << "), value);\n";
+    inl_ << "}\n\n";
+
+    inl_ << "template <class D, class P>\n";
+    inl_ << "void " << gen_name_ << "<D, P>::set_" << name
+         << "(const AstConsString* value, OffThreadFactory* factory, "
+            "WriteBarrierMode mode) {\n";
+    inl_ << "  set_" << name
+         << "(factory->read_only_roots().empty_string(), mode);\n";
+    inl_ << "  factory->RegisterString(D::RawField(" << offset
+         << "), value);\n";
+    inl_ << "}\n\n";
+  } else {
+    inl_ << "\n";
+  }
 }
 
 }  // namespace
@@ -3413,6 +3465,11 @@ void ImplementationVisitor::GenerateClassDefinitions(
                                              {"v8", "internal"});
 
     // Generate forward declarations for every class.
+    header << "class Isolate;\n";
+    header << "class Factory;\n";
+    header << "class OffThreadFactory;\n";
+    header << "class AstRawString;\n";
+    header << "class AstConsString;\n";
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
       header << "class " << type->GetGeneratedTNodeTypeName() << ";\n";

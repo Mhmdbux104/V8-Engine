@@ -96,6 +96,15 @@
   inline void set_##name(type value, \
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
+#define DECL_FACTORY_STRING_SETTERS(name)                                      \
+  inline void set_##name(Handle<String> value, Factory* factory,               \
+                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);        \
+  inline void set_##name(const AstRawString* value, OffThreadFactory* factory, \
+                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);        \
+  inline void set_##name(const AstConsString* value,                           \
+                         OffThreadFactory* factory,                            \
+                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
 #define DECL_CAST(Type)                                 \
   V8_INLINE static Type cast(Object object);            \
   V8_INLINE static Type unchecked_cast(Object object) { \
@@ -155,6 +164,22 @@
 
 #define ACCESSORS(holder, name, type, offset) \
   ACCESSORS_CHECKED(holder, name, type, offset, true)
+
+#define FACTORY_STRING_SETTERS(holder, name, offset)                          \
+  void holder::set_##name(Handle<String> value, Factory* factory,             \
+                          WriteBarrierMode mode) {                            \
+    set_##name(*value, mode);                                                 \
+  }                                                                           \
+  void holder::set_##name(const AstRawString* value,                          \
+                          OffThreadFactory* factory, WriteBarrierMode mode) { \
+    set_##name(factory->read_only_roots().empty_string(), mode);              \
+    factory->RegisterString(RawField(offset), value);                         \
+  }                                                                           \
+  void holder::set_##name(const AstConsString* value,                         \
+                          OffThreadFactory* factory, WriteBarrierMode mode) { \
+    set_##name(factory->read_only_roots().empty_string(), mode);              \
+    factory->RegisterString(RawField(offset), value);                         \
+  }
 
 #define SYNCHRONIZED_ACCESSORS_CHECKED2(holder, name, type, offset,       \
                                         get_condition, set_condition)     \

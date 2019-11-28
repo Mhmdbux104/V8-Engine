@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "src/common/assert-scope.h"
+#include "src/heap/off-thread-factory.h"
 
 namespace v8 {
 namespace internal {
@@ -198,7 +199,8 @@ class ZonePreparseData : public ZoneObject {
   V8_EXPORT_PRIVATE ZonePreparseData(Zone* zone, Vector<uint8_t>* byte_data,
                                      int child_length);
 
-  Handle<PreparseData> Serialize(Isolate* isolate);
+  Handle<PreparseData> Serialize(Factory* factory);
+  OffThreadHandle<PreparseData> Serialize(OffThreadFactory* factory);
 
   int children_length() const { return static_cast<int>(children_.size()); }
 

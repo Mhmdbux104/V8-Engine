@@ -2265,7 +2265,7 @@ Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
       Handle<String> inferred_name =
           handle(existing_uncompiled_data->inferred_name(), isolate);
       Handle<PreparseData> preparse_data =
-          literal->produced_preparse_data()->Serialize(isolate);
+          literal->produced_preparse_data()->Serialize(isolate->factory());
       Handle<UncompiledData> new_uncompiled_data =
           isolate->factory()->NewUncompiledDataWithPreparseData(
               inferred_name, existing_uncompiled_data->start_position(),

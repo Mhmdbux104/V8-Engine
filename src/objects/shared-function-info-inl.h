@@ -98,6 +98,9 @@ DEFINE_DEOPT_ELEMENT_ACCESSORS(SharedFunctionInfo, Object)
 
 ACCESSORS(SharedFunctionInfo, name_or_scope_info, Object,
           kNameOrScopeInfoOffset)
+FACTORY_STRING_SETTERS(SharedFunctionInfo, name_or_scope_info,
+                       kNameOrScopeInfoOffset)
+
 ACCESSORS(SharedFunctionInfo, script_or_debug_info, HeapObject,
           kScriptOrDebugInfoOffset)
 
@@ -609,6 +612,15 @@ void SharedFunctionInfo::ClearPreparseData() {
   DCHECK(HasUncompiledDataWithoutPreparseData());
 }
 
+template <typename Factory, template <typename T> class Handle>
+void UncompiledData::Init(
+    Factory* factory, typename FactoryTraits<Factory>::ConsString inferred_name,
+    int start_position, int end_position) {
+  set_inferred_name(inferred_name, factory);
+  set_start_position(start_position);
+  set_end_position(end_position);
+}
+
 void UncompiledData::Init(
     String inferred_name, int start_position, int end_position,
     std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
@@ -620,17 +632,16 @@ void UncompiledData::Init(
   set_end_position(end_position);
 }
 
+template <typename Factory, template <typename T> class Handle>
 void UncompiledDataWithPreparseData::Init(
-    String inferred_name, int start_position, int end_position,
-    PreparseData scope_data,
-    std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
-        gc_notify_updated_slot) {
-  this->UncompiledData::Init(inferred_name, start_position, end_position,
-                             gc_notify_updated_slot);
+    Factory* factory, typename FactoryTraits<Factory>::ConsString inferred_name,
+    int start_position, int end_position, PreparseData scope_data) {
+  this->UncompiledData::Init(factory, inferred_name, start_position,
+                             end_position);
   set_preparse_data(scope_data);
-  gc_notify_updated_slot(
-      *this, RawField(UncompiledDataWithPreparseData::kPreparseDataOffset),
-      scope_data);
+  // gc_notify_updated_slot(
+  //     *this, RawField(UncompiledDataWithPreparseData::kPreparseDataOffset),
+  //     scope_data);
 }
 
 bool SharedFunctionInfo::HasWasmExportedFunctionData() const {
