@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e758260f_5b09d029",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-28T15:19:44Z",
+      "side": 1,
+      "message": "The Gerrit UI shows this currently and it\u0027s not clear to me that this would be interesting enough to be worth having in the log when this is ultimately committed.",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ecb4d6_8a0227d4",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-28T15:19:44Z",
+      "side": 1,
+      "message": "It should be noted that global values are particular to a module instance, not a module. If it is going to be a limitation of the prototype that it only works when there is one module instance per module, it would be worth calling out that limitation in the comments.\n\nI think that limitation can be avoided by passing stack frame index to all the APIs and getting the module instance from that, as mentioned previously.",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 70
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2f7310_a68fa5d0",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-28T15:19:44Z",
+      "side": 1,
+      "message": "Unclear how the module id changes things; is it so it can check that that frame is in that module, or is it filtering by module?",
+      "range": {
+        "startLine": 44,
+        "startChar": 57,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6088e31_1bc18634",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-28T15:19:44Z",
+      "side": 1,
+      "message": "Nit: here and below you use wasm_module_id in the documentation but module_id in the signature.",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b6f6a5_d648b99e",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-28T15:19:44Z",
+      "side": 1,
+      "message": "This comment does not match function signature.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0359c8ea_341938af",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-28T15:19:44Z",
+      "side": 1,
+      "message": "So true means failure here, but means success in AddBreakpoint? This is counterintuitive to me.",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d883f84_b9993087",
+        "filename": "src/wasm/gdb-server/target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-11-28T15:19:44Z",
+      "side": 1,
+      "message": "This could be worth testing.",
+      "range": {
+        "startLine": 404,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 42
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
