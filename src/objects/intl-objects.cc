@@ -34,6 +34,7 @@
 #include "unicode/decimfmt.h"
 #include "unicode/formattedvalue.h"
 #include "unicode/localebuilder.h"
+#include "unicode/localematcher.h"
 #include "unicode/locid.h"
 #include "unicode/normalizer2.h"
 #include "unicode/numberformatter.h"
@@ -1412,7 +1413,7 @@ ParsedLocale ParseBCP47Locale(const std::string& locale) {
 
 // ecma402/#sec-lookupsupportedlocales
 std::vector<std::string> LookupSupportedLocales(
-    const std::set<std::string>& available_locales,
+    const AvailableLocalesInterface* available_locales,
     const std::vector<std::string>& requested_locales) {
   // 1. Let subset be a new empty List.
   std::vector<std::string> subset;
@@ -1427,7 +1428,7 @@ std::vector<std::string> LookupSupportedLocales(
     // 2. b. Let availableLocale be
     //       BestAvailableLocale(availableLocales, noExtensionsLocale).
     std::string available_locale =
-        BestAvailableLocale(available_locales, no_extension_locale);
+        BestAvailableLocale(available_locales->Get(), no_extension_locale);
 
     // 2. c. If availableLocale is not undefined, append locale to the
     //       end of subset.
@@ -1440,12 +1441,64 @@ std::vector<std::string> LookupSupportedLocales(
   return subset;
 }
 
+std::string CommaSeparatedList(const std::vector<std::string>& list) {
+  return std::accumulate(
+      list.begin(), list.end(), std::string(),
+      [](const std::string& a, const std::string& b) -> std::string {
+        return a + (a.length() > 0 ? "," : "") + b;
+      });
+}
+
+icu::LocaleMatcher BuildLocaleMatcher(
+    Isolate* isolate, const AvailableLocalesInterface* available_locales,
+    UErrorCode* status) {
+  icu::Locale default_locale =
+      icu::Locale::forLanguageTag(DefaultLocale(isolate), *status);
+  CHECK(U_SUCCESS(*status));
+  return icu::LocaleMatcher::Builder()
+      .setSupportedLocalesFromListString(available_locales->List())
+      .setDefaultLocale(&default_locale)
+      .build(*status);
+}
+
 // ECMA 402 9.2.8 BestFitSupportedLocales(availableLocales, requestedLocales)
 // https://tc39.github.io/ecma402/#sec-bestfitsupportedlocales
 std::vector<std::string> BestFitSupportedLocales(
-    const std::set<std::string>& available_locales,
+    Isolate* isolate, const AvailableLocalesInterface* available_locales,
     const std::vector<std::string>& requested_locales) {
-  return LookupSupportedLocales(available_locales, requested_locales);
+  UErrorCode status = U_ZERO_ERROR;
+  icu::LocaleMatcher matcher =
+      BuildLocaleMatcher(isolate, available_locales, &status);
+  CHECK(U_SUCCESS(status));
+
+  std::vector<std::string> result;
+  for (auto it = requested_locales.cbegin(); it != requested_locales.cend();
+       it++) {
+    std::string bestfit = matcher.getBestMatchForListString(*it, status)
+                              ->toLanguageTag<std::string>(status);
+    CHECK(U_SUCCESS(status));
+    if (*it == bestfit) {
+      result.push_back(bestfit);
+    }
+  }
+  return result;
+}
+
+// ecma402/#sec-bestfitmatcher
+std::string BestFitMatcher(Isolate* isolate,
+                           const AvailableLocalesInterface* available_locales,
+                           const std::vector<std::string>& requested_locales) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::LocaleMatcher matcher =
+      BuildLocaleMatcher(isolate, available_locales, &status);
+  CHECK(U_SUCCESS(status));
+
+  std::string bestfit = matcher
+                            .getBestMatchForListString(
+                                CommaSeparatedList(requested_locales), status)
+                            ->toLanguageTag<std::string>(status);
+  CHECK(U_SUCCESS(status));
+  return bestfit;
 }
 
 // ecma262 #sec-createarrayfromlist
@@ -1474,7 +1527,7 @@ Handle<JSArray> CreateArrayFromList(Isolate* isolate,
 // https://tc39.github.io/ecma402/#sec-supportedlocales
 MaybeHandle<JSObject> SupportedLocales(
     Isolate* isolate, const char* method,
-    const std::set<std::string>& available_locales,
+    const AvailableLocalesInterface* available_locales,
     const std::vector<std::string>& requested_locales, Handle<Object> options) {
   std::vector<std::string> supported_locales;
 
@@ -1501,7 +1554,7 @@ MaybeHandle<JSObject> SupportedLocales(
   //       requestedLocales).
   if (matcher == Intl::MatcherOption::kBestFit) {
     supported_locales =
-        BestFitSupportedLocales(available_locales, requested_locales);
+        BestFitSupportedLocales(isolate, available_locales, requested_locales);
   } else {
     // 4. Else,
     //    a. Let supportedLocales be LookupSupportedLocales(availableLocales,
@@ -1534,7 +1587,7 @@ MaybeHandle<JSArray> Intl::GetCanonicalLocales(Isolate* isolate,
 // ECMA 402 Intl.*.supportedLocalesOf
 MaybeHandle<JSObject> Intl::SupportedLocalesOf(
     Isolate* isolate, const char* method,
-    const std::set<std::string>& available_locales, Handle<Object> locales,
+    const AvailableLocalesInterface* available_locales, Handle<Object> locales,
     Handle<Object> options) {
   // Let availableLocales be %Collator%.[[AvailableLocales]].
 
@@ -1692,9 +1745,12 @@ std::map<std::string, std::string> LookupAndValidateUnicodeExtensions(
 }
 
 // ecma402/#sec-lookupmatcher
-std::string LookupMatcher(Isolate* isolate,
-                          const std::set<std::string>& available_locales,
-                          const std::vector<std::string>& requested_locales) {
+std::string LookupMatcher(
+    Isolate* isolate,
+    const AvailableLocalesInterface* available_locales_interface,
+    const std::vector<std::string>& requested_locales) {
+  const std::set<std::string>& available_locales =
+      available_locales_interface->Get();
   // 1. Let result be a new Record.
   std::string result;
 
@@ -1752,15 +1808,14 @@ std::string LookupMatcher(Isolate* isolate,
 //
 // ecma402/#sec-resolvelocale
 Intl::ResolvedLocale Intl::ResolveLocale(
-    Isolate* isolate, const std::set<std::string>& available_locales,
+    Isolate* isolate, const AvailableLocalesInterface* available_locales,
     const std::vector<std::string>& requested_locales, MatcherOption matcher,
     const std::set<std::string>& relevant_extension_keys) {
   std::string locale;
   if (matcher == Intl::MatcherOption::kLookup) {
     locale = LookupMatcher(isolate, available_locales, requested_locales);
   } else if (matcher == Intl::MatcherOption::kBestFit) {
-    // TODO(intl): Implement better lookup algorithm.
-    locale = LookupMatcher(isolate, available_locales, requested_locales);
+    locale = BestFitMatcher(isolate, available_locales, requested_locales);
   }
 
   icu::Locale icu_locale = CreateICULocale(locale);
@@ -1982,8 +2037,8 @@ Maybe<Intl::MatcherOption> Intl::GetLocaleMatcher(Isolate* isolate,
                                                   const char* method) {
   return Intl::GetStringOption<Intl::MatcherOption>(
       isolate, options, "localeMatcher", method, {"best fit", "lookup"},
-      {Intl::MatcherOption::kLookup, Intl::MatcherOption::kBestFit},
-      Intl::MatcherOption::kLookup);
+      {Intl::MatcherOption::kBestFit, Intl::MatcherOption::kLookup},
+      Intl::MatcherOption::kBestFit);
 }
 
 Maybe<bool> Intl::GetNumberingSystem(Isolate* isolate,
@@ -2017,10 +2072,10 @@ Intl::HourCycle Intl::ToHourCycle(const std::string& hc) {
   return Intl::HourCycle::kUndefined;
 }
 
-const std::set<std::string>& Intl::GetAvailableLocalesForLocale() {
+const AvailableLocalesInterface* Intl::GetAvailableLocalesForLocale() {
   static base::LazyInstance<Intl::AvailableLocales<icu::Locale>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 namespace {
@@ -2032,11 +2087,11 @@ struct CheckCalendar {
 
 }  // namespace
 
-const std::set<std::string>& Intl::GetAvailableLocalesForDateFormat() {
+const AvailableLocalesInterface* Intl::GetAvailableLocalesForDateFormat() {
   static base::LazyInstance<
       Intl::AvailableLocales<icu::DateFormat, CheckCalendar>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 Handle<String> Intl::NumberFieldToType(Isolate* isolate,

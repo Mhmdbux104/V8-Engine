@@ -291,7 +291,7 @@ Handle<JSObject> JSPluralRules::ResolvedOptions(
 
 namespace {
 
-class PluralRulesAvailableLocales {
+class PluralRulesAvailableLocales : public AvailableLocalesInterface {
  public:
   PluralRulesAvailableLocales() {
     UErrorCode status = U_ZERO_ERROR;
@@ -306,21 +306,27 @@ class PluralRulesAvailableLocales {
       if (len > 3) {
         std::replace(str.begin(), str.end(), '_', '-');
       }
+      if (!list_.empty()) {
+        list_ += ",";
+      }
+      list_ += str;
       set_.insert(std::move(str));
     }
   }
-  const std::set<std::string>& Get() const { return set_; }
+  const std::set<std::string>& Get() const override { return set_; }
+  const char* List() const override { return list_.c_str(); }
 
  private:
   std::set<std::string> set_;
+  std::string list_;
 };
 
 }  // namespace
 
-const std::set<std::string>& JSPluralRules::GetAvailableLocales() {
+const AvailableLocalesInterface* JSPluralRules::GetAvailableLocales() {
   static base::LazyInstance<PluralRulesAvailableLocales>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
   // return Intl::GetAvailableLocalesForLocale();
 }
 
