@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78b1a19a_c918d5dc",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-28T09:37:45Z",
+      "side": 1,
+      "message": "Looks like a good idea to update the block updater in a separate method, +1.",
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b251e7c_345e2bc4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-11-28T09:37:45Z",
+      "side": 1,
+      "message": "Per our discussion with Georg this morning, let\u0027s add a CHECK() here instead of the UNREACHABLE() formulation. CHECKS are \"first class citizens\" for us in /src/compiler. 😊",
+      "revId": "7332182723c591f71cf9f9d7beb03688d510d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
