@@ -44,7 +44,8 @@ class JSPluralRules : public JSObject {
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> ResolvePlural(
       Isolate* isolate, Handle<JSPluralRules> plural_rules, double number);
 
-  V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
+  V8_EXPORT_PRIVATE static const AvailableLocalesInterface*
+  GetAvailableLocales();
 
   // [[Type]] is one of the values "cardinal" or "ordinal",
   // identifying the plural rules used.

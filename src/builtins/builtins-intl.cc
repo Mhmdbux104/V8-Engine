@@ -61,9 +61,10 @@ BUILTIN(V8BreakIteratorSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(
-                   isolate, "Intl.v8BreakIterator.supportedLocalesOf",
-                   JSV8BreakIterator::GetAvailableLocales(), locales, options));
+      isolate,
+      Intl::SupportedLocalesOf(
+          isolate, "Intl.v8BreakIterator.supportedLocalesOf",
+          JSV8BreakIterator::GetAvailableLocales()->Get(), locales, options));
 }
 
 BUILTIN(NumberFormatSupportedLocalesOf) {
@@ -72,9 +73,10 @@ BUILTIN(NumberFormatSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(
-                   isolate, "Intl.NumberFormat.supportedLocalesOf",
-                   JSNumberFormat::GetAvailableLocales(), locales, options));
+      isolate,
+      Intl::SupportedLocalesOf(isolate, "Intl.NumberFormat.supportedLocalesOf",
+                               JSNumberFormat::GetAvailableLocales()->Get(),
+                               locales, options));
 }
 
 BUILTIN(NumberFormatPrototypeFormatToParts) {
@@ -115,9 +117,10 @@ BUILTIN(DateTimeFormatSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(
-                   isolate, "Intl.DateTimeFormat.supportedLocalesOf",
-                   JSDateTimeFormat::GetAvailableLocales(), locales, options));
+      isolate,
+      Intl::SupportedLocalesOf(
+          isolate, "Intl.DateTimeFormat.supportedLocalesOf",
+          JSDateTimeFormat::GetAvailableLocales()->Get(), locales, options));
 }
 
 BUILTIN(DateTimeFormatPrototypeFormatToParts) {
@@ -411,9 +414,10 @@ BUILTIN(DisplayNamesSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(
-                   isolate, "Intl.DisplayNames.supportedLocalesOf",
-                   JSDisplayNames::GetAvailableLocales(), locales, options));
+      isolate,
+      Intl::SupportedLocalesOf(isolate, "Intl.DisplayNames.supportedLocalesOf",
+                               JSDisplayNames::GetAvailableLocales()->Get(),
+                               locales, options));
 }
 
 BUILTIN(DisplayNamesPrototypeOf) {
@@ -604,9 +608,10 @@ BUILTIN(ListFormatSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(
-                   isolate, "Intl.ListFormat.supportedLocalesOf",
-                   JSListFormat::GetAvailableLocales(), locales, options));
+      isolate,
+      Intl::SupportedLocalesOf(isolate, "Intl.ListFormat.supportedLocalesOf",
+                               JSListFormat::GetAvailableLocales()->Get(),
+                               locales, options));
 }
 
 namespace {
@@ -709,10 +714,10 @@ BUILTIN(RelativeTimeFormatSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate,
-      Intl::SupportedLocalesOf(
-          isolate, "Intl.RelativeTimeFormat.supportedLocalesOf",
-          JSRelativeTimeFormat::GetAvailableLocales(), locales, options));
+      isolate, Intl::SupportedLocalesOf(
+                   isolate, "Intl.RelativeTimeFormat.supportedLocalesOf",
+                   JSRelativeTimeFormat::GetAvailableLocales()->Get(), locales,
+                   options));
 }
 
 BUILTIN(RelativeTimeFormatPrototypeFormat) {
@@ -906,9 +911,10 @@ BUILTIN(PluralRulesSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(
-                   isolate, "Intl.PluralRules.supportedLocalesOf",
-                   JSPluralRules::GetAvailableLocales(), locales, options));
+      isolate,
+      Intl::SupportedLocalesOf(isolate, "Intl.PluralRules.supportedLocalesOf",
+                               JSPluralRules::GetAvailableLocales()->Get(),
+                               locales, options));
 }
 
 BUILTIN(CollatorConstructor) {
@@ -934,7 +940,7 @@ BUILTIN(CollatorSupportedLocalesOf) {
   RETURN_RESULT_OR_FAILURE(
       isolate, Intl::SupportedLocalesOf(
                    isolate, "Intl.Collator.supportedLocalesOf",
-                   JSCollator::GetAvailableLocales(), locales, options));
+                   JSCollator::GetAvailableLocales()->Get(), locales, options));
 }
 
 BUILTIN(CollatorPrototypeCompare) {
@@ -1067,9 +1073,10 @@ BUILTIN(SegmenterSupportedLocalesOf) {
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(
-                   isolate, "Intl.Segmenter.supportedLocalesOf",
-                   JSSegmenter::GetAvailableLocales(), locales, options));
+      isolate,
+      Intl::SupportedLocalesOf(isolate, "Intl.Segmenter.supportedLocalesOf",
+                               JSSegmenter::GetAvailableLocales()->Get(),
+                               locales, options));
 }
 
 BUILTIN(SegmenterPrototypeResolvedOptions) {

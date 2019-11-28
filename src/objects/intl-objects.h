@@ -18,6 +18,7 @@
 #include "src/objects/contexts.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
+#include "unicode/localematcher.h"
 #include "unicode/locid.h"
 #include "unicode/uversion.h"
 
@@ -37,6 +38,12 @@ namespace internal {
 template <typename T>
 class Handle;
 class JSCollator;
+
+class AvailableLocalesInterface {
+ public:
+  const virtual std::set<std::string>& Get() const = 0;
+  const virtual icu::LocaleMatcher& Matcher() const = 0;
+};
 
 class Intl {
  public:
@@ -287,7 +294,7 @@ class Intl {
   };
 
   static ResolvedLocale ResolveLocale(
-      Isolate* isolate, const std::set<std::string>& available_locales,
+      Isolate* isolate, const AvailableLocalesInterface* available_locales,
       const std::vector<std::string>& requested_locales, MatcherOption options,
       const std::set<std::string>& relevant_extension_keys);
 
@@ -305,20 +312,22 @@ class Intl {
   };
 
   template <typename T, typename C = SkipResourceCheck>
-  class AvailableLocales {
+  class AvailableLocales : public AvailableLocalesInterface {
    public:
     AvailableLocales() {
       int32_t num_locales = 0;
       const icu::Locale* icu_available_locales =
           T::getAvailableLocales(num_locales);
-      set = Intl::BuildLocaleSet(icu_available_locales, num_locales, C::path(),
-                                 C::key());
+      set_ = Intl::BuildLocaleSet(icu_available_locales, num_locales, C::path(),
+                                  C::key());
     }
     virtual ~AvailableLocales() {}
-    const std::set<std::string>& Get() const { return set; }
+    const std::set<std::string>& Get() const override { return set_; }
+    const icu::LocaleMatcher& Matcher() const override { return matcher_; }
 
    private:
-    std::set<std::string> set;
+    std::set<std::string> set_;
+    icu::LocaleMatcher matcher_;
   };
 
   // Utility function to set text to BreakIterator.
@@ -343,9 +352,9 @@ class Intl {
 
   static String ConvertOneByteToLower(String src, String dst);
 
-  static const std::set<std::string>& GetAvailableLocalesForLocale();
+  static const AvailableLocalesInterface* GetAvailableLocalesForLocale();
 
-  static const std::set<std::string>& GetAvailableLocalesForDateFormat();
+  static const AvailableLocalesInterface* GetAvailableLocalesForDateFormat();
 
   static bool IsStructurallyValidLanguageTag(const std::string& tag);
 };

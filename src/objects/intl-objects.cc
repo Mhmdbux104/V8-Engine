@@ -1752,15 +1752,17 @@ std::string LookupMatcher(Isolate* isolate,
 //
 // ecma402/#sec-resolvelocale
 Intl::ResolvedLocale Intl::ResolveLocale(
-    Isolate* isolate, const std::set<std::string>& available_locales,
+    Isolate* isolate, const AvailableLocalesInterface* available_locales,
     const std::vector<std::string>& requested_locales, MatcherOption matcher,
     const std::set<std::string>& relevant_extension_keys) {
   std::string locale;
   if (matcher == Intl::MatcherOption::kLookup) {
-    locale = LookupMatcher(isolate, available_locales, requested_locales);
+    locale =
+        LookupMatcher(isolate, available_locales->Get(), requested_locales);
   } else if (matcher == Intl::MatcherOption::kBestFit) {
     // TODO(intl): Implement better lookup algorithm.
-    locale = LookupMatcher(isolate, available_locales, requested_locales);
+    locale =
+        LookupMatcher(isolate, available_locales->Get(), requested_locales);
   }
 
   icu::Locale icu_locale = CreateICULocale(locale);
@@ -2017,10 +2019,10 @@ Intl::HourCycle Intl::ToHourCycle(const std::string& hc) {
   return Intl::HourCycle::kUndefined;
 }
 
-const std::set<std::string>& Intl::GetAvailableLocalesForLocale() {
+const AvailableLocalesInterface* Intl::GetAvailableLocalesForLocale() {
   static base::LazyInstance<Intl::AvailableLocales<icu::Locale>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 namespace {
@@ -2032,11 +2034,11 @@ struct CheckCalendar {
 
 }  // namespace
 
-const std::set<std::string>& Intl::GetAvailableLocalesForDateFormat() {
+const AvailableLocalesInterface* Intl::GetAvailableLocalesForDateFormat() {
   static base::LazyInstance<
       Intl::AvailableLocales<icu::DateFormat, CheckCalendar>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 Handle<String> Intl::NumberFieldToType(Isolate* isolate,

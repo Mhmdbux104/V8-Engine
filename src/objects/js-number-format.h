@@ -31,6 +31,7 @@ class LocalizedNumberFormatter;
 
 namespace v8 {
 namespace internal {
+class AvailableLocalesInterface;
 
 class JSNumberFormat : public JSObject {
  public:
@@ -56,7 +57,8 @@ class JSNumberFormat : public JSObject {
       const icu::number::LocalizedNumberFormatter& number_format,
       Handle<Object> numeric_obj);
 
-  V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
+  V8_EXPORT_PRIVATE static const AvailableLocalesInterface*
+  GetAvailableLocales();
 
   // Helper functions shared with JSPluralRules.
   static int32_t MinimumIntegerDigitsFromSkeleton(

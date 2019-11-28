@@ -357,11 +357,11 @@ struct CheckListPattern {
 
 }  // namespace
 
-const std::set<std::string>& JSListFormat::GetAvailableLocales() {
+const AvailableLocalesInterface* JSListFormat::GetAvailableLocales() {
   static base::LazyInstance<
       Intl::AvailableLocales<icu::Locale, CheckListPattern>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 }  // namespace internal
