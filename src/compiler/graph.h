@@ -32,6 +32,17 @@ using Mark = uint32_t;
 using NodeId = uint32_t;
 
 class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
+ private:
+  // Template magic to enable restricting the variadic version of NewNode below
+  // to (variadic) parameter types convertible to Node*.
+  template <typename... Conds>
+  struct and_ : std::true_type {};
+  template <typename Cond, typename... Conds>
+  struct and_<Cond, Conds...>
+      : std::conditional_t<Cond::value, and_<Conds...>, std::false_type> {};
+  template <class R, class... Ts>
+  using are_all_convertible = and_<std::is_convertible<Ts, R>...>;
+
  public:
   explicit Graph(Zone* zone);
 
@@ -66,9 +77,8 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   // Factory template for nodes with static input counts.
   // Note: Template magic below is used to ensure this method is only considered
   // for argument types convertible to Node* during overload resoluation.
-  template <typename... Nodes,
-            typename = typename std::enable_if_t<
-                base::all(std::is_convertible<Nodes, Node*>::value...)>>
+  template <typename... Nodes, typename = typename std::enable_if_t<
+                                   are_all_convertible<Node*, Nodes...>::value>>
   Node* NewNode(const Operator* op, Nodes... nodes) {
     std::array<Node*, sizeof...(nodes)> nodes_arr{
         {static_cast<Node*>(nodes)...}};
