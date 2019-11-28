@@ -18,20 +18,15 @@ class WasmBuiltinsAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
  protected:
-  TNode<Object> UncheckedParameter(int index) {
-    return UncheckedCast<Object>(Parameter(index));
-  }
-
   TNode<Object> LoadInstanceFromFrame() {
-    return UncheckedCast<Object>(
+    return CAST(
         LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
   }
 
   TNode<Object> LoadContextFromInstance(TNode<Object> instance) {
-    return UncheckedCast<Object>(
-        Load(MachineType::AnyTagged(), instance,
-             IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
-                            kHeapObjectTag)));
+    return CAST(Load(MachineType::AnyTagged(), instance,
+                     IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
+                                    kHeapObjectTag)));
   }
 };
 
@@ -48,21 +43,21 @@ TF_BUILTIN(WasmStackOverflow, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmThrow, WasmBuiltinsAssembler) {
-  TNode<Object> exception = UncheckedParameter(Descriptor::kException);
+  TNode<Object> exception = CAST(Parameter(Descriptor::kException));
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
   TailCallRuntime(Runtime::kThrow, context, exception);
 }
 
 TF_BUILTIN(WasmRethrow, WasmBuiltinsAssembler) {
-  TNode<Object> exception = UncheckedParameter(Descriptor::kException);
+  TNode<Object> exception = CAST(Parameter(Descriptor::kException));
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
   TailCallRuntime(Runtime::kReThrow, context, exception);
 }
 
 TF_BUILTIN(WasmTraceMemory, WasmBuiltinsAssembler) {
-  TNode<Object> info = UncheckedParameter(Descriptor::kMemoryTracingInfo);
+  TNode<Smi> info = CAST(Parameter(Descriptor::kMemoryTracingInfo));
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
   TailCallRuntime(Runtime::kWasmTraceMemory, context, info);
@@ -79,8 +74,8 @@ TF_BUILTIN(WasmAtomicNotify, WasmBuiltinsAssembler) {
   TNode<Object> context = LoadContextFromInstance(instance);
 
   TNode<Smi> result_smi =
-      UncheckedCast<Smi>(CallRuntime(Runtime::kWasmAtomicNotify, context,
-                                     instance, address_number, count_number));
+      CAST(CallRuntime(Runtime::kWasmAtomicNotify, context, instance,
+                       address_number, count_number));
   Return(Unsigned(SmiToInt32(result_smi)));
 }
 
@@ -98,9 +93,9 @@ TF_BUILTIN(WasmI32AtomicWait, WasmBuiltinsAssembler) {
   TNode<Number> timeout_number = ChangeFloat64ToTagged(timeout);
   TNode<Object> context = LoadContextFromInstance(instance);
 
-  TNode<Smi> result_smi = UncheckedCast<Smi>(
-      CallRuntime(Runtime::kWasmI32AtomicWait, context, instance,
-                  address_number, expected_value_number, timeout_number));
+  TNode<Smi> result_smi =
+      CAST(CallRuntime(Runtime::kWasmI32AtomicWait, context, instance,
+                       address_number, expected_value_number, timeout_number));
   Return(Unsigned(SmiToInt32(result_smi)));
 }
 
@@ -123,7 +118,7 @@ TF_BUILTIN(WasmI64AtomicWait, WasmBuiltinsAssembler) {
   TNode<Number> timeout_number = ChangeFloat64ToTagged(timeout);
   TNode<Object> context = LoadContextFromInstance(instance);
 
-  TNode<Smi> result_smi = UncheckedCast<Smi>(CallRuntime(
+  TNode<Smi> result_smi = CAST(CallRuntime(
       Runtime::kWasmI64AtomicWait, context, instance, address_number,
       expected_value_high_number, expected_value_low_number, timeout_number));
   Return(Unsigned(SmiToInt32(result_smi)));
@@ -141,7 +136,7 @@ TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
   TNode<Smi> num_pages_smi = SmiFromInt32(num_pages);
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
-  TNode<Smi> ret_smi = UncheckedCast<Smi>(
+  TNode<Smi> ret_smi = CAST(
       CallRuntime(Runtime::kWasmMemoryGrow, context, instance, num_pages_smi));
   Return(SmiToInt32(ret_smi));
 
@@ -161,8 +156,7 @@ TF_BUILTIN(WasmTableGet, WasmBuiltinsAssembler) {
   GotoIfNot(entry_index_fits_in_smi, &entry_index_out_of_range);
 
   TNode<Smi> entry_index_smi = SmiFromInt32(entry_index);
-  TNode<Smi> table_index_smi =
-      UncheckedCast<Smi>(Parameter(Descriptor::kTableIndex));
+  TNode<Smi> table_index_smi = CAST(Parameter(Descriptor::kTableIndex));
 
   TailCallRuntime(Runtime::kWasmFunctionTableGet, context, instance,
                   table_index_smi, entry_index_smi);
@@ -186,9 +180,8 @@ TF_BUILTIN(WasmTableSet, WasmBuiltinsAssembler) {
   GotoIfNot(entry_index_fits_in_smi, &entry_index_out_of_range);
 
   TNode<Smi> entry_index_smi = SmiFromInt32(entry_index);
-  TNode<Smi> table_index_smi =
-      UncheckedCast<Smi>(Parameter(Descriptor::kTableIndex));
-  TNode<Object> value = UncheckedCast<Object>(Parameter(Descriptor::kValue));
+  TNode<Smi> table_index_smi = CAST(Parameter(Descriptor::kTableIndex));
+  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
   TailCallRuntime(Runtime::kWasmFunctionTableSet, context, instance,
                   table_index_smi, entry_index_smi, value);
 
