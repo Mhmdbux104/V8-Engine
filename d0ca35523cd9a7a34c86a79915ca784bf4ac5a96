@@ -34,6 +34,24 @@
       "revId": "d0ca35523cd9a7a34c86a79915ca784bf4ac5a96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89c40913_e19fb828",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-11-28T15:00:02Z",
+      "side": 1,
+      "message": "Had to disable these DCHECKs unfortunately due to ptr compression bots. I\u0027ll check back after vacation.",
+      "parentUuid": "078aee99_7a8074ec",
+      "revId": "d0ca35523cd9a7a34c86a79915ca784bf4ac5a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
