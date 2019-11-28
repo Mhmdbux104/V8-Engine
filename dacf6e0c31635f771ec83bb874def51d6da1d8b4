@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a14cf548_aa303d2e",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-11-28T00:03:04Z",
+      "side": 1,
+      "message": "I see that other ops often have special cases for when the right operand is 0, 1, -1, and powers of 2. Should I add those here as well?",
+      "revId": "dacf6e0c31635f771ec83bb874def51d6da1d8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
