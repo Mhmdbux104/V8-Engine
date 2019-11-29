@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e8da987_9069f869",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-11-29T08:59:33Z",
+      "side": 1,
+      "message": "Better filtering should turn this bailout case into a DCHECK. Follow-up CL.",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 52
+      },
+      "revId": "b81045efc9615cd11ddb487e6c725642d58f6b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
