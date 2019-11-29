@@ -2407,6 +2407,11 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
                                           new_arguments, speculation_mode,
                                           padding, result_hints);
         }
+        for (auto virtual_closure : arguments[0].virtual_closures()) {
+          ProcessCalleeForCallOrConstruct(
+              Callee(virtual_closure), base::nullopt, new_arguments,
+              SpeculationMode::kDisallowSpeculation, padding, result_hints);
+        }
       }
       break;
     case Builtins::kReflectApply:
