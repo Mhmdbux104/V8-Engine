@@ -19,16 +19,24 @@ namespace gdb_server {
 
 static const int kThreadId = 1;
 
+// Signals.
+static const int kSigTrace = 5;
+static const int kSigSegv = 11;
+
 Target::Target(GdbServer* gdb_server)
     : gdb_server_(gdb_server),
       status_(Status::Running),
-      cur_signal_(0),
-      session_(nullptr) {}
+      session_(nullptr),
+      waiting_for_initial_suspension_(true),
+      semaphore_(0),
+      cur_signal_(0) {
+  InitQueryPropertyMap();
+}
 
 void Target::InitQueryPropertyMap() {
   // Request LLDB to send packets up to 4000 bytes for bulk transfers.
   query_properties_["Supported"] =
-      "PacketSize=4000;vContSupported-;qXfer:libraries:read+;";
+      "PacketSize=1000;vContSupported-;qXfer:libraries:read+;";
 
   query_properties_["Attached"] = "1";
 
@@ -55,11 +63,40 @@ void Target::Terminate() {
   status_ = Status::Terminated;
 }
 
+void Target::OnProgramBreak(const std::vector<wasm_addr_t>& call_frames) {
+  OnSuspended(kSigTrace, call_frames);
+}
+void Target::OnException(const std::vector<wasm_addr_t>& call_frames) {
+  OnSuspended(kSigSegv, call_frames);
+}
+void Target::OnSuspended(int signal,
+                         const std::vector<wasm_addr_t>& call_frames) {
+  // This function will be called in the isolate thread, when the wasm
+  // interpreter gets suspended.
+  v8::base::MutexGuard guard(&mutex_);
+
+  // Update the current thread info
+  call_frames_ = call_frames;
+  cur_signal_ = signal;
+
+  bool isWaitingForSuspension = (status_ == Status::WaitingForSuspension);
+  status_ = Status::Suspended;
+
+  if (isWaitingForSuspension) {
+    // Wake the GdbServer thread that was blocked waiting for the Target
+    // to suspend.
+    semaphore_.Signal();
+  } else if (session_) {
+    session_->SignalThreadEvent();
+  }
+}
+
 void Target::Run(Session* session) {
   // Executed in the GdbServer thread.
   session_ = session;
   do {
     WaitForDebugEvent();
+    ProcessDebugEvent();
     ProcessCommands();
   } while (!IsTerminated() && session_->IsConnected());
   session_ = nullptr;
@@ -68,7 +105,17 @@ void Target::Run(Session* session) {
 void Target::WaitForDebugEvent() {
   // Executed in the GdbServer thread.
 
-  if (status_ != Status::Terminated) {
+  bool wait_for_debug_event = false;
+  {
+    v8::base::MutexGuard guard(&mutex_);
+    if (status_ != Status::Terminated && status_ != Status::Suspended) {
+      // If the thread is suspended (which may be left over from a previous
+      // connection), we are already ready to handle commands from LLDB.
+      wait_for_debug_event = true;
+    }
+  }
+
+  if (wait_for_debug_event) {
     // Wait for either:
     //   * the thread to fault (or single-step)
     //   * an interrupt from LLDB
@@ -76,10 +123,74 @@ void Target::WaitForDebugEvent() {
   }
 }
 
+void Target::ProcessDebugEvent() {
+  // Executed in the GdbServer thread
+
+  bool suspend = false;
+  {
+    v8::base::MutexGuard guard(&mutex_);
+
+    if (status_ == Status::Terminated || status_ == Status::Suspended ||
+        status_ == Status::WaitingForSuspension /*|| cur_signal_ != 0*/) {
+      // Already terminated or suspended. Nothing to do.
+    } else if (!waiting_for_initial_suspension_ &&
+               !session_->IsDataAvailable()) {
+      // No input from LLDB. Nothing to do, so try again.
+    } else {
+      suspend = true;
+    }
+  }
+
+  if (suspend) {
+    // Here we can block, waiting for the engine to suspend.
+    Suspend();
+  }
+
+  // Here, the wasm interpreter has suspended and we have updated the current
+  // thread info.
+  {
+    v8::base::MutexGuard guard(&mutex_);
+
+    if (!waiting_for_initial_suspension_) {
+      // First time on a connection, we don't send the signal.
+      // All other times, send the signal that triggered us.
+      Packet pktOut;
+      SetStopReply(&pktOut);
+      session_->SendPacket(&pktOut, false);
+    }
+    waiting_for_initial_suspension_ = false;
+  }
+}
+
+void Target::Suspend() {
+  // Executed in the GdbServer thread
+  if (status_ == Status::Running) {
+    // TODO(paolosev) - this only suspends the wasm interpreter.
+    gdb_server_->Suspend();
+
+    status_ = Status::WaitingForSuspension;
+  }
+
+  while (status_ == Status::WaitingForSuspension) {
+    // Here the wasm interpreter is suspended.
+    if (semaphore_.WaitFor(base::TimeDelta::FromMilliseconds(500))) {
+      return;
+    }
+  }
+}
+
 void Target::ProcessCommands() {
   // GDB-remote messages are processed in the GDBServer thread.
+  // Here the wasm engine should be suspended.
+
+  //// v8::base::MutexGuard guard(&mutex_);
 
   if (IsTerminated()) {
+    return;
+  }
+
+  if (status_ != Status::Suspended) {
+    // Don't process commands if we haven't stopped.
     return;
   }
 
@@ -115,6 +226,13 @@ void Target::ProcessCommands() {
       default:
         UNREACHABLE();
     }
+  }
+
+  if (session_->IsConnected()) {
+    // Continue if we're still connected.
+    cur_signal_ = 0;
+  } else {
+    waiting_for_initial_suspension_ = true;
   }
 }
 
@@ -152,9 +270,10 @@ Target::ProcessPacketResult Target::ProcessPacket(Packet* pkt_in,
     // IN : $c
     // OUT: A Stop-reply packet is sent later, when the execution halts.
     case 'c':
-      // TODO(paolosev) - Not implemented yet
-      err = ErrorCode::Failed;
-      break;
+      status_ = Status::Running;
+      cur_signal_ = 0;
+      gdb_server_->QuitMessageLoopOnPause();
+      return ProcessPacketResult::Continue;
 
     // Detaches the debugger from this target
     // IN : $D
@@ -276,9 +395,13 @@ Target::ProcessPacketResult Target::ProcessPacket(Packet* pkt_in,
     // IN : $s
     // OUT: A Stop-reply packet is sent later, when the execution halts.
     case 's': {
-      // TODO(paolosev) - Not implemented yet
-      err = ErrorCode::Failed;
-      break;
+      // Step
+      if (status_ == Status::Suspended) {
+        gdb_server_->PrepareStep();
+        status_ = Status::Running;
+        gdb_server_->QuitMessageLoopOnPause();
+      }
+      return ProcessPacketResult::Continue;
     }
 
     // Find out if the thread 'id' is alive.
@@ -299,15 +422,14 @@ Target::ProcessPacketResult Target::ProcessPacket(Packet* pkt_in,
     }
 
     // Z: Adds a breakpoint
-    // IN : $Ztype,addr,kind
+    // IN : $Z<type>,<addr>,<kind>
+    //      <type>: 0: sw breakpoint, 1: hw breakpoint, 2: watchpoint
     // OUT: $OK (success) or $Enn (error)
     case 'Z': {
-      // Only software breakpoints are supported.
-      uint64_t breakpoint_type;  // 0: sw breakpoint,
-                                 // 1: hw breakpoint,
-                                 // 2: watchpoint
+      uint64_t breakpoint_type;
       uint64_t breakpoint_address;
-      uint64_t breakpoint_kind;  // Ignored for Wasm.
+      uint64_t breakpoint_kind;
+      // Only software breakpoints are supported.
       if (!pkt_in->GetNumberSep(&breakpoint_type, 0) || breakpoint_type != 0 ||
           !pkt_in->GetNumberSep(&breakpoint_address, 0) ||
           !pkt_in->GetNumberSep(&breakpoint_kind, 0)) {
@@ -327,7 +449,8 @@ Target::ProcessPacketResult Target::ProcessPacket(Packet* pkt_in,
     }
 
     // z: Removes a breakpoint
-    // IN : $ztype,addr,kind
+    // IN : $Z<type>,<addr>,<kind>
+    //      <type>: 0: sw breakpoint, 1: hw breakpoint, 2: watchpoint
     // OUT: $OK (success) or $Enn (error)
     case 'z': {
       uint64_t breakpoint_type;
@@ -428,10 +551,13 @@ Target::ErrorCode Target::ProcessQueryPacket(const Packet* pkt_in,
   //                           consecutive 8-bytes blocks).
   std::vector<std::string> toks = StringSplit(str, ":;");
   if (toks[0] == "WasmCallStack") {
-    std::vector<wasm_addr_t> callStackPCs = gdb_server_->GetWasmCallStack();
-    pkt_out->AddBlock(
-        callStackPCs.data(),
-        static_cast<uint32_t>(sizeof(wasm_addr_t) * callStackPCs.size()));
+    std::vector<wasm_addr_t> call_stack_pcs = gdb_server_->GetWasmCallStack();
+    std::vector<uint64_t> buffer;
+    for (wasm_addr_t pc : call_stack_pcs) {
+      buffer.push_back(pc);
+    }
+    pkt_out->AddBlock(buffer.data(),
+                      static_cast<uint32_t>(sizeof(uint64_t) * buffer.size()));
     return ErrorCode::None;
   }
 
@@ -491,8 +617,8 @@ Target::ErrorCode Target::ProcessQueryPacket(const Packet* pkt_in,
         return ErrorCode::BadArgs;
       }
       uint8_t buff[Transport::kBufSize];
-      uint32_t read = gdb_server_->GetWasmMemory(
-          module_id, address, buff, length);
+      uint32_t read =
+          gdb_server_->GetWasmMemory(module_id, address, buff, length);
       if (read > 0) {
         pkt_out->AddBlock(buff, read);
         return ErrorCode::None;
@@ -536,8 +662,11 @@ void Target::SetStopReply(Packet* pkt_out) const {
 }
 
 wasm_addr_t Target::GetCurrentPc() const {
-  // TODO(paolosev)
-  return wasm_addr_t(0);
+  wasm_addr_t pc{0};
+  if (call_frames_.size() > 0) {
+    pc = call_frames_[0];
+  }
+  return pc;
 }
 
 }  // namespace gdb_server
