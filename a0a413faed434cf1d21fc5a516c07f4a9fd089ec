@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08898891_38cd6322",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-29T14:19:45Z",
+      "side": 1,
+      "message": "Ack. As discussed offline, the call-site in {InstallConstructorFunc} definitely needs to set this to \"true\". The direct call to {InstallFunc} for functions like \"WebAssembly.compile\" however might suffer from the same bug and might need fixing as well. I\u0027d like to do that in a separate CL however. I left a TODO in this regard.",
+      "parentUuid": "0331685e_f91cdfcd",
+      "range": {
+        "startLine": 1914,
+        "startChar": 64,
+        "endLine": 1914,
+        "endChar": 68
+      },
+      "revId": "a0a413faed434cf1d21fc5a516c07f4a9fd089ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05f6d8ce_86d929b6",
         "filename": "test/mjsunit/regress/wasm/regress-crbug-1027945.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a0a413faed434cf1d21fc5a516c07f4a9fd089ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565e37ef_4821b3e4",
+        "filename": "test/mjsunit/regress/wasm/regress-crbug-1027945.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-11-29T14:19:45Z",
+      "side": 1,
+      "message": "Done. I added it to the existing \"js-api.js\" file.",
+      "parentUuid": "05f6d8ce_86d929b6",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "a0a413faed434cf1d21fc5a516c07f4a9fd089ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
