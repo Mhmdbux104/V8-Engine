@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0331685e_f91cdfcd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-29T14:03:55Z",
+      "side": 1,
+      "message": "I don\u0027t get why it is always \"true\" here. Is it because it\u0027s only called by InstallConstructorFunc? Should we call this function \"InstallFuncWithPrototype\" to make it obvious?",
+      "range": {
+        "startLine": 1914,
+        "startChar": 64,
+        "endLine": 1914,
+        "endChar": 68
+      },
+      "revId": "a0a413faed434cf1d21fc5a516c07f4a9fd089ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f6d8ce_86d929b6",
+        "filename": "test/mjsunit/regress/wasm/regress-crbug-1027945.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-11-29T14:03:55Z",
+      "side": 1,
+      "message": "This is a reasonable test. Could you put it into a file in mjsunit/wasm/ and give the file a good name. In other words, not a regression tests? You could also add it to mjsunit/wasm/js-api.js, if that would be the best place.\n\nIf you want you can also upload the test as a spec test, as a bonus ;-)",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "a0a413faed434cf1d21fc5a516c07f4a9fd089ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
