@@ -214,19 +214,32 @@ class DebugFeatureTracker {
 // DebugInfo.
 class V8_EXPORT_PRIVATE Debug {
  public:
+  // {ResumeAction} is used to signal that upon resuming from a breakpoint,
+  // a TerminationException should be thrown. The resume action is generated
+  // by the (outermost) DebugScope, and must be propagated to the StackCheck,
+  // where it can be handled and a TerminationException is thrown.
+  // The main point is to allow a DebugScope that corresponds to a paused
+  // execution to be marked for termination, while keeping the isolate in a
+  // state that can still execute JavaScript. {RequestTerminateExecution}, in
+  // contrast, would trigger a TerminationException upon nested re-entering.
+  enum class ResumeAction { kResumeExection, kTerminateExecutionOnResume };
+
   // Debug event triggers.
   void OnDebugBreak(Handle<FixedArray> break_points_hit);
 
-  void OnThrow(Handle<Object> exception);
-  void OnPromiseReject(Handle<Object> promise, Handle<Object> value);
+  ResumeAction OnThrow(Handle<Object> exception) V8_WARN_UNUSED_RESULT;
+  ResumeAction OnPromiseReject(Handle<Object> promise,
+                               Handle<Object> value) V8_WARN_UNUSED_RESULT;
   void OnCompileError(Handle<Script> script);
   void OnAfterCompile(Handle<Script> script);
 
-  void HandleDebugBreak(IgnoreBreakMode ignore_break_mode);
+  ResumeAction HandleDebugBreak(IgnoreBreakMode ignore_break_mode)
+      V8_WARN_UNUSED_RESULT;
 
   // The break target may not be the top-most frame, since we may be
   // breaking before entering a function that cannot contain break points.
-  void Break(JavaScriptFrame* frame, Handle<JSFunction> break_target);
+  ResumeAction Break(JavaScriptFrame* frame,
+                     Handle<JSFunction> break_target) V8_WARN_UNUSED_RESULT;
 
   // Scripts handling.
   Handle<FixedArray> GetLoadedScripts();
@@ -237,6 +250,8 @@ class V8_EXPORT_PRIVATE Debug {
   void ClearBreakPoint(Handle<BreakPoint> break_point);
   void ChangeBreakOnException(ExceptionBreakType type, bool enable);
   bool IsBreakOnException(ExceptionBreakType type);
+
+  void SetTerminateOnResume();
 
   bool SetBreakPointForScript(Handle<Script> script, Handle<String> condition,
                               int* source_position, int* id);
@@ -414,8 +429,9 @@ class V8_EXPORT_PRIVATE Debug {
 
   bool IsExceptionBlackboxed(bool uncaught);
 
-  void OnException(Handle<Object> exception, Handle<Object> promise,
-                   v8::debug::ExceptionType exception_type);
+  ResumeAction OnException(Handle<Object> exception, Handle<Object> promise,
+                           v8::debug::ExceptionType exception_type)
+      V8_WARN_UNUSED_RESULT;
 
   void ProcessCompileEvent(bool has_compile_error, Handle<Script> script);
 
@@ -565,13 +581,18 @@ class DebugScope {
   explicit DebugScope(Debug* debug);
   ~DebugScope();
 
+  Debug::ResumeAction get_and_clear_resume_action() V8_WARN_UNUSED_RESULT;
+  void set_terminate_on_resume();
+
  private:
   Isolate* isolate() { return debug_->isolate_; }
 
   Debug* debug_;
-  DebugScope* prev_;               // Previous scope if entered recursively.
+  DebugScope* prev_;  // Previous DebugScope* if entered recursively.
   StackFrameId break_frame_id_;    // Previous break frame id.
   PostponeInterruptsScope no_interrupts_;
+  // This is used as a boolean.
+  bool terminate_on_resume_ = false;
 };
 
 // This scope is used to handle return values in nested debug break points.

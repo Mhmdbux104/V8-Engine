@@ -31,7 +31,11 @@ RUNTIME_FUNCTION(Runtime_PromiseRejectEventFromStack) {
   }
   isolate->RunPromiseHook(PromiseHookType::kResolve, promise,
                           isolate->factory()->undefined_value());
-  isolate->debug()->OnPromiseReject(rejected_promise, value);
+  Debug::ResumeAction resume_action =
+      isolate->debug()->OnPromiseReject(rejected_promise, value);
+  if (resume_action == Debug::ResumeAction::kTerminateExecutionOnResume) {
+    return isolate->TerminateExecution();
+  }
 
   // Report only if we don't actually have a handler.
   if (!promise->has_handler()) {

@@ -5794,7 +5794,13 @@ Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
                                  Handle<Object> reason, bool debug_event) {
   Isolate* const isolate = promise->GetIsolate();
 
-  if (debug_event) isolate->debug()->OnPromiseReject(promise, reason);
+  if (debug_event) {
+    Debug::ResumeAction resume_action =
+        isolate->debug()->OnPromiseReject(promise, reason);
+    if (resume_action == Debug::ResumeAction::kTerminateExecutionOnResume) {
+      isolate->stack_guard()->RequestTerminateExecution();
+    }
+  }
   isolate->RunPromiseHook(PromiseHookType::kResolve, promise,
                           isolate->factory()->undefined_value());
 

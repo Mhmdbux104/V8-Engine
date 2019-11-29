@@ -9306,7 +9306,17 @@ void debug::ClearStepping(Isolate* v8_isolate) {
 void debug::BreakRightNow(Isolate* v8_isolate) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_DO_NOT_USE(isolate);
-  isolate->debug()->HandleDebugBreak(i::kIgnoreIfAllFramesBlackboxed);
+  i::Debug::ResumeAction resume_action =
+      isolate->debug()->HandleDebugBreak(i::kIgnoreIfAllFramesBlackboxed);
+  if (resume_action == i::Debug::ResumeAction::kTerminateExecutionOnResume) {
+    isolate->stack_guard()->RequestTerminateExecution();
+  }
+}
+
+void debug::SetTerminateOnResume(Isolate* v8_isolate) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  isolate->debug()->SetTerminateOnResume();
 }
 
 bool debug::AllFramesOnStackAreBlackboxed(Isolate* v8_isolate) {
