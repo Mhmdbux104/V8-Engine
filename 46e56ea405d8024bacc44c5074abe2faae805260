@@ -69,6 +69,30 @@
       "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811fba34_c2fee785",
+        "filename": "src/heap/off-thread-factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-11-29T09:05:21Z",
+      "side": 1,
+      "message": "Yeah, we were discussing this yesterday with Ulan as it would make setters no longer require a factory parameter. It\u0027s definitely an interesting idea, though it does make every AstRawString (and AstConsString) two words bigger.",
+      "parentUuid": "3c2a924f_7b63968e",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
