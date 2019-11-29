@@ -45,6 +45,30 @@
       "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c2a924f_7b63968e",
+        "filename": "src/heap/off-thread-factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-11-29T08:48:49Z",
+      "side": 1,
+      "message": "You can also simply attach a std::vector\u003cObjectSlot\u003e (or better, ZonePtrList; it\u0027s faster :)) to the AstRawString directly.",
+      "parentUuid": "d8d90967_273f0dd2",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
