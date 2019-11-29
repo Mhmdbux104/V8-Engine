@@ -773,6 +773,10 @@ void StringCharacterStream::VisitTwoByteString(const uint16_t* chars,
 bool String::AsArrayIndex(uint32_t* index) {
   DisallowHeapAllocation no_gc;
   uint32_t field = hash_field();
+  if ((field & kDoesNotContainCachedArrayIndexMask) == 0) {
+    *index = ArrayIndexValueBits::decode(field);
+    return true;
+  }
   if (IsHashFieldComputed(field) && (field & kIsNotArrayIndexMask)) {
     return false;
   }
@@ -781,6 +785,10 @@ bool String::AsArrayIndex(uint32_t* index) {
 
 bool String::AsIntegerIndex(size_t* index) {
   uint32_t field = hash_field();
+  if ((field & kDoesNotContainCachedArrayIndexMask) == 0) {
+    *index = ArrayIndexValueBits::decode(field);
+    return true;
+  }
   if (IsHashFieldComputed(field) && (field & kIsNotIntegerIndexMask)) {
     return false;
   }
