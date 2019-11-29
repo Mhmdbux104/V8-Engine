@@ -863,10 +863,14 @@ void AddReducer(PipelineData* data, GraphReducer* graph_reducer,
 
 class PipelineRunScope {
  public:
-  PipelineRunScope(PipelineData* data, const char* phase_name)
+  PipelineRunScope(PipelineData* data, const char* phase_name,
+                   RuntimeCallCounterId runtime_call_counter_id)
       : phase_scope_(data->pipeline_statistics(), phase_name),
         zone_scope_(data->zone_stats(), phase_name),
-        origin_scope_(data->node_origins(), phase_name) {
+        origin_scope_(data->node_origins(), phase_name),
+        runtime_call_timer_scope(data->runtime_call_stats(),
+                                 runtime_call_counter_id,
+                                 RuntimeCallStats::kThreadSpecific) {
     DCHECK_NOT_NULL(phase_name);
   }
 
@@ -876,6 +880,7 @@ class PipelineRunScope {
   PhaseScope phase_scope_;
   ZoneStats::Scope zone_scope_;
   NodeOriginTable::PhaseScope origin_scope_;
+  RuntimeCallTimerScope runtime_call_timer_scope;
 };
 
 PipelineStatistics* CreatePipelineStatistics(Handle<Script> script,
@@ -1278,13 +1283,16 @@ CompilationJob::Status WasmHeapStubCompilationJob::FinalizeJobImpl(
 
 template <typename Phase, typename... Args>
 void PipelineImpl::Run(Args&&... args) {
-  PipelineRunScope scope(this->data_, Phase::phase_name());
+  PipelineRunScope scope(this->data_, Phase::phase_name(),
+                         Phase::kRuntimeCallCounterId);
   Phase phase;
   phase.Run(this->data_, scope.zone(), std::forward<Args>(args)...);
 }
 
 struct GraphBuilderPhase {
   static const char* phase_name() { return "V8.TFBytecodeGraphBuilder"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeInlining;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     BytecodeGraphBuilderFlags flags;
@@ -1307,6 +1315,8 @@ struct GraphBuilderPhase {
 
 struct InliningPhase {
   static const char* phase_name() { return "V8.TFInlining"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeGraphBuilder;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     OptimizedCompilationInfo* info = data->info();
@@ -1363,6 +1373,8 @@ struct InliningPhase {
 
 struct TyperPhase {
   static const char* phase_name() { return "V8.TFTyper"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeTyper;
 
   void Run(PipelineData* data, Zone* temp_zone, Typer* typer) {
     NodeVector roots(temp_zone);
@@ -1381,6 +1393,8 @@ struct TyperPhase {
 
 struct UntyperPhase {
   static const char* phase_name() { return "V8.TFUntyper"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeUntyper;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     class RemoveTypeReducer final : public Reducer {
@@ -1412,17 +1426,18 @@ struct UntyperPhase {
 
 struct HeapBrokerInitializationPhase {
   static const char* phase_name() { return "V8.TFHeapBrokerInitialization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeHeapBrokerInitialization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    RuntimeCallTimerScope runtimeTimer(
-        data->isolate(),
-        RuntimeCallCounterId::kOptimizeHeapBrokerInitialization);
     data->broker()->InitializeAndStartSerializing(data->native_context());
   }
 };
 
 struct CopyMetadataForConcurrentCompilePhase {
   static const char* phase_name() { return "V8.TFSerializeMetadata"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeCopyMetadataForConcurrentCompile;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     RuntimeCallTimerScope runtimeTimer(
@@ -1443,10 +1458,10 @@ struct CopyMetadataForConcurrentCompilePhase {
 
 struct SerializationPhase {
   static const char* phase_name() { return "V8.TFSerialization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeSerialize;
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    RuntimeCallTimerScope runtimeTimer(
-        data->isolate(), RuntimeCallCounterId::kOptimizeSerialize);
     SerializerForBackgroundCompilationFlags flags;
     if (data->info()->is_bailout_on_uninitialized()) {
       flags |= SerializerForBackgroundCompilationFlag::kBailoutOnUninitialized;
@@ -1473,6 +1488,8 @@ struct SerializationPhase {
 
 struct TypedLoweringPhase {
   static const char* phase_name() { return "V8.TFTypedLowering"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeTypedLowering;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1510,6 +1527,8 @@ struct TypedLoweringPhase {
 
 struct EscapeAnalysisPhase {
   static const char* phase_name() { return "V8.TFEscapeAnalysis"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeEscapeAnalysis;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     EscapeAnalysis escape_analysis(data->jsgraph(),
@@ -1530,6 +1549,8 @@ struct EscapeAnalysisPhase {
 
 struct TypeAssertionsPhase {
   static const char* phase_name() { return "V8.TFTypeAssertions"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeTypeAssertions;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1544,6 +1565,8 @@ struct TypeAssertionsPhase {
 
 struct SimplifiedLoweringPhase {
   static const char* phase_name() { return "V8.TFSimplifiedLowering"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeSimplifiedLowering;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     SimplifiedLowering lowering(data->jsgraph(), data->broker(), temp_zone,
@@ -1556,6 +1579,8 @@ struct SimplifiedLoweringPhase {
 
 struct LoopPeelingPhase {
   static const char* phase_name() { return "V8.TFLoopPeeling"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeLoopPeeling;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphTrimmer trimmer(temp_zone, data->graph());
@@ -1573,6 +1598,8 @@ struct LoopPeelingPhase {
 
 struct LoopExitEliminationPhase {
   static const char* phase_name() { return "V8.TFLoopExitElimination"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeLoopExitElimination;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     LoopPeeler::EliminateLoopExits(data->graph(), temp_zone);
@@ -1581,6 +1608,8 @@ struct LoopExitEliminationPhase {
 
 struct GenericLoweringPhase {
   static const char* phase_name() { return "V8.TFGenericLowering"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeGenericLowering;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1595,6 +1624,8 @@ struct GenericLoweringPhase {
 
 struct EarlyOptimizationPhase {
   static const char* phase_name() { return "V8.TFEarlyOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeEarlyOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1622,6 +1653,8 @@ struct EarlyOptimizationPhase {
 
 struct ControlFlowOptimizationPhase {
   static const char* phase_name() { return "V8.TFControlFlowOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeControlFlowOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     ControlFlowOptimizer optimizer(data->graph(), data->common(),
@@ -1633,6 +1666,8 @@ struct ControlFlowOptimizationPhase {
 
 struct EffectControlLinearizationPhase {
   static const char* phase_name() { return "V8.TFEffectLinearization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeEffectControlLinearization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     {
@@ -1691,6 +1726,8 @@ struct EffectControlLinearizationPhase {
 
 struct StoreStoreEliminationPhase {
   static const char* phase_name() { return "V8.TFStoreStoreElimination"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeStoreStoreElimination;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphTrimmer trimmer(temp_zone, data->graph());
@@ -1705,6 +1742,8 @@ struct StoreStoreEliminationPhase {
 
 struct LoadEliminationPhase {
   static const char* phase_name() { return "V8.TFLoadElimination"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeLoadElimination;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1745,6 +1784,8 @@ struct LoadEliminationPhase {
 
 struct MemoryOptimizationPhase {
   static const char* phase_name() { return "V8.TFMemoryOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeMemoryOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     // The memory optimizer requires the graphs to be trimmed, so trim now.
@@ -1766,6 +1807,8 @@ struct MemoryOptimizationPhase {
 
 struct LateOptimizationPhase {
   static const char* phase_name() { return "V8.TFLateOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeLateOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1794,6 +1837,8 @@ struct LateOptimizationPhase {
 
 struct MachineOperatorOptimizationPhase {
   static const char* phase_name() { return "V8.TFMachineOperatorOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeMachineOperatorOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1810,6 +1855,8 @@ struct MachineOperatorOptimizationPhase {
 
 struct DecompressionOptimizationPhase {
   static const char* phase_name() { return "V8.TFDecompressionOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeDecompressionOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     if (COMPRESS_POINTERS_BOOL) {
@@ -1824,6 +1871,8 @@ struct ScheduledEffectControlLinearizationPhase {
   static const char* phase_name() {
     return "V8.TFScheduledEffectControlLinearizationPhase";
   }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeScheduledEffectControlLinearization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     MaskArrayIndexEnable mask_array_index =
@@ -1852,6 +1901,8 @@ struct ScheduledMachineLoweringPhase {
   static const char* phase_name() {
     return "V8.TFScheduledMachineLoweringPhase";
   }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeScheduledMachineLowering;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     ScheduledMachineLowering machine_lowering(
@@ -1869,6 +1920,8 @@ struct ScheduledMachineLoweringPhase {
 
 struct CsaEarlyOptimizationPhase {
   static const char* phase_name() { return "V8.CSAEarlyOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeCsaEarlyOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1895,6 +1948,8 @@ struct CsaEarlyOptimizationPhase {
 
 struct CsaOptimizationPhase {
   static const char* phase_name() { return "V8.CSAOptimization"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeCsaOptimization;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphReducer graph_reducer(temp_zone, data->graph(),
@@ -1918,6 +1973,9 @@ struct CsaOptimizationPhase {
 
 struct EarlyGraphTrimmingPhase {
   static const char* phase_name() { return "V8.TFEarlyTrimming"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeEarlyGraphTrimming;
+
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphTrimmer trimmer(temp_zone, data->graph());
     NodeVector roots(temp_zone);
@@ -1929,6 +1987,9 @@ struct EarlyGraphTrimmingPhase {
 
 struct LateGraphTrimmingPhase {
   static const char* phase_name() { return "V8.TFLateGraphTrimming"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeLateGraphTrimming;
+
   void Run(PipelineData* data, Zone* temp_zone) {
     GraphTrimmer trimmer(temp_zone, data->graph());
     NodeVector roots(temp_zone);
@@ -1942,6 +2003,8 @@ struct LateGraphTrimmingPhase {
 
 struct ComputeSchedulePhase {
   static const char* phase_name() { return "V8.TFScheduling"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeComputeSchedule;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     Schedule* schedule = Scheduler::ComputeSchedule(
@@ -1987,6 +2050,8 @@ std::ostream& operator<<(std::ostream& out, const InstructionRangesAsJSON& s) {
 
 struct InstructionSelectionPhase {
   static const char* phase_name() { return "V8.TFSelectInstructions"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeInstructionSelection;
 
   void Run(PipelineData* data, Zone* temp_zone, Linkage* linkage) {
     InstructionSelector selector(
@@ -2028,7 +2093,8 @@ struct InstructionSelectionPhase {
 
 struct MeetRegisterConstraintsPhase {
   static const char* phase_name() { return "V8.TFMeetRegisterConstraints"; }
-
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeMeetRegisterConstraints;
   void Run(PipelineData* data, Zone* temp_zone) {
     ConstraintBuilder builder(data->register_allocation_data());
     builder.MeetRegisterConstraints();
@@ -2038,6 +2104,8 @@ struct MeetRegisterConstraintsPhase {
 
 struct ResolvePhisPhase {
   static const char* phase_name() { return "V8.TFResolvePhis"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeResolvePhis;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     ConstraintBuilder builder(data->register_allocation_data());
@@ -2048,6 +2116,8 @@ struct ResolvePhisPhase {
 
 struct BuildLiveRangesPhase {
   static const char* phase_name() { return "V8.TFBuildLiveRanges"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeBuildLiveRanges;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     LiveRangeBuilder builder(data->register_allocation_data(), temp_zone);
@@ -2057,6 +2127,8 @@ struct BuildLiveRangesPhase {
 
 struct BuildBundlesPhase {
   static const char* phase_name() { return "V8.TFBuildLiveRangeBundles"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeBuildBundles;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     BundleBuilder builder(data->register_allocation_data());
@@ -2066,6 +2138,8 @@ struct BuildBundlesPhase {
 
 struct SplinterLiveRangesPhase {
   static const char* phase_name() { return "V8.TFSplinterLiveRanges"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeSplinterLiveRanges;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     LiveRangeSeparator live_range_splinterer(data->register_allocation_data(),
@@ -2078,6 +2152,8 @@ struct SplinterLiveRangesPhase {
 template <typename RegAllocator>
 struct AllocateGeneralRegistersPhase {
   static const char* phase_name() { return "V8.TFAllocateGeneralRegisters"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeAllocateGeneralRegisters;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     RegAllocator allocator(data->register_allocation_data(), GENERAL_REGISTERS,
@@ -2089,6 +2165,8 @@ struct AllocateGeneralRegistersPhase {
 template <typename RegAllocator>
 struct AllocateFPRegistersPhase {
   static const char* phase_name() { return "V8.TFAllocateFPRegisters"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeAllocateFPRegisters;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     RegAllocator allocator(data->register_allocation_data(), FP_REGISTERS,
@@ -2100,6 +2178,9 @@ struct AllocateFPRegistersPhase {
 
 struct MergeSplintersPhase {
   static const char* phase_name() { return "V8.TFMergeSplinteredRanges"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeMergeSplinters;
+
   void Run(PipelineData* pipeline_data, Zone* temp_zone) {
     RegisterAllocationData* data = pipeline_data->register_allocation_data();
     LiveRangeMerger live_range_merger(data, temp_zone);
@@ -2110,6 +2191,8 @@ struct MergeSplintersPhase {
 
 struct LocateSpillSlotsPhase {
   static const char* phase_name() { return "V8.TFLocateSpillSlots"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeLocateSpillSlots;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     SpillSlotLocator locator(data->register_allocation_data());
@@ -2119,6 +2202,8 @@ struct LocateSpillSlotsPhase {
 
 struct DecideSpillingModePhase {
   static const char* phase_name() { return "V8.TFDecideSpillingMode"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeDecideSpillingMode;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     OperandAssigner assigner(data->register_allocation_data());
@@ -2128,6 +2213,8 @@ struct DecideSpillingModePhase {
 
 struct AssignSpillSlotsPhase {
   static const char* phase_name() { return "V8.TFAssignSpillSlots"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeAssignSpillSlots;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     OperandAssigner assigner(data->register_allocation_data());
@@ -2138,6 +2225,8 @@ struct AssignSpillSlotsPhase {
 
 struct CommitAssignmentPhase {
   static const char* phase_name() { return "V8.TFCommitAssignment"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeCommitAssignment;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     OperandAssigner assigner(data->register_allocation_data());
@@ -2148,6 +2237,8 @@ struct CommitAssignmentPhase {
 
 struct PopulateReferenceMapsPhase {
   static const char* phase_name() { return "V8.TFPopulatePointerMaps"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizePopulateReferenceMaps;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     ReferenceMapPopulator populator(data->register_allocation_data());
@@ -2158,6 +2249,8 @@ struct PopulateReferenceMapsPhase {
 
 struct ConnectRangesPhase {
   static const char* phase_name() { return "V8.TFConnectRanges"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeConnectRanges;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     LiveRangeConnector connector(data->register_allocation_data());
@@ -2168,6 +2261,8 @@ struct ConnectRangesPhase {
 
 struct ResolveControlFlowPhase {
   static const char* phase_name() { return "V8.TFResolveControlFlow"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeResolveControlFlow;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     LiveRangeConnector connector(data->register_allocation_data());
@@ -2178,6 +2273,8 @@ struct ResolveControlFlowPhase {
 
 struct OptimizeMovesPhase {
   static const char* phase_name() { return "V8.TFOptimizeMoves"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeOptimizeMoves;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     MoveOptimizer move_optimizer(temp_zone, data->sequence());
@@ -2188,6 +2285,8 @@ struct OptimizeMovesPhase {
 
 struct FrameElisionPhase {
   static const char* phase_name() { return "V8.TFFrameElision"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeFrameElision;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     FrameElider(data->sequence()).Run();
@@ -2197,6 +2296,8 @@ struct FrameElisionPhase {
 
 struct JumpThreadingPhase {
   static const char* phase_name() { return "V8.TFJumpThreading"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeJumpThreading;
 
   void Run(PipelineData* data, Zone* temp_zone, bool frame_at_start) {
     ZoneVector<RpoNumber> result(temp_zone);
@@ -2209,6 +2310,8 @@ struct JumpThreadingPhase {
 
 struct AssembleCodePhase {
   static const char* phase_name() { return "V8.TFAssembleCode"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeAssembleCode;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     data->code_generator()->AssembleCode();
@@ -2217,6 +2320,8 @@ struct AssembleCodePhase {
 
 struct FinalizeCodePhase {
   static const char* phase_name() { return "V8.TFFinalizeCode"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeFinalizeCode;
 
   void Run(PipelineData* data, Zone* temp_zone) {
     data->set_code(data->code_generator()->FinalizeCode());
@@ -2226,6 +2331,8 @@ struct FinalizeCodePhase {
 
 struct PrintGraphPhase {
   static const char* phase_name() { return "V8.TFPrintGraph"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizePrintGraph;
 
   void Run(PipelineData* data, Zone* temp_zone, const char* phase) {
     OptimizedCompilationInfo* info = data->info();
@@ -2267,6 +2374,8 @@ struct PrintGraphPhase {
 
 struct VerifyGraphPhase {
   static const char* phase_name() { return "V8.TFVerifyGraph"; }
+  static constexpr RuntimeCallCounterId kRuntimeCallCounterId =
+      RuntimeCallCounterId::kOptimizeVerifyGraph;
 
   void Run(PipelineData* data, Zone* temp_zone, const bool untyped,
            bool values_only = false) {
@@ -2866,7 +2975,8 @@ void Pipeline::GenerateCodeForWasmFunction(
     data.info()->MarkAsSplittingEnabled();
   }
   if (FLAG_wasm_opt || is_asm_js) {
-    PipelineRunScope scope(&data, "V8.WasmFullOptimization");
+    PipelineRunScope scope(&data, "V8.WasmFullOptimization",
+                           RuntimeCallCounterId::kWasmFullOptimization);
     GraphReducer graph_reducer(scope.zone(), data.graph(),
                                &data.info()->tick_counter(),
                                data.mcgraph()->Dead());
@@ -2885,7 +2995,8 @@ void Pipeline::GenerateCodeForWasmFunction(
     AddReducer(&data, &graph_reducer, &value_numbering);
     graph_reducer.ReduceGraph();
   } else {
-    PipelineRunScope scope(&data, "V8.WasmBaseOptimization");
+    PipelineRunScope scope(&data, "V8.WasmBaseOptimization",
+                           RuntimeCallCounterId::kWasmBaseOptimization);
     GraphReducer graph_reducer(scope.zone(), data.graph(),
                                &data.info()->tick_counter(),
                                data.mcgraph()->Dead());
@@ -3171,9 +3282,6 @@ std::ostream& operator<<(std::ostream& out,
 void PipelineImpl::AssembleCode(Linkage* linkage,
                                 std::unique_ptr<AssemblerBuffer> buffer) {
   PipelineData* data = this->data_;
-  RuntimeCallTimerScope scope(data_->runtime_call_stats(),
-                              RuntimeCallCounterId::kOptimizeAssembleCode,
-                              RuntimeCallStats::kThreadSpecific);
   data->BeginPhaseKind("V8.TFCodeGeneration");
   data->InitializeCodeGenerator(linkage, std::move(buffer));
 
