@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "676c62c7_640a11b0",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-11-29T09:31:38Z",
+      "side": 0,
+      "message": "I think we still need this to avoid race condition until better filtering is implemented",
+      "range": {
+        "startLine": 465,
+        "startChar": 3,
+        "endLine": 465,
+        "endChar": 39
+      },
+      "revId": "b83c5a06c5ee750a4e992d1aa0dfd6c79eb32d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
