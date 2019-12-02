@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7815bcbd_350e9196",
+        "filename": "src/wasm/gdb-server/gdb-server.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2019-12-02T10:31:01Z",
+      "side": 1,
+      "message": "Instead of a custom thing, why not use std::function instead, or even std::packaged_task?",
+      "revId": "5dbdc7d795a4e0fc07a54812c9706d1e8f97d02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d4e0f5_1a293ba5",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2019-12-02T10:31:01Z",
+      "side": 1,
+      "message": "Why the extra unique_ptr indirection?",
+      "revId": "5dbdc7d795a4e0fc07a54812c9706d1e8f97d02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
