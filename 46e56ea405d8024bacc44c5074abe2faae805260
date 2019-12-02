@@ -93,6 +93,30 @@
       "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791e1c0e_c74710d9",
+        "filename": "src/heap/off-thread-factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-12-02T15:47:18Z",
+      "side": 1,
+      "message": "I guess offthread parsing is going to be the common case (at least the memory-hungry case), so that might be fine? Overall it\u0027s going to reduce memory usage there?",
+      "parentUuid": "811fba34_c2fee785",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "46e56ea405d8024bacc44c5074abe2faae805260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
