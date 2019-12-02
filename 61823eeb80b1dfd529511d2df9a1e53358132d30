@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7240ca_68e7cb9b",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T11:45:09Z",
+      "side": 1,
+      "message": "Ah, this is really nice and simple now :)",
+      "revId": "61823eeb80b1dfd529511d2df9a1e53358132d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
