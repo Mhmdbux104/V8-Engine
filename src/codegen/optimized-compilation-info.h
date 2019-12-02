@@ -64,7 +64,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     kTraceHeapBroker = 1 << 17,
     kWasmRuntimeExceptionSupport = 1 << 18,
     kTurboControlFlowAwareAllocation = 1 << 19,
-    kTurboPreprocessRanges = 1 << 20
+    kTurboPreprocessRanges = 1 << 20,
+    kAwatingReoptimization = 1 << 21
   };
 
   // Construct a compilation info for optimized compilation.
@@ -165,6 +166,11 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   void MarkAsAllocationFoldingEnabled() { SetFlag(kAllocationFoldingEnabled); }
   bool is_allocation_folding_enabled() const {
     return GetFlag(kAllocationFoldingEnabled);
+  }
+
+  void MarkAsAwatingReoptimization() { SetFlag(kAwatingReoptimization); }
+  bool awating_reoptimization() const {
+    return GetFlag(kAwatingReoptimization);
   }
 
   void MarkAsAnalyzeEnvironmentLiveness() {
