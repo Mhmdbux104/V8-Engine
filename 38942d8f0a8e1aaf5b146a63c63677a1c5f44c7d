@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b417ac03_4c222e3b",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T11:35:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ba60b5e_96a7eed7",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 65
+      },
+      "revId": "38942d8f0a8e1aaf5b146a63c63677a1c5f44c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d72c4b_f5f19d1f",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "38942d8f0a8e1aaf5b146a63c63677a1c5f44c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c6176a_d3306816",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T11:35:13Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "57d72c4b_f5f19d1f",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "38942d8f0a8e1aaf5b146a63c63677a1c5f44c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
