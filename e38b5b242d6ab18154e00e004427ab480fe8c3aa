@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "afdbe2d0_fef4f933",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f1fecf_35eed806",
+      "range": {
+        "startLine": 1196,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 6
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa7db3c4_a6c204a4",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 4
@@ -144,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "b9228392_ea929b83",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4491a4_7f3443ad",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bead516_8f3f0e52",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 4
@@ -155,6 +203,30 @@
       "writtenOn": "2019-07-15T08:43:26Z",
       "side": 1,
       "message": "I guess this is where the attacker could hijack control flow - could you add a TODO here (together with a bug that tracks this work)?\n\nI think we only ever put a builtin-address here, so it would be fine if we checked this against a (read-only) white-list or if we pass a builtin-id here (and make the builtin-id \u003d\u003e pc table read-only).",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f61ada_84c2606a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "I\u0027ve left a TODO for the read-only table of allowed PCs. It\u0027s possible, but in order for the table (and the pointer to it) to be read-only we have to get the addresses of builtins at compilation time, so it can become a read-only relocation. We can only do this when we\u0027ve already built the builtins (snapshot) - this results in a lot of changes, and we need to also consider multi-snapshots (\"v8_use_multi_snapshots\"), so I\u0027ve left it out of this initial CL.\n\nNote that the TODO is now in FrameDescription::SetPc (and FrameDescription::SetCallerPc), where \nsigning is now happening, to avoid storing unsigned return addresses in FrameDescription.",
+      "parentUuid": "3bead516_8f3f0e52",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -190,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "242f4fda_c3a4afdf",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155d6cdb_23b8476d",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 46
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcaafff2_bdd65d6e",
         "filename": "src/execution/arm64/pointer-auth-utils-arm64.h",
         "patchSetId": 4
@@ -201,6 +297,24 @@
       "writtenOn": "2019-07-15T17:25:15Z",
       "side": 1,
       "message": "Do these need to be macros or could they be an inline function?",
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b602b83_d1904fbf",
+        "filename": "src/execution/arm64/pointer-auth-utils-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "I\u0027ve left them as macros because it\u0027s possible for clang to (silently) ignore the always_inline attribute that V8_INLINE translates to, and we don\u0027t want them to accidentally end up as functions.\n\nUltimately we want to get rid of their uses though (which can also result in functions that can be called relatively easily), so I can change them to inline functions.",
+      "parentUuid": "dcaafff2_bdd65d6e",
       "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -230,6 +344,30 @@
     },
     {
       "key": {
+        "uuid": "376645f6_c95e8481",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d8bffb_e9d0c16e",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 44
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50157d24_6f7f0749",
         "filename": "src/execution/frames.h",
         "patchSetId": 4
@@ -244,6 +382,24 @@
       "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9c7899_6e281e96",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50157d24_6f7f0749",
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +420,24 @@
     },
     {
       "key": {
+        "uuid": "273e3a87_2ef4533f",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e70d5e9_370b2698",
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c8c22b7_390ca573",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 4
@@ -278,6 +452,24 @@
       "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec045d54_e267c23e",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-12-02T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8c22b7_390ca573",
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
