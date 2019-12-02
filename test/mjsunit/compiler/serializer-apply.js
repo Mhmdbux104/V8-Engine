@@ -1,0 +1,26 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --allow-natives-syntax
+
+function apply(arg) {
+  "use strict";
+  return arg.apply(this, arguments);
+}
+
+function bar() {
+  function foo(self, arg) {
+    %TurbofanStaticAssert(arg === 42);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  return apply(foo, 42);
+}
+
+%PrepareFunctionForOptimization(bar);
+%PrepareFunctionForOptimization(apply);
+bar();
+bar();
+%OptimizeFunctionOnNextCall(bar);
+bar();
