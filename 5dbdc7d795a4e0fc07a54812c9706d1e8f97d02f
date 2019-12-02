@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4d40ec1_ace3f8d5",
+        "filename": "src/wasm/gdb-server/gdb-server.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T22:57:06Z",
+      "side": 1,
+      "message": "I spent some time to refactor class TaskRunner to use packaged_task, everything worked neatly but when I tried to upload the CL I got the error:\n\nG:\\v8\\v8\\src\\wasm\\gdb-server\\gdb-server.cc:9:  \u003cfuture\u003e is an unapproved C++11 header.  [build/c++11] [5]\n\nSo we cannot use futures and packaged tasks in V8.\n\nI modified TaskRunner to use std::function, even though it doesn\u0027t make the code neither simpler nor more readable.",
+      "parentUuid": "7815bcbd_350e9196",
+      "revId": "5dbdc7d795a4e0fc07a54812c9706d1e8f97d02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79d4e0f5_1a293ba5",
         "filename": "src/wasm/gdb-server/gdb-server.h",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "5dbdc7d795a4e0fc07a54812c9706d1e8f97d02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42a15dd_9fcb3104",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T22:57:06Z",
+      "side": 1,
+      "message": "With a pointer it was simple to return null in GetModuleDebugHandler(module_id) when a module_id is not found. But containment also works well, I modified the code accordingly.",
+      "parentUuid": "79d4e0f5_1a293ba5",
+      "revId": "5dbdc7d795a4e0fc07a54812c9706d1e8f97d02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
