@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1770476_620933e2",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-02T13:00:22Z",
+      "side": 1,
+      "message": "It should be unconditional (i.e outside of the \"if (!backing_store)\" branch). Otherwise we will miss some constructions with non-empty backing stores. That\u0027s because due to spec reasons we call: Setup(nullptr); backing_store \u003d new BackingStore(); Attach(backing_store).",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "d0c9a33733e9dc07712dd5971d66ee4f0cc2bc86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
