@@ -34,6 +34,24 @@
       "revId": "dacf6e0c31635f771ec83bb874def51d6da1d8b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed5382c_b7d03439",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-02T22:09:53Z",
+      "side": 1,
+      "message": "Okay, added those cases. Thanks!",
+      "parentUuid": "c1be437e_738a7c1d",
+      "revId": "dacf6e0c31635f771ec83bb874def51d6da1d8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
