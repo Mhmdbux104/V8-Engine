@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "875b97d5_3b942756",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-12-02T18:09:24Z",
+      "side": 1,
+      "message": "Should this be InputSimd128Register(0) instead?  If that happens to always be the same as OutputSimd128Register(), can we add a DCHECK_EQ similar to x64 impl?",
+      "range": {
+        "startLine": 2913,
+        "startChar": 30,
+        "endLine": 2913,
+        "endChar": 51
+      },
+      "revId": "ec34d0462da0ddfbfb5dd56b474ce04073c73410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3765f50_e0b48b6d",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-12-02T18:09:24Z",
+      "side": 1,
+      "message": "The two LAY for buying the temp stack slots can be moved outside of the loop, I think...",
+      "revId": "ec34d0462da0ddfbfb5dd56b474ce04073c73410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
