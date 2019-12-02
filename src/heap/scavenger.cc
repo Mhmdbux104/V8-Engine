@@ -270,6 +270,11 @@ void ScavengerCollector::CollectGarbage() {
     });
 
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+        heap_, [](MemoryChunk* chunk) {
+          CHECK(chunk->possibly_empty_buckets()->IsEmpty());
+        });
+
+    RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
         heap_, [&job](MemoryChunk* chunk) {
           job.AddItem(new PageScavengingItem(chunk));
         });
@@ -370,14 +375,10 @@ void ScavengerCollector::CollectGarbage() {
       RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(chunk);
     }
 
-#ifdef DEBUG
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
         heap_, [](MemoryChunk* chunk) {
-          SlotSet* slot_set = chunk->slot_set<OLD_TO_NEW>();
-          DCHECK_IMPLIES(slot_set != nullptr,
-                         slot_set->IsPossiblyEmptyCleared());
+          CHECK(chunk->possibly_empty_buckets()->IsEmpty());
         });
-#endif
   }
 
   // Update how much has survived scavenge.
