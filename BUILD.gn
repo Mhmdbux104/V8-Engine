@@ -2975,6 +2975,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/wasm/gdb-server/target.h",
       "src/wasm/gdb-server/transport.cc",
       "src/wasm/gdb-server/transport.h",
+      "src/wasm/gdb-server/wasm-module-debug.cc",
+      "src/wasm/gdb-server/wasm-module-debug.h",
     ]
   }
 
