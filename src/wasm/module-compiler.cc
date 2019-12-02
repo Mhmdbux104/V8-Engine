@@ -1516,8 +1516,9 @@ void AsyncCompileJob::PrepareRuntimeObjects() {
   // Create heap objects for script and module bytes to be stored in the
   // module object. Asm.js is not compiled asynchronously.
   const WasmModule* module = native_module_->module();
-  Handle<Script> script = CreateWasmScript(
-      isolate_, wire_bytes_, module->source_map_url, module->name);
+  Handle<Script> script =
+      CreateWasmScript(isolate_, wire_bytes_, module->source_map_url,
+                       module->name, stream_ ? stream_->Url() : "");
 
   Handle<WasmModuleObject> module_object =
       WasmModuleObject::New(isolate_, native_module_, script);
@@ -2700,7 +2701,8 @@ WasmCode* CompileImportWrapper(
 Handle<Script> CreateWasmScript(Isolate* isolate,
                                 const ModuleWireBytes& wire_bytes,
                                 const std::string& source_map_url,
-                                WireBytesRef name) {
+                                WireBytesRef name,
+                                const std::string& source_url) {
   Handle<Script> script =
       isolate->factory()->NewScript(isolate->factory()->empty_string());
   script->set_context_data(isolate->native_context()->debug_context_id());
@@ -2712,9 +2714,6 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
 
   const int kBufferSize = 32;
   char buffer[kBufferSize];
-
-  Handle<String> url_prefix =
-      isolate->factory()->InternalizeString(StaticCharVector("wasm://wasm/"));
 
   // Script name is "<module_name>-hash" if name is available and "hash"
   // otherwise.
@@ -2745,8 +2744,15 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
                    .ToHandleChecked();
   }
   script->set_name(*name_str);
-  MaybeHandle<String> url_str =
-      isolate->factory()->NewConsString(url_prefix, name_str);
+  MaybeHandle<String> url_str;
+  if (source_url.size() != 0) {
+    url_str = isolate->factory()->NewStringFromUtf8(
+        CStrVector(source_url.c_str()), AllocationType::kOld);
+  } else {
+    Handle<String> url_prefix =
+        isolate->factory()->InternalizeString(StaticCharVector("wasm://wasm/"));
+    url_str = isolate->factory()->NewConsString(url_prefix, name_str);
+  }
   script->set_source_url(*url_str.ToHandleChecked());
 
   if (source_map_url.size() != 0) {

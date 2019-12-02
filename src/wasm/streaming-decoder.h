@@ -90,6 +90,9 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   void NotifyNativeModuleCreated(
       const std::shared_ptr<NativeModule>& native_module);
 
+  std::string Url() { return url_; }
+  void SetUrl(const std::string& url) { url_ = url; }
+
  private:
   // TODO(ahaas): Put the whole private state of the StreamingDecoder into the
   // cc file (PIMPL design pattern).
@@ -134,6 +137,7 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
     const uint32_t module_offset_;
     const OwnedVector<uint8_t> bytes_;
     const size_t payload_offset_;
+    std::string url_;
   };
 
   // The decoding of a stream of wasm module bytes is organized in states. Each
@@ -266,6 +270,7 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   bool code_section_processed_ = false;
   uint32_t module_offset_ = 0;
   size_t total_size_ = 0;
+  std::string url_;
 
   // Caching support.
   ModuleCompiledCallback module_compiled_callback_ = nullptr;
