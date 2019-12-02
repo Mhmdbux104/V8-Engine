@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ba60b5e_96a7eed7",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-02T10:56:28Z",
+      "side": 1,
+      "message": "To document offline discussion for posterity: We could consider adopting the convention V8 uses for profiling JavaScript, where \"*foo\" means \"optimized foo\" and \"~foo\" means \"unoptimized foo\", but spelling it out has the advantage of being more accessible to new users, so we\u0027ll maintain the Wasm-specific behavior for now. \nWe can always discuss how to unify if there is demand for that.",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 65
+      },
+      "revId": "38942d8f0a8e1aaf5b146a63c63677a1c5f44c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57d72c4b_f5f19d1f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-02T10:56:28Z",
+      "side": 1,
+      "message": "nit: I have a weak preference for ToHandle, as it\u0027s slightly more efficient than the is_null/ToHandleChecked pair. That would be:\n\n  Handle\u003cString\u003e name_string;\n  if (maybe_name.ToHandle(\u0026name_string)) {\n    int name_len \u003d 0;\n    name_buffer \u003d name_string-\u003eToCString(...);\n    name \u003d VectorOf(name_buffer.get(), name_len);\n  } else {\n    name \u003d CStrVector(\"\u003cname too long\u003e\");\n  }",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "38942d8f0a8e1aaf5b146a63c63677a1c5f44c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
