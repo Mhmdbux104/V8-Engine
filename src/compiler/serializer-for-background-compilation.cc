@@ -2374,6 +2374,11 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
               constant, base::nullopt, new_arguments, speculation_mode,
               kMissingArgumentsAreUnknown, result_hints);
         }
+        for (auto virtual_closure : arguments[0].virtual_closures()) {
+          ProcessCalleeForCallOrConstruct(
+              Callee(virtual_closure), base::nullopt, new_arguments,
+              SpeculationMode::kDisallowSpeculation, padding, result_hints);
+        }
       }
       break;
     case Builtins::kPromiseConstructor:
@@ -2406,6 +2411,11 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
           ProcessCalleeForCallOrConstruct(constant, base::nullopt,
                                           new_arguments, speculation_mode,
                                           padding, result_hints);
+        }
+        for (auto virtual_closure : arguments[0].virtual_closures()) {
+          ProcessCalleeForCallOrConstruct(
+              Callee(virtual_closure), base::nullopt, new_arguments,
+              SpeculationMode::kDisallowSpeculation, padding, result_hints);
         }
       }
       break;
