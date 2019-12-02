@@ -883,15 +883,49 @@ Type Typer::Visitor::TypeInductionVariablePhi(Node* node) {
   double min = -V8_INFINITY;
   double max = V8_INFINITY;
 
+  double initial_min = initial_type.Min();
+  double initial_max = initial_type.Max();
+
   double increment_min;
   double increment_max;
+  int nans = 0;
   if (arithmetic_type == InductionVariable::ArithmeticType::kAddition) {
     increment_min = increment_type.Min();
     increment_max = increment_type.Max();
+    double results[4];
+    results[0] = initial_min + increment_min;
+    results[1] = initial_min + increment_max;
+    results[2] = initial_max + increment_min;
+    results[2] = initial_max + increment_max;
+    for (int i = 0; i < 4; ++i) {
+      if (std::isnan(results[i])) ++nans;
+    }
   } else {
     DCHECK_EQ(InductionVariable::ArithmeticType::kSubtraction, arithmetic_type);
     increment_min = -increment_type.Max();
     increment_max = -increment_type.Min();
+    double results[4];
+    results[0] = initial_min - increment_min;
+    results[1] = initial_min - increment_max;
+    results[2] = initial_max - increment_min;
+    results[2] = initial_max - increment_max;
+    for (int i = 0; i < 4; ++i) {
+      if (std::isnan(results[i])) ++nans;
+    }
+  }
+
+  if (nans > 0) {
+    // Fallback to normal phi typing, but ensure monotonicity.
+    // (Unfortunately, without baking in the previous type, monotonicity might
+    // be violated because we might not yet have retyped the incrementing
+    // operation even though the increment's type might been already reflected
+    // in the induction variable phi.)
+    Type type = NodeProperties::IsTyped(node) ? NodeProperties::GetType(node)
+                                              : Type::None();
+    for (int i = 0; i < arity; ++i) {
+      type = Type::Union(type, Operand(node, i), zone());
+    }
+    return type;
   }
 
   if (increment_min >= 0) {
