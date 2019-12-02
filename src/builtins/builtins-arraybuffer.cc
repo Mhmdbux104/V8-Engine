@@ -60,6 +60,11 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
         isolate, NewRangeError(MessageTemplate::kArrayBufferAllocationFailed));
   }
 
+  if (shared == SharedFlag::kShared) {
+    isolate->CountUsage(
+        v8::Isolate::UseCounterFeature::kSharedArrayBufferConstructed);
+  }
+
   array_buffer->Attach(std::move(backing_store));
   return *array_buffer;
 }
