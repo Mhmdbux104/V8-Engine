@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4428df0b_26a7227e",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-12-02T17:59:14Z",
+      "side": 1,
+      "message": "Is that different from just calling Runtime.terminateExecution manually? Perhaps we don\u0027t even need this parameter now?",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9065ee_2f3e658f",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-12-02T17:59:14Z",
+      "side": 1,
+      "message": "My question on whether we need this option in the protocol (as opposed to just here in C++ api) still stands. Perhaps we should just expose terminateExecution here and we\u0027ll be fine?",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
