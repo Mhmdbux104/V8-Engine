@@ -47,6 +47,10 @@ void JSArrayBuffer::Setup(SharedFlag shared,
     set_backing_store(nullptr);
     set_byte_length(0);
   } else {
+    if (shared == SharedFlag::kShared) {
+      GetIsolate()->CountUsage(
+          v8::Isolate::UseCounterFeature::kSharedArrayBufferConstructed);
+    }
     Attach(std::move(backing_store));
   }
 }
