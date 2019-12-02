@@ -28,6 +28,10 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   closure_ = closure;
   optimization_id_ = isolate->NextOptimizationId();
 
+  if (closure->feedback_vector().reoptimization_countdown() > 0) {
+    MarkAsAwatingReoptimization();
+  }
+
   // Collect source positions for optimized code when profiling or if debugger
   // is active, to be able to get more precise source positions at the price of
   // more memory consumption.

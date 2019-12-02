@@ -920,6 +920,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
 
   const Operator* DateNow();
 
+  const Operator* MaybeTriggerReoptimization();
+
  private:
   Zone* zone() const { return zone_; }
 
