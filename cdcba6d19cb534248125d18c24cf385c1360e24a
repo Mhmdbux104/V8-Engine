@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "176733c3_3d4ae527",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T05:36:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e758260f_5b09d029",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15ecb4d6_8a0227d4",
         "filename": "src/wasm/gdb-server/gdb-server.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1722b32d_e7ac9d4f",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T05:36:01Z",
+      "side": 1,
+      "message": "In the next CL (https://chromium-review.googlesource.com/c/v8/v8/+/1941139/) I added a frame_index to retrieve the correct instance, as you suggested.",
+      "parentUuid": "15ecb4d6_8a0227d4",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 70
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e2f7310_a68fa5d0",
         "filename": "src/wasm/gdb-server/gdb-server.h",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-28T15:19:44Z",
       "side": 1,
       "message": "Unclear how the module id changes things; is it so it can check that that frame is in that module, or is it filtering by module?",
+      "range": {
+        "startLine": 44,
+        "startChar": 57,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660ab1cf_8a13783c",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T05:36:01Z",
+      "side": 1,
+      "message": "I am not sure whether module_id is really necessary here, I\u0027ll review this in the next CL, where the method is actually implemented.",
+      "parentUuid": "4e2f7310_a68fa5d0",
       "range": {
         "startLine": 44,
         "startChar": 57,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c0550a13_a3dfdeeb",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T05:36:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6088e31_1bc18634",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2b6f6a5_d648b99e",
         "filename": "src/wasm/gdb-server/gdb-server.h",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd15bb1b_b3246b84",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T05:36:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b6f6a5_d648b99e",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "2330f833_7b0adc07",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T05:36:01Z",
+      "side": 1,
+      "message": "Ops... this was a typo, I meant \u0027Returns false\u0027.",
+      "parentUuid": "0359c8ea_341938af",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d883f84_b9993087",
         "filename": "src/wasm/gdb-server/target.cc",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2019-11-28T15:19:44Z",
       "side": 1,
       "message": "This could be worth testing.",
+      "range": {
+        "startLine": 404,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 42
+      },
+      "revId": "cdcba6d19cb534248125d18c24cf385c1360e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "759c2c76_349dba1a",
+        "filename": "src/wasm/gdb-server/target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-02T05:36:01Z",
+      "side": 1,
+      "message": "Test added to the next CL (https://chromium-review.googlesource.com/c/v8/v8/+/1941139/).",
+      "parentUuid": "2d883f84_b9993087",
       "range": {
         "startLine": 404,
         "startChar": 2,
