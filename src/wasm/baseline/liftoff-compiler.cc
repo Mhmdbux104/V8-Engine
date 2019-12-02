@@ -347,10 +347,14 @@ class LiftoffCompiler {
 
   void StartFunction(FullDecoder* decoder) {
     int num_locals = decoder->num_locals();
+    uint32_t locals_size = 0;
     __ set_num_locals(num_locals);
     for (int i = 0; i < num_locals; ++i) {
-      __ set_local_type(i, decoder->GetLocalType(i));
+      ValueType type = decoder->GetLocalType(i);
+      __ set_local_type(i, type);
+      locals_size += __ SlotSizeForType(type);
     }
+    __ set_locals_size(locals_size);
   }
 
   // Returns the number of inputs processed (1 or 2).
@@ -549,7 +553,7 @@ class LiftoffCompiler {
       GenerateOutOfLineCode(&ool);
     }
     __ PatchPrepareStackFrame(pc_offset_stack_frame_construction_,
-                              __ GetTotalFrameSlotCount());
+                              __ GetTotalFrameSlotSize());
     __ FinishCode();
     safepoint_table_builder_.Emit(&asm_, __ GetTotalFrameSlotCount());
     __ MaybeEmitOutOfLineConstantPool();
