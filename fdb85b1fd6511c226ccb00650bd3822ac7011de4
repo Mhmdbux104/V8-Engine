@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "713432aa_4bb7da5b",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4774,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T16:08:08Z",
+      "side": 1,
+      "message": "It\u0027s better to not force the caller to use a std::string here. Can we pass \"char* chars, size_t length\" instead? And please document whether this can be UTF8 (I think it should be allowed).",
+      "revId": "fdb85b1fd6511c226ccb00650bd3822ac7011de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b6f14a_e9399868",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T16:08:08Z",
+      "side": 1,
+      "message": "Yeah, same here. Both source_map_url and source_url should be Vector\u003cchar\u003e (we can use that here, but no in the public API). You can do \"VectorOf(str)\" to convert a string to a Vector. And be aware that the Vector does not own the data then, so the std::string needs to stay alive in the caller.",
+      "revId": "fdb85b1fd6511c226ccb00650bd3822ac7011de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d9132f7_6bed07c5",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T16:08:08Z",
+      "side": 1,
+      "message": "This unconditionally returns a copy. Can we make it return a const reference instead? Or alternatively, you could also change this whole method to Vector\u003cchar\u003e, which is more generic than std::string. (Using std::string should be considered an implementation detail.)\n\nOnce that is done, this method should be lower case, since it\u0027s a simple getter.",
+      "revId": "fdb85b1fd6511c226ccb00650bd3822ac7011de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c4d49a_99988b37",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T16:08:08Z",
+      "side": 1,
+      "message": "This looks like a copy-paste error, or why does a SectionBuffer need a URL?",
+      "revId": "fdb85b1fd6511c226ccb00650bd3822ac7011de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71efc850_aaa2a766",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-02T16:08:08Z",
+      "side": 1,
+      "message": "Same here: Could take a Vector\u003cchar\u003e.",
+      "revId": "fdb85b1fd6511c226ccb00650bd3822ac7011de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
