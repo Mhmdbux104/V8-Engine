@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2280185c_154af02d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-12-02T14:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41648bcd_4c59faf3",
+      "range": {
+        "startLine": 2377,
+        "startChar": 13,
+        "endLine": 2377,
+        "endChar": 17
+      },
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1270b032_7cf39630",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f93935d_9df3e0d2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-12-02T14:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1270b032_7cf39630",
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "ac7c7f06_d08a597b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2419,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-12-02T14:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72dec3b7_2adf1548",
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2796844e_dba1ef9b",
         "filename": "test/mjsunit/compiler/serializer-call.js",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a9f0cda_722f18c2",
+        "filename": "test/mjsunit/compiler/serializer-call.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-12-02T14:18:21Z",
+      "side": 1,
+      "message": "Cool idea, thanks!",
+      "parentUuid": "2796844e_dba1ef9b",
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
