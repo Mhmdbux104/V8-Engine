@@ -803,10 +803,13 @@ bool GetOptimizedCodeLater(OptimizedCompilationJob* job, Isolate* isolate) {
   return true;
 }
 
-MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
-                                   ConcurrencyMode mode,
-                                   BailoutId osr_offset = BailoutId::None(),
-                                   JavaScriptFrame* osr_frame = nullptr) {
+enum class IsReoptimization { kTrue, kFalse };
+
+MaybeHandle<Code> GetOptimizedCode(
+    Handle<JSFunction> function, ConcurrencyMode mode,
+    IsReoptimization is_reoptimization = IsReoptimization::kFalse,
+    BailoutId osr_offset = BailoutId::None(),
+    JavaScriptFrame* osr_frame = nullptr) {
   Isolate* isolate = function->GetIsolate();
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
 
@@ -833,7 +836,8 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   }
 
   Handle<Code> cached_code;
-  if (GetCodeFromOptimizedCodeCache(function, osr_offset)
+  if (is_reoptimization == IsReoptimization::kFalse &&
+      GetCodeFromOptimizedCodeCache(function, osr_offset)
           .ToHandle(&cached_code)) {
     if (FLAG_trace_opt) {
       PrintF("[found optimized code for ");
@@ -849,6 +853,11 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // Reset profiler ticks, function is no longer considered hot.
   DCHECK(shared->is_compiled());
   function->feedback_vector().set_profiler_ticks(0);
+
+  if (function->feedback_vector().invocation_count() <
+      FLAG_turbo_skip_mid_tier) {
+    function->feedback_vector().set_reoptimization_countdown(-1);
+  }
 
   VMState<COMPILER> state(isolate);
   TimerEventScope<TimerEventOptimizeCode> optimize_code_timer(isolate);
@@ -900,9 +909,13 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
       job.release();  // The background recompile job owns this now.
 
       // Set the optimization marker and return a code object which checks it.
-      function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
-      DCHECK(function->IsInterpreted() ||
-             (!function->is_compiled() && function->shared().IsInterpreted()));
+      if (is_reoptimization == IsReoptimization::kFalse) {
+        function->SetOptimizationMarker(
+            OptimizationMarker::kInOptimizationQueue);
+        DCHECK(
+            function->IsInterpreted() ||
+            (!function->is_compiled() && function->shared().IsInterpreted()));
+      }
       DCHECK(function->shared().HasBytecodeArray());
       return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
     }
@@ -1464,6 +1477,21 @@ bool Compiler::FinalizeBackgroundCompileTask(
   DCHECK(!isolate->has_pending_exception());
   DCHECK(shared_info->is_compiled());
   return true;
+}
+
+bool Compiler::CompileReoptimized(Handle<JSFunction> function) {
+  Isolate* isolate = function->GetIsolate();
+  ConcurrencyMode mode = (isolate->concurrent_recompilation_enabled() &&
+                          !isolate->bootstrapper()->IsActive())
+                             ? ConcurrencyMode::kConcurrent
+                             : ConcurrencyMode::kNotConcurrent;
+  MaybeHandle<Code> maybe_code =
+      GetOptimizedCode(function, mode, IsReoptimization::kTrue);
+  Handle<Code> code;
+  if (mode == ConcurrencyMode::kNotConcurrent && maybe_code.ToHandle(&code)) {
+    function->set_code(*code);
+  }
+  return !maybe_code.is_null();
 }
 
 bool Compiler::CompileOptimized(Handle<JSFunction> function,
@@ -2289,8 +2317,8 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
                                                    JavaScriptFrame* osr_frame) {
   DCHECK(!osr_offset.IsNone());
   DCHECK_NOT_NULL(osr_frame);
-  return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent, osr_offset,
-                          osr_frame);
+  return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent,
+                          IsReoptimization::kFalse, osr_offset, osr_frame);
 }
 
 bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
