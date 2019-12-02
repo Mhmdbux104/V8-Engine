@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41648bcd_4c59faf3",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-02T13:28:40Z",
+      "side": 1,
+      "message": "auto const\u0026",
+      "range": {
+        "startLine": 2377,
+        "startChar": 13,
+        "endLine": 2377,
+        "endChar": 17
+      },
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1270b032_7cf39630",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-02T13:28:40Z",
+      "side": 1,
+      "message": "speculation mode and padding should be the same as in the loop above.",
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72dec3b7_2adf1548",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2419,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-02T13:28:40Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2796844e_dba1ef9b",
+        "filename": "test/mjsunit/compiler/serializer-call.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-02T13:28:40Z",
+      "side": 1,
+      "message": "If you want to make sure that this test doesn\u0027t trivially pass because foo doesn\u0027t get inlined, you could use %IsBeingInterpreted (see https://chromium-review.googlesource.com/c/v8/v8/+/1939750 for an example).",
+      "revId": "1e81886fea69f6ca10b8f7ad18637a73278473e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
