@@ -404,7 +404,7 @@ class LiftoffAssembler : public TurboAssembler {
   // which can later be patched (via {PatchPrepareStackFrame)} when the size of
   // the frame is known.
   inline int PrepareStackFrame();
-  inline void PatchPrepareStackFrame(int offset, uint32_t stack_slots);
+  inline void PatchPrepareStackFrame(int offset, uint32_t spill_size);
   inline void FinishCode();
   inline void AbortCompilation();
 
@@ -676,11 +676,16 @@ class LiftoffAssembler : public TurboAssembler {
 
   uint32_t num_locals() const { return num_locals_; }
   void set_num_locals(uint32_t num_locals);
+  void set_locals_size(uint32_t locals_size) { locals_size_ = locals_size; }
 
   uint32_t GetTotalFrameSlotCount() const {
     // TODO(zhin): Temporary for migration from index to offset.
     return num_locals_ +
            ((num_used_spill_bytes_ + kStackSlotSize - 1) / kStackSlotSize);
+  }
+
+  uint32_t GetTotalFrameSlotSize() const {
+    return locals_size_ + num_used_spill_bytes_;
   }
 
   ValueType local_type(uint32_t index) {
@@ -713,6 +718,7 @@ class LiftoffAssembler : public TurboAssembler {
 
  private:
   uint32_t num_locals_ = 0;
+  uint32_t locals_size_ = 0;
   static constexpr uint32_t kInlineLocalTypes = 8;
   union {
     ValueType local_types_[kInlineLocalTypes];
