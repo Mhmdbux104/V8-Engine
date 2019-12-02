@@ -46,6 +46,30 @@
       "revId": "17dcf53b600bff42cf1d318f4be547c4dc9acb8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ecb6ff_eada367c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-02T12:32:13Z",
+      "side": 1,
+      "message": "My preference is an explicit type, yes. std::make_unique is an exception for a common std:: pattern; our own VectorOf doesn\u0027t have the same recognizability, nor does it mention \"char\" anywhere on this line.",
+      "parentUuid": "b760a8df_a17c9e4a",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 8
+      },
+      "revId": "17dcf53b600bff42cf1d318f4be547c4dc9acb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
