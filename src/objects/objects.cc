@@ -2778,6 +2778,9 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
     Handle<JSObject> receiver_obj = Handle<JSObject>::cast(receiver);
     JSObject::AddDataElement(receiver_obj, it->index(), value, attributes);
     JSObject::ValidateElements(*receiver_obj);
+    if (receiver->map().is_prototype_map()) {
+      JSObject::InvalidatePrototypeChains(receiver->map());
+    }
     return Just(true);
   } else {
     it->UpdateProtector();
