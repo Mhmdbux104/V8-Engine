@@ -123,6 +123,10 @@ V8_EXPORT_PRIVATE const ParseResultTypeId
         ParseResultTypeId::kStructFieldExpression;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
+    ParseResultHolder<BitFieldMemberDeclaration>::id =
+        ParseResultTypeId::kBitFieldMemberDeclaration;
+template <>
+V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<std::vector<NameAndTypeExpression>>::id =
         ParseResultTypeId::kStdVectorOfNameAndTypeExpression;
 template <>
@@ -145,6 +149,10 @@ template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<std::vector<StructFieldExpression>>::id =
         ParseResultTypeId::kStdVectorOfStructFieldExpression;
+template <>
+V8_EXPORT_PRIVATE const ParseResultTypeId
+    ParseResultHolder<std::vector<BitFieldMemberDeclaration>>::id =
+        ParseResultTypeId::kStdVectorOfBitFieldMemberDeclaration;
 template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<IncrementDecrementOperator>::id =
@@ -736,6 +744,26 @@ class AnnotationSet {
   std::map<std::string, std::pair<std::string, SourcePosition>> map_;
 };
 
+int ParseInt(const std::string& value, SourcePosition pos,
+             const std::string& description, int default_value) {
+  size_t num_chars_converted = 0;
+  int result = default_value;
+  try {
+    result = std::stoi(value, &num_chars_converted, 0);
+  } catch (const std::invalid_argument&) {
+    Error("Expected an integer for ", description).Position(pos);
+    return result;
+  } catch (const std::out_of_range&) {
+    Error("Integer out of 32-bit range in ", description).Position(pos);
+    return result;
+  }
+  if (num_chars_converted != value.size()) {
+    Error(description, " must be an integer with no trailing characters")
+        .Position(pos);
+  }
+  return result;
+}
+
 int GetAnnotationValue(const AnnotationSet& annotations, const char* name,
                        int default_value) {
   auto value_and_pos = annotations.GetParam(name);
@@ -745,23 +773,9 @@ int GetAnnotationValue(const AnnotationSet& annotations, const char* name,
   if (value.empty()) {
     Error("Annotation ", name, " requires an integer parameter").Position(pos);
   }
-  size_t num_chars_converted = 0;
-  int result = default_value;
-  try {
-    result = std::stoi(value, &num_chars_converted, 0);
-  } catch (const std::invalid_argument&) {
-    Error("Expected an integer for annotation ", name).Position(pos);
-    return result;
-  } catch (const std::out_of_range&) {
-    Error("Integer out of 32-bit range in annotation ", name).Position(pos);
-    return result;
-  }
-  if (num_chars_converted != value.size()) {
-    Error("Parameter for annotation ", name,
-          " must be an integer with no trailing characters")
-        .Position(pos);
-  }
-  return result;
+  std::string description =
+      std::string("parameter for annotation '") + name + "'";
+  return ParseInt(value, pos, description, default_value);
 }
 
 InstanceTypeConstraints MakeInstanceTypeConstraints(
@@ -917,6 +931,20 @@ base::Optional<ParseResult> MakeStructDeclaration(
     result = MakeNode<GenericTypeDeclaration>(generic_parameters, struct_decl);
   }
   return ParseResult{result};
+}
+
+base::Optional<ParseResult> MakeBitFieldDeclaration(
+    ParseResultIterator* child_results) {
+  auto name = child_results->NextAs<Identifier*>();
+  if (!IsValidTypeName(name->value)) {
+    NamingConventionError("Bitfield", name, "UpperCamelCase");
+  }
+  auto extends = child_results->NextAs<TypeExpression*>();
+  auto members =
+      child_results->NextAs<std::vector<BitFieldMemberDeclaration>>();
+  Declaration* decl =
+      MakeNode<BitFieldDeclaration>(name, extends, std::move(members));
+  return ParseResult{decl};
 }
 
 base::Optional<ParseResult> MakeCppIncludeDeclaration(
@@ -1521,6 +1549,16 @@ base::Optional<ParseResult> MakeStructField(
   return ParseResult{StructFieldExpression{{name, type}, const_qualified}};
 }
 
+base::Optional<ParseResult> MakeBitFieldMemberDeclaration(
+    ParseResultIterator* child_results) {
+  auto name = child_results->NextAs<Identifier*>();
+  auto type = child_results->NextAs<TypeExpression*>();
+  auto bits_string = child_results->NextAs<std::string>();
+  std::string description = "bit size of '" + name->value + "'";
+  int bits = ParseInt(bits_string, name->pos, description, 0);
+  return ParseResult{BitFieldMemberDeclaration{{name, type}, bits}};
+}
+
 base::Optional<ParseResult> ExtractAssignmentOperator(
     ParseResultIterator* child_results) {
   auto op = child_results->NextAs<Identifier*>();
@@ -1760,6 +1798,12 @@ struct TorqueGrammar : Grammar {
   Symbol structField = {
       Rule({CheckIf(Token("const")), &name, Token(":"), &type, Token(";")},
            MakeStructField)};
+
+  // Result: BitFieldMemberDeclaration
+  Symbol bitFieldMemberDeclaration = {
+      Rule({&name, Token(":"), &type, Token(":"), &decimalLiteral, Token("bit"),
+            Token(";")},
+           MakeBitFieldMemberDeclaration)};
 
   // Result: ParameterList
   Symbol parameterListNoVararg = {
@@ -2058,6 +2102,10 @@ struct TorqueGrammar : Grammar {
             List<Declaration*>(&method),
             List<StructFieldExpression>(&structField), Token("}")},
            AsSingletonVector<Declaration*, MakeStructDeclaration>()),
+      Rule({Token("bitfield"), &name, Token("extends"), &type, Token("{"),
+            List<BitFieldMemberDeclaration>(&bitFieldMemberDeclaration),
+            Token("}")},
+           AsSingletonVector<Declaration*, MakeBitFieldDeclaration>()),
       Rule({CheckIf(Token("transient")), Token("type"), &name,
             TryOrDefault<GenericParameters>(&genericParameters),
             Optional<Identifier*>(Sequence({Token("extends"), &name})),

@@ -245,6 +245,12 @@ const Type* SubtractType(const Type* a, const Type* b) {
   return TypeOracle::GetUnionType(result);
 }
 
+std::string BitFieldType::ToExplicitString() const {
+  std::stringstream result;
+  result << "bitfield " << name();
+  return result.str();
+}
+
 void AggregateType::CheckForDuplicateFields() const {
   // Check the aggregate hierarchy and currently defined class for duplicate
   // field declarations.
@@ -772,6 +778,28 @@ base::Optional<std::tuple<size_t, std::string>> SizeOf(const Type* type) {
     return {};
   }
   return std::make_tuple(size, size_string);
+}
+
+bool IsAnyUnsignedInteger(const Type* type) {
+  return type == TypeOracle::GetUint32Type() ||
+         type == TypeOracle::GetUint16Type() ||
+         type == TypeOracle::GetUint8Type() ||
+         type == TypeOracle::GetUIntPtrType();
+}
+
+bool IsAllowedInBitField(const Type* type) {
+  if (type->IsBitFieldType()) {
+    // No nested bitfields for now. We could reconsider if there's a compelling
+    // use case.
+    return false;
+  }
+  // Any integer-ish thing, including bools and enums which inherit from integer
+  // types, are allowed.
+  return type->IsSubtypeOf(TypeOracle::GetUint32Type()) ||
+         type->IsSubtypeOf(TypeOracle::GetUIntPtrType()) ||
+         type->IsSubtypeOf(TypeOracle::GetInt32Type()) ||
+         type->IsSubtypeOf(TypeOracle::GetIntPtrType()) ||
+         type->IsSubtypeOf(TypeOracle::GetBoolType());
 }
 
 }  // namespace torque
