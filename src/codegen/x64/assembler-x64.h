@@ -544,6 +544,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void repmovsl() { emit_repmovs(kInt32Size); }
   void repmovsq() { emit_repmovs(kInt64Size); }
 
+  void repstosb();
   // Repeated store of quadwords (fill RCX quadwords at [RDI] with RAX).
   void repstosq();
 
