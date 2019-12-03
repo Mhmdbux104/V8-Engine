@@ -849,9 +849,22 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void movmskps(Register dst, XMMRegister src);
 
   void vinstr(byte op, XMMRegister dst, XMMRegister src1, XMMRegister src2,
-              SIMDPrefix pp, LeadingOpcode m, VexW w);
+              VectorLength l, SIMDPrefix pp, LeadingOpcode m, VexW w);
   void vinstr(byte op, XMMRegister dst, XMMRegister src1, Operand src2,
-              SIMDPrefix pp, LeadingOpcode m, VexW w);
+              VectorLength l, SIMDPrefix pp, LeadingOpcode m, VexW w);
+  void vinstr(byte op, XMMRegister dst, XMMRegister src1, XMMRegister src2,
+              SIMDPrefix pp, LeadingOpcode m, VexW w) {
+    vinstr(op, dst, src1, src2, kLIG, pp, m, w);
+  }
+  void vinstr(byte op, XMMRegister dst, XMMRegister src1, Operand src2,
+              SIMDPrefix pp, LeadingOpcode m, VexW w) {
+    vinstr(op, dst, src1, src2, kLIG, pp, m, w);
+  }
+  void vinstr(byte op, XMMRegister dst, XMMRegister src1, Register src2,
+              VectorLength l, SIMDPrefix pp, LeadingOpcode m, VexW w) {
+    XMMRegister isrc = XMMRegister::from_code(src2.code());
+    vinstr(op, dst, src1, isrc, l, pp, m, w);
+  }
 
   // SSE instructions
   void sse_instr(XMMRegister dst, XMMRegister src, byte escape, byte opcode);
@@ -928,6 +941,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
                   byte escape2, byte opcode, int8_t imm8);
   void sse4_instr(XMMRegister dst, Register src, byte prefix, byte escape1,
                   byte escape2, byte opcode, int8_t imm8);
+  void sse4_instr(XMMRegister dst, Operand src, byte prefix, byte escape1,
+                  byte escape2, byte opcode, int8_t imm8);
   void sse4_instr(XMMRegister dst, XMMRegister src, byte prefix, byte escape1,
                   byte escape2, byte opcode);
   void sse4_instr(XMMRegister dst, Operand src, byte prefix, byte escape1,
@@ -957,6 +972,35 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   SSE4_EXTRACT_INSTRUCTION_LIST(DECLARE_SSE4_EXTRACT_INSTRUCTION)
 #undef DECLARE_SSE4_EXTRACT_INSTRUCTION
+
+#define DECLARE_SSE4_INSERT_INSTRUCTION(instruction, prefix, escape1, escape2, \
+                                        opcode)                                \
+  void instruction(XMMRegister dst, Register src, int8_t imm8) {               \
+    sse4_instr(dst, src, 0x##prefix, 0x##escape1, 0x##escape2, 0x##opcode,     \
+               imm8);                                                          \
+  }                                                                            \
+  void instruction(XMMRegister dst, Operand src, int8_t imm8) {                \
+    sse4_instr(dst, src, 0x##prefix, 0x##escape1, 0x##escape2, 0x##opcode,     \
+               imm8);                                                          \
+  }
+
+  SSE4_INSERT_INSTRUCTION_LIST(DECLARE_SSE4_INSERT_INSTRUCTION)
+#undef DECLARE_SSE4_INSERT_INSTRUCTION
+
+#define DECLARE_SSE4_INSERT_AVX_INSTRUCTION(instruction, prefix, escape1,      \
+                                            escape2, opcode)                   \
+  void v##instruction(XMMRegister dst, XMMRegister src1, Register src2,        \
+                      int8_t imm8) {                                           \
+    vinstr(0x##opcode, dst, src1, src2, kL128, k##prefix, k##escape1##escape2, \
+           kW0);                                                               \
+  }                                                                            \
+  void v##instruction(XMMRegister dst, XMMRegister src1, Operand src2,         \
+                      int8_t imm8) {                                           \
+    vinstr(0x##opcode, dst, src1, src2, kL128, k##prefix, k##escape1##escape2, \
+           kW0);                                                               \
+  }
+  SSE4_INSERT_INSTRUCTION_LIST(DECLARE_SSE4_INSERT_AVX_INSTRUCTION)
+#undef DECLARE_SSE4_INSERT_AVX_INSTRUCTION
 
   // SSE4.2
   void sse4_2_instr(XMMRegister dst, XMMRegister src, byte prefix, byte escape1,
@@ -1070,12 +1114,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void insertps(XMMRegister dst, XMMRegister src, byte imm8);
   void insertps(XMMRegister dst, Operand src, byte imm8);
   void pextrq(Register dst, XMMRegister src, int8_t imm8);
-  void pinsrb(XMMRegister dst, Register src, int8_t imm8);
-  void pinsrb(XMMRegister dst, Operand src, int8_t imm8);
   void pinsrw(XMMRegister dst, Register src, int8_t imm8);
   void pinsrw(XMMRegister dst, Operand src, int8_t imm8);
-  void pinsrd(XMMRegister dst, Register src, int8_t imm8);
-  void pinsrd(XMMRegister dst, Operand src, int8_t imm8);
   void pinsrq(XMMRegister dst, Register src, int8_t imm8);
   void pinsrq(XMMRegister dst, Operand src, int8_t imm8);
 
@@ -1116,7 +1156,12 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void movlhps(XMMRegister dst, XMMRegister src);
 
   // AVX instruction
-  void vmovddup(XMMRegister dst, Operand src);
+  void vmovddup(XMMRegister dst, XMMRegister src) {
+    vinstr(0x12, dst, xmm0, src, kL128, kF2, k0F, kWIG);
+  }
+  void vmovddup(XMMRegister dst, Operand src) {
+    vinstr(0x12, dst, xmm0, src, kL128, kF2, k0F, kWIG);
+  }
   void vbroadcastss(XMMRegister dst, Operand src);
   void vfmadd132sd(XMMRegister dst, XMMRegister src1, XMMRegister src2) {
     vfmasd(0x99, dst, src1, src2);
@@ -1599,15 +1644,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     vinstr(0x16, src, xmm0, dst, k66, k0F3A, kW0);
     emit(imm8);
   }
-  void vpinsrb(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8) {
-    XMMRegister isrc = XMMRegister::from_code(src2.code());
-    vinstr(0x20, dst, src1, isrc, k66, k0F3A, kW0);
-    emit(imm8);
-  }
-  void vpinsrb(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8) {
-    vinstr(0x20, dst, src1, src2, k66, k0F3A, kW0);
-    emit(imm8);
-  }
   void vpinsrw(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8) {
     XMMRegister isrc = XMMRegister::from_code(src2.code());
     vinstr(0xc4, dst, src1, isrc, k66, k0F, kW0);
@@ -1617,13 +1653,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     vinstr(0xc4, dst, src1, src2, k66, k0F, kW0);
     emit(imm8);
   }
-  void vpinsrd(XMMRegister dst, XMMRegister src1, Register src2, uint8_t imm8) {
+  void vpinsrq(XMMRegister dst, XMMRegister src1, Register src2, int8_t imm8) {
     XMMRegister isrc = XMMRegister::from_code(src2.code());
-    vinstr(0x22, dst, src1, isrc, k66, k0F3A, kW0);
+    vinstr(0x22, dst, src1, isrc, k66, k0F3A, kW1);
     emit(imm8);
   }
-  void vpinsrd(XMMRegister dst, XMMRegister src1, Operand src2, uint8_t imm8) {
-    vinstr(0x22, dst, src1, src2, k66, k0F3A, kW0);
+  void vpinsrq(XMMRegister dst, XMMRegister src1, Operand src2, int8_t imm8) {
+    vinstr(0x22, dst, src1, src2, k66, k0F3A, kW1);
     emit(imm8);
   }
   void vpshufd(XMMRegister dst, XMMRegister src, uint8_t imm8) {

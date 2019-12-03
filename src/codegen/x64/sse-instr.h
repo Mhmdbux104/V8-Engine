@@ -144,6 +144,10 @@
   V(pextrw, 66, 0F, 3A, 15)              \
   V(pextrd, 66, 0F, 3A, 16)
 
+#define SSE4_INSERT_INSTRUCTION_LIST(V) \
+  V(pinsrb, 66, 0F, 3A, 20)             \
+  V(pinsrd, 66, 0F, 3A, 22)
+
 #define SSE4_2_INSTRUCTION_LIST(V) V(pcmpgtq, 66, 0F, 38, 37)
 
 #endif  // V8_CODEGEN_X64_SSE_INSTR_H_

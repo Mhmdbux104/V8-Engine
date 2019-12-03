@@ -2848,26 +2848,6 @@ void Assembler::pinsrq(XMMRegister dst, Operand src, int8_t imm8) {
   emit(imm8);
 }
 
-void Assembler::pinsrd(XMMRegister dst, Register src, int8_t imm8) {
-  sse4_instr(dst, src, 0x66, 0x0F, 0x3A, 0x22, imm8);
-}
-
-void Assembler::pinsrd(XMMRegister dst, Operand src, int8_t imm8) {
-  DCHECK(is_uint8(imm8));
-  sse4_instr(dst, src, 0x66, 0x0F, 0x3A, 0x22);
-  emit(imm8);
-}
-
-void Assembler::pinsrb(XMMRegister dst, Register src, int8_t imm8) {
-  sse4_instr(dst, src, 0x66, 0x0F, 0x3A, 0x20, imm8);
-}
-
-void Assembler::pinsrb(XMMRegister dst, Operand src, int8_t imm8) {
-  DCHECK(is_uint8(imm8));
-  sse4_instr(dst, src, 0x66, 0x0F, 0x3A, 0x20);
-  emit(imm8);
-}
-
 void Assembler::insertps(XMMRegister dst, XMMRegister src, byte imm8) {
   DCHECK(is_uint8(imm8));
   sse4_instr(dst, src, 0x66, 0x0F, 0x3A, 0x21);
@@ -3518,14 +3498,6 @@ void Assembler::movmskps(Register dst, XMMRegister src) {
 
 // AVX instructions
 
-void Assembler::vmovddup(XMMRegister dst, Operand src) {
-  DCHECK(IsEnabled(AVX));
-  EnsureSpace ensure_space(this);
-  emit_vex_prefix(dst, xmm0, src, kL128, kF2, k0F, kWIG);
-  emit(0x12);
-  emit_sse_operand(dst, src);
-}
-
 void Assembler::vbroadcastss(XMMRegister dst, Operand src) {
   DCHECK(IsEnabled(AVX));
   EnsureSpace ensure_space(this);
@@ -3675,20 +3647,20 @@ void Assembler::vmovdqu(Operand dst, XMMRegister src) {
 }
 
 void Assembler::vinstr(byte op, XMMRegister dst, XMMRegister src1,
-                       XMMRegister src2, SIMDPrefix pp, LeadingOpcode m,
-                       VexW w) {
+                       XMMRegister src2, VectorLength l, SIMDPrefix pp,
+                       LeadingOpcode m, VexW w) {
   DCHECK(IsEnabled(AVX));
   EnsureSpace ensure_space(this);
-  emit_vex_prefix(dst, src1, src2, kLIG, pp, m, w);
+  emit_vex_prefix(dst, src1, src2, l, pp, m, w);
   emit(op);
   emit_sse_operand(dst, src2);
 }
 
 void Assembler::vinstr(byte op, XMMRegister dst, XMMRegister src1, Operand src2,
-                       SIMDPrefix pp, LeadingOpcode m, VexW w) {
+                       VectorLength l, SIMDPrefix pp, LeadingOpcode m, VexW w) {
   DCHECK(IsEnabled(AVX));
   EnsureSpace ensure_space(this);
-  emit_vex_prefix(dst, src1, src2, kLIG, pp, m, w);
+  emit_vex_prefix(dst, src1, src2, l, pp, m, w);
   emit(op);
   emit_sse_operand(dst, src2);
 }
@@ -4121,6 +4093,14 @@ void Assembler::sse4_instr(XMMRegister dst, Register src, byte prefix,
   emit(escape2);
   emit(opcode);
   emit_sse_operand(dst, src);
+  emit(imm8);
+}
+
+void Assembler::sse4_instr(XMMRegister dst, Operand src, byte prefix,
+                           byte escape1, byte escape2, byte opcode,
+                           int8_t imm8) {
+  DCHECK(is_uint8(imm8));
+  sse4_instr(dst, src, prefix, escape1, escape2, opcode);
   emit(imm8);
 }
 
