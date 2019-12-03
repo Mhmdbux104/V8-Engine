@@ -45,11 +45,9 @@ void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
 }
 
 IncrementalMarking::IncrementalMarking(Heap* heap,
-                                       MarkingWorklists* marking_worklists,
                                        WeakObjects* weak_objects)
     : heap_(heap),
       collector_(heap->mark_compact_collector()),
-      marking_worklists_(marking_worklists),
       weak_objects_(weak_objects),
       initial_old_generation_size_(0),
       bytes_marked_(0),
@@ -64,7 +62,6 @@ IncrementalMarking::IncrementalMarking(Heap* heap,
       request_type_(NONE),
       new_generation_observer_(this, kYoungGenerationAllocatedThreshold),
       old_generation_observer_(this, kOldGenerationAllocatedThreshold) {
-  DCHECK_NOT_NULL(marking_worklists_);
   SetState(STOPPED);
 }
 
