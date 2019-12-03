@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24ac3e7b_6b6566f7",
+        "filename": "src/wasm/gdb-server/gdb-server.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "The logic here seems very different from the logic in WasmModuleDebug::FindWasmFrame. Are you sure these both iterate frames in the same way? Is there a reason you couldn\u0027t use StackTraceFrameIterator here as well?",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 58
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f51514eb_b14155b1",
+        "filename": "src/wasm/gdb-server/target.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "What is this for and why is it neither modified nor read by qWasmCallstack?",
+      "range": {
+        "startLine": 631,
+        "startChar": 2,
+        "endLine": 631,
+        "endChar": 14
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8baac7d2_af9d954a",
+        "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "This logic is being repeated a lot. The code would be simpler if you had FindWasmFrame return the FrameSummary and have its own vector.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d8be30_4da2d387",
+        "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this always get the module associated with whatever instance this is, rather than the one requested?",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 63
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3373602b_5b2cd827",
+        "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "What is still todo in the float cases?",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7e3a21_c0247e31",
+        "filename": "test/wasm-remote-debugging/breakpoints.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "Optional: It could be nice to have in comments a series of lldb commands that will cause lldb to make the queries being tested here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da961f41_6c106d1d",
+        "filename": "test/wasm-remote-debugging/connect.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "python\u0027s unittest.TestCase already has this helper function.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8d18f0_6a969b26",
+        "filename": "test/wasm-remote-debugging/connect.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "self.assertEqual, here and below.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41640cb8_0e62a386",
+        "filename": "test/wasm-remote-debugging/gdb_rsp.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "\u0026 0xff",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a943a5b4_91a23e87",
+        "filename": "test/wasm-remote-debugging/gdb_rsp.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "I\u0027d prefer bytes(bytearray([int(... ,16) for index in xrange(len(data) // 2)]))",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 54
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fc20fa_9f4dfb75",
+        "filename": "test/wasm-remote-debugging/gdb_rsp.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "Nit: use integer division operator //",
+      "range": {
+        "startLine": 156,
+        "startChar": 32,
+        "endLine": 156,
+        "endChar": 33
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53bf3bb_0852e978",
+        "filename": "test/wasm-remote-debugging/gdb_rsp.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "Optional: could this be clearer if you used DecodeHex first and then turned the bytes into ints? You could probably do this with the struct library.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 35
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14191eb_49179c34",
+        "filename": "test/wasm-remote-debugging/memory.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-03T16:30:18Z",
+      "side": 1,
+      "message": "Nit: should probably be b\u0027\\0asm\u0027\n\nI\u0027m not sure if we are planning to switch to python 3 but I suspect the fact that the default string is unicode in python 3 may break some stuff in this framework.",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
