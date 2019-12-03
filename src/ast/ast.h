@@ -2330,10 +2330,11 @@ class FunctionLiteral final : public Expression {
   }
 
   void set_requires_instance_members_initializer(bool value) {
-    bit_field_ = RequiresInstanceMembersInitializer::update(bit_field_, value);
+    bit_field_ =
+        RequiresInstanceMembersInitializerBit::update(bit_field_, value);
   }
   bool requires_instance_members_initializer() const {
-    return RequiresInstanceMembersInitializer::decode(bit_field_);
+    return RequiresInstanceMembersInitializerBit::decode(bit_field_);
   }
 
   bool requires_brand_initialization() const;
@@ -2373,7 +2374,7 @@ class FunctionLiteral final : public Expression {
                   HasDuplicateParameters::encode(has_duplicate_parameters ==
                                                  kHasDuplicateParameters) |
                   DontOptimizeReasonField::encode(BailoutReason::kNoReason) |
-                  RequiresInstanceMembersInitializer::encode(false) |
+                  RequiresInstanceMembersInitializerBit::encode(false) |
                   HasBracesField::encode(has_braces) |
                   OneshotIIFEBit::encode(false);
     if (eager_compile_hint == kShouldEagerCompile) SetShouldEagerCompile();
@@ -2386,9 +2387,9 @@ class FunctionLiteral final : public Expression {
   using HasDuplicateParameters = Pretenure::Next<bool, 1>;
   using DontOptimizeReasonField =
       HasDuplicateParameters::Next<BailoutReason, 8>;
-  using RequiresInstanceMembersInitializer =
+  using RequiresInstanceMembersInitializerBit =
       DontOptimizeReasonField::Next<bool, 1>;
-  using HasBracesField = RequiresInstanceMembersInitializer::Next<bool, 1>;
+  using HasBracesField = RequiresInstanceMembersInitializerBit::Next<bool, 1>;
   using OneshotIIFEBit = HasBracesField::Next<bool, 1>;
 
   // expected_property_count_ is the sum of instance fields and properties.

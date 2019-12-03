@@ -3075,6 +3075,45 @@ void ImplementationVisitor::GenerateClassFieldOffsets(
   WriteFile(output_header_path, header.str());
 }
 
+void ImplementationVisitor::GenerateBitFields(
+    const std::string& output_directory) {
+  std::stringstream header;
+  std::string file_name = "bit-fields-tq.h";
+  {
+    IncludeGuardScope include_guard(header, file_name);
+    header << "#include \"src/base/bit-field.h\"\n\n";
+    NamespaceScope namespaces(header, {"v8", "internal"});
+    header << "\n";
+
+    std::unordered_set<const BitFieldStructType*> visited;
+    for (auto& p : GlobalContext::AllDeclarables()) {
+      const TypeAlias* alias = TypeAlias::DynamicCast(p.get());
+      if (alias == nullptr) {
+        continue;
+      }
+      const BitFieldStructType* type =
+          BitFieldStructType::DynamicCast(alias->type());
+      if (type == nullptr || !visited.insert(type).second) {
+        continue;
+      }
+      header << "struct TorqueGenerated" << type->name() << "Fields {\n";
+      std::string type_name = type->GetConstexprGeneratedTypeName();
+      for (const auto& field : type->fields()) {
+        const char* suffix = field.num_bits == 1 ? "Bit" : "Bits";
+        std::string field_type_name =
+            field.name_and_type.type->GetConstexprGeneratedTypeName();
+        header << "  using " << CamelifyString(field.name_and_type.name)
+               << suffix << " = base::BitField<" << field_type_name << ", "
+               << field.offset << ", " << field.num_bits << ", " << type_name
+               << ">;\n";
+      }
+      header << "};\n\n";
+    }
+  }
+  const std::string output_header_path = output_directory + "/" + file_name;
+  WriteFile(output_header_path, header.str());
+}
+
 namespace {
 
 class ClassFieldOffsetGenerator : public FieldOffsetsGenerator {
