@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d212241_2dfe0ddf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-03T09:30:42Z",
+      "side": 1,
+      "message": "Please make the commit message more descriptive and provide the motivation for the change. We have many functions that take addresses. Why do we want to add the null check for this particular function?\n\nExample commit message that you can use as the starting point:\n\"Add a null check for the slot argument of the TracedReference constructor\n\nThis check is useful because \u003cwhy?\u003e\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "d49b5374483f20a46165bd30b3810c4554443727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa38cee_b98dccc4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-03T09:30:42Z",
+      "side": 1,
+      "message": "This function is hot. Let\u0027s guard the check with #ifdef DEBUG to avoid run-time overhead.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 55
+      },
+      "revId": "d49b5374483f20a46165bd30b3810c4554443727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
