@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22b4374_c497f3eb",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-03T00:37:00Z",
+      "side": 1,
+      "message": "Probably we should not even support multiple Isolates in this prototype...",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "e107fdda390afc9f3213e0e21c8d5ac873d665ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bafeccaa_03c7eb5c",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-03T00:37:00Z",
+      "side": 1,
+      "message": "The key here is the module_id (returned by debug::WasmScript::Id()).\nHere we are assuming that different Isolates cannot reuse the same script id, which is probably not a valid assumption.\nWhat could be another good way to uniquely identify Wasm modules?",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "e107fdda390afc9f3213e0e21c8d5ac873d665ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd894c8_e0d26de3",
+        "filename": "src/wasm/gdb-server/target.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-03T00:37:00Z",
+      "side": 1,
+      "message": "We could probably get rid of wasm_module_id here and also in qWasmLocal and qWasmMem.\nWasmModuleDebug::GetWasmInstance() has the logic to retrieve a WasmInstanceObject from a frame_index.\nHowever, this only works if we know the Isolate that corresponds to that Wasm module.\n\nCurrently GdbServer has a map (scripts_) that stores for each loaded Wasm module a WasmModuleDebug that contains a debug::WasmScript and a reference to the corresponding Isolate. \nThe map is keyed on the module id (script id), and this allows GdbServer to forward queries to WasmModuleDebug that can use the right Isolate in GetWasmInstance().\n\nIf we remove module_id and we receive a debugger query with a specified frame_id, and we are running with multiple isolates, is there a way to find the Isolate that correspond to the current call stack?",
+      "range": {
+        "startLine": 534,
+        "startChar": 37,
+        "endLine": 534,
+        "endChar": 46
+      },
+      "revId": "e107fdda390afc9f3213e0e21c8d5ac873d665ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
