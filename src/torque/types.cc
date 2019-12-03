@@ -245,6 +245,12 @@ const Type* SubtractType(const Type* a, const Type* b) {
   return TypeOracle::GetUnionType(result);
 }
 
+std::string BitFieldType::ToExplicitString() const {
+  std::stringstream result;
+  result << "bitfield " << name();
+  return result.str();
+}
+
 void AggregateType::CheckForDuplicateFields() const {
   // Check the aggregate hierarchy and currently defined class for duplicate
   // field declarations.

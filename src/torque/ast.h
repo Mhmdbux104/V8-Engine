@@ -66,6 +66,7 @@ namespace torque {
 #define AST_TYPE_DECLARATION_NODE_KIND_LIST(V) \
   V(AbstractTypeDeclaration)                   \
   V(TypeAliasDeclaration)                      \
+  V(BitFieldDeclaration)                       \
   V(ClassDeclaration)                          \
   V(StructDeclaration)
 
@@ -839,6 +840,11 @@ struct StructFieldExpression {
   bool const_qualified;
 };
 
+struct BitFieldMemberDeclaration {
+  NameAndTypeExpression name_and_type;
+  int num_bits;
+};
+
 enum class ConditionalAnnotationType {
   kPositive,
   kNegative,
@@ -1099,6 +1105,18 @@ struct StructDeclaration : TypeDeclaration {
   StructFlags flags;
   std::vector<Declaration*> methods;
   std::vector<StructFieldExpression> fields;
+};
+
+struct BitFieldDeclaration : TypeDeclaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(BitFieldDeclaration)
+  BitFieldDeclaration(SourcePosition pos, Identifier* name,
+                      TypeExpression* parent,
+                      std::vector<BitFieldMemberDeclaration> members)
+      : TypeDeclaration(kKind, pos, name),
+        parent(parent),
+        members(std::move(members)) {}
+  TypeExpression* parent;
+  std::vector<BitFieldMemberDeclaration> members;
 };
 
 struct ClassBody : AstNode {

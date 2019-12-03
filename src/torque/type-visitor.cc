@@ -131,6 +131,48 @@ void DeclareMethods(AggregateType* container_type,
   }
 }
 
+const BitFieldType* TypeVisitor::ComputeType(
+    BitFieldDeclaration* decl, MaybeSpecializationKey specialized_from) {
+  CurrentSourcePosition::Scope position_scope(decl->pos);
+  if (specialized_from.has_value()) {
+    ReportError("Bitfield specialization is not supported");
+  }
+  const Type* parent = TypeVisitor::ComputeType(decl->parent);
+  // TODO(seth.brenith): verify that parent type is integral.
+  auto opt_size = SizeOf(parent);
+  if (!opt_size.has_value()) {
+    ReportError("Cannot determine size of bitfield ", decl->name->value,
+                " because of unsized parent type ", parent->ToString());
+  }
+  size_t size;
+  std::tie(size, std::ignore) = *opt_size;
+  BitFieldType* type = TypeOracle::GetBitFieldType(type, decl);
+
+  int offset = 0;
+  for (const auto& member : decl->members) {
+    CurrentSourcePosition::Scope member_position_scope(
+        member.name_and_type.type->pos);
+    const Type* member_type =
+        TypeVisitor::ComputeType(member.name_and_type.type);
+    // TODO(seth.brenith): what are restrictions on member type? Probably
+    // integral and non-constexpr, like parent.
+    if (member.num_bits < 0 || static_cast<size_t>(member.num_bits) > size) {
+      ReportError("Invalid number of bits for ",
+                  member.name_and_type.name->value);
+    }
+    type->RegisterMember({member.name_and_type.name->pos,
+                          {member.name_and_type.name->value, member_type},
+                          offset,
+                          member.num_bits});
+    offset += member.num_bits;
+    if (static_cast<size_t>(offset) > size) {
+      ReportError("Too many total bits in ", decl->name->value);
+    }
+  }
+
+  return type;
+}
+
 const StructType* TypeVisitor::ComputeType(
     StructDeclaration* decl, MaybeSpecializationKey specialized_from) {
   StructType* struct_type = TypeOracle::GetStructType(decl, specialized_from);

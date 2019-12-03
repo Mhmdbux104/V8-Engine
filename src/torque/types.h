@@ -39,6 +39,7 @@ class TypeBase {
     kAbstractType,
     kBuiltinPointerType,
     kUnionType,
+    kBitFieldType,
     kStructType,
     kClassType
   };
@@ -49,6 +50,7 @@ class TypeBase {
     return kind() == Kind::kBuiltinPointerType;
   }
   bool IsUnionType() const { return kind() == Kind::kUnionType; }
+  bool IsBitFieldType() const { return kind() == Kind::kBitFieldType; }
   bool IsStructType() const { return kind() == Kind::kStructType; }
   bool IsClassType() const { return kind() == Kind::kClassType; }
   bool IsAggregateType() const { return IsStructType() || IsClassType(); }
@@ -444,6 +446,46 @@ class V8_EXPORT_PRIVATE UnionType final : public Type {
 };
 
 const Type* SubtractType(const Type* a, const Type* b);
+
+struct BitFieldMember {
+  SourcePosition pos;
+  NameAndType name_and_type;
+  int offset;
+  int num_bits;
+};
+
+class V8_EXPORT_PRIVATE BitFieldType final : public Type {
+ public:
+  DECLARE_TYPE_BOILERPLATE(BitFieldType)
+  std::string ToExplicitString() const override;
+  std::string GetGeneratedTypeNameImpl() const override {
+    return parent()->GetGeneratedTypeName();
+  }
+  std::string GetGeneratedTNodeTypeNameImpl() const override {
+    return parent()->GetGeneratedTNodeTypeName();
+  }
+
+  std::vector<RuntimeType> GetRuntimeTypes() const override {
+    return {{parent()->GetGeneratedTNodeTypeName(), ""}};
+  }
+
+  void RegisterMember(BitFieldMember member) {
+    members_.push_back(std::move(member));
+  }
+
+  const std::string& name() const { return decl_->name->value; }
+
+ private:
+  friend class TypeOracle;
+  BitFieldType(Namespace* nspace, const Type* parent,
+               const BitFieldDeclaration* decl)
+      : Type(Kind::kBitFieldType, parent), namespace_(nspace), decl_(decl) {}
+  std::string SimpleNameImpl() const override { return name(); }
+
+  Namespace* namespace_;
+  const BitFieldDeclaration* decl_;
+  std::vector<BitFieldMember> members_;
+};
 
 class AggregateType : public Type {
  public:
