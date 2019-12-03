@@ -294,6 +294,13 @@ class LiftoffAssembler : public TurboAssembler {
     return offset;
   }
 
+  uint32_t TopOffset() {
+    if (cache_state_.stack_state.empty()) {
+      return 0;
+    }
+    return cache_state_.stack_state.back().offset();
+  }
+
   void PushRegister(ValueType type, LiftoffRegister reg) {
     DCHECK_EQ(reg_class_for(type), reg.reg_class());
     cache_state_.inc_used(reg);
