@@ -687,6 +687,18 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
       CHECK_EQ(module->exception(), *isolate->factory()->null_value());
     }
 #endif  // DEBUG
+
+    if (!FLAG_harmony_top_level_await) {
+      // Clear the pending exception so we can throw it again, this time
+      // without a try/catch.
+      // if (isolate->is_catchable_by_javascript(isolate->pending_exception()))
+      // {
+      isolate->clear_pending_exception();
+      isolate->Throw(module->exception());
+      //} else {
+      //  isolate->OptionalRescheduleException(false);
+      //}
+    }
   } else {
     // 10. Otherwise,
     //  c. Assert: stack is empty.
@@ -906,7 +918,9 @@ MaybeHandle<Object> SourceTextModule::InnerExecuteAsyncModule(
   Handle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
-      Execution::Call(isolate, resume, async_function_object, 0, nullptr),
+      Execution::TryCall(isolate, resume, async_function_object, 0, nullptr,
+                         Execution::MessageHandling::kKeepPending, nullptr,
+                         false),
       Object);
   return result;
 }
@@ -920,7 +934,10 @@ MaybeHandle<Object> SourceTextModule::ExecuteModule(
       isolate->native_context()->generator_next_internal(), isolate);
   Handle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result, Execution::Call(isolate, resume, generator, 0, nullptr),
+      isolate, result,
+      Execution::TryCall(isolate, resume, generator, 0, nullptr,
+                         Execution::MessageHandling::kKeepPending, nullptr,
+                         false),
       Object);
   DCHECK(JSIteratorResult::cast(*result).done().BooleanValue(isolate));
   return handle(JSIteratorResult::cast(*result).value(), isolate);
