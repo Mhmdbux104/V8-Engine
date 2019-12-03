@@ -5,6 +5,9 @@
 #ifndef V8_HEAP_MARKING_WORKLIST_H_
 #define V8_HEAP_MARKING_WORKLIST_H_
 
+#include <unordered_map>
+#include <vector>
+
 #include "src/heap/marking.h"
 #include "src/heap/worklist.h"
 #include "src/objects/heap-object.h"
@@ -18,9 +21,16 @@ using EmbedderTracingWorklist = Worklist<HeapObject, 16>;
 // The index of the main thread task used by concurrent/parallel GC.
 const int kMainThreadTask = 0;
 
+struct ContextWorklistPair {
+  Address context;
+  MarkingWorklist* worklist;
+};
+
 // A helper class that owns all marking worklists.
-class MarkingWorklistsHolder {
+class V8_EXPORT_PRIVATE MarkingWorklistsHolder {
  public:
+  ~MarkingWorklistsHolder();
+
   // Calls the specified callback on each element of the deques and replaces
   // the element with the result of the callback. If the callback returns
   // nullptr then the element is removed from the deque.
@@ -30,14 +40,24 @@ class MarkingWorklistsHolder {
     shared_.Update(callback);
     on_hold_.Update(callback);
     embedder_.Update(callback);
+    for (auto cw : context_worklists_) {
+      cw.worklist->Update(callback);
+    }
   }
 
   MarkingWorklist* shared() { return &shared_; }
   MarkingWorklist* on_hold() { return &on_hold_; }
   EmbedderTracingWorklist* embedder() { return &embedder_; }
 
+  const std::vector<ContextWorklistPair>& context_worklists() {
+    return context_worklists_;
+  }
+
   void Clear();
   void Print();
+
+  void CreateContextWorklists(const std::vector<Address>& contexts);
+  void ReleaseContextWorklists();
 
  private:
   // Prints the stats about the global pool of the worklist.
@@ -56,6 +76,10 @@ class MarkingWorklistsHolder {
   // these objects need to be handed over to the embedder to find the full
   // transitive closure.
   EmbedderTracingWorklist embedder_;
+
+  // Per-context worklists
+  std::vector<ContextWorklistPair> context_worklists_;
+  std::vector<std::unique_ptr<MarkingWorklist>> worklists_;
 };
 
 // A thread-local view of the marking worklists.
@@ -64,24 +88,24 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   MarkingWorklists(int task_id, MarkingWorklistsHolder* holder);
 
   void Push(HeapObject object) {
-    bool success = shared_->Push(task_id_, object);
+    bool success = active_->Push(task_id_, object);
     USE(success);
     DCHECK(success);
   }
 
-  bool Pop(HeapObject* object) { return shared_->Pop(task_id_, object); }
+  bool Pop(HeapObject* object) {
+    if (active_->Pop(task_id_, object)) return true;
+    if (!per_context_mode_) return false;
+    return PopContext(object);
+  }
 
   void PushOnHold(HeapObject object) {
-    DCHECK_NE(kMainThreadTask, task_id_);
     bool success = on_hold_->Push(task_id_, object);
     USE(success);
     DCHECK(success);
   }
 
-  bool PopOnHold(HeapObject* object) {
-    DCHECK_EQ(kMainThreadTask, task_id_);
-    return on_hold_->Pop(task_id_, object);
-  }
+  bool PopOnHold(HeapObject* object) { return on_hold_->Pop(task_id_, object); }
 
   void PushEmbedder(HeapObject object) {
     bool success = embedder_->Push(task_id_, object);
@@ -99,11 +123,27 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   void MergeOnHold();
   void ShareWorkIfGlobalPoolIsEmpty();
 
+  // Support for per-context worklists.
+  Address Context() { return active_context_; }
+  Address SwitchToContext(Address context) {
+    if (context == active_context_) return context;
+    return SwitchToContextSlow(context);
+  }
+  void SwitchToShared() { SwitchToContext(kSharedContext); }
+
  private:
+  const Address kSharedContext = 0;
+  bool PopContext(HeapObject* object);
+  Address SwitchToContextSlow(Address context);
   MarkingWorklist* shared_;
   MarkingWorklist* on_hold_;
   EmbedderTracingWorklist* embedder_;
+  MarkingWorklist* active_;
+  Address active_context_;
   int task_id_;
+  bool per_context_mode_;
+  std::vector<ContextWorklistPair> context_worklists_;
+  std::unordered_map<Address, MarkingWorklist*> worklist_by_context_;
 };
 
 }  // namespace internal
