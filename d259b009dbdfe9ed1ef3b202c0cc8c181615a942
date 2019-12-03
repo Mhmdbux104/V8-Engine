@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f01acbf8_1877d739",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "Can you add disassembly support for this, and add this instruction to test-disasm-x64.cc?",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a2734c_d824efef",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "I think we should also DCHECK_EQ(0, size % 4) here, because the code below depends on that.",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e26810_acf62720",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "Same here: DCHECK_EQ(0, size % 4);",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b6f1dd_a596d8f8",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "nit: it would be marginally faster to do\nDCHECK_GE(12, remainder);\nswitch (remainder / 4) {...}",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1310eb8b_28d4c1f9",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "Same here: DCHECK_EQ(0, size % 4);",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5684ed0_886eb7e0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "Can\u0027t we get this value from the stack (offset of the last element after the loop) instead of computing it in this loop?",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27d8877_d926373a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac8894a0_8aa737a3",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "repstosq should be updated to repstob here.",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 73
+      },
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e627745_1f632585",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-03T15:18:31Z",
+      "side": 1,
+      "message": "I am wondering if using repstosl would have better performance? At least the immediate would be smaller. And since you need to add an instruction anyway...",
+      "revId": "d259b009dbdfe9ed1ef3b202c0cc8c181615a942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
