@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fe2b70b5_f79bad3a",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-12-03T07:59:20Z",
+      "side": 1,
+      "message": "Yes, because terminateExecution will request termination. That means that blink can\u0027t re-enter V8 after termination has been requested without triggering a termination exception. The point of this flag is that it allows V8 to be entered, but throws a termination exception once we start resuming the paused code.",
+      "parentUuid": "4428df0b_26a7227e",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef9065ee_2f3e658f",
         "filename": "include/v8-inspector.h",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2019-12-02T17:59:14Z",
       "side": 1,
       "message": "My question on whether we need this option in the protocol (as opposed to just here in C++ api) still stands. Perhaps we should just expose terminateExecution here and we\u0027ll be fine?",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb187fb_01aa2253",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-12-03T07:59:20Z",
+      "side": 1,
+      "message": "See the answer in my other comment and the discussion in the design doc: Where would you want to call terminateExecution?",
+      "parentUuid": "ef9065ee_2f3e658f",
       "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
