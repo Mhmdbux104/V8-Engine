@@ -504,9 +504,9 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
     // example, that does not prevent hoisting of the function in
     // `{ let e; try {} catch (e) { function e(){} } }`
     do {
-      var = query_scope->LookupInScopeOrScopeInfo(name, outer_scope_);
-      if (var != nullptr) {
-        should_hoist = !IsLexicalVariableMode(var->mode());
+      var = query_scope->LookupInScopeOrScopeInfo(name, nullptr);
+      if (var != nullptr && IsLexicalVariableMode(var->mode())) {
+        should_hoist = false;
         break;
       }
       query_scope = query_scope->outer_scope();

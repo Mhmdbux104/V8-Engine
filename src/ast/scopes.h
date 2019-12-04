@@ -558,13 +558,12 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   Variable* LookupInScopeOrScopeInfo(const AstRawString* name, Scope* cache) {
     Variable* var = variables_.Lookup(name);
     if (var != nullptr || scope_info_.is_null()) return var;
-    DCHECK_NOT_NULL(cache);
-    return LookupInScopeInfo(name, cache);
+    return LookupInScopeInfo(name, cache != nullptr ? cache : this);
   }
 
   Variable* LookupForTesting(const AstRawString* name) {
     for (Scope* scope = this; scope != nullptr; scope = scope->outer_scope()) {
-      Variable* var = scope->LookupInScopeOrScopeInfo(name, this);
+      Variable* var = scope->LookupInScopeOrScopeInfo(name, nullptr);
       if (var != nullptr) return var;
     }
     return nullptr;
