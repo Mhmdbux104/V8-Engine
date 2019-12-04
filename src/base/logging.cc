@@ -12,6 +12,12 @@
 #include "src/base/debug/stack_trace.h"
 #include "src/base/platform/platform.h"
 
+// TODO(skyostil): Figure out where to put this.
+#ifdef V8_USE_PERFETTO
+#include "src/tracing/trace-event.h"
+PERFETTO_TRACK_EVENT_STATIC_STORAGE()
+#endif  // V8_USE_PERFETTO
+
 namespace v8 {
 namespace base {
 

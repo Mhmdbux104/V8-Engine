@@ -8,7 +8,91 @@
 #include <stddef.h>
 #include <memory>
 
+#ifdef V8_USE_PERFETTO
+
+#include "perfetto/tracing.h"
+
+PERFETTO_DEFINE_CATEGORIES(
+  PERFETTO_CATEGORY(devtools.timeline),
+  PERFETTO_CATEGORY(V8.HandleInterrupts),
+  PERFETTO_CATEGORY(v8),
+  PERFETTO_CATEGORY(v8.wasm),
+  PERFETTO_CATEGORY(v8.gc),
+  PERFETTO_CATEGORY(v8.execute),
+  PERFETTO_CATEGORY(v8.compile),
+  PERFETTO_CATEGORY(v8.runtime))
+
+#define TRACE_EVENT_NOOP(cat, name, ...) \
+  do {                                   \
+    (void)(cat);                         \
+    (void)(name);                        \
+  } while (false)
+
+#define TRACE_EVENT0(...) TRACE_EVENT(__VA_ARGS__)
+#define TRACE_EVENT1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+
+#define TRACE_EVENT_BEGIN0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_END0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_END1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+
+#define TRACE_EVENT_INSTANT0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_INSTANT1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_INSTANT2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+
+#define TRACE_EVENT_COPY_INSTANT0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_COPY_INSTANT2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+
+#define TRACE_EVENT_SCOPE_THREAD 0
+#define TRACE_EVENT_SCOPE_GLOBAL 0
+
+#define TRACE_EVENT_SAMPLE_WITH_ID1(...)
+
+#define TRACE_DISABLED_BY_DEFAULT(X) X
+#define TRACE_EVENT_CATEGORY_GROUP_ENABLED(X, s) *(s) = false
+
+// Test only
+#define TRACE_EVENT_BEGIN1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_BEGIN2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_END2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_WITH_FLOW0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_ASYNC_BEGIN0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_ASYNC_END0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_INSTANT_WITH_TIMESTAMP0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_INSTANT_WITH_TIMESTAMP1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_MARK_WITH_TIMESTAMP2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_COPY_NESTABLE_ASYNC_BEGIN_WITH_TIMESTAMP0(...) \
+  TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_COPY_NESTABLE_ASYNC_END_WITH_TIMESTAMP0(...) \
+  TRACE_EVENT_NOOP(__VA_ARGS__)
+
+// Probably unneeded.
+#define TRACE_EVENT_PHASE_END 0
+#define TRACE_EVENT_PHASE_BEGIN 0
+#define TRACE_EVENT_PHASE_COMPLETE 0
+#define TRACE_EVENT_PHASE_ASYNC_BEGIN 0
+#define TRACE_EVENT_PHASE_ASYNC_END 0
+
+#define TRACE_VALUE_TYPE_BOOL 0
+#define TRACE_VALUE_TYPE_INT 1
+#define TRACE_VALUE_TYPE_UINT 2
+#define TRACE_VALUE_TYPE_DOUBLE 3
+#define TRACE_VALUE_TYPE_POINTER 4
+#define TRACE_VALUE_TYPE_STRING 5
+#define TRACE_VALUE_TYPE_COPY_STRING 6
+#define TRACE_VALUE_TYPE_CONVERTABLE 7
+
+#define TRACE_EVENT_FLAG_NONE 0
+#define TRACE_EVENT_FLAG_MANGLE_ID 0
+#define TRACE_EVENT_FLAG_COPY 0
+#define TRACE_EVENT_FLAG_HAS_ID 0
+#define TRACE_EVENT_FLAG_FLOW_IN 0
+#define TRACE_EVENT_FLAG_FLOW_OUT 0
+
+#else  // V8_USE_PERFETTO
 #include "base/trace_event/common/trace_event_common.h"
+#endif  // V8_USE_PERFETTO
+
 #include "include/v8-platform.h"
 #include "src/base/atomicops.h"
 #include "src/base/macros.h"
