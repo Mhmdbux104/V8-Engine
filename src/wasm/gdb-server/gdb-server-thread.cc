@@ -74,6 +74,11 @@ void GdbServerThread::Run() {
   transport_ = socket_binding.CreateTransport();
   target_ = std::make_unique<Target>(gdb_server_);
 
+  if (FLAG_wasm_pause_waiting_for_debugger) {
+    TRACE_GDB_REMOTE("Paused, waiting for a debugger to attach...\n");
+    gdb_server_->Suspend();
+  }
+
   // Here we have completed the initialization, and the thread that called
   // {StartAndInitialize} may resume execution.
   start_semaphore_.Signal();
