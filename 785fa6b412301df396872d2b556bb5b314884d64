@@ -34,6 +34,23 @@
       "revId": "785fa6b412301df396872d2b556bb5b314884d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d9b042f_3ddb37b6",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-12-04T16:52:58Z",
+      "side": 1,
+      "message": "Hello Zhi, \n\"remainder\" is defined inside the above \"if statement\" hence we get compilation errors. \nShould it be moved outside of the statement or should a different variable be used?",
+      "revId": "785fa6b412301df396872d2b556bb5b314884d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
