@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21db9297_f0698024",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "Is this correct? This is at least confusing. Is kTaggedSize always the word size?",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 56
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12c6c9b_9a6114a6",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "What is the purpose of this?",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f2ab77_23e03907",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "This is not very readable. Can we at least name one constructor here (and below) or pull one expression out and assign it to a variable?",
+      "range": {
+        "startLine": 1275,
+        "startChar": 35,
+        "endLine": 1275,
+        "endChar": 49
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc22d3fa_15597021",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 1288,
+        "startChar": 35,
+        "endLine": 1288,
+        "endChar": 49
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63bbeb7a_21b09102",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 1356,
+        "startChar": 15,
+        "endLine": 1356,
+        "endChar": 38
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b653d6_f4ba133b",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1435,
+        "startChar": 35,
+        "endLine": 1435,
+        "endChar": 58
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533e71d9_a07cf23e",
+        "filename": "src/torque/instructions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that we need special handling for UninitializedHeapObjectType in some places. What is the semantics of CreateFieldReference with an UninitializedHeapObject input at the top of the stack here?",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 3
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96ababf_ac472947",
+        "filename": "src/torque/instructions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "Please add a one line comment why you call this here without using the result.",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 46
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5350be8c_6bf192e9",
+        "filename": "src/torque/types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-04T11:00:40Z",
+      "side": 1,
+      "message": "Why is size_ optional? Is there a need to distinguish base::nullopt and size_ \u003d\u003d 0? What does it even mean for a class to have no size?",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 607,
+        "endChar": 31
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
