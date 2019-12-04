@@ -16,6 +16,24 @@
       "revId": "785fa6b412301df396872d2b556bb5b314884d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63d65fa_e3a59593",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-12-04T15:50:36Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, fixed in https://crrev.com/c/1950225",
+      "parentUuid": "68665964_94d10b3d",
+      "revId": "785fa6b412301df396872d2b556bb5b314884d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
