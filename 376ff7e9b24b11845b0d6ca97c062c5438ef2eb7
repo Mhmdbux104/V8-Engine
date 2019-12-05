@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "200f527b_52214779",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4996,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-12-05T12:12:04Z",
+      "side": 0,
+      "message": "Bitcasting twice for no good reason.",
+      "range": {
+        "startLine": 4995,
+        "startChar": 0,
+        "endLine": 4996,
+        "endChar": 42
+      },
+      "revId": "376ff7e9b24b11845b0d6ca97c062c5438ef2eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bed2bc3_0d2c655c",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-12-05T12:12:04Z",
+      "side": 0,
+      "message": "Not needed (same as below).",
+      "range": {
+        "startLine": 450,
+        "startChar": 23,
+        "endLine": 450,
+        "endChar": 47
+      },
+      "revId": "376ff7e9b24b11845b0d6ca97c062c5438ef2eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f40efcef_79875279",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-12-05T12:12:04Z",
+      "side": 0,
+      "message": "We are not adding ChangeTaggedToCompressed before Stores any more (only before Word32Equal and in CSA).\n\nSame with the changes in memory optimizer.",
+      "range": {
+        "startLine": 405,
+        "startChar": 6,
+        "endLine": 407,
+        "endChar": 0
+      },
+      "revId": "376ff7e9b24b11845b0d6ca97c062c5438ef2eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
