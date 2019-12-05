@@ -742,6 +742,8 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
     chunk->code_object_registry_ = nullptr;
   }
 
+  chunk->possibly_empty_buckets_.Initialize();
+
   return chunk;
 }
 
@@ -853,6 +855,7 @@ void Page::MergeOldToNewRememberedSets() {
         },
         SlotSet::KEEP_EMPTY_BUCKETS);
 
+    PrintF("ReleaseSlotSet from MergeOldToNewRememberedSets\n");
     ReleaseSlotSet<OLD_TO_NEW>();
   }
 
@@ -1373,6 +1376,7 @@ bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
 // MemoryChunk implementation
 
 void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
+  PrintF("ReleaseAllocatedMemoryNeededForWritableChunk: START\n");
   if (mutex_ != nullptr) {
     delete mutex_;
     mutex_ = nullptr;
@@ -1386,6 +1390,7 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
     code_object_registry_ = nullptr;
   }
 
+  possibly_empty_buckets_.Release();
   ReleaseSlotSet<OLD_TO_NEW>();
   ReleaseSweepingSlotSet();
   ReleaseSlotSet<OLD_TO_OLD>();
@@ -1396,6 +1401,7 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
 
   if (local_tracker_ != nullptr) ReleaseLocalTracker();
   if (young_generation_bitmap_ != nullptr) ReleaseYoungGenerationBitmap();
+  PrintF("ReleaseAllocatedMemoryNeededForWritableChunk: FINISH\n");
 }
 
 void MemoryChunk::ReleaseAllAllocatedMemory() {
@@ -1425,7 +1431,7 @@ SlotSet* MemoryChunk::AllocateSlotSet(SlotSet** slot_set) {
   SlotSet* old_slot_set = base::AsAtomicPointer::AcquireRelease_CompareAndSwap(
       slot_set, nullptr, new_slot_set);
   if (old_slot_set != nullptr) {
-    SlotSet::Delete(new_slot_set, buckets());
+    SlotSet::Delete(this, new_slot_set, buckets());
     new_slot_set = old_slot_set;
   }
   DCHECK(new_slot_set);
@@ -1437,16 +1443,18 @@ template void MemoryChunk::ReleaseSlotSet<OLD_TO_OLD>();
 
 template <RememberedSetType type>
 void MemoryChunk::ReleaseSlotSet() {
-  ReleaseSlotSet(&slot_set_[type]);
+  ReleaseSlotSet(&slot_set_[type],
+                 type == OLD_TO_NEW ? "old-to-new" : "old-to-old");
 }
 
 void MemoryChunk::ReleaseSweepingSlotSet() {
-  ReleaseSlotSet(&sweeping_slot_set_);
+  ReleaseSlotSet(&sweeping_slot_set_, "sweeping");
 }
 
-void MemoryChunk::ReleaseSlotSet(SlotSet** slot_set) {
+void MemoryChunk::ReleaseSlotSet(SlotSet** slot_set, const char* name) {
+  PrintF("ReleaseSlotSet %s: chunk=%p slot_set=%p\n", name, this, *slot_set);
   if (*slot_set) {
-    SlotSet::Delete(*slot_set, buckets());
+    SlotSet::Delete(this, *slot_set, buckets());
     *slot_set = nullptr;
   }
 }

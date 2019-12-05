@@ -269,6 +269,15 @@ void ScavengerCollector::CollectGarbage() {
       return !page->ContainsSlots<OLD_TO_NEW>() && !page->sweeping_slot_set();
     });
 
+    PrintF("SCAVENGER: START\n");
+    RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+        heap_, [](MemoryChunk* chunk) {
+          PrintF("SCAVENGER: CHECK chunk=%p %s\n", chunk,
+                 chunk->owner()->name());
+          CHECK(chunk->possibly_empty_buckets()->IsEmpty());
+        });
+    PrintF("SCAVENGER: INITIAL CHECK SUCCEEDED\n");
+
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
         heap_, [&job](MemoryChunk* chunk) {
           job.AddItem(new PageScavengingItem(chunk));
@@ -296,6 +305,7 @@ void ScavengerCollector::CollectGarbage() {
       DCHECK(copied_list.IsEmpty());
       DCHECK(promotion_list.IsEmpty());
     }
+    PrintF("SCAVENGER: JOBS PROCESSED\n");
     {
       // Scavenge weak global handles.
       TRACE_GC(heap_->tracer(),
@@ -312,7 +322,7 @@ void ScavengerCollector::CollectGarbage() {
           ->IterateYoungWeakUnmodifiedRootsForPhantomHandles(
               &root_scavenge_visitor, &IsUnscavengedHeapObjectSlot);
     }
-
+    PrintF("SCAVENGER: WEAK GLOBAL HANDLES PROCESSED\n");
     {
       // Finalize parallel scavenging.
       TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_FINALIZE);
@@ -326,6 +336,7 @@ void ScavengerCollector::CollectGarbage() {
 
       HandleSurvivingNewLargeObjects();
     }
+    PrintF("SCAVENGER: LARGE OBJECTS PROCESSED\n");
   }
 
   {
@@ -365,19 +376,21 @@ void ScavengerCollector::CollectGarbage() {
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_FREE_REMEMBERED_SET);
     MemoryChunk* chunk;
+    PrintF("SCAVENGER: FINAL CHECK START\n");
 
     while (empty_chunks.Pop(kMainThreadId, &chunk)) {
+      PrintF("SCAVENGER: CHECK chunk=%p\n", chunk);
       RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(chunk);
     }
 
-#ifdef DEBUG
+    PrintF("SCAVENGER: FINAL CHECK IS_EMPTY\n");
+
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
         heap_, [](MemoryChunk* chunk) {
-          SlotSet* slot_set = chunk->slot_set<OLD_TO_NEW>();
-          DCHECK_IMPLIES(slot_set != nullptr,
-                         slot_set->IsPossiblyEmptyCleared());
+          CHECK(chunk->possibly_empty_buckets()->IsEmpty());
         });
-#endif
+
+    PrintF("SCAVENGER: FINAL CHECK SUCCEEDED\n");
   }
 
   // Update how much has survived scavenge.
