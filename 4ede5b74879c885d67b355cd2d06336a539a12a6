@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c36214_fe96fadc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-12-05T12:12:36Z",
+      "side": 1,
+      "message": "Unfortunately this has to be templated since the Labels themselves are templated. Is it worth the cleanup?",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 46
+      },
+      "revId": "4ede5b74879c885d67b355cd2d06336a539a12a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
