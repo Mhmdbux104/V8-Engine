@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a824241_2c9d7323",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-12-05T12:37:47Z",
+      "side": 1,
+      "message": "Can we conditionally load this if the client is configured to do so?",
+      "revId": "27af17a92413a01d46f72f843190eb74798791f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
