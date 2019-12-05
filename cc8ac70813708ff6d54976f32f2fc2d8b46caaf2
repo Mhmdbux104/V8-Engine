@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1f9d43d_20afbbe8",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3107,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-05T17:35:27Z",
+      "side": 1,
+      "message": "Great point, I chose the most awkward possible way to iterate these types.",
+      "parentUuid": "3091874a_b52df001",
+      "range": {
+        "startLine": 3097,
+        "startChar": 0,
+        "endLine": 3107,
+        "endChar": 7
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9c55de9_27243c52",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648db41d_f308b506",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-05T17:35:27Z",
+      "side": 1,
+      "message": "Good idea, thanks! Not all numeric literals are treated the same, but I\u0027ve updated to use a new int32Rule for cases that want 32-bit signed integers.",
+      "parentUuid": "f9c55de9_27243c52",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 1
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bd09858c_e37dd8bc",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-05T17:35:27Z",
+      "side": 1,
+      "message": "Agreed on both points: get\u003c0\u003e is more compact, and structs with named fields are a lot nicer than tuples.",
+      "parentUuid": "c5fc0409_b6f2342d",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ece4aec_32313756",
         "filename": "src/torque/types.cc",
         "patchSetId": 7
@@ -209,6 +281,30 @@
       "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda049d9_af2cfac8",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-05T17:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192c5bdf_df80a2ff",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 22
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
