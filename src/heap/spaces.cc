@@ -742,6 +742,8 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
     chunk->code_object_registry_ = nullptr;
   }
 
+  chunk->possibly_empty_buckets_.Initialize();
+
   return chunk;
 }
 
@@ -1386,6 +1388,7 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
     code_object_registry_ = nullptr;
   }
 
+  possibly_empty_buckets_.Release();
   ReleaseSlotSet<OLD_TO_NEW>();
   ReleaseSweepingSlotSet();
   ReleaseSlotSet<OLD_TO_OLD>();
@@ -1425,7 +1428,7 @@ SlotSet* MemoryChunk::AllocateSlotSet(SlotSet** slot_set) {
   SlotSet* old_slot_set = base::AsAtomicPointer::AcquireRelease_CompareAndSwap(
       slot_set, nullptr, new_slot_set);
   if (old_slot_set != nullptr) {
-    SlotSet::Delete(new_slot_set, buckets());
+    SlotSet::Delete(this, new_slot_set, buckets());
     new_slot_set = old_slot_set;
   }
   DCHECK(new_slot_set);
@@ -1446,7 +1449,7 @@ void MemoryChunk::ReleaseSweepingSlotSet() {
 
 void MemoryChunk::ReleaseSlotSet(SlotSet** slot_set) {
   if (*slot_set) {
-    SlotSet::Delete(*slot_set, buckets());
+    SlotSet::Delete(this, *slot_set, buckets());
     *slot_set = nullptr;
   }
 }

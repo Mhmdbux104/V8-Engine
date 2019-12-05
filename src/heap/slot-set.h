@@ -23,6 +23,103 @@ namespace internal {
 
 enum SlotCallbackResult { KEEP_SLOT, REMOVE_SLOT };
 
+// Possibly empty buckets (buckets that do not contain any slots) are discovered
+// by the scavenger. Buckets might become non-empty when promoting objects later
+// or in another thread, so all those buckets need to be revisited.
+// Track possibly empty buckets within a SlotSet in this data structure. The
+// class contains a word-sized bitmap, in case more bits are needed the bitmap
+// is replaced with a pointer to a malloc-allocated bitmap.
+class PossiblyEmptyBuckets {
+ public:
+  PossiblyEmptyBuckets() : bitmap_(kNullAddress) {}
+  PossiblyEmptyBuckets(PossiblyEmptyBuckets&& other) V8_NOEXCEPT
+      : bitmap_(other.bitmap_) {
+    other.bitmap_ = kNullAddress;
+  }
+
+  ~PossiblyEmptyBuckets() { Release(); }
+
+  void Initialize() { bitmap_ = kNullAddress; }
+
+  void Release() {
+    if (IsAllocated()) {
+      AlignedFree(BitmapArray());
+    }
+    bitmap_ = kNullAddress;
+    DCHECK(!IsAllocated());
+  }
+
+  void Insert(size_t bucket_index, size_t buckets) {
+    if (IsAllocated()) {
+      InsertAllocated(bucket_index);
+      // } else if (bucket_index + 1 < kBitsPerWord) {
+      //   bitmap_ |= static_cast<uintptr_t>(1) << (bucket_index + 1);
+    } else {
+      Allocate(buckets);
+      InsertAllocated(bucket_index);
+    }
+  }
+
+  bool Contains(size_t bucket_index) {
+    if (IsAllocated()) {
+      size_t word_idx = bucket_index / kBitsPerWord;
+      uintptr_t* word = BitmapArray() + word_idx;
+      return *word &
+             (static_cast<uintptr_t>(1) << (bucket_index % kBitsPerWord));
+      // } else if (bucket_index + 1 < kBitsPerWord) {
+      //   return bitmap_ & (static_cast<uintptr_t>(1) << (bucket_index + 1));
+    } else {
+      return false;
+    }
+  }
+
+  bool IsEmpty() { return bitmap_ == kNullAddress; }
+
+ private:
+  Address bitmap_;
+  static const Address kPointerTag = 1;
+  static const int kWordSize = sizeof(uintptr_t);
+  static const int kBitsPerWord = kWordSize * kBitsPerByte;
+
+  bool IsAllocated() { return bitmap_ & kPointerTag; }
+
+  void Allocate(size_t buckets) {
+    DCHECK(!IsAllocated());
+    size_t words = WordsForBuckets(buckets);
+    DCHECK_GE(words, 1);
+    uintptr_t* ptr = reinterpret_cast<uintptr_t*>(
+        AlignedAlloc(words * kWordSize, kSystemPointerSize));
+    ptr[0] = 0;  // bitmap_ >> 1;
+
+    for (size_t word_idx = 1; word_idx < words; word_idx++) {
+      ptr[word_idx] = 0;
+    }
+    bitmap_ = reinterpret_cast<Address>(ptr) + kPointerTag;
+    DCHECK(IsAllocated());
+  }
+
+  void InsertAllocated(size_t bucket_index) {
+    DCHECK(IsAllocated());
+    size_t word_idx = bucket_index / kBitsPerWord;
+    uintptr_t* word = BitmapArray() + word_idx;
+    *word |= static_cast<uintptr_t>(1) << (bucket_index % kBitsPerWord);
+  }
+
+  static size_t WordsForBuckets(size_t buckets) {
+    return (buckets + kBitsPerWord - 1) / kBitsPerWord;
+  }
+
+  uintptr_t* BitmapArray() {
+    DCHECK(IsAllocated());
+    return reinterpret_cast<uintptr_t*>(bitmap_ & ~kPointerTag);
+  }
+
+  DISALLOW_COPY_AND_ASSIGN(PossiblyEmptyBuckets);
+};
+
+STATIC_ASSERT(std::is_standard_layout<PossiblyEmptyBuckets>::value);
+STATIC_ASSERT(sizeof(PossiblyEmptyBuckets) == kSystemPointerSize);
+
 // Data structure for maintaining a set of slots in a standard (non-large)
 // page.
 // The data structure assumes that the slots are pointer size aligned and
@@ -35,64 +132,56 @@ class SlotSet {
     KEEP_EMPTY_BUCKETS   // An empty bucket will be kept.
   };
 
-  enum class PossiblyEmpty : uint8_t {
-    kYes,       // Bucket is non-null but might be empty.
-    kNoOrNull,  // Bucket is null or cannot be empty.
-  };
-
   SlotSet() = delete;
 
   static SlotSet* Allocate(size_t buckets) {
-    //  SlotSet* slot_set ----------------------+
-    //                                          |
-    //                                          v
-    // +----------------------+-----------------+-------------------------+
-    // | possibly empty array | initial buckets |     buckets array       |
-    // +----------------------+-----------------+-------------------------+
-    //    1 byte * buckets       pointer-sized    pointer-sized * buckets
+    //  SlotSet* slot_set --+
+    //                      |
+    //                      v
+    //    +-----------------+-------------------------+
+    //    | initial buckets |     buckets array       |
+    //    +-----------------+-------------------------+
+    //       pointer-sized    pointer-sized * buckets
     //
     //
     // The SlotSet pointer points to the beginning of the buckets array for
     // faster access in the write barrier. The number of buckets is needed for
     // calculating the size of this data structure.
-    // Since pages can shrink we also store the initial_buckets size.
-    //
-    size_t possibly_empty_array_size = PossiblyEmptyArraySize(buckets);
     size_t buckets_size = buckets * sizeof(Bucket*);
-    size_t size =
-        possibly_empty_array_size + kInitialBucketsSize + buckets_size;
+    size_t size = kInitialBucketsSize + buckets_size;
     void* allocation = AlignedAlloc(size, kSystemPointerSize);
     SlotSet* slot_set = reinterpret_cast<SlotSet*>(
-        reinterpret_cast<uint8_t*>(allocation) + possibly_empty_array_size +
-        kInitialBucketsSize);
+        reinterpret_cast<uint8_t*>(allocation) + kInitialBucketsSize);
     DCHECK(
         IsAligned(reinterpret_cast<uintptr_t>(slot_set), kSystemPointerSize));
+#ifdef DEBUG
     *slot_set->initial_buckets() = buckets;
+#endif
     for (size_t i = 0; i < buckets; i++) {
       *slot_set->bucket(i) = nullptr;
-      *slot_set->possibly_empty(i) = PossiblyEmpty::kNoOrNull;
     }
     return slot_set;
   }
 
-  static void Delete(SlotSet* slot_set, size_t buckets) {
+  static void Delete(MemoryChunk* chunk, SlotSet* slot_set, size_t buckets) {
     if (slot_set == nullptr) return;
 
+    PrintF("SlotSet::Delete chunk=%p slot_set=%p buckets=%zu\n", chunk,
+           slot_set, buckets);
+
     for (size_t i = 0; i < buckets; i++) {
-      slot_set->ReleaseBucket(i);
+      slot_set->ReleaseBucket(chunk, buckets, i);
     }
 
+#ifdef DEBUG
     size_t initial_buckets = *slot_set->initial_buckets();
 
-#ifdef DEBUG
     for (size_t i = buckets; i < initial_buckets; i++) {
       DCHECK_NULL(*slot_set->bucket(i));
     }
 #endif
 
-    size_t possibly_empty_array_size = PossiblyEmptyArraySize(initial_buckets);
-    AlignedFree(reinterpret_cast<uint8_t*>(slot_set) - kInitialBucketsSize -
-                possibly_empty_array_size);
+    AlignedFree(reinterpret_cast<uint8_t*>(slot_set) - kInitialBucketsSize);
   }
 
   static size_t BucketsForSize(size_t size) {
@@ -154,8 +243,8 @@ class SlotSet {
 
   // The slot offsets specify a range of slots at addresses:
   // [page_start_ + start_offset ... page_start_ + end_offset).
-  void RemoveRange(size_t start_offset, size_t end_offset, size_t buckets,
-                   EmptyBucketMode mode) {
+  void RemoveRange(MemoryChunk* chunk, size_t start_offset, size_t end_offset,
+                   size_t buckets, EmptyBucketMode mode) {
     CHECK_LE(end_offset, buckets * kBitsPerBucket * kTaggedSize);
     DCHECK_LE(start_offset, end_offset);
     size_t start_bucket;
@@ -193,15 +282,17 @@ class SlotSet {
     DCHECK(current_bucket == end_bucket ||
            (current_bucket < end_bucket && current_cell == 0));
     while (current_bucket < end_bucket) {
-      if (mode == FREE_EMPTY_BUCKETS) {
-        ReleaseBucket(current_bucket);
-      } else {
-        DCHECK(mode == KEEP_EMPTY_BUCKETS);
-        bucket = LoadBucket(current_bucket);
-        if (bucket != nullptr) {
-          ClearBucket(bucket, 0, kCellsPerBucket);
-        }
+      // if (mode == FREE_EMPTY_BUCKETS) {
+      //   PrintF("FREE: (RemoveRange) chunk=%p bucket_index=%zu buckets=%zu\n",
+      //          chunk, current_bucket, buckets);
+      //   ReleaseBucket(current_bucket);
+      // } else {
+      //   DCHECK(mode == KEEP_EMPTY_BUCKETS);
+      bucket = LoadBucket(current_bucket);
+      if (bucket != nullptr) {
+        ClearBucket(bucket, 0, kCellsPerBucket);
       }
+      // }
       current_bucket++;
     }
     // All buckets between start_bucket and end_bucket are cleared.
@@ -247,12 +338,13 @@ class SlotSet {
   template <typename Callback>
   size_t Iterate(Address chunk_start, size_t buckets, Callback callback,
                  EmptyBucketMode mode) {
-    return Iterate(chunk_start, buckets, callback,
-                   [this, mode](size_t bucket_index) {
-                     if (mode == EmptyBucketMode::FREE_EMPTY_BUCKETS) {
-                       ReleaseBucket(bucket_index);
-                     }
-                   });
+    return Iterate(chunk_start, buckets, callback, [](size_t bucket_index) {
+      // if (mode == EmptyBucketMode::FREE_EMPTY_BUCKETS) {
+      //   PrintF("FREE: (Iterate) chunk=%zx bucket_index=%zu buckets=%zu\n",
+      //          chunk_start, bucket_index, buckets);
+      //   ReleaseBucket(bucket_index);
+      // }
+    });
   }
 
   // Similar to Iterate but marks potentially empty buckets internally. Stores
@@ -260,14 +352,16 @@ class SlotSet {
   // Assumes that the possibly empty-array was already cleared by
   // CheckPossiblyEmptyBuckets.
   template <typename Callback>
-  size_t IterateAndTrackEmptyBuckets(Address chunk_start, size_t buckets,
-                                     Callback callback,
-                                     bool* empty_bucket_found) {
-    return Iterate(chunk_start, buckets, callback,
-                   [this, empty_bucket_found](size_t bucket_index) {
-                     *possibly_empty(bucket_index) = PossiblyEmpty::kYes;
-                     *empty_bucket_found = true;
-                   });
+  size_t IterateAndTrackEmptyBuckets(
+      Address chunk_start, size_t buckets, Callback callback,
+      PossiblyEmptyBuckets* possibly_empty_buckets) {
+    return Iterate(
+        chunk_start, buckets, callback,
+        [chunk_start, possibly_empty_buckets, buckets](size_t bucket_index) {
+          PrintF("INSERT: chunk=%zx bucket_index=%zu buckets=%zu\n",
+                 chunk_start, bucket_index, buckets);
+          possibly_empty_buckets->Insert(bucket_index, buckets);
+        });
   }
 
   bool FreeEmptyBuckets(size_t buckets) {
@@ -283,40 +377,33 @@ class SlotSet {
 
   // Check whether possibly empty buckets are really empty. Empty buckets are
   // freed and the possibly empty state is cleared for all buckets.
-  bool CheckPossiblyEmptyBuckets(size_t buckets) {
+  bool CheckPossiblyEmptyBuckets(MemoryChunk* chunk, size_t buckets,
+                                 PossiblyEmptyBuckets* possibly_empty_buckets) {
     bool empty = true;
     for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
       Bucket* bucket = LoadBucket<AccessMode::NON_ATOMIC>(bucket_index);
       if (bucket) {
-        if (*possibly_empty(bucket_index) == PossiblyEmpty::kYes) {
+        if (possibly_empty_buckets->Contains(bucket_index)) {
           if (bucket->IsEmpty()) {
-            ReleaseBucket<AccessMode::NON_ATOMIC>(bucket_index);
+            // ReleaseBucket<AccessMode::NON_ATOMIC>(bucket_index);
           } else {
             empty = false;
           }
-          *possibly_empty(bucket_index) = PossiblyEmpty::kNoOrNull;
         } else {
           empty = false;
         }
+      } else if (possibly_empty_buckets->Contains(bucket_index)) {
+        PrintF("CRASH: chunk=%p bucket_index=%zu buckets=%zu\n", chunk,
+               bucket_index, buckets);
+        DCHECK(!possibly_empty_buckets->Contains(bucket_index));
       } else {
-        DCHECK_EQ(*possibly_empty(bucket_index), PossiblyEmpty::kNoOrNull);
+        DCHECK(!possibly_empty_buckets->Contains(bucket_index));
       }
     }
+
+    possibly_empty_buckets->Release();
 
     return empty;
-  }
-
-  // Check wether all possibly empty entries are cleared. Only used
-  // for testing in debug-builds.
-  bool IsPossiblyEmptyCleared() {
-    size_t buckets = *initial_buckets();
-    for (size_t bucket_index = 0; bucket_index < buckets; bucket_index++) {
-      if (*possibly_empty(bucket_index) != PossiblyEmpty::kNoOrNull) {
-        return false;
-      }
-    }
-
-    return true;
   }
 
   static const int kCellsPerBucket = 32;
@@ -424,7 +511,7 @@ class SlotSet {
     Bucket* bucket = LoadBucket<AccessMode::NON_ATOMIC>(bucket_index);
     if (bucket != nullptr) {
       if (bucket->IsEmpty()) {
-        ReleaseBucket<AccessMode::NON_ATOMIC>(bucket_index);
+        // ReleaseBucket<AccessMode::NON_ATOMIC>(bucket_index);
       } else {
         return false;
       }
@@ -444,7 +531,9 @@ class SlotSet {
   }
 
   template <AccessMode access_mode = AccessMode::ATOMIC>
-  void ReleaseBucket(size_t bucket_index) {
+  void ReleaseBucket(MemoryChunk* chunk, size_t buckets, size_t bucket_index) {
+    PrintF("RELEASE: chunk=%p bucket_index=%zu buckets=%zu\n", chunk,
+           bucket_index, buckets);
     Bucket* bucket = LoadBucket<access_mode>(bucket_index);
     StoreBucket<access_mode>(bucket_index, nullptr);
     delete bucket;
@@ -500,20 +589,15 @@ class SlotSet {
     *bit_index = static_cast<int>(slot & (kBitsPerCell - 1));
   }
 
-  static size_t PossiblyEmptyArraySize(size_t buckets) {
-    return (sizeof(PossiblyEmpty) * buckets + (kSystemPointerSize - 1)) /
-           kSystemPointerSize * kSystemPointerSize;
-  }
-
   Bucket** buckets() { return reinterpret_cast<Bucket**>(this); }
   Bucket** bucket(size_t bucket_index) { return buckets() + bucket_index; }
-  PossiblyEmpty* possibly_empty(size_t bucket_index) {
-    return reinterpret_cast<PossiblyEmpty*>(buckets()) - kInitialBucketsSize -
-           1 - bucket_index;
-  }
 
+#ifdef DEBUG
   size_t* initial_buckets() { return reinterpret_cast<size_t*>(this) - 1; }
   static const int kInitialBucketsSize = sizeof(size_t);
+#else
+  static const int kInitialBucketsSize = 0;
+#endif
 };
 
 STATIC_ASSERT(std::is_standard_layout<SlotSet>::value);
