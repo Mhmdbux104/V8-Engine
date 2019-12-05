@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81166d24_e01d871f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-12-05T12:28:51Z",
+      "side": 1,
+      "message": "I think you need to add it at least to all the places that call https://cs.chromium.org/chromium/src/v8/src/execution/isolate.cc?l\u003d3800\u0026rcl\u003d69827db645fcece065bf16a795a4ec8d3a51057f, since otherwise you won\u0027t go through all the right places. This also isn\u0027t enough: If there is an element on the prototype chain (or has been? It\u0027s an array with length\u003e0?) we shouldn\u0027t use the enumeration cache since we won\u0027t be triggered when elements are added.\n\nCan we rely on NO_ELEMENTS elements kinds for prototypes and simply not do this if we have anything else than NO_ELEMENTS? (Perhaps this needs changes in itself).\n\nOverall this isn\u0027t as simple as these 3 lines unfortunately... (That\u0027s why I reverted.)",
+      "revId": "5e9a5572076be4e01a47e20b9bde8ade15380731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
