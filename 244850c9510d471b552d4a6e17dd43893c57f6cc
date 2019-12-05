@@ -16,6 +16,24 @@
       "revId": "244850c9510d471b552d4a6e17dd43893c57f6cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de51a68_d701452f",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-12-05T23:31:48Z",
+      "side": 1,
+      "message": "My understanding is that, yes, it would, because each Heap still has its own, separate “ReadOnlyRoots” object, but I might be mistaken about that.\n\nIf we document something, it should probably be that it’s unsafe to compare values from different Isolates, right?",
+      "parentUuid": "c30d1626_6b4f2104",
+      "revId": "244850c9510d471b552d4a6e17dd43893c57f6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
