@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c30d1626_6b4f2104",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1385074
+      },
+      "writtenOn": "2019-12-05T23:24:42Z",
+      "side": 1,
+      "message": "Completely uneducated question here, but would it return `false` for two `undefined`, each in different V8 isolate?",
+      "revId": "244850c9510d471b552d4a6e17dd43893c57f6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
