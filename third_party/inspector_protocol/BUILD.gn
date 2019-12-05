@@ -22,6 +22,8 @@ v8_source_set("crdtp") {
     "crdtp/span.h",
     "crdtp/status.cc",
     "crdtp/status.h",
+    "crdtp/serializable.h",
+    "crdtp/serializable.cc",
   ]
   configs = [ ":crdtp_config" ]
   deps = [
