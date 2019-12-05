@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c55de9_27243c52",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-05T11:00:34Z",
+      "side": 1,
+      "message": "I think we should integrate this into the Rule for decimalLiteral and have it return an integral type instead of a string.",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 1
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d25e1d32_4fa208d2",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-05T11:00:34Z",
+      "side": 1,
+      "message": "Why the additional keyword?",
+      "range": {
+        "startLine": 1803,
+        "startChar": 67,
+        "endLine": 1803,
+        "endChar": 79
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e1edc64_6fc97b9b",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-05T11:00:34Z",
+      "side": 1,
+      "message": "Is there a reason we require an additional \u0027struct\u0027 keyword after \u0027bitfield\u0027?",
+      "range": {
+        "startLine": 2104,
+        "startChar": 31,
+        "endLine": 2104,
+        "endChar": 46
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5fc0409_b6f2342d",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-05T11:00:34Z",
+      "side": 1,
+      "message": "How about\nsize_t size \u003d std::get\u003c0\u003e(*opt_size);\nor even\nconst size_t size \u003d 8 * std::get\u003c0\u003e(*opt_size);\n\nI think it would be nicer to have SizeOf return a small struct (like the one we use for name_and_type) instead of a 2-value tuple. No need to change now, but what do you think about that in general if I\u0027d change this?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ece4aec_32313756",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-05T11:00:34Z",
+      "side": 1,
+      "message": "return std::string(\"bitfield struct \") + name();",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 22
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
