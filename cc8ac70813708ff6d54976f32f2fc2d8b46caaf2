@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3091874a_b52df001",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-05T11:20:16Z",
+      "side": 1,
+      "message": "Instead of this, you could also iterate TypeOracle::bit_field_struct_types_, no? I think it\u0027s pretty clean to expose such lists of all types in TypeOracle with some suitable getter, then we don\u0027t need to worry about repetitions.",
+      "range": {
+        "startLine": 3097,
+        "startChar": 0,
+        "endLine": 3107,
+        "endChar": 7
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9c55de9_27243c52",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 7
@@ -48,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "b02c825c_8a42e726",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-05T11:20:16Z",
+      "side": 1,
+      "message": "To make it clear what the preceding number means.",
+      "parentUuid": "d25e1d32_4fa208d2",
+      "range": {
+        "startLine": 1803,
+        "startChar": 67,
+        "endLine": 1803,
+        "endChar": 79
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e1edc64_6fc97b9b",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 7
@@ -59,6 +106,30 @@
       "writtenOn": "2019-12-05T11:00:34Z",
       "side": 1,
       "message": "Is there a reason we require an additional \u0027struct\u0027 keyword after \u0027bitfield\u0027?",
+      "range": {
+        "startLine": 2104,
+        "startChar": 31,
+        "endLine": 2104,
+        "endChar": 46
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97a9e98_743a8b67",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-05T11:20:16Z",
+      "side": 1,
+      "message": "Otherwise there is terminology confusion between a field (called bitfield) and the collection of all fields (then also called bitfield).",
+      "parentUuid": "6e1edc64_6fc97b9b",
       "range": {
         "startLine": 2104,
         "startChar": 31,
@@ -105,6 +176,30 @@
       "writtenOn": "2019-12-05T11:00:34Z",
       "side": 1,
       "message": "return std::string(\"bitfield struct \") + name();",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 22
+      },
+      "revId": "cc8ac70813708ff6d54976f32f2fc2d8b46caaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "192c5bdf_df80a2ff",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-05T11:20:16Z",
+      "side": 1,
+      "message": "Alternative:\nreturn ToString(\"bitfield struct \", name());",
+      "parentUuid": "4ece4aec_32313756",
       "range": {
         "startLine": 258,
         "startChar": 2,
