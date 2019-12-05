@@ -13,13 +13,14 @@
 #include "src/base/platform/time.h"
 
 #ifdef V8_USE_PERFETTO
-#include "base/trace_event/common/trace_event_common.h"
-#include "perfetto/tracing.h"
 #include "protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "perfetto/ext/trace_processor/export_json.h"
+#include "perfetto/trace_processor/trace_processor.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/semaphore.h"
 #include "src/libplatform/tracing/json-trace-event-listener.h"
+#include "src/tracing/trace-event.h"
 #endif  // V8_USE_PERFETTO
 
 #ifdef V8_USE_PERFETTO
@@ -31,6 +32,23 @@ class V8DataSource : public perfetto::DataSource<V8DataSource> {
 };
 
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(V8DataSource);
+
+class JsonOutputWriter
+    : public perfetto::trace_processor::json::OutputWriter {
+ public:
+  JsonOutputWriter(std::ostream* stream)
+      : stream_(stream) {}
+
+  perfetto::trace_processor::util::Status AppendString(
+      const std::string& string) override {
+    *stream_ << string;
+    return perfetto::trace_processor::util::OkStatus();
+  }
+
+ private:
+  std::ostream* stream_;
+};
+
 #endif  // V8_USE_PERFETTO
 
 namespace v8 {
@@ -280,7 +298,10 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
 #ifdef V8_USE_PERFETTO
   DCHECK_NOT_NULL(output_stream_);
   DCHECK(output_stream_->good());
-  json_listener_ = std::make_unique<JSONTraceEventListener>(output_stream_);
+  perfetto::trace_processor::Config processor_config;
+  trace_processor_ =
+    perfetto::trace_processor::TraceProcessorStorage::CreateInstance(
+        processor_config);
 
   // TODO(petermarshall): Set other the params for the config.
   ::perfetto::TraceConfig perfetto_trace_config;
@@ -292,6 +313,7 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
   dsd.set_name("v8.trace_events");
   bool registered = V8DataSource::Register(dsd);
   CHECK(registered);
+  v8::TrackEvent::Register();
 
   tracing_session_ =
       perfetto::Tracing::NewTrace(perfetto::BackendType::kUnspecifiedBackend);
@@ -342,10 +364,19 @@ void TracingController::StopTracing() {
   tracing_session_->StopBlocking();
 
   std::vector<char> trace = tracing_session_->ReadTraceBlocking();
-  json_listener_->ParseFromArray(trace);
+  std::unique_ptr<uint8_t[]> trace_bytes(new uint8_t[trace.size()]);
+  memcpy(&trace_bytes[0], &trace[0], trace.size());
+  trace_processor_->Parse(std::move(trace_bytes), trace.size());
+  trace_processor_->NotifyEndOfFile();
+  JsonOutputWriter output_writer(output_stream_);
+  auto status = perfetto::trace_processor::json::ExportJson(
+      trace_processor_.get(), &output_writer, nullptr, nullptr,
+      nullptr);
+  DCHECK(status.ok());
+
   if (listener_for_testing_) listener_for_testing_->ParseFromArray(trace);
 
-  json_listener_.reset();
+  trace_processor_.reset();
 #else
 
   {
