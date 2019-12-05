@@ -13,13 +13,12 @@
 #include "src/base/platform/time.h"
 
 #ifdef V8_USE_PERFETTO
-#include "base/trace_event/common/trace_event_common.h"
-#include "perfetto/tracing.h"
 #include "protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/semaphore.h"
 #include "src/libplatform/tracing/json-trace-event-listener.h"
+#include "src/tracing/trace-event.h"
 #endif  // V8_USE_PERFETTO
 
 #ifdef V8_USE_PERFETTO
@@ -292,6 +291,7 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
   dsd.set_name("v8.trace_events");
   bool registered = V8DataSource::Register(dsd);
   CHECK(registered);
+  v8::TrackEvent::Register();
 
   tracing_session_ =
       perfetto::Tracing::NewTrace(perfetto::BackendType::kUnspecifiedBackend);

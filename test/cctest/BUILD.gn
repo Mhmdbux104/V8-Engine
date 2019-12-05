@@ -20,6 +20,9 @@ v8_executable("cctest") {
 
   deps = [
     ":cctest_sources",
+
+    # FIXME: This doesn't really belong here.
+    "//third_party/perfetto/src/tracing:client_api",
   ]
 
   data_deps = [
