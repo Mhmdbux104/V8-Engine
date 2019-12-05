@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60d31c5a_48f0b0b4",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-05T22:04:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we compare the number of bits against the size of the field-type? The comparison against the total size already happens below.\nAlso, I think that bool should never occupy more than 1 bit and it might be worth to validate this too.",
+      "range": {
+        "startLine": 163,
+        "startChar": 68,
+        "endLine": 163,
+        "endChar": 72
+      },
+      "revId": "aea722609991436daad265f553cc03fed43796b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c349b3_6309b74e",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-05T22:04:21Z",
+      "side": 1,
+      "message": "We probably shouldn\u0027t allow 0 bits either, at least I can\u0027t think of a use-case.",
+      "range": {
+        "startLine": 163,
+        "startChar": 23,
+        "endLine": 163,
+        "endChar": 26
+      },
+      "revId": "aea722609991436daad265f553cc03fed43796b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
