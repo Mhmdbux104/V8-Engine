@@ -16,6 +16,24 @@
       "revId": "ff39f31d68ce3c594ddaf4b57ac8f2581e1f2063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4cab9a_1a3cfbfe",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-12-06T16:46:10Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve changed it to print Brief(...), which only prints the address and type, so allowing folks to know the address and print that if they want.",
+      "parentUuid": "235410eb_afebfcf9",
+      "revId": "ff39f31d68ce3c594ddaf4b57ac8f2581e1f2063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
