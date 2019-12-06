@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "235410eb_afebfcf9",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-12-06T16:35:36Z",
+      "side": 1,
+      "message": "if OBJECT_PRINT is set, this will print the length twice:\n\nhttps://cs.chromium.org/chromium/src/v8/src/diagnostics/objects-printer.cc?type\u003dcs\u0026q\u003dbytearrayprint\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d256\n\nIt doesn\u0027t seem to print anything particularly interesting in that case anyway apart from the length, so you could just skip the OBJECT_PRINT part.",
+      "revId": "ff39f31d68ce3c594ddaf4b57ac8f2581e1f2063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
