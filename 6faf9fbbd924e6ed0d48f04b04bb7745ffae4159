@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "95427d24_195a24ef",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-12-06T15:58:44Z",
+      "side": 1,
+      "message": "Ack. Yes, performance (due to redundant but well-disguised copies of the underlying vectors) was my main worry.",
+      "parentUuid": "9e4dcf6a_0a0cfba7",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "6faf9fbbd924e6ed0d48f04b04bb7745ffae4159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a69d17d8_2a26a596",
         "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
         "patchSetId": 2
