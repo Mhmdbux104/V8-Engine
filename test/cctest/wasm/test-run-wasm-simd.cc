@@ -539,6 +539,39 @@ WASM_SIMD_TEST(S128Globals) {
   }
 }
 
+#define WASM_SIMD_LIFTOFF_TEST(name)                                      \
+  void RunWasm_##name##_Impl_Liftoff(LowerSimd lower_simd,                \
+                                     ExecutionTier execution_tier);       \
+  TEST(RunWasm_##name##_liftoff) {                                        \
+    EXPERIMENTAL_FLAG_SCOPE(simd);                                        \
+    RunWasm_##name##_Impl_Liftoff(kNoLowerSimd, ExecutionTier::kLiftoff); \
+  }                                                                       \
+  void RunWasm_##name##_Impl_Liftoff(LowerSimd lower_simd,                \
+                                     ExecutionTier execution_tier)
+
+WASM_SIMD_LIFTOFF_TEST(F32x4Splat) {
+  WasmRunner<int32_t, float> r(execution_tier, lower_simd);
+  // Set up a global to hold output vector.
+  float* g = r.builder().AddGlobal<float>(kWasmS128);
+  byte param1 = 0;
+  BUILD(r, WASM_SET_GLOBAL(0, WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(param1))),
+        WASM_ONE);
+
+  FOR_FLOAT32_INPUTS(x) {
+    r.Call(x);
+    float expected = x;
+    for (int i = 0; i < 4; i++) {
+      float actual = ReadLittleEndianValue<float>(&g[i]);
+      if (std::isnan(expected)) {
+        CHECK(std::isnan(actual));
+      } else {
+        CHECK_EQ(actual, expected);
+      }
+    }
+  }
+}
+#undef WASM_SIMD_LIFTOFF_TEST
+
 WASM_SIMD_TEST(F32x4Splat) {
   WasmRunner<int32_t, float> r(execution_tier, lower_simd);
   // Set up a global to hold output vector.

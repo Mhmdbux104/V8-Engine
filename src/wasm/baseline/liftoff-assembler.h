@@ -151,6 +151,10 @@ class LiftoffAssembler : public TurboAssembler {
         LiftoffRegList available_regs =
             kGpCacheRegList.MaskOut(used_registers).MaskOut(pinned);
         return available_regs.GetNumRegsSet() >= 2;
+      } else if (kNeedS128RegPair && rc == kSimdRegPair) {
+        LiftoffRegList available_regs =
+            kFpCacheRegList.MaskOut(used_registers).MaskOut(pinned);
+        return available_regs.HasAdjacentRegsSet();
       }
       DCHECK(rc == kGpReg || rc == kFpReg);
       LiftoffRegList candidates = GetCacheRegList(rc);
@@ -170,6 +174,10 @@ class LiftoffAssembler : public TurboAssembler {
         Register low = pinned.set(unused_register(kGpReg, pinned)).gp();
         Register high = unused_register(kGpReg, pinned).gp();
         return LiftoffRegister::ForPair(low, high);
+      } else if (kNeedS128RegPair && rc == kSimdRegPair) {
+        // called needs to have checked using has_unused_register
+        DoubleRegister low = unused_register(kFpReg, pinned.set_odd_fp()).fp();
+        return LiftoffRegister::ForSimd(low);
       }
       DCHECK(rc == kGpReg || rc == kFpReg);
       LiftoffRegList candidates = GetCacheRegList(rc);
@@ -188,6 +196,10 @@ class LiftoffAssembler : public TurboAssembler {
         inc_used(reg.low());
         inc_used(reg.high());
         return;
+      } else if (reg.is_simd_pair()) {
+        inc_used(reg.low());
+        inc_used(reg.high());
+        return;
       }
       used_registers.set(reg);
       DCHECK_GT(kMaxInt, register_use_count[reg.liftoff_code()]);
@@ -201,6 +213,10 @@ class LiftoffAssembler : public TurboAssembler {
         dec_used(reg.low());
         dec_used(reg.high());
         return;
+      } else if (reg.is_simd_pair()) {
+        dec_used(reg.low());
+        dec_used(reg.high());
+        return;
       }
       int code = reg.liftoff_code();
       DCHECK_LT(0, register_use_count[code]);
@@ -209,6 +225,7 @@ class LiftoffAssembler : public TurboAssembler {
 
     bool is_used(LiftoffRegister reg) const {
       if (reg.is_pair()) return is_used(reg.low()) || is_used(reg.high());
+      if (reg.is_simd_pair()) return is_used(reg.low()) || is_used(reg.high());
       bool used = used_registers.has(reg);
       DCHECK_EQ(used, register_use_count[reg.liftoff_code()] != 0);
       return used;
@@ -216,6 +233,10 @@ class LiftoffAssembler : public TurboAssembler {
 
     uint32_t get_use_count(LiftoffRegister reg) const {
       if (reg.is_pair()) {
+        DCHECK_EQ(register_use_count[reg.low().liftoff_code()],
+                  register_use_count[reg.high().liftoff_code()]);
+        reg = reg.low();
+      } else if (reg.is_simd_pair()) {
         DCHECK_EQ(register_use_count[reg.low().liftoff_code()],
                   register_use_count[reg.high().liftoff_code()]);
         reg = reg.low();
@@ -328,6 +349,18 @@ class LiftoffAssembler : public TurboAssembler {
       Register low = pinned.set(GetUnusedRegister(candidates, pinned)).gp();
       Register high = GetUnusedRegister(candidates, pinned).gp();
       return LiftoffRegister::ForPair(low, high);
+    } else if (kNeedS128RegPair && rc == kSimdRegPair) {
+      // do all the special case handling for s128 here
+      // if we have adjacen unused registers, then we can return those
+      if (cache_state_.has_unused_register(rc, pinned)) {
+        return cache_state_.unused_register(rc, pinned);
+      }
+      FATAL("NO HANDLED YET");
+      // otherwise we need to spill smartly
+      /* DoubleRegister high = GetUnusedRegister(candidates, pinned).fp(); */
+      /* return LiftoffRegister::ForSimd(low); */
+      // check if low + 1 is used, otherwise spill immediatelly?
+      // special case we need two in a row
     }
     DCHECK(rc == kGpReg || rc == kFpReg);
     LiftoffRegList candidates = GetCacheRegList(rc);
@@ -631,6 +664,8 @@ class LiftoffAssembler : public TurboAssembler {
                                 DoubleRegister lhs, DoubleRegister rhs);
   inline void emit_f64_set_cond(Condition condition, Register dst,
                                 DoubleRegister lhs, DoubleRegister rhs);
+
+  inline void emit_f32x4_splat(LiftoffRegister dst, LiftoffRegister src);
 
   inline void StackCheck(Label* ool_code, Register limit_address);
 

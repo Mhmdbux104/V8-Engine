@@ -779,6 +779,9 @@ bool LiftoffAssembler::ValidateCacheState() const {
     if (kNeedI64RegPair && reg.is_pair()) {
       ++register_use_count[reg.low().liftoff_code()];
       ++register_use_count[reg.high().liftoff_code()];
+    } else if (kNeedS128RegPair && reg.is_simd_pair()) {
+      ++register_use_count[reg.low().liftoff_code()];
+      ++register_use_count[reg.high().liftoff_code()];
     } else {
       ++register_use_count[reg.liftoff_code()];
     }
