@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa897f5_f23d8adc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-06T11:52:13Z",
+      "side": 1,
+      "message": "nit: Please add a \"[wasm]\" prefix.",
+      "revId": "db10e4b623e587ab282e0896761e601e811e9b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a38d85c8_0739a3b5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-06T11:52:13Z",
+      "side": 1,
+      "message": "The opcodes should be moved from the \"FOREACH_SIMPLE_PROTOTYPE_OPCODE\" macro to the \"FOREACH_SIMPLE_OPCODE\" macro now. They won\u0027t hit this method then.",
+      "revId": "db10e4b623e587ab282e0896761e601e811e9b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
