@@ -974,6 +974,7 @@ torque_files = [
   "src/builtins/promise-abstract-operations.tq",
   "src/builtins/promise-constructor.tq",
   "src/builtins/promise-then.tq",
+  "src/builtins/promise-jobs.tq",
   "src/builtins/proxy-constructor.tq",
   "src/builtins/proxy-delete-property.tq",
   "src/builtins/proxy-get-property.tq",
@@ -3302,8 +3303,6 @@ v8_source_set("v8_base_without_compiler") {
       "src/strings/char-predicates.cc",
     ]
   }
-
-  deps += [ "//third_party/zlib" ]
 
   if (v8_postmortem_support) {
     sources += [ "$target_gen_dir/debug-support.cc" ]
