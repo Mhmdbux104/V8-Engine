@@ -1,0 +1,135 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/builtins/builtins-promise-gen.h'
+
+namespace promise {
+
+  // https://tc39.es/ecma262/#sec-promisereactionjob
+  macro PromiseReactionJob(context: Context, argument: JSAny
+                           handler: Callable|Undefined,
+                           promiseOrCapability: JSPromise|PromiseCapability|Undefined,
+                           type: constexpr PromiseReactionType): void {
+                             if (handler == Undefined) {
+                               if constexpr (type == kPromiseReactionFulfill) {
+                               } else if constexpr (
+                                   type == kPromiseReactionReject) {
+                               } else {
+                                 Unreachable();
+                               }
+                             } else {
+                               let handlerResult;
+                               try {
+                                 handlerResult = Call(
+                                     context, UnsafeCast<Callable>(handler),
+                                     Undefined, argument);
+                                 if (promiseOrCapability == Undefined) {
+                                   goto Internal;
+                                 } else {
+                                   goto Fulfill;
+                                 }
+                               } catch (e) {
+                                 goto Reject;
+                               }
+                             }
+
+                             label Internal {
+                               // There's no [[Capability]] for this promise
+                               // reaction job, which means that this is a
+                               // specification-internal operation (aka await)
+                               // where the result does not matter (see the
+                               // specification change in
+                               // https://github.com/tc39/ecma262/pull/1146 for
+                               // details).
+                               return Undefined;
+                             }
+                             label Fulfill {
+                               if
+                                 deferred(
+                                     IsPromiseCapability(promiseOrCapability)) {
+                                   // In the general case we need to call the
+                                   // (user provided)
+                                   // promiseCapability.[[Resolve]] function.
+                                   const promiseCapability =
+                                       UnsafeCast<PromiseCapability>(
+                                           promiseOrCapability);
+                                   const resolve = promiseOrCapability.resolve;
+                                   try {
+                                     handlerResult = Call(
+                                         context, resolve, Undefined, value);
+                                   } catch (e) {
+                                     goto Reject;
+                                   }
+                                   return handlerResult;
+                                 }
+                               else {
+                                 // For fast native promises we can skip the
+                                 // indirection via the
+                                 // promiseCapability.[[Resolve]] function and
+                                 // run the resolve logic directly from here.
+                                 return ResolvePromise(
+                                     promiseOrCapability, value);
+                               }
+                             }
+                             label Reject {
+                               const reason = handlerResult;
+                               if
+                                 deferred(IsPromiseOrCapability(
+                                     promiseOrCapability)) {
+                                   // In the general case we need to call the
+                                   // (user provided)
+                                   // promiseCapability.[[Reject]] function.
+                                   try {
+                                     const promiseCapability =
+                                         UnsafeCast<PromiseCapability>(
+                                             promiseOrCapability);
+                                     const reject = promiseCapability.reject;
+                                     return Call(
+                                         context, reject, Undefined, reason);
+                                   } catch (e) {
+                                     // Swallow the exception here.
+                                     ReportMessage(context, e);
+                                   }
+                                 }
+                               else {
+                                 // For fast native promises we can skip the
+                                 // indirection via the
+                                 // promiseCapability.[[Reject]] function and
+                                 // run the resolve logic directly from here.
+                                 return RejectPromise(
+                                     promiseOrCapability, reason, False);
+                               }
+                             }
+                           }
+                           else {
+                             // We have to call out to the dedicated
+                             // PromiseRejectReactionJob builtin here, instead
+                             // of just doing the work inline, as otherwise the
+                             // catch predictions in the debugger will be wrong,
+                             // which just walks the stack and checks for
+                             // certain builtins.
+                             return PromiseRejectReactionJob(
+                                 handlerResult, Undefined, promiseOrCapability);
+                           }
+
+                           transitioning builtins
+                           PromiseFulfillReactionJob(implicit context: Context)(
+                               value: JSAny, handler: JSAny,
+                               promiseOrCapability: JSPromise|PromiseCapability|
+                               Undefined): void {
+                             PromiseReactionJob(
+                                 context, value, handler, promise_or_capability,
+                                 kPromiseReactionFulfill);
+                           }
+
+                           transitioning builtins
+                           PromiseFulfillReactionJob(implicit context: Context)(
+                               reason: JSAny, handler: JSAny,
+                               promiseOrCapability: JSPromise|PromiseCapability|
+                               Undefined): void {
+                             PromiseReactionJob(
+                                 context, value, handler, promise_or_capability,
+                                 kPromiseReactionReject);
+                           }
+}
