@@ -16,6 +16,41 @@
       "revId": "27af17a92413a01d46f72f843190eb74798791f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0917bd92_eaf9bfd9",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-12-06T07:05:56Z",
+      "side": 1,
+      "message": "We can conditionally load this for win and linux like:\n  condition\u0027: \"checkout_win or checkout_linux\"\n\nBut if we want a more specific config like \"checkout_ittapi\", we may need to modify gclient.py in depot_tools and configure it in .gclient file. Is that what you want? Please correct me if my understanding is wrong.",
+      "parentUuid": "2a824241_2c9d7323",
+      "revId": "27af17a92413a01d46f72f843190eb74798791f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6565e5_e665b77c",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-12-06T07:05:56Z",
+      "side": 1,
+      "message": "Another question from my side is that do we need to clone the ittapi repo from github.com to chromium\u0027s git repo (https://chromium.googlesource.com/external/github.com/). If yes, could you please give me some guide on how to do it? Thanks!",
+      "revId": "27af17a92413a01d46f72f843190eb74798791f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
