@@ -45,6 +45,30 @@
       "revId": "aea722609991436daad265f553cc03fed43796b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e489846_ef486d78",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-06T09:20:39Z",
+      "side": 1,
+      "message": "I think C uses 0-length bitfields to force particular alignment, but we shouldn\u0027t do that. But we also might want to check that the #bits does not exceed the bits of the used type. I think having a field with uint8 : 12 is most likely wrong and should be detected.",
+      "parentUuid": "83c349b3_6309b74e",
+      "range": {
+        "startLine": 163,
+        "startChar": 23,
+        "endLine": 163,
+        "endChar": 26
+      },
+      "revId": "aea722609991436daad265f553cc03fed43796b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
