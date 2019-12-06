@@ -80,6 +80,8 @@ class DebugSideTable {
     return &*it;
   }
 
+  size_t num_entries() const { return entries_.size(); }
+
  private:
   struct EntryPositionLess {
     bool operator()(const Entry& a, const Entry& b) const {
