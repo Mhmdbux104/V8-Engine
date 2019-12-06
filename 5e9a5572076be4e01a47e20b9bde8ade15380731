@@ -16,6 +16,24 @@
       "revId": "5e9a5572076be4e01a47e20b9bde8ade15380731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8fa9c7_15992912",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-12-06T07:43:19Z",
+      "side": 1,
+      "message": "Thanks for educating me! Let me prepare a reland patch that excludes elements in the try-cache path. Maybe we can simply reuse the MayHaveElements() checks.",
+      "parentUuid": "81166d24_e01d871f",
+      "revId": "5e9a5572076be4e01a47e20b9bde8ade15380731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
