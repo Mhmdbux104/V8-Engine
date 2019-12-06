@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "271f11ab_a303cc55",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-12-06T14:29:58Z",
+      "side": 1,
+      "message": "nit: Likewise, namespace prefix is redundant.",
+      "range": {
+        "startLine": 2277,
+        "startChar": 0,
+        "endLine": 2277,
+        "endChar": 6
+      },
+      "revId": "6faf9fbbd924e6ed0d48f04b04bb7745ffae4159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d94705c2_2dd6be48",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-12-06T14:29:58Z",
+      "side": 1,
+      "message": "nit: Lets choose a different name from the main compilation, just to no mix it during accounting. Maybe just {ZONE_NAME} instead.",
+      "range": {
+        "startLine": 2280,
+        "startChar": 24,
+        "endLine": 2280,
+        "endChar": 46
+      },
+      "revId": "6faf9fbbd924e6ed0d48f04b04bb7745ffae4159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8cdfdc_0fa91fcb",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-12-06T14:29:58Z",
+      "side": 1,
+      "message": "nit: Namespace prefix is redundant here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "6faf9fbbd924e6ed0d48f04b04bb7745ffae4159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff380fe_1c440f41",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-12-06T14:29:58Z",
+      "side": 1,
+      "message": "suggestion: Unrelated to this change, but I just stumbled over it while thinking through the lifetime. Would it make sense to mark this class as move-only? I am thinking of {MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR} here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "6faf9fbbd924e6ed0d48f04b04bb7745ffae4159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69d17d8_2a26a596",
+        "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-12-06T14:29:58Z",
+      "side": 1,
+      "message": "nit: Could be made private, but I assume you have plans to use this outside, so feel free to ignore this comment if that is the case.",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "6faf9fbbd924e6ed0d48f04b04bb7745ffae4159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a24bdc_b001b8b8",
+        "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-12-06T14:29:58Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "6faf9fbbd924e6ed0d48f04b04bb7745ffae4159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
