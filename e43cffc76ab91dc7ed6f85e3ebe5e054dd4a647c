@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4027949b_a904e870",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-12-06T00:43:03Z",
+      "side": 1,
+      "message": "Seeing as we\u0027re trying to make this less brittle... Is it always guaranteed there will be 80 \u0027a\u0027 chars before the \u0027...\"\u0027 (and a trailing space), seeing as the original string is 1000 \u0027a\u0027s.",
+      "range": {
+        "startLine": 288,
+        "startChar": 38,
+        "endLine": 288,
+        "endChar": 65
+      },
+      "revId": "e43cffc76ab91dc7ed6f85e3ebe5e054dd4a647c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
