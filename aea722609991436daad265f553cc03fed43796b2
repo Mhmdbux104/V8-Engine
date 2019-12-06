@@ -69,6 +69,54 @@
       "revId": "aea722609991436daad265f553cc03fed43796b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2807d8d5_6922b7b9",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-06T16:39:45Z",
+      "side": 1,
+      "message": "It\u0027s possible for classes to include zero-size fields for things that exist in some build configurations and not others. We could instead omit those fields entirely, but it would require a lot more #if blocks in C++ to avoid referring to the possibly-omitted name, so we ended up deciding that using zero-size fields was the least bad option. Maybe in the future we could run into a similar case for bitfields, but until we do I agree that we should prohibit size zero. Thanks!",
+      "parentUuid": "0e489846_ef486d78",
+      "range": {
+        "startLine": 163,
+        "startChar": 23,
+        "endLine": 163,
+        "endChar": 26
+      },
+      "revId": "aea722609991436daad265f553cc03fed43796b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06084048_0fe16ada",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-06T16:39:45Z",
+      "side": 1,
+      "message": "Great point, thanks!",
+      "parentUuid": "60d31c5a_48f0b0b4",
+      "range": {
+        "startLine": 163,
+        "startChar": 68,
+        "endLine": 163,
+        "endChar": 72
+      },
+      "revId": "aea722609991436daad265f553cc03fed43796b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
