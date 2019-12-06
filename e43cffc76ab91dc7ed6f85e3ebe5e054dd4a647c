@@ -22,6 +22,30 @@
       "revId": "e43cffc76ab91dc7ed6f85e3ebe5e054dd4a647c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480cf8dc_473dda83",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-06T00:50:17Z",
+      "side": 1,
+      "message": "The number 80 matches v8_debug_helper_internal::ReadStringVisitor::kMaxCharacters. We could certainly decide to change that value, and would have to make a corresponding change to this test, but I think that anybody changing that value would have a pretty good understanding of why this test fails as a result.",
+      "parentUuid": "4027949b_a904e870",
+      "range": {
+        "startLine": 288,
+        "startChar": 38,
+        "endLine": 288,
+        "endChar": 65
+      },
+      "revId": "e43cffc76ab91dc7ed6f85e3ebe5e054dd4a647c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
