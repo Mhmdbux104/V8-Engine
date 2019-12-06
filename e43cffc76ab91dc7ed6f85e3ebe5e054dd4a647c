@@ -46,6 +46,30 @@
       "revId": "e43cffc76ab91dc7ed6f85e3ebe5e054dd4a647c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d980785e_6ee27e5b",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-12-06T17:15:44Z",
+      "side": 1,
+      "message": "Sounds reasonable. I still think you could remove the trailing space after the closing double-quote though.",
+      "parentUuid": "480cf8dc_473dda83",
+      "range": {
+        "startLine": 288,
+        "startChar": 38,
+        "endLine": 288,
+        "endChar": 65
+      },
+      "revId": "e43cffc76ab91dc7ed6f85e3ebe5e054dd4a647c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
