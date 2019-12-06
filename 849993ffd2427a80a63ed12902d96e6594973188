@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48ce3ebb_652ed34c",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-06T13:43:44Z",
+      "side": 1,
+      "message": "maybe also DCHECK that original is not empty?",
+      "range": {
+        "startLine": 541,
+        "startChar": 2,
+        "endLine": 541,
+        "endChar": 4
+      },
+      "revId": "849993ffd2427a80a63ed12902d96e6594973188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef80c180_549e5add",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-06T13:43:44Z",
+      "side": 1,
+      "message": "Worth adding \"this is so that scope_info-\u003eLocalsBlackListIndex() returns the correct value\"?",
+      "range": {
+        "startLine": 547,
+        "startChar": 20,
+        "endLine": 547,
+        "endChar": 21
+      },
+      "revId": "849993ffd2427a80a63ed12902d96e6594973188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0259e62_51c69731",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-06T13:43:44Z",
+      "side": 1,
+      "message": "can you use ::update here instead?",
+      "range": {
+        "startLine": 551,
+        "startChar": 48,
+        "endLine": 551,
+        "endChar": 54
+      },
+      "revId": "849993ffd2427a80a63ed12902d96e6594973188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b9a9e9_f7f17fb9",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-06T13:43:44Z",
+      "side": 1,
+      "message": "This could be a fixed value (that is DCHECK_EQ to scope_info-\u003eLocalsBlackListIndex()) to make the unit test more unit.",
+      "range": {
+        "startLine": 209,
+        "startChar": 11,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "849993ffd2427a80a63ed12902d96e6594973188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
