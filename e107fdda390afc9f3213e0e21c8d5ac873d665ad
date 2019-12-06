@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "5e800e61_1c38c749",
+        "filename": "src/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "Modified to always use unique ids.",
+      "parentUuid": "bafeccaa_03c7eb5c",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "e107fdda390afc9f3213e0e21c8d5ac873d665ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbd894c8_e0d26de3",
         "filename": "src/wasm/gdb-server/target.cc",
         "patchSetId": 9
@@ -68,6 +92,30 @@
       "revId": "e107fdda390afc9f3213e0e21c8d5ac873d665ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92acee11_df8ecc34",
+        "filename": "src/wasm/gdb-server/target.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "I managed to get rid of wasm_module_id in qWasmGlobal, qWasmLocal and qWasmMem and get the wasm instance from the stack frame. Nice! :)",
+      "parentUuid": "fbd894c8_e0d26de3",
+      "range": {
+        "startLine": 534,
+        "startChar": 37,
+        "endLine": 534,
+        "endChar": 46
+      },
+      "revId": "e107fdda390afc9f3213e0e21c8d5ac873d665ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18a8e0b8_a4eb388b",
+        "filename": "src/wasm/gdb-server/gdb-server.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "I think it should give the same call stack, the call stack passed here was calculated with Isolate::CaptureCurrentStackTrace() which also uses a StackFrameIterator.\nBut I see your point, there could be subtle differences, so it\u0027s better to refactor the code to directly use StackTraceFrameIterator in the same way, to be sure that the frame indices we send to LLDB and get back from LLDB exactly match the frame frame in the Wasm engine.",
+      "parentUuid": "24ac3e7b_6b6566f7",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 58
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f51514eb_b14155b1",
         "filename": "src/wasm/gdb-server/target.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861ed56c_2e34bf6a",
+        "filename": "src/wasm/gdb-server/target.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "This is actually used for qWasmCallStack:\nTarget::ProcessPacket() -\u003e GdbServer::GetWasmCallStack() -\u003e Target::GetCallStack().",
+      "parentUuid": "f51514eb_b14155b1",
+      "range": {
+        "startLine": 631,
+        "startChar": 2,
+        "endLine": 631,
+        "endChar": 14
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "56e97937_756c589b",
+        "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "I cannot simply return a FrameSummary, its copy constructor is deleted, given a vector\u003cFrameSummary\u003e we can only work on references, that\u0027s why I need to pass the vector from the caller. This is obviously not optimal, but this code is surprisingly difficult to simplify (probably because the code of FrameSummary and its kind-of-derived classes in src/execution/frames.h is really complicated). I spent a whole evening trying to come up with cleaner code, and in the end what I got was this FindWasmFrame() with some duplicate code in GetWasmLocal() and GetWasmInstance(); it is not too bad I think.",
+      "parentUuid": "8baac7d2_af9d954a",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3d8be30_4da2d387",
         "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
         "patchSetId": 10
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6c15150b_440ba37b",
+        "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "No because this is not a static method, it finds the first instance associated to WasmModuleDebug::wasm_script_ which is the requested module. GdbServer calls:\n    if (GetModuleDebugHandler(wasm_addr.ModuleId(), \u0026module_debug)) {\n      bytes_read \u003d module_debug-\u003eGetWasmModuleBytes(wasm_addr, buffer, size);\n    }",
+      "parentUuid": "b3d8be30_4da2d387",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 63
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3373602b_5b2cd827",
         "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
         "patchSetId": 10
@@ -105,6 +201,30 @@
       "writtenOn": "2019-12-03T16:30:18Z",
       "side": 1,
       "message": "What is still todo in the float cases?",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7707af38_3fdae645",
+        "filename": "src/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "I need to understand what happens if a qWasmLocal arrives for an index that represents a Wasm float. What should we return to LLDB? Is this even possible? \nI am a little confused here, because I am testing this with a raytracer which uses floats everywhere and I never see this float switch cases being hit, because LLDB requests directly reads floats from memory with qWasmMem. In other cases probably the value could be read from a local, and in that case this function should return 4 bytes with the binary representation of a float, I need to investigate more.",
+      "parentUuid": "3373602b_5b2cd827",
       "range": {
         "startLine": 211,
         "startChar": 4,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9f1a3143_09561c5a",
+        "filename": "test/wasm-remote-debugging/breakpoints.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "This is a good idea, even though LLDB sends a lot of other commands. But there are no symbols for the dynamically generated modules in the tests.",
+      "parentUuid": "1d7e3a21_c0247e31",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da961f41_6c106d1d",
         "filename": "test/wasm-remote-debugging/connect.py",
         "patchSetId": 10
@@ -160,6 +304,30 @@
       "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8600e503_14289526",
+        "filename": "test/wasm-remote-debugging/connect.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da961f41_6c106d1d",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "787cec78_0ccc9e4b",
+        "filename": "test/wasm-remote-debugging/connect.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed8d18f0_6a969b26",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41640cb8_0e62a386",
         "filename": "test/wasm-remote-debugging/gdb_rsp.py",
         "patchSetId": 10
@@ -206,6 +398,30 @@
       "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c118554f_8a49ea85",
+        "filename": "test/wasm-remote-debugging/gdb_rsp.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41640cb8_0e62a386",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "63069dcc_82862f08",
+        "filename": "test/wasm-remote-debugging/gdb_rsp.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a943a5b4_91a23e87",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 54
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13fc20fa_9f4dfb75",
         "filename": "test/wasm-remote-debugging/gdb_rsp.py",
         "patchSetId": 10
@@ -252,6 +492,30 @@
       "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3dee94_d5bdc944",
+        "filename": "test/wasm-remote-debugging/gdb_rsp.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13fc20fa_9f4dfb75",
+      "range": {
+        "startLine": 156,
+        "startChar": 32,
+        "endLine": 156,
+        "endChar": 33
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -298,6 +562,30 @@
       "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b697d086_2debbd8d",
+        "filename": "test/wasm-remote-debugging/memory.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-12-06T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c14191eb_49179c34",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "b10d72e537ac22d73ac59ba74172f2556bef2761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
