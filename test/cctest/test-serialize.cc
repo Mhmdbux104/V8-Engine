@@ -2456,7 +2456,9 @@ TEST(CodeSerializerBitFlip) {
   v8::ScriptCompiler::CachedData* cache = CompileRunAndProduceCache(source);
 
   // Random bit flip.
-  const_cast<uint8_t*>(cache->data)[337] ^= 0x40;
+  int random_spot = 121;
+  CHECK(random_spot < cache->length);
+  const_cast<uint8_t*>(cache->data)[random_spot] ^= 0x40;
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();

@@ -128,16 +128,18 @@ class SerializedCodeData : public SerializedData {
                              ScriptOriginOptions origin_options);
 
  private:
+  static Vector<const byte> ChecksummedContent(const byte* data,
+                                               uint32_t size) {
+    DCHECK_GT(size, kHeaderSize);
+    return Vector<const byte>(data + kHeaderSize, size - kHeaderSize);
+  }
+
+  static SanityCheckResult SanityCheck(const byte* data, uint32_t size,
+                                       uint32_t expected_source_hash);
+
   explicit SerializedCodeData(ScriptData* data);
   SerializedCodeData(const byte* data, int size)
       : SerializedData(const_cast<byte*>(data), size) {}
-
-  Vector<const byte> ChecksummedContent() const {
-    return Vector<const byte>(data_ + kHeaderSize, size_ - kHeaderSize);
-  }
-
-  SanityCheckResult SanityCheck(Isolate* isolate,
-                                uint32_t expected_source_hash) const;
 };
 
 }  // namespace internal

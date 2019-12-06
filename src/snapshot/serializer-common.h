@@ -336,17 +336,19 @@ class SerializedData {
       0xC0DE0000 ^ ExternalReferenceTable::kSize;
 
  protected:
+  static uint32_t GetHeaderValue(const byte* data, uint32_t offset) {
+    return base::ReadLittleEndianValue<uint32_t>(
+        reinterpret_cast<Address>(data) + offset);
+  }
+
   void SetHeaderValue(uint32_t offset, uint32_t value) {
     base::WriteLittleEndianValue(reinterpret_cast<Address>(data_) + offset,
                                  value);
   }
 
   uint32_t GetHeaderValue(uint32_t offset) const {
-    return base::ReadLittleEndianValue<uint32_t>(
-        reinterpret_cast<Address>(data_) + offset);
+    return GetHeaderValue(data_, offset);
   }
-
-  void AllocateData(uint32_t size);
 
   void SetMagicNumber() { SetHeaderValue(kMagicNumberOffset, kMagicNumber); }
 
