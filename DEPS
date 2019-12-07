@@ -256,6 +256,12 @@ deps = {
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '12dc10e0278cded35205cf84f80a821348cb6c56',
   'v8/third_party/protobuf':
     Var('chromium_url') + '/external/github.com/google/protobuf'+ '@' + 'b68a347f56137b4b1a746e8c7438495a6ac1bd91',
+  'v8/third_party/ittapi': {
+    # A temporary source for ittapi. The final source should be
+    # Var('chromium_url') + '/external/github.com/intel/ittapi.git' + '@' + 'b4ae0122ba749163096058b4f1bb065bf4a7de94',
+    'url': 'https://github.com/intel/ittapi.git' + '@' + 'b4ae0122ba749163096058b4f1bb065bf4a7de94',
+    'condition': "checkout_win or checkout_linux",
+  },
 }
 
 include_rules = [
@@ -263,6 +269,7 @@ include_rules = [
   '+include',
   '+unicode',
   '+third_party/fdlibm',
+  '+third_party/ittapi/include'
 ]
 
 # checkdeps.py shouldn't check for includes in these directories:
