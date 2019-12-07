@@ -1338,8 +1338,9 @@ TEST(CompilationCacheCachingBehavior) {
   // The script should be in the cache now.
   {
     v8::HandleScope scope(CcTest::isolate());
+    const Compiler::ScriptDetails script_details;
     MaybeHandle<SharedFunctionInfo> cached_script =
-        compilation_cache->LookupScript(source, Handle<Object>(), 0, 0,
+        compilation_cache->LookupScript(source, script_details,
                                         v8::ScriptOriginOptions(true, false),
                                         native_context, language_mode);
     CHECK(!cached_script.is_null());
@@ -1349,8 +1350,9 @@ TEST(CompilationCacheCachingBehavior) {
   {
     CcTest::CollectAllGarbage();
     v8::HandleScope scope(CcTest::isolate());
+    const Compiler::ScriptDetails script_details;
     MaybeHandle<SharedFunctionInfo> cached_script =
-        compilation_cache->LookupScript(source, Handle<Object>(), 0, 0,
+        compilation_cache->LookupScript(source, script_details,
                                         v8::ScriptOriginOptions(true, false),
                                         native_context, language_mode);
     CHECK(!cached_script.is_null());
@@ -1368,9 +1370,10 @@ TEST(CompilationCacheCachingBehavior) {
 
   {
     v8::HandleScope scope(CcTest::isolate());
+    const Compiler::ScriptDetails script_details;
     // Ensure code aging cleared the entry from the cache.
     MaybeHandle<SharedFunctionInfo> cached_script =
-        compilation_cache->LookupScript(source, Handle<Object>(), 0, 0,
+        compilation_cache->LookupScript(source, script_details,
                                         v8::ScriptOriginOptions(true, false),
                                         native_context, language_mode);
     CHECK(cached_script.is_null());
