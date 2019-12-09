@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b76689_5b0a7ecc",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-09T11:02:52Z",
+      "side": 1,
+      "message": "I think we need this only for the first argument.",
+      "revId": "909547ec67a5db5a84ae8e5f54157682e07cc7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
