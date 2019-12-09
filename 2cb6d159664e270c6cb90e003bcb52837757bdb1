@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f3617f9_8ca4894e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-09T14:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05993cf_0aa81b58",
+      "revId": "2cb6d159664e270c6cb90e003bcb52837757bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94b46c61_a5976500",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 4
@@ -51,6 +69,24 @@
       "revId": "2cb6d159664e270c6cb90e003bcb52837757bdb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d7f0f8_19c691c7",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-09T14:36:04Z",
+      "side": 1,
+      "message": "Leaving as-is to avoid more complex code down the sides of the branch, since it\u0027s eval-only anyway.",
+      "parentUuid": "27e5edd8_b2a1a39b",
+      "revId": "2cb6d159664e270c6cb90e003bcb52837757bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
