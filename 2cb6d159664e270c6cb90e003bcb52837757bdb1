@@ -33,6 +33,24 @@
       "revId": "2cb6d159664e270c6cb90e003bcb52837757bdb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e5edd8_b2a1a39b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-09T14:22:15Z",
+      "side": 1,
+      "message": "if the outer scope is a parsed scope, then this cache_scope isn\u0027t used. I could inline the lookup into the deserialized scope branch below to make this obvious?",
+      "parentUuid": "94b46c61_a5976500",
+      "revId": "2cb6d159664e270c6cb90e003bcb52837757bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
