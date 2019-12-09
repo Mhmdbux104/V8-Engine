@@ -3440,24 +3440,38 @@ void LinearScanAllocator::ComputeStateFromManyPredecessors(
                             std::function<bool(TopLevelLiveRange*)> filter,
                             RangeWithRegisterSet* to_be_live,
                             bool* taken_registers) {
+    bool check_aliasing = !kSimpleFPAliasing && check_fp_aliasing();
     for (const auto& val : counts) {
       if (!filter(val.first)) continue;
       if (val.second.count >= majority) {
         int register_max = 0;
         int reg = kUnassignedRegister;
+        bool conflict = false;
         for (int idx = 0; idx < RegisterConfiguration::kMaxRegisters; idx++) {
           int uses = val.second.used_registers[idx];
           if (uses == 0) continue;
-          if (uses > register_max) {
+          if (uses > register_max || (conflict && uses == register_max)) {
             reg = idx;
-            register_max = val.second.used_registers[idx];
-          } else if (taken_registers[reg] && uses == register_max) {
-            reg = idx;
+            register_max = uses;
+            if (!check_aliasing) {
+              conflict = taken_registers[reg];
+            } else {
+              conflict = false;
+              for (RangeWithRegister range_with_reg : *to_be_live) {
+                if (data()->config()->AreAliases(
+                        range_with_reg.range->representation(),
+                        range_with_reg.expected_register,
+                        val.first->representation(), reg)) {
+                  conflict = true;
+                  break;
+                }
+              }
+            }
           }
         }
-        if (taken_registers[reg]) {
+        if (conflict) {
           reg = kUnassignedRegister;
-        } else {
+        } else if (!check_aliasing) {
           taken_registers[reg] = true;
         }
         to_be_live->emplace(val.first, reg);
