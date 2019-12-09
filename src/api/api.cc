@@ -8915,6 +8915,22 @@ UnwindState Isolate::GetUnwindState() {
   return unwind_state;
 }
 
+void Isolate::CopyCodePages(std::vector<MemoryRange>* code_pages_out) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  std::vector<MemoryRange>* code_pages = isolate->GetCodePages();
+
+  DCHECK_NOT_NULL(code_pages);
+  DCHECK_EQ(code_pages_out->size(), 0);
+
+  // Copy as many elements into the output vector as we can, being careful not
+  // to cause the backing store to grow. Allocations are not allowed in signal
+  // handlers.
+  size_t limit = std::min(code_pages_out->capacity(), code_pages->size());
+  for (size_t i = 0; i < limit; i++) {
+    code_pages_out->push_back(code_pages->at(i));
+  }
+}
+
 #define CALLBACK_SETTER(ExternalName, Type, InternalName)      \
   void Isolate::Set##ExternalName(Type callback) {             \
     i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this); \
