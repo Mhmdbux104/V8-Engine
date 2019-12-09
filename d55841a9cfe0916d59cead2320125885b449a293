@@ -52,6 +52,24 @@
       "revId": "d55841a9cfe0916d59cead2320125885b449a293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d55118f_00e2d099",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-09T14:01:09Z",
+      "side": 1,
+      "message": "I implemented the scope flag approach, it looks neat and seems to work. WDYT?",
+      "parentUuid": "ef73cf18_97e0e28f",
+      "revId": "d55841a9cfe0916d59cead2320125885b449a293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
