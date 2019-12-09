@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2ed3599_a2d44c22",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-12-09T19:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc1dfe65_1ce3bed4",
+      "range": {
+        "startLine": 152,
+        "startChar": 46,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "8a9c7081c438d4ba6ffede4554a09356549bb759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "219a2796_306797e1",
         "filename": "src/codegen/compilation-cache.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-09T12:23:08Z",
       "side": 1,
       "message": "If you move the ScriptDetails struct out of the Compiler class, then you can forward-declare it and get by without this additional #include. (You will then need the #include in the .cc file, but that\u0027s much preferable over having it in the header.)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "8a9c7081c438d4ba6ffede4554a09356549bb759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b1e639f_dd900c11",
+        "filename": "src/codegen/compilation-cache.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-12-09T19:20:23Z",
+      "side": 1,
+      "message": "is this a nit or should i refactor ScriptDetails out of Compiler?",
+      "parentUuid": "219a2796_306797e1",
       "range": {
         "startLine": 8,
         "startChar": 0,
