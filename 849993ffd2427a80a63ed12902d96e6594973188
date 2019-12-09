@@ -211,6 +211,30 @@
       "revId": "849993ffd2427a80a63ed12902d96e6594973188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d841d50_38312643",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-09T09:54:44Z",
+      "side": 1,
+      "message": "That is a good point, although I would probably solve it by adding a unit test for the Index getter itself :) Landing as-is for now. Thanks for the comments!",
+      "parentUuid": "7cd0aebb_e526e637",
+      "range": {
+        "startLine": 209,
+        "startChar": 11,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "849993ffd2427a80a63ed12902d96e6594973188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
