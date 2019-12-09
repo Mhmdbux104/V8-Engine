@@ -59,7 +59,7 @@ inline MemOperand GetHalfStackSlot(uint32_t offset, RegPairHalf half) {
 }
 
 inline MemOperand GetInstanceOperand() {
-  return MemOperand(fp, -kInstanceOffset);
+  return MemOperand(fp, WasmCompiledFrameConstants::kWasmInstanceOffset);
 }
 
 inline MemOperand GetMemOp(LiftoffAssembler* assm,

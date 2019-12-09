@@ -42,7 +42,9 @@ inline Operand GetStackSlot(uint32_t offset) {
 }
 
 // TODO(clemensb): Make this a constexpr variable once Operand is constexpr.
-inline Operand GetInstanceOperand() { return Operand(rbp, -16); }
+inline Operand GetInstanceOperand() {
+  return Operand(rbp, WasmCompiledFrameConstants::kWasmInstanceOffset);
+}
 
 inline Operand GetMemOp(LiftoffAssembler* assm, Register addr, Register offset,
                         uint32_t offset_imm) {

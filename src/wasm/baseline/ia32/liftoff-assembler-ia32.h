@@ -35,7 +35,9 @@ inline MemOperand GetHalfStackSlot(uint32_t offset, RegPairHalf half) {
 }
 
 // TODO(clemensb): Make this a constexpr variable once Operand is constexpr.
-inline Operand GetInstanceOperand() { return Operand(ebp, -8); }
+inline Operand GetInstanceOperand() {
+  return Operand(ebp, WasmCompiledFrameConstants::kWasmInstanceOffset);
+}
 
 static constexpr LiftoffRegList kByteRegs =
     LiftoffRegList::FromBits<Register::ListOf(eax, ecx, edx)>();
