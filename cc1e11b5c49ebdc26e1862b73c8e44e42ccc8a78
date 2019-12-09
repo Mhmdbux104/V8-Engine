@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59e31607_db14574c",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "Well, not really with pointer compression, but still, that\u0027s what map.instance_size_in_words means...",
+      "parentUuid": "21db9297_f0698024",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 56
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a12c6c9b_9a6114a6",
         "filename": "src/builtins/torque-internal.tq",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-04T11:00:40Z",
       "side": 1,
       "message": "What is the purpose of this?",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2243a5fa_9533d6ca",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "To make originIterator mutable, the parameter binds it as const.",
+      "parentUuid": "a12c6c9b_9a6114a6",
       "range": {
         "startLine": 144,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3fc57df2_c7acf04c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f2ab77_23e03907",
+      "range": {
+        "startLine": 1275,
+        "startChar": 35,
+        "endLine": 1275,
+        "endChar": 49
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc22d3fa_15597021",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c0d666_31d262be",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc22d3fa_15597021",
+      "range": {
+        "startLine": 1288,
+        "startChar": 35,
+        "endLine": 1288,
+        "endChar": 49
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fffe3668_1641ac55",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63bbeb7a_21b09102",
+      "range": {
+        "startLine": 1356,
+        "startChar": 15,
+        "endLine": 1356,
+        "endChar": 38
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b653d6_f4ba133b",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 13
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "6dd552d1_ebb114a7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b653d6_f4ba133b",
+      "range": {
+        "startLine": 1435,
+        "startChar": 35,
+        "endLine": 1435,
+        "endChar": 58
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "533e71d9_a07cf23e",
         "filename": "src/torque/instructions.cc",
         "patchSetId": 13
@@ -151,6 +295,30 @@
       "writtenOn": "2019-12-04T11:00:40Z",
       "side": 1,
       "message": "It\u0027s unfortunate that we need special handling for UninitializedHeapObjectType in some places. What is the semantics of CreateFieldReference with an UninitializedHeapObject input at the top of the stack here?",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 3
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31861669_44d87469",
+        "filename": "src/torque/instructions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "Yes, this is unfortunate, see the discussion with Seth. The reason for this is to allow creating references to an uninitialized object without typing it like an initialized one, since that can easily lead to failing checks and is generally unsound.\nNote that I\u0027m planning to delete the instruction anyway in https://chromium-review.googlesource.com/c/v8/v8/+/1958011.",
+      "parentUuid": "533e71d9_a07cf23e",
       "range": {
         "startLine": 295,
         "startChar": 2,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "475659a5_db0d3f18",
+        "filename": "src/torque/instructions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d96ababf_ac472947",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 46
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5350be8c_6bf192e9",
         "filename": "src/torque/types.h",
         "patchSetId": 13
@@ -197,6 +389,30 @@
       "writtenOn": "2019-12-04T11:00:40Z",
       "side": 1,
       "message": "Why is size_ optional? Is there a need to distinguish base::nullopt and size_ \u003d\u003d 0? What does it even mean for a class to have no size?",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 607,
+        "endChar": 31
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda8f1ad_1b2e0b6c",
+        "filename": "src/torque/types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-09T10:57:41Z",
+      "side": 1,
+      "message": "It means the class has no statically known size. I could add a comment, but this will go away again anyway in  https://chromium-review.googlesource.com/c/v8/v8/+/1958011, where size_ becomes a ResidueClass expressing the precise amount of static knowledge we have about the size.",
+      "parentUuid": "5350be8c_6bf192e9",
       "range": {
         "startLine": 607,
         "startChar": 2,
