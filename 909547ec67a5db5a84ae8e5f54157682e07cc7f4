@@ -34,6 +34,24 @@
       "revId": "909547ec67a5db5a84ae8e5f54157682e07cc7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936356b8_60987906",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-09T11:08:34Z",
+      "side": 1,
+      "message": "Ah, true. I forgot about this constructor.",
+      "parentUuid": "9b596ee7_a6c79f47",
+      "revId": "909547ec67a5db5a84ae8e5f54157682e07cc7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
