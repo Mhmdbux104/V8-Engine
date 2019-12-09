@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d8e7c44d_84802ad6",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-09T15:16:05Z",
+      "side": 1,
+      "message": "We can also use arbitrary gclient variables, e.g. see:\n\u0027checkout_instrumented_libraries\u0027: False,\nin line 21. These vars can be set in the .gclient file. We would set it only on bots that actually use this. Or clients that actually want this would need to specify it in their config.",
+      "parentUuid": "4b33f629_3bd9493c",
+      "revId": "27af17a92413a01d46f72f843190eb74798791f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e6565e5_e665b77c",
         "filename": "DEPS",
         "patchSetId": 4
