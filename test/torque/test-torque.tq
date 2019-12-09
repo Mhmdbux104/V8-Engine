@@ -1028,4 +1028,39 @@ namespace test {
     }
   }
 
+  bitfield struct TestBitFieldStruct extends uint8 {
+    a: bool: 1 bit;
+    b: uint16: 3 bit;
+    c: uint32: 3 bit;
+    d: bool: 1 bit;
+  }
+
+  @export
+  macro TestBitFieldLoad(
+      val: TestBitFieldStruct, expectedA: bool, expectedB: uint16,
+      expectedC: uint32, expectedD: bool) {
+    check(val.a == expectedA);
+    check(val.b == expectedB);
+    check(val.c == expectedC);
+    check(val.d == expectedD);
+  }
+
+  @export
+  macro TestBitFieldStore(val: TestBitFieldStruct) {
+    let val: TestBitFieldStruct = val;  // Get a mutable local copy.
+    const a: bool = val.a;
+    const b: uint16 = val.b;
+    let c: uint32 = val.c;
+    const d: bool = val.d;
+
+    val.a = !a;
+    TestBitFieldLoad(val, !a, b, c, d);
+
+    c = Unsigned(8 - Signed(val.c));
+    val.c = c;
+    TestBitFieldLoad(val, !a, b, c, d);
+
+    val.d = val.b == val.c;
+    TestBitFieldLoad(val, !a, b, c, b == c);
+  }
 }
