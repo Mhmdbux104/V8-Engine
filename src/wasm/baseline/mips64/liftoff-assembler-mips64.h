@@ -51,7 +51,9 @@ inline MemOperand GetStackSlot(uint32_t offset) {
   return MemOperand(fp, -GetStackSlotOffset(offset));
 }
 
-inline MemOperand GetInstanceOperand() { return MemOperand(fp, -16); }
+inline MemOperand GetInstanceOperand() {
+  return MemOperand(fp, WasmCompiledFrameConstants::kWasmInstanceOffset);
+}
 
 inline void Load(LiftoffAssembler* assm, LiftoffRegister dst, MemOperand src,
                  ValueType type) {

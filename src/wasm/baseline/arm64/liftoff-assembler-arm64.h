@@ -51,7 +51,7 @@ inline MemOperand GetStackSlot(uint32_t offset) {
 }
 
 inline MemOperand GetInstanceOperand() {
-  return MemOperand(fp, -kInstanceOffset);
+  return MemOperand(fp, WasmCompiledFrameConstants::kWasmInstanceOffset);
 }
 
 inline CPURegister GetRegFromType(const LiftoffRegister& reg, ValueType type) {
