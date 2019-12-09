@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ccdf154_26089361",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-12-09T13:25:12Z",
+      "side": 1,
+      "message": "I suppose this is only necessary for eval? It would be good to avoid this cost where possible.\n\nIn the case of eval I suppose we could mark all contexts up to the function context as \"uncached\" upon scope deserialization?",
+      "revId": "d55841a9cfe0916d59cead2320125885b449a293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
