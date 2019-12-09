@@ -9040,6 +9040,16 @@ class V8_EXPORT Isolate {
    */
   UnwindState GetUnwindState();
 
+  static constexpr size_t kMinCodePagesVectorSize = 32;
+
+  // If the caller sees that code_pages_out->capacity() == size() after this
+  // call, then the vector was not large enough and is missing data (except for
+  // the case where the Isolate has exactly size() code pages). The caller
+  // should provide a vector with larger capacity on the next call, although
+  // this is not enforced. Signal-safe, avoids allocating, does not access the
+  // V8 heap. No code on the stack can rely on pages that might be missing.
+  void CopyCodePages(std::vector<MemoryRange>* code_pages_out);
+
   /** Set the callback to invoke in case of fatal errors. */
   void SetFatalErrorHandler(FatalErrorCallback that);
 
