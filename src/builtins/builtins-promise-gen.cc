@@ -566,7 +566,7 @@ TF_BUILTIN(PromiseGetCapabilitiesExecutor, PromiseBuiltinsAssembler) {
   ThrowTypeError(context, MessageTemplate::kPromiseExecutorAlreadyInvoked);
 }
 
-TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
+/*TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
   // 1. Let C be the this value.
   TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
   TNode<Object> reason = CAST(Parameter(Descriptor::kReason));
@@ -611,7 +611,7 @@ TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
         LoadObjectField(capability, PromiseCapability::kPromiseOffset);
     Return(promise);
   }
-}
+}*/
 
 std::pair<Node*, Node*> PromiseBuiltinsAssembler::CreatePromiseFinallyFunctions(
     Node* on_finally, Node* constructor, Node* native_context) {
