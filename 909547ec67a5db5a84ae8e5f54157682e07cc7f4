@@ -16,6 +16,24 @@
       "revId": "909547ec67a5db5a84ae8e5f54157682e07cc7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b596ee7_a6c79f47",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-09T11:06:20Z",
+      "side": 1,
+      "message": "There is also according to docs:\nnew TypedArray(buffer [, byteOffset [, length]]);\nGenerally it shouldn\u0027t matter much. We only loose coverage for a couple of extreme cases.",
+      "parentUuid": "70b76689_5b0a7ecc",
+      "revId": "909547ec67a5db5a84ae8e5f54157682e07cc7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
