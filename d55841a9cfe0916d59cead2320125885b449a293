@@ -34,6 +34,24 @@
       "revId": "d55841a9cfe0916d59cead2320125885b449a293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef73cf18_97e0e28f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-12-09T13:37:17Z",
+      "side": 1,
+      "message": "Passing it through if (seen || scope \u003d\u003d cache_scope) seems fine to me too.",
+      "parentUuid": "52f6f518_cdba0911",
+      "revId": "d55841a9cfe0916d59cead2320125885b449a293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
