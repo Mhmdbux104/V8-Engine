@@ -5,6 +5,7 @@
 #ifndef V8_CODEGEN_COMPILATION_CACHE_H_
 #define V8_CODEGEN_COMPILATION_CACHE_H_
 
+#include "src/codegen/compiler.h"
 #include "src/objects/compilation-cache.h"
 #include "src/utils/allocation.h"
 
@@ -77,12 +78,10 @@ class CompilationCacheScript : public CompilationSubCache {
  public:
   explicit CompilationCacheScript(Isolate* isolate);
 
-  MaybeHandle<SharedFunctionInfo> Lookup(Handle<String> source,
-                                         MaybeHandle<Object> name,
-                                         int line_offset, int column_offset,
-                                         ScriptOriginOptions resource_options,
-                                         Handle<Context> native_context,
-                                         LanguageMode language_mode);
+  MaybeHandle<SharedFunctionInfo> Lookup(
+      Handle<String> source, const Compiler::ScriptDetails& script_details,
+      ScriptOriginOptions resource_options, Handle<Context> native_context,
+      LanguageMode language_mode);
 
   void Put(Handle<String> source, Handle<Context> context,
            LanguageMode language_mode,
@@ -152,9 +151,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
   // string. Returns an empty handle if the cache doesn't contain a
   // script for the given source string with the right origin.
   MaybeHandle<SharedFunctionInfo> LookupScript(
-      Handle<String> source, MaybeHandle<Object> name, int line_offset,
-      int column_offset, ScriptOriginOptions resource_options,
-      Handle<Context> native_context, LanguageMode language_mode);
+      Handle<String> source, const Compiler::ScriptDetails& script_details,
+      ScriptOriginOptions resource_options, Handle<Context> native_context,
+      LanguageMode language_mode);
 
   // Finds the shared function info for a source string for eval in a
   // given context.  Returns an empty handle if the cache doesn't
