@@ -34,6 +34,24 @@
       "revId": "244850c9510d471b552d4a6e17dd43893c57f6cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2c3c5c_09bf5b1d",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-09T10:42:59Z",
+      "side": 1,
+      "message": "It is unsafe to compare values with different Isolates.\n\nWith ReadOnlyRoots sharing, the function may return true for values from different Isolates.",
+      "parentUuid": "9de51a68_d701452f",
+      "revId": "244850c9510d471b552d4a6e17dd43893c57f6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
