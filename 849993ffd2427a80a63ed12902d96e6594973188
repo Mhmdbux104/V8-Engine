@@ -187,6 +187,30 @@
       "revId": "849993ffd2427a80a63ed12902d96e6594973188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cd0aebb_e526e637",
+        "filename": "test/unittests/objects/object-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-09T09:39:16Z",
+      "side": 1,
+      "message": "No strong opinion, my only concern was that this was using the same index getter as the actual implementation and felt close to being a \"copy the implementation into the test and check if they\u0027re the same\" kind of test -- so it e.g. wouldn\u0027t pick up on errors caused by a bug in LocalsBlackListIndex.\n\nOTOH it\u0027s a pretty trivial getter so we can probably rely on it (same as we do for .length or .get)",
+      "parentUuid": "5caa2af8_2635df18",
+      "range": {
+        "startLine": 209,
+        "startChar": 11,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "849993ffd2427a80a63ed12902d96e6594973188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
