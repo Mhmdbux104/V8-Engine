@@ -700,7 +700,7 @@ TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
 }
 
 // ES #sec-promise-resolve-functions
-TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
+/*TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
   const TNode<JSPromise> promise = CAST(Parameter(Descriptor::kPromise));
   const TNode<Object> resolution = CAST(Parameter(Descriptor::kResolution));
   const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
@@ -806,7 +806,7 @@ TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
     TailCallBuiltin(Builtins::kRejectPromise, context, promise,
                     var_reason.value(), FalseConstant());
   }
-}
+}*/
 
 TNode<Object> PromiseBuiltinsAssembler::PerformPromiseAll(
     Node* context, Node* constructor, Node* capability,
