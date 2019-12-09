@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f934aba_d46c13d8",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-12-09T15:37:32Z",
+      "side": 1,
+      "message": "Could you move this up to the reg \u003d idx block so it is clear that the conflict gets reset whenever we chose another register?\nMaybe a helper function that can be used something like\nconflict \u003d CheckConflict(to_be_live, val.first-\u003erepresentation(), reg) \nwould be the most readable solution.",
+      "range": {
+        "startLine": 3459,
+        "startChar": 14,
+        "endLine": 3459,
+        "endChar": 31
+      },
+      "revId": "5e3a533ff2ea2964bd6be6ebc3e0449721b7bb6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c96923_a71810bb",
+        "filename": "test/mjsunit/regress/wasm/regress-1029642.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-12-09T15:37:32Z",
+      "side": 1,
+      "message": "Did you try to minimize this test case? I know that this may take a long time to do by hand, but usually it is worthwhile. I\u0027m not insisting on it though.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "5e3a533ff2ea2964bd6be6ebc3e0449721b7bb6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
