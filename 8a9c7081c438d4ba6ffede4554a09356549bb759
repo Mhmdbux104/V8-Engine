@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc1dfe65_1ce3bed4",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-09T12:23:08Z",
+      "side": 1,
+      "message": "Comment nit: \"matches\" seems like an over-promise: what the code does is check that neither the cached script nor the request have any host_defined_options. Is that really what you want? Please update the comment to reflect the code\u0027s behavior accurately. (Or just drop it; the rule of thumb is that we don\u0027t need comments that echo what the code does; comments are useful when they provide *additional* information, e.g. \"why are we doing this?\".)\n\nOn code structure: AFAICT {HasOrigin} only has this single call site here, and seems like the right place where to put these additional checks. Otherwise it\u0027s not clear why some checks are done inside {HasOrigin} and some are done outside afterwards.",
+      "range": {
+        "startLine": 152,
+        "startChar": 46,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "8a9c7081c438d4ba6ffede4554a09356549bb759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "219a2796_306797e1",
+        "filename": "src/codegen/compilation-cache.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-09T12:23:08Z",
+      "side": 1,
+      "message": "If you move the ScriptDetails struct out of the Compiler class, then you can forward-declare it and get by without this additional #include. (You will then need the #include in the .cc file, but that\u0027s much preferable over having it in the header.)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "8a9c7081c438d4ba6ffede4554a09356549bb759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
