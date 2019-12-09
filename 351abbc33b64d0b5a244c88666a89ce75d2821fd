@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4c5c193_23c98f3a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-12-09T12:00:49Z",
+      "side": 1,
+      "message": "Nice check to ensure you can use it in both fixed and fixed-double cases.",
+      "revId": "351abbc33b64d0b5a244c88666a89ce75d2821fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "560fc2ed_53333a5f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-12-09T12:00:49Z",
+      "side": 1,
+      "message": "+1 since js-create-lowering is another good candidate for graph assembler.",
+      "revId": "351abbc33b64d0b5a244c88666a89ce75d2821fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
