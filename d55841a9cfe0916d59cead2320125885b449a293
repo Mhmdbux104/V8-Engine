@@ -16,6 +16,24 @@
       "revId": "d55841a9cfe0916d59cead2320125885b449a293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f6f518_cdba0911",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-09T13:32:14Z",
+      "side": 1,
+      "message": "I suppose it is only for eval, for non-eval I believe that this will hit the scope-\u003eIsOuterScopeOf(cache_scope) case below and set cache_scope_was_seen to true straight away. I suppose another solution would be to pass this boolean through the recursive Lookup calls? Pushing this to be a bit on (deserialized) scopes is an interesting suggestion too, could be useful for DCHECKing that the cache scope is something like the last non-cacheable scope.",
+      "parentUuid": "3ccdf154_26089361",
+      "revId": "d55841a9cfe0916d59cead2320125885b449a293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
