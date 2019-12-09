@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c05993cf_0aa81b58",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-12-09T14:19:43Z",
+      "side": 1,
+      "message": "else {\n  DCHECK(!cache_scope_found); // :-)\n  cache_scope_found \u003d outer_scope-\u003e... \u0026\u0026 ...;\n}",
+      "revId": "2cb6d159664e270c6cb90e003bcb52837757bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b46c61_a5976500",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-12-09T14:19:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right place to find the cache scope. We should find it once before even calling Scope::Lookup? This could simply be an eval scope outside of a lazy compiled function (inside of the eval)?",
+      "revId": "2cb6d159664e270c6cb90e003bcb52837757bdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
