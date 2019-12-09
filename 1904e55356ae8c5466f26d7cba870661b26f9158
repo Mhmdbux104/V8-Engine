@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5bd6fec_45b43634",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-09T16:26:04Z",
+      "side": 1,
+      "message": "Please order the arguments such that output arguments come last (see https://google.github.io/styleguide/cppguide.html#Output_Parameters).",
+      "revId": "1904e55356ae8c5466f26d7cba870661b26f9158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae1773a_f14689bc",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-09T16:26:04Z",
+      "side": 1,
+      "message": "The {timeout} is always 64-bit, so we should not cast here, right?",
+      "range": {
+        "startLine": 1753,
+        "startChar": 28,
+        "endLine": 1753,
+        "endChar": 45
+      },
+      "revId": "1904e55356ae8c5466f26d7cba870661b26f9158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddfb700a_3e1c89ea",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-09T16:26:04Z",
+      "side": 1,
+      "message": "This cast is redundant, {WasmValue::to\u003ctype\u003e} already has type {type}.",
+      "range": {
+        "startLine": 1754,
+        "startChar": 11,
+        "endLine": 1754,
+        "endChar": 28
+      },
+      "revId": "1904e55356ae8c5466f26d7cba870661b26f9158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "190a3d56_8432ab8c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-09T16:26:04Z",
+      "side": 1,
+      "message": "nit: missing period at end of comment.",
+      "revId": "1904e55356ae8c5466f26d7cba870661b26f9158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748e671a_8d7e62a2",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-09T16:26:04Z",
+      "side": 1,
+      "message": "nit: missing period at end of comment.",
+      "revId": "1904e55356ae8c5466f26d7cba870661b26f9158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0551d899_ce442dd4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-09T16:26:04Z",
+      "side": 1,
+      "message": "WDYT about doing this inside the method above, and returning the timeout as a double directly?",
+      "revId": "1904e55356ae8c5466f26d7cba870661b26f9158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
