@@ -566,53 +566,6 @@ TF_BUILTIN(PromiseGetCapabilitiesExecutor, PromiseBuiltinsAssembler) {
   ThrowTypeError(context, MessageTemplate::kPromiseExecutorAlreadyInvoked);
 }
 
-TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
-  // 1. Let C be the this value.
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> reason = CAST(Parameter(Descriptor::kReason));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-
-  // 2. If Type(C) is not Object, throw a TypeError exception.
-  ThrowIfNotJSReceiver(context, receiver, MessageTemplate::kCalledOnNonObject,
-                       "PromiseReject");
-
-  Label if_nativepromise(this), if_custompromise(this, Label::kDeferred);
-  const TNode<NativeContext> native_context = LoadNativeContext(context);
-
-  TNode<Object> promise_fun =
-      LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
-  Branch(TaggedEqual(promise_fun, receiver), &if_nativepromise,
-         &if_custompromise);
-
-  BIND(&if_nativepromise);
-  {
-    const TNode<JSPromise> promise =
-        AllocateAndSetJSPromise(context, v8::Promise::kRejected, reason);
-    CallRuntime(Runtime::kPromiseRejectEventFromStack, context, promise,
-                reason);
-    Return(promise);
-  }
-
-  BIND(&if_custompromise);
-  {
-    // 3. Let promiseCapability be ? NewPromiseCapability(C).
-    const TNode<Oddball> debug_event = TrueConstant();
-    const TNode<PromiseCapability> capability = CAST(CallBuiltin(
-        Builtins::kNewPromiseCapability, context, receiver, debug_event));
-
-    // 4. Perform ? Call(promiseCapability.[[Reject]], undefined, « r »).
-    const TNode<Object> reject =
-        LoadObjectField(capability, PromiseCapability::kRejectOffset);
-    CallJS(CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
-           context, reject, UndefinedConstant(), reason);
-
-    // 5. Return promiseCapability.[[Promise]].
-    const TNode<Object> promise =
-        LoadObjectField(capability, PromiseCapability::kPromiseOffset);
-    Return(promise);
-  }
-}
-
 std::pair<Node*, Node*> PromiseBuiltinsAssembler::CreatePromiseFinallyFunctions(
     Node* on_finally, Node* constructor, Node* native_context) {
   const TNode<Context> promise_context = AllocateSyntheticFunctionContext(
