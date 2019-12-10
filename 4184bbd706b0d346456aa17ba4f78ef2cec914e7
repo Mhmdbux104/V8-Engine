@@ -16,6 +16,24 @@
       "revId": "4184bbd706b0d346456aa17ba4f78ef2cec914e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0035b938_6a30ad9f",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-12-10T19:26:01Z",
+      "side": 1,
+      "message": "Thank you, now using vesrl (Doubleword size) instead of vsrlb",
+      "parentUuid": "53d7efe4_399bf06e",
+      "revId": "4184bbd706b0d346456aa17ba4f78ef2cec914e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
