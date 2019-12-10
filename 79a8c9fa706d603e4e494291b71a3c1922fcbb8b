@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "40c80dbc_b1c645ca",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-12-10T15:34:30Z",
+      "side": 1,
+      "message": "Just to note that liftoff/tiering up is still off by default for arm64 (see wasm_tier_up in src/flags/flag-definitions.h)",
+      "parentUuid": "3f8a581a_a315de11",
+      "revId": "79a8c9fa706d603e4e494291b71a3c1922fcbb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1d2ae0_875fe792",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
