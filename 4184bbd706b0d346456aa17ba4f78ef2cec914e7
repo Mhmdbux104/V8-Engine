@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53d7efe4_399bf06e",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-12-10T03:46:50Z",
+      "side": 1,
+      "message": "We should be able to get rid of the VREPI and use VESRLG instead of the VSRLB.  Shift doublewords by 32-bits would achieve the same result.",
+      "revId": "4184bbd706b0d346456aa17ba4f78ef2cec914e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
