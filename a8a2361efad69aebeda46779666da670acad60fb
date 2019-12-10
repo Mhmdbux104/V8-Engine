@@ -22,6 +22,30 @@
       "revId": "a8a2361efad69aebeda46779666da670acad60fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15299650_27c6bba4",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-10T09:05:01Z",
+      "side": 1,
+      "message": "https://crbug.com/1032490",
+      "parentUuid": "c85e0be2_b27e5fc5",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 47
+      },
+      "revId": "a8a2361efad69aebeda46779666da670acad60fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
