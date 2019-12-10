@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e70d706_5cfdf4df",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2019-12-10T20:16:58Z",
+      "side": 1,
+      "message": "FWIW, when MSVC does a 32-bit build, it will warn |kMaxSafeIntegerUint64| does not fit in a uintptr_t.",
+      "revId": "e309b2d995fe23edf4bf8f92c4fe05914a08aef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
