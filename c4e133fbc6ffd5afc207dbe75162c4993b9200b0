@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97295b23_4dae0f4a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T13:34:25Z",
+      "side": 1,
+      "message": "nit: You could use \"!source_url.empty()\".",
+      "revId": "c4e133fbc6ffd5afc207dbe75162c4993b9200b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ae49b4_5268a743",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T13:34:25Z",
+      "side": 1,
+      "message": "nit: to reduce repetition, this could just be \"\u003d {}\".",
+      "range": {
+        "startLine": 63,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "c4e133fbc6ffd5afc207dbe75162c4993b9200b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb6f84d_e6335ad4",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T13:34:25Z",
+      "side": 1,
+      "message": "nit: this is doing substantial work, hence it should be \"SetUrl\".",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 14
+      },
+      "revId": "c4e133fbc6ffd5afc207dbe75162c4993b9200b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ca6a91_ae09ebce",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T13:34:25Z",
+      "side": 1,
+      "message": "It would be slightly better to do \"url_.assign(url.begin(), url.length());\". This could save an allocation if {url_} is already non-empty.",
+      "revId": "c4e133fbc6ffd5afc207dbe75162c4993b9200b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
