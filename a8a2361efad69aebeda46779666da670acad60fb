@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c85e0be2_b27e5fc5",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-10T08:59:48Z",
+      "side": 1,
+      "message": "It\u0027s against policy to directly point to github. This should go through a googlesource mirror. I\u0027ll apply for one.",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 47
+      },
+      "revId": "a8a2361efad69aebeda46779666da670acad60fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
