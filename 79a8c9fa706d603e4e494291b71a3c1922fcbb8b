@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b1d2ae0_875fe792",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T13:51:42Z",
+      "side": 1,
+      "message": "On ia32, this should not be necessary, since each stack slot is a multiple of the system pointer size anyway, right?\nSo maybe just a DCHECK here?",
+      "revId": "79a8c9fa706d603e4e494291b71a3c1922fcbb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
