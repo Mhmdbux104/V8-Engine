@@ -40,8 +40,16 @@ void* JSArrayBuffer::backing_store() const {
   return reinterpret_cast<void*>(ReadField<Address>(kBackingStoreOffset));
 }
 
-void JSArrayBuffer::set_backing_store(void* value, WriteBarrierMode mode) {
+void JSArrayBuffer::set_backing_store(void* value) {
   WriteField<Address>(kBackingStoreOffset, reinterpret_cast<Address>(value));
+}
+
+void* JSArrayBuffer::extension() const {
+  return reinterpret_cast<void*>(ReadField<Address>(kExtensionOffset));
+}
+
+void JSArrayBuffer::set_extension(void* value) {
+  WriteField<Address>(kExtensionOffset, reinterpret_cast<Address>(value));
 }
 
 size_t JSArrayBuffer::allocation_length() const {

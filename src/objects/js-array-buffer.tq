@@ -5,6 +5,7 @@
 extern class JSArrayBuffer extends JSObject {
   byte_length: uintptr;
   backing_store: RawPtr;
+  extension: RawPtr;
 }
 
 @abstract
