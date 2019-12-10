@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1d77df09_2a1af971",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-12-10T14:59:37Z",
+      "side": 1,
+      "message": "This can make it such that a 64-bit stack slot is unaligned, right? I haven\u0027t looked at all the patches, so I\u0027m not sure if you somehow order stack slots by size.\n\nCould you have a stack like:\n0x00: 32-bit\n0x04: 64-bit\n0x12: 32-bit\n\nWhich would mean the 64-bit value was unaligned.\n\nB2.5.3 Unaligned data access restrictions of ARM DDI 0487D.a states:\n\"Unaligned accesses typically take a number of additional cycles to complete compared to a naturally-aligned access.\"\n\nFor liftoff, it might not be a problem since it is the baseline compiler.",
+      "revId": "79a8c9fa706d603e4e494291b71a3c1922fcbb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1d2ae0_875fe792",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
