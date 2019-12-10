@@ -46,6 +46,30 @@
       "revId": "a8a2361efad69aebeda46779666da670acad60fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdbc77a9_9582008e",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-12-10T09:18:19Z",
+      "side": 1,
+      "message": "Thanks for your help! I will update the URL once the mirror is done.",
+      "parentUuid": "15299650_27c6bba4",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 47
+      },
+      "revId": "a8a2361efad69aebeda46779666da670acad60fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

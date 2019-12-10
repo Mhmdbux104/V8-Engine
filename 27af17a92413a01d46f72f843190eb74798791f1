@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "4a9bfca2_07533cba",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-12-10T09:18:19Z",
+      "side": 1,
+      "message": "Done in patch set 7.",
+      "parentUuid": "d8e7c44d_84802ad6",
+      "revId": "27af17a92413a01d46f72f843190eb74798791f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e6565e5_e665b77c",
         "filename": "DEPS",
         "patchSetId": 4
