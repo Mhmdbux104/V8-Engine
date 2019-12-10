@@ -79,9 +79,9 @@ vars = {
 
 deps = {
   'v8/build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'b1050d1e6ae4d98234be5390e8f44d937f4d1711',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '629b31fae06547a0da962ce3f302f15144e23be5',
   'v8/third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '6b52dc21e166c46707b4c8eb26c74c70d4f9977e',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '198b5629865d76b2778e9ec8f6c0d139b3c1c728',
   'v8/third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + 'dbd3825b31041d782c5b504c59dcfb5ac7dda08c',
   'v8/third_party/instrumented_libraries':
@@ -223,7 +223,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'v8/tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '57e481c48de709b355cdb183420d930c60e07811',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'e9b13ead30d788b6a44489008afcdf781a6d9dff',
   'v8/tools/luci-go': {
       'packages': [
         {
