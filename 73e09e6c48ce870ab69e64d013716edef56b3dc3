@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1878b792_8930657d",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 9059,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "It seems like it might be simpler provide a plain pointer interface for this, e.g.\n\nsize_t CopyCodePages(size_t count, MemoryRange* code_pages_out);\n\nwhere the function returns the total number of pages available to be copied. That would have fewer pre- and post-conditions and would permit distinguishing the full case from the insufficient space case.",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0776eb2e_49ac07de",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 8922,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "Is code_pages guaranteed to be non-null immediately after creating the Isolate? This function could get invoked at that point before any other actions are taken.",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6a542c_dc087315",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 8923,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "DCHECKs aren\u0027t reentrant so can\u0027t be used here.",
+      "range": {
+        "startLine": 8922,
+        "startChar": 0,
+        "endLine": 8923,
+        "endChar": 39
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f40fc7_f1c7d079",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "Hmm, it occurs to me this API will require us to take action to ensure we\u0027ve stopped using the V8Unwinder before tearing down the Isolate. I\u0027ll have figure out where to do that within Chrome.",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "663955cd_41d4fde3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "Is there a reason not to use GetCodePages()/SetCodePages() here?",
+      "range": {
+        "startLine": 2990,
+        "startChar": 0,
+        "endLine": 2993,
+        "endChar": 3
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c89d60_c8893cc5",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "maybe implement in terms of std::merge?",
+      "range": {
+        "startLine": 1714,
+        "startChar": 0,
+        "endLine": 1724,
+        "endChar": 3
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c3b77a_4127e9c1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "ditto for std::remove_copy_if",
+      "range": {
+        "startLine": 1744,
+        "startChar": 0,
+        "endLine": 1750,
+        "endChar": 3
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eafbbd92_4784b55c",
+        "filename": "test/cctest/test-code-pages.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-10T01:20:48Z",
+      "side": 1,
+      "message": "Add a test that checks the sorted property of the code pages?",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
