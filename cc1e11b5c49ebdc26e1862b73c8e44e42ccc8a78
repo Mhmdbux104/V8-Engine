@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "f2bb3e18_e719af6b",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-10T09:20:06Z",
+      "side": 1,
+      "message": "Yes, something like Rust\u0027s syntax would be nice, this occurs frequently and it\u0027s a bit annoying.",
+      "parentUuid": "276d7f72_ed5ccd05",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96f2ab77_23e03907",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 13
