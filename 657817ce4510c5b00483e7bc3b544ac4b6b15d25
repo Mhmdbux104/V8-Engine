@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e350311f_371f8b83",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T13:41:22Z",
+      "side": 1,
+      "message": "It looks to me like this division would happen on the integer. Should we use \"double{timeout_ns}\" to force floating point division?",
+      "revId": "657817ce4510c5b00483e7bc3b544ac4b6b15d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
