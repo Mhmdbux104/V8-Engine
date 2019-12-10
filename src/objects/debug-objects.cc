@@ -321,6 +321,30 @@ bool BreakPointInfo::HasBreakPoint(Isolate* isolate,
   return false;
 }
 
+bool BreakPointInfo::HasBreakPointById(Isolate* isolate,
+                                       Handle<BreakPointInfo> break_point_info,
+                                       int breakpoint_id,
+                                       BreakPoint* breakpoint) {
+  // No break point.
+  if (break_point_info->break_points().IsUndefined(isolate)) {
+    return false;
+  }
+  // Single break point.
+  if (!break_point_info->break_points().IsFixedArray()) {
+    *breakpoint = BreakPoint::cast(break_point_info->break_points());
+    return breakpoint->id() == breakpoint_id;
+  }
+  // Multiple break points.
+  FixedArray array = FixedArray::cast(break_point_info->break_points());
+  for (int i = 0; i < array.length(); i++) {
+    *breakpoint = BreakPoint::cast(array.get(i));
+    if (breakpoint->id() == breakpoint_id) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // Get the number of break points.
 int BreakPointInfo::GetBreakPointCount(Isolate* isolate) {
   // No break point.
