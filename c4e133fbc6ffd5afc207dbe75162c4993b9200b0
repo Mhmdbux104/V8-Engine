@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "075e3570_a457ffa9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T14:05:26Z",
+      "side": 1,
+      "message": "Oh, just seeing that we are using the {length()} method here. This returns an {int} and should only be used where we actually need an {int}. So at least make it {size()}, but I don\u0027t see why we should just use the {empty()} method here and below.",
+      "parentUuid": "ce720589_99d7e387",
+      "revId": "c4e133fbc6ffd5afc207dbe75162c4993b9200b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00ae49b4_5268a743",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 2
