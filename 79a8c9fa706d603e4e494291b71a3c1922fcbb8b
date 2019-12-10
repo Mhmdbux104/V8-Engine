@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f8a581a_a315de11",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-10T15:06:50Z",
+      "side": 1,
+      "message": "Oh, if this is likely to cause slowdowns, we should maybe add padding? I would be fine with doing this later though, once we know how much the unaligned accesses actually cost.",
+      "parentUuid": "1d77df09_2a1af971",
+      "revId": "79a8c9fa706d603e4e494291b71a3c1922fcbb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1d2ae0_875fe792",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
