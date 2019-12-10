@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a565557c_2ce565aa",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-10T08:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59e31607_db14574c",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 56
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a12c6c9b_9a6114a6",
         "filename": "src/builtins/torque-internal.tq",
         "patchSetId": 13
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "To make originIterator mutable, the parameter binds it as const.",
       "parentUuid": "a12c6c9b_9a6114a6",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "cc1e11b5c49ebdc26e1862b73c8e44e42ccc8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "276d7f72_ed5ccd05",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-10T08:25:43Z",
+      "side": 1,
+      "message": "I understand. Glossy over the code, this looks like a bug or a refactoring artifact. I guess we can leave it for now, but I would propose to add a syntax to arguments (say mutable originIterator: Iterator) that desugars into that.",
+      "parentUuid": "2243a5fa_9533d6ca",
       "range": {
         "startLine": 144,
         "startChar": 4,
