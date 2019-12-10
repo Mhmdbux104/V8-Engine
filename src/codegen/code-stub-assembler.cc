@@ -7555,6 +7555,17 @@ TNode<UintPtrT> CodeStubAssembler::DecodeWord(SloppyTNode<WordT> word,
       WordShr(WordAnd(word, IntPtrConstant(mask)), static_cast<int>(shift)));
 }
 
+TNode<Word32T> CodeStubAssembler::UpdateWord32(TNode<Word32T> word,
+                                               TNode<Word32T> value,
+                                               uint32_t shift, uint32_t mask) {
+  TNode<Word32T> encoded_value = Word32Shl(value, Int32Constant(shift));
+  TNode<Word32T> inverted_mask = Int32Constant(~mask);
+  // Ensure the {value} fits fully in the mask.
+  CSA_ASSERT(this, Word32Equal(Word32And(encoded_value, inverted_mask),
+                               Int32Constant(0)));
+  return Word32Or(Word32And(word, inverted_mask), encoded_value);
+}
+
 TNode<WordT> CodeStubAssembler::UpdateWord(TNode<WordT> word,
                                            TNode<WordT> value, uint32_t shift,
                                            uint32_t mask) {
