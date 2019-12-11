@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d2c8d284_77222eda",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 8923,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-11T16:27:42Z",
+      "side": 1,
+      "message": "That\u0027s true. I guess this is not necessarily guaranteed, but looking at the implementation of DCHECK it seems unlikely that evaluating the condition would ever get changed to be non-reentrant.",
+      "parentUuid": "19793a04_c0587893",
+      "range": {
+        "startLine": 8922,
+        "startChar": 0,
+        "endLine": 8923,
+        "endChar": 39
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f40fc7_f1c7d079",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 26
@@ -195,6 +219,24 @@
       "side": 1,
       "message": "Instead, in CopyCodePages(), we could check if isolate-\u003eGetCodePages() is null and do nothing, and you can use that as a signal.",
       "parentUuid": "04f40fc7_f1c7d079",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2092e848_ee51151f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2019-12-11T16:27:42Z",
+      "side": 1,
+      "message": "If the Isolate object eventually gets destroyed I think we\u0027ll have to handle this on the embedder side to avoid use-after-free.",
+      "parentUuid": "6033af2b_756a675a",
       "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
