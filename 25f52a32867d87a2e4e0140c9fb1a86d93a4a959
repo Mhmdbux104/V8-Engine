@@ -22,6 +22,30 @@
       "revId": "25f52a32867d87a2e4e0140c9fb1a86d93a4a959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61056326_4ba63e20",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3468,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-12-11T10:45:49Z",
+      "side": 1,
+      "message": "I am not sure how this could be moved out of the loop, since it depends on the current range\u0027s representation. {GetFPRegisterSet} does not seem to do much work anyway, so I don\u0027t think caching the result would be worth it.",
+      "parentUuid": "a0d26cc5_a53b028a",
+      "range": {
+        "startLine": 3466,
+        "startChar": 7,
+        "endLine": 3468,
+        "endChar": 63
+      },
+      "revId": "25f52a32867d87a2e4e0140c9fb1a86d93a4a959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
