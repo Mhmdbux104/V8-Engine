@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f1eba68_b1fa9130",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-11T16:55:02Z",
+      "side": 1,
+      "message": "I think we need MAP_HUGETLB | MAP_HUGE_2MB to make use of 2M pages.",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 12
+      },
+      "revId": "353b55742d37b6ab51a5b773984cd8c8440c59a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
