@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e59c96d5_cd7af07e",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-11T22:10:20Z",
+      "side": 1,
+      "message": "const value \u003d Cast\u003cJSPromise\u003e(value) otherwise NeedToAllocate;",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 57
+      },
+      "revId": "4300976da0a415f6faa261e59e0a44b76ba8acd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d3fdb4_0576659c",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-11T22:10:20Z",
+      "side": 1,
+      "message": "value.map.prototype !\u003d promisePrototype",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "4300976da0a415f6faa261e59e0a44b76ba8acd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf0b9c4_1eb02a9d",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-11T22:10:20Z",
+      "side": 1,
+      "message": "promiseFun !\u003d constructor\nAlso below, it should be possible to replace TaggedEqual with \u003d\u003d, which is preferable since it ensures that reference equality and JS strict equality coincide.",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "4300976da0a415f6faa261e59e0a44b76ba8acd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
