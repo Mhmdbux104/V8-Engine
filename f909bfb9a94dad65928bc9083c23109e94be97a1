@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "f466071e_22c4a850",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-11T21:42:04Z",
+      "side": 1,
+      "message": "@Yang: Thanks for suggestion. I think there is some complication while creating breakpoint to say we are setting it in Wasm code (e.g. these involves source map). In PS3, we only consider scripts that are related to the breakpoint Id and also must be Wasm script so I don\u0027t think it is a much of regression now. Put TODO there so we can improve it later.",
+      "parentUuid": "ed597b68_09a6a80f",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7c6717_813706ce",
         "filename": "src/objects/debug-objects.cc",
         "patchSetId": 1
