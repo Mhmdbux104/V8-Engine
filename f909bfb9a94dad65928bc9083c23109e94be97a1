@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "327ddc5f_af6d9af8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9637,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-11T10:53:42Z",
+      "side": 1,
+      "message": "If RemoveBreakpointForScript is Wasm-only (see later comment), then RemoveBreakpoint is also Wasm-only, which is not at all obvious here and may trip up later maintainers.",
+      "range": {
+        "startLine": 9637,
+        "startChar": 20,
+        "endLine": 9637,
+        "endChar": 45
+      },
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6aae81b_05ef8544",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-11T10:53:42Z",
+      "side": 1,
+      "message": "If this is only implemented for wasm, the documentation or even the function name should reflect that (e.g. change to RemoveBreakpointForWasmScript).",
+      "range": {
+        "startLine": 764,
+        "startChar": 1,
+        "endLine": 764,
+        "endChar": 44
+      },
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5af00be9_38e74b9c",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 1
@@ -54,6 +100,24 @@
     },
     {
       "key": {
+        "uuid": "720d065f_1b98167d",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-11T10:53:42Z",
+      "side": 1,
+      "message": "+1 and also rename to GetBreakpointById.",
+      "parentUuid": "1f7c6717_813706ce",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ffb3d2f_3ec5f4c6",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 1
@@ -82,6 +146,29 @@
       "writtenOn": "2019-12-11T09:36:18Z",
       "side": 1,
       "message": "This is only used inside the if below, so this local variable should be moved there, or (maybe even better) just don\u0027t store in a local variable, but use the accessor directly.",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651e158c_14204e0c",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2019-12-11T10:53:42Z",
+      "side": 1,
+      "message": "Should this be an overload on ClearBreakpoint, or maybe ClearBreakpointById?",
+      "range": {
+        "startLine": 910,
+        "startChar": 32,
+        "endLine": 910,
+        "endChar": 48
+      },
       "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
