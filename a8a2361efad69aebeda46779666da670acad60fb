@@ -70,6 +70,30 @@
       "revId": "a8a2361efad69aebeda46779666da670acad60fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116bfcea_644730fe",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2019-12-11T03:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbc77a9_9582008e",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 47
+      },
+      "revId": "a8a2361efad69aebeda46779666da670acad60fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
