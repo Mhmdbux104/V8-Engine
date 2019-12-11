@@ -4,6 +4,7 @@
 
 #include "src/heap/spaces.h"
 
+#include <algorithm>
 #include <cinttypes>
 #include <utility>
 
@@ -1691,6 +1692,61 @@ void PagedSpace::RefillFreeList() {
   }
 }
 
+namespace {
+
+// |chunk| is either a Page or an executable LargePage.
+void AddCodeMemoryChunk(MemoryChunk* chunk) {
+  Isolate* isolate = chunk->heap()->isolate();
+  void* new_page_start = reinterpret_cast<void*>(chunk->area_start());
+  size_t new_page_size = chunk->area_size();
+
+  std::vector<MemoryRange>* old_code_pages = isolate->GetCodePages();
+  DCHECK_NOT_NULL(old_code_pages);
+  std::vector<MemoryRange>* new_code_pages = new std::vector<MemoryRange>();
+
+  // Copy all existing data from the old vector to the new vector and insert the
+  // new page.
+  new_code_pages->reserve(old_code_pages->size() + 1);
+  std::vector<MemoryRange> new_page_vector = {{new_page_start, new_page_size}};
+  std::merge(old_code_pages->begin(), old_code_pages->end(),
+             new_page_vector.begin(), new_page_vector.end(),
+             std::back_inserter(*new_code_pages),
+             [](const MemoryRange& a, const MemoryRange& b) {
+               return a.start < b.start;
+             });
+
+  // Atomically switch out the pointer
+  isolate->SetCodePages(new_code_pages);
+
+  delete old_code_pages;
+}
+
+// |chunk| is either a Page or an executable LargePage.
+void RemoveCodeMemoryChunk(MemoryChunk* chunk) {
+  Isolate* isolate = chunk->heap()->isolate();
+  void* removed_page_start = reinterpret_cast<void*>(chunk->area_start());
+
+  std::vector<MemoryRange>* old_code_pages = isolate->GetCodePages();
+  DCHECK_NOT_NULL(old_code_pages);
+  std::vector<MemoryRange>* new_code_pages = new std::vector<MemoryRange>();
+
+  // Copy all existing data from the old vector to the new vector except the
+  // removed page.
+  new_code_pages->reserve(old_code_pages->size() - 1);
+  std::remove_copy_if(old_code_pages->begin(), old_code_pages->end(),
+                      std::back_inserter(*new_code_pages),
+                      [removed_page_start](const MemoryRange& range) {
+                        return range.start == removed_page_start;
+                      });
+
+  // Atomically switch out the pointer
+  isolate->SetCodePages(new_code_pages);
+
+  delete old_code_pages;
+}
+
+}  // namespace
+
 void OffThreadSpace::RefillFreeList() {
   // We should never try to refill the free list in off-thread space, because
   // we know it will always be fully linear.
@@ -1723,6 +1779,8 @@ void PagedSpace::MergeLocalSpace(LocalSpace* other) {
     // Relinking requires the category to be unlinked.
     other->RemovePage(p);
     AddPage(p);
+    // These code pages were allocated by the CompactionSpace.
+    if (identity() == CODE_SPACE) AddCodeMemoryChunk(p);
     DCHECK_IMPLIES(
         !p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE),
         p->AvailableInFreeList() == p->AvailableInFreeListFromAllocatedBytes());
@@ -1843,6 +1901,10 @@ bool PagedSpace::Expand() {
   // Pages created during bootstrapping may contain immortal immovable objects.
   if (!heap()->deserialization_complete()) page->MarkNeverEvacuate();
   AddPage(page);
+  // If this is a non-compaction code space, this is a previously unseen page.
+  if (identity() == CODE_SPACE && !is_compaction_space()) {
+    AddCodeMemoryChunk(page);
+  }
   Free(page->area_start(), page->area_size(),
        SpaceAccountingMode::kSpaceAccounted);
   heap()->NotifyOldGenerationExpansion();
@@ -1986,6 +2048,8 @@ void PagedSpace::ReleasePage(Page* page) {
     DCHECK(!top_on_previous_step_);
     allocation_info_.Reset(kNullAddress, kNullAddress);
   }
+
+  RemoveCodeMemoryChunk(page);
 
   AccountUncommitted(page->size());
   accounting_stats_.DecreaseCapacity(page->area_size());
@@ -4415,10 +4479,12 @@ AllocationResult CodeLargeObjectSpace::AllocateRaw(int object_size) {
 void CodeLargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
   OldLargeObjectSpace::AddPage(page, object_size);
   InsertChunkMapEntries(page);
+  AddCodeMemoryChunk(page);
 }
 
 void CodeLargeObjectSpace::RemovePage(LargePage* page, size_t object_size) {
   RemoveChunkMapEntries(page);
+  RemoveCodeMemoryChunk(page);
   OldLargeObjectSpace::RemovePage(page, object_size);
 }
 
