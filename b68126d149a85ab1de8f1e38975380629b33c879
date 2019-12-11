@@ -16,6 +16,24 @@
       "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d6254c_3a366a00",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-11T17:45:34Z",
+      "side": 0,
+      "message": "I am thinking of caching the native context fields next. So, I thought may be we could reuse the same CompilerCache structure. I am not entirely sure if it is possible to cache the native context fields yet. May be we can remove this in a followup cl if we decide not to cache native context fields? I am also happy to remove it and re-add it later.",
+      "parentUuid": "6a2a0c85_049a501a",
+      "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
