@@ -16,6 +16,24 @@
       "revId": "657817ce4510c5b00483e7bc3b544ac4b6b15d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a436a2ba_cfde5e6f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-12-11T14:01:28Z",
+      "side": 1,
+      "message": "Good catch, thanks. I changed timeout_ns to be double instead of using auto, so it will cast implicitly. We don\u0027t really care about timeout being int64_t outside of the spec stating that.",
+      "parentUuid": "e350311f_371f8b83",
+      "revId": "657817ce4510c5b00483e7bc3b544ac4b6b15d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
