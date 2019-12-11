@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2a0c85_049a501a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-11T10:15:54Z",
+      "side": 0,
+      "message": "I think PerIsolateCompilerCache can be removed completely if it\u0027s no longer used here. See per-isolate-compiler-cache.h and also refs-map.h.",
+      "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
