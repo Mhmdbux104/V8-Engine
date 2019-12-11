@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0d26cc5_a53b028a",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3468,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-12-11T09:15:39Z",
+      "side": 1,
+      "message": "Are we doing this often now? I guess this is quite performance critical, maybe it could be moved out of the loop, or better, do it only the first time we need to check aliasing?",
+      "range": {
+        "startLine": 3466,
+        "startChar": 7,
+        "endLine": 3468,
+        "endChar": 63
+      },
+      "revId": "25f52a32867d87a2e4e0140c9fb1a86d93a4a959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
