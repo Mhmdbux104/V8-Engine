@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5526be7_7ad36ebc",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 9059,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "Good idea, that also means we can\u0027t accidentally trigger a grow on the output vector in the implementation - vector is really the wrong type in that sense as we aren\u0027t allowed to grow it.\n\nAlso it\u0027s probably good practice to avoid std containers in the API as some other embedders have issues because std containers don\u0027t have defined ABIs so compiling against different standard libraries is a pain... it\u0027s messy.",
+      "parentUuid": "1878b792_8930657d",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0776eb2e_49ac07de",
         "filename": "src/api/api.cc",
         "patchSetId": 26
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fa017164_383b2d93",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 8922,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "It works right now, but I think that\u0027s because initializing the isolate causes a few essential code objects to get allocated on the heap (or some code gets deserialized from the snapshot). I added an explicit initialization to empty vector in Isolate::Init before we do any code allocation (and check that no code was added yet).\n\nThis lets me remove the edge-case in AddCodeMemoryChunk for when we add the first code page, too.",
+      "parentUuid": "0776eb2e_49ac07de",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba6a542c_dc087315",
         "filename": "src/api/api.cc",
         "patchSetId": 26
@@ -47,6 +83,30 @@
       "writtenOn": "2019-12-10T01:20:48Z",
       "side": 1,
       "message": "DCHECKs aren\u0027t reentrant so can\u0027t be used here.",
+      "range": {
+        "startLine": 8922,
+        "startChar": 0,
+        "endLine": 8923,
+        "endChar": 39
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19793a04_c0587893",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 8923,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "Hmm we already use heaps of DCHECKs in signal handlers e.g. during CPU profiling: https://cs.chromium.org/chromium/src/v8/src/profiler/tick-sample.cc?l\u003d231\u0026rcl\u003d3f57d6f93a15b221fe92cd34e87482f3c39df122\n\nI guess it\u0027s only if the DCHECK fails that it\u0027s not reetrant, in which case we are crashing anyway?",
+      "parentUuid": "ba6a542c_dc087315",
       "range": {
         "startLine": 8922,
         "startChar": 0,
@@ -99,6 +159,48 @@
     },
     {
       "key": {
+        "uuid": "1b19c445_32dced7e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "Done, also realized we should set to nullptr before deleting to avoid racing with the signal handler if it can still fire here.",
+      "parentUuid": "663955cd_41d4fde3",
+      "range": {
+        "startLine": 2990,
+        "startChar": 0,
+        "endLine": 2993,
+        "endChar": 3
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6033af2b_756a675a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "Instead, in CopyCodePages(), we could check if isolate-\u003eGetCodePages() is null and do nothing, and you can use that as a signal.",
+      "parentUuid": "04f40fc7_f1c7d079",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79c89d60_c8893cc5",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 26
@@ -119,6 +221,30 @@
       "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55565cd_9b92aa33",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "Looks nice, thanks",
+      "parentUuid": "79c89d60_c8893cc5",
+      "range": {
+        "startLine": 1714,
+        "startChar": 0,
+        "endLine": 1724,
+        "endChar": 3
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "45c5588b_8308a437",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c3b77a_4127e9c1",
+      "range": {
+        "startLine": 1744,
+        "startChar": 0,
+        "endLine": 1750,
+        "endChar": 3
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eafbbd92_4784b55c",
         "filename": "test/cctest/test-code-pages.cc",
         "patchSetId": 26
@@ -159,6 +309,24 @@
       "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b233e676_e11e1cb3",
+        "filename": "test/cctest/test-code-pages.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-11T09:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eafbbd92_4784b55c",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
