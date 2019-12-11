@@ -16,6 +16,24 @@
       "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed597b68_09a6a80f",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-12-11T08:21:23Z",
+      "side": 1,
+      "message": "The id does not have to be sequential, so we could encode data on it, using it as a bitfield. E.g. we could only assign even numbered Ids to JS scripts and odd numbered Ids to Wasm scripts.",
+      "parentUuid": "5af00be9_38e74b9c",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
