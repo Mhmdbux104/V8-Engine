@@ -676,6 +676,10 @@ class Isolate final : private HiddenFactory {
     return &thread_local_top()->js_entry_sp_;
   }
 
+  V8_EXPORT_PRIVATE std::vector<MemoryRange>* GetCodePages() const;
+
+  V8_EXPORT_PRIVATE void SetCodePages(std::vector<MemoryRange>* new_code_pages);
+
   // Returns the global object of the current context. It could be
   // a builtin object, or a JS global object.
   inline Handle<JSGlobalObject> global_object();
@@ -1484,6 +1488,10 @@ class Isolate final : private HiddenFactory {
   // before such a mode change to ensure that this cannot happen.
   V8_EXPORT_PRIVATE void CollectSourcePositionsForAllBytecodeArrays();
 
+  void AddCodeMemoryChunk(MemoryChunk* chunk);
+  void RemoveCodeMemoryChunk(MemoryChunk* chunk);
+  void AddCodeRange(Address begin, size_t length_in_bytes);
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -1492,6 +1500,9 @@ class Isolate final : private HiddenFactory {
                               StartupDeserializer* startup_deserializer);
 
   void CheckIsolateLayout();
+
+  void InitializeCodeRanges();
+  void AddCodeMemoryRange(MemoryRange range);
 
   class ThreadDataTable {
    public:
@@ -1806,6 +1817,10 @@ class Isolate final : private HiddenFactory {
   // know if this is the case, so I'm preserving it for now.
   base::Mutex thread_data_table_mutex_;
   ThreadDataTable thread_data_table_;
+
+  // A signal-safe vector of heap pages containing code. Used with the
+  // v8::Unwinder API.
+  std::atomic<std::vector<MemoryRange>*> code_pages_{nullptr};
 
   // Enables the host application to provide a mechanism for recording a
   // predefined set of data as crash keys to be used in postmortem debugging
