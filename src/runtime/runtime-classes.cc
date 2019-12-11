@@ -690,9 +690,9 @@ namespace {
 
 enum class SuperMode { kLoad, kStore };
 
-MaybeHandle<JSReceiver> GetSuperHolder(
-    Isolate* isolate, Handle<Object> receiver, Handle<JSObject> home_object,
-    SuperMode mode, MaybeHandle<Name> maybe_name, uint32_t index) {
+MaybeHandle<JSReceiver> GetSuperHolder(Isolate* isolate,
+                                       Handle<JSObject> home_object,
+                                       SuperMode mode, LookupIterator* it) {
   if (home_object->IsAccessCheckNeeded() &&
       !isolate->MayAccess(handle(isolate->context(), isolate), home_object)) {
     isolate->ReportFailedAccessCheck(home_object);
@@ -705,10 +705,7 @@ MaybeHandle<JSReceiver> GetSuperHolder(
     MessageTemplate message = mode == SuperMode::kLoad
                                   ? MessageTemplate::kNonObjectPropertyLoad
                                   : MessageTemplate::kNonObjectPropertyStore;
-    Handle<Name> name;
-    if (!maybe_name.ToHandle(&name)) {
-      name = isolate->factory()->Uint32ToString(index);
-    }
+    Handle<Name> name = it->GetName();
     THROW_NEW_ERROR(isolate, NewTypeError(message, name, proto), JSReceiver);
   }
   return Handle<JSReceiver>::cast(proto);
@@ -716,31 +713,14 @@ MaybeHandle<JSReceiver> GetSuperHolder(
 
 MaybeHandle<Object> LoadFromSuper(Isolate* isolate, Handle<Object> receiver,
                                   Handle<JSObject> home_object,
-                                  Handle<Name> name) {
+                                  LookupIterator* it) {
   Handle<JSReceiver> holder;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, holder,
-      GetSuperHolder(isolate, receiver, home_object, SuperMode::kLoad, name, 0),
-      Object);
-  LookupIterator it(receiver, name, holder);
+      GetSuperHolder(isolate, home_object, SuperMode::kLoad, it), Object);
+  it->Start(receiver, holder);
   Handle<Object> result;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, result, Object::GetProperty(&it), Object);
-  return result;
-}
-
-MaybeHandle<Object> LoadElementFromSuper(Isolate* isolate,
-                                         Handle<Object> receiver,
-                                         Handle<JSObject> home_object,
-                                         uint32_t index) {
-  Handle<JSReceiver> holder;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, holder,
-      GetSuperHolder(isolate, receiver, home_object, SuperMode::kLoad,
-                     MaybeHandle<Name>(), index),
-      Object);
-  LookupIterator it(isolate, receiver, index, holder);
-  Handle<Object> result;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, result, Object::GetProperty(&it), Object);
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, result, Object::GetProperty(it), Object);
   return result;
 }
 
@@ -753,8 +733,10 @@ RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
   CONVERT_ARG_HANDLE_CHECKED(JSObject, home_object, 1);
   CONVERT_ARG_HANDLE_CHECKED(Name, name, 2);
 
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, name);
+
   RETURN_RESULT_OR_FAILURE(isolate,
-                           LoadFromSuper(isolate, receiver, home_object, name));
+                           LoadFromSuper(isolate, receiver, home_object, &it));
 }
 
 
@@ -765,53 +747,25 @@ RUNTIME_FUNCTION(Runtime_LoadKeyedFromSuper) {
   CONVERT_ARG_HANDLE_CHECKED(JSObject, home_object, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, key, 2);
 
-  uint32_t index = 0;
+  bool success;
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, key, &success);
+  if (!success) return ReadOnlyRoots(isolate).exception();
 
-  if (key->ToArrayIndex(&index)) {
-    RETURN_RESULT_OR_FAILURE(
-        isolate, LoadElementFromSuper(isolate, receiver, home_object, index));
-  }
-
-  Handle<Name> name;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, name,
-                                     Object::ToName(isolate, key));
-  // TODO(verwaest): Unify using LookupIterator.
-  if (name->AsArrayIndex(&index)) {
-    RETURN_RESULT_OR_FAILURE(
-        isolate, LoadElementFromSuper(isolate, receiver, home_object, index));
-  }
   RETURN_RESULT_OR_FAILURE(isolate,
-                           LoadFromSuper(isolate, receiver, home_object, name));
+                           LoadFromSuper(isolate, receiver, home_object, &it));
 }
 
 namespace {
 
 MaybeHandle<Object> StoreToSuper(Isolate* isolate, Handle<JSObject> home_object,
-                                 Handle<Object> receiver, Handle<Name> name,
+                                 Handle<Object> receiver, LookupIterator* it,
                                  Handle<Object> value) {
-  Handle<JSReceiver> holder;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, holder,
-                             GetSuperHolder(isolate, receiver, home_object,
-                                            SuperMode::kStore, name, 0),
-                             Object);
-  LookupIterator it(receiver, name, holder);
-  MAYBE_RETURN(Object::SetSuperProperty(&it, value, StoreOrigin::kNamed),
-               MaybeHandle<Object>());
-  return value;
-}
-
-MaybeHandle<Object> StoreElementToSuper(Isolate* isolate,
-                                        Handle<JSObject> home_object,
-                                        Handle<Object> receiver, uint32_t index,
-                                        Handle<Object> value) {
   Handle<JSReceiver> holder;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, holder,
-      GetSuperHolder(isolate, receiver, home_object, SuperMode::kStore,
-                     MaybeHandle<Name>(), index),
-      Object);
-  LookupIterator it(isolate, receiver, index, holder);
-  MAYBE_RETURN(Object::SetSuperProperty(&it, value, StoreOrigin::kMaybeKeyed),
+      GetSuperHolder(isolate, home_object, SuperMode::kStore, it), Object);
+  it->Start(receiver, holder);
+  MAYBE_RETURN(Object::SetSuperProperty(it, value, StoreOrigin::kNamed),
                MaybeHandle<Object>());
   return value;
 }
@@ -826,28 +780,10 @@ RUNTIME_FUNCTION(Runtime_StoreToSuper) {
   CONVERT_ARG_HANDLE_CHECKED(Name, name, 2);
   CONVERT_ARG_HANDLE_CHECKED(Object, value, 3);
 
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, name);
+
   RETURN_RESULT_OR_FAILURE(
-      isolate, StoreToSuper(isolate, home_object, receiver, name, value));
-}
-
-static MaybeHandle<Object> StoreKeyedToSuper(Isolate* isolate,
-                                             Handle<JSObject> home_object,
-                                             Handle<Object> receiver,
-                                             Handle<Object> key,
-                                             Handle<Object> value) {
-  uint32_t index = 0;
-
-  if (key->ToArrayIndex(&index)) {
-    return StoreElementToSuper(isolate, home_object, receiver, index, value);
-  }
-  Handle<Name> name;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, name, Object::ToName(isolate, key),
-                             Object);
-  // TODO(verwaest): Unify using LookupIterator.
-  if (name->AsArrayIndex(&index)) {
-    return StoreElementToSuper(isolate, home_object, receiver, index, value);
-  }
-  return StoreToSuper(isolate, home_object, receiver, name, value);
+      isolate, StoreToSuper(isolate, home_object, receiver, &it, value));
 }
 
 RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
@@ -858,8 +794,12 @@ RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
   CONVERT_ARG_HANDLE_CHECKED(Object, key, 2);
   CONVERT_ARG_HANDLE_CHECKED(Object, value, 3);
 
+  bool success;
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, key, &success);
+  if (!success) return ReadOnlyRoots(isolate).exception();
+
   RETURN_RESULT_OR_FAILURE(
-      isolate, StoreKeyedToSuper(isolate, home_object, receiver, key, value));
+      isolate, StoreToSuper(isolate, home_object, receiver, &it, value));
 }
 
 }  // namespace internal

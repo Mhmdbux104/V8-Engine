@@ -302,10 +302,8 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
     Handle<Object> element_k;
     {
       Handle<Object> index_obj = isolate->factory()->NewNumberFromInt64(index);
-      bool success;
-      LookupIterator it = LookupIterator::PropertyOrElement(
-          isolate, object, index_obj, &success);
-      DCHECK(success);
+      LookupIterator it = LookupIterator::PropertyOrElement(isolate, index_obj);
+      it.Start(object);
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, element_k,
                                          Object::GetProperty(&it));
     }
@@ -402,10 +400,8 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
     Handle<Object> element_k;
     {
       Handle<Object> index_obj = isolate->factory()->NewNumberFromInt64(index);
-      bool success;
-      LookupIterator it = LookupIterator::PropertyOrElement(
-          isolate, object, index_obj, &success);
-      DCHECK(success);
+      LookupIterator it = LookupIterator::PropertyOrElement(isolate, index_obj);
+      it.Start(object);
       Maybe<bool> present = JSReceiver::HasProperty(&it);
       MAYBE_RETURN(present, ReadOnlyRoots(isolate).exception());
       if (!present.FromJust()) continue;

@@ -915,7 +915,8 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
   for (uint32_t k = 0; k < len; k++) {
     // 7a. Let Pk be ToString(k).
     // 7b. Let kPresent be ? HasProperty(O, Pk).
-    LookupIterator it(isolate, o, k);
+    LookupIterator it = LookupIterator::Element(isolate, k);
+    it.Start(o);
     Maybe<bool> maybe_found = JSReceiver::HasProperty(&it);
     MAYBE_RETURN(maybe_found, Nothing<std::vector<std::string>>());
     // 7c. If kPresent is true, then

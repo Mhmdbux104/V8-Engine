@@ -4072,7 +4072,9 @@ Maybe<bool> v8::Object::CreateDataProperty(v8::Local<v8::Context> context,
   i::Handle<i::JSReceiver> self = Utils::OpenHandle(this);
   i::Handle<i::Object> value_obj = Utils::OpenHandle(*value);
 
-  i::LookupIterator it(isolate, self, index, self, i::LookupIterator::OWN);
+  i::LookupIterator it =
+      i::LookupIterator::Element(isolate, index, i::LookupIterator::OWN);
+  it.Start(self);
   Maybe<bool> result =
       i::JSReceiver::CreateDataProperty(&it, value_obj, Just(i::kDontThrow));
   has_pending_exception = result.IsNothing();
@@ -4243,7 +4245,8 @@ Maybe<bool> v8::Object::SetPrivate(Local<Context> context, Local<Private> key,
         i::Handle<i::Symbol>::cast(key_obj), &desc, Just(i::kDontThrow));
   }
   auto js_object = i::Handle<i::JSObject>::cast(self);
-  i::LookupIterator it(js_object, key_obj, js_object);
+  i::LookupIterator it = i::LookupIterator::Property(isolate, key_obj);
+  it.Start(js_object);
   has_pending_exception = i::JSObject::DefineOwnPropertyIgnoreAttributes(
                               &it, value_obj, i::DONT_ENUM)
                               .is_null();
@@ -4698,8 +4701,8 @@ MaybeLocal<Value> v8::Object::GetRealNamedPropertyInPrototypeChain(
   i::Handle<i::JSReceiver> proto =
       i::PrototypeIterator::GetCurrent<i::JSReceiver>(iter);
   i::LookupIterator it = i::LookupIterator::PropertyOrElement(
-      isolate, self, key_obj, proto,
-      i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+      isolate, key_obj, i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+  it.Start(self, proto);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(i::Object::GetProperty(&it), &result);
   RETURN_ON_FAILED_EXECUTION(Value);
@@ -4722,8 +4725,8 @@ v8::Object::GetRealNamedPropertyAttributesInPrototypeChain(
   i::Handle<i::JSReceiver> proto =
       i::PrototypeIterator::GetCurrent<i::JSReceiver>(iter);
   i::LookupIterator it = i::LookupIterator::PropertyOrElement(
-      isolate, self, key_obj, proto,
-      i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+      isolate, key_obj, i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+  it.Start(self, proto);
   Maybe<i::PropertyAttributes> result =
       i::JSReceiver::GetPropertyAttributes(&it);
   RETURN_ON_FAILED_EXECUTION_PRIMITIVE(PropertyAttribute);
@@ -4738,8 +4741,8 @@ MaybeLocal<Value> v8::Object::GetRealNamedProperty(Local<Context> context,
   auto self = Utils::OpenHandle(this);
   auto key_obj = Utils::OpenHandle(*key);
   i::LookupIterator it = i::LookupIterator::PropertyOrElement(
-      isolate, self, key_obj, self,
-      i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+      isolate, key_obj, i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+  it.Start(self);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(i::Object::GetProperty(&it), &result);
   RETURN_ON_FAILED_EXECUTION(Value);
@@ -4755,8 +4758,8 @@ Maybe<PropertyAttribute> v8::Object::GetRealNamedPropertyAttributes(
   auto self = Utils::OpenHandle(this);
   auto key_obj = Utils::OpenHandle(*key);
   i::LookupIterator it = i::LookupIterator::PropertyOrElement(
-      isolate, self, key_obj, self,
-      i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+      isolate, key_obj, i::LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+  it.Start(self);
   auto result = i::JSReceiver::GetPropertyAttributes(&it);
   RETURN_ON_FAILED_EXECUTION_PRIMITIVE(PropertyAttribute);
   if (!it.IsFound()) return Nothing<PropertyAttribute>();

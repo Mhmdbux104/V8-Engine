@@ -20,43 +20,14 @@ namespace v8 {
 namespace internal {
 
 // static
-LookupIterator LookupIterator::PropertyOrElement(
-    Isolate* isolate, Handle<Object> receiver, Handle<Object> key,
-    bool* success, Handle<JSReceiver> holder, Configuration configuration) {
-  size_t index = 0;
-  if (key->ToIntegerIndex(&index)) {
-    *success = true;
-    return LookupIterator(isolate, receiver, index, holder, configuration);
-  }
-
-  Handle<Name> name;
-  *success = Object::ToName(isolate, key).ToHandle(&name);
-  if (!*success) {
-    DCHECK(isolate->has_pending_exception());
-    // Return an unusable dummy.
-    return LookupIterator(isolate, receiver,
-                          isolate->factory()->empty_string());
-  }
-
-  if (name->AsIntegerIndex(&index)) {
-    return LookupIterator(isolate, receiver, index, holder, configuration,
-                          name);
-  }
-
-  return LookupIterator(receiver, name, holder, configuration);
-}
-
-// static
 LookupIterator LookupIterator::PropertyOrElement(Isolate* isolate,
-                                                 Handle<Object> receiver,
                                                  Handle<Object> key,
                                                  bool* success,
                                                  Configuration configuration) {
-  // TODO(mslekova): come up with better way to avoid duplication
   size_t index = 0;
   if (key->ToIntegerIndex(&index)) {
     *success = true;
-    return LookupIterator(isolate, receiver, index, configuration);
+    return LookupIterator::Element(isolate, index, configuration);
   }
 
   Handle<Name> name;
@@ -64,15 +35,53 @@ LookupIterator LookupIterator::PropertyOrElement(Isolate* isolate,
   if (!*success) {
     DCHECK(isolate->has_pending_exception());
     // Return an unusable dummy.
-    return LookupIterator(isolate, receiver,
-                          isolate->factory()->empty_string());
+    return LookupIterator(nullptr, Handle<Name>(), kInvalidIndex, DEFAULT);
   }
 
   if (name->AsIntegerIndex(&index)) {
-    return LookupIterator(isolate, receiver, index, configuration, name);
+    *success = true;
+    return LookupIterator::Element(isolate, index, configuration, name);
   }
 
-  return LookupIterator(isolate, receiver, name, configuration);
+  return LookupIterator::Property(isolate, name, configuration);
+}
+
+void LookupIterator::Start(Handle<Object> receiver, Handle<JSReceiver> holder) {
+  if (holder.is_null()) {
+    holder = GetRoot(isolate(), receiver, index_);
+  }
+  receiver_ = receiver;
+  initial_holder_ = holder;
+  if (IsElement()) {
+    DCHECK_NE(index_, kInvalidIndex);
+    // If we're not looking at a TypedArray, we will need the key represented
+    // as an internalized string.
+    if (index_ > JSArray::kMaxArrayIndex && !holder->IsJSTypedArray()) {
+      if (name_.is_null()) {
+        name_ = isolate()->factory()->SizeToString(index_);
+      }
+      name_ = isolate()->factory()->InternalizeName(name_);
+    } else if (!name_.is_null() && !name_->IsInternalizedString()) {
+      // Maintain the invariant that if name_ is present, it is internalized.
+      name_ = Handle<Name>();
+    }
+    Start<true>();
+  } else {
+#ifdef DEBUG
+    // Assert that the name is not an index.
+    // If we're not looking at the prototype chain and the initial holder is
+    // not a typed array, then this means "array index", otherwise we need to
+    // ensure the full generality so that typed arrays are handled correctly.
+    if (!check_prototype_chain() && !holder->IsJSTypedArray()) {
+      uint32_t index;
+      DCHECK(!name_->AsArrayIndex(&index));
+    } else {
+      size_t index;
+      DCHECK(!name_->AsIntegerIndex(&index));
+    }
+#endif  // DEBUG
+    Start<false>();
+  }
 }
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,

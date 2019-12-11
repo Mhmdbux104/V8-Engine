@@ -336,11 +336,11 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPush(Isolate* isolate,
           isolate, Object::SetElement(isolate, receiver, length, element,
                                       ShouldThrow::kThrowOnError));
     } else {
-      bool success;
+      // We can't use LookupIterator::Element here because {length} can exceed
+      // size_t range on 32-bit platforms.
       LookupIterator it = LookupIterator::PropertyOrElement(
-          isolate, receiver, isolate->factory()->NewNumber(length), &success);
-      // Must succeed since we always pass a valid key.
-      DCHECK(success);
+          isolate, isolate->factory()->NewNumber(length));
+      it.Start(receiver);
       MAYBE_RETURN(Object::SetProperty(&it, element, StoreOrigin::kMaybeKeyed,
                                        Just(ShouldThrow::kThrowOnError)),
                    ReadOnlyRoots(isolate).exception());
@@ -663,7 +663,9 @@ class ArrayConcatVisitor {
     }
 
     if (!is_fixed_array()) {
-      LookupIterator it(isolate_, storage_, index, LookupIterator::OWN);
+      LookupIterator it =
+          LookupIterator::Element(isolate_, index, LookupIterator::OWN);
+      it.Start(storage_);
       MAYBE_RETURN(
           JSReceiver::CreateDataProperty(&it, elm, Just(kThrowOnError)), false);
       return true;

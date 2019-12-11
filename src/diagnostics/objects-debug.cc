@@ -804,8 +804,10 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(code().IsCode());
   CHECK(map().is_callable());
   Handle<JSFunction> function(*this, isolate);
-  LookupIterator it(isolate, function, isolate->factory()->prototype_string(),
-                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+  LookupIterator it =
+      LookupIterator::Property(isolate, isolate->factory()->prototype_string(),
+                               LookupIterator::OWN_SKIP_INTERCEPTOR);
+  it.Start(function);
   if (has_prototype_slot()) {
     VerifyObjectField(isolate, kPrototypeOrInitialMapOffset);
   }

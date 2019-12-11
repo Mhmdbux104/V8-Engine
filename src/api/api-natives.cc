@@ -112,7 +112,8 @@ MaybeHandle<Object> DefineDataProperty(Isolate* isolate,
                              Instantiate(isolate, prop_data, name), Object);
 
   LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, object, name, LookupIterator::OWN_SKIP_INTERCEPTOR);
+      isolate, name, LookupIterator::OWN_SKIP_INTERCEPTOR);
+  it.Start(object);
 
 #ifdef DEBUG
   Maybe<PropertyAttributes> maybe = JSReceiver::GetPropertyAttributes(&it);

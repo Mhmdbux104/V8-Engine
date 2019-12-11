@@ -620,7 +620,9 @@ Maybe<bool> ValueSerializer::WriteJSObject(Handle<JSObject> object) {
       // This logic should essentially match WriteJSObjectPropertiesSlow.
       // If the property is no longer found, do not serialize it.
       // This could happen if a getter deleted the property.
-      LookupIterator it(isolate_, object, key, LookupIterator::OWN);
+      LookupIterator it =
+          LookupIterator::Property(isolate_, key, LookupIterator::OWN);
+      it.Start(object);
       if (!it.IsFound()) continue;
       if (!Object::GetProperty(&it).ToHandle(&value)) return Nothing<bool>();
     }
@@ -717,7 +719,9 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
       // cannot rely on still having fast elements, even if it did to begin
       // with.
       Handle<Object> element;
-      LookupIterator it(isolate_, array, i, array, LookupIterator::OWN);
+      LookupIterator it =
+          LookupIterator::Element(isolate_, i, LookupIterator::OWN);
+      it.Start(array);
       if (!it.IsFound()) {
         // This can happen in the case where an array that was originally dense
         // became sparse during serialization. It's too late to switch to the
@@ -1056,10 +1060,9 @@ Maybe<uint32_t> ValueSerializer::WriteJSObjectPropertiesSlow(
   for (int i = 0; i < length; i++) {
     Handle<Object> key(keys->get(i), isolate_);
 
-    bool success;
-    LookupIterator it = LookupIterator::PropertyOrElement(
-        isolate_, object, key, &success, LookupIterator::OWN);
-    DCHECK(success);
+    LookupIterator it =
+        LookupIterator::PropertyOrElement(isolate_, key, LookupIterator::OWN);
+    it.Start(object);
     Handle<Object> value;
     if (!Object::GetProperty(&it).ToHandle(&value)) return Nothing<uint32_t>();
 
@@ -2175,8 +2178,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
 
       bool success;
       LookupIterator it = LookupIterator::PropertyOrElement(
-          isolate_, object, key, &success, LookupIterator::OWN);
-      if (!success || it.state() != LookupIterator::NOT_FOUND ||
+          isolate_, key, &success, LookupIterator::OWN);
+      if (!success) return Nothing<uint32_t>();
+      it.Start(object);
+      if (it.state() != LookupIterator::NOT_FOUND ||
           JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, NONE)
               .is_null()) {
         return Nothing<uint32_t>();
@@ -2209,8 +2214,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
 
     bool success;
     LookupIterator it = LookupIterator::PropertyOrElement(
-        isolate_, object, key, &success, LookupIterator::OWN);
-    if (!success || it.state() != LookupIterator::NOT_FOUND ||
+        isolate_, key, &success, LookupIterator::OWN);
+    if (!success) return Nothing<uint32_t>();
+    it.Start(object);
+    if (it.state() != LookupIterator::NOT_FOUND ||
         JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, NONE)
             .is_null()) {
       return Nothing<uint32_t>();
@@ -2254,10 +2261,10 @@ static Maybe<bool> SetPropertiesFromKeyValuePairs(Isolate* isolate,
     Handle<Object> key = data[i];
     if (!IsValidObjectKey(key)) return Nothing<bool>();
     Handle<Object> value = data[i + 1];
-    bool success;
-    LookupIterator it = LookupIterator::PropertyOrElement(
-        isolate, object, key, &success, LookupIterator::OWN);
-    if (!success || it.state() != LookupIterator::NOT_FOUND ||
+    LookupIterator it =
+        LookupIterator::PropertyOrElement(isolate, key, LookupIterator::OWN);
+    it.Start(object);
+    if (it.state() != LookupIterator::NOT_FOUND ||
         JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, NONE)
             .is_null()) {
       return Nothing<bool>();
