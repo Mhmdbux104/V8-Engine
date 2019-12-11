@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5af00be9_38e74b9c",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-11T00:04:23Z",
+      "side": 1,
+      "message": "I believe we can do better here. I was thinking if we can tell that this is a Wasm breakpoint from breakpoint id then we only need to iterate through script with wasm code. But I don\u0027t really know how to do it yet. WDYT?",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
