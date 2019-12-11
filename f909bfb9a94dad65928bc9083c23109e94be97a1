@@ -34,6 +34,80 @@
       "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7c6717_813706ce",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-11T09:36:18Z",
+      "side": 1,
+      "message": "This method is mixing handles with raw pointers into the heap. This is dangerous, and generally not allowed by convention in v8.\nHow about returning a MaybeHandle\u003cBreakPoint\u003e instead?",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ffb3d2f_3ec5f4c6",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-11T09:36:18Z",
+      "side": 1,
+      "message": "nit: the header declares this function after ClearBreakPoint. Can we keep the same order here?",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a57338_0e5635c0",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-11T09:36:18Z",
+      "side": 1,
+      "message": "This is only used inside the if below, so this local variable should be moved there, or (maybe even better) just don\u0027t store in a local variable, but use the accessor directly.",
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef7f399_8a5d26c4",
+        "filename": "test/inspector/debugger/wasm-remove-breakpoint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-11T09:36:18Z",
+      "side": 1,
+      "message": "nit: why not just initializing these variables at their declaration?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "f909bfb9a94dad65928bc9083c23109e94be97a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
