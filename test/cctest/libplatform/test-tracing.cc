@@ -549,23 +549,103 @@ TEST(AddTraceEventMultiThreaded) {
 
 #ifdef V8_USE_PERFETTO
 
-using TraceEvent = ::perfetto::protos::ChromeTraceEvent;
+using TrackEvent = ::perfetto::protos::TrackEvent;
 
 class TestListener : public TraceEventListener {
  public:
   void ProcessPacket(const ::perfetto::protos::TracePacket& packet) {
-    for (const ::perfetto::protos::ChromeTraceEvent& event :
-         packet.chrome_events().trace_events()) {
-      events_.push_back(event);
+    if (packet.incremental_state_cleared()) {
+      categories_.clear();
+      event_names_.clear();
+      debug_annotation_names_.clear();
     }
+
+    if (!packet.has_track_event())
+      return;
+
+    // Update incremental state.
+    if (packet.has_interned_data()) {
+      const auto& interned_data = packet.interned_data();
+      for (const auto& it : interned_data.event_categories()) {
+        CHECK_EQ(categories_.find(it.iid()), categories_.end());
+        categories_[it.iid()] = it.name();
+      }
+      for (const auto& it : interned_data.event_names()) {
+        CHECK_EQ(event_names_.find(it.iid()), event_names_.end());
+        event_names_[it.iid()] = it.name();
+      }
+      for (const auto& it : interned_data.debug_annotation_names()) {
+        CHECK_EQ(debug_annotation_names_.find(it.iid()),
+                  debug_annotation_names_.end());
+        debug_annotation_names_[it.iid()] = it.name();
+      }
+    }
+    const auto& track_event = packet.track_event();
+    std::string slice;
+    switch (track_event.type()) {
+      case perfetto::protos::TrackEvent::TYPE_SLICE_BEGIN:
+        slice += "B";
+        break;
+      case perfetto::protos::TrackEvent::TYPE_SLICE_END:
+        slice += "E";
+        break;
+      case perfetto::protos::TrackEvent::TYPE_INSTANT:
+        slice += "I";
+        break;
+      default:
+      case perfetto::protos::TrackEvent::TYPE_UNSPECIFIED:
+        CHECK(false);
+    }
+    slice += ":" + categories_[track_event.category_iids().Get(0)] + ".";
+    if (track_event.name_iid()) {
+       slice += event_names_[track_event.name_iid()];
+    } else {
+       slice += track_event.name();
+    }
+
+    if (track_event.debug_annotations_size()) {
+      slice += "(";
+      bool first_annotation = true;
+      for (const auto& it : track_event.debug_annotations()) {
+        if (!first_annotation) {
+          slice += ",";
+        }
+        slice += debug_annotation_names_[it.name_iid()] + "=";
+        std::stringstream value;
+        if (it.has_bool_value()) {
+          value << "(bool)" << it.bool_value();
+        } else if (it.has_uint_value()) {
+          value << "(uint)" << it.uint_value();
+        } else if (it.has_int_value()) {
+          value << "(int)" << it.int_value();
+        } else if (it.has_double_value()) {
+          value << "(double)" << it.double_value();
+        } else if (it.has_string_value()) {
+          value << "(string)" << it.string_value();
+        } else if (it.has_pointer_value()) {
+          value << "(pointer)0x" << std::hex << it.pointer_value();
+        } else if (it.has_legacy_json_value()) {
+          value << "(json)" << it.legacy_json_value();
+        } else if (it.has_nested_value()) {
+          value << "(nested)" << it.nested_value().string_value();
+        }
+        slice += value.str();
+        first_annotation = false;
+      }
+      slice += ")";
+    }
+    events_.push_back(slice);
   }
 
-  TraceEvent* get_event(size_t index) { return &events_.at(index); }
+  const std::string& get_event(size_t index) { return events_.at(index); }
 
   size_t events_size() const { return events_.size(); }
 
  private:
-  std::vector<TraceEvent> events_;
+  std::vector<std::string> events_;
+  std::map<uint64_t, std::string> categories_;
+  std::map<uint64_t, std::string> event_names_;
+  std::map<uint64_t, std::string> debug_annotation_names_;
 };
 
 class TracingTestHarness {
@@ -594,7 +674,7 @@ class TracingTestHarness {
 
   void StopTracing() { tracing_controller_->StopTracing(); }
 
-  TraceEvent* get_event(size_t index) { return listener_.get_event(index); }
+  const std::string& get_event(size_t index) { return listener_.get_event(index); }
   size_t events_size() const { return listener_.events_size(); }
 
   std::string perfetto_json_stream() { return perfetto_json_stream_.str(); }
@@ -622,49 +702,12 @@ TEST(Perfetto) {
 
   harness.StopTracing();
 
-  TraceEvent* event = harness.get_event(0);
-  int32_t thread_id = event->thread_id();
-  int32_t process_id = event->process_id();
-  CHECK_EQ("test1", event->name());
-  CHECK_EQ(TRACE_EVENT_PHASE_BEGIN, event->phase());
-  int64_t timestamp = event->timestamp();
-
-  event = harness.get_event(1);
-  CHECK_EQ("test2", event->name());
-  CHECK_EQ(TRACE_EVENT_PHASE_BEGIN, event->phase());
-  CHECK_EQ(thread_id, event->thread_id());
-  CHECK_EQ(process_id, event->process_id());
-  CHECK_GE(event->timestamp(), timestamp);
-  timestamp = event->timestamp();
-
-  event = harness.get_event(2);
-  CHECK_EQ("test3", event->name());
-  CHECK_EQ(TRACE_EVENT_PHASE_BEGIN, event->phase());
-  CHECK_EQ(thread_id, event->thread_id());
-  CHECK_EQ(process_id, event->process_id());
-  CHECK_GE(event->timestamp(), timestamp);
-  timestamp = event->timestamp();
-
-  event = harness.get_event(3);
-  CHECK_EQ(TRACE_EVENT_PHASE_END, event->phase());
-  CHECK_EQ(thread_id, event->thread_id());
-  CHECK_EQ(process_id, event->process_id());
-  CHECK_GE(event->timestamp(), timestamp);
-  timestamp = event->timestamp();
-
-  event = harness.get_event(4);
-  CHECK_EQ(TRACE_EVENT_PHASE_END, event->phase());
-  CHECK_EQ(thread_id, event->thread_id());
-  CHECK_EQ(process_id, event->process_id());
-  CHECK_GE(event->timestamp(), timestamp);
-  timestamp = event->timestamp();
-
-  event = harness.get_event(5);
-  CHECK_EQ(TRACE_EVENT_PHASE_END, event->phase());
-  CHECK_EQ(thread_id, event->thread_id());
-  CHECK_EQ(process_id, event->process_id());
-  CHECK_GE(event->timestamp(), timestamp);
-  timestamp = event->timestamp();
+  CHECK_EQ("B:v8.test1", harness.get_event(0));
+  CHECK_EQ("B:v8.test2(arg1=(uint)1024)", harness.get_event(1));
+  CHECK_EQ("B:v8.test3(arg1=(uint)1024,arg2=(string)str_arg)", harness.get_event(2));
+  CHECK_EQ("E:v8.", harness.get_event(3));
+  CHECK_EQ("E:v8.", harness.get_event(4));
+  CHECK_EQ("E:v8.", harness.get_event(5));
 
   CHECK_EQ(6, harness.events_size());
 }
@@ -684,10 +727,10 @@ TEST(Categories) {
   harness.StopTracing();
 
   CHECK_EQ(4, harness.events_size());
-  TraceEvent* event = harness.get_event(0);
-  CHECK_EQ("v8.Test", event->name());
-  event = harness.get_event(1);
-  CHECK_EQ("v8.Test3", event->name());
+  CHECK_EQ("B:v8.Test", harness.get_event(0));
+  CHECK_EQ("B:v8.Test3", harness.get_event(1));
+  CHECK_EQ("E:v8.", harness.get_event(2));
+  CHECK_EQ("E:v8.", harness.get_event(3));
 }
 
 // Replacement for 'TestTracingControllerMultipleArgsAndCopy'
@@ -758,9 +801,43 @@ TEST(MultipleArgsAndCopy) {
 
   harness.StopTracing();
 
+  for (size_t i = 0; i < 32; i++)
+    printf("%s\n", harness.get_event(i).c_str());
+
+  CHECK_EQ("B:v8.v8.Test.aa(aa=(uint)11)", harness.get_event(0));
+  CHECK_EQ("B:v8.v8.Test.bb(bb=(uint)22)", harness.get_event(1));
+  CHECK_EQ("B:v8.v8.Test.cc(cc=(int)33)", harness.get_event(2));
+  CHECK_EQ("B:v8.v8.Test.dd(dd=(int)44)", harness.get_event(3));
+  CHECK_EQ("B:v8.v8.Test.ee(ee=(int)-55)", harness.get_event(4));
+  CHECK_EQ("B:v8.v8.Test.ff(ff=(int)-66)", harness.get_event(5));
+  CHECK_EQ("B:v8.v8.Test.gg(gg=(int)-77)", harness.get_event(6));
+  CHECK_EQ("B:v8.v8.Test.hh(hh=(int)-88)", harness.get_event(7));
+  CHECK_EQ("B:v8.v8.Test.ii(ii1=(bool)1)", harness.get_event(8));
+  CHECK_EQ("B:v8.v8.Test.ii(ii2=(bool)0)", harness.get_event(9));
+  CHECK_EQ("B:v8.v8.Test.jj1(jj1=(double)99)", harness.get_event(10));
+  CHECK_EQ("B:v8.v8.Test.jj2(jj2=(double)1e+100)", harness.get_event(11));
+  CHECK_EQ("B:v8.v8.Test.jj3(jj3=(double)nan)", harness.get_event(12));
+  CHECK_EQ("B:v8.v8.Test.jj4(jj4=(double)inf)", harness.get_event(13));
+  CHECK_EQ("B:v8.v8.Test.jj5(jj5=(double)-inf)", harness.get_event(14));
+
+  std::ostringstream pointer_stream;
+  pointer_stream << "B:v8.v8.Test.kk(kk=(pointer)" << &aa << ")";
+  CHECK_EQ(pointer_stream.str().c_str(), harness.get_event(15));
+
+  CHECK_EQ("B:v8.v8.Test.ll(ll=(string)100)", harness.get_event(16));
+  CHECK_EQ("B:v8.v8.Test.mm(mm=(string)\"INIT\")", harness.get_event(17));
+  CHECK_EQ("B:v8.v8.Test2.1(aa=(uint)11,ll=(string)100)", harness.get_event(18));
+  CHECK_EQ("B:v8.v8.Test2.2(mm1=(string)INIT,mm2=(string)\"INIT\")", harness.get_event(19));
+  CHECK_EQ("B:v8.INIT", harness.get_event(20));
+  CHECK_EQ("B:v8.INIT(mm1=(string)INIT,mm2=(string)\"INIT\")", harness.get_event(21));
+
+  for (size_t i = 22; i < 22 + 20; i++)
+    CHECK_EQ("E:v8.", harness.get_event(i));
+
+#if 0
   // 20 START/END events, 4 INSTANT events.
   CHECK_EQ(44, harness.events_size());
-  TraceEvent* event = harness.get_event(0);
+  TrackEvent* event = harness.get_event(0);
   CHECK_EQ("aa", event->args()[0].name());
   CHECK_EQ(aa, event->args()[0].uint_value());
 
@@ -864,6 +941,7 @@ TEST(MultipleArgsAndCopy) {
   CHECK_EQ("[42,42]", event->args()[0].json_value());
   CHECK_EQ("a2", event->args()[1].name());
   CHECK_EQ("[123,123]", event->args()[1].json_value());
+#endif
 }
 
 TEST(JsonIntegrationTest) {
