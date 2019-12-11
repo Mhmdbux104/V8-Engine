@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "24a13162_e608cf39",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-11T10:33:44Z",
+      "side": 1,
+      "message": "Yes, sorry about that. It\u0027s on our backlog, but it\u0027s not planned to work on that in the near future. External contributions are always welcome of course!",
+      "parentUuid": "40c80dbc_b1c645ca",
+      "revId": "79a8c9fa706d603e4e494291b71a3c1922fcbb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1d2ae0_875fe792",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
