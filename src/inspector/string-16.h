@@ -13,6 +13,8 @@
 #include <vector>
 
 #include "src/base/compiler-specific.h"
+#include "third_party/inspector_protocol/crdtp/cbor.h"
+#include "third_party/inspector_protocol/crdtp/serializer_traits.h"
 
 namespace v8_inspector {
 
@@ -163,5 +165,19 @@ struct hash<v8_inspector::String16> {
 }  // namespace std
 
 #endif  // !defined(__APPLE__) || defined(_LIBCPP_VERSION)
+
+// See third_party/inspector_protocol/crdtp/serializer_traits.h.
+namespace v8_crdtp {
+template <>
+struct SerializerTraits<v8_inspector::String16> {
+  static void Serialize(const v8_inspector::String16& str,
+                        std::vector<uint8_t>* out) {
+    cbor::EncodeFromUTF16(
+        span<uint16_t>(reinterpret_cast<const uint16_t*>(str.characters16()),
+                       str.length()),
+        out);
+  }
+};
+}  // namespace v8_crdtp
 
 #endif  // V8_INSPECTOR_STRING_16_H_
