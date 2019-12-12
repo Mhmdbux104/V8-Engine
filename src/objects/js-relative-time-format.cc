@@ -467,7 +467,7 @@ MaybeHandle<JSArray> JSRelativeTimeFormat::FormatToParts(
       "Intl.RelativeTimeFormat.prototype.formatToParts", FormatToJSArray);
 }
 
-const std::set<std::string>& JSRelativeTimeFormat::GetAvailableLocales() {
+const AvailableLocalesInterface* JSRelativeTimeFormat::GetAvailableLocales() {
   // Since RelativeTimeFormatter does not have a method to list all
   // available locales, work around by calling the DateFormat.
   return Intl::GetAvailableLocalesForDateFormat();
