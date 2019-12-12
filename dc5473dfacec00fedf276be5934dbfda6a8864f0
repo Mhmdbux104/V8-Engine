@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a35e661b_8458ac18",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7441,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T20:54:53Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "a2524f18_8be2c213",
+      "range": {
+        "startLine": 7440,
+        "startChar": 32,
+        "endLine": 7441,
+        "endChar": 44
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb8ebb0_4fd51e7f",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a6a036d_142a96fc",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7457,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T20:54:53Z",
+      "side": 1,
+      "message": "Great points. Updated.",
+      "parentUuid": "4cb8ebb0_4fd51e7f",
+      "range": {
+        "startLine": 7456,
+        "startChar": 2,
+        "endLine": 7457,
+        "endChar": 50
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c2294725_39f7ad69",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T20:54:53Z",
+      "side": 1,
+      "message": "Agreed, thanks.",
+      "parentUuid": "82a47c48_0adfe1a2",
+      "range": {
+        "startLine": 762,
+        "startChar": 14,
+        "endLine": 762,
+        "endChar": 23
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0995c0_413d3d3e",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-12T15:35:04Z",
       "side": 1,
       "message": "Is the ReferencedType() not the type of the field in the bitfield struct? It\u0027s not clear to me why we check the referenced type to be a bit field struct here.",
+      "range": {
+        "startLine": 1903,
+        "startChar": 6,
+        "endLine": 1903,
+        "endChar": 56
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57cb20d2_5866cbca",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T20:54:53Z",
+      "side": 1,
+      "message": "`reference` is only the stuff to the left of the dot, so in the expression `a.b`, `reference` is just `a`. `ReferencedType()` lets us fetch the type of `a` regardless of the kind of expression. For example, in `a.b` it\u0027s a variable, but in `GetA().b` it\u0027s a temporary. Here we say that if the stuff to the left of a dot operator is a bitfield struct, then the dot operator acts as a bitfield access.",
+      "parentUuid": "fe0995c0_413d3d3e",
       "range": {
         "startLine": 1903,
         "startChar": 6,
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "ba281079_d992897b",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T20:54:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20976b01_41f03e76",
+      "range": {
+        "startLine": 190,
+        "startChar": 18,
+        "endLine": 190,
+        "endChar": 35
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe8cb423_cd7152b5",
         "filename": "test/torque/test-torque.tq",
         "patchSetId": 6
@@ -161,6 +281,30 @@
       "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f236c19f_54ded766",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T20:54:53Z",
+      "side": 1,
+      "message": "Added a `++` test. `*\u003d` currently fails:\n\ncannot find suitable callable with name:\n  *(uintptr, constexpr int31)",
+      "parentUuid": "fe8cb423_cd7152b5",
+      "range": {
+        "startLine": 1093,
+        "startChar": 4,
+        "endLine": 1093,
+        "endChar": 16
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
