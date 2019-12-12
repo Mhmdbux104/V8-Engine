@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2524f18_8be2c213",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7441,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-12T14:10:59Z",
+      "side": 1,
+      "message": "Drive-by comment: It would be better to first shift and then mask because it will result in a smaller mask immediate. Also for DecodeWord.",
+      "range": {
+        "startLine": 7440,
+        "startChar": 32,
+        "endLine": 7441,
+        "endChar": 44
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb8ebb0_4fd51e7f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7457,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-12T14:10:59Z",
+      "side": 1,
+      "message": "Perhaps it would make sense to change the TNode type here to Uint32T, since we only support unsigned values.\n\nI know you followed the existing code, but shouldn\u0027t we check before we shift, since otherwise we might actually shift out bits from the value and not notice it? I think this would make sense:\n\n  DCHECK_EQ((mask \u003e\u003e shift) \u003c\u003c shift, mask);\n  CSA_ASSERT(this, Uint32LessThanOrEqual(value, Int32Constant(mask \u003e\u003e shift)));",
+      "range": {
+        "startLine": 7456,
+        "startChar": 2,
+        "endLine": 7457,
+        "endChar": 50
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a47c48_0adfe1a2",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-12T14:10:59Z",
+      "side": 1,
+      "message": "nit: I think this should be called value, since it\u0027s not a bitfield yet.",
+      "range": {
+        "startLine": 762,
+        "startChar": 14,
+        "endLine": 762,
+        "endChar": 23
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01df21b_b4aad249",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-12T14:10:59Z",
+      "side": 1,
+      "message": "Can this be \u003cconst LocationReference\u003e? Since it\u0027s shared, it\u0027d be better not to change it...",
+      "range": {
+        "startLine": 190,
+        "startChar": 18,
+        "endLine": 190,
+        "endChar": 35
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe8cb423_cd7152b5",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-12T14:10:59Z",
+      "side": 1,
+      "message": "Could you also test something like\n\n  val2.b++;\n  val2.a *\u003d 2;\n\n... this should work now too.",
+      "range": {
+        "startLine": 1093,
+        "startChar": 4,
+        "endLine": 1093,
+        "endChar": 16
+      },
+      "revId": "dc5473dfacec00fedf276be5934dbfda6a8864f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
