@@ -86,7 +86,8 @@ class JSDateTimeFormat : public JSObject {
       Handle<Object> options, RequiredOption required, DefaultsOption defaults,
       const char* method);
 
-  V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
+  V8_EXPORT_PRIVATE static const AvailableLocalesInterface*
+  GetAvailableLocales();
 
   Handle<String> HourCycleAsString() const;
   DECL_CAST(JSDateTimeFormat)

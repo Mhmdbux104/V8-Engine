@@ -22,6 +22,7 @@
 
 namespace v8 {
 namespace internal {
+class AvailableLocalesInterface;
 
 class DisplayNamesInternal;
 
@@ -39,7 +40,8 @@ class JSDisplayNames : public JSObject {
   static MaybeHandle<Object> Of(Isolate* isolate, Handle<JSDisplayNames> holder,
                                 Handle<Object> code_obj);
 
-  V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
+  V8_EXPORT_PRIVATE static const AvailableLocalesInterface*
+  GetAvailableLocales();
 
   Handle<String> StyleAsString() const;
   Handle<String> FallbackAsString() const;
