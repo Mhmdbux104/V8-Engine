@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "81cafaf7_a344edd7",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-12T18:48:50Z",
+      "side": 1,
+      "message": "You should have access to the v8-perf repo, there are some wasm performance tests in there. Ping we for details.\nOtherwise, just starting with 8 bytes sounds good, maybe leave a TODO to reevaluate this. For SIMD, we will need to add logic for padding/alignment anyway, right?",
+      "parentUuid": "12fd27f7_8f47ff20",
+      "revId": "79a8c9fa706d603e4e494291b71a3c1922fcbb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1d2ae0_875fe792",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
