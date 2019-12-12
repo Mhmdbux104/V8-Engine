@@ -62,6 +62,7 @@ class Declarations {
   static const Type* LookupType(const QualifiedName& name);
   static const Type* LookupType(const Identifier* identifier);
   static const Type* LookupGlobalType(const std::string& name);
+  static const Type* TryLookupType(const QualifiedName& name);
 
   static Builtin* FindSomeInternalBuiltinWithType(
       const BuiltinPointerType* type);

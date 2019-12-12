@@ -76,6 +76,12 @@ const Type* Declarations::LookupType(const Identifier* name) {
   return alias->type();
 }
 
+const Type* Declarations::TryLookupType(const QualifiedName& name) {
+  auto decls = FilterDeclarables<TypeAlias>(TryLookup(name));
+  if (decls.empty()) return nullptr;
+  return EnsureUnique(std::move(decls), name, "type")->type();
+}
+
 const Type* Declarations::LookupGlobalType(const std::string& name) {
   TypeAlias* declaration = EnsureUnique(
       FilterDeclarables<TypeAlias>(LookupGlobalScope(name)), name, "type");

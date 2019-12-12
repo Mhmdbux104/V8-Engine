@@ -86,6 +86,8 @@ enum class ParseResultHolderBase::TypeId {
   kOptionalClassBody,
   kGenericParameter,
   kGenericParameters,
+  kEnumEntry,
+  kEnumEntries,
 
   kJsonValue,
   kJsonMember,
