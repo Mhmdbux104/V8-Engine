@@ -1444,11 +1444,11 @@ struct CheckNumberElements {
 
 }  // namespace
 
-const std::set<std::string>& JSNumberFormat::GetAvailableLocales() {
+const AvailableLocalesInterface* JSNumberFormat::GetAvailableLocales() {
   static base::LazyInstance<
       Intl::AvailableLocales<icu::NumberFormat, CheckNumberElements>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 }  // namespace internal

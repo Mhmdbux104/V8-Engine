@@ -488,10 +488,10 @@ struct CheckColl {
 
 }  // namespace
 
-const std::set<std::string>& JSCollator::GetAvailableLocales() {
+const AvailableLocalesInterface* JSCollator::GetAvailableLocales() {
   static base::LazyInstance<Intl::AvailableLocales<icu::Collator, CheckColl>>::
       type available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 }  // namespace internal
