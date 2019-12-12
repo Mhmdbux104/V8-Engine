@@ -22,6 +22,23 @@
       "revId": "353b55742d37b6ab51a5b773984cd8c8440c59a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a49313_15910a47",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-12T11:18:09Z",
+      "side": 1,
+      "message": "nit: constexpr",
+      "revId": "353b55742d37b6ab51a5b773984cd8c8440c59a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
