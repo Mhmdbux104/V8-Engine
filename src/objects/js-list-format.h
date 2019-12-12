@@ -28,6 +28,7 @@ class ListFormatter;
 
 namespace v8 {
 namespace internal {
+class AvailableLocalesInterface;
 
 class JSListFormat : public JSObject {
  public:
@@ -50,7 +51,8 @@ class JSListFormat : public JSObject {
       Isolate* isolate, Handle<JSListFormat> format_holder,
       Handle<JSArray> list);
 
-  V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
+  V8_EXPORT_PRIVATE static const AvailableLocalesInterface*
+  GetAvailableLocales();
 
   Handle<String> StyleAsString() const;
   Handle<String> TypeAsString() const;

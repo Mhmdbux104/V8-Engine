@@ -28,6 +28,7 @@ class RelativeDateTimeFormatter;
 
 namespace v8 {
 namespace internal {
+class AvailableLocalesInterface;
 
 class JSRelativeTimeFormat : public JSObject {
  public:
@@ -53,7 +54,8 @@ class JSRelativeTimeFormat : public JSObject {
       Isolate* isolate, Handle<Object> value_obj, Handle<Object> unit_obj,
       Handle<JSRelativeTimeFormat> format);
 
-  V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
+  V8_EXPORT_PRIVATE static const AvailableLocalesInterface*
+  GetAvailableLocales();
 
   DECL_CAST(JSRelativeTimeFormat)
 
