@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6439c61_3be4ef8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-12T08:46:10Z",
+      "side": 1,
+      "message": "[turbofan]",
+      "revId": "fa3c2e47676595a2fe6d96632dea2f0328891bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ec179e_b4076ebd",
+        "filename": "test/mjsunit/regress/regress-1029530.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-12T08:46:10Z",
+      "side": 1,
+      "message": "Nit: Please indent",
+      "revId": "fa3c2e47676595a2fe6d96632dea2f0328891bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
