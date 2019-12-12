@@ -33,6 +33,24 @@
       "revId": "e309b2d995fe23edf4bf8f92c4fe05914a08aef2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbf39ac7_88b286de",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 3749,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-12T13:06:08Z",
+      "side": 1,
+      "message": "I\u0027ll fix this in a follow-up CL.",
+      "parentUuid": "83d43d89_5c5a6f90",
+      "revId": "e309b2d995fe23edf4bf8f92c4fe05914a08aef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
