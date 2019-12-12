@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "12fd27f7_8f47ff20",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-12-12T16:58:52Z",
+      "side": 1,
+      "message": "Do we have a good way of testing performance (without waiting for alerts) locally? I can try running to get a sense of how bad this is. I think I will start by having arm64 be fixed to 8 bytes just to be safe first, that sounds okay?",
+      "parentUuid": "24a13162_e608cf39",
+      "revId": "79a8c9fa706d603e4e494291b71a3c1922fcbb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1d2ae0_875fe792",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
