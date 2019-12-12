@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9a67355_9896dcf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-12T09:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6439c61_3be4ef8f",
+      "revId": "fa3c2e47676595a2fe6d96632dea2f0328891bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89ec179e_b4076ebd",
         "filename": "test/mjsunit/regress/regress-1029530.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "fa3c2e47676595a2fe6d96632dea2f0328891bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0f90f1_0fbe796b",
+        "filename": "test/mjsunit/regress/regress-1029530.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-12T09:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ec179e_b4076ebd",
+      "revId": "fa3c2e47676595a2fe6d96632dea2f0328891bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
