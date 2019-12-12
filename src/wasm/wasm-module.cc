@@ -33,6 +33,7 @@ const uint32_t WasmElemSegment::kNullIndex;
 
 WireBytesRef WasmModule::LookupFunctionName(const ModuleWireBytes& wire_bytes,
                                             uint32_t function_index) const {
+  base::MutexGuard lock(names_mutex_.get());
   if (!function_names) {
     function_names.reset(new std::unordered_map<uint32_t, WireBytesRef>());
     DecodeFunctionNames(wire_bytes.start(), wire_bytes.end(),
@@ -121,6 +122,7 @@ v8::debug::WasmDisassembly DisassembleWasmFunction(
 
 void WasmModule::AddFunctionNameForTesting(int function_index,
                                            WireBytesRef name) {
+  base::MutexGuard lock(names_mutex_.get());
   if (!function_names) {
     function_names.reset(new std::unordered_map<uint32_t, WireBytesRef>());
   }
