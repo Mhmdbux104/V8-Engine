@@ -188,6 +188,11 @@ static bool IsSuitableForOnStackReplacement(Isolate* isolate,
                                             Handle<JSFunction> function) {
   // Keep track of whether we've succeeded in optimizing.
   if (function->shared().optimization_disabled()) return false;
+  // TODO(chromium:1031479): With bytecode flushing it is possible to have
+  // closures with different feedback cells. The OSR triggering mechanism is
+  // tied to the bytecode array. These two factors could cause us to OSR
+  // functions that don't have feedback vector.
+  if (!function->has_feedback_vector()) return false;
   // If we are trying to do OSR when there are already optimized
   // activations of the function, it means (a) the function is directly or
   // indirectly recursive and (b) an optimized invocation has been
