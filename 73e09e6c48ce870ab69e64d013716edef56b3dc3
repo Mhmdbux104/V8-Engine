@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ee86f4d5_e11401dd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 8923,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-12T09:15:31Z",
+      "side": 1,
+      "message": "Yeah that seems unlikely. I\u0027d prefer to keep them given how helpful the ones in the CPU profiler have been in finding flaky bugs.",
+      "parentUuid": "d2c8d284_77222eda",
+      "range": {
+        "startLine": 8922,
+        "startChar": 0,
+        "endLine": 8923,
+        "endChar": 39
+      },
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f40fc7_f1c7d079",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 26
@@ -237,6 +261,24 @@
       "side": 1,
       "message": "If the Isolate object eventually gets destroyed I think we\u0027ll have to handle this on the embedder side to avoid use-after-free.",
       "parentUuid": "6033af2b_756a675a",
+      "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb66ef3_18f16201",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-12T09:15:31Z",
+      "side": 1,
+      "message": "Yeah you\u0027d need to stop before the isolate is destroyed. I think that\u0027s kind of unavoidable with this approach unfortunately.",
+      "parentUuid": "2092e848_ee51151f",
       "revId": "73e09e6c48ce870ab69e64d013716edef56b3dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

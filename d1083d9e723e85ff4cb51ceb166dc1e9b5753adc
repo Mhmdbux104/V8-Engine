@@ -22,6 +22,30 @@
       "revId": "d1083d9e723e85ff4cb51ceb166dc1e9b5753adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8ac70e_17836c24",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 4420,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-12T09:15:31Z",
+      "side": 1,
+      "message": "Nice, wasn\u0027t sure how to get the past-the-end one properly",
+      "parentUuid": "63c43ee6_f4bb977a",
+      "range": {
+        "startLine": 4420,
+        "startChar": 13,
+        "endLine": 4420,
+        "endChar": 59
+      },
+      "revId": "d1083d9e723e85ff4cb51ceb166dc1e9b5753adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
