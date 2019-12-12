@@ -718,11 +718,11 @@ struct CheckCalendar {
 
 }  // namespace
 
-const std::set<std::string>& JSDisplayNames::GetAvailableLocales() {
+const AvailableLocalesInterface* JSDisplayNames::GetAvailableLocales() {
   static base::LazyInstance<
       Intl::AvailableLocales<icu::Locale, CheckCalendar>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
-  return available_locales.Pointer()->Get();
+  return available_locales.Pointer();
 }
 
 Handle<String> JSDisplayNames::StyleAsString() const {

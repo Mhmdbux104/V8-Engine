@@ -11,6 +11,7 @@
 
 #include <map>
 #include <memory>
+#include <numeric>
 #include <set>
 #include <string>
 
@@ -38,6 +39,12 @@ template <typename T>
 class Handle;
 class JSCollator;
 
+class AvailableLocalesInterface {
+ public:
+  virtual const std::set<std::string>& Get() const = 0;
+  virtual const char* List() const = 0;
+};
+
 class Intl {
  public:
   enum class BoundFunctionContextSlot {
@@ -63,8 +70,8 @@ class Intl {
 
   static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> SupportedLocalesOf(
       Isolate* isolate, const char* method,
-      const std::set<std::string>& available_locales, Handle<Object> locales_in,
-      Handle<Object> options_in);
+      const AvailableLocalesInterface* available_locales,
+      Handle<Object> locales_in, Handle<Object> options_in);
 
   // ECMA402 9.2.10. GetOption( options, property, type, values, fallback)
   // ecma402/#sec-getoption
@@ -287,7 +294,7 @@ class Intl {
   };
 
   static ResolvedLocale ResolveLocale(
-      Isolate* isolate, const std::set<std::string>& available_locales,
+      Isolate* isolate, const AvailableLocalesInterface* available_locales,
       const std::vector<std::string>& requested_locales, MatcherOption options,
       const std::set<std::string>& relevant_extension_keys);
 
@@ -305,20 +312,28 @@ class Intl {
   };
 
   template <typename T, typename C = SkipResourceCheck>
-  class AvailableLocales {
+  class AvailableLocales : public AvailableLocalesInterface {
    public:
     AvailableLocales() {
       int32_t num_locales = 0;
       const icu::Locale* icu_available_locales =
           T::getAvailableLocales(num_locales);
-      set = Intl::BuildLocaleSet(icu_available_locales, num_locales, C::path(),
-                                 C::key());
+      set_ = Intl::BuildLocaleSet(icu_available_locales, num_locales, C::path(),
+                                  C::key());
+      // build comma separated list into list_
+      list_ = std::accumulate(
+          set_.begin(), set_.end(), std::string(),
+          [](const std::string& a, const std::string& b) -> std::string {
+            return a + (a.length() > 0 ? "," : "") + b;
+          });
     }
     virtual ~AvailableLocales() {}
-    const std::set<std::string>& Get() const { return set; }
+    const std::set<std::string>& Get() const override { return set_; }
+    const char* List() const override { return list_.c_str(); }
 
    private:
-    std::set<std::string> set;
+    std::set<std::string> set_;
+    std::string list_;
   };
 
   // Utility function to set text to BreakIterator.
@@ -343,9 +358,9 @@ class Intl {
 
   static String ConvertOneByteToLower(String src, String dst);
 
-  static const std::set<std::string>& GetAvailableLocalesForLocale();
+  static const AvailableLocalesInterface* GetAvailableLocalesForLocale();
 
-  static const std::set<std::string>& GetAvailableLocalesForDateFormat();
+  static const AvailableLocalesInterface* GetAvailableLocalesForDateFormat();
 
   static bool IsStructurallyValidLanguageTag(const std::string& tag);
 };

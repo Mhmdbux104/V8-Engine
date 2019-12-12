@@ -28,6 +28,7 @@ class BreakIterator;
 
 namespace v8 {
 namespace internal {
+class AvailableLocalesInterface;
 
 class JSSegmenter : public JSObject {
  public:
@@ -40,7 +41,8 @@ class JSSegmenter : public JSObject {
   V8_WARN_UNUSED_RESULT static Handle<JSObject> ResolvedOptions(
       Isolate* isolate, Handle<JSSegmenter> segmenter_holder);
 
-  V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
+  V8_EXPORT_PRIVATE static const AvailableLocalesInterface*
+  GetAvailableLocales();
 
   Handle<String> GranularityAsString() const;
 
