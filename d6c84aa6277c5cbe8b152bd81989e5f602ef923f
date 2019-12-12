@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a36cfaaf_c50e09d3",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T19:48:29Z",
+      "side": 1,
+      "message": "Sure, sounds reasonable.",
+      "parentUuid": "ca31e82e_e2234820",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "d6c84aa6277c5cbe8b152bd81989e5f602ef923f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c90838fb_157f3bec",
         "filename": "src/torque/class-debug-reader-generator.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5d6831a9_5c4c93c4",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T19:48:29Z",
+      "side": 1,
+      "message": "It\u0027s not strictly necessary for range-based for, which desugars to only use *, !\u003d, and the prefix version of ++, but I\u0027ve added it.",
+      "parentUuid": "c90838fb_157f3bec",
+      "range": {
+        "startLine": 63,
+        "startChar": 15,
+        "endLine": 63,
+        "endChar": 17
+      },
+      "revId": "d6c84aa6277c5cbe8b152bd81989e5f602ef923f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d1018f0_f1794ac2",
         "filename": "src/torque/class-debug-reader-generator.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-12T05:16:38Z",
       "side": 1,
       "message": "This name is kind of confusing and unwieldy (as well as the iterator). What is a \"bitfield struct\" here? I thought a struct is a struct, and it may or may not contain bitfields (i.e. this could just be called \"StructFieldsRange\", and some of those fields could be bitfields). Or am I misunderstanding the intent/usage here?",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "d6c84aa6277c5cbe8b152bd81989e5f602ef923f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4254dd12_cbe788a1",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T19:48:29Z",
+      "side": 1,
+      "message": "As a bit of context, Torque has both \"struct\" and \"bitfield struct\" definitions. \"struct\" contains only normal fields, and \"bitfield struct\" contains only bitfields. Overall I think this is cleaner and simpler to work with than traditional C++ structs. A \"bitfield struct\" can always fit in a general-purpose integer register, and the bitfields it contains correlate nicely to the base::BitField\u003c\u003e helper class.\n\nAnyhow, I agree this name is awful, but I\u0027d rather have a name that\u0027s horribly unwieldy than one that\u0027s misleading. I\u0027m certainly open to suggestions on better names or other ways to refactor this to avoid needing to name such a thing.",
+      "parentUuid": "4d1018f0_f1794ac2",
       "range": {
         "startLine": 74,
         "startChar": 6,
