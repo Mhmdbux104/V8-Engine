@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7217a5ee_8f75021d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T18:36:20Z",
+      "side": 1,
+      "message": "Not relevant to the current CL, but out of curiosity, is there any plan to generate corresponding C++ definitions for closed enums, or will this duplication stay permanently?",
+      "revId": "95dd9c015833b9334f83936a6d3da79f328d572b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3353328_bb3724be",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T18:36:20Z",
+      "side": 1,
+      "message": "What does this comment mean?",
+      "revId": "95dd9c015833b9334f83936a6d3da79f328d572b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b6b95c_67651597",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-12T18:36:20Z",
+      "side": 1,
+      "message": "I think it might be helpful to also include the namespace in this comment and the subsequent two comments below, because otherwise it sounds like we promote all of the values to the containing namespace (which is not true and would be bad). Something like:\n\ntype Enum extends Base;\nnamespace Enum {\n  type kEntry0 extends Enum;\n  ...\n  type kEntryN extends Enum;\n}\n\nOn second thought, that\u0027s also kind of confusing because it sounds like the entries extend from the namespace rather than the top abstract type. I\u0027m open to better suggestions.",
+      "revId": "95dd9c015833b9334f83936a6d3da79f328d572b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
