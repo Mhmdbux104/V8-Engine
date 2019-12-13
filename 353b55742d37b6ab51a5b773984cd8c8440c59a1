@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d59abfa_8a736194",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T13:39:02Z",
+      "side": 1,
+      "message": "Thanks for pointing that out! I had assumed it happened automatically. I\u0027ve added MAP_HUGETLB; my understanding of the documentation is that specifying MAP_HUGE_2MB is optional and we can just skip it to get the default value (which should be 2MB, but if someone configures their kernel such that it\u0027s 1MB or 4MB we don\u0027t really care and wouldn\u0027t want to fail because of that).",
+      "parentUuid": "9f1eba68_b1fa9130",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 12
+      },
+      "revId": "353b55742d37b6ab51a5b773984cd8c8440c59a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8a49313_15910a47",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "353b55742d37b6ab51a5b773984cd8c8440c59a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ea9b89_47359b3e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T13:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a49313_15910a47",
+      "revId": "353b55742d37b6ab51a5b773984cd8c8440c59a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
