@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d309caf_422bbe2b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "reference?",
+      "range": {
+        "startLine": 1453,
+        "startChar": 53,
+        "endLine": 1453,
+        "endChar": 54
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2ba98e_3114a5fb",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "If you used {.setSupportedLocalesViaConverter(set.begin(), set.end(), Locale)} here, then I think we could get by without building up the comma-separated list, and without the entire AvailableLocalesInterface abstraction, just passing available_locales around as a const std::set\u003cstd::string\u003e\u0026 as we did before? That would probably be quite a bit more efficient too. Am I missing something?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 7,
+        "endLine": 1459,
+        "endChar": 67
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf07983_c91dcd66",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "reference?",
+      "range": {
+        "startLine": 1481,
+        "startChar": 58,
+        "endLine": 1481,
+        "endChar": 59
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1ffab9_90560f61",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "Similar here: instead of the CommaSeparatedList helper, we could provide an implementation of Locale::Iterator (wrapping the std::vector requested_locales), and call .getBestMatch() [1] with that.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/icu/source/common/unicode/localematcher.h;l\u003d504?q\u003dlocalematcher",
+      "range": {
+        "startLine": 1489,
+        "startChar": 29,
+        "endLine": 1490,
+        "endChar": 50
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd72be5_6603b940",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "Is there any particular reason this is a pointer and not a reference? If there isn\u0027t, then please make it a reference.\n\nAgain below.",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 38
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab65e73_391c9c95",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "Please move the definition of this constructor, along with #include \u003cnumeric\u003e, to the .cc file. Let\u0027s keep our headers as lean as possible.",
+      "range": {
+        "startLine": 317,
+        "startChar": 23,
+        "endLine": 317,
+        "endChar": 24
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f517095_ad282fb7",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "nit: Capitalization and punctuation, i.e.:\n\n  // Build comma separated list into list_.",
+      "range": {
+        "startLine": 323,
+        "startChar": 9,
+        "endLine": 323,
+        "endChar": 46
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4c5918_6b3e451e",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "IIUC, construction cost of {list_} is quadratic in the number of available locales (n string concatenations that will each copy everything that\u0027s already there). Do we expect the number of available locales to always be small enough that that doesn\u0027t matter?",
+      "range": {
+        "startLine": 327,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 55
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7501689_8fcf84d0",
+        "filename": "test/intl/relative-time-format/supported-locale.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-13T12:55:06Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 19,
+        "startChar": 76,
+        "endLine": 19,
+        "endChar": 84
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
