@@ -167,15 +167,14 @@ class InterpreterLoadGlobalAssembler : public InterpreterAssembler {
       Dispatch();
     });
 
-    TNode<Smi> smi_slot =
-        SmiTag(Signed(BytecodeOperandIdx(slot_operand_index)));
-    TNode<UintPtrT> slot = BytecodeOperandIdx(slot_operand_index);
+    TNode<TaggedIndex> slot =
+        IntPtrToTaggedIndex(Signed(BytecodeOperandIdx(slot_operand_index)));
     TNode<Context> context = GetContext();
     TNode<Name> name =
         CAST(LoadConstantPoolEntryAtOperandIndex(name_operand_index));
 
-    accessor_asm.LoadGlobalIC(maybe_feedback_vector, smi_slot, slot, context,
-                              name, typeof_mode, &exit_point);
+    accessor_asm.LoadGlobalIC(maybe_feedback_vector, slot, context, name,
+                              typeof_mode, &exit_point);
   }
 };
 
@@ -509,7 +508,7 @@ IGNITION_HANDLER(LdaNamedProperty, InterpreterAssembler) {
   TNode<Object> recv = LoadRegisterAtOperandIndex(0);
 
   // Load the name and context lazily.
-  TNode<Smi> smi_slot = SmiTag(Signed(feedback_slot));
+  TNode<TaggedIndex> slot = IntPtrToTaggedIndex(Signed(feedback_slot));
   TNode<Name> name = CAST(LoadConstantPoolEntryAtOperandIndex(1));
   TNode<Context> context = GetContext();
 
@@ -517,7 +516,7 @@ IGNITION_HANDLER(LdaNamedProperty, InterpreterAssembler) {
   TVARIABLE(Object, var_result);
   ExitPoint exit_point(this, &done, &var_result);
 
-  AccessorAssembler::LoadICParameters params(context, recv, name, smi_slot,
+  AccessorAssembler::LoadICParameters params(context, recv, name, slot,
                                              feedback_vector);
   AccessorAssembler accessor_asm(state());
   accessor_asm.LoadIC_BytecodeHandler(&params, &exit_point);
