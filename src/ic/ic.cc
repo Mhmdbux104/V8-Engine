@@ -328,20 +328,6 @@ bool MigrateDeprecated(Isolate* isolate, Handle<Object> object) {
   return true;
 }
 
-// For string keys that are outside JSArray index range but inside TypedArray
-// index range, we generate named loads/stores, because for most JSObjects
-// that makes sense. We have to be careful to create an indexed LookupIterator
-// for such keys though.
-LookupIterator CreateLookupIterator(Isolate* isolate, Handle<Object> receiver,
-                                    Handle<Name> name) {
-  size_t index = 0;
-  if (name->AsIntegerIndex(&index)) {
-    return LookupIterator(isolate, receiver, index, LookupIterator::DEFAULT,
-                          name);
-  }
-  return LookupIterator(isolate, receiver, name);
-}
-
 }  // namespace
 
 bool IC::ConfigureVectorState(IC::State new_state, Handle<Object> key) {
@@ -419,7 +405,8 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
   JSObject::MakePrototypesFast(object, kStartAtReceiver, isolate());
   update_receiver_map(object);
 
-  LookupIterator it = CreateLookupIterator(isolate(), object, name);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate(), name);
+  it.Start(object);
 
   // Named lookup in the object.
   LookupForRead(&it, IsAnyHas());
@@ -1494,7 +1481,8 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
   }
 
   JSObject::MakePrototypesFast(object, kStartAtPrototype, isolate());
-  LookupIterator it = CreateLookupIterator(isolate(), object, name);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate(), name);
+  it.Start(object);
 
   if (name->IsPrivate()) {
     if (name->IsPrivateName() && !it.IsFound()) {
@@ -2150,10 +2138,9 @@ namespace {
 void StoreOwnElement(Isolate* isolate, Handle<JSArray> array,
                      Handle<Object> index, Handle<Object> value) {
   DCHECK(index->IsNumber());
-  bool success = false;
-  LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, array, index, &success, LookupIterator::OWN);
-  DCHECK(success);
+  LookupIterator it =
+      LookupIterator::PropertyOrElement(isolate, index, LookupIterator::OWN);
+  it.Start(array);
 
   CHECK(JSObject::DefineOwnPropertyIgnoreAttributes(
             &it, value, NONE, Just(ShouldThrow::kThrowOnError))
@@ -2726,7 +2713,8 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
 
   if (!result.is_null()) return *result;
 
-  LookupIterator it(receiver, name, holder);
+  LookupIterator it = LookupIterator::Property(isolate, name);
+  it.Start(receiver, holder);
   // Skip any lookup work until we hit the (possibly non-masking) interceptor.
   while (it.state() != LookupIterator::INTERCEPTOR ||
          !it.GetHolder<JSObject>().is_identical_to(holder)) {
@@ -2783,7 +2771,8 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   if (!result.is_null()) return *value;
 
-  LookupIterator it(receiver, name, receiver);
+  LookupIterator it = LookupIterator::Property(isolate, name);
+  it.Start(receiver);
   // Skip past any access check on the receiver.
   if (it.state() == LookupIterator::ACCESS_CHECK) {
     DCHECK(it.HasAccess());
@@ -2814,7 +2803,8 @@ RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
 
   if (result.is_null()) {
-    LookupIterator it(isolate, receiver, index, receiver);
+    LookupIterator it = LookupIterator::Element(isolate, index);
+    it.Start(receiver);
     DCHECK_EQ(LookupIterator::INTERCEPTOR, it.state());
     it.Next();
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result,
@@ -2870,7 +2860,8 @@ RUNTIME_FUNCTION(Runtime_HasElementWithInterceptor) {
     }
   }
 
-  LookupIterator it(isolate, receiver, index, receiver);
+  LookupIterator it = LookupIterator::Element(isolate, index);
+  it.Start(receiver);
   DCHECK_EQ(LookupIterator::INTERCEPTOR, it.state());
   it.Next();
   Maybe<bool> maybe = JSReceiver::HasProperty(&it);

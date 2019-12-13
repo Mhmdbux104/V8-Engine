@@ -1227,8 +1227,10 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
         Builtins::kIllegal, MUTABLE);
     js_global_object_function = factory()->NewFunction(args);
 #ifdef DEBUG
-    LookupIterator it(isolate(), prototype, factory()->constructor_string(),
-                      LookupIterator::OWN_SKIP_INTERCEPTOR);
+    LookupIterator it =
+        LookupIterator::Property(isolate(), factory()->constructor_string(),
+                                 LookupIterator::OWN_SKIP_INTERCEPTOR);
+    it.Start(prototype);
     Handle<Object> value = Object::GetProperty(&it).ToHandleChecked();
     DCHECK(it.IsFound());
     DCHECK_EQ(*isolate()->object_function(), *value);
@@ -5175,7 +5177,9 @@ bool Genesis::ConfigureApiObject(Handle<JSObject> object,
 
 static bool PropertyAlreadyExists(Isolate* isolate, Handle<JSObject> to,
                                   Handle<Name> key) {
-  LookupIterator it(isolate, to, key, LookupIterator::OWN_SKIP_INTERCEPTOR);
+  LookupIterator it = LookupIterator::Property(
+      isolate, key, LookupIterator::OWN_SKIP_INTERCEPTOR);
+  it.Start(to);
   CHECK_NE(LookupIterator::ACCESS_CHECK, it.state());
   return it.IsFound();
 }

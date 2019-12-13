@@ -45,43 +45,26 @@ class V8_EXPORT_PRIVATE LookupIterator final {
     BEFORE_PROPERTY = INTERCEPTOR
   };
 
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        Handle<Name> name,
-                        Configuration configuration = DEFAULT);
-
-  inline LookupIterator(Handle<Object> receiver, Handle<Name> name,
-                        Handle<JSReceiver> holder,
-                        Configuration configuration = DEFAULT);
-
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        Handle<Name> name, Handle<JSReceiver> holder,
-                        Configuration configuration = DEFAULT);
-
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
-                        Configuration configuration = DEFAULT,
-                        Handle<Name> key_as_string = Handle<Name>());
-
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
-                        Handle<JSReceiver> holder,
-                        Configuration configuration = DEFAULT,
-                        Handle<Name> key_as_string = Handle<Name>());
-
+  // {name} is guaranteed to be a property name (and not e.g. "123").
+  static inline LookupIterator Property(Isolate* isolate, Handle<Name> name,
+                                        Configuration configuration = DEFAULT);
+  static inline LookupIterator Element(
+      Isolate* isolate, size_t index, Configuration configuration = DEFAULT,
+      Handle<Name> key_as_string = Handle<Name>());
+  // {name} might be a string representation of an element index.
   static inline LookupIterator PropertyOrElement(
-      Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
+      Isolate* isolate, Handle<Name> name,
       Configuration configuration = DEFAULT);
-
+  // {valid_key} is a Name or Number.
   static inline LookupIterator PropertyOrElement(
-      Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
-      Handle<JSReceiver> holder, Configuration configuration = DEFAULT);
-
-  static LookupIterator PropertyOrElement(
-      Isolate* isolate, Handle<Object> receiver, Handle<Object> key,
-      bool* success, Handle<JSReceiver> holder,
+      Isolate* isolate, Handle<Object> valid_key,
       Configuration configuration = DEFAULT);
-
+  // {key} could be anything.
   static LookupIterator PropertyOrElement(
-      Isolate* isolate, Handle<Object> receiver, Handle<Object> key,
-      bool* success, Configuration configuration = DEFAULT);
+      Isolate* isolate, Handle<Object> key, bool* success,
+      Configuration configuration = DEFAULT);
+  void Start(Handle<Object> receiver,
+             Handle<JSReceiver> holder = Handle<JSReceiver>());
 
   void Restart() {
     InterceptorState state = InterceptorState::kUninitialized;
@@ -191,6 +174,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
  private:
   static const size_t kInvalidIndex = std::numeric_limits<size_t>::max();
 
+  inline LookupIterator(Isolate* isolate, Handle<Name> name, size_t index,
+                        Configuration configuration);
+
   // For |ForTransitionHandler|.
   LookupIterator(Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
                  Handle<Map> transition_map, PropertyDetails details,
@@ -263,16 +249,16 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   // If configuration_ becomes mutable, update
   // HolderIsReceiverOrHiddenPrototype.
   const Configuration configuration_;
-  State state_;
-  bool has_property_;
-  InterceptorState interceptor_state_;
-  PropertyDetails property_details_;
+  State state_ = NOT_FOUND;
+  bool has_property_ = false;
+  InterceptorState interceptor_state_ = InterceptorState::kUninitialized;
+  PropertyDetails property_details_ = PropertyDetails::Empty();
   Isolate* const isolate_;
   Handle<Name> name_;
   Handle<Object> transition_;
-  const Handle<Object> receiver_;
+  Handle<Object> receiver_;  // const after being set in Start().
   Handle<JSReceiver> holder_;
-  const Handle<JSReceiver> initial_holder_;
+  Handle<JSReceiver> initial_holder_;  // const after being set in Start().
   const size_t index_;
   InternalIndex number_ = InternalIndex::NotFound();
 };

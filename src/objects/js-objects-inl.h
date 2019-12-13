@@ -56,7 +56,8 @@ CAST_ACCESSOR(JSReceiver)
 MaybeHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
                                             Handle<JSReceiver> receiver,
                                             Handle<Name> name) {
-  LookupIterator it(isolate, receiver, name, receiver);
+  LookupIterator it = LookupIterator::Property(isolate, name);
+  it.Start(receiver);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return Object::GetProperty(&it);
 }
@@ -64,15 +65,18 @@ MaybeHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
 MaybeHandle<Object> JSReceiver::GetElement(Isolate* isolate,
                                            Handle<JSReceiver> receiver,
                                            uint32_t index) {
-  LookupIterator it(isolate, receiver, index, receiver);
+  LookupIterator it = LookupIterator::Element(isolate, index);
+  it.Start(receiver);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return Object::GetProperty(&it);
 }
 
 Handle<Object> JSReceiver::GetDataProperty(Handle<JSReceiver> object,
                                            Handle<Name> name) {
-  LookupIterator it(object, name, object,
-                    LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+  LookupIterator it = LookupIterator::Property(
+      object->GetIsolate(), name,
+      LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+  it.Start(object);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return GetDataProperty(&it);
 }
@@ -935,8 +939,9 @@ DEF_GETTER(JSReceiver, property_array, PropertyArray) {
 
 Maybe<bool> JSReceiver::HasProperty(Handle<JSReceiver> object,
                                     Handle<Name> name) {
-  LookupIterator it = LookupIterator::PropertyOrElement(object->GetIsolate(),
-                                                        object, name, object);
+  LookupIterator it =
+      LookupIterator::PropertyOrElement(object->GetIsolate(), name);
+  it.Start(object);
   return HasProperty(&it);
 }
 
@@ -945,8 +950,9 @@ Maybe<bool> JSReceiver::HasOwnProperty(Handle<JSReceiver> object,
   if (object->IsJSModuleNamespace()) return Just(false);
 
   if (object->IsJSObject()) {  // Shortcut.
-    LookupIterator it(object->GetIsolate(), object, index, object,
-                      LookupIterator::OWN);
+    LookupIterator it = LookupIterator::Element(object->GetIsolate(), index,
+                                                LookupIterator::OWN);
+    it.Start(object);
     return HasProperty(&it);
   }
 
@@ -958,41 +964,48 @@ Maybe<bool> JSReceiver::HasOwnProperty(Handle<JSReceiver> object,
 
 Maybe<PropertyAttributes> JSReceiver::GetPropertyAttributes(
     Handle<JSReceiver> object, Handle<Name> name) {
-  LookupIterator it = LookupIterator::PropertyOrElement(object->GetIsolate(),
-                                                        object, name, object);
+  LookupIterator it =
+      LookupIterator::PropertyOrElement(object->GetIsolate(), name);
+  it.Start(object);
   return GetPropertyAttributes(&it);
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetOwnPropertyAttributes(
     Handle<JSReceiver> object, Handle<Name> name) {
   LookupIterator it = LookupIterator::PropertyOrElement(
-      object->GetIsolate(), object, name, object, LookupIterator::OWN);
+      object->GetIsolate(), name, LookupIterator::OWN);
+  it.Start(object);
   return GetPropertyAttributes(&it);
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetOwnPropertyAttributes(
     Handle<JSReceiver> object, uint32_t index) {
-  LookupIterator it(object->GetIsolate(), object, index, object,
-                    LookupIterator::OWN);
+  LookupIterator it =
+      LookupIterator::Element(object->GetIsolate(), index, LookupIterator::OWN);
+  it.Start(object);
   return GetPropertyAttributes(&it);
 }
 
 Maybe<bool> JSReceiver::HasElement(Handle<JSReceiver> object, uint32_t index) {
-  LookupIterator it(object->GetIsolate(), object, index, object);
+  LookupIterator it = LookupIterator::Element(object->GetIsolate(), index);
+  it.Start(object);
   return HasProperty(&it);
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetElementAttributes(
     Handle<JSReceiver> object, uint32_t index) {
   Isolate* isolate = object->GetIsolate();
-  LookupIterator it(isolate, object, index, object);
+  LookupIterator it = LookupIterator::Element(isolate, index);
+  it.Start(object);
   return GetPropertyAttributes(&it);
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetOwnElementAttributes(
     Handle<JSReceiver> object, uint32_t index) {
   Isolate* isolate = object->GetIsolate();
-  LookupIterator it(isolate, object, index, object, LookupIterator::OWN);
+  LookupIterator it =
+      LookupIterator::Element(isolate, index, LookupIterator::OWN);
+  it.Start(object);
   return GetPropertyAttributes(&it);
 }
 

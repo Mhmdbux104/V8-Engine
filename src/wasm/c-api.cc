@@ -1954,8 +1954,9 @@ own<Instance> Instance::make(Store* store_abs, const Module* module_abs,
     i::Handle<i::String> name_str = VecToString(isolate, type->name());
 
     i::Handle<i::JSObject> module_obj;
-    i::LookupIterator module_it(isolate, imports_obj, module_str,
-                                i::LookupIterator::OWN_SKIP_INTERCEPTOR);
+    i::LookupIterator module_it = i::LookupIterator::Property(
+        isolate, module_str, i::LookupIterator::OWN_SKIP_INTERCEPTOR);
+    module_it.Start(imports_obj);
     if (i::JSObject::HasProperty(&module_it).ToChecked()) {
       module_obj = i::Handle<i::JSObject>::cast(
           i::Object::GetProperty(&module_it).ToHandleChecked());

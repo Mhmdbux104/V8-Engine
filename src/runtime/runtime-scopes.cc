@@ -71,7 +71,8 @@ Object DeclareGlobal(
     // non-functions, use it only on initialization.
     lookup_config = LookupIterator::Configuration::OWN;
   }
-  LookupIterator it(global, name, global, lookup_config);
+  LookupIterator it = LookupIterator::Property(isolate, name, lookup_config);
+  it.Start(global);
   Maybe<PropertyAttributes> maybe = JSReceiver::GetPropertyAttributes(&it);
   if (maybe.IsNothing()) return ReadOnlyRoots(isolate).exception();
 
@@ -649,8 +650,9 @@ static Object FindNameClash(Isolate* isolate, Handle<ScopeInfo> scope_info,
     }
 
     if (IsLexicalVariableMode(mode)) {
-      LookupIterator it(global_object, name, global_object,
-                        LookupIterator::OWN_SKIP_INTERCEPTOR);
+      LookupIterator it = LookupIterator::Property(
+          isolate, name, LookupIterator::OWN_SKIP_INTERCEPTOR);
+      it.Start(global_object);
       Maybe<PropertyAttributes> maybe = JSReceiver::GetPropertyAttributes(&it);
       if (maybe.IsNothing()) return ReadOnlyRoots(isolate).exception();
       if ((maybe.FromJust() & DONT_DELETE) != 0) {

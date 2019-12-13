@@ -32,9 +32,9 @@ MaybeHandle<Object> Runtime::GetObjectProperty(Isolate* isolate,
   }
 
   bool success = false;
-  LookupIterator it =
-      LookupIterator::PropertyOrElement(isolate, object, key, &success);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, key, &success);
   if (!success) return MaybeHandle<Object>();
+  it.Start(object);
 
   MaybeHandle<Object> result = Object::GetProperty(&it);
   if (is_found_out) *is_found_out = it.IsFound();
@@ -186,9 +186,10 @@ Maybe<bool> Runtime::DeleteObjectProperty(Isolate* isolate,
   if (DeleteObjectPropertyFast(isolate, receiver, key)) return Just(true);
 
   bool success = false;
-  LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, receiver, key, &success, LookupIterator::OWN);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, key, &success,
+                                                        LookupIterator::OWN);
   if (!success) return Nothing<bool>();
+  it.Start(receiver);
 
   return JSReceiver::DeleteProperty(&it, language_mode);
 }
@@ -270,29 +271,21 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
   HandleScope scope(isolate);
   Handle<Object> property = args.at(1);
 
-  // The spec says we must look at the key first, which is why we can't
-  // use LookupIterator::PropertyOrElement here but have to duplicate its
-  // functionality instead.
-  Handle<Name> key;
-  size_t index;
-  bool key_is_index = property->ToIntegerIndex(&index);
-  if (!key_is_index) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, key,
-                                       Object::ToName(isolate, property));
-    key_is_index = key->AsIntegerIndex(&index);
-  }
+  bool success;
+  LookupIterator it = LookupIterator::PropertyOrElement(
+      isolate, property, &success, LookupIterator::OWN);
+  if (!success) return ReadOnlyRoots(isolate).exception();
 
   Handle<Object> object = args.at(0);
 
   if (object->IsJSModuleNamespace()) {
-    if (key.is_null()) {
-      DCHECK(key_is_index);
+    if (it.IsElement()) {
       // Namespace objects can't have indexed properties.
       return ReadOnlyRoots(isolate).false_value();
     }
-
-    Maybe<bool> result =
-        JSReceiver::HasOwnProperty(Handle<JSReceiver>::cast(object), key);
+    it.Start(object);
+    PropertyDescriptor desc;
+    Maybe<bool> result = JSReceiver::GetOwnPropertyDescriptor(&it, &desc);
     if (!result.IsJust()) return ReadOnlyRoots(isolate).exception();
     return isolate->heap()->ToBoolean(result.FromJust());
 
@@ -305,10 +298,11 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
     // handle all cases directly (without this custom fast path).
     {
       LookupIterator::Configuration c = LookupIterator::OWN_SKIP_INTERCEPTOR;
-      LookupIterator it =
-          key_is_index ? LookupIterator(isolate, js_obj, index, js_obj, c)
-                       : LookupIterator(js_obj, key, js_obj, c);
-      Maybe<bool> maybe = JSReceiver::HasProperty(&it);
+      LookupIterator fast =
+          it.IsElement() ? LookupIterator::Element(isolate, it.index(), c)
+                         : LookupIterator::Property(isolate, it.name(), c);
+      fast.Start(js_obj);
+      Maybe<bool> maybe = JSReceiver::HasProperty(&fast);
       if (maybe.IsNothing()) return ReadOnlyRoots(isolate).exception();
       DCHECK(!isolate->has_pending_exception());
       if (maybe.FromJust()) return ReadOnlyRoots(isolate).true_value();
@@ -316,38 +310,31 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
 
     Map map = js_obj->map();
     if (!map.IsJSGlobalProxyMap() &&
-        (key_is_index && index <= JSArray::kMaxArrayIndex
+        (it.IsElement() && it.index() <= JSArray::kMaxArrayIndex
              ? !map.has_indexed_interceptor()
              : !map.has_named_interceptor())) {
       return ReadOnlyRoots(isolate).false_value();
     }
 
     // Slow case.
-    LookupIterator::Configuration c = LookupIterator::OWN;
-    LookupIterator it = key_is_index
-                            ? LookupIterator(isolate, js_obj, index, js_obj, c)
-                            : LookupIterator(js_obj, key, js_obj, c);
-
+    it.Start(js_obj);
     Maybe<bool> maybe = JSReceiver::HasProperty(&it);
     if (maybe.IsNothing()) return ReadOnlyRoots(isolate).exception();
     DCHECK(!isolate->has_pending_exception());
     return isolate->heap()->ToBoolean(maybe.FromJust());
 
   } else if (object->IsJSProxy()) {
-    if (key.is_null()) {
-      DCHECK(key_is_index);
-      key = isolate->factory()->SizeToString(index);
-    }
-    Maybe<bool> result =
-        JSReceiver::HasOwnProperty(Handle<JSProxy>::cast(object), key);
-    if (result.IsNothing()) return ReadOnlyRoots(isolate).exception();
-    return isolate->heap()->ToBoolean(result.FromJust());
+    it.Start(object);
+    Maybe<PropertyAttributes> attributes =
+        JSReceiver::GetPropertyAttributes(&it);
+    if (attributes.IsNothing()) return ReadOnlyRoots(isolate).exception();
+    return isolate->heap()->ToBoolean(attributes.FromJust() != ABSENT);
 
   } else if (object->IsString()) {
     return isolate->heap()->ToBoolean(
-        key_is_index
-            ? index < static_cast<size_t>(String::cast(*object).length())
-            : key->Equals(ReadOnlyRoots(isolate).length_string()));
+        it.IsElement()
+            ? it.index() < static_cast<size_t>(String::cast(*object).length())
+            : it.name()->Equals(ReadOnlyRoots(isolate).length_string()));
   } else if (object->IsNullOrUndefined(isolate)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kUndefinedOrNullToObject));
@@ -413,9 +400,9 @@ MaybeHandle<Object> Runtime::SetObjectProperty(
 
   // Check if the given key is an array index.
   bool success = false;
-  LookupIterator it =
-      LookupIterator::PropertyOrElement(isolate, object, key, &success);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, key, &success);
   if (!success) return MaybeHandle<Object>();
+  it.Start(object);
 
   if (!it.IsFound() && key->IsSymbol() &&
       Symbol::cast(*key).is_private_name()) {
@@ -711,9 +698,9 @@ RUNTIME_FUNCTION(Runtime_StoreDataPropertyInLiteral) {
   CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
 
-  bool success;
-  LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, object, key, &success, LookupIterator::OWN);
+  LookupIterator it =
+      LookupIterator::PropertyOrElement(isolate, key, LookupIterator::OWN);
+  it.Start(object);
 
   Maybe<bool> result = JSObject::DefineOwnPropertyIgnoreAttributes(
       &it, value, NONE, Just(kDontThrow));
@@ -942,8 +929,9 @@ RUNTIME_FUNCTION(Runtime_DefineDataPropertyInLiteral) {
                   *function_map == function->map());
   }
 
-  LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, object, name, object, LookupIterator::OWN);
+  LookupIterator it =
+      LookupIterator::PropertyOrElement(isolate, name, LookupIterator::OWN);
+  it.Start(object);
   // Cannot fail since this should only be called when
   // creating an object literal.
   CHECK(JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, attrs,
@@ -1189,9 +1177,10 @@ RUNTIME_FUNCTION(Runtime_CreateDataProperty) {
   CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
   bool success;
-  LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, o, key, &success, LookupIterator::OWN);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, key, &success,
+                                                        LookupIterator::OWN);
   if (!success) return ReadOnlyRoots(isolate).exception();
+  it.Start(o);
   MAYBE_RETURN(JSReceiver::CreateDataProperty(&it, value, Just(kThrowOnError)),
                ReadOnlyRoots(isolate).exception());
   return *value;
@@ -1247,8 +1236,9 @@ RUNTIME_FUNCTION(Runtime_AddPrivateBrand) {
   CONVERT_ARG_HANDLE_CHECKED(Context, context, 2);
   DCHECK(brand->is_private_name());
 
-  LookupIterator it = LookupIterator::PropertyOrElement(
-      isolate, receiver, brand, LookupIterator::OWN);
+  LookupIterator it =
+      LookupIterator::Property(isolate, brand, LookupIterator::OWN);
+  it.Start(receiver);
 
   if (it.IsFound()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -1272,7 +1262,8 @@ RUNTIME_FUNCTION(Runtime_AddPrivateField) {
   DCHECK(key->is_private_name());
 
   LookupIterator it =
-      LookupIterator::PropertyOrElement(isolate, o, key, LookupIterator::OWN);
+      LookupIterator::Property(isolate, key, LookupIterator::OWN);
+  it.Start(o);
 
   if (it.IsFound()) {
     THROW_NEW_ERROR_RETURN_FAILURE(

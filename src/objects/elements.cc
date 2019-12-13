@@ -472,7 +472,8 @@ Maybe<bool> IncludesValueSlowPath(Isolate* isolate, Handle<JSObject> receiver,
                                   size_t length) {
   bool search_for_hole = value->IsUndefined(isolate);
   for (size_t k = start_from; k < length; ++k) {
-    LookupIterator it(isolate, receiver, k);
+    LookupIterator it = LookupIterator::Element(isolate, k);
+    it.Start(receiver);
     if (!it.IsFound()) {
       if (search_for_hole) return Just(true);
       continue;
@@ -491,7 +492,8 @@ Maybe<int64_t> IndexOfValueSlowPath(Isolate* isolate, Handle<JSObject> receiver,
                                     Handle<Object> value, size_t start_from,
                                     size_t length) {
   for (size_t k = start_from; k < length; ++k) {
-    LookupIterator it(isolate, receiver, k);
+    LookupIterator it = LookupIterator::Element(isolate, k);
+    it.Start(receiver);
     if (!it.IsFound()) {
       continue;
     }
@@ -1022,7 +1024,9 @@ class ElementsAccessorBase : public InternalElementsAccessor {
         value = Subclass::GetInternalImpl(object, entry);
       } else {
         // This might modify the elements and/or change the elements kind.
-        LookupIterator it(isolate, object, index, LookupIterator::OWN);
+        LookupIterator it =
+            LookupIterator::Element(isolate, index, LookupIterator::OWN);
+        it.Start(object);
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, value, Object::GetProperty(&it), Nothing<bool>());
       }
@@ -1049,7 +1053,9 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       }
 
       Handle<Object> value;
-      LookupIterator it(isolate, object, index, LookupIterator::OWN);
+      LookupIterator it =
+          LookupIterator::Element(isolate, index, LookupIterator::OWN);
+      it.Start(object);
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, value, Object::GetProperty(&it),
                                        Nothing<bool>());
 
@@ -1679,8 +1685,9 @@ class DictionaryElementsAccessor
           break;
         }
         case kAccessor: {
-          LookupIterator it(isolate, receiver, k,
-                            LookupIterator::OWN_SKIP_INTERCEPTOR);
+          LookupIterator it = LookupIterator::Element(
+              isolate, k, LookupIterator::OWN_SKIP_INTERCEPTOR);
+          it.Start(receiver);
           DCHECK(it.IsFound());
           DCHECK_EQ(it.state(), LookupIterator::ACCESSOR);
           Handle<Object> element_k;
@@ -1753,8 +1760,9 @@ class DictionaryElementsAccessor
           break;
         }
         case kAccessor: {
-          LookupIterator it(isolate, receiver, k,
-                            LookupIterator::OWN_SKIP_INTERCEPTOR);
+          LookupIterator it = LookupIterator::Element(
+              isolate, k, LookupIterator::OWN_SKIP_INTERCEPTOR);
+          it.Start(receiver);
           DCHECK(it.IsFound());
           DCHECK_EQ(it.state(), LookupIterator::ACCESSOR);
           Handle<Object> element_k;
@@ -3586,7 +3594,8 @@ class TypedElementsAccessor
     Isolate* isolate = destination->GetIsolate();
     for (size_t i = 0; i < length; i++) {
       Handle<Object> elem;
-      LookupIterator it(isolate, source, i);
+      LookupIterator it = LookupIterator::Element(isolate, i);
+      it.Start(source);
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
                                          Object::GetProperty(&it));
       if (Kind == BIGINT64_ELEMENTS || Kind == BIGUINT64_ELEMENTS) {
@@ -4148,7 +4157,9 @@ class SloppyArgumentsElementsAccessor
       Handle<Object> element_k = Subclass::GetImpl(isolate, *elements, entry);
 
       if (element_k->IsAccessorPair()) {
-        LookupIterator it(isolate, object, k, LookupIterator::OWN);
+        LookupIterator it =
+            LookupIterator::Element(isolate, k, LookupIterator::OWN);
+        it.Start(object);
         DCHECK(it.IsFound());
         DCHECK_EQ(it.state(), LookupIterator::ACCESSOR);
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, element_k,
@@ -4188,7 +4199,9 @@ class SloppyArgumentsElementsAccessor
       Handle<Object> element_k = Subclass::GetImpl(isolate, *elements, entry);
 
       if (element_k->IsAccessorPair()) {
-        LookupIterator it(isolate, object, k, LookupIterator::OWN);
+        LookupIterator it =
+            LookupIterator::Element(isolate, k, LookupIterator::OWN);
+        it.Start(object);
         DCHECK(it.IsFound());
         DCHECK_EQ(it.state(), LookupIterator::ACCESSOR);
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, element_k,

@@ -18,104 +18,59 @@
 namespace v8 {
 namespace internal {
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               Handle<Name> name, Configuration configuration)
-    : LookupIterator(isolate, receiver, name, GetRoot(isolate, receiver),
-                     configuration) {}
-
-LookupIterator::LookupIterator(Handle<Object> receiver, Handle<Name> name,
-                               Handle<JSReceiver> holder,
-                               Configuration configuration)
-    : LookupIterator(holder->GetIsolate(), receiver, name, holder,
-                     configuration) {}
-
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               Handle<Name> name, Handle<JSReceiver> holder,
-                               Configuration configuration)
-    : configuration_(ComputeConfiguration(isolate, configuration, name)),
-      interceptor_state_(InterceptorState::kUninitialized),
-      property_details_(PropertyDetails::Empty()),
-      isolate_(isolate),
-      name_(isolate_->factory()->InternalizeName(name)),
-      receiver_(receiver),
-      initial_holder_(holder),
-      index_(kInvalidIndex) {
-#ifdef DEBUG
-  // Assert that the name is not an index.
-  // If we're not looking at the prototype chain and the initial holder is
-  // not a typed array, then this means "array index", otherwise we need to
-  // ensure the full generality so that typed arrays are handled correctly.
-  if (!check_prototype_chain() && !holder->IsJSTypedArray()) {
-    uint32_t index;
-    DCHECK(!name->AsArrayIndex(&index));
-  } else {
-    size_t index;
-    DCHECK(!name->AsIntegerIndex(&index));
-  }
-#endif  // DEBUG
-  Start<false>();
+// static
+LookupIterator LookupIterator::Property(Isolate* isolate, Handle<Name> name,
+                                        Configuration configuration) {
+  return LookupIterator(isolate, isolate->factory()->InternalizeName(name),
+                        kInvalidIndex, configuration);
 }
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               size_t index, Configuration configuration,
-                               Handle<Name> key_as_string)
-    : LookupIterator(isolate, receiver, index,
-                     GetRoot(isolate, receiver, index), configuration,
-                     key_as_string) {}
-
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               size_t index, Handle<JSReceiver> holder,
-                               Configuration configuration,
-                               Handle<Name> key_as_string)
-    : configuration_(configuration),
-      interceptor_state_(InterceptorState::kUninitialized),
-      property_details_(PropertyDetails::Empty()),
-      isolate_(isolate),
-      receiver_(receiver),
-      initial_holder_(holder),
-      index_(index) {
+// static
+LookupIterator LookupIterator::Element(Isolate* isolate, size_t index,
+                                       Configuration configuration,
+                                       Handle<Name> key_as_string) {
   DCHECK_NE(index, kInvalidIndex);
-  // If we're not looking at a TypedArray, we will need the key represented
-  // as an internalized string.
-  if (index_ > JSArray::kMaxArrayIndex && !holder->IsJSTypedArray()) {
-    if (key_as_string.is_null()) {
-      key_as_string = isolate->factory()->SizeToString(index_);
-    }
-    name_ = isolate->factory()->InternalizeName(key_as_string);
-  } else if (!key_as_string.is_null() &&
-             key_as_string->IsInternalizedString()) {
-    // Even for TypedArrays: if we have a name, keep it. ICs will need it.
-    name_ = key_as_string;
-  }
-  Start<true>();
+  return LookupIterator(isolate, key_as_string, index, configuration);
 }
 
+// static
 LookupIterator LookupIterator::PropertyOrElement(Isolate* isolate,
-                                                 Handle<Object> receiver,
-                                                 Handle<Name> name,
-                                                 Handle<JSReceiver> holder,
-                                                 Configuration configuration) {
-  size_t index;
-  if (name->AsIntegerIndex(&index)) {
-    return LookupIterator(isolate, receiver, index, holder, configuration,
-                          name);
-  }
-  return LookupIterator(isolate, receiver, name, holder, configuration);
-}
-
-LookupIterator LookupIterator::PropertyOrElement(Isolate* isolate,
-                                                 Handle<Object> receiver,
                                                  Handle<Name> name,
                                                  Configuration configuration) {
   size_t index;
   if (name->AsIntegerIndex(&index)) {
-    return LookupIterator(isolate, receiver, index, configuration, name);
+    return Element(isolate, index, configuration, name);
   }
-  return LookupIterator(isolate, receiver, name, configuration);
+  return Property(isolate, name, configuration);
 }
+
+// static
+LookupIterator LookupIterator::PropertyOrElement(Isolate* isolate,
+                                                 Handle<Object> valid_key,
+                                                 Configuration configuration) {
+  DCHECK(valid_key->IsName() || valid_key->IsNumber());
+  size_t index;
+  if (valid_key->ToIntegerIndex(&index)) {
+    return Element(isolate, index, configuration);
+  }
+  DCHECK(valid_key->IsName());
+  Handle<Name> name = Handle<Name>::cast(valid_key);
+  if (name->AsIntegerIndex(&index)) {
+    return Element(isolate, index, configuration, name);
+  }
+  return Property(isolate, name, configuration);
+}
+
+// private
+LookupIterator::LookupIterator(Isolate* isolate, Handle<Name> name,
+                               size_t index, Configuration configuration)
+    : configuration_(ComputeConfiguration(isolate, configuration, name)),
+      isolate_(isolate),
+      name_(name),
+      index_(index) {}
 
 Handle<Name> LookupIterator::name() const {
-  DCHECK(!IsElement(*holder_));
+  DCHECK(holder_.is_null() || !IsElement(*holder_));
   return name_;
 }
 
@@ -202,7 +157,8 @@ InternalIndex LookupIterator::dictionary_entry() const {
 // static
 LookupIterator::Configuration LookupIterator::ComputeConfiguration(
     Isolate* isolate, Configuration configuration, Handle<Name> name) {
-  return name->IsPrivate(isolate) ? OWN_SKIP_INTERCEPTOR : configuration;
+  return (!name.is_null() && name->IsPrivate(isolate)) ? OWN_SKIP_INTERCEPTOR
+                                                       : configuration;
 }
 
 // static

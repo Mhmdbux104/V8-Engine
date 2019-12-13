@@ -351,7 +351,9 @@ base::Optional<ObjectRef> GetOwnElementFromHeap(JSHeapBroker* broker,
                                                 Handle<Object> receiver,
                                                 uint32_t index,
                                                 bool constant_only) {
-  LookupIterator it(broker->isolate(), receiver, index, LookupIterator::OWN);
+  LookupIterator it =
+      LookupIterator::Element(broker->isolate(), index, LookupIterator::OWN);
+  it.Start(receiver);
   if (it.state() == LookupIterator::DATA &&
       (!constant_only || (it.IsReadOnly() && !it.IsConfigurable()))) {
     return ObjectRef(broker, it.GetDataValue());
@@ -1861,11 +1863,10 @@ JSGlobalProxyData::JSGlobalProxyData(JSHeapBroker* broker, ObjectData** storage,
 namespace {
 base::Optional<PropertyCellRef> GetPropertyCellFromHeap(JSHeapBroker* broker,
                                                         Handle<Name> name) {
-  LookupIterator it(
-      broker->isolate(),
-      handle(broker->target_native_context().object()->global_object(),
-             broker->isolate()),
-      name, LookupIterator::OWN);
+  LookupIterator it =
+      LookupIterator::Property(broker->isolate(), name, LookupIterator::OWN);
+  it.Start(handle(broker->target_native_context().object()->global_object(),
+                  broker->isolate()));
   it.TryLookupCachedProperty();
   if (it.state() == LookupIterator::DATA &&
       it.GetHolder<JSObject>()->IsJSGlobalObject()) {

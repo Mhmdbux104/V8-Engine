@@ -618,14 +618,16 @@ MaybeHandle<Object> Object::ToIndex(Isolate* isolate, Handle<Object> input,
 
 MaybeHandle<Object> Object::GetProperty(Isolate* isolate, Handle<Object> object,
                                         Handle<Name> name) {
-  LookupIterator it(isolate, object, name);
+  LookupIterator it = LookupIterator::Property(isolate, name);
+  it.Start(object);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return GetProperty(&it);
 }
 
 MaybeHandle<Object> Object::GetElement(Isolate* isolate, Handle<Object> object,
                                        uint32_t index) {
-  LookupIterator it(isolate, object, index);
+  LookupIterator it = LookupIterator::Element(isolate, index);
+  it.Start(object);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return GetProperty(&it);
 }
@@ -633,7 +635,8 @@ MaybeHandle<Object> Object::GetElement(Isolate* isolate, Handle<Object> object,
 MaybeHandle<Object> Object::SetElement(Isolate* isolate, Handle<Object> object,
                                        uint32_t index, Handle<Object> value,
                                        ShouldThrow should_throw) {
-  LookupIterator it(isolate, object, index);
+  LookupIterator it = LookupIterator::Element(isolate, index);
+  it.Start(object);
   MAYBE_RETURN_NULL(
       SetProperty(&it, value, StoreOrigin::kMaybeKeyed, Just(should_throw)));
   return value;
@@ -978,7 +981,8 @@ Maybe<bool> Object::LessThanOrEqual(Isolate* isolate, Handle<Object> x,
 MaybeHandle<Object> Object::GetPropertyOrElement(Isolate* isolate,
                                                  Handle<Object> object,
                                                  Handle<Name> name) {
-  LookupIterator it = LookupIterator::PropertyOrElement(isolate, object, name);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, name);
+  it.Start(object);
   return GetProperty(&it);
 }
 
@@ -986,7 +990,8 @@ MaybeHandle<Object> Object::SetPropertyOrElement(
     Isolate* isolate, Handle<Object> object, Handle<Name> name,
     Handle<Object> value, Maybe<ShouldThrow> should_throw,
     StoreOrigin store_origin) {
-  LookupIterator it = LookupIterator::PropertyOrElement(isolate, object, name);
+  LookupIterator it = LookupIterator::PropertyOrElement(isolate, name);
+  it.Start(object);
   MAYBE_RETURN_NULL(SetProperty(&it, value, store_origin, should_throw));
   return value;
 }
@@ -994,8 +999,9 @@ MaybeHandle<Object> Object::SetPropertyOrElement(
 MaybeHandle<Object> Object::GetPropertyOrElement(Handle<Object> receiver,
                                                  Handle<Name> name,
                                                  Handle<JSReceiver> holder) {
-  LookupIterator it = LookupIterator::PropertyOrElement(holder->GetIsolate(),
-                                                        receiver, name, holder);
+  LookupIterator it =
+      LookupIterator::PropertyOrElement(holder->GetIsolate(), name);
+  it.Start(receiver, holder);
   return GetProperty(&it);
 }
 

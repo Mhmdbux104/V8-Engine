@@ -195,7 +195,9 @@ Maybe<bool> JSTypedArray::DefineOwnProperty(Isolate* isolate,
         if (!desc->has_enumerable()) desc->set_enumerable(true);
         if (!desc->has_writable()) desc->set_writable(true);
         Handle<Object> value = desc->value();
-        LookupIterator it(isolate, o, index, LookupIterator::OWN);
+        LookupIterator it =
+            LookupIterator::Element(isolate, index, LookupIterator::OWN);
+        it.Start(o);
         RETURN_ON_EXCEPTION_VALUE(
             isolate,
             DefineOwnPropertyIgnoreAttributes(&it, value, desc->ToAttributes()),

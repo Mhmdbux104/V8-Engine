@@ -178,10 +178,10 @@ bool DebugPropertyIterator::should_move_to_next_stage() const {
 namespace {
 base::Flags<debug::NativeAccessorType, int> GetNativeAccessorDescriptorInternal(
     Handle<JSReceiver> object, Handle<Name> name) {
-  size_t index;
-  if (name->AsIntegerIndex(&index)) return debug::NativeAccessorType::None;
-  LookupIterator it =
-      LookupIterator(object->GetIsolate(), object, name, LookupIterator::OWN);
+  LookupIterator it = LookupIterator::PropertyOrElement(
+      object->GetIsolate(), name, LookupIterator::OWN);
+  if (it.IsElement()) return debug::NativeAccessorType::None;
+  it.Start(object);
   if (!it.IsFound()) return debug::NativeAccessorType::None;
   if (it.state() != LookupIterator::ACCESSOR) {
     return debug::NativeAccessorType::None;
