@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d54c88_995b1eec",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-13T16:25:44Z",
+      "side": 1,
+      "message": "In theory this delete is allowed to move before SetCodePages because atomic release-store only prevent preceding stores to move after it.\n\nCan we keep two buffers and switch between them without delete/new?",
+      "range": {
+        "startLine": 4427,
+        "startChar": 2,
+        "endLine": 4427,
+        "endChar": 24
+      },
+      "revId": "95c864770f44b4ef79f53171901a8180b0f9d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50022215_a85ec96e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 4434,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-13T16:25:44Z",
+      "side": 1,
+      "message": "We discussed this offline. The number of pages is small on 32-bit Android, so O(n) copy works fine.\n\nI checked and see that Chrome has many users on 32-bit Windows. The number of pages can be large there. Is it possible to limit this feature to 32-bit Android only?",
+      "range": {
+        "startLine": 4434,
+        "startChar": 1,
+        "endLine": 4434,
+        "endChar": 61
+      },
+      "revId": "95c864770f44b4ef79f53171901a8180b0f9d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
