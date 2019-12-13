@@ -140,6 +140,30 @@
       "revId": "d6c84aa6277c5cbe8b152bd81989e5f602ef923f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c68e49_94f6450d",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-12-13T13:08:36Z",
+      "side": 1,
+      "message": "How about ValueTypeFieldsRange? This class iterates the fields of value types (struct and bitfield struct) but not reference types (class).",
+      "parentUuid": "4254dd12_cbe788a1",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "d6c84aa6277c5cbe8b152bd81989e5f602ef923f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
