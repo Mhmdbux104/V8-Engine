@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7925e955_62c1e3e8",
+        "filename": "src/builtins/mips/builtins-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2019-12-13T11:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "858f9f4b_b9f6346e",
+      "range": {
+        "startLine": 852,
+        "startChar": 5,
+        "endLine": 852,
+        "endChar": 7
+      },
+      "revId": "58f5b749fd3251c8001de7bb4797cb557d2ce5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b340c72c_89885a5a",
         "filename": "src/builtins/mips/builtins-mips.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "01aef4e5_9fabd381",
+        "filename": "src/builtins/mips/builtins-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2019-12-13T11:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b340c72c_89885a5a",
+      "range": {
+        "startLine": 854,
+        "startChar": 5,
+        "endLine": 854,
+        "endChar": 7
+      },
+      "revId": "58f5b749fd3251c8001de7bb4797cb557d2ce5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cc9c351_59c77df8",
         "filename": "src/builtins/mips/builtins-mips.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "58f5b749fd3251c8001de7bb4797cb557d2ce5f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05958f6b_f3692db6",
+        "filename": "src/builtins/mips/builtins-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2019-12-13T11:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc9c351_59c77df8",
+      "range": {
+        "startLine": 870,
+        "startChar": 5,
+        "endLine": 870,
+        "endChar": 11
+      },
+      "revId": "58f5b749fd3251c8001de7bb4797cb557d2ce5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
