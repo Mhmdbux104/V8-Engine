@@ -1694,7 +1694,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kSSEInt32ToFloat64:
       if (HasRegisterInput(instr, 0)) {
-        __ Cvtlsi2sd(i.OutputDoubleRegister(), i.InputRegister(0));
+        XMMRegister tmp = i.ToDoubleRegister(instr->TempAt(8));
+        __ Cvtlsi2sd(i.OutputDoubleRegister(), tmp, i.InputRegister(0));
       } else {
         __ Cvtlsi2sd(i.OutputDoubleRegister(), i.InputOperand(0));
       }
