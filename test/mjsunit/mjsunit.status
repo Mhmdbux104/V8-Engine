@@ -1095,6 +1095,12 @@
 }],
 
 ##############################################################################
+['system != linux', {
+  # --perf-prof is only implemented on Linux (hitting UNREACHABLE otherwise).
+  'regress/wasm/regress-1032753': [SKIP],
+}],
+
+##############################################################################
 ['variant == turboprop', {
   # Deopts differently than TurboFan.
   'parallel-optimize-disabled': [SKIP],
