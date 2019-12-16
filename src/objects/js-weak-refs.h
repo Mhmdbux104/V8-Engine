@@ -45,6 +45,11 @@ class JSFinalizationGroup : public JSObject {
                                 Handle<JSReceiver> unregister_token,
                                 Isolate* isolate);
 
+  template <typename MatchCallbackType>
+  inline bool RemoveUnregisterToken(JSReceiver unregister_token,
+                                    Isolate* isolate,
+                                    MatchCallbackType match_callback);
+
   // Returns true if the cleared_cells list is non-empty.
   inline bool NeedsCleanup() const;
 
