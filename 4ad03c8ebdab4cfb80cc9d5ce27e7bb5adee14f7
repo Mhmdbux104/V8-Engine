@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "079dfbb7_ff011e8d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 10245,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-16T11:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdec38dc_f8624483",
+      "range": {
+        "startLine": 10245,
+        "startChar": 21,
+        "endLine": 10245,
+        "endChar": 38
+      },
+      "revId": "4ad03c8ebdab4cfb80cc9d5ce27e7bb5adee14f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9db353d8_b509f01b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4ad03c8ebdab4cfb80cc9d5ce27e7bb5adee14f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e6fe1c_a1ed1b79",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-16T11:56:06Z",
+      "side": 1,
+      "message": "As discussed offline, this logic moved into the parser and we use a UNCAUGHT catch prediction for the top-level implicit try catch rather than all try/catch block in REPL scripts.",
+      "parentUuid": "9db353d8_b509f01b",
+      "range": {
+        "startLine": 1983,
+        "startChar": 0,
+        "endLine": 1988,
+        "endChar": 19
+      },
+      "revId": "4ad03c8ebdab4cfb80cc9d5ce27e7bb5adee14f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
