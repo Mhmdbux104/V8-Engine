@@ -228,6 +228,11 @@ struct V8_EXPORT_PRIVATE WasmModule {
   WireBytesRef LookupFunctionName(const ModuleWireBytes& wire_bytes,
                                   uint32_t function_index) const;
   void AddFunctionNameForTesting(int function_index, WireBytesRef name);
+
+ private:
+  // {function_names} is populated lazily after decoding, and therefore needs a
+  // mutex to protect concurrent modifications from multiple {WasmModuleObject}.
+  std::unique_ptr<base::Mutex> names_mutex_{new base::Mutex()};
 };
 
 inline bool is_asmjs_module(const WasmModule* module) {
