@@ -8,7 +8,120 @@
 #include <stddef.h>
 #include <memory>
 
+#include "src/base/trace-categories.h"
+
+#ifdef V8_USE_PERFETTO
+
+namespace v8 {
+namespace tracing {
+class TracedValue;
+}  // namespace tracing
+}  // namespace v8
+
+#define TRACE_EVENT_NOOP(cat, name, ...) \
+  do {                                   \
+    (void)(cat);                         \
+    (void)(name);                        \
+  } while (false)
+
+namespace {
+template <typename T, typename U = T>
+U ArgAdaptor(T t) {
+  return t;
+}
+
+const v8::tracing::TracedValue& ArgAdaptor(
+    std::unique_ptr<v8::tracing::TracedValue>&& t) {
+  return *t;
+}
+}  // namespace
+
+#define TRACE_EVENT0(...) TRACE_EVENT(__VA_ARGS__)
+#define TRACE_EVENT1(cat, name, arg1_name, arg1) \
+  TRACE_EVENT(cat, name, arg1_name, ArgAdaptor(arg1))
+#define TRACE_EVENT2(cat, name, arg1_name, arg1, arg2_name, arg2) \
+  TRACE_EVENT(cat, name, arg1_name, ArgAdaptor(arg1), arg2_name,  \
+              ArgAdaptor(arg2))
+
+#define TRACE_EVENT_BEGIN0(...) TRACE_EVENT_BEGIN(__VA_ARGS__)
+#define TRACE_EVENT_END0(cat, name) TRACE_EVENT_END(cat)
+#define TRACE_EVENT_END1(cat, name, arg1_name, arg1) \
+  TRACE_EVENT_END(cat, arg1_name, ArgAdaptor(arg1))
+
+// TODO: Handle scopes
+#define TRACE_EVENT_INSTANT0(cat, name, scope) TRACE_EVENT_INSTANT(cat, name)
+#define TRACE_EVENT_INSTANT1(cat, name, scope, arg1_name, arg1) \
+  TRACE_EVENT_INSTANT(cat, name, arg1_name, ArgAdaptor(arg1))
+#define TRACE_EVENT_INSTANT2(cat, name, scope, arg1_name, arg1, arg2_name, \
+                             arg2)                                         \
+  TRACE_EVENT_INSTANT(cat, name, arg1_name, ArgAdaptor(arg1), arg2_name,   \
+                      ArgAdaptor(arg2))
+
+#define TRACE_EVENT_COPY_INSTANT0(cat, name, scope)                   \
+  TRACE_EVENT_INSTANT(cat, nullptr, [&](perfetto::EventContext ctx) { \
+    ctx.event()->set_name(name);                                      \
+  })
+
+#define TRACE_EVENT_COPY_INSTANT2(cat, name, scope, arg1_name, arg1,  \
+                                  arg2_name, arg2)                    \
+  TRACE_EVENT_INSTANT(cat, nullptr, [&](perfetto::EventContext ctx) { \
+    ctx.event()->set_name(name);                                      \
+    perfetto::internal::TrackEventInternal::AddDebugAnnotation(       \
+        &ctx, arg1_name, ArgAdaptor(arg1));                           \
+    perfetto::internal::TrackEventInternal::AddDebugAnnotation(       \
+        &ctx, arg2_name, ArgAdaptor(arg2));                           \
+  })
+
+#define TRACE_EVENT_SCOPE_THREAD 0
+#define TRACE_EVENT_SCOPE_GLOBAL 0
+
+#define TRACE_EVENT_SAMPLE_WITH_ID1(...)
+
+#define TRACE_DISABLED_BY_DEFAULT(name) "disabled-by-default-" name
+#define TRACE_EVENT_CATEGORY_GROUP_ENABLED(X, s) *(s) = false
+
+// Test only
+#define TRACE_EVENT_BEGIN1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_BEGIN2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_END2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_WITH_FLOW0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_ASYNC_BEGIN0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_ASYNC_END0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_INSTANT_WITH_TIMESTAMP0(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_INSTANT_WITH_TIMESTAMP1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_MARK_WITH_TIMESTAMP2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_COPY_NESTABLE_ASYNC_BEGIN_WITH_TIMESTAMP0(...) \
+  TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_COPY_NESTABLE_ASYNC_END_WITH_TIMESTAMP0(...) \
+  TRACE_EVENT_NOOP(__VA_ARGS__)
+
+// Probably unneeded.
+#define TRACE_EVENT_PHASE_END 0
+#define TRACE_EVENT_PHASE_BEGIN 0
+#define TRACE_EVENT_PHASE_COMPLETE 0
+#define TRACE_EVENT_PHASE_ASYNC_BEGIN 0
+#define TRACE_EVENT_PHASE_ASYNC_END 0
+
+#define TRACE_VALUE_TYPE_BOOL 0
+#define TRACE_VALUE_TYPE_INT 1
+#define TRACE_VALUE_TYPE_UINT 2
+#define TRACE_VALUE_TYPE_DOUBLE 3
+#define TRACE_VALUE_TYPE_POINTER 4
+#define TRACE_VALUE_TYPE_STRING 5
+#define TRACE_VALUE_TYPE_COPY_STRING 6
+#define TRACE_VALUE_TYPE_CONVERTABLE 7
+
+#define TRACE_EVENT_FLAG_NONE 0
+#define TRACE_EVENT_FLAG_MANGLE_ID 0
+#define TRACE_EVENT_FLAG_COPY 0
+#define TRACE_EVENT_FLAG_HAS_ID 0
+#define TRACE_EVENT_FLAG_FLOW_IN 0
+#define TRACE_EVENT_FLAG_FLOW_OUT 0
+
+#else  // V8_USE_PERFETTO
 #include "base/trace_event/common/trace_event_common.h"
+#endif  // V8_USE_PERFETTO
+
 #include "include/v8-platform.h"
 #include "src/base/atomicops.h"
 #include "src/base/macros.h"
@@ -36,7 +149,11 @@ enum CategoryGroupEnabledFlags {
 // copies const char* arguments by default.
 // By default, const char* argument values are assumed to have long-lived scope
 // and will not be copied. Use this macro to force a const char* to be copied.
+#ifdef V8_USE_PERFETTO
+#define TRACE_STR_COPY(str) str
+#else
 #define TRACE_STR_COPY(str) v8::internal::tracing::TraceStringWithCopy(str)
+#endif
 
 // By default, uint64 ID argument values are not mangled with the Process ID in
 // TRACE_EVENT_ASYNC macros. Use this macro to force Process ID mangling.
