@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72b885a6_932c3d89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-16T14:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4beb14_5cf3d2c0",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "871fba7546345a1c720aff4bbac1ff80fc431547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33eb24ce_fafdb730",
         "filename": "tools/clusterfuzz/v8_mock.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "871fba7546345a1c720aff4bbac1ff80fc431547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f51beb5_de30c46f",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-16T14:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33eb24ce_fafdb730",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 18
+      },
+      "revId": "871fba7546345a1c720aff4bbac1ff80fc431547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
