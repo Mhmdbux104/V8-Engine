@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7880193b_36098708",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-16T13:11:00Z",
+      "side": 1,
+      "message": "Yes I think we can bounce between two buffers safely rather than reallocate. Very nice!",
+      "parentUuid": "e3d54c88_995b1eec",
+      "range": {
+        "startLine": 4427,
+        "startChar": 2,
+        "endLine": 4427,
+        "endChar": 24
+      },
+      "revId": "95c864770f44b4ef79f53171901a8180b0f9d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50022215_a85ec96e",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 33
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "The UMA profiler is unlikely to ever support 32-bit Windows so this would be fine from that perspective.",
       "parentUuid": "50022215_a85ec96e",
+      "range": {
+        "startLine": 4434,
+        "startChar": 1,
+        "endLine": 4434,
+        "endChar": 61
+      },
+      "revId": "95c864770f44b4ef79f53171901a8180b0f9d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c44fe70_2627ccf4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 4434,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-16T13:11:00Z",
+      "side": 1,
+      "message": "OK I limited it to arm32 at the moment, should I gate it on Android as the target OS specifically too? We don\u0027t use the android OS #define anywhere else (although it exists) but maybe its appropriate here.",
+      "parentUuid": "634e76d1_0a425333",
       "range": {
         "startLine": 4434,
         "startChar": 1,
