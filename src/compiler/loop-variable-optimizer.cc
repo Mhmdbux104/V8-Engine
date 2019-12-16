@@ -241,14 +241,21 @@ InductionVariable* LoopVariableOptimizer::TryGetInductionVariable(Node* phi) {
     return nullptr;
   }
 
-  // TODO(jarin) Support both sides.
-  Node* input = arith->InputAt(0);
-  if (input->opcode() == IrOpcode::kSpeculativeToNumber ||
-      input->opcode() == IrOpcode::kJSToNumber ||
-      input->opcode() == IrOpcode::kJSToNumberConvertBigInt) {
-    input = input->InputAt(0);
+  int i = 0;
+  Node* input = nullptr;
+  for (i = 0; i < 2 && input != phi; i++) {
+    input = arith->InputAt(i);
+    if (input->opcode() == IrOpcode::kSpeculativeToNumber ||
+        input->opcode() == IrOpcode::kJSToNumber ||
+        input->opcode() == IrOpcode::kJSToNumberConvertBigInt) {
+      input = input->InputAt(0);
+    }
   }
   if (input != phi) return nullptr;
+
+  DCHECK(i == 1 || i == 2);
+  const int incr_index = !(i - 1);
+  DCHECK(incr_index == 0 || incr_index == 1);
 
   Node* effect_phi = nullptr;
   for (Node* use : loop->uses()) {
@@ -259,7 +266,7 @@ InductionVariable* LoopVariableOptimizer::TryGetInductionVariable(Node* phi) {
   }
   if (!effect_phi) return nullptr;
 
-  Node* incr = arith->InputAt(1);
+  Node* incr = arith->InputAt(incr_index);
   return new (zone()) InductionVariable(phi, effect_phi, arith, incr, initial,
                                         zone(), arithmeticType);
 }
