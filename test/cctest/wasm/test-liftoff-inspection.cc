@@ -120,6 +120,24 @@ class LiftoffCompileEnvironment {
   Zone zone_;
   TestingModuleBuilder module_builder_;
 };
+
+struct ExpectedDebugSideTableEntry {
+  int stack_height;
+  std::vector<std::pair<int, int>> constants;
+};
+
+void CheckEntries(std::initializer_list<ExpectedDebugSideTableEntry> expected,
+                  const wasm::DebugSideTable& debug_side_table) {
+  printf("Expecting %zu entries.\n", expected.size());
+  CHECK_EQ(expected.size(), debug_side_table.num_entries());
+  auto expected_it = expected.begin();
+  for (auto& entry : debug_side_table.entries()) {
+    printf("@%d: stack height %d\n", entry.pc_offset(), entry.stack_height());
+    CHECK_EQ(expected_it->stack_height, entry.stack_height());
+    ++expected_it;
+  }
+}
+
 }  // namespace
 
 TEST(Liftoff_deterministic_simple) {
@@ -164,8 +182,11 @@ TEST(Liftoff_debug_side_table_simple) {
   auto debug_side_table = env.GenerateDebugSideTable(
       {kWasmI32}, {kWasmI32, kWasmI32},
       {WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))});
-  // 1 entry for the stack check.
-  CHECK_EQ(1, debug_side_table.num_entries());
+  CheckEntries(
+      {
+          {2, {}}  // stack check, stack is {param0, param1}.
+      },
+      debug_side_table);
 }
 
 TEST(Liftoff_debug_side_table_call) {
@@ -174,10 +195,28 @@ TEST(Liftoff_debug_side_table_call) {
       {kWasmI32}, {kWasmI32},
       {WASM_I32_ADD(WASM_CALL_FUNCTION(0, WASM_GET_LOCAL(0)),
                     WASM_GET_LOCAL(0))});
-  // 2 entries:
-  // - stack check
-  // - call
-  CHECK_EQ(2, debug_side_table.num_entries());
+  CheckEntries(
+      {
+          {1, {}},  // stack check, stack is {param0}.
+          {1, {}}   // call, stack is {param0}.
+      },
+      debug_side_table);
+}
+
+TEST(Liftoff_debug_side_table_call_const) {
+  LiftoffCompileEnvironment env;
+  constexpr int kConst = 13;
+  auto debug_side_table = env.GenerateDebugSideTable(
+      {kWasmI32}, {kWasmI32},
+      {WASM_SET_LOCAL(0, WASM_I32V_1(kConst)),
+       WASM_I32_ADD(WASM_CALL_FUNCTION(0, WASM_GET_LOCAL(0)),
+                    WASM_GET_LOCAL(0))});
+  CheckEntries(
+      {
+          {1, {}},            // stack check, stack is {param0}.
+          {1, {{0, kConst}}}  // call, stack is {kConst}.
+      },
+      debug_side_table);
 }
 
 TEST(Liftoff_debug_side_table_indirect_call) {
@@ -186,23 +225,28 @@ TEST(Liftoff_debug_side_table_indirect_call) {
       {kWasmI32}, {kWasmI32},
       {WASM_I32_ADD(WASM_CALL_INDIRECT(0, WASM_I32V_1(47), WASM_GET_LOCAL(0)),
                     WASM_GET_LOCAL(0))});
-  // 4 entries:
-  // - stack check
-  // - trap for invalid function index
-  // - trap for signature mismatch
-  // - indirect call
-  CHECK_EQ(4, debug_side_table.num_entries());
+  CheckEntries(
+      {
+          {1, {}},  // stack check, stack is {param0}.
+          {1, {}},  // indirect call, stack is {param0}.
+          {2, {}},  // trap, invalid function index, stack is {param0, param0}.
+          {2, {}},  // trap, signature mismatch, stack is {param0, param0}.
+      },
+      debug_side_table);
 }
 
 TEST(Liftoff_debug_side_table_loop) {
   LiftoffCompileEnvironment env;
+  constexpr int kConst = 42;
   auto debug_side_table = env.GenerateDebugSideTable(
       {kWasmI32}, {kWasmI32},
-      {WASM_LOOP(WASM_BR_IF(0, WASM_GET_LOCAL(0))), WASM_GET_LOCAL(0)});
-  // 2 entries:
-  // - stack check at function entry
-  // - stack check in loop header
-  CHECK_EQ(2, debug_side_table.num_entries());
+      {WASM_ONE, WASM_LOOP(WASM_BR_IF(0, WASM_GET_LOCAL(0)))});
+  CheckEntries(
+      {
+          {1, {}},            // stack check, stack is {param0}.
+          {2, {{1, kConst}}}  // loop, stack is {param0, kConst}.
+      },
+      debug_side_table);
 }
 
 TEST(Liftoff_debug_side_table_trap) {
@@ -210,11 +254,13 @@ TEST(Liftoff_debug_side_table_trap) {
   auto debug_side_table = env.GenerateDebugSideTable(
       {kWasmI32}, {kWasmI32, kWasmI32},
       {WASM_I32_DIVS(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))});
-  // 3 entries:
-  // - stack check
-  // - trap for division by zero
-  // - trap for division result unrepresentable
-  CHECK_EQ(3, debug_side_table.num_entries());
+  CheckEntries(
+      {
+          {2, {}},  // stack check, stack is {param0, param1}.
+          {2, {}},  // trap for div by zero, stack is {param0, param1}.
+          {2, {}}   // trap for unrepresentable div, stack is {param0, param1}.
+      },
+      debug_side_table);
 }
 
 }  // namespace wasm
