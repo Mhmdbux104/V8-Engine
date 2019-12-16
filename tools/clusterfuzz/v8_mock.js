@@ -79,10 +79,11 @@ var prettyPrinted = function prettyPrinted(msg) { return msg; };
 })();
 
 // Mock performace methods.
-(function () {
-  performance.now = function () { return 1.2; }
-  performance.measureMemory = function () { return []; }
-})();
+performance.now = function () { return 1.2; }
+performance.measureMemory = function () { return []; }
+
+// Mock readline so that test cases don't hang.
+readline = function () { return "foo"; }
 
 // Mock stack traces.
 Error.prepareStackTrace = function (error, structuredStackTrace) {
