@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdec38dc_f8624483",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 10245,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-16T10:13:36Z",
+      "side": 1,
+      "message": "nit: prefer passing an isolate to IsFoo predicates in new code: `IsJSMessageObject(isolate)`",
+      "range": {
+        "startLine": 10245,
+        "startChar": 21,
+        "endLine": 10245,
+        "endChar": 38
+      },
+      "revId": "4ad03c8ebdab4cfb80cc9d5ce27e7bb5adee14f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db353d8_b509f01b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-16T10:13:36Z",
+      "side": 1,
+      "message": "I\u0027m not keen on such fiddly repl-mode specific checks hidden in the bytecode generation, particularly since nothing stops us from doing the wrong thing at another catch location (e.g. if we were to do more desugaring).\n\nIt\u0027s also not clear, despite the comment, why this is necessary -- it implies it\u0027s only needed for the top-level implicit try-catch? Could this be done with e.g. a different initial catch predictions instead?",
+      "range": {
+        "startLine": 1983,
+        "startChar": 0,
+        "endLine": 1988,
+        "endChar": 19
+      },
+      "revId": "4ad03c8ebdab4cfb80cc9d5ce27e7bb5adee14f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
