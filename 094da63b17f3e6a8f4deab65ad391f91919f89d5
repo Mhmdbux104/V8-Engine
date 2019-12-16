@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1389edd4_0aecfc88",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 64,
+        "startChar": 43,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85cfcd57_86cd30ab",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "This has become complicated enough to warrant a comment.",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69644578_c5f7113a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "Code::cast(*object).is_builtin()",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "887f1ec1_e38698e7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "DCHECK_NE\n\nbut is that important here?",
+      "range": {
+        "startLine": 2250,
+        "startChar": 4,
+        "endLine": 2250,
+        "endChar": 10
+      },
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe9b666_a1490a83",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "same",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b79db8e_e52c090a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "Can you define a HeapObjectData::GetMapInstanceType function for this and use it also in the Is##foo definition?",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f3967c_f11d0d35",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "Branches like this used to be taken only on the main thread but now get also taken on the background thread for read-only objects. I\u0027d rather not allow all these things there.\n\nCould you define an Allow* scope that only conditionally allows some of these (we probably only need handle dereference for read-only objects... maybe handle allocation too but that could be changed in handles.h)? Something like DisallowHeapAllocationIf but the other way around and instead of taking a bool maybe it takes the broker mode or the data kind or both, and has additional consistency checks on broker mode vs data kind.",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e95a50f_bfb1af72",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "Please define a GetRootHandle function that does all this and use it here and further below.",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315cdba0_3f144c0f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "For this reason GetData doesn\u0027t make much sense anymore. It\u0027s still used in one place and should probably replaced there and then deleted.",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e8ba67_88f02d09",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 1,
+      "message": "If there\u0027s only one zone, this can just be \"Zone* const zone_\".",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

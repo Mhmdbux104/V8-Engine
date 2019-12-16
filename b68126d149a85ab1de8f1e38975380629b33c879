@@ -34,6 +34,58 @@
       "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11fc9ce6_da1e6890",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "25d6254c_3a366a00",
+      "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "463e565c_55764a5b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 0,
+      "message": "There should still be some ensurance that we only create ObjectData for read-only objects once the broker is in mode Serialized. Maybe move the check into the non-read-only branches?",
+      "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e1509b_afdfbb54",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3955,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-12-16T10:45:37Z",
+      "side": 0,
+      "message": "These should still hold, no?",
+      "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
