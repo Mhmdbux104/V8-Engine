@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "080197a2_410df07c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1389edd4_0aecfc88",
+      "range": {
+        "startLine": 64,
+        "startChar": 43,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85cfcd57_86cd30ab",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -65,6 +89,48 @@
     },
     {
       "key": {
+        "uuid": "1357a499_7ac751f0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69644578_c5f7113a",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1db4b1b4_086e8962",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cfcd57_86cd30ab",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "887f1ec1_e38698e7",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "1a93a1e0_fd9c90d3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done. I just added DCHECKs liberally to catch any failures earlier. I agree it is not that important. Removing it.",
+      "parentUuid": "887f1ec1_e38698e7",
+      "range": {
+        "startLine": 2250,
+        "startChar": 4,
+        "endLine": 2250,
+        "endChar": 10
+      },
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe9b666_a1490a83",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -102,6 +192,24 @@
       "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb822f68_fb2983ac",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe9b666_a1490a83",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "f278b662_630de738",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Yes, that is a nice cleanup of this code. Done",
+      "parentUuid": "6b79db8e_e52c090a",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16f3967c_f11d0d35",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -136,6 +262,24 @@
       "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2c8edd_ba1e0656",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done. I just checked that we don\u0027t require AllowHeapAllocation for read-only objects. handels.h already checks for the AllowHeapAllocation scope only when it is creating a real handle. When we pass a location to create a handle it doesn\u0027t need it.",
+      "parentUuid": "16f3967c_f11d0d35",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "98a13490_508b6fea",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e95a50f_bfb1af72",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "315cdba0_3f144c0f",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -173,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "3237230d_ea9ece28",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315cdba0_3f144c0f",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75e8ba67_88f02d09",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 9
@@ -187,6 +367,24 @@
       "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33190f0c_9ed84f5e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e8ba67_88f02d09",
+      "revId": "094da63b17f3e6a8f4deab65ad391f91919f89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

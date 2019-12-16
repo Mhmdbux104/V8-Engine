@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "15dad27f_6f4338b5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 0,
+      "message": "Good point. Done.",
+      "parentUuid": "463e565c_55764a5b",
+      "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65e1509b_afdfbb54",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -86,6 +104,24 @@
       "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfab17c1_d5d7d51c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3955,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 0,
+      "message": "Yes. Initially I didn\u0027t have UnserializedReadOnlyHeapObject then I removed these but forgot to add them back.",
+      "parentUuid": "65e1509b_afdfbb54",
+      "revId": "b68126d149a85ab1de8f1e38975380629b33c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

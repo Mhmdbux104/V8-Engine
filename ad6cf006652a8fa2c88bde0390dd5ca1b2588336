@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "847ca7dd_2b54072c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "In this and the following Allow* classes, broker mode is really only required to add DCHECKs. Atleast initially I thought it might help catch errors sooner than later.  Happy to remove it if  you think that makes the code cleaner.",
+      "revId": "ad6cf006652a8fa2c88bde0390dd5ca1b2588336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

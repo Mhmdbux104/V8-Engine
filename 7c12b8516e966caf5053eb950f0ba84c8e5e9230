@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a36603_e45c2954",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-16T16:01:51Z",
+      "side": 1,
+      "message": "Is this TODO still valid? I am not sure I understood it correctly.",
+      "revId": "7c12b8516e966caf5053eb950f0ba84c8e5e9230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
