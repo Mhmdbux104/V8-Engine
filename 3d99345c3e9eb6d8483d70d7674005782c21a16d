@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e229aacb_95dd1920",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-16T14:04:37Z",
+      "side": 1,
+      "message": "How about #ifdefing? I guess ::Element() should be more efficient on 64-bit archs by avoiding number boxing, right?\n\nActually, I think it would be even better to put this #ifdef inside ::Element() with double index.",
+      "revId": "3d99345c3e9eb6d8483d70d7674005782c21a16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71708f1_91938184",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-16T14:04:37Z",
+      "side": 1,
+      "message": "While you are here, I think it makes sense to hoist this up.",
+      "revId": "3d99345c3e9eb6d8483d70d7674005782c21a16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b31673_a0e8d14b",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-16T14:04:37Z",
+      "side": 1,
+      "message": "I\u0027d suggest to add a one-argument Start() overload instead.",
+      "revId": "3d99345c3e9eb6d8483d70d7674005782c21a16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
