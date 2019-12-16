@@ -461,6 +461,23 @@ void Isolate::UnregisterTryCatchHandler(v8::TryCatch* that) {
   thread_local_top()->try_catch_handler_ = that->next_;
 }
 
+Address Isolate::ResolveHostCall(Handle<JSReceiver> js_receiver,
+                                 const HostCallSignature& signature) {
+  if (!host_call_resolver_) return 0;
+  if (!js_receiver->IsJSFunction()) return 0;
+  JSFunction const js_function = JSFunction::cast(*js_receiver);
+  Object function_data = js_function.shared().function_data();
+  if (!function_data.IsFunctionTemplateInfo()) return 0;
+  FunctionTemplateInfo fti = FunctionTemplateInfo::cast(function_data);
+  Object call_code = fti.call_code();
+  if (!call_code.IsCallHandlerInfo()) return 0;
+  Object callback = CallHandlerInfo::cast(call_code).callback();
+  if (!callback.IsForeign()) return 0;
+
+  Address host_address = Foreign::cast(callback).foreign_address();
+  return host_call_resolver_(host_address, signature);
+}
+
 Handle<String> Isolate::StackTraceString() {
   if (stack_trace_nesting_level_ == 0) {
     stack_trace_nesting_level_++;
