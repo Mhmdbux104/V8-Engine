@@ -338,12 +338,11 @@ class Heap {
   // Helper function to get the bytecode flushing mode based on the flags. This
   // is required because it is not safe to acess flags in concurrent marker.
   static inline BytecodeFlushMode GetBytecodeFlushMode() {
+    if (!FLAG_flush_bytecode) return BytecodeFlushMode::kDoNotFlushBytecode;
     if (FLAG_stress_flush_bytecode) {
       return BytecodeFlushMode::kStressFlushBytecode;
-    } else if (FLAG_flush_bytecode) {
-      return BytecodeFlushMode::kFlushBytecode;
     }
-    return BytecodeFlushMode::kDoNotFlushBytecode;
+    return BytecodeFlushMode::kFlushBytecode;
   }
 
   static uintptr_t ZapValue() {
