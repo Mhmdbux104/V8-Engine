@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0d9249a_99afcde6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 1,
+      "message": "I think it\u0027s surprising that this enum corresponds to a C++ enum \u0027UnicodeEncoding\u0027 without mentioning it and without the declaration being called \"extern\" like for classes.",
+      "range": {
+        "startLine": 163,
+        "startChar": 21,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b5d0ee_1ef45784",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 1,
+      "message": "We should validate that enums not mentioning ... are complete, by generating a switch on the C++ side. Perhaps add a TODO somewhere to do this in a follow-up CL?",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 5
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b650fed5_b3e8210e",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 1,
+      "message": "This is an open enum, no?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174e6439_6791eebb",
+        "filename": "src/torque/declarations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 1,
+      "message": "Most TryLookup... functions here use base::Optional\u003c...*\u003e as a return type to make it clear they might not return something. Except for TryLookupMacro, but I guess we should clean this up.",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2410c6f2_a82e3ee7",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 1,
+      "message": "Can we not allow this? I think it should at least be forbidden for closed enums, since they should correspond exactly to a C++ enum without bitfield tricks or stuff like that.\nIf we do allow it, I think the keyword should be \"generates\" instead of \"constexpr\".",
+      "range": {
+        "startLine": 2311,
+        "startChar": 35,
+        "endLine": 2312,
+        "endChar": 78
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98e4d66_2283d9a5",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 1,
+      "message": "nit: can you add curly braces to the block now that it spans several lines?",
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "559cbd07_7030042f",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to use IsConstexpr() here, since the constructor already initialized everything at this point.",
+      "range": {
+        "startLine": 285,
+        "startChar": 15,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae124321_5cf7e1ae",
+        "filename": "src/builtins/internal-coverage.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-16T12:32:15Z",
+      "side": 0,
+      "message": "accidential edit?",
+      "revId": "83fd3e84ac43c6dcad47df3075215b31c1aada49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
