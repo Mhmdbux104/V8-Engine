@@ -1980,7 +1980,14 @@ void BytecodeGenerator::VisitTryCatchStatement(TryCatchStatement* stmt) {
         }
 
         // If requested, clear message object as we enter the catch block.
-        if (stmt->ShouldClearPendingException(outer_catch_prediction)) {
+        // REPL mode wraps all inputs in an async function with an implicit
+        // try/catch. The async promise is then rejected with the caught
+        // exception. In REPL mode we preserve the message object, so the
+        // inspector can send it back to the frontend along with the exception.
+        // This results in better error messages, and stack traces for non-error
+        // objects.
+        if (stmt->ShouldClearPendingException(outer_catch_prediction) &&
+            !closure_scope()->is_repl_mode_scope()) {
           builder()->LoadTheHole().SetPendingMessage();
         }
 
