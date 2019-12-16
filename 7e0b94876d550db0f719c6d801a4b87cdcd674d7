@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2253c0fb_12d22942",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-16T14:20:38Z",
+      "side": 1,
+      "message": "Does not exist in the V8 API :)",
+      "parentUuid": "afb356a8_2f920632",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "7e0b94876d550db0f719c6d801a4b87cdcd674d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a8410be_6ea6c1ab",
         "filename": "src/inspector/injected-script.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a091446a_cc7fd1ae",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-16T14:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8410be_6ea6c1ab",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "7e0b94876d550db0f719c6d801a4b87cdcd674d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17c855dc_2fd22048",
         "filename": "src/inspector/injected-script.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "7e0b94876d550db0f719c6d801a4b87cdcd674d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a0feae_e855d3e7",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-16T14:20:38Z",
+      "side": 1,
+      "message": "Renamed to \"m_evaluationResult\" as discussed offline.",
+      "parentUuid": "17c855dc_2fd22048",
+      "range": {
+        "startLine": 332,
+        "startChar": 26,
+        "endLine": 332,
+        "endChar": 35
+      },
+      "revId": "7e0b94876d550db0f719c6d801a4b87cdcd674d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
