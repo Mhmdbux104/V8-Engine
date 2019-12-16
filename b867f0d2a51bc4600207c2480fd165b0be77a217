@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "143eff79_80852207",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-12-16T15:44:08Z",
+      "side": 1,
+      "message": "Does it make sense to add a `jsgraph` parameter to this function and pass it here instead of nullptr?",
+      "range": {
+        "startLine": 2814,
+        "startChar": 20,
+        "endLine": 2814,
+        "endChar": 27
+      },
+      "revId": "b867f0d2a51bc4600207c2480fd165b0be77a217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
