@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afb356a8_2f920632",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-16T13:38:58Z",
+      "side": 1,
+      "message": "isolate version?",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "7e0b94876d550db0f719c6d801a4b87cdcd674d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8410be_6ea6c1ab",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-16T13:38:58Z",
+      "side": 1,
+      "message": "Just invert the condition here for simplicity?",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "7e0b94876d550db0f719c6d801a4b87cdcd674d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c855dc_2fd22048",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-16T13:38:58Z",
+      "side": 1,
+      "message": "A more descriptive name than promise would be good. We already know it\u0027s a promise from the type.",
+      "range": {
+        "startLine": 332,
+        "startChar": 26,
+        "endLine": 332,
+        "endChar": 35
+      },
+      "revId": "7e0b94876d550db0f719c6d801a4b87cdcd674d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
