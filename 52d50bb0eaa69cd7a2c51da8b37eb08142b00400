@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d66e281_71550640",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-16T11:24:13Z",
+      "side": 1,
+      "message": "Any bug to list here?",
+      "revId": "52d50bb0eaa69cd7a2c51da8b37eb08142b00400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2370878f_7f4abf5a",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-16T11:24:13Z",
+      "side": 1,
+      "message": "If you want to keep the \"const\", you can also make the {mutex_} field mutable. This is common practice in other classes also.",
+      "revId": "52d50bb0eaa69cd7a2c51da8b37eb08142b00400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
