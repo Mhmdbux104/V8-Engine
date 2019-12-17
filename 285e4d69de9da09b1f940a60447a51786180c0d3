@@ -16,6 +16,24 @@
       "revId": "285e4d69de9da09b1f940a60447a51786180c0d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc45116_27685e8c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 8921,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-17T14:39:45Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t realize this worked on s390x and ppc64. We can just gate it on V8_HOST_ARCH_64_BIT || V8_TARGET_ARCH_ARM in that case.\n\nkRequiresCodeRange seems to be set to true for every 64bit platform in globals.h\n\nCan you send a CL?",
+      "parentUuid": "ec7c05fa_fae1f7dc",
+      "revId": "285e4d69de9da09b1f940a60447a51786180c0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
