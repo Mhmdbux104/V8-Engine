@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "b55e983a_03842e72",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T09:03:40Z",
+      "side": 1,
+      "message": "Long-term, we will need a method on the NativeModule that tiers down *all* functions to Liftoff, and only returns once that is done. I think we should implement this functionality as part of this CL and then add a runtime function that calls it.\nNot sure if we need the same functionality also for tiering up. Maybe it\u0027s nicer to go fast again if the debugger is closed, so why not.\n\nOverall, we would just need two runtime functions then: \"WasmTierDownModule\" and \"WasmTierUpModule\", right? That would be the functionality that we need in the end.",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f44c044_9689fa2b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T09:03:40Z",
+      "side": 1,
+      "message": "Instead of this method, I propose a \"TierDown\" method which sets the flag, triggers recompilation of all methods which are not already Liftoff, and waits for that to complete.\nSimilarly, we could already add another \"TierUp\" method which does the opposite.",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c51526_670c2c2d",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T09:03:40Z",
+      "side": 1,
+      "message": "This needs to be protected by some lock, probably the {allocation_mutex_}, since we already hold this when reading this flag.\nNote that tier-up might still be running when the debugger is getting enabled, hence the flag would be modified concurrently while other threads read it.",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6461c0a2_553132d3",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 2
@@ -13,6 +64,23 @@
       "writtenOn": "2019-12-16T23:42:23Z",
       "side": 1,
       "message": "I want the test to run with Liffoff and Turbofan on but I don\u0027t know what is the best config for that. Please let me know, thanks :)",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88381f64_d4a86b6a",
+        "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T09:03:40Z",
+      "side": 1,
+      "message": "How can we assert this here? What if the turbofan code is not finished yet?",
       "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
