@@ -181,6 +181,8 @@ uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
   return ValueTypes::ElementSizeInBytes(type);
 }
 
+bool LiftoffAssembler::NeedsAlignment(ValueType type) { return false; }
+
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
                                     RelocInfo::Mode rmode) {
   switch (value.type()) {
@@ -328,6 +330,9 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
       break;
     case StoreType::kF64Store:
       Movsd(dst_op, src.fp());
+      break;
+    case StoreType::kS128Store:
+      Movdqu(dst_op, src.fp());
       break;
     default:
       UNREACHABLE();
@@ -1525,6 +1530,14 @@ void LiftoffAssembler::emit_f64_set_cond(Condition cond, Register dst,
                                          DoubleRegister rhs) {
   liftoff::EmitFloatSetCond<&TurboAssembler::Ucomisd>(this, cond, dst, lhs,
                                                       rhs);
+}
+
+void LiftoffAssembler::emit_f32x4_splat(LiftoffRegister dst,
+                                        LiftoffRegister src) {
+  if (dst.fp() != src.fp()) {
+    Movss(dst.fp(), src.fp());
+  }
+  Shufps(dst.fp(), src.fp(), static_cast<byte>(0));
 }
 
 void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {

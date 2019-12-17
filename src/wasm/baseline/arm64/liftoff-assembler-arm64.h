@@ -180,7 +180,22 @@ uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
   // TODO(zhin): Unaligned access typically take additional cycles, we should do
   // some performance testing to see how big an effect it will take. When we add
   // SIMD we will have to add logic for alignment too.
-  return kStackSlotSize;
+  switch (type) {
+    case kWasmS128:
+      return ValueTypes::ElementSizeInBytes(type);
+    default:
+      return kStackSlotSize;
+  }
+}
+
+bool LiftoffAssembler::NeedsAlignment(ValueType type) {
+  switch (type) {
+    case kWasmS128:
+      return true;
+    default:
+      // No alignment because all other types are kStackSlotSize.
+      return false;
+  }
 }
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
@@ -319,6 +334,9 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
       break;
     case StoreType::kF64Store:
       Str(src.fp().D(), dst_op);
+      break;
+    case StoreType::kS128Store:
+      Str(src.fp().Q(), dst_op);
       break;
     default:
       UNREACHABLE();
@@ -1010,6 +1028,11 @@ void LiftoffAssembler::emit_f64_set_cond(Condition cond, Register dst,
     // If V flag set, at least one of the arguments was a Nan -> false.
     Csel(dst.W(), wzr, dst.W(), vs);
   }
+}
+
+void LiftoffAssembler::emit_f32x4_splat(LiftoffRegister dst,
+                                        LiftoffRegister src) {
+  Dup(dst.fp().V4S(), src.fp().S(), 0);
 }
 
 void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
