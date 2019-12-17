@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e442e13_e16b2268",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T14:11:49Z",
+      "side": 1,
+      "message": "If I understand correctly, this is only needed for asm.js, and because the async case is not implemented yet.\nCan you please mention this, and add a TODO to simplify once the async case is implemented? We should not need the Maybe any more in that case, since no more cleanup is required.",
+      "range": {
+        "startLine": 306,
+        "startChar": 15,
+        "endLine": 307,
+        "endChar": 48
+      },
+      "revId": "88fa7ffda47ae4aa7410740a9ef2fa40ab1ab742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b5c54f6_7ff962a3",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T14:11:49Z",
+      "side": 1,
+      "message": "Can you document what the different options for the values mean? I.e. the difference between \"nothing\", \"empty weak_ptr\" and \"non-empty weak_ptr\".",
+      "revId": "88fa7ffda47ae4aa7410740a9ef2fa40ab1ab742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619f2436_17e534cb",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T14:11:49Z",
+      "side": 1,
+      "message": "Please use base::Optional instead of Maybe. Maybe is an API object that should not be used in internal code (even though other parts of V8 do...).",
+      "range": {
+        "startLine": 308,
+        "startChar": 44,
+        "endLine": 308,
+        "endChar": 49
+      },
+      "revId": "88fa7ffda47ae4aa7410740a9ef2fa40ab1ab742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d7fc3d_6bb83a92",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T14:11:49Z",
+      "side": 1,
+      "message": "Two comments:\n1) I think we don\u0027t need the {unique_ptr} as we don\u0027t need the movability of {WasmModule}. If you replace the {MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR} by {DISALLOW_COPY_AND_ASSIGN}, if should work without the {unique_ptr}.\n2) Please move this field together with {function_names} and all accessors into a new class. This struct is already pretty bloated, and structs are now allowed to have private fields by the style guide.\n\nBasically:\n\nclass DecodedFunctionNames {\n public:\n  WireBytesRef LookupFunctionName(...);\n  ...\n private:\n  base::Mutex mutex_;\n  std::unique_ptr\u003cstd::unordered_map\u003c...\u003e\u003e function_names_;\n};\nstruct WasmModule {\n  ...\n  DecodedFunctionNames function_names;\n};",
+      "revId": "88fa7ffda47ae4aa7410740a9ef2fa40ab1ab742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
