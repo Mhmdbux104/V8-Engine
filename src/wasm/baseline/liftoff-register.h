@@ -17,13 +17,26 @@ namespace internal {
 namespace wasm {
 
 static constexpr bool kNeedI64RegPair = kSystemPointerSize == 4;
+static constexpr bool kNeedS128RegPair = !kSimpleFPAliasing;
 
 enum RegClass : uint8_t {
   kGpReg,
   kFpReg,
   // {kGpRegPair} equals {kNoReg} if {kNeedI64RegPair} is false.
   kGpRegPair,
-  kNoReg = kGpRegPair + kNeedI64RegPair
+  kNoReg = kGpRegPair + kNeedI64RegPair,
+  kFpRegPair = (kNeedS128RegPair ? kNoReg + 1 : kNoReg),
+  // +--------------------------------------------+
+  // |               need i64 reg pair            |
+  // +------------+---------------+---------------+
+  // |need s128rp | yes           | no            |
+  // +------------+---------------+---------------+
+  // |yes         | 0,1,2,3,4 (a) | 0,1,2,2,3     |
+  // |no          | 0,1,2,3,3 (b) | 0,1,2,2,2 (c) |
+  // +------------+---------------+---------------+
+  // (a) arm
+  // (b) ia32
+  // (c) x64, arm64
 };
 
 enum RegPairHalf : uint8_t { kLowWord = 0, kHighWord = 1 };
@@ -41,6 +54,8 @@ static inline constexpr RegClass reg_class_for(ValueType type) {
       return kGpReg;
     case kWasmI64:
       return kNeedI64RegPair ? kGpRegPair : kGpReg;
+    case kWasmS128:
+      return kNeedS128RegPair ? kFpRegPair : kFpReg;
     default:
       return kNoReg;  // unsupported type
   }
@@ -67,11 +82,16 @@ static constexpr int kBitsPerLiftoffRegCode =
     32 - base::bits::CountLeadingZeros<uint32_t>(kAfterMaxLiftoffRegCode - 1);
 static constexpr int kBitsPerGpRegCode =
     32 - base::bits::CountLeadingZeros<uint32_t>(kMaxGpRegCode);
-static constexpr int kBitsPerGpRegPair = 1 + 2 * kBitsPerGpRegCode;
+static constexpr int kBitsPerFpRegCode =
+    32 - base::bits::CountLeadingZeros<uint32_t>(kMaxFpRegCode);
+// GpRegPair requires 1 extra bit, S128RegPair also needs an extra bit.
+static constexpr int kBitsPerGpRegPair =
+    (kNeedS128RegPair ? 2 : 1) + 2 * kBitsPerGpRegCode;
 
 class LiftoffRegister {
   static constexpr int needed_bits =
-      Max(kNeedI64RegPair ? kBitsPerGpRegPair : 0, kBitsPerLiftoffRegCode);
+      Max(kNeedI64RegPair || kNeedS128RegPair ? kBitsPerGpRegPair : 0,
+          kBitsPerLiftoffRegCode);
   using storage_t = std::conditional<
       needed_bits <= 8, uint8_t,
       std::conditional<needed_bits <= 16, uint16_t, uint32_t>::type>::type;
@@ -121,8 +141,18 @@ class LiftoffRegister {
     return LiftoffRegister(combined_code);
   }
 
+  static LiftoffRegister ForFpPair(DoubleRegister low) {
+    DCHECK(kNeedS128RegPair);
+    storage_t combined_code =
+        static_cast<storage_t>(2 << (2 * kBitsPerGpRegCode));
+    return LiftoffRegister(combined_code);
+  }
+
   constexpr bool is_pair() const {
     return kNeedI64RegPair && (code_ & (1 << (2 * kBitsPerGpRegCode))) != 0;
+  }
+  constexpr bool is_simd_pair() const {
+    return kNeedS128RegPair && (code_ & (2 << (2 * kBitsPerGpRegCode))) != 0;
   }
   constexpr bool is_gp() const { return code_ < kAfterMaxLiftoffGpRegCode; }
   constexpr bool is_fp() const {
@@ -130,9 +160,21 @@ class LiftoffRegister {
            code_ < kAfterMaxLiftoffFpRegCode;
   }
 
-  LiftoffRegister low() const { return LiftoffRegister(low_gp()); }
+  LiftoffRegister low() const {
+    if (is_pair()) {
+      return LiftoffRegister(low_gp());
+    } else {
+      return LiftoffRegister(low_fp());
+    }
+  }
 
-  LiftoffRegister high() const { return LiftoffRegister(high_gp()); }
+  LiftoffRegister high() const {
+    if (is_pair()) {
+      return LiftoffRegister(high_gp());
+    } else {
+      return LiftoffRegister(high_fp());
+    }
+  }
 
   Register low_gp() const {
     DCHECK(is_pair());
@@ -144,6 +186,18 @@ class LiftoffRegister {
     DCHECK(is_pair());
     static constexpr storage_t kCodeMask = (1 << kBitsPerGpRegCode) - 1;
     return Register::from_code((code_ >> kBitsPerGpRegCode) & kCodeMask);
+  }
+
+  DoubleRegister low_fp() const {
+    DCHECK(is_simd_pair());
+    static constexpr storage_t kCodeMask = (1 << kBitsPerFpRegCode) - 1;
+    return DoubleRegister::from_code((code_ & kCodeMask));
+  }
+
+  DoubleRegister high_fp() const {
+    DCHECK(is_simd_pair());
+    static constexpr storage_t kCodeMask = (1 << kBitsPerFpRegCode) - 1;
+    return DoubleRegister::from_code((code_ & kCodeMask));
   }
 
   Register gp() const {
@@ -162,7 +216,8 @@ class LiftoffRegister {
   }
 
   RegClass reg_class() const {
-    return is_pair() ? kGpRegPair : is_gp() ? kGpReg : kFpReg;
+    return is_simd_pair() ? kFpRegPair
+                          : is_pair() ? kGpRegPair : is_gp() ? kGpReg : kFpReg;
   }
 
   bool operator==(const LiftoffRegister other) const {
@@ -189,6 +244,8 @@ ASSERT_TRIVIALLY_COPYABLE(LiftoffRegister);
 inline std::ostream& operator<<(std::ostream& os, LiftoffRegister reg) {
   if (reg.is_pair()) {
     return os << "<" << reg.low_gp() << "+" << reg.high_gp() << ">";
+  } else if (reg.is_simd_pair()) {
+    return os << "<" << reg.low_fp() << "+" << reg.high_fp() << ">";
   } else if (reg.is_gp()) {
     return os << reg.gp();
   } else {
@@ -209,6 +266,9 @@ class LiftoffRegList {
   static constexpr storage_t kGpMask = storage_t{kLiftoffAssemblerGpCacheRegs};
   static constexpr storage_t kFpMask = storage_t{kLiftoffAssemblerFpCacheRegs}
                                        << kAfterMaxLiftoffGpRegCode;
+  // Sets all even numbered bits, 0b0101.
+  static constexpr storage_t kEvenFpSetMask = static_cast<storage_t>(
+      static_cast<storage_t>(0x5555555555555555) << kAfterMaxLiftoffGpRegCode);
 
   constexpr LiftoffRegList() = default;
 
@@ -221,10 +281,19 @@ class LiftoffRegList {
     if (reg.is_pair()) {
       regs_ |= storage_t{1} << reg.low().liftoff_code();
       regs_ |= storage_t{1} << reg.high().liftoff_code();
+    } else if (reg.is_simd_pair()) {
+      regs_ |= storage_t{1} << reg.low().liftoff_code();
+      regs_ |= storage_t{1} << reg.high().liftoff_code();
     } else {
       regs_ |= storage_t{1} << reg.liftoff_code();
     }
     return reg;
+  }
+
+  // Set all odd numbered fp registers.
+  LiftoffRegList set_odd_fp() {
+    return LiftoffRegList(regs_ |
+                          (!kEvenFpSetMask << kAfterMaxLiftoffGpRegCode));
   }
 
   LiftoffRegister clear(LiftoffRegister reg) {
@@ -239,6 +308,9 @@ class LiftoffRegList {
 
   bool has(LiftoffRegister reg) const {
     if (reg.is_pair()) {
+      DCHECK_EQ(has(reg.low()), has(reg.high()));
+      reg = reg.low();
+    } else if (reg.is_simd_pair()) {
       DCHECK_EQ(has(reg.low()), has(reg.high()));
       reg = reg.low();
     }
@@ -259,6 +331,13 @@ class LiftoffRegList {
 
   constexpr LiftoffRegList operator|(const LiftoffRegList other) const {
     return LiftoffRegList(regs_ | other.regs_);
+  }
+
+  constexpr bool HasAdjacentRegsSet() const {
+    // And regs_ with a right shifted version of itself, so reg[i] is set only
+    // if reg[i+1] is set. We only care about the even registers.
+    storage_t available = (regs_ >> 1) & regs_ & kEvenFpSetMask;
+    return !(available == 0);
   }
 
   constexpr bool operator==(const LiftoffRegList other) const {
