@@ -29,13 +29,11 @@ CodeEntry::CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
       line_info_(std::move(line_info)),
       instruction_start_(instruction_start) {}
 
-inline CodeEntry* ProfileGenerator::FindEntry(Address address) {
-  CodeEntry* entry = code_map_->FindEntry(address);
-  if (entry) entry->mark_used();
-  return entry;
+inline std::shared_ptr<CodeEntry> ProfileGenerator::FindEntry(Address address) {
+  return code_map_->FindEntry(address);
 }
 
-ProfileNode::ProfileNode(ProfileTree* tree, CodeEntry* entry,
+ProfileNode::ProfileNode(ProfileTree* tree, std::shared_ptr<CodeEntry> entry,
                          ProfileNode* parent, int line_number)
     : tree_(tree),
       entry_(entry),

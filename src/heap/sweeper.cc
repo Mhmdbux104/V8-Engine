@@ -259,6 +259,10 @@ int Sweeper::RawSweep(
 
   CodeObjectRegistry* code_object_registry = p->GetCodeObjectRegistry();
 
+  // Track freed segments to clear the off-thread codemap.
+  // TODO(acomminos): populate this before the thread is spun off.
+  ProfilerHeapTracker* profiler_heap_tracker = heap_->profiler_heap_tracker();
+
   // TODO(ulan): we don't have to clear type old-to-old slots in code space
   // because the concurrent marker doesn't mark code objects. This requires
   // the write barrier for code objects to check the color of the code object.
@@ -294,6 +298,7 @@ int Sweeper::RawSweep(
 
   if (code_object_registry) code_object_registry->Clear();
 
+  size_t free_count = 0;
   for (auto object_and_size :
        LiveObjectRange<kBlackObjects>(p, marking_state_->bitmap(p))) {
     HeapObject const object = object_and_size.first;
@@ -302,6 +307,7 @@ int Sweeper::RawSweep(
     DCHECK(marking_state_->IsBlack(object));
     Address free_end = object.address();
     if (free_end != free_start) {
+      free_count++;
       CHECK_GT(free_end, free_start);
       size_t size = static_cast<size_t>(free_end - free_start);
       if (free_space_mode == ZAP_FREE_SPACE) {
@@ -327,6 +333,10 @@ int Sweeper::RawSweep(
             static_cast<uint32_t>(free_end - p->address())));
       }
 
+      if (profiler_heap_tracker) {
+        profiler_heap_tracker->Clear(free_start, free_end);
+      }
+
       old_to_new_cleanup.Free(free_start, free_end);
     }
     Map map = object.synchronized_map();
@@ -336,6 +346,7 @@ int Sweeper::RawSweep(
   }
 
   if (free_start != p->area_end()) {
+    free_count++;
     CHECK_GT(p->area_end(), free_start);
     size_t size = static_cast<size_t>(p->area_end() - free_start);
     if (free_space_mode == ZAP_FREE_SPACE) {
@@ -361,8 +372,13 @@ int Sweeper::RawSweep(
           static_cast<uint32_t>(p->area_end() - p->address())));
     }
 
+    if (profiler_heap_tracker) {
+      profiler_heap_tracker->Clear(free_start, p->area_end());
+    }
+
     old_to_new_cleanup.Free(free_start, p->area_end());
   }
+  printf("free region count: %zu\n", free_count);
 
   // Clear invalid typed slots after collection all free ranges.
   if (!free_ranges.empty()) {

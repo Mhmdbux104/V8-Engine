@@ -18,6 +18,7 @@
 #include "src/utils/locked-queue-inl.h"
 #include "src/wasm/wasm-engine.h"
 
+
 namespace v8 {
 namespace internal {
 
@@ -166,6 +167,8 @@ bool ProfilerEventsProcessor::ProcessCodeEvent() {
           record.NativeContextMoveEventRecord_;
       generator_->UpdateNativeContextAddress(nc_record.from_address,
                                              nc_record.to_address);
+    } else if (record.generic.type == CodeEventRecord::REPORT_FREE_REGIONS) {
+      // TODO(acomminos)
     } else {
       code_observer_->CodeEventHandlerInternal(record);
     }
@@ -182,6 +185,7 @@ void ProfilerEventsProcessor::CodeEventHandler(
     case CodeEventRecord::CODE_MOVE:
     case CodeEventRecord::CODE_DISABLE_OPT:
     case CodeEventRecord::NATIVE_CONTEXT_MOVE:
+    case CodeEventRecord::REPORT_FREE_REGIONS:
       Enqueue(evt_rec);
       break;
     case CodeEventRecord::CODE_DEOPT: {
@@ -196,6 +200,12 @@ void ProfilerEventsProcessor::CodeEventHandler(
     case CodeEventRecord::REPORT_BUILTIN:
       UNREACHABLE();
   }
+}
+
+void ProfilerEventsProcessor::ClearRegions(std::shared_ptr<RegionList const> regions) {
+  CodeEventRecord rec;
+  rec.
+  Enqueue(rec);
 }
 
 ProfilerEventsProcessor::SampleProcessingResult
@@ -335,8 +345,8 @@ void ProfilerCodeObserver::CreateEntriesForRuntimeCallStats() {
   for (int i = 0; i < RuntimeCallStats::kNumberOfCounters; ++i) {
     RuntimeCallCounter* counter = rcs->GetCounter(i);
     DCHECK(counter->name());
-    auto entry = new CodeEntry(CodeEventListener::FUNCTION_TAG, counter->name(),
-                               "native V8Runtime");
+    auto entry = std::make_shared<CodeEntry>(
+        CodeEventListener::FUNCTION_TAG, counter->name(), "native V8Runtime");
     code_map_.AddCode(reinterpret_cast<Address>(counter), entry, 1);
   }
 }

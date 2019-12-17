@@ -28,6 +28,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/string-table.h"
 #include "src/objects/visitors.h"
+#include "src/profiler/profiler-heap-tracker.h"
 #include "src/roots/roots.h"
 #include "src/utils/allocation.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"
@@ -1825,6 +1826,8 @@ class Heap {
   bool IsRetainingPathTarget(HeapObject object, RetainingPathOption* option);
   void PrintRetainingPath(HeapObject object, RetainingPathOption option);
 
+  ProfilerHeapTracker* profiler_heap_tracker() { return &profiler_heap_tracker_; }
+
 #ifdef DEBUG
   V8_EXPORT_PRIVATE void IncrementObjectCounters();
 #endif  // DEBUG
@@ -2103,6 +2106,11 @@ class Heap {
   std::vector<HeapObjectAllocationTracker*> allocation_trackers_;
 
   std::unique_ptr<third_party_heap::Heap> tp_heap_;
+
+  // The CPU profiler keeps proxy objects for BytecodeArray and Code instances
+  // on the heap. XXX: These need to be cleared during sweeping -- should we be
+  // setting finalizers on them?
+  ProfilerHeapTracker profiler_heap_tracker_;
 
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;

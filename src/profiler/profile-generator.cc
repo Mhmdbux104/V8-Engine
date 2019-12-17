@@ -80,45 +80,49 @@ const char* const CodeEntry::kGarbageCollectorEntryName = "(garbage collector)";
 const char* const CodeEntry::kUnresolvedFunctionName = "(unresolved function)";
 const char* const CodeEntry::kRootEntryName = "(root)";
 
-base::LazyDynamicInstance<CodeEntry, CodeEntry::ProgramEntryCreateTrait>::type
-    CodeEntry::kProgramEntry = LAZY_DYNAMIC_INSTANCE_INITIALIZER;
+base::LazyStaticInstance<std::shared_ptr<CodeEntry>,
+                         CodeEntry::ProgramEntryCreateTrait>::type
+    CodeEntry::kProgramEntry = LAZY_STATIC_INSTANCE_INITIALIZER;
 
-base::LazyDynamicInstance<CodeEntry, CodeEntry::IdleEntryCreateTrait>::type
-    CodeEntry::kIdleEntry = LAZY_DYNAMIC_INSTANCE_INITIALIZER;
+base::LazyStaticInstance<std::shared_ptr<CodeEntry>,
+                         CodeEntry::IdleEntryCreateTrait>::type
+    CodeEntry::kIdleEntry = LAZY_STATIC_INSTANCE_INITIALIZER;
 
-base::LazyDynamicInstance<CodeEntry, CodeEntry::GCEntryCreateTrait>::type
-    CodeEntry::kGCEntry = LAZY_DYNAMIC_INSTANCE_INITIALIZER;
+base::LazyStaticInstance<std::shared_ptr<CodeEntry>,
+                         CodeEntry::GCEntryCreateTrait>::type
+    CodeEntry::kGCEntry = LAZY_STATIC_INSTANCE_INITIALIZER;
 
-base::LazyDynamicInstance<CodeEntry,
-                          CodeEntry::UnresolvedEntryCreateTrait>::type
-    CodeEntry::kUnresolvedEntry = LAZY_DYNAMIC_INSTANCE_INITIALIZER;
+base::LazyStaticInstance<std::shared_ptr<CodeEntry>,
+                         CodeEntry::UnresolvedEntryCreateTrait>::type
+    CodeEntry::kUnresolvedEntry = LAZY_STATIC_INSTANCE_INITIALIZER;
 
-base::LazyDynamicInstance<CodeEntry, CodeEntry::RootEntryCreateTrait>::type
-    CodeEntry::kRootEntry = LAZY_DYNAMIC_INSTANCE_INITIALIZER;
+base::LazyStaticInstance<std::shared_ptr<CodeEntry>,
+                         CodeEntry::RootEntryCreateTrait>::type
+    CodeEntry::kRootEntry = LAZY_STATIC_INSTANCE_INITIALIZER;
 
-CodeEntry* CodeEntry::ProgramEntryCreateTrait::Create() {
-  return new CodeEntry(CodeEventListener::FUNCTION_TAG,
-                       CodeEntry::kProgramEntryName);
+void CodeEntry::ProgramEntryCreateTrait::Construct(void* allocated_ptr) {
+  new (allocated_ptr) std::shared_ptr<CodeEntry>(new CodeEntry(
+      CodeEventListener::FUNCTION_TAG, CodeEntry::kProgramEntryName));
 }
 
-CodeEntry* CodeEntry::IdleEntryCreateTrait::Create() {
-  return new CodeEntry(CodeEventListener::FUNCTION_TAG,
-                       CodeEntry::kIdleEntryName);
+void CodeEntry::IdleEntryCreateTrait::Construct(void* allocated_ptr) {
+  new (allocated_ptr) std::shared_ptr<CodeEntry>(new CodeEntry(
+      CodeEventListener::FUNCTION_TAG, CodeEntry::kIdleEntryName));
 }
 
-CodeEntry* CodeEntry::GCEntryCreateTrait::Create() {
-  return new CodeEntry(CodeEventListener::BUILTIN_TAG,
-                       CodeEntry::kGarbageCollectorEntryName);
+void CodeEntry::GCEntryCreateTrait::Construct(void* allocated_ptr) {
+  new (allocated_ptr) std::shared_ptr<CodeEntry>(new CodeEntry(
+      CodeEventListener::BUILTIN_TAG, CodeEntry::kGarbageCollectorEntryName));
 }
 
-CodeEntry* CodeEntry::UnresolvedEntryCreateTrait::Create() {
-  return new CodeEntry(CodeEventListener::FUNCTION_TAG,
-                       CodeEntry::kUnresolvedFunctionName);
+void CodeEntry::UnresolvedEntryCreateTrait::Construct(void* allocated_ptr) {
+  new (allocated_ptr) std::shared_ptr<CodeEntry>(new CodeEntry(
+      CodeEventListener::FUNCTION_TAG, CodeEntry::kUnresolvedFunctionName));
 }
 
-CodeEntry* CodeEntry::RootEntryCreateTrait::Create() {
-  return new CodeEntry(CodeEventListener::FUNCTION_TAG,
-                       CodeEntry::kRootEntryName);
+void CodeEntry::RootEntryCreateTrait::Construct(void* allocated_ptr) {
+  new (allocated_ptr) std::shared_ptr<CodeEntry>(new CodeEntry(
+      CodeEventListener::FUNCTION_TAG, CodeEntry::kRootEntryName));
 }
 
 uint32_t CodeEntry::GetHash() const {
@@ -158,7 +162,7 @@ int CodeEntry::GetSourceLine(int pc_offset) const {
 }
 
 void CodeEntry::SetInlineStacks(
-    std::unordered_set<std::unique_ptr<CodeEntry>, Hasher, Equals>
+    std::unordered_set<std::shared_ptr<CodeEntry>, Hasher, Equals>
         inline_entries,
     std::unordered_map<int, std::vector<CodeEntryAndLineNumber>>
         inline_stacks) {
@@ -274,12 +278,14 @@ void ProfileNode::CollectDeoptInfo(CodeEntry* entry) {
   entry->clear_deopt_info();
 }
 
-ProfileNode* ProfileNode::FindChild(CodeEntry* entry, int line_number) {
+ProfileNode* ProfileNode::FindChild(std::shared_ptr<CodeEntry> entry,
+                                    int line_number) {
   auto map_entry = children_.find({entry, line_number});
   return map_entry != children_.end() ? map_entry->second : nullptr;
 }
 
-ProfileNode* ProfileNode::FindOrAddChild(CodeEntry* entry, int line_number) {
+ProfileNode* ProfileNode::FindOrAddChild(std::shared_ptr<CodeEntry> entry,
+                                         int line_number) {
   auto map_entry = children_.find({entry, line_number});
   if (map_entry == children_.end()) {
     ProfileNode* node = new ProfileNode(tree_, entry, this, line_number);
@@ -290,7 +296,6 @@ ProfileNode* ProfileNode::FindOrAddChild(CodeEntry* entry, int line_number) {
     return map_entry->second;
   }
 }
-
 
 void ProfileNode::IncrementLineTicks(int src_line) {
   if (src_line == v8::CpuProfileNode::kNoLineNumberInfo) return;
@@ -378,17 +383,18 @@ ProfileTree::~ProfileTree() {
   TraverseDepthFirst(&cb);
 }
 
-ProfileNode* ProfileTree::AddPathFromEnd(const std::vector<CodeEntry*>& path,
-                                         int src_line, bool update_stats) {
+ProfileNode* ProfileTree::AddPathFromEnd(
+    const std::vector<std::shared_ptr<CodeEntry>>& path, int src_line,
+    bool update_stats) {
   ProfileNode* node = root_;
-  CodeEntry* last_entry = nullptr;
+  std::shared_ptr<CodeEntry> last_entry = nullptr;
   for (auto it = path.rbegin(); it != path.rend(); ++it) {
     if (*it == nullptr) continue;
     last_entry = *it;
     node = node->FindOrAddChild(*it, v8::CpuProfileNode::kNoLineNumberInfo);
   }
   if (last_entry && last_entry->has_deopt_info()) {
-    node->CollectDeoptInfo(last_entry);
+    node->CollectDeoptInfo(last_entry.get());
   }
   if (update_stats) {
     node->IncrementSelfTicks();
@@ -404,7 +410,7 @@ ProfileNode* ProfileTree::AddPathFromEnd(const ProfileStackTrace& path,
                                          ProfilingMode mode,
                                          ContextFilter* context_filter) {
   ProfileNode* node = root_;
-  CodeEntry* last_entry = nullptr;
+  std::shared_ptr<CodeEntry> last_entry = nullptr;
   int parent_line_number = v8::CpuProfileNode::kNoLineNumberInfo;
   for (auto it = path.rbegin(); it != path.rend(); ++it) {
     if (it->entry.code_entry == nullptr) continue;
@@ -416,7 +422,7 @@ ProfileNode* ProfileTree::AddPathFromEnd(const ProfileStackTrace& path,
                              : v8::CpuProfileNode::kNoLineNumberInfo;
   }
   if (last_entry && last_entry->has_deopt_info()) {
-    node->CollectDeoptInfo(last_entry);
+    node->CollectDeoptInfo(last_entry.get());
   }
   if (update_stats) {
     node->IncrementSelfTicks();
@@ -651,22 +657,10 @@ void CpuProfile::Print() {
 
 CodeMap::CodeMap() = default;
 
-CodeMap::~CodeMap() {
-  // First clean the free list as it's otherwise impossible to tell
-  // the slot type.
-  unsigned free_slot = free_list_head_;
-  while (free_slot != kNoFreeSlot) {
-    unsigned next_slot = code_entries_[free_slot].next_free_slot;
-    code_entries_[free_slot].entry = nullptr;
-    free_slot = next_slot;
-  }
-  for (auto slot : code_entries_) delete slot.entry;
-}
-
-void CodeMap::AddCode(Address addr, CodeEntry* entry, unsigned size) {
+void CodeMap::AddCode(Address addr, std::shared_ptr<CodeEntry> entry,
+                      unsigned size) {
   ClearCodesInRange(addr, addr + size);
-  unsigned index = AddCodeEntry(addr, entry);
-  code_map_.emplace(addr, CodeEntryMapInfo{index, size});
+  code_map_.emplace(addr, CodeEntryMapInfo{entry, size});
   DCHECK(entry->instruction_start() == kNullAddress ||
          addr == entry->instruction_start());
 }
@@ -679,20 +673,18 @@ void CodeMap::ClearCodesInRange(Address start, Address end) {
   }
   auto right = left;
   for (; right != code_map_.end() && right->first < end; ++right) {
-    if (!entry(right->second.index)->used()) {
-      DeleteCodeEntry(right->second.index);
-    }
   }
   code_map_.erase(left, right);
 }
 
-CodeEntry* CodeMap::FindEntry(Address addr) {
+std::shared_ptr<CodeEntry> CodeMap::FindEntry(Address addr) {
   auto it = code_map_.upper_bound(addr);
   if (it == code_map_.begin()) return nullptr;
   --it;
   Address start_address = it->first;
   Address end_address = start_address + it->second.size;
-  CodeEntry* ret = addr < end_address ? entry(it->second.index) : nullptr;
+  std::shared_ptr<CodeEntry> ret =
+      addr < end_address ? it->second.entry : nullptr;
   if (ret && ret->instruction_start() != kNullAddress) {
     DCHECK_EQ(start_address, ret->instruction_start());
     DCHECK(addr >= start_address && addr < end_address);
@@ -710,31 +702,13 @@ void CodeMap::MoveCode(Address from, Address to) {
   ClearCodesInRange(to, to + info.size);
   code_map_.emplace(to, info);
 
-  CodeEntry* entry = code_entries_[info.index].entry;
-  entry->set_instruction_start(to);
-}
-
-unsigned CodeMap::AddCodeEntry(Address start, CodeEntry* entry) {
-  if (free_list_head_ == kNoFreeSlot) {
-    code_entries_.push_back(CodeEntrySlotInfo{entry});
-    return static_cast<unsigned>(code_entries_.size()) - 1;
-  }
-  unsigned index = free_list_head_;
-  free_list_head_ = code_entries_[index].next_free_slot;
-  code_entries_[index].entry = entry;
-  return index;
-}
-
-void CodeMap::DeleteCodeEntry(unsigned index) {
-  delete code_entries_[index].entry;
-  code_entries_[index].next_free_slot = free_list_head_;
-  free_list_head_ = index;
+  info.entry->set_instruction_start(to);
 }
 
 void CodeMap::Print() {
   for (const auto& pair : code_map_) {
     base::OS::Print("%p %5d %s\n", reinterpret_cast<void*>(pair.first),
-                    pair.second.size, entry(pair.second.index)->name());
+                    pair.second.size, pair.second.entry->name());
   }
 }
 
@@ -889,7 +863,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
                              true});
     } else {
       Address attributed_pc = reinterpret_cast<Address>(sample.pc);
-      CodeEntry* pc_entry = FindEntry(attributed_pc);
+      std::shared_ptr<CodeEntry> pc_entry = FindEntry(attributed_pc);
       // If there is no pc_entry, we're likely in native code. Find out if the
       // top of the stack (the return address) was pointing inside a JS
       // function, meaning that we have encountered a frameless invocation.
@@ -935,7 +909,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
     for (unsigned i = 0; i < sample.frames_count; ++i) {
       Address stack_pos = reinterpret_cast<Address>(sample.stack[i]);
       Address native_context = reinterpret_cast<Address>(sample.contexts[i]);
-      CodeEntry* entry = FindEntry(stack_pos);
+      std::shared_ptr<CodeEntry> entry = FindEntry(stack_pos);
       int line_number = no_line_info;
       if (entry) {
         // Find out if the entry has an inlining stack associated.
@@ -1009,7 +983,7 @@ void ProfileGenerator::UpdateNativeContextAddress(Address from, Address to) {
   profiles_->UpdateNativeContextAddressForCurrentProfiles(from, to);
 }
 
-CodeEntry* ProfileGenerator::EntryForVMState(StateTag tag) {
+std::shared_ptr<CodeEntry> ProfileGenerator::EntryForVMState(StateTag tag) {
   switch (tag) {
     case GC:
       return CodeEntry::gc_entry();

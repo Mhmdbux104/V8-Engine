@@ -97,8 +97,6 @@ class CodeEntry {
     rare_data_->deopt_reason_ = kNoDeoptReason;
     rare_data_->deopt_id_ = kNoDeoptimizationId;
   }
-  void mark_used() { bit_field_ = UsedField::update(bit_field_, true); }
-  bool used() const { return UsedField::decode(bit_field_); }
 
   void FillFunctionInfo(SharedFunctionInfo shared);
 
@@ -117,19 +115,19 @@ class CodeEntry {
   int GetSourceLine(int pc_offset) const;
 
   struct Equals {
-    bool operator()(const std::unique_ptr<CodeEntry>& lhs,
-                    const std::unique_ptr<CodeEntry>& rhs) const {
+    bool operator()(const std::shared_ptr<CodeEntry>& lhs,
+                    const std::shared_ptr<CodeEntry>& rhs) const {
       return lhs.get()->IsSameFunctionAs(rhs.get());
     }
   };
   struct Hasher {
-    std::size_t operator()(const std::unique_ptr<CodeEntry>& e) const {
+    std::size_t operator()(const std::shared_ptr<CodeEntry>& e) const {
       return e->GetHash();
     }
   };
 
   void SetInlineStacks(
-      std::unordered_set<std::unique_ptr<CodeEntry>, Hasher, Equals>
+      std::unordered_set<std::shared_ptr<CodeEntry>, Hasher, Equals>
           inline_entries,
       std::unordered_map<int, std::vector<CodeEntryAndLineNumber>>
           inline_stacks);
@@ -156,15 +154,21 @@ class CodeEntry {
   V8_EXPORT_PRIVATE static const char* const kUnresolvedFunctionName;
   V8_EXPORT_PRIVATE static const char* const kRootEntryName;
 
-  V8_INLINE static CodeEntry* program_entry() {
-    return kProgramEntry.Pointer();
+  V8_INLINE static std::shared_ptr<CodeEntry> program_entry() {
+    return kProgramEntry.Get();
   }
-  V8_INLINE static CodeEntry* idle_entry() { return kIdleEntry.Pointer(); }
-  V8_INLINE static CodeEntry* gc_entry() { return kGCEntry.Pointer(); }
-  V8_INLINE static CodeEntry* unresolved_entry() {
-    return kUnresolvedEntry.Pointer();
+  V8_INLINE static std::shared_ptr<CodeEntry> idle_entry() {
+    return kIdleEntry.Get();
   }
-  V8_INLINE static CodeEntry* root_entry() { return kRootEntry.Pointer(); }
+  V8_INLINE static std::shared_ptr<CodeEntry> gc_entry() {
+    return kGCEntry.Get();
+  }
+  V8_INLINE static std::shared_ptr<CodeEntry> unresolved_entry() {
+    return kUnresolvedEntry.Get();
+  }
+  V8_INLINE static std::shared_ptr<CodeEntry> root_entry() {
+    return kRootEntry.Get();
+  }
 
   void print() const;
 
@@ -174,7 +178,7 @@ class CodeEntry {
     const char* bailout_reason_ = kEmptyBailoutReason;
     int deopt_id_ = kNoDeoptimizationId;
     std::unordered_map<int, std::vector<CodeEntryAndLineNumber>> inline_stacks_;
-    std::unordered_set<std::unique_ptr<CodeEntry>, Hasher, Equals>
+    std::unordered_set<std::shared_ptr<CodeEntry>, Hasher, Equals>
         inline_entries_;
     std::vector<CpuProfileDeoptFrame> deopt_inlined_frames_;
   };
@@ -182,38 +186,38 @@ class CodeEntry {
   RareData* EnsureRareData();
 
   struct V8_EXPORT_PRIVATE ProgramEntryCreateTrait {
-    static CodeEntry* Create();
+    static void Construct(void*);
   };
   struct V8_EXPORT_PRIVATE IdleEntryCreateTrait {
-    static CodeEntry* Create();
+    static void Construct(void*);
   };
   struct V8_EXPORT_PRIVATE GCEntryCreateTrait {
-    static CodeEntry* Create();
+    static void Construct(void*);
   };
   struct V8_EXPORT_PRIVATE UnresolvedEntryCreateTrait {
-    static CodeEntry* Create();
+    static void Construct(void*);
   };
   struct V8_EXPORT_PRIVATE RootEntryCreateTrait {
-    static CodeEntry* Create();
+    static void Construct(void*);
   };
 
-  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
-      CodeEntry, ProgramEntryCreateTrait>::type kProgramEntry;
-  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
-      CodeEntry, IdleEntryCreateTrait>::type kIdleEntry;
-  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
-      CodeEntry, GCEntryCreateTrait>::type kGCEntry;
-  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
-      CodeEntry, UnresolvedEntryCreateTrait>::type kUnresolvedEntry;
-  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
-      CodeEntry, RootEntryCreateTrait>::type kRootEntry;
+  V8_EXPORT_PRIVATE static base::LazyStaticInstance<
+      std::shared_ptr<CodeEntry>, ProgramEntryCreateTrait>::type kProgramEntry;
+  V8_EXPORT_PRIVATE static base::LazyStaticInstance<
+      std::shared_ptr<CodeEntry>, IdleEntryCreateTrait>::type kIdleEntry;
+  V8_EXPORT_PRIVATE static base::LazyStaticInstance<
+      std::shared_ptr<CodeEntry>, GCEntryCreateTrait>::type kGCEntry;
+  V8_EXPORT_PRIVATE static base::LazyStaticInstance<
+      std::shared_ptr<CodeEntry>, UnresolvedEntryCreateTrait>::type
+      kUnresolvedEntry;
+  V8_EXPORT_PRIVATE static base::LazyStaticInstance<
+      std::shared_ptr<CodeEntry>, RootEntryCreateTrait>::type kRootEntry;
 
   using TagField = base::BitField<CodeEventListener::LogEventsAndTags, 0, 8>;
   using BuiltinIdField = base::BitField<Builtins::Name, 8, 22>;
   static_assert(Builtins::builtin_count <= BuiltinIdField::kNumValues,
                 "builtin_count exceeds size of bitfield");
-  using UsedField = base::BitField<bool, 30, 1>;
-  using SharedCrossOriginField = base::BitField<bool, 31, 1>;
+  using SharedCrossOriginField = base::BitField<bool, 30, 1>;
 
   uint32_t bit_field_;
   const char* name_;
@@ -230,7 +234,7 @@ class CodeEntry {
 };
 
 struct CodeEntryAndLineNumber {
-  CodeEntry* code_entry;
+  std::shared_ptr<CodeEntry> code_entry;
   int line_number;
 };
 
@@ -269,18 +273,19 @@ class ProfileTree;
 
 class V8_EXPORT_PRIVATE ProfileNode {
  public:
-  inline ProfileNode(ProfileTree* tree, CodeEntry* entry, ProfileNode* parent,
-                     int line_number = 0);
+  inline ProfileNode(ProfileTree* tree, std::shared_ptr<CodeEntry> entry,
+                     ProfileNode* parent, int line_number = 0);
 
   ProfileNode* FindChild(
-      CodeEntry* entry,
+      std::shared_ptr<CodeEntry> entry,
       int line_number = v8::CpuProfileNode::kNoLineNumberInfo);
-  ProfileNode* FindOrAddChild(CodeEntry* entry, int line_number = 0);
+  ProfileNode* FindOrAddChild(std::shared_ptr<CodeEntry> entry,
+                              int line_number = 0);
   void IncrementSelfTicks() { ++self_ticks_; }
   void IncreaseSelfTicks(unsigned amount) { self_ticks_ += amount; }
   void IncrementLineTicks(int src_line);
 
-  CodeEntry* entry() const { return entry_; }
+  CodeEntry* entry() const { return entry_.get(); }
   unsigned self_ticks() const { return self_ticks_; }
   const std::vector<ProfileNode*>* children() const { return &children_list_; }
   unsigned id() const { return id_; }
@@ -307,7 +312,7 @@ class V8_EXPORT_PRIVATE ProfileNode {
   struct Equals {
     bool operator()(CodeEntryAndLineNumber lhs,
                     CodeEntryAndLineNumber rhs) const {
-      return lhs.code_entry->IsSameFunctionAs(rhs.code_entry) &&
+      return lhs.code_entry->IsSameFunctionAs(rhs.code_entry.get()) &&
              lhs.line_number == rhs.line_number;
     }
   };
@@ -318,7 +323,7 @@ class V8_EXPORT_PRIVATE ProfileNode {
   };
 
   ProfileTree* tree_;
-  CodeEntry* entry_;
+  std::shared_ptr<CodeEntry> entry_;
   unsigned self_ticks_;
   std::unordered_map<CodeEntryAndLineNumber, ProfileNode*, Hasher, Equals>
       children_;
@@ -342,7 +347,7 @@ class V8_EXPORT_PRIVATE ProfileTree {
   using ProfilingMode = v8::CpuProfilingMode;
 
   ProfileNode* AddPathFromEnd(
-      const std::vector<CodeEntry*>& path,
+      const std::vector<std::shared_ptr<CodeEntry>>& path,
       int src_line = v8::CpuProfileNode::kNoLineNumberInfo,
       bool update_stats = true);
   ProfileNode* AddPathFromEnd(
@@ -445,35 +450,22 @@ class CpuProfile {
 class V8_EXPORT_PRIVATE CodeMap {
  public:
   CodeMap();
-  ~CodeMap();
 
-  void AddCode(Address addr, CodeEntry* entry, unsigned size);
+  void AddCode(Address addr, std::shared_ptr<CodeEntry> entry, unsigned size);
   void MoveCode(Address from, Address to);
-  CodeEntry* FindEntry(Address addr);
+  std::shared_ptr<CodeEntry> FindEntry(Address addr);
   void Print();
 
  private:
   struct CodeEntryMapInfo {
-    unsigned index;
+    std::shared_ptr<CodeEntry> entry;
     unsigned size;
   };
 
-  union CodeEntrySlotInfo {
-    CodeEntry* entry;
-    unsigned next_free_slot;
-  };
-
-  static constexpr unsigned kNoFreeSlot = std::numeric_limits<unsigned>::max();
-
   void ClearCodesInRange(Address start, Address end);
-  unsigned AddCodeEntry(Address start, CodeEntry*);
   void DeleteCodeEntry(unsigned index);
 
-  CodeEntry* entry(unsigned index) { return code_entries_[index].entry; }
-
-  std::deque<CodeEntrySlotInfo> code_entries_;
   std::map<Address, CodeEntryMapInfo> code_map_;
-  unsigned free_list_head_ = kNoFreeSlot;
 
   DISALLOW_COPY_AND_ASSIGN(CodeMap);
 };
@@ -533,8 +525,8 @@ class V8_EXPORT_PRIVATE ProfileGenerator {
   CodeMap* code_map() { return code_map_; }
 
  private:
-  CodeEntry* FindEntry(Address address);
-  CodeEntry* EntryForVMState(StateTag tag);
+  std::shared_ptr<CodeEntry> FindEntry(Address address);
+  std::shared_ptr<CodeEntry> EntryForVMState(StateTag tag);
 
   CpuProfilesCollection* profiles_;
   CodeMap* const code_map_;

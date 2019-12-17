@@ -40,7 +40,8 @@ class ProfileGenerator;
 
 #define VM_EVENTS_TYPE_LIST(V) \
   CODE_EVENTS_TYPE_LIST(V)     \
-  V(NATIVE_CONTEXT_MOVE, NativeContextMoveEventRecord)
+  V(NATIVE_CONTEXT_MOVE, NativeContextMoveEventRecord) \
+  V(REPORT_FREE_REGIONS, ReportFreeRegionsEventRecord)
 
 class CodeEventRecord {
  public:
@@ -108,6 +109,12 @@ class NativeContextMoveEventRecord : public CodeEventRecord {
  public:
   Address from_address;
   Address to_address;
+};
+
+class ReportFreeRegionsEventRecord : public CodeEventRecord {
+ public:
+  // FIXME(acomminos): heap-allocated shared pointers are nasty
+  std::shared_ptr<RegionList const>* regions;
 };
 
 class TickSampleEventRecord {
@@ -250,6 +257,8 @@ class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver {
   explicit ProfilerCodeObserver(Isolate*);
 
   void CodeEventHandler(const CodeEventsContainer& evt_rec) override;
+
+  void ClearRegions(std::shared_ptr<RegionList const> regions);
 
   CodeMap* code_map() { return &code_map_; }
 
