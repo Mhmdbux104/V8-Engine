@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e1f146f_1188f6b2",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-17T17:12:51Z",
+      "side": 1,
+      "message": "here we call this with any debugger script (not Wasm only)",
+      "parentUuid": "41f24260_2bb82029",
+      "range": {
+        "startLine": 764,
+        "startChar": 2,
+        "endLine": 764,
+        "endChar": 44
+      },
+      "revId": "955dbe7f93fbaa203444e3eb4ec5b5ccd7839a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f34e3c1_0506bf03",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "955dbe7f93fbaa203444e3eb4ec5b5ccd7839a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cc56a7_5c6faa80",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-17T17:12:51Z",
+      "side": 1,
+      "message": "Was removing breakpoints for Wasm not possible at all before?\n- It is not possible before. Some function was there but haven\u0027t hooked with Devtools. \nAre we calling into the old logic because we do not know if {removeWasmBreakpoint} succeeded?\n- The old logic is for JS breakpoints and we don\u0027t know if this breakpoint is Wasm or JS so we need to call both. I have TODOs so that we can tell from breakpoint id.\nI am not sure I like that we have to handle this distinction between Wasm/JS in the inspector here, wouldn\u0027t it be better to let V8 do this internally or are we missing information?\n- Currently, wasm breakpoints are stored with Wasm script while JS breakpoint are stored with functions. That\u0027s the reason for complication here. \n\n@clemens: Do you want to add anything?",
+      "parentUuid": "8f34e3c1_0506bf03",
+      "range": {
+        "startLine": 678,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 47
+      },
+      "revId": "955dbe7f93fbaa203444e3eb4ec5b5ccd7839a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
