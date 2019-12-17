@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "60fdcc8e_dd1e2d25",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T09:05:10Z",
+      "side": 1,
+      "message": "The flags you specify in the test overwrite all flags specified in variants. So setting \"--wasm-tier-up\" should already fix that. Which variant is failing?",
+      "parentUuid": "6461c0a2_553132d3",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88381f64_d4a86b6a",
         "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
         "patchSetId": 2
