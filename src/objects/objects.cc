@@ -3971,6 +3971,78 @@ Handle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
   return array;
 }
 
+// static
+Handle<WeakArrayList> WeakArrayList::Append(Isolate* isolate,
+                                            Handle<WeakArrayList> array,
+                                            const MaybeObjectHandle& value,
+                                            AllocationType allocation) {
+  int length = array->length();
+
+  if (length < array->capacity()) {
+    array->Set(length, *value);
+    array->set_length(length + 1);
+    return array;
+  }
+
+  int new_length = array->CountLiveWeakReferences() + 1;
+
+  bool shrink = new_length < length / 4;
+  bool grow = 3 * (length / 4) < new_length;
+
+  if (shrink || grow) {
+    // Grow or shrink array and compact out-of-place
+    array = Compact(isolate, array, new_length, allocation);
+
+  } else {
+    array->InPlaceCompact(isolate);
+  }
+
+  array->Set(new_length - 1, *value);
+  array->set_length(new_length);
+  return array;
+}
+
+// static
+Handle<WeakArrayList> WeakArrayList::Compact(Isolate* isolate,
+                                             Handle<WeakArrayList> array,
+                                             int new_length,
+                                             AllocationType allocation) {
+  Handle<WeakArrayList> new_array = WeakArrayList::EnsureSpace(
+      isolate, handle(ReadOnlyRoots(isolate).empty_weak_array_list(), isolate),
+      new_length, allocation);
+
+  // Allocation might have caused GC and turned some of the elements into
+  // cleared weak heap objects. Count the number of live references again and
+  // fill in the new array.
+  int copy_to = 0;
+  for (int i = 0; i < array->length(); i++) {
+    MaybeObject element = array->Get(i);
+    if (element->IsCleared()) continue;
+    new_array->Set(copy_to++, element);
+  }
+  new_array->set_length(copy_to);
+  return new_array;
+}
+
+void WeakArrayList::InPlaceCompact(Isolate* isolate) {
+  int length = this->length();
+
+  for (int i = 0; i < length;) {
+    if (Get(isolate, i)->IsWeak()) {
+      ++i;
+    } else {
+      // replace current value with last element
+      --length;
+
+      if (i < length) {
+        Set(i, Get(isolate, length));
+      }
+    }
+  }
+
+  set_length(length);
+}
+
 bool WeakArrayList::IsFull() { return length() == capacity(); }
 
 // static
