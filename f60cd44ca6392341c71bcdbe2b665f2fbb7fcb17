@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fae85b55_3453cc24",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-17T18:13:34Z",
+      "side": 1,
+      "message": "Why 64 bits? I\u0027d use:\n\n  static_cast\u003cint\u003e(static_cast\u003cuint32_t\u003e(imm7 \u003e\u003e size) \u003c\u003c size)",
+      "range": {
+        "startLine": 1017,
+        "startChar": 45,
+        "endLine": 1017,
+        "endChar": 53
+      },
+      "revId": "f60cd44ca6392341c71bcdbe2b665f2fbb7fcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
