@@ -1088,60 +1088,123 @@ if (!v8_enable_i18n_support) {
   torque_files -= [ "src/objects/intl-objects.tq" ]
 }
 
-action("run_torque") {
-  visibility = [
-    ":*",
-    "tools/debug_helper/:*",
-    "tools/gcmole/:*",
-    "test/cctest/:*",
-  ]
+template("run_torque_template") {
+  action(target_name) {
+    visibility = [
+      ":*",
+      "tools/debug_helper/:*",
+      "tools/gcmole/:*",
+      "test/cctest/:*",
+    ]
 
+    deps = [
+      ":torque($v8_generator_toolchain)",
+    ]
+
+    script = "tools/run.py"
+
+    sources = torque_files
+
+    is_m32 = false
+    foreach(arg, invoker.args){
+      if(arg == "-m32") {
+        is_m32 = true
+      }
+    }
+
+    outputs = []
+
+    if(is_m32) {
+      outputs = [
+        "$target_gen_dir/torque-generated_x86/bit-fields-tq.h",
+        "$target_gen_dir/torque-generated_x86/builtin-definitions-tq.h",
+        "$target_gen_dir/torque-generated_x86/interface-descriptors-tq.inc",
+        "$target_gen_dir/torque-generated_x86/field-offsets-tq.h",
+        "$target_gen_dir/torque-generated_x86/class-verifiers-tq.cc",
+        "$target_gen_dir/torque-generated_x86/class-verifiers-tq.h",
+        "$target_gen_dir/torque-generated_x86/objects-printer-tq.cc",
+        "$target_gen_dir/torque-generated_x86/class-definitions-tq.cc",
+        "$target_gen_dir/torque-generated_x86/class-definitions-tq-inl.h",
+        "$target_gen_dir/torque-generated_x86/class-definitions-tq.h",
+        "$target_gen_dir/torque-generated_x86/class-debug-readers-tq.cc",
+        "$target_gen_dir/torque-generated_x86/class-debug-readers-tq.h",
+        "$target_gen_dir/torque-generated_x86/exported-macros-assembler-tq.cc",
+        "$target_gen_dir/torque-generated_x86/exported-macros-assembler-tq.h",
+        "$target_gen_dir/torque-generated_x86/csa-types-tq.h",
+        "$target_gen_dir/torque-generated_x86/instance-types-tq.h",
+        "$target_gen_dir/torque-generated_x86/internal-class-definitions-tq.h",
+        "$target_gen_dir/torque-generated_x86/internal-class-definitions-tq-inl.h",
+      ]
+      foreach(file, torque_files) {
+        filetq = string_replace(file, ".tq", "-tq-csa")
+        outputs += [
+          "$target_gen_dir/torque-generated_x86/$filetq.cc",
+          "$target_gen_dir/torque-generated_x86/$filetq.h",
+        ]
+      }
+    } else {
+      outputs = [
+        "$target_gen_dir/torque-generated/bit-fields-tq.h",
+        "$target_gen_dir/torque-generated/builtin-definitions-tq.h",
+        "$target_gen_dir/torque-generated/interface-descriptors-tq.inc",
+        "$target_gen_dir/torque-generated/field-offsets-tq.h",
+        "$target_gen_dir/torque-generated/class-verifiers-tq.cc",
+        "$target_gen_dir/torque-generated/class-verifiers-tq.h",
+        "$target_gen_dir/torque-generated/objects-printer-tq.cc",
+        "$target_gen_dir/torque-generated/class-definitions-tq.cc",
+        "$target_gen_dir/torque-generated/class-definitions-tq-inl.h",
+        "$target_gen_dir/torque-generated/class-definitions-tq.h",
+        "$target_gen_dir/torque-generated/class-debug-readers-tq.cc",
+        "$target_gen_dir/torque-generated/class-debug-readers-tq.h",
+        "$target_gen_dir/torque-generated/exported-macros-assembler-tq.cc",
+        "$target_gen_dir/torque-generated/exported-macros-assembler-tq.h",
+        "$target_gen_dir/torque-generated/csa-types-tq.h",
+        "$target_gen_dir/torque-generated/instance-types-tq.h",
+        "$target_gen_dir/torque-generated/internal-class-definitions-tq.h",
+        "$target_gen_dir/torque-generated/internal-class-definitions-tq-inl.h",
+      ]
+      foreach(file, torque_files) {
+        filetq = string_replace(file, ".tq", "-tq-csa")
+        outputs += [
+          "$target_gen_dir/torque-generated/$filetq.cc",
+          "$target_gen_dir/torque-generated/$filetq.h",
+        ]
+      }
+    }
+
+    args = [
+      "./" + rebase_path(get_label_info(":torque($v8_generator_toolchain)",
+                                        "root_out_dir") + "/torque",
+                        root_build_dir),
+      "-o",
+      rebase_path("$target_gen_dir/torque-generated", root_build_dir),
+      "-v8-root",
+      rebase_path(".", root_build_dir),
+    ]
+    args += invoker.args
+    args += torque_files
+  }
+}
+
+run_torque_template("run_torque") {
+  args = []
+}
+
+run_torque_template("run_torque_x86") {
+  args = ["-m32"]
+}
+
+action("compare_torque_output") {
   deps = [
-    ":torque($v8_generator_toolchain)",
+    ":run_torque",
+    ":run_torque_x86",
   ]
 
-  script = "tools/run.py"
-
-  sources = torque_files
+  script = "tools/compare_torque_output.py"
 
   outputs = [
-    "$target_gen_dir/torque-generated/bit-fields-tq.h",
-    "$target_gen_dir/torque-generated/builtin-definitions-tq.h",
-    "$target_gen_dir/torque-generated/interface-descriptors-tq.inc",
-    "$target_gen_dir/torque-generated/field-offsets-tq.h",
-    "$target_gen_dir/torque-generated/class-verifiers-tq.cc",
-    "$target_gen_dir/torque-generated/class-verifiers-tq.h",
-    "$target_gen_dir/torque-generated/objects-printer-tq.cc",
-    "$target_gen_dir/torque-generated/class-definitions-tq.cc",
-    "$target_gen_dir/torque-generated/class-definitions-tq-inl.h",
-    "$target_gen_dir/torque-generated/class-definitions-tq.h",
-    "$target_gen_dir/torque-generated/class-debug-readers-tq.cc",
-    "$target_gen_dir/torque-generated/class-debug-readers-tq.h",
-    "$target_gen_dir/torque-generated/exported-macros-assembler-tq.cc",
-    "$target_gen_dir/torque-generated/exported-macros-assembler-tq.h",
-    "$target_gen_dir/torque-generated/csa-types-tq.h",
-    "$target_gen_dir/torque-generated/instance-types-tq.h",
-    "$target_gen_dir/torque-generated/internal-class-definitions-tq.h",
-    "$target_gen_dir/torque-generated/internal-class-definitions-tq-inl.h",
+    "$target_gen_dir/torque_comparison_result/result.txt",
   ]
-  foreach(file, torque_files) {
-    filetq = string_replace(file, ".tq", "-tq-csa")
-    outputs += [
-      "$target_gen_dir/torque-generated/$filetq.cc",
-      "$target_gen_dir/torque-generated/$filetq.h",
-    ]
-  }
-
-  args = [
-    "./" + rebase_path(get_label_info(":torque($v8_generator_toolchain)",
-                                      "root_out_dir") + "/torque",
-                       root_build_dir),
-    "-o",
-    rebase_path("$target_gen_dir/torque-generated", root_build_dir),
-    "-v8-root",
-    rebase_path(".", root_build_dir),
-  ]
-  args += torque_files
 }
 
 group("v8_maybe_icu") {
