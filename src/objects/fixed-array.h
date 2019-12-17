@@ -344,6 +344,20 @@ class WeakArrayList : public HeapObject {
       Isolate* isolate, Handle<WeakArrayList> array,
       const MaybeObjectHandle& value1, const MaybeObjectHandle& value2);
 
+  // Appends an element to the array and possibly compacts and shrinks live weak
+  // references to the start of the collection. Only use this method when
+  // indices to elements can change.
+  static Handle<WeakArrayList> Append(
+      Isolate* isolate, Handle<WeakArrayList> array,
+      const MaybeObjectHandle& value,
+      AllocationType allocation = AllocationType::kYoung);
+  static Handle<WeakArrayList> Compact(Isolate* isolate,
+                                       Handle<WeakArrayList> array,
+                                       int new_length,
+                                       AllocationType allocation);
+  Handle<WeakArrayList> Compact(Isolate* isolate, int new_length);
+  void InPlaceCompact(Isolate* isolate);
+
   inline MaybeObject Get(int index) const;
   inline MaybeObject Get(const Isolate* isolate, int index) const;
 
