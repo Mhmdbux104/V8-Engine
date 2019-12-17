@@ -34,6 +34,24 @@
       "revId": "285e4d69de9da09b1f940a60447a51786180c0d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8873f3b1_b0b85df8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 8921,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-12-17T15:11:03Z",
+      "side": 1,
+      "message": "Not a problem, here is the CL https://chromium-review.googlesource.com/c/v8/v8/+/1968165",
+      "parentUuid": "5bc45116_27685e8c",
+      "revId": "285e4d69de9da09b1f940a60447a51786180c0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
