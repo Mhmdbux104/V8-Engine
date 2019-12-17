@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c2974249_f76d8d22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f1585d_56ca545c",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc75719b_854acd2e",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a835bfad_cb223546",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "realized that this is not needed after using relative paths in the script",
+      "parentUuid": "fc75719b_854acd2e",
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9a7bacb3_e61c997b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "realized that this is not needed after using relative paths in the script",
+      "parentUuid": "986ed21e_1dc6c4f1",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76a59d26_09d7e671",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943a829c_ff94fb03",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a59d26_09d7e671",
+      "range": {
+        "startLine": 1114,
+        "startChar": 9,
+        "endLine": 1114,
+        "endChar": 20
+      },
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "367afd50_db450ead",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a81133b_3708396a",
+      "range": {
+        "startLine": 1135,
+        "startChar": 26,
+        "endLine": 1135,
+        "endChar": 34
+      },
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6879f191_a73425fd",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2019-12-16T15:33:46Z",
       "side": 1,
       "message": "I suggest to add a variable that\u0027s either \"\" or \"_x86\" and then have this code only once.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 43,
+        "endLine": 1137,
+        "endChar": 47
+      },
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80caab26_48abb237",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "I am having an issue with changing the contents of the outputs array, that is why I decided to just use the same array twice",
+      "parentUuid": "6879f191_a73425fd",
       "range": {
         "startLine": 1137,
         "startChar": 43,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "0a4acc38_57d24296",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "this issue is not relevant after using the outputs array twice",
+      "parentUuid": "638fd59e_578ee2f3",
+      "range": {
+        "startLine": 1149,
+        "startChar": 24,
+        "endLine": 1149,
+        "endChar": 43
+      },
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b17fc110_9b97be83",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -168,6 +330,24 @@
       "writtenOn": "2019-12-16T15:33:46Z",
       "side": 1,
       "message": "As discussed, this needs to depend on the two torque targets. This also needs to specify sources/inputs (forgot the difference) and list all the outputs of both torque actions.",
+      "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95497b55_bc955e65",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1368997
+      },
+      "writtenOn": "2019-12-17T13:10:54Z",
+      "side": 1,
+      "message": "I have added the dependencies but I am not sure why the sources/inputs and outputs are necessary here, because it seems to work without them",
+      "parentUuid": "b17fc110_9b97be83",
       "revId": "8cbbc716347f7bc6fb96413b59e367f280af4474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
