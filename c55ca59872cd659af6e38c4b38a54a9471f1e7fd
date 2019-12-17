@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc312eb_6149fe9c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-12-17T11:07:16Z",
+      "side": 1,
+      "message": "Why this and the following type changes?",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 12
+      },
+      "revId": "c55ca59872cd659af6e38c4b38a54a9471f1e7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9d7771_c9159e9f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-12-17T11:07:16Z",
+      "side": 1,
+      "message": "When do we end up calling this and SerializeForElementStore with UnserializedReadOnlyHeapObject?",
+      "revId": "c55ca59872cd659af6e38c4b38a54a9471f1e7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
