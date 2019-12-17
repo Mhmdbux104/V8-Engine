@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25669b57_c38c7219",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-12-17T12:35:41Z",
+      "side": 1,
+      "message": "nit - Can we move this above nop to avoid splitting the nop and NopMarkerTypes.",
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "371bd15f_099e551f",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-12-17T12:35:41Z",
+      "side": 1,
+      "message": "Can we make this a enum class that is independent of values passed to SystemHint, then have bti convert from BranchTargetIdentifier to SystemHint (rather than having EmitPACIASP and EmitBTI_none have fake SystemHint values)",
+      "range": {
+        "startLine": 399,
+        "startChar": 5,
+        "endLine": 399,
+        "endChar": 27
+      },
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1d08e2_f2d1fe7f",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-12-17T12:35:41Z",
+      "side": 1,
+      "message": "All caps for enum values (or kCamelCase for enum class). Also could these be made more understandable, I\u0027m not sure what the different options are meant to represent.",
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb05bf1e_253ba2ee",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-12-17T12:35:41Z",
+      "side": 1,
+      "message": "Why is this chnange necessary, surely we shouldn\u0027t get NoReg as a value if the CPURegList isn\u0027t empty?",
+      "range": {
+        "startLine": 2094,
+        "startChar": 21,
+        "endLine": 2094,
+        "endChar": 33
+      },
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
