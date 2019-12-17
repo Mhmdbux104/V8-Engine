@@ -397,7 +397,8 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_VARSIZE_MAP(SMALL_ORDERED_NAME_DICTIONARY_TYPE,
                          small_ordered_name_dictionary)
 
-    ALLOCATE_VARSIZE_MAP(FIXED_ARRAY_TYPE, sloppy_arguments_elements)
+    ALLOCATE_VARSIZE_MAP(SLOPPY_ARGUMENTS_ELEMENTS_TYPE,
+                         sloppy_arguments_elements)
 
     ALLOCATE_VARSIZE_MAP(CODE_TYPE, code)
 
@@ -749,8 +750,10 @@ void Heap::CreateInitialObjects() {
   set_many_closures_cell(*many_closures_cell);
 
   {
-    Handle<FixedArray> empty_sloppy_arguments_elements =
-        factory->NewFixedArray(2, AllocationType::kReadOnly);
+    Handle<SloppyArgumentsElements> empty_sloppy_arguments_elements =
+        factory->NewSloppyArgumentsElements(0, roots.undefined_value_handle(),
+                                            roots.empty_fixed_array_handle(),
+                                            AllocationType::kReadOnly);
     empty_sloppy_arguments_elements->set_map_after_allocation(
         roots.sloppy_arguments_elements_map(), SKIP_WRITE_BARRIER);
     set_empty_sloppy_arguments_elements(*empty_sloppy_arguments_elements);

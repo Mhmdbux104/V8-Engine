@@ -102,7 +102,6 @@ class Symbol;
   V(Map, next_call_side_effect_free_call_handler_info_map,                     \
     NextCallSideEffectFreeCallHandlerInfoMap)                                  \
   V(Map, simple_number_dictionary_map, SimpleNumberDictionaryMap)              \
-  V(Map, sloppy_arguments_elements_map, SloppyArgumentsElementsMap)            \
   V(Map, small_ordered_hash_map_map, SmallOrderedHashMapMap)                   \
   V(Map, small_ordered_hash_set_map, SmallOrderedHashSetMap)                   \
   V(Map, small_ordered_name_dictionary_map, SmallOrderedNameDictionaryMap)     \
@@ -160,7 +159,8 @@ class Symbol;
     EmptyArrayBoilerplateDescription)                                          \
   V(ClosureFeedbackCellArray, empty_closure_feedback_cell_array,               \
     EmptyClosureFeedbackCellArray)                                             \
-  V(FixedArray, empty_sloppy_arguments_elements, EmptySloppyArgumentsElements) \
+  V(SloppyArgumentsElements, empty_sloppy_arguments_elements,                  \
+    EmptySloppyArgumentsElements)                                              \
   V(NumberDictionary, empty_slow_element_dictionary,                           \
     EmptySlowElementDictionary)                                                \
   V(FixedArray, empty_ordered_hash_map, EmptyOrderedHashMap)                   \
@@ -301,14 +301,15 @@ class Symbol;
 #define ACCESSOR_INFO_ROOT_LIST(V) \
   ACCESSOR_INFO_LIST_GENERATOR(ACCESSOR_INFO_ROOT_LIST_ADAPTER, V)
 
-#define READ_ONLY_ROOT_LIST(V)     \
-  STRONG_READ_ONLY_ROOT_LIST(V)    \
-  INTERNALIZED_STRING_ROOT_LIST(V) \
-  PRIVATE_SYMBOL_ROOT_LIST(V)      \
-  PUBLIC_SYMBOL_ROOT_LIST(V)       \
-  WELL_KNOWN_SYMBOL_ROOT_LIST(V)   \
-  STRUCT_MAPS_LIST(V)              \
-  ALLOCATION_SITE_MAPS_LIST(V)     \
+#define READ_ONLY_ROOT_LIST(V)         \
+  STRONG_READ_ONLY_ROOT_LIST(V)        \
+  INTERNALIZED_STRING_ROOT_LIST(V)     \
+  PRIVATE_SYMBOL_ROOT_LIST(V)          \
+  PUBLIC_SYMBOL_ROOT_LIST(V)           \
+  WELL_KNOWN_SYMBOL_ROOT_LIST(V)       \
+  STRUCT_MAPS_LIST(V)                  \
+  EXPORTED_EXTERNAL_CLASS_MAPS_LIST(V) \
+  ALLOCATION_SITE_MAPS_LIST(V)         \
   DATA_HANDLER_MAPS_LIST(V)
 
 #define MUTABLE_ROOT_LIST(V)                \

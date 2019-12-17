@@ -8,6 +8,7 @@
 #include 'src/codegen/code-factory.h'
 #include 'src/heap/factory-inl.h'
 #include 'src/objects/arguments.h'
+#include 'src/objects/arguments-inl.h'
 #include 'src/objects/bigint.h'
 #include 'src/objects/elements-kind.h'
 #include 'src/objects/free-space.h'
@@ -345,12 +346,6 @@ const kMaxRegularHeapObjectSize: constexpr int31
 
 const kMaxNewSpaceFixedArrayElements: constexpr int31
     generates 'FixedArray::kMaxRegularLength';
-const kSloppyArgumentsArgumentsIndex: constexpr int31
-    generates 'SloppyArgumentsElements::kArgumentsIndex';
-const kSloppyArgumentsContextIndex: constexpr int31
-    generates 'SloppyArgumentsElements::kContextIndex';
-const kSloppyArgumentsParameterMapStart: constexpr int31
-    generates 'SloppyArgumentsElements::kParameterMapStart';
 
 const kTruncateMinusZero: constexpr ToIntegerTruncationMode
     generates 'CodeStubAssembler::ToIntegerTruncationMode::kTruncateMinusZero'
