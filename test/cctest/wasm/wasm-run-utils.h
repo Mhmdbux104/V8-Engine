@@ -471,6 +471,10 @@ class WasmRunner : public WasmRunnerBase {
 
   ReturnType Call(ParamTypes... p) {
     DCHECK(compiled_);
+    // Liftoff can fail and fallback to Turbofan, so check that the function
+    // is compiled by the tier requested, to guard against accidental success.
+    DCHECK_EQ(builder_.execution_tier(),
+              builder_.GetFunctionCode(main_fn_index_)->tier());
     if (interpret()) return CallInterpreter(p...);
 
     ReturnType return_value = static_cast<ReturnType>(0xDEADBEEFDEADBEEF);
