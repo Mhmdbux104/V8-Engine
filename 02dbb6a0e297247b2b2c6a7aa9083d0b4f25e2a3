@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "717e842a_441f0863",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-17T15:21:21Z",
+      "side": 1,
+      "message": "Hm, will this cause trouble for SourceRangeAstVisitor::MaybeRemoveContinuationRangeOfAsyncReturn? Maybe it\u0027d be better to add a HandlerTable::UNCAUGHT_ASYNC_AWAIT?",
+      "range": {
+        "startLine": 2946,
+        "startChar": 41,
+        "endLine": 2946,
+        "endChar": 63
+      },
+      "revId": "02dbb6a0e297247b2b2c6a7aa9083d0b4f25e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
