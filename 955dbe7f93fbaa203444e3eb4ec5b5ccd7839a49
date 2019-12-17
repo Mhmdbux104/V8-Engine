@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41f24260_2bb82029",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-17T07:02:46Z",
+      "side": 1,
+      "message": "nit: Is this guaranteed to be called on Wasm scripts only? If so, we should turn this into a DCHECK.",
+      "range": {
+        "startLine": 764,
+        "startChar": 2,
+        "endLine": 764,
+        "endChar": 44
+      },
+      "revId": "955dbe7f93fbaa203444e3eb4ec5b5ccd7839a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f34e3c1_0506bf03",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-12-17T07:02:46Z",
+      "side": 1,
+      "message": "I am not sure I understand this logic here, I just need some clarification :)\n\n- Was removing breakpoints for Wasm not possible at all before?\n- Are we calling into the old logic because we do not know if {removeWasmBreakpoint} succeeded?\n- I am not sure I like that we have to handle this distinction between Wasm/JS in the inspector here, wouldn\u0027t it be better to let V8 do this internally or are we missing information?",
+      "range": {
+        "startLine": 678,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 47
+      },
+      "revId": "955dbe7f93fbaa203444e3eb4ec5b5ccd7839a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
