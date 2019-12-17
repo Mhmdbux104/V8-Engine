@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "64f22bd5_1d7dab15",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-17T16:58:29Z",
+      "side": 1,
+      "message": "You can check the flags that \u0027nooptimization\u0027 sets in tools/testrunner/local/variants.py. In this case it should be \u0027--no-wasm-tier-up\u0027, but the \u0027--wasm-tier-up\u0027 that you specify in the test should override that. You can execute that variant locally by running \"./tools/run-tests.py --variants\u003dnooptimization ...\" and check in which order the flags are given on the command line.",
+      "parentUuid": "5b093057_36d7bc3e",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88381f64_d4a86b6a",
         "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
         "patchSetId": 2
