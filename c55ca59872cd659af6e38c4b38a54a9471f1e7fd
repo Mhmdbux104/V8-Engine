@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6671304_a21e2197",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-17T11:26:15Z",
+      "side": 1,
+      "message": "For readonly objects we don\u0027t serialize so map_ would be just a handle to the object. Currently only ObjectData has a constructor that takes a handle all others expect serialized data. We wanted to keep it that way. Georg thought it will be cleaner which I also agreed. We could change MapData to also accept a object handle. This way we can keep the invariant that apart from ObjectData all other *Data classes are always serialized.",
+      "parentUuid": "7fc312eb_6149fe9c",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 12
+      },
+      "revId": "c55ca59872cd659af6e38c4b38a54a9471f1e7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d9d7771_c9159e9f",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 12
@@ -36,6 +60,24 @@
       "writtenOn": "2019-12-17T11:07:16Z",
       "side": 1,
       "message": "When do we end up calling this and SerializeForElementStore with UnserializedReadOnlyHeapObject?",
+      "revId": "c55ca59872cd659af6e38c4b38a54a9471f1e7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac72549f_26203d20",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-17T11:26:15Z",
+      "side": 1,
+      "message": "I think when they have an empty array map which is in readonly space.",
+      "parentUuid": "0d9d7771_c9159e9f",
       "revId": "c55ca59872cd659af6e38c4b38a54a9471f1e7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
