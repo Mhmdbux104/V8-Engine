@@ -24,7 +24,6 @@ namespace v8 {
 namespace internal {
 
 class DisplayNamesInternal;
-
 class JSDisplayNames : public JSObject {
  public:
   // Creates display names object with properties derived from input
