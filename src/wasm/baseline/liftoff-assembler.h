@@ -146,6 +146,10 @@ class LiftoffAssembler : public TurboAssembler {
         LiftoffRegList available_regs =
             kGpCacheRegList.MaskOut(used_registers).MaskOut(pinned);
         return available_regs.GetNumRegsSet() >= 2;
+      } else if (kNeedS128RegPair && rc == kFpRegPair) {
+        LiftoffRegList available_regs =
+            kFpCacheRegList.MaskOut(used_registers).MaskOut(pinned);
+        return available_regs.HasAdjacentRegsSet();
       }
       DCHECK(rc == kGpReg || rc == kFpReg);
       LiftoffRegList candidates = GetCacheRegList(rc);
@@ -165,6 +169,14 @@ class LiftoffAssembler : public TurboAssembler {
         Register low = pinned.set(unused_register(kGpReg, pinned)).gp();
         Register high = unused_register(kGpReg, pinned).gp();
         return LiftoffRegister::ForPair(low, high);
+      } else if (kNeedS128RegPair && rc == kFpRegPair) {
+        // Caller needs to have called has_unused_register.
+        LiftoffRegList candidates = GetCacheRegList(kFpReg);
+        LiftoffRegList available_regs =
+            candidates.MaskOut(used_registers).MaskOut(pinned);
+        DoubleRegister low =
+            available_regs.GetAdjacentFpRegsSet().GetFirstRegSet().fp();
+        return LiftoffRegister::ForFpPair(low);
       }
       DCHECK(rc == kGpReg || rc == kFpReg);
       LiftoffRegList candidates = GetCacheRegList(rc);
@@ -179,7 +191,7 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     void inc_used(LiftoffRegister reg) {
-      if (reg.is_pair()) {
+      if (reg.is_pair() || reg.is_simd_pair()) {
         inc_used(reg.low());
         inc_used(reg.high());
         return;
@@ -192,7 +204,7 @@ class LiftoffAssembler : public TurboAssembler {
     // Returns whether this was the last use.
     void dec_used(LiftoffRegister reg) {
       DCHECK(is_used(reg));
-      if (reg.is_pair()) {
+      if (reg.is_pair() || reg.is_simd_pair()) {
         dec_used(reg.low());
         dec_used(reg.high());
         return;
@@ -203,14 +215,15 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     bool is_used(LiftoffRegister reg) const {
-      if (reg.is_pair()) return is_used(reg.low()) || is_used(reg.high());
+      if (reg.is_pair() || reg.is_simd_pair())
+        return is_used(reg.low()) || is_used(reg.high());
       bool used = used_registers.has(reg);
       DCHECK_EQ(used, register_use_count[reg.liftoff_code()] != 0);
       return used;
     }
 
     uint32_t get_use_count(LiftoffRegister reg) const {
-      if (reg.is_pair()) {
+      if (reg.is_pair() || reg.is_simd_pair()) {
         DCHECK_EQ(register_use_count[reg.low().liftoff_code()],
                   register_use_count[reg.high().liftoff_code()]);
         reg = reg.low();
@@ -272,7 +285,11 @@ class LiftoffAssembler : public TurboAssembler {
   LiftoffRegister PopToRegister(LiftoffRegList pinned = {});
 
   uint32_t NextSpillOffset(ValueType type) {
-    return TopSpillOffset() + SlotSizeForType(type);
+    uint32_t offset = TopSpillOffset() + SlotSizeForType(type);
+    if (NeedsAlignment(type)) {
+      offset = RoundUp(offset, SlotSizeForType(type));
+    }
+    return offset;
   }
 
   uint32_t TopSpillOffset() {
@@ -323,6 +340,11 @@ class LiftoffAssembler : public TurboAssembler {
       Register low = pinned.set(GetUnusedRegister(candidates, pinned)).gp();
       Register high = GetUnusedRegister(candidates, pinned).gp();
       return LiftoffRegister::ForPair(low, high);
+    } else if (kNeedS128RegPair && rc == kFpRegPair) {
+      if (cache_state_.has_unused_register(rc, pinned)) {
+        return cache_state_.unused_register(rc, pinned);
+      }
+      return SpillOneFpRegister(GetCacheRegList(rc), pinned);
     }
     DCHECK(rc == kGpReg || rc == kFpReg);
     LiftoffRegList candidates = GetCacheRegList(rc);
@@ -396,6 +418,7 @@ class LiftoffAssembler : public TurboAssembler {
   inline void FinishCode();
   inline void AbortCompilation();
   inline static uint32_t SlotSizeForType(ValueType type);
+  inline static bool NeedsAlignment(ValueType type);
 
   inline void LoadConstant(LiftoffRegister, WasmValue,
                            RelocInfo::Mode rmode = RelocInfo::NONE);
@@ -628,6 +651,8 @@ class LiftoffAssembler : public TurboAssembler {
   inline void emit_f64_set_cond(Condition condition, Register dst,
                                 DoubleRegister lhs, DoubleRegister rhs);
 
+  inline void emit_f32x4_splat(LiftoffRegister dst, LiftoffRegister src);
+
   inline void StackCheck(Label* ool_code, Register limit_address);
 
   inline void CallTrapCallbackForTesting();
@@ -717,6 +742,8 @@ class LiftoffAssembler : public TurboAssembler {
 
   LiftoffRegister SpillOneRegister(LiftoffRegList candidates,
                                    LiftoffRegList pinned);
+  LiftoffRegister SpillOneFpRegister(LiftoffRegList candidates,
+                                     LiftoffRegList pinned);
 };
 
 std::ostream& operator<<(std::ostream& os, LiftoffAssembler::VarState);
