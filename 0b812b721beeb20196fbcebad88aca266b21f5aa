@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b54fa6ae_bd79d958",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-18T10:12:04Z",
+      "side": 0,
+      "message": "Removed GetData here. The diff doesn\u0027t show it too well :)",
+      "revId": "0b812b721beeb20196fbcebad88aca266b21f5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
