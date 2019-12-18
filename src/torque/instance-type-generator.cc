@@ -417,10 +417,10 @@ void ImplementationVisitor::GenerateInstanceTypes(
     header << "\n";
 
     header << "// Instance types for Torque-internal classes.\n";
-    header << "#define TORQUE_INTERNAL_INSTANCE_TYPES(V) \\\n";
+    header << "#define TORQUE_INSTANCE_TYPES(V) \\\n";
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
-      if (type->IsExtern()) continue;
+      if (type->IsExtern() && !type->ShouldExportCppClass()) continue;
       std::string type_name =
           CapifyStringWithUnderscores(type->name()) + "_TYPE";
       header << "  V(" << type_name << ") \\\n";
@@ -432,6 +432,19 @@ void ImplementationVisitor::GenerateInstanceTypes(
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
       if (type->IsExtern()) continue;
+      std::string type_name =
+          CapifyStringWithUnderscores(type->name()) + "_TYPE";
+      std::string variable_name = SnakeifyString(type->name());
+      header << "  V(_, " << type_name << ", " << type->name() << ", "
+             << variable_name << ") \\\n";
+    }
+    header << "\n";
+
+    header << "// Map list macros for exported classes that are not .\n";
+    header << "#define TORQUE_EXPORTED_CLASS_LIST_GENERATOR(V, _) \\\n";
+    for (const TypeAlias* alias : GlobalContext::GetClasses()) {
+      const ClassType* type = ClassType::DynamicCast(alias->type());
+      if (!type->IsExtern() || !type->ShouldExportCppClass()) continue;
       std::string type_name =
           CapifyStringWithUnderscores(type->name()) + "_TYPE";
       std::string variable_name = SnakeifyString(type->name());
