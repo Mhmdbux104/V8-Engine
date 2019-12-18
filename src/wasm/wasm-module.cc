@@ -31,8 +31,9 @@ namespace wasm {
 // static
 const uint32_t WasmElemSegment::kNullIndex;
 
-WireBytesRef WasmModule::LookupFunctionName(const ModuleWireBytes& wire_bytes,
-                                            uint32_t function_index) const {
+WireBytesRef DecodedFunctionNames::Lookup(const ModuleWireBytes& wire_bytes,
+                                          uint32_t function_index) {
+  base::MutexGuard lock(&mutex_);
   if (!function_names) {
     function_names.reset(new std::unordered_map<uint32_t, WireBytesRef>());
     DecodeFunctionNames(wire_bytes.start(), wire_bytes.end(),
@@ -119,8 +120,9 @@ v8::debug::WasmDisassembly DisassembleWasmFunction(
   return {disassembly_os.str(), std::move(offset_table)};
 }
 
-void WasmModule::AddFunctionNameForTesting(int function_index,
-                                           WireBytesRef name) {
+void DecodedFunctionNames::AddForTesting(int function_index,
+                                         WireBytesRef name) {
+  base::MutexGuard lock(&mutex_);
   if (!function_names) {
     function_names.reset(new std::unordered_map<uint32_t, WireBytesRef>());
   }
@@ -138,7 +140,8 @@ WasmName ModuleWireBytes::GetNameOrNull(WireBytesRef ref) const {
 // Get a string stored in the module bytes representing a function name.
 WasmName ModuleWireBytes::GetNameOrNull(const WasmFunction* function,
                                         const WasmModule* module) const {
-  return GetNameOrNull(module->LookupFunctionName(*this, function->func_index));
+  return GetNameOrNull(
+      module->function_names.Lookup(*this, function->func_index));
 }
 
 std::ostream& operator<<(std::ostream& os, const WasmFunctionName& name) {
