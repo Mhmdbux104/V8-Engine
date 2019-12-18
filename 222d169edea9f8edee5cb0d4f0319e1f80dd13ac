@@ -39,6 +39,69 @@
       "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d507c6f4_b0dc846f",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:10:34Z",
+      "side": 1,
+      "message": "Please don\u0027t hardcode the files here. Ideally pass all filenames as parameters to this script. On GN side you can share the list of files with the torque target.",
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db945973_68e44dfc",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:10:34Z",
+      "side": 1,
+      "message": "nit: assert equal length first to not run into a more obscure error when length differs.",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5159d688_6b732e68",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:10:34Z",
+      "side": 1,
+      "message": "nit: Maybe add a text message that explains what the problem is. Maybe also nicely format the difference on error like a unittest assertion would do.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
