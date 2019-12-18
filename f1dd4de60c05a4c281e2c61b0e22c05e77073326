@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba2818fa_a8bfacfc",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-12-18T21:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc351d56_94fd1344",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1d1ccdc_dee0e9db",
         "filename": "src/builtins/promise-finally.tq",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-18T20:21:21Z",
       "side": 1,
       "message": "What kind of context slots are these? They\u0027re not on every context, no? Perhaps there should be a subtype for these contexts.",
+      "range": {
+        "startLine": 19,
+        "startChar": 51,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff56829_bfabb424",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-12-18T21:07:39Z",
+      "side": 1,
+      "message": "I think this is a good idea. Are you okay with a TODO for now? For us to get the real benefits, I think we want a \u0027PromiseContext\u0027 subclass of Context, and then we have to pass it around.\n\nAlternatively, this code could also just find another way to pass the data it needs, instead of using a context.",
+      "parentUuid": "a1d1ccdc_dee0e9db",
       "range": {
         "startLine": 19,
         "startChar": 51,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "810c361b_d7982d16",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-12-18T21:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28543547_0caea67c",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a78bd143_5b405f92",
         "filename": "src/builtins/promise-finally.tq",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "617effd0_47419800",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-12-18T21:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a78bd143_5b405f92",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40225a89_9d410f26",
         "filename": "src/builtins/promise-finally.tq",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050f40ba_c319f16c",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2019-12-18T21:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40225a89_9d410f26",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 53
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
