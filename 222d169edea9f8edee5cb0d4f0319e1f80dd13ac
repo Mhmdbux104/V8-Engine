@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8ace3e_669ab5f4",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:06:03Z",
+      "side": 1,
+      "message": "Please don\u0027t list the same file names twice. This is hard to maintain. Share the list and adapt the paths programmatically.",
+      "range": {
+        "startLine": 1145,
+        "startChar": 6,
+        "endLine": 1145,
+        "endChar": 10
+      },
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4b661c_98baa4d7",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:06:03Z",
+      "side": 1,
+      "message": "As discussed we will not need the template, but instead depend on torque twice with different toolchains, e.g.:\n      \":run_torque(//build/toolchain/linux:clang_x64)\",\n      \":run_torque(//build/toolchain/linux:clang_x86)\",",
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
