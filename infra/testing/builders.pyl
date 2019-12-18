@@ -1351,14 +1351,14 @@
         'name': 'mozilla',
         'suffix': 'armv8-a',
         'test_args': ['--extra-flags', '--enable-armv8'],
-        'shards': 3,
+        'shards': 4,
       },
       {
         'name': 'test262',
         'suffix': 'armv8-a',
         'variant': 'default',
         'test_args': ['--extra-flags', '--enable-armv8'],
-        'shards': 3,
+        'shards': 4,
       },
       {
         'name': 'v8testing',
