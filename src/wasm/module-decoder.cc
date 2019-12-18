@@ -292,13 +292,15 @@ class ModuleDecoderImpl : public Decoder {
     EmbeddedVector<char, 32> buf;
     SNPrintF(buf, "%016zx.%s.wasm", hash, ok() ? "ok" : "failed");
     std::string name(buf.begin());
-    if (FILE* wasm_file = base::OS::FOpen((path + name).c_str(), "wb")) {
-      if (fwrite(module_bytes.begin(), module_bytes.length(), 1, wasm_file) !=
-          1) {
-        OFStream os(stderr);
-        os << "Error while dumping wasm file" << std::endl;
-      }
-      fclose(wasm_file);
+    path += buf.begin();
+    bool ok = false;
+    if (FILE* file = base::OS::FOpen(path.c_str(), "wb")) {
+      ok = fwrite(module_bytes.begin(), module_bytes.length(), 1, file) == 1;
+      fclose(file);
+    }
+    if (!ok) {
+      OFStream os(stderr);
+      os << "Error while dumping wasm file to " << path << std::endl;
     }
   }
 
