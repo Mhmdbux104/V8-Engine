@@ -807,6 +807,38 @@ LiftoffRegister LiftoffAssembler::SpillOneRegister(LiftoffRegList candidates,
   return spill_reg;
 }
 
+LiftoffRegister LiftoffAssembler::SpillAdjacentFpRegisters(
+    LiftoffRegList pinned) {
+  // We end up in this call only when:
+  // - kNeedS128RegPair
+  // - there are no pair of adjacent FP registers that are free
+  DCHECK(kNeedS128RegPair);
+  LiftoffRegList unpinned = kFpCacheRegList.MaskOut(pinned);
+  DCHECK(!unpinned.is_empty());
+  LiftoffRegList unused = unpinned.MaskOut(cache_state_.used_registers);
+  DCHECK(!unused.HasAdjacentFpRegsSet());
+
+  // We can try to optimize the spilling here:
+  if (!unused.is_empty()) {
+    // 1. There is a free even register, spill the next (odd) register.
+    // 2. There is a free odd register, spill the previous (even) register.
+    LiftoffRegister reg = unused.GetFirstRegSet();
+    int spill_code = reg.fp().code() % 2 == 0 ? reg.liftoff_code() + 1
+                                              : reg.liftoff_code() - 1;
+
+    LiftoffRegister spill_reg = LiftoffRegister::from_liftoff_code(spill_code);
+    SpillRegister(spill_reg);
+    return spill_reg;
+  }
+
+  // 3. Otherwise, everything is used, we need to spill two fp registers.
+  // For now just spill the first 2 fp registers.
+  LiftoffRegister spill_reg = LiftoffRegister::from_code(kFpReg, 0);
+  SpillRegister(spill_reg);
+  SpillRegister(LiftoffRegister::from_code(kFpReg, 1));
+  return spill_reg;
+}
+
 void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
   int remaining_uses = cache_state_.get_use_count(reg);
   DCHECK_LT(0, remaining_uses);
@@ -814,7 +846,7 @@ void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
     DCHECK_GT(cache_state_.stack_height(), idx);
     auto* slot = &cache_state_.stack_state[idx];
     if (!slot->is_reg() || !slot->reg().overlaps(reg)) continue;
-    if (slot->reg().is_gp_pair()) {
+    if (slot->reg().is_pair()) {
       // Make sure to decrement *both* registers in a pair, because the
       // {clear_used} call below only clears one of them.
       cache_state_.dec_used(slot->reg().low());
