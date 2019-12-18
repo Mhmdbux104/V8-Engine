@@ -22,6 +22,30 @@
       "revId": "2e63991e32ea817b1c37e63008751d89cb4bc867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f21a18_cb2eed28",
+        "filename": "src/execution/arm64/pointer-auth-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1177474
+      },
+      "writtenOn": "2019-12-18T20:09:36Z",
+      "side": 1,
+      "message": "This was chosen to be consistent with the rest of the file. Will ask Arm\u0027s V8 team to follow up when they next look at this file.",
+      "parentUuid": "afb0f114_c735aebe",
+      "range": {
+        "startLine": 229,
+        "startChar": 24,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "2e63991e32ea817b1c37e63008751d89cb4bc867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
