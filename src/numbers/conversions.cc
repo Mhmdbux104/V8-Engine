@@ -915,7 +915,7 @@ class StringToBigIntHelper : public StringToIntHelper {
 };
 
 MaybeHandle<BigInt> StringToBigInt(Isolate* isolate, Handle<String> string) {
-  string = String::Flatten(isolate, string);
+  string = String::Flatten(isolate->factory(), string);
   StringToBigIntHelper helper(isolate, string);
   return helper.GetResult();
 }
@@ -1308,7 +1308,7 @@ char* DoubleToRadixCString(double value, int radix) {
 // ES6 18.2.4 parseFloat(string)
 double StringToDouble(Isolate* isolate, Handle<String> string, int flags,
                       double empty_string_val) {
-  Handle<String> flattened = String::Flatten(isolate, string);
+  Handle<String> flattened = String::Flatten(isolate->factory(), string);
   {
     DisallowHeapAllocation no_gc;
     String::FlatContent flat = flattened->GetFlatContent(no_gc);

@@ -2515,7 +2515,7 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
 
 namespace {
 bool IsIdentifier(i::Isolate* isolate, i::Handle<i::String> string) {
-  string = i::String::Flatten(isolate, string);
+  string = i::String::Flatten(isolate->factory(), string);
   const int length = string->length();
   if (length == 0) return false;
   if (!i::IsIdentifierStart(string->Get(0))) return false;
@@ -3086,7 +3086,7 @@ MaybeLocal<Value> JSON::Parse(Local<Context> context,
                               Local<String> json_string) {
   PREPARE_FOR_EXECUTION(context, JSON, Parse, Value);
   i::Handle<i::String> string = Utils::OpenHandle(*json_string);
-  i::Handle<i::String> source = i::String::Flatten(isolate, string);
+  i::Handle<i::String> source = i::String::Flatten(isolate->factory(), string);
   i::Handle<i::Object> undefined = isolate->factory()->undefined_value();
   auto maybe = source->IsOneByteRepresentation()
                    ? i::JsonParser<uint8_t>::Parse(isolate, source, undefined)
@@ -5196,7 +5196,8 @@ bool String::ContainsOnlyOneByte() const {
 
 int String::Utf8Length(Isolate* isolate) const {
   i::Handle<i::String> str = Utils::OpenHandle(this);
-  str = i::String::Flatten(reinterpret_cast<i::Isolate*>(isolate), str);
+  str = i::String::Flatten(reinterpret_cast<i::Isolate*>(isolate)->factory(),
+                           str);
   int length = str->length();
   if (length == 0) return 0;
   i::DisallowHeapAllocation no_gc;
@@ -5352,7 +5353,7 @@ int String::WriteUtf8(Isolate* v8_isolate, char* buffer, int capacity,
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   LOG_API(isolate, String, WriteUtf8);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  str = i::String::Flatten(isolate, str);
+  str = i::String::Flatten(isolate->factory(), str);
   i::DisallowHeapAllocation no_gc;
   i::String::FlatContent content = str->GetFlatContent(no_gc);
   if (content.IsOneByte()) {
@@ -5372,7 +5373,7 @@ static inline int WriteHelper(i::Isolate* isolate, const String* string,
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   DCHECK(start >= 0 && length >= -1);
   i::Handle<i::String> str = Utils::OpenHandle(string);
-  str = i::String::Flatten(isolate, str);
+  str = i::String::Flatten(isolate->factory(), str);
   int end = start + length;
   if ((length == -1) || (length > str->length() - start)) end = str->length();
   if (end < 0) return 0;

@@ -432,7 +432,7 @@ Handle<Object> JSStackFrame::GetMethodName() {
   }
 
   Handle<String> name(function_->shared().Name(), isolate_);
-  name = String::Flatten(isolate_, name);
+  name = String::Flatten(isolate_->factory(), name);
 
   // The static initializer function is not a method, so don't add a
   // class name, just return the function name.
@@ -943,7 +943,7 @@ Handle<String> MessageFormatter::Format(Isolate* isolate, MessageTemplate index,
   // here to improve the efficiency of converting it to a C string and
   // other operations that are likely to take place (see GetLocalizedMessage
   // for example).
-  return String::Flatten(isolate, result_string);
+  return String::Flatten(isolate->factory(), result_string);
 }
 
 const char* MessageFormatter::TemplateString(MessageTemplate index) {

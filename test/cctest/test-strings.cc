@@ -446,7 +446,7 @@ static Handle<String> ConstructRandomString(ConsStringGenerationData* data,
   // Special work needed for flat string.
   if (flat) {
     data->stats_.empty_leaves_++;
-    String::Flatten(isolate, root);
+    String::Flatten(isolate->factory(), root);
     CHECK(root->IsConsString() && root->IsFlat());
   }
   return root;
@@ -565,7 +565,7 @@ TEST(Traverse) {
   v8::HandleScope scope(CcTest::isolate());
   ConsStringGenerationData data(false);
   Handle<String> flat = ConstructBalanced(&data);
-  String::Flatten(isolate, flat);
+  String::Flatten(isolate->factory(), flat);
   Handle<String> left_asymmetric = ConstructLeft(&data, DEEP_DEPTH);
   Handle<String> right_asymmetric = ConstructRight(&data, DEEP_DEPTH);
   Handle<String> symmetric = ConstructBalanced(&data);
@@ -585,19 +585,19 @@ TEST(Traverse) {
   printf("6\n");
   TraverseFirst(left_asymmetric, right_deep_asymmetric, 65536);
   printf("7\n");
-  String::Flatten(isolate, left_asymmetric);
+  String::Flatten(isolate->factory(), left_asymmetric);
   printf("10\n");
   Traverse(flat, left_asymmetric);
   printf("11\n");
-  String::Flatten(isolate, right_asymmetric);
+  String::Flatten(isolate->factory(), right_asymmetric);
   printf("12\n");
   Traverse(flat, right_asymmetric);
   printf("14\n");
-  String::Flatten(isolate, symmetric);
+  String::Flatten(isolate->factory(), symmetric);
   printf("15\n");
   Traverse(flat, symmetric);
   printf("16\n");
-  String::Flatten(isolate, left_deep_asymmetric);
+  String::Flatten(isolate->factory(), left_deep_asymmetric);
   printf("18\n");
 }
 
@@ -633,7 +633,7 @@ TEST(ConsStringWithEmptyFirstFlatten) {
 
   // Make sure Flatten doesn't alloc a new string.
   DisallowHeapAllocation no_alloc;
-  i::Handle<i::String> flat = i::String::Flatten(isolate, cons);
+  i::Handle<i::String> flat = i::String::Flatten(isolate->factory(), cons);
   CHECK(flat->IsFlat());
   CHECK_EQ(initial_length, flat->length());
 }
@@ -692,7 +692,7 @@ void TestStringCharacterStream(BuildString build, int test_cases) {
     ConsStringStats flat_string_stats;
     AccumulateStats(flat_string, &flat_string_stats);
     // Flatten string.
-    String::Flatten(isolate, flat_string);
+    String::Flatten(isolate->factory(), flat_string);
     // Build unflattened version of cons string to test.
     Handle<String> cons_string = build(i, &data);
     ConsStringStats cons_string_stats;
@@ -746,7 +746,7 @@ static Handle<String> BuildEdgeCaseConsString(int test_case,
         Handle<String> string =
             factory->NewConsString(data->block(0), data->block(1))
                 .ToHandleChecked();
-        String::Flatten(isolate, string);
+        String::Flatten(isolate->factory(), string);
         return string;
       }
     case 7:
@@ -761,7 +761,7 @@ static Handle<String> BuildEdgeCaseConsString(int test_case,
         Handle<String> left =
             factory->NewConsString(data->block(0), data->block(1))
                 .ToHandleChecked();
-        String::Flatten(isolate, left);
+        String::Flatten(isolate->factory(), left);
         return factory->NewConsString(left, data->block(2)).ToHandleChecked();
       }
     case 8:
@@ -778,11 +778,11 @@ static Handle<String> BuildEdgeCaseConsString(int test_case,
         Handle<String> left =
             factory->NewConsString(data->block(0), data->block(1))
                 .ToHandleChecked();
-        String::Flatten(isolate, left);
+        String::Flatten(isolate->factory(), left);
         Handle<String> right =
             factory->NewConsString(data->block(2), data->block(2))
                 .ToHandleChecked();
-        String::Flatten(isolate, right);
+        String::Flatten(isolate->factory(), right);
         return factory->NewConsString(left, right).ToHandleChecked();
       }
   }
@@ -897,7 +897,7 @@ TEST(DeepOneByte) {
   }
   Handle<String> flat_string =
       factory->NewConsString(string, foo_string).ToHandleChecked();
-  String::Flatten(isolate, flat_string);
+  String::Flatten(isolate->factory(), flat_string);
 
   for (int i = 0; i < 500; i++) {
     TraverseFirst(flat_string, string, kDeepOneByteDepth);

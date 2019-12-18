@@ -6,6 +6,7 @@
 #define V8_OBJECTS_SCOPE_INFO_H_
 
 #include "src/common/globals.h"
+#include "src/handles/factory-handles.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/objects.h"
@@ -215,8 +216,10 @@ class ScopeInfo : public FixedArray {
   bool Equals(ScopeInfo other) const;
 #endif
 
-  static Handle<ScopeInfo> Create(Isolate* isolate, Zone* zone, Scope* scope,
-                                  MaybeHandle<ScopeInfo> outer_scope);
+  template <typename Factory>
+  static FactoryHandle<Factory, ScopeInfo> Create(
+      Factory* factory, Zone* zone, Scope* scope,
+      FactoryMaybeHandle<Factory, ScopeInfo> outer_scope);
   static Handle<ScopeInfo> CreateForWithScope(
       Isolate* isolate, MaybeHandle<ScopeInfo> outer_scope);
   V8_EXPORT_PRIVATE static Handle<ScopeInfo> CreateForEmptyFunction(

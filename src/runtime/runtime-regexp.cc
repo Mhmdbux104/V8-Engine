@@ -815,8 +815,8 @@ RUNTIME_FUNCTION(Runtime_StringSplit) {
   // isn't empty, we can never create more parts than ~half the length
   // of the subject.
 
-  subject = String::Flatten(isolate, subject);
-  pattern = String::Flatten(isolate, pattern);
+  subject = String::Flatten(isolate->factory(), subject);
+  pattern = String::Flatten(isolate->factory(), pattern);
 
   std::vector<int>* indices = GetRewoundRegexpIndicesList(isolate);
 
@@ -889,7 +889,7 @@ class MatchInfoBackedMatch : public String::Match {
                        Handle<String> subject,
                        Handle<RegExpMatchInfo> match_info)
       : isolate_(isolate), match_info_(match_info) {
-    subject_ = String::Flatten(isolate, subject);
+    subject_ = String::Flatten(isolate->factory(), subject);
 
     if (regexp->TypeTag() == JSRegExp::IRREGEXP) {
       Object o = regexp->CaptureNameMap();
@@ -978,7 +978,7 @@ class VectorBackedMatch : public String::Match {
         match_(match),
         match_position_(match_position),
         captures_(captures) {
-    subject_ = String::Flatten(isolate, subject);
+    subject_ = String::Flatten(isolate->factory(), subject);
 
     DCHECK(groups_obj->IsUndefined(isolate) || groups_obj->IsJSReceiver());
     has_named_captures_ = !groups_obj->IsUndefined(isolate);
@@ -1272,7 +1272,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<String> RegExpReplace(
   const bool global = (flags & JSRegExp::kGlobal) != 0;
   const bool sticky = (flags & JSRegExp::kSticky) != 0;
 
-  replace = String::Flatten(isolate, replace);
+  replace = String::Flatten(isolate->factory(), replace);
 
   Handle<RegExpMatchInfo> last_match_info = isolate->regexp_last_match_info();
 
@@ -1389,7 +1389,7 @@ RUNTIME_FUNCTION(Runtime_RegExpExecMultiple) {
   DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
   CHECK(result_array->HasObjectElements());
 
-  subject = String::Flatten(isolate, subject);
+  subject = String::Flatten(isolate->factory(), subject);
   CHECK(regexp->GetFlags() & JSRegExp::kGlobal);
 
   Object result;
@@ -1719,7 +1719,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
 
   Factory* factory = isolate->factory();
 
-  string = String::Flatten(isolate, string);
+  string = String::Flatten(isolate->factory(), string);
 
   const bool functional_replace = replace_obj->IsCallable();
 

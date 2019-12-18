@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+template <typename T>
+class OffThreadHandle;
 class UnorderedModuleSet;
 
 // The runtime representation of an ECMAScript Source Text Module Record.
@@ -196,8 +198,10 @@ class SourceTextModuleInfo : public FixedArray {
  public:
   DECL_CAST(SourceTextModuleInfo)
 
-  static Handle<SourceTextModuleInfo> New(Isolate* isolate, Zone* zone,
+  static Handle<SourceTextModuleInfo> New(Factory* factory, Zone* zone,
                                           SourceTextModuleDescriptor* descr);
+  static OffThreadHandle<SourceTextModuleInfo> New(
+      OffThreadFactory* factory, Zone* zone, SourceTextModuleDescriptor* descr);
 
   inline FixedArray module_requests() const;
   inline FixedArray special_exports() const;
@@ -251,7 +255,7 @@ class SourceTextModuleInfoEntry
   DECL_INT_ACCESSORS(end_pos)
 
   static Handle<SourceTextModuleInfoEntry> New(
-      Isolate* isolate, Handle<PrimitiveHeapObject> export_name,
+      Factory* factory, Handle<PrimitiveHeapObject> export_name,
       Handle<PrimitiveHeapObject> local_name,
       Handle<PrimitiveHeapObject> import_name, int module_request,
       int cell_index, int beg_pos, int end_pos);

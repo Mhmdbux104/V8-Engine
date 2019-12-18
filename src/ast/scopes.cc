@@ -2416,26 +2416,36 @@ void Scope::AllocateVariablesRecursively() {
   });
 }
 
-void Scope::AllocateScopeInfosRecursively(Isolate* isolate,
-                                          MaybeHandle<ScopeInfo> outer_scope) {
+template <typename Factory>
+void Scope::AllocateScopeInfosRecursively(
+    Factory* factory, FactoryMaybeHandle<Factory, ScopeInfo> outer_scope) {
   DCHECK(scope_info_.is_null());
-  MaybeHandle<ScopeInfo> next_outer_scope = outer_scope;
+  FactoryMaybeHandle<Factory, ScopeInfo> next_outer_scope = outer_scope;
 
   if (NeedsScopeInfo()) {
-    scope_info_ = ScopeInfo::Create(isolate, zone(), this, outer_scope);
+    FactoryHandle<Factory, ScopeInfo> scope_info =
+        ScopeInfo::Create(factory, zone(), this, outer_scope);
+    scope_info_ = factory->MakeRealHandle(scope_info, zone());
     // The ScopeInfo chain should mirror the context chain, so we only link to
     // the next outer scope that needs a context.
-    if (NeedsContext()) next_outer_scope = scope_info_;
+    if (NeedsContext()) next_outer_scope = scope_info;
   }
 
   // Allocate ScopeInfos for inner scopes.
   for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
     if (!scope->is_function_scope() ||
         scope->AsDeclarationScope()->ShouldEagerCompile()) {
-      scope->AllocateScopeInfosRecursively(isolate, next_outer_scope);
+      scope->AllocateScopeInfosRecursively(factory, next_outer_scope);
     }
   }
 }
+
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT) void Scope::
+    AllocateScopeInfosRecursively<Factory>(Factory* factory,
+                                           MaybeHandle<ScopeInfo> outer_scope);
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT) void Scope::
+    AllocateScopeInfosRecursively<OffThreadFactory>(
+        OffThreadFactory* factory, OffThreadHandle<ScopeInfo> outer_scope);
 
 void DeclarationScope::RecalcPrivateNameContextChain() {
   // The outermost scope in a class heritage expression is marked to skip the
@@ -2479,36 +2489,45 @@ void DeclarationScope::RecordNeedsPrivateNameContextChainRecalc() {
 }
 
 // static
-void DeclarationScope::AllocateScopeInfos(ParseInfo* info, Isolate* isolate) {
+template <typename Factory>
+void DeclarationScope::AllocateScopeInfos(ParseInfo* info, Factory* factory) {
   DeclarationScope* scope = info->literal()->scope();
   if (!scope->scope_info_.is_null()) return;  // Allocated by outer function.
 
-  MaybeHandle<ScopeInfo> outer_scope;
+  FactoryMaybeHandle<Factory, ScopeInfo> outer_scope;
   if (scope->outer_scope_ != nullptr) {
-    outer_scope = scope->outer_scope_->scope_info_;
+    DCHECK((std::is_same<Factory, v8::internal::Factory>::value));
+    outer_scope = factory->MakeHandle(scope->outer_scope_->scope_info_);
   }
 
   if (scope->needs_private_name_context_chain_recalc()) {
     scope->RecalcPrivateNameContextChain();
   }
-  scope->AllocateScopeInfosRecursively(isolate, outer_scope);
+  scope->AllocateScopeInfosRecursively(factory, outer_scope);
 
   // The debugger expects all shared function infos to contain a scope info.
   // Since the top-most scope will end up in a shared function info, make sure
   // it has one, even if it doesn't need a scope info.
   // TODO(jochen|yangguo): Remove this requirement.
   if (scope->scope_info_.is_null()) {
-    scope->scope_info_ =
-        ScopeInfo::Create(isolate, scope->zone(), scope, outer_scope);
+    scope->scope_info_ = factory->MakeRealHandle(
+        ScopeInfo::Create(factory, scope->zone(), scope, outer_scope),
+        scope->zone());
   }
 
   // Ensuring that the outer script scope has a scope info avoids having
   // special case for native contexts vs other contexts.
   if (info->script_scope() && info->script_scope()->scope_info_.is_null()) {
     info->script_scope()->scope_info_ =
-        handle(ScopeInfo::Empty(isolate), isolate);
+        factory->read_only_roots().empty_scope_info_handle();
   }
 }
+
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT) void DeclarationScope::
+    AllocateScopeInfos<Factory>(ParseInfo* info, Factory* factory);
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT) void DeclarationScope::
+    AllocateScopeInfos<OffThreadFactory>(ParseInfo* info,
+                                         OffThreadFactory* factory);
 
 int Scope::ContextLocalCount() const {
   if (num_heap_slots() == 0) return 0;

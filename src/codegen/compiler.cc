@@ -564,7 +564,7 @@ MaybeHandle<SharedFunctionInfo> GenerateUnoptimizedCodeForToplevel(
   parse_info->ast_value_factory()->Internalize(isolate);
 
   if (!Compiler::Analyze(parse_info)) return MaybeHandle<SharedFunctionInfo>();
-  DeclarationScope::AllocateScopeInfos(parse_info, isolate);
+  DeclarationScope::AllocateScopeInfos(parse_info, isolate->factory());
 
   // Prepare and execute compilation of the outer-most function.
   // Create the SharedFunctionInfo and add it to the script's list.
@@ -638,7 +638,7 @@ bool FinalizeUnoptimizedCode(
   // rely on accessing native context during finalization.
 
   // Allocate scope infos for the literal.
-  DeclarationScope::AllocateScopeInfos(parse_info, isolate);
+  DeclarationScope::AllocateScopeInfos(parse_info, isolate->factory());
 
   // Finalize the outer-most function's compilation job.
   if (FinalizeUnoptimizedCompilationJob(outer_function_job, shared_info,
@@ -2267,7 +2267,7 @@ Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
       Handle<String> inferred_name =
           handle(existing_uncompiled_data->inferred_name(), isolate);
       Handle<PreparseData> preparse_data =
-          literal->produced_preparse_data()->Serialize(isolate);
+          literal->produced_preparse_data()->Serialize(isolate->factory());
       Handle<UncompiledData> new_uncompiled_data =
           isolate->factory()->NewUncompiledDataWithPreparseData(
               inferred_name, existing_uncompiled_data->start_position(),

@@ -175,8 +175,8 @@ BUILTIN(StringPrototypeLocaleCompare) {
   int d = str1->Get(0) - str2->Get(0);
   if (d != 0) return Smi::FromInt(d);
 
-  str1 = String::Flatten(isolate, str1);
-  str2 = String::Flatten(isolate, str2);
+  str1 = String::Flatten(isolate->factory(), str1);
+  str2 = String::Flatten(isolate->factory(), str2);
 
   DisallowHeapAllocation no_gc;
   String::FlatContent flat1 = str1->GetFlatContent(no_gc);
@@ -337,7 +337,7 @@ template <class Converter>
 V8_WARN_UNUSED_RESULT static Object ConvertCase(
     Handle<String> s, Isolate* isolate,
     unibrow::Mapping<Converter, 128>* mapping) {
-  s = String::Flatten(isolate, s);
+  s = String::Flatten(isolate->factory(), s);
   int length = s->length();
   // Assume that the string is not empty; we need this assumption later
   if (length == 0) return *s;

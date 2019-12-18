@@ -894,7 +894,8 @@ TEST(ProducingAndConsumingByteData) {
 
   {
     // Serialize as an OnHeapConsumedPreparseData, and read back data.
-    i::Handle<i::PreparseData> data_on_heap = bytes.CopyToHeap(isolate, 0);
+    i::Handle<i::PreparseData> data_on_heap =
+        bytes.CopyToHeap(isolate->factory(), 0);
     CHECK_EQ(data_on_heap->data_length(), kDataSize);
     CHECK_EQ(data_on_heap->children_length(), 0);
     i::OnHeapConsumedPreparseData::ByteData bytes_for_reading;

@@ -264,7 +264,8 @@ Maybe<std::vector<icu::UnicodeString>> ToUnicodeStringArray(
     Handle<Object> item = accessor->Get(array, entry);
     DCHECK(item->IsString());
     Handle<String> item_str = Handle<String>::cast(item);
-    if (!item_str->IsFlat()) item_str = String::Flatten(isolate, item_str);
+    if (!item_str->IsFlat())
+      item_str = String::Flatten(isolate->factory(), item_str);
     result.push_back(Intl::ToICUUnicodeString(isolate, item_str));
   }
   return Just(result);

@@ -18,7 +18,7 @@ namespace internal {
 static void CheckObject(Isolate* isolate, Handle<Object> obj,
                         const char* string) {
   Handle<String> print_string = String::Flatten(
-      isolate,
+      isolate->factory(),
       Handle<String>::cast(Object::NoSideEffectsToString(isolate, obj)));
   CHECK(print_string->IsOneByteEqualTo(CStrVector(string)));
 }

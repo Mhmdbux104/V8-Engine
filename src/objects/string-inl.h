@@ -380,18 +380,22 @@ const Char* String::GetChars(const DisallowHeapAllocation& no_gc) {
              : CharTraits<Char>::String::cast(*this).GetChars(no_gc);
 }
 
-Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
-                               AllocationType allocation) {
+template <typename Factory>
+FactoryHandle<Factory, String> String::Flatten(
+    Factory* factory, FactoryHandle<Factory, String> string,
+    AllocationType allocation) {
   if (string->IsConsString()) {
-    Handle<ConsString> cons = Handle<ConsString>::cast(string);
+    FactoryHandle<Factory, ConsString> cons =
+        FactoryHandle<Factory, ConsString>::cast(string);
     if (cons->IsFlat()) {
-      string = handle(cons->first(), isolate);
+      string = factory->MakeHandle(cons->first());
     } else {
-      return SlowFlatten(isolate, cons, allocation);
+      return SlowFlatten(factory, cons, allocation);
     }
   }
   if (string->IsThinString()) {
-    string = handle(Handle<ThinString>::cast(string)->actual(), isolate);
+    string = factory->MakeHandle(
+        FactoryHandle<Factory, ThinString>::cast(string)->actual());
     DCHECK(!string->IsConsString());
   }
   return string;

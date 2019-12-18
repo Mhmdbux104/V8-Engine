@@ -12,6 +12,7 @@
 
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {
@@ -60,8 +61,10 @@ bool ScopeInfo::Equals(ScopeInfo other) const {
 #endif
 
 // static
-Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
-                                    MaybeHandle<ScopeInfo> outer_scope) {
+template <typename Factory>
+FactoryHandle<Factory, ScopeInfo> ScopeInfo::Create(
+    Factory* factory, Zone* zone, Scope* scope,
+    FactoryMaybeHandle<Factory, ScopeInfo> outer_scope) {
   // Collect variables.
   int context_local_count = 0;
   int module_vars_count = 0;
@@ -163,8 +166,8 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
                           ? 2 + kModuleVariableEntryLength * module_vars_count
                           : 0);
 
-  Handle<ScopeInfo> scope_info_handle =
-      isolate->factory()->NewScopeInfo(length);
+  FactoryHandle<Factory, ScopeInfo> scope_info_handle =
+      factory->NewScopeInfo(length);
   int index = kVariablePartIndex;
   {
     DisallowHeapAllocation no_gc;
@@ -357,8 +360,9 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
 
   // Module-specific information (only for module scopes).
   if (scope->is_module_scope()) {
-    Handle<SourceTextModuleInfo> module_info = SourceTextModuleInfo::New(
-        isolate, zone, scope->AsModuleScope()->module());
+    FactoryHandle<Factory, SourceTextModuleInfo> module_info =
+        SourceTextModuleInfo::New(factory, zone,
+                                  scope->AsModuleScope()->module());
     DCHECK_EQ(index, scope_info_handle->ModuleInfoIndex());
     scope_info_handle->set(index++, *module_info);
     DCHECK_EQ(index, scope_info_handle->ModuleVariableCountIndex());
@@ -373,6 +377,15 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
   DCHECK_EQ(scope->num_heap_slots(), scope_info_handle->ContextLength());
   return scope_info_handle;
 }
+
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
+    Handle<ScopeInfo> ScopeInfo::Create<Factory>(
+        Factory* factory, Zone* zone, Scope* scope,
+        MaybeHandle<ScopeInfo> outer_scope);
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
+    OffThreadHandle<ScopeInfo> ScopeInfo::Create<OffThreadFactory>(
+        OffThreadFactory* factory, Zone* zone, Scope* scope,
+        OffThreadHandle<ScopeInfo> outer_scope);
 
 // static
 Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
@@ -1022,12 +1035,12 @@ std::ostream& operator<<(std::ostream& os,
 }
 
 Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
-    Isolate* isolate, Handle<PrimitiveHeapObject> export_name,
+    Factory* factory, Handle<PrimitiveHeapObject> export_name,
     Handle<PrimitiveHeapObject> local_name,
     Handle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
     int beg_pos, int end_pos) {
   Handle<SourceTextModuleInfoEntry> result =
-      Handle<SourceTextModuleInfoEntry>::cast(isolate->factory()->NewStruct(
+      Handle<SourceTextModuleInfoEntry>::cast(factory->NewStruct(
           SOURCE_TEXT_MODULE_INFO_ENTRY_TYPE, AllocationType::kOld));
   result->set_export_name(*export_name);
   result->set_local_name(*local_name);
@@ -1039,13 +1052,18 @@ Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
   return result;
 }
 
+OffThreadHandle<SourceTextModuleInfo> SourceTextModuleInfo::New(
+    OffThreadFactory* factory, Zone* zone, SourceTextModuleDescriptor* descr) {
+  // TODO(leszeks): Port the factory version to use the templated factory.
+  UNREACHABLE();
+}
+
 Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
-    Isolate* isolate, Zone* zone, SourceTextModuleDescriptor* descr) {
+    Factory* factory, Zone* zone, SourceTextModuleDescriptor* descr) {
   // Serialize module requests.
   int size = static_cast<int>(descr->module_requests().size());
-  Handle<FixedArray> module_requests = isolate->factory()->NewFixedArray(size);
-  Handle<FixedArray> module_request_positions =
-      isolate->factory()->NewFixedArray(size);
+  Handle<FixedArray> module_requests = factory->NewFixedArray(size);
+  Handle<FixedArray> module_request_positions = factory->NewFixedArray(size);
   for (const auto& elem : descr->module_requests()) {
     module_requests->set(elem.second.index, *elem.first->string());
     module_request_positions->set(elem.second.index,
@@ -1053,47 +1071,46 @@ Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
   }
 
   // Serialize special exports.
-  Handle<FixedArray> special_exports = isolate->factory()->NewFixedArray(
-      static_cast<int>(descr->special_exports().size()));
+  Handle<FixedArray> special_exports =
+      factory->NewFixedArray(static_cast<int>(descr->special_exports().size()));
   {
     int i = 0;
     for (auto entry : descr->special_exports()) {
       Handle<SourceTextModuleInfoEntry> serialized_entry =
-          entry->Serialize(isolate);
+          entry->Serialize(factory);
       special_exports->set(i++, *serialized_entry);
     }
   }
 
   // Serialize namespace imports.
-  Handle<FixedArray> namespace_imports = isolate->factory()->NewFixedArray(
+  Handle<FixedArray> namespace_imports = factory->NewFixedArray(
       static_cast<int>(descr->namespace_imports().size()));
   {
     int i = 0;
     for (auto entry : descr->namespace_imports()) {
       Handle<SourceTextModuleInfoEntry> serialized_entry =
-          entry->Serialize(isolate);
+          entry->Serialize(factory);
       namespace_imports->set(i++, *serialized_entry);
     }
   }
 
   // Serialize regular exports.
   Handle<FixedArray> regular_exports =
-      descr->SerializeRegularExports(isolate, zone);
+      descr->SerializeRegularExports(factory, zone);
 
   // Serialize regular imports.
-  Handle<FixedArray> regular_imports = isolate->factory()->NewFixedArray(
-      static_cast<int>(descr->regular_imports().size()));
+  Handle<FixedArray> regular_imports =
+      factory->NewFixedArray(static_cast<int>(descr->regular_imports().size()));
   {
     int i = 0;
     for (const auto& elem : descr->regular_imports()) {
       Handle<SourceTextModuleInfoEntry> serialized_entry =
-          elem.second->Serialize(isolate);
+          elem.second->Serialize(factory);
       regular_imports->set(i++, *serialized_entry);
     }
   }
 
-  Handle<SourceTextModuleInfo> result =
-      isolate->factory()->NewSourceTextModuleInfo();
+  Handle<SourceTextModuleInfo> result = factory->NewSourceTextModuleInfo();
   result->set(kModuleRequestsIndex, *module_requests);
   result->set(kSpecialExportsIndex, *special_exports);
   result->set(kRegularExportsIndex, *regular_exports);

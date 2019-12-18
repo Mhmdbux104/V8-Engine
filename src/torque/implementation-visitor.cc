@@ -11,6 +11,7 @@
 #include "src/torque/parameter-difference.h"
 #include "src/torque/server-data.h"
 #include "src/torque/type-inference.h"
+#include "src/torque/type-oracle.h"
 #include "src/torque/type-visitor.h"
 
 namespace v8 {
@@ -3488,6 +3489,11 @@ void ImplementationVisitor::GenerateClassDefinitions(
                                              {"v8", "internal"});
 
     // Generate forward declarations for every class.
+    header << "class Isolate;\n";
+    header << "class Factory;\n";
+    header << "class OffThreadFactory;\n";
+    header << "class AstRawString;\n";
+    header << "class AstConsString;\n";
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
       header << "class " << type->GetGeneratedTNodeTypeName() << ";\n";

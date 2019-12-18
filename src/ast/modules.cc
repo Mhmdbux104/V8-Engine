@@ -84,26 +84,27 @@ void SourceTextModuleDescriptor::AddStarExport(
 }
 
 namespace {
-Handle<PrimitiveHeapObject> ToStringOrUndefined(Isolate* isolate,
+Handle<PrimitiveHeapObject> ToStringOrUndefined(Factory* factory,
                                                 const AstRawString* s) {
-  return (s == nullptr) ? Handle<PrimitiveHeapObject>::cast(
-                              isolate->factory()->undefined_value())
-                        : Handle<PrimitiveHeapObject>::cast(s->string());
+  return (s == nullptr)
+             ? Handle<PrimitiveHeapObject>::cast(
+                   factory->read_only_roots().undefined_value_handle())
+             : Handle<PrimitiveHeapObject>::cast(s->string());
 }
 }  // namespace
 
 Handle<SourceTextModuleInfoEntry> SourceTextModuleDescriptor::Entry::Serialize(
-    Isolate* isolate) const {
+    Factory* factory) const {
   CHECK(Smi::IsValid(module_request));  // TODO(neis): Check earlier?
   return SourceTextModuleInfoEntry::New(
-      isolate, ToStringOrUndefined(isolate, export_name),
-      ToStringOrUndefined(isolate, local_name),
-      ToStringOrUndefined(isolate, import_name), module_request, cell_index,
+      factory, ToStringOrUndefined(factory, export_name),
+      ToStringOrUndefined(factory, local_name),
+      ToStringOrUndefined(factory, import_name), module_request, cell_index,
       location.beg_pos, location.end_pos);
 }
 
 Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
-    Isolate* isolate, Zone* zone) const {
+    Factory* factory, Zone* zone) const {
   // We serialize regular exports in a way that lets us later iterate over their
   // local names and for each local name immediately access all its export
   // names.  (Regular exports have neither import name nor module request.)
@@ -124,11 +125,11 @@ Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
       ++count;
     } while (next != regular_exports_.end() && next->first == it->first);
 
-    Handle<FixedArray> export_names = isolate->factory()->NewFixedArray(count);
+    Handle<FixedArray> export_names = factory->NewFixedArray(count);
     data[index + SourceTextModuleInfo::kRegularExportLocalNameOffset] =
         it->second->local_name->string();
     data[index + SourceTextModuleInfo::kRegularExportCellIndexOffset] =
-        handle(Smi::FromInt(it->second->cell_index), isolate);
+        factory->MakeHandle(Smi::FromInt(it->second->cell_index));
     data[index + SourceTextModuleInfo::kRegularExportExportNamesOffset] =
         export_names;
     index += SourceTextModuleInfo::kRegularExportLength;
@@ -148,7 +149,7 @@ Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
 
   // We cannot create the FixedArray earlier because we only now know the
   // precise size.
-  Handle<FixedArray> result = isolate->factory()->NewFixedArray(index);
+  Handle<FixedArray> result = factory->NewFixedArray(index);
   for (int i = 0; i < index; ++i) {
     result->set(i, *data[i]);
   }

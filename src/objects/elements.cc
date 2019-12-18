@@ -4441,7 +4441,7 @@ class StringWrapperElementsAccessor
     uint32_t length = static_cast<uint32_t>(string->length());
     if (entry.as_uint32() < length) {
       return isolate->factory()->LookupSingleCharacterStringFromCode(
-          String::Flatten(isolate, string)->Get(entry.as_int()));
+          String::Flatten(isolate->factory(), string)->Get(entry.as_int()));
     }
     return BackingStoreAccessor::GetImpl(isolate, holder->elements(),
                                          entry.adjust_down(length));
@@ -4527,7 +4527,7 @@ class StringWrapperElementsAccessor
       AddKeyConversion convert) {
     Isolate* isolate = receiver->GetIsolate();
     Handle<String> string(GetString(*receiver), isolate);
-    string = String::Flatten(isolate, string);
+    string = String::Flatten(isolate->factory(), string);
     uint32_t length = static_cast<uint32_t>(string->length());
     for (uint32_t i = 0; i < length; i++) {
       Handle<String> key =

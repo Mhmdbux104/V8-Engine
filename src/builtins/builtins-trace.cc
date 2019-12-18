@@ -22,7 +22,7 @@ using v8::tracing::TracedValue;
 class MaybeUtf8 {
  public:
   explicit MaybeUtf8(Isolate* isolate, Handle<String> string) : buf_(data_) {
-    string = String::Flatten(isolate, string);
+    string = String::Flatten(isolate->factory(), string);
     int len;
     if (string->IsOneByteRepresentation()) {
       // Technically this allows unescaped latin1 characters but the trace

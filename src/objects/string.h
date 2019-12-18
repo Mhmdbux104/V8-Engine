@@ -9,6 +9,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/export-template.h"
+#include "src/handles/factory-handles.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/name.h"
 #include "src/objects/smi.h"
@@ -199,9 +200,9 @@ class String : public TorqueGeneratedString<String, Name> {
   //
   // Degenerate cons strings are handled specially by the garbage
   // collector (see IsShortcutCandidate).
-
-  static inline Handle<String> Flatten(
-      Isolate* isolate, Handle<String> string,
+  template <typename Factory>
+  static inline FactoryHandle<Factory, String> Flatten(
+      Factory* factory, FactoryHandle<Factory, String> string,
       AllocationType allocation = AllocationType::kYoung);
 
   // Tries to return the content of a flat string as a structure holding either
@@ -451,8 +452,10 @@ class String : public TorqueGeneratedString<String, Name> {
   friend class StringTableInsertionKey;
   friend class InternalizedStringKey;
 
-  V8_EXPORT_PRIVATE static Handle<String> SlowFlatten(
-      Isolate* isolate, Handle<ConsString> cons, AllocationType allocation);
+  template <typename Factory>
+  V8_EXPORT_PRIVATE static FactoryHandle<Factory, String> SlowFlatten(
+      Factory* factory, FactoryHandle<Factory, ConsString> cons,
+      AllocationType allocation);
 
   // Slow case of String::Equals.  This implementation works on any strings
   // but it is most efficient on strings that are almost flat.

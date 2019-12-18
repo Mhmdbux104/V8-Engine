@@ -34,6 +34,7 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/heap/off-thread-factory.h"
 #include "src/numbers/conversions.h"
 
 // Ast(Raw|Cons)String and AstValueFactory are for storing strings and
@@ -57,6 +58,7 @@ class AstRawString final : public ZoneObject {
   uint16_t FirstCharacter() const;
 
   void Internalize(Isolate* isolate);
+  void Internalize(OffThreadFactory* factory, Zone* zone);
 
   // Access the physical representation:
   bool is_one_byte() const { return is_one_byte_; }
@@ -145,6 +147,7 @@ class AstConsString final : public ZoneObject {
   }
 
   void Internalize(Isolate* isolate);
+  void Internalize(OffThreadFactory* factory, Zone* zone);
 
   V8_INLINE Handle<String> string() const {
     DCHECK_NOT_NULL(string_);
@@ -312,9 +315,9 @@ class AstValueFactory {
   V8_EXPORT_PRIVATE AstConsString* NewConsString(const AstRawString* str);
   V8_EXPORT_PRIVATE AstConsString* NewConsString(const AstRawString* str1,
                                                  const AstRawString* str2);
-  V8_EXPORT_PRIVATE const AstRawString* Flatten(const AstConsString* str);
 
   V8_EXPORT_PRIVATE void Internalize(Isolate* isolate);
+  V8_EXPORT_PRIVATE void Internalize(OffThreadFactory* isolate);
 
 #define F(name, str)                           \
   const AstRawString* name##_string() const {  \

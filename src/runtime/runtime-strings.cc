@@ -128,7 +128,7 @@ RUNTIME_FUNCTION(Runtime_StringReplaceOneCharWithString) {
   if (isolate->has_pending_exception())
     return ReadOnlyRoots(isolate).exception();
 
-  subject = String::Flatten(isolate, subject);
+  subject = String::Flatten(isolate->factory(), subject);
   if (StringReplaceOneCharWithString(isolate, subject, search, replace, &found,
                                      kRecursionLimit).ToHandle(&result)) {
     return *result;
@@ -261,7 +261,7 @@ RUNTIME_FUNCTION(Runtime_StringCharCodeAt) {
   // Flatten the string.  If someone wants to get a char at an index
   // in a cons string, it is likely that more indices will be
   // accessed.
-  subject = String::Flatten(isolate, subject);
+  subject = String::Flatten(isolate->factory(), subject);
 
   if (i >= static_cast<uint32_t>(subject->length())) {
     return ReadOnlyRoots(isolate).nan_value();
@@ -382,7 +382,7 @@ RUNTIME_FUNCTION(Runtime_StringToArray) {
   CONVERT_ARG_HANDLE_CHECKED(String, s, 0);
   CONVERT_NUMBER_CHECKED(uint32_t, limit, Uint32, args[1]);
 
-  s = String::Flatten(isolate, s);
+  s = String::Flatten(isolate->factory(), s);
   const int length = static_cast<int>(Min<uint32_t>(s->length(), limit));
 
   Handle<FixedArray> elements;
@@ -477,7 +477,7 @@ RUNTIME_FUNCTION(Runtime_FlattenString) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(String, str, 0);
-  return *String::Flatten(isolate, str);
+  return *String::Flatten(isolate->factory(), str);
 }
 
 RUNTIME_FUNCTION(Runtime_StringMaxLength) {
@@ -495,9 +495,10 @@ RUNTIME_FUNCTION(Runtime_StringCompareSequence) {
   // Check if start + searchLength is in bounds.
   DCHECK_LE(start + search_string->length(), string->length());
 
-  FlatStringReader string_reader(isolate, String::Flatten(isolate, string));
-  FlatStringReader search_reader(isolate,
-                                 String::Flatten(isolate, search_string));
+  FlatStringReader string_reader(isolate,
+                                 String::Flatten(isolate->factory(), string));
+  FlatStringReader search_reader(
+      isolate, String::Flatten(isolate->factory(), search_string));
 
   for (int i = 0; i < search_string->length(); i++) {
     if (string_reader.Get(start + i) != search_reader.Get(i)) {

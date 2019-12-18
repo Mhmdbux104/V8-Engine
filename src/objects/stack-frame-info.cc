@@ -240,8 +240,10 @@ bool StringEndsWithMethodName(Isolate* isolate, Handle<String> subject,
                               Handle<String> pattern) {
   if (String::Equals(isolate, subject, pattern)) return true;
 
-  FlatStringReader subject_reader(isolate, String::Flatten(isolate, subject));
-  FlatStringReader pattern_reader(isolate, String::Flatten(isolate, pattern));
+  FlatStringReader subject_reader(isolate,
+                                  String::Flatten(isolate->factory(), subject));
+  FlatStringReader pattern_reader(isolate,
+                                  String::Flatten(isolate->factory(), pattern));
 
   int pattern_index = pattern_reader.length() - 1;
   int subject_index = subject_reader.length() - 1;

@@ -11,8 +11,8 @@
 namespace v8 {
 namespace internal {
 
-
 class AstRawString;
+class Factory;
 class SourceTextModuleInfo;
 class SourceTextModuleInfoEntry;
 class PendingCompilationErrorHandler;
@@ -107,7 +107,7 @@ class SourceTextModuleDescriptor : public ZoneObject {
           module_request(-1),
           cell_index(0) {}
 
-    Handle<SourceTextModuleInfoEntry> Serialize(Isolate* isolate) const;
+    Handle<SourceTextModuleInfoEntry> Serialize(Factory* factory) const;
   };
 
   enum CellIndexKind { kInvalid, kExport, kImport };
@@ -184,7 +184,7 @@ class SourceTextModuleDescriptor : public ZoneObject {
     namespace_imports_.push_back(entry);
   }
 
-  Handle<FixedArray> SerializeRegularExports(Isolate* isolate,
+  Handle<FixedArray> SerializeRegularExports(Factory* factory,
                                              Zone* zone) const;
 
  private:

@@ -664,7 +664,7 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
     if (index >= 0 && index < str->length()) {
       Factory* factory = isolate->factory();
       return *factory->LookupSingleCharacterStringFromCode(
-          String::Flatten(isolate, str)->Get(index));
+          String::Flatten(isolate->factory(), str)->Get(index));
     }
   }
 

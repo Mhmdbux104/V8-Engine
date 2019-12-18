@@ -8053,7 +8053,7 @@ int GetUtf8Length(v8::Isolate* isolate, Local<String> str) {
   if (len < 0) {
     i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::Handle<i::String> istr(v8::Utils::OpenHandle(*str));
-    i::String::Flatten(i_isolate, istr);
+    i::String::Flatten(i_isolate->factory(), istr);
     len = str->Utf8Length(isolate);
   }
   return len;
@@ -17947,7 +17947,8 @@ THREADED_TEST(TwoByteStringInOneByteCons) {
   CHECK(string->IsOneByteRepresentation());
 
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
-  i::Handle<i::String> flat_string = i::String::Flatten(i_isolate, string);
+  i::Handle<i::String> flat_string =
+      i::String::Flatten(i_isolate->factory(), string);
 
   CHECK(string->IsOneByteRepresentation());
   CHECK(flat_string->IsOneByteRepresentation());

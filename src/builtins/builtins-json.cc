@@ -20,7 +20,7 @@ BUILTIN(JsonParse) {
   Handle<String> string;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, string,
                                      Object::ToString(isolate, source));
-  string = String::Flatten(isolate, string);
+  string = String::Flatten(isolate->factory(), string);
   RETURN_RESULT_OR_FAILURE(
       isolate, String::IsOneByteRepresentationUnderneath(*string)
                    ? JsonParser<uint8_t>::Parse(isolate, string, reviver)

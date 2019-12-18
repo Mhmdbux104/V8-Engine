@@ -976,7 +976,7 @@ MaybeHandle<String> Intl::StringLocaleConvertCase(Isolate* isolate,
   // Primary language tag can be up to 8 characters long in theory.
   // https://tools.ietf.org/html/bcp47#section-2.2.1
   DCHECK_LE(requested_locale.length(), 8);
-  s = String::Flatten(isolate, s);
+  s = String::Flatten(isolate->factory(), s);
 
   // All the languages requiring special-handling have two-letter codes.
   // Note that we have to check for '!= 2' here because private-use language
@@ -1063,8 +1063,8 @@ Handle<Object> Intl::CompareStrings(Isolate* isolate,
     return factory->NewNumberFromInt(UCollationResult::UCOL_GREATER);
   }
 
-  string1 = String::Flatten(isolate, string1);
-  string2 = String::Flatten(isolate, string2);
+  string1 = String::Flatten(isolate->factory(), string1);
+  string2 = String::Flatten(isolate->factory(), string2);
 
   UCollationResult result;
   UErrorCode status = U_ZERO_ERROR;
@@ -1776,7 +1776,7 @@ Intl::ResolvedLocale Intl::ResolveLocale(
 
 Handle<Managed<icu::UnicodeString>> Intl::SetTextToBreakIterator(
     Isolate* isolate, Handle<String> text, icu::BreakIterator* break_iterator) {
-  text = String::Flatten(isolate, text);
+  text = String::Flatten(isolate->factory(), text);
   icu::UnicodeString* u_text =
       (icu::UnicodeString*)(Intl::ToICUUnicodeString(isolate, text).clone());
 
@@ -1827,7 +1827,7 @@ MaybeHandle<String> Intl::Normalize(Isolate* isolate, Handle<String> string,
   }
 
   int length = string->length();
-  string = String::Flatten(isolate, string);
+  string = String::Flatten(isolate->factory(), string);
   icu::UnicodeString result;
   std::unique_ptr<uc16[]> sap;
   UErrorCode status = U_ZERO_ERROR;

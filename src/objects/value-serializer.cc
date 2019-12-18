@@ -486,7 +486,7 @@ void ValueSerializer::WriteBigInt(BigInt bigint) {
 }
 
 void ValueSerializer::WriteString(Handle<String> string) {
-  string = String::Flatten(isolate_, string);
+  string = String::Flatten(isolate_->factory(), string);
   DisallowHeapAllocation no_gc;
   String::FlatContent flat = string->GetFlatContent(no_gc);
   DCHECK(flat.IsFlat());

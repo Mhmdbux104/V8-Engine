@@ -41,7 +41,7 @@ RUNTIME_FUNCTION(Runtime_StringParseInt) {
   Handle<String> subject;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, subject,
                                      Object::ToString(isolate, string));
-  subject = String::Flatten(isolate, subject);
+  subject = String::Flatten(isolate->factory(), subject);
 
   // Convert {radix} to Int32.
   if (!radix->IsNumber()) {

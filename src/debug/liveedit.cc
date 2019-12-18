@@ -1305,8 +1305,8 @@ bool LiveEdit::RestartFrame(JavaScriptFrame* frame) {
 void LiveEdit::CompareStrings(Isolate* isolate, Handle<String> s1,
                               Handle<String> s2,
                               std::vector<SourceChangeRange>* diffs) {
-  s1 = String::Flatten(isolate, s1);
-  s2 = String::Flatten(isolate, s2);
+  s1 = String::Flatten(isolate->factory(), s1);
+  s2 = String::Flatten(isolate->factory(), s2);
 
   LineEndsWrapper line_ends1(isolate, s1);
   LineEndsWrapper line_ends2(isolate, s2);

@@ -49,7 +49,7 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
         Handle<String> param;
         ASSIGN_RETURN_ON_EXCEPTION(
             isolate, param, Object::ToString(isolate, args.at(i)), Object);
-        param = String::Flatten(isolate, param);
+        param = String::Flatten(isolate->factory(), param);
         builder.AppendString(param);
       }
     }

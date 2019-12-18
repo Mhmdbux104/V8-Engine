@@ -23,8 +23,10 @@
 namespace v8 {
 namespace internal {
 
-Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
-                                   AllocationType allocation) {
+template <typename Factory>
+FactoryHandle<Factory, String> String::SlowFlatten(
+    Factory* factory, FactoryHandle<Factory, ConsString> cons,
+    AllocationType allocation) {
   DCHECK_NE(cons->second().length(), 0);
 
   // TurboFan can create cons strings with empty first parts.
@@ -33,9 +35,9 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     // String::Flatten only in those cases where String::SlowFlatten is not
     // called again.
     if (cons->second().IsConsString() && !cons->second().IsFlat()) {
-      cons = handle(ConsString::cast(cons->second()), isolate);
+      cons = factory->MakeHandle(ConsString::cast(cons->second()));
     } else {
-      return String::Flatten(isolate, handle(cons->second(), isolate));
+      return String::Flatten(factory, factory->MakeHandle(cons->second()));
     }
   }
 
@@ -43,29 +45,34 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
   int length = cons->length();
   allocation =
       ObjectInYoungGeneration(*cons) ? allocation : AllocationType::kOld;
-  Handle<SeqString> result;
+  FactoryHandle<Factory, SeqString> result;
   if (cons->IsOneByteRepresentation()) {
-    Handle<SeqOneByteString> flat =
-        isolate->factory()
-            ->NewRawOneByteString(length, allocation)
-            .ToHandleChecked();
+    FactoryHandle<Factory, SeqOneByteString> flat =
+        factory->NewRawOneByteString(length, allocation).ToHandleChecked();
     DisallowHeapAllocation no_gc;
     WriteToFlat(*cons, flat->GetChars(no_gc), 0, length);
     result = flat;
   } else {
-    Handle<SeqTwoByteString> flat =
-        isolate->factory()
-            ->NewRawTwoByteString(length, allocation)
-            .ToHandleChecked();
+    FactoryHandle<Factory, SeqTwoByteString> flat =
+        factory->NewRawTwoByteString(length, allocation).ToHandleChecked();
     DisallowHeapAllocation no_gc;
     WriteToFlat(*cons, flat->GetChars(no_gc), 0, length);
     result = flat;
   }
   cons->set_first(*result);
-  cons->set_second(ReadOnlyRoots(isolate).empty_string());
+  cons->set_second(factory->read_only_roots().empty_string());
   DCHECK(result->IsFlat());
   return result;
 }
+
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
+    Handle<String> String::SlowFlatten<Factory>(Factory* factory,
+                                                Handle<ConsString> cons,
+                                                AllocationType allocation);
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
+    OffThreadHandle<String> String::SlowFlatten<OffThreadFactory>(
+        OffThreadFactory* factory, OffThreadHandle<ConsString> cons,
+        AllocationType allocation);
 
 namespace {
 
@@ -372,7 +379,7 @@ void String::PrintUC16(std::ostream& os, int start, int end) {  // NOLINT
 // static
 Handle<String> String::Trim(Isolate* isolate, Handle<String> string,
                             TrimMode mode) {
-  string = String::Flatten(isolate, string);
+  string = String::Flatten(isolate->factory(), string);
   int const length = string->length();
 
   // Perform left trimming if requested.
@@ -442,7 +449,7 @@ int ParseDecimalInteger(const uint8_t* s, int from, int to) {
 // static
 Handle<Object> String::ToNumber(Isolate* isolate, Handle<String> subject) {
   // Flatten {subject} string first.
-  subject = String::Flatten(isolate, subject);
+  subject = String::Flatten(isolate->factory(), subject);
 
   // Fast array index case.
   uint32_t index;
@@ -711,7 +718,7 @@ static void CalculateLineEndsImpl(Isolate* isolate, std::vector<int>* line_ends,
 Handle<FixedArray> String::CalculateLineEnds(Isolate* isolate,
                                              Handle<String> src,
                                              bool include_ending_line) {
-  src = Flatten(isolate, src);
+  src = Flatten(isolate->factory(), src);
   // Rough estimate of line count based on a roughly estimated average
   // length of (unpacked) code.
   int line_count_estimate = src->length() >> 4;
@@ -831,8 +838,8 @@ bool String::SlowEquals(Isolate* isolate, Handle<String> one,
   // before we try to flatten the strings.
   if (one->Get(0) != two->Get(0)) return false;
 
-  one = String::Flatten(isolate, one);
-  two = String::Flatten(isolate, two);
+  one = String::Flatten(isolate->factory(), one);
+  two = String::Flatten(isolate->factory(), two);
 
   DisallowHeapAllocation no_gc;
   String::FlatContent flat1 = one->GetFlatContent(no_gc);
@@ -871,8 +878,8 @@ ComparisonResult String::Compare(Isolate* isolate, Handle<String> x,
   }
 
   // Slow case.
-  x = String::Flatten(isolate, x);
-  y = String::Flatten(isolate, y);
+  x = String::Flatten(isolate->factory(), x);
+  y = String::Flatten(isolate->factory(), y);
 
   DisallowHeapAllocation no_gc;
   ComparisonResult result = ComparisonResult::kEqual;
@@ -963,8 +970,8 @@ int String::IndexOf(Isolate* isolate, Handle<String> receiver,
   uint32_t receiver_length = receiver->length();
   if (start_index + search_length > receiver_length) return -1;
 
-  receiver = String::Flatten(isolate, receiver);
-  search = String::Flatten(isolate, search);
+  receiver = String::Flatten(isolate->factory(), receiver);
+  search = String::Flatten(isolate->factory(), search);
 
   DisallowHeapAllocation no_gc;  // ensure vectors stay valid
   // Extract flattened substrings of cons strings before getting encoding.
@@ -992,7 +999,7 @@ MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
   const int replacement_length = replacement->length();
   const int captures_length = match->CaptureCount();
 
-  replacement = String::Flatten(isolate, replacement);
+  replacement = String::Flatten(isolate->factory(), replacement);
 
   Handle<String> dollar_string =
       factory->LookupSingleCharacterStringFromCode('$');
@@ -1224,8 +1231,8 @@ Object String::LastIndexOf(Isolate* isolate, Handle<Object> receiver,
     return Smi::FromInt(start_index);
   }
 
-  receiver_string = String::Flatten(isolate, receiver_string);
-  search_string = String::Flatten(isolate, search_string);
+  receiver_string = String::Flatten(isolate->factory(), receiver_string);
+  search_string = String::Flatten(isolate->factory(), search_string);
 
   int last_index = -1;
   DisallowHeapAllocation no_gc;  // ensure vectors stay valid

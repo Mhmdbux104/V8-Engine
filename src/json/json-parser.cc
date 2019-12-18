@@ -215,7 +215,7 @@ JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source)
     if (parent.IsThinString()) parent = ThinString::cast(parent).actual();
     source_ = handle(parent, isolate);
   } else {
-    source_ = String::Flatten(isolate, source);
+    source_ = String::Flatten(isolate->factory(), source);
   }
 
   if (StringShape(*source_).IsExternal()) {
