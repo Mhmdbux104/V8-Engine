@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96e6af48_43d69fa7",
+        "filename": "src/compiler/diamond.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:34:59Z",
+      "side": 1,
+      "message": "What is a diamond?\nbranch -\u003e {if_true, if_false} -\u003e merge\n\nSo what is half a diamond?\nbranch -\u003e {if_true, if_false}\n\nIn my head, this makes sense. Otherwise we would have to call the {Diamond} a {BranchAndMergeGenerator}.\n\nHow strong to you feel about this?",
+      "parentUuid": "322762dd_c05df9e0",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "79da68c820f0ce2667d913f6f01c8e7d938ec01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d247c63e_af327ded",
         "filename": "src/compiler/diamond.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "79da68c820f0ce2667d913f6f01c8e7d938ec01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a6a86e_ea5698af",
+        "filename": "src/compiler/diamond.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:34:59Z",
+      "side": 1,
+      "message": "Ack, I looked into cleaning this up, but {Chain} is not always called right after the constructor (though it is in most cases).\nSo I thought I leave this as a separate cleanup.",
+      "parentUuid": "d247c63e_af327ded",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "79da68c820f0ce2667d913f6f01c8e7d938ec01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
