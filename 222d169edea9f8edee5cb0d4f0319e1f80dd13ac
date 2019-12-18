@@ -82,6 +82,29 @@
     },
     {
       "key": {
+        "uuid": "cf3ca217_0f42a286",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:16:22Z",
+      "side": 1,
+      "message": "Note, this seems to be hard-coded to you specific output directory name. That doesn\u0027t work if the output dir is called differently.",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db945973_68e44dfc",
         "filename": "tools/compare_torque_output.py",
         "patchSetId": 6
