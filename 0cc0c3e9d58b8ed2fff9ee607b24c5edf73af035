@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04f1a433_c8f52b69",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:23:55Z",
+      "side": 1,
+      "message": "this creates another temporary copy of the {waek_ptr}. Either\n1) add another {std::move} move, or\n2) make the {weak_ptr} variable a {base::Optional} already, or\n3) just construct the value in-place with {std::move}:\nnative_module_cache_.emplace(wire_bytes, base::optional\u003cstd::weak_ptr\u003cNativeModule\u003e\u003e(std::move(native_module)));\n\nLet me know if this does not work as intended, and we can have a look together.",
+      "range": {
+        "startLine": 732,
+        "startChar": 64,
+        "endLine": 732,
+        "endChar": 72
+      },
+      "revId": "0cc0c3e9d58b8ed2fff9ee607b24c5edf73af035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae34d0a1_960f40e3",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:23:55Z",
+      "side": 1,
+      "message": "nit: Please drop this \"mutable\". If it\u0027s needed, add it to the fields in {DecodedFunctionNames} (and make the {Lookup} function const).",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 9
+      },
+      "revId": "0cc0c3e9d58b8ed2fff9ee607b24c5edf73af035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
