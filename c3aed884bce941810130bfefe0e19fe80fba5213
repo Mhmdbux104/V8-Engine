@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9938e23_91c700c0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-18T14:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d9249a_99afcde6",
+      "range": {
+        "startLine": 163,
+        "startChar": 21,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6b5d0ee_1ef45784",
         "filename": "src/builtins/base.tq",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e676fbcd_0b45e05a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-18T14:14:26Z",
+      "side": 1,
+      "message": "As dicussed offline: Doing this in a follow up CL.",
+      "parentUuid": "d6b5d0ee_1ef45784",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 5
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2cace054_57ffa870",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-18T14:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b650fed5_b3e8210e",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "174e6439_6791eebb",
         "filename": "src/torque/declarations.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4428e537_5f6432f1",
+        "filename": "src/torque/declarations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-18T14:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174e6439_6791eebb",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6d1ef554_6d2903c0",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-18T14:14:26Z",
+      "side": 1,
+      "message": "Removed this feature.",
+      "parentUuid": "2410c6f2_a82e3ee7",
+      "range": {
+        "startLine": 2311,
+        "startChar": 35,
+        "endLine": 2312,
+        "endChar": 78
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a98e4d66_2283d9a5",
         "filename": "src/torque/types.h",
         "patchSetId": 3
@@ -131,6 +251,24 @@
       "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035b2932_db0d2cc2",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-18T14:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98e4d66_2283d9a5",
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +292,30 @@
       "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d9a3b2_0162ae38",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-18T14:14:26Z",
+      "side": 1,
+      "message": "IsConstexpr() is virtual and so calling it from the constructor is a good start for introducing a bug. I was about to change it to non-virtual but Seth\u0027s bitfield CL made it more difficult, so I kept it for now. I rephrased the DCHECKS here though, to make it more readable.",
+      "parentUuid": "559cbd07_7030042f",
+      "range": {
+        "startLine": 285,
+        "startChar": 15,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "c3aed884bce941810130bfefe0e19fe80fba5213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
