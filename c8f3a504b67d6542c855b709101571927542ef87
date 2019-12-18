@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3508719a_a7acfed4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-12-18T18:57:18Z",
+      "side": 1,
+      "message": "Style suggestion: Make this \u0027size_t rv \u003d 0;\u0027 and assign result of fwrite, and compare !\u003d 1 below to for the error case.",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 20
+      },
+      "revId": "c8f3a504b67d6542c855b709101571927542ef87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
