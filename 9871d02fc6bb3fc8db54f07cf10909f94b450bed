@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4c26ddf_f3843419",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-12-18T08:58:28Z",
+      "side": 1,
+      "message": "Thank goodness for macros!",
+      "revId": "9871d02fc6bb3fc8db54f07cf10909f94b450bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4c0d36_7156d303",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5145,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-12-18T08:58:28Z",
+      "side": 1,
+      "message": "I think it makes sense to remove GetData() then, if we no longer have the idea that we can expect it to work in kSerialized broker mode. I don\u0027t think there are any other calls to it.",
+      "revId": "9871d02fc6bb3fc8db54f07cf10909f94b450bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
