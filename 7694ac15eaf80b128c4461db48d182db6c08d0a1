@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58128c52_d345781a",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-18T03:31:33Z",
+      "side": 1,
+      "message": "Totally agree 😊",
+      "parentUuid": "b55e983a_03842e72",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f44c044_9689fa2b",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "372e83ad_7e22b8ec",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-18T03:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f44c044_9689fa2b",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44c51526_670c2c2d",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2019-12-17T09:03:40Z",
       "side": 1,
       "message": "This needs to be protected by some lock, probably the {allocation_mutex_}, since we already hold this when reading this flag.\nNote that tier-up might still be running when the debugger is getting enabled, hence the flag would be modified concurrently while other threads read it.",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4846c5f2_706f691e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-18T03:31:33Z",
+      "side": 1,
+      "message": "I\u0027m not so sure about this {allocation_mutex_}. Could you look at PS3 and let me know.",
+      "parentUuid": "44c51526_670c2c2d",
       "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -124,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "9202c8e1_0a3b2fa5",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-18T03:31:33Z",
+      "side": 1,
+      "message": "Thanks for the knowledge 😊",
+      "parentUuid": "64f22bd5_1d7dab15",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88381f64_d4a86b6a",
         "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
         "patchSetId": 2
@@ -138,6 +210,24 @@
       "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6e1184_7224295c",
+        "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-18T03:31:33Z",
+      "side": 1,
+      "message": "You are right. I changed it to do tier up first to make sure Turbofan finished.",
+      "parentUuid": "88381f64_d4a86b6a",
+      "revId": "7694ac15eaf80b128c4461db48d182db6c08d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
