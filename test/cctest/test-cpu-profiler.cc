@@ -200,19 +200,18 @@ TEST(CodeEvents) {
   processor->StopSynchronously();
 
   // Check the state of profile generator.
-  CodeEntry* aaa =
-      generator->code_map()->FindEntry(aaa_code.InstructionStart());
+  auto aaa = generator->code_map()->FindEntry(aaa_code.InstructionStart());
   CHECK(aaa);
   CHECK_EQ(0, strcmp(aaa_str, aaa->name()));
 
-  CodeEntry* comment =
+  auto comment =
       generator->code_map()->FindEntry(comment_code.InstructionStart());
   CHECK(comment);
   CHECK_EQ(0, strcmp("comment", comment->name()));
 
   CHECK(!generator->code_map()->FindEntry(comment2_code.InstructionStart()));
 
-  CodeEntry* comment2 =
+  auto comment2 =
       generator->code_map()->FindEntry(moved_code.InstructionStart());
   CHECK(comment2);
   CHECK_EQ(0, strcmp("comment2", comment2->name()));
@@ -1208,7 +1207,7 @@ static void TickLines(bool optimize) {
   CHECK(profile);
 
   // Check the state of profile generator.
-  CodeEntry* func_entry = generator->code_map()->FindEntry(code_address);
+  auto func_entry = generator->code_map()->FindEntry(code_address);
   CHECK(func_entry);
   CHECK_EQ(0, strcmp(func_name, func_entry->name()));
   const i::SourcePositionTable* line_info = func_entry->line_info();
@@ -3604,6 +3603,22 @@ TEST(ContextFilterMovedNativeContext) {
         FindChild(start_node, "CallCollectSample");
     CHECK(callback_node);
   }
+}
+
+// Tests that the profiler thread discards CodeEntry objects that are freed.
+TEST(ClearCodeEvents) {
+  LocalContext env;
+  v8::HandleScope scope(env->GetIsolate());
+
+  v8::CpuProfiler* profiler =
+      v8::CpuProfiler::New(env->GetIsolate(), kDebugNaming, kEagerLogging);
+
+  CcTest::CollectAllGarbage();
+  // Compile a new unused function that will be collected on the next GC.
+  CompileRun("eval('(function test_should_be_freed() {})();');");
+  CcTest::CollectAllGarbage();
+
+  USE(profiler);
 }
 
 enum class EntryCountMode { kAll, kOnlyInlined };

@@ -16,6 +16,7 @@
 #include "src/handles/maybe-handles.h"
 #include "src/libsampler/sampler.h"
 #include "src/profiler/circular-queue.h"
+#include "src/profiler/profiler-heap-tracker.h"
 #include "src/profiler/profiler-listener.h"
 #include "src/profiler/tick-sample.h"
 #include "src/utils/allocation.h"
@@ -36,7 +37,8 @@ class ProfileGenerator;
   V(CODE_MOVE, CodeMoveEventRecord)              \
   V(CODE_DISABLE_OPT, CodeDisableOptEventRecord) \
   V(CODE_DEOPT, CodeDeoptEventRecord)            \
-  V(REPORT_BUILTIN, ReportBuiltinEventRecord)
+  V(REPORT_BUILTIN, ReportBuiltinEventRecord)    \
+  V(REPORT_FREE_REGIONS, ReportFreeRegionsEventRecord)
 
 #define VM_EVENTS_TYPE_LIST(V) \
   CODE_EVENTS_TYPE_LIST(V)     \
@@ -110,6 +112,13 @@ class NativeContextMoveEventRecord : public CodeEventRecord {
   Address to_address;
 };
 
+class ReportFreeRegionsEventRecord : public CodeEventRecord {
+ public:
+  std::shared_ptr<FreeRegionList const>* regions;
+
+  V8_INLINE void UpdateCodeMap(CodeMap* code_map);
+};
+
 class TickSampleEventRecord {
  public:
   // The parameterless constructor is used when we dequeue data from
@@ -140,12 +149,14 @@ class CodeEventsContainer {
 // logging to a given ProfilerListener.
 class ProfilingScope {
  public:
-  ProfilingScope(Isolate* isolate, ProfilerListener* listener);
+  ProfilingScope(Isolate* isolate, ProfilerListener* listener,
+                 ProfilerHeapObserver* heap_observer);
   ~ProfilingScope();
 
  private:
   Isolate* const isolate_;
   ProfilerListener* const listener_;
+  ProfilerHeapObserver* const heap_observer_;
 };
 
 class ProfilerCodeObserver;
@@ -245,11 +256,14 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
 // Builds and maintains a CodeMap tracking code objects on the VM heap. While
 // alive, logs generated code, callbacks, and builtins from the isolate.
 // Redirects events to the profiler events processor when present.
-class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver {
+class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver,
+                                               public ProfilerHeapObserver {
  public:
   explicit ProfilerCodeObserver(Isolate*);
 
   void CodeEventHandler(const CodeEventsContainer& evt_rec) override;
+
+  void OnRegionsFreed(std::shared_ptr<FreeRegionList const> regions) override;
 
   CodeMap* code_map() { return &code_map_; }
 
@@ -274,6 +288,7 @@ class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver {
   Isolate* const isolate_;
   CodeMap code_map_;
   ProfilerEventsProcessor* processor_;
+  base::Mutex code_mutex_;
 };
 
 class V8_EXPORT_PRIVATE CpuProfiler {

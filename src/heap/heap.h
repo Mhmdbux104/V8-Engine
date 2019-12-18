@@ -28,6 +28,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/string-table.h"
 #include "src/objects/visitors.h"
+#include "src/profiler/profiler-heap-tracker.h"
 #include "src/roots/roots.h"
 #include "src/utils/allocation.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"
@@ -1383,6 +1384,10 @@ class Heap {
 
   static Isolate* GetIsolateFromWritableObject(HeapObject object);
 
+  ProfilerHeapTracker* profiler_heap_tracker() {
+    return &profiler_heap_tracker_;
+  }
+
  private:
   using ExternalStringTableUpdaterCallback = String (*)(Heap* heap,
                                                         FullObjectSlot pointer);
@@ -2103,6 +2108,10 @@ class Heap {
   std::vector<HeapObjectAllocationTracker*> allocation_trackers_;
 
   std::unique_ptr<third_party_heap::Heap> tp_heap_;
+
+  // The CPU profiler keeps proxy objects for BytecodeArray and Code instances
+  // on the heap, which should be cleared during GC.
+  ProfilerHeapTracker profiler_heap_tracker_;
 
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;

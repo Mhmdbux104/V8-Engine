@@ -47,13 +47,16 @@ class CpuSampler : public sampler::Sampler {
   SamplingEventsProcessor* processor_;
 };
 
-ProfilingScope::ProfilingScope(Isolate* isolate, ProfilerListener* listener)
-    : isolate_(isolate), listener_(listener) {
+ProfilingScope::ProfilingScope(Isolate* isolate, ProfilerListener* listener,
+                               ProfilerHeapObserver* heap_observer)
+    : isolate_(isolate), listener_(listener), heap_observer_(heap_observer) {
   size_t profiler_count = isolate_->num_cpu_profilers();
   profiler_count++;
   isolate_->set_num_cpu_profilers(profiler_count);
   isolate_->set_is_profiling(true);
   isolate_->wasm_engine()->EnableCodeLogging(isolate_);
+
+  isolate_->heap()->profiler_heap_tracker()->AddObserver(heap_observer);
 
   Logger* logger = isolate_->logger();
   logger->AddCodeEventListener(listener_);
@@ -69,6 +72,7 @@ ProfilingScope::ProfilingScope(Isolate* isolate, ProfilerListener* listener)
 }
 
 ProfilingScope::~ProfilingScope() {
+  isolate_->heap()->profiler_heap_tracker()->RemoveObserver(heap_observer_);
   isolate_->logger()->RemoveCodeEventListener(listener_);
 
   size_t profiler_count = isolate_->num_cpu_profilers();
@@ -182,6 +186,7 @@ void ProfilerEventsProcessor::CodeEventHandler(
     case CodeEventRecord::CODE_MOVE:
     case CodeEventRecord::CODE_DISABLE_OPT:
     case CodeEventRecord::NATIVE_CONTEXT_MOVE:
+    case CodeEventRecord::REPORT_FREE_REGIONS:
       Enqueue(evt_rec);
       break;
     case CodeEventRecord::CODE_DEOPT: {
@@ -313,8 +318,20 @@ void ProfilerCodeObserver::CodeEventHandler(
   CodeEventHandlerInternal(evt_rec);
 }
 
+void ProfilerCodeObserver::OnRegionsFreed(
+    std::shared_ptr<FreeRegionList const> regions) {
+  CodeEventsContainer evt_rec(CodeEventRecord::REPORT_FREE_REGIONS);
+  auto& rec = evt_rec.ReportFreeRegionsEventRecord_;
+  rec.regions = new std::shared_ptr<FreeRegionList const>(regions);
+  CodeEventHandler(evt_rec);
+}
+
 void ProfilerCodeObserver::CodeEventHandlerInternal(
     const CodeEventsContainer& evt_rec) {
+  // Lock, since we might receive code events from a background sweeper thread
+  // when handling freed pages.
+  base::MutexGuard guard(&code_mutex_);
+
   CodeEventsContainer record = evt_rec;
   switch (evt_rec.generic.type) {
 #define PROFILER_TYPE_CASE(type, clss)        \
@@ -335,8 +352,8 @@ void ProfilerCodeObserver::CreateEntriesForRuntimeCallStats() {
   for (int i = 0; i < RuntimeCallStats::kNumberOfCounters; ++i) {
     RuntimeCallCounter* counter = rcs->GetCounter(i);
     DCHECK(counter->name());
-    auto entry = new CodeEntry(CodeEventListener::FUNCTION_TAG, counter->name(),
-                               "native V8Runtime");
+    auto entry = std::make_shared<CodeEntry>(
+        CodeEventListener::FUNCTION_TAG, counter->name(), "native V8Runtime");
     code_map_.AddCode(reinterpret_cast<Address>(counter), entry, 1);
   }
 }
@@ -474,7 +491,7 @@ void CpuProfiler::EnableLogging() {
         new ProfilerListener(isolate_, &code_observer_, naming_mode_));
   }
   profiling_scope_.reset(
-      new ProfilingScope(isolate_, profiler_listener_.get()));
+      new ProfilingScope(isolate_, profiler_listener_.get(), &code_observer_));
 }
 
 void CpuProfiler::DisableLogging() {

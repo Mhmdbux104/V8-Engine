@@ -85,15 +85,13 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
 
 namespace {
 
-CodeEntry* GetOrInsertCachedEntry(
-    std::unordered_set<std::unique_ptr<CodeEntry>, CodeEntry::Hasher,
+void CacheEntry(
+    std::unordered_set<std::shared_ptr<CodeEntry>, CodeEntry::Hasher,
                        CodeEntry::Equals>* entries,
-    std::unique_ptr<CodeEntry> search_value) {
+    std::shared_ptr<CodeEntry> search_value) {
   auto it = entries->find(search_value);
-  if (it != entries->end()) return it->get();
-  CodeEntry* ret = search_value.get();
-  entries->insert(std::move(search_value));
-  return ret;
+  if (it != entries->end()) return;
+  entries->insert(search_value);
 }
 
 }  // namespace
@@ -107,7 +105,7 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   rec->instruction_start = abstract_code.InstructionStart();
   std::unique_ptr<SourcePositionTable> line_table;
   std::unordered_map<int, std::vector<CodeEntryAndLineNumber>> inline_stacks;
-  std::unordered_set<std::unique_ptr<CodeEntry>, CodeEntry::Hasher,
+  std::unordered_set<std::shared_ptr<CodeEntry>, CodeEntry::Hasher,
                      CodeEntry::Equals>
       cached_inline_entries;
   bool is_shared_cross_origin = false;
@@ -168,7 +166,7 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
               SourcePosition(pos_info.shared->StartPosition()),
               pos_info.shared);
 
-          std::unique_ptr<CodeEntry> inline_entry = std::make_unique<CodeEntry>(
+          std::shared_ptr<CodeEntry> inline_entry = std::make_shared<CodeEntry>(
               tag, GetFunctionName(*pos_info.shared), resource_name,
               start_pos_info.line + 1, start_pos_info.column + 1, nullptr,
               code.InstructionStart(), inline_is_shared_cross_origin);
@@ -176,10 +174,9 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
 
           // Create a canonical CodeEntry for each inlined frame and then re-use
           // them for subsequent inline stacks to avoid a lot of duplication.
-          CodeEntry* cached_entry = GetOrInsertCachedEntry(
-              &cached_inline_entries, std::move(inline_entry));
+          CacheEntry(&cached_inline_entries, inline_entry);
 
-          inline_stack.push_back({cached_entry, line_number});
+          inline_stack.push_back({inline_entry, line_number});
         }
         DCHECK(!inline_stack.empty());
         inline_stacks.emplace(inlining_id, std::move(inline_stack));

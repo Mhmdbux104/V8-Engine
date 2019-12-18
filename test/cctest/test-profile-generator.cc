@@ -45,42 +45,46 @@ TEST(ProfileNodeFindOrAddChild) {
   CcTest::InitializeVM();
   ProfileTree tree(CcTest::i_isolate());
   ProfileNode* node = tree.root();
-  CodeEntry entry1(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  ProfileNode* childNode1 = node->FindOrAddChild(&entry1);
+  auto entry1 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  ProfileNode* childNode1 = node->FindOrAddChild(entry1);
   CHECK(childNode1);
-  CHECK_EQ(childNode1, node->FindOrAddChild(&entry1));
-  CodeEntry entry2(i::CodeEventListener::FUNCTION_TAG, "bbb");
-  ProfileNode* childNode2 = node->FindOrAddChild(&entry2);
+  CHECK_EQ(childNode1, node->FindOrAddChild(entry1));
+  auto entry2 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  ProfileNode* childNode2 = node->FindOrAddChild(entry2);
   CHECK(childNode2);
   CHECK_NE(childNode1, childNode2);
-  CHECK_EQ(childNode1, node->FindOrAddChild(&entry1));
-  CHECK_EQ(childNode2, node->FindOrAddChild(&entry2));
-  CodeEntry entry3(i::CodeEventListener::FUNCTION_TAG, "ccc");
-  ProfileNode* childNode3 = node->FindOrAddChild(&entry3);
+  CHECK_EQ(childNode1, node->FindOrAddChild(entry1));
+  CHECK_EQ(childNode2, node->FindOrAddChild(entry2));
+  auto entry3 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "ccc");
+  ProfileNode* childNode3 = node->FindOrAddChild(entry3);
   CHECK(childNode3);
   CHECK_NE(childNode1, childNode3);
   CHECK_NE(childNode2, childNode3);
-  CHECK_EQ(childNode1, node->FindOrAddChild(&entry1));
-  CHECK_EQ(childNode2, node->FindOrAddChild(&entry2));
-  CHECK_EQ(childNode3, node->FindOrAddChild(&entry3));
+  CHECK_EQ(childNode1, node->FindOrAddChild(entry1));
+  CHECK_EQ(childNode2, node->FindOrAddChild(entry2));
+  CHECK_EQ(childNode3, node->FindOrAddChild(entry3));
 }
 
 TEST(ProfileNodeFindOrAddChildWithLineNumber) {
   CcTest::InitializeVM();
   ProfileTree tree(CcTest::i_isolate());
   ProfileNode* root = tree.root();
-  CodeEntry a(i::CodeEventListener::FUNCTION_TAG, "a");
-  ProfileNode* a_node = root->FindOrAddChild(&a, -1);
+  auto a = std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "a");
+  ProfileNode* a_node = root->FindOrAddChild(a, -1);
 
   // a --(22)--> child1
   //   --(23)--> child1
 
-  CodeEntry child1(i::CodeEventListener::FUNCTION_TAG, "child1");
-  ProfileNode* child1_node = a_node->FindOrAddChild(&child1, 22);
+  auto child1 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "child1");
+  auto child1_node = a_node->FindOrAddChild(child1, 22);
   CHECK(child1_node);
-  CHECK_EQ(child1_node, a_node->FindOrAddChild(&child1, 22));
+  CHECK_EQ(child1_node, a_node->FindOrAddChild(child1, 22));
 
-  ProfileNode* child2_node = a_node->FindOrAddChild(&child1, 23);
+  auto child2_node = a_node->FindOrAddChild(child1, 23);
   CHECK(child2_node);
   CHECK_NE(child1_node, child2_node);
 }
@@ -90,16 +94,19 @@ TEST(ProfileNodeFindOrAddChildForSameFunction) {
   const char* aaa = "aaa";
   ProfileTree tree(CcTest::i_isolate());
   ProfileNode* node = tree.root();
-  CodeEntry entry1(i::CodeEventListener::FUNCTION_TAG, aaa);
-  ProfileNode* childNode1 = node->FindOrAddChild(&entry1);
+  auto entry1 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, aaa);
+  ProfileNode* childNode1 = node->FindOrAddChild(entry1);
   CHECK(childNode1);
-  CHECK_EQ(childNode1, node->FindOrAddChild(&entry1));
+  CHECK_EQ(childNode1, node->FindOrAddChild(entry1));
   // The same function again.
-  CodeEntry entry2(i::CodeEventListener::FUNCTION_TAG, aaa);
-  CHECK_EQ(childNode1, node->FindOrAddChild(&entry2));
+  auto entry2 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, aaa);
+  CHECK_EQ(childNode1, node->FindOrAddChild(entry2));
   // Now with a different security token.
-  CodeEntry entry3(i::CodeEventListener::FUNCTION_TAG, aaa);
-  CHECK_EQ(childNode1, node->FindOrAddChild(&entry3));
+  auto entry3 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, aaa);
+  CHECK_EQ(childNode1, node->FindOrAddChild(entry3));
 }
 
 
@@ -110,16 +117,17 @@ class ProfileTreeTestHelper {
   explicit ProfileTreeTestHelper(const ProfileTree* tree)
       : tree_(tree) { }
 
-  ProfileNode* Walk(CodeEntry* entry1, CodeEntry* entry2 = nullptr,
-                    CodeEntry* entry3 = nullptr) {
+  ProfileNode* Walk(std::shared_ptr<CodeEntry> entry1,
+                    std::shared_ptr<CodeEntry> entry2 = nullptr,
+                    std::shared_ptr<CodeEntry> entry3 = nullptr) {
     ProfileNode* node = tree_->root();
     node = node->FindChild(entry1);
     if (node == nullptr) return nullptr;
-    if (entry2 != nullptr) {
+    if (entry2) {
       node = node->FindChild(entry2);
       if (node == nullptr) return nullptr;
     }
-    if (entry3 != nullptr) {
+    if (entry3) {
       node = node->FindChild(entry3);
     }
     return node;
@@ -134,59 +142,64 @@ class ProfileTreeTestHelper {
 
 TEST(ProfileTreeAddPathFromEnd) {
   CcTest::InitializeVM();
-  CodeEntry entry1(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  CodeEntry entry2(i::CodeEventListener::FUNCTION_TAG, "bbb");
-  CodeEntry entry3(i::CodeEventListener::FUNCTION_TAG, "ccc");
+  auto entry1 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  auto entry2 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  auto entry3 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "ccc");
   ProfileTree tree(CcTest::i_isolate());
   ProfileTreeTestHelper helper(&tree);
-  CHECK(!helper.Walk(&entry1));
-  CHECK(!helper.Walk(&entry2));
-  CHECK(!helper.Walk(&entry3));
+  CHECK(!helper.Walk(entry1));
+  CHECK(!helper.Walk(entry2));
+  CHECK(!helper.Walk(entry3));
 
-  CodeEntry* path[] = {nullptr, &entry3, nullptr, &entry2,
-                       nullptr, nullptr, &entry1, nullptr};
-  std::vector<CodeEntry*> path_vec(path, path + arraysize(path));
+  std::shared_ptr<CodeEntry> path[] = {nullptr, entry3,  nullptr, entry2,
+                                       nullptr, nullptr, entry1,  nullptr};
+  std::vector<std::shared_ptr<CodeEntry>> path_vec(path,
+                                                   path + arraysize(path));
   tree.AddPathFromEnd(path_vec);
-  CHECK(!helper.Walk(&entry2));
-  CHECK(!helper.Walk(&entry3));
-  ProfileNode* node1 = helper.Walk(&entry1);
+  CHECK(!helper.Walk(entry2));
+  CHECK(!helper.Walk(entry3));
+  ProfileNode* node1 = helper.Walk(entry1);
   CHECK(node1);
   CHECK_EQ(0u, node1->self_ticks());
-  CHECK(!helper.Walk(&entry1, &entry1));
-  CHECK(!helper.Walk(&entry1, &entry3));
-  ProfileNode* node2 = helper.Walk(&entry1, &entry2);
+  CHECK(!helper.Walk(entry1, entry1));
+  CHECK(!helper.Walk(entry1, entry3));
+  ProfileNode* node2 = helper.Walk(entry1, entry2);
   CHECK(node2);
   CHECK_NE(node1, node2);
   CHECK_EQ(0u, node2->self_ticks());
-  CHECK(!helper.Walk(&entry1, &entry2, &entry1));
-  CHECK(!helper.Walk(&entry1, &entry2, &entry2));
-  ProfileNode* node3 = helper.Walk(&entry1, &entry2, &entry3);
+  CHECK(!helper.Walk(entry1, entry2, entry1));
+  CHECK(!helper.Walk(entry1, entry2, entry2));
+  ProfileNode* node3 = helper.Walk(entry1, entry2, entry3);
   CHECK(node3);
   CHECK_NE(node1, node3);
   CHECK_NE(node2, node3);
   CHECK_EQ(1u, node3->self_ticks());
 
   tree.AddPathFromEnd(path_vec);
-  CHECK_EQ(node1, helper.Walk(&entry1));
-  CHECK_EQ(node2, helper.Walk(&entry1, &entry2));
-  CHECK_EQ(node3, helper.Walk(&entry1, &entry2, &entry3));
+  CHECK_EQ(node1, helper.Walk(entry1));
+  CHECK_EQ(node2, helper.Walk(entry1, entry2));
+  CHECK_EQ(node3, helper.Walk(entry1, entry2, entry3));
   CHECK_EQ(0u, node1->self_ticks());
   CHECK_EQ(0u, node2->self_ticks());
   CHECK_EQ(2u, node3->self_ticks());
 
-  CodeEntry* path2[] = {&entry2, &entry2, &entry1};
-  std::vector<CodeEntry*> path2_vec(path2, path2 + arraysize(path2));
+  std::shared_ptr<CodeEntry> path2[] = {entry2, entry2, entry1};
+  std::vector<std::shared_ptr<CodeEntry>> path2_vec(path2,
+                                                    path2 + arraysize(path2));
   tree.AddPathFromEnd(path2_vec);
-  CHECK(!helper.Walk(&entry2));
-  CHECK(!helper.Walk(&entry3));
-  CHECK_EQ(node1, helper.Walk(&entry1));
-  CHECK(!helper.Walk(&entry1, &entry1));
-  CHECK(!helper.Walk(&entry1, &entry3));
-  CHECK_EQ(node2, helper.Walk(&entry1, &entry2));
-  CHECK(!helper.Walk(&entry1, &entry2, &entry1));
-  CHECK_EQ(node3, helper.Walk(&entry1, &entry2, &entry3));
+  CHECK(!helper.Walk(entry2));
+  CHECK(!helper.Walk(entry3));
+  CHECK_EQ(node1, helper.Walk(entry1));
+  CHECK(!helper.Walk(entry1, entry1));
+  CHECK(!helper.Walk(entry1, entry3));
+  CHECK_EQ(node2, helper.Walk(entry1, entry2));
+  CHECK(!helper.Walk(entry1, entry2, entry1));
+  CHECK_EQ(node3, helper.Walk(entry1, entry2, entry3));
   CHECK_EQ(2u, node3->self_ticks());
-  ProfileNode* node4 = helper.Walk(&entry1, &entry2, &entry2);
+  ProfileNode* node4 = helper.Walk(entry1, entry2, entry2);
   CHECK(node4);
   CHECK_NE(node3, node4);
   CHECK_EQ(1u, node4->self_ticks());
@@ -194,27 +207,27 @@ TEST(ProfileTreeAddPathFromEnd) {
 
 TEST(ProfileTreeAddPathFromEndWithLineNumbers) {
   CcTest::InitializeVM();
-  CodeEntry a(i::CodeEventListener::FUNCTION_TAG, "a");
-  CodeEntry b(i::CodeEventListener::FUNCTION_TAG, "b");
-  CodeEntry c(i::CodeEventListener::FUNCTION_TAG, "c");
+  auto a = std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "a");
+  auto b = std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "b");
+  auto c = std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "c");
   ProfileTree tree(CcTest::i_isolate());
   ProfileTreeTestHelper helper(&tree);
 
-  ProfileStackTrace path = {{{&c, 5}, kNullAddress, false},
-                            {{&b, 3}, kNullAddress, false},
-                            {{&a, 1}, kNullAddress, false}};
+  ProfileStackTrace path = {{{c, 5}, kNullAddress, false},
+                            {{b, 3}, kNullAddress, false},
+                            {{a, 1}, kNullAddress, false}};
   tree.AddPathFromEnd(path, v8::CpuProfileNode::kNoLineNumberInfo, true,
                       v8::CpuProfilingMode::kCallerLineNumbers);
 
   ProfileNode* a_node =
-      tree.root()->FindChild(&a, v8::CpuProfileNode::kNoLineNumberInfo);
+      tree.root()->FindChild(a, v8::CpuProfileNode::kNoLineNumberInfo);
   tree.Print();
   CHECK(a_node);
 
-  ProfileNode* b_node = a_node->FindChild(&b, 1);
+  ProfileNode* b_node = a_node->FindChild(b, 1);
   CHECK(b_node);
 
-  ProfileNode* c_node = b_node->FindChild(&c, 3);
+  ProfileNode* c_node = b_node->FindChild(c, 3);
   CHECK(c_node);
 }
 
@@ -225,24 +238,27 @@ TEST(ProfileTreeCalculateTotalTicks) {
   empty_tree.root()->IncrementSelfTicks();
   CHECK_EQ(1u, empty_tree.root()->self_ticks());
 
-  CodeEntry entry1(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  CodeEntry* e1_path[] = {&entry1};
-  std::vector<CodeEntry*> e1_path_vec(e1_path, e1_path + arraysize(e1_path));
+  auto entry1 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  std::shared_ptr<CodeEntry> e1_path[] = {entry1};
+  std::vector<std::shared_ptr<CodeEntry>> e1_path_vec(
+      e1_path, e1_path + arraysize(e1_path));
 
   ProfileTree single_child_tree(CcTest::i_isolate());
   single_child_tree.AddPathFromEnd(e1_path_vec);
   single_child_tree.root()->IncrementSelfTicks();
   CHECK_EQ(1u, single_child_tree.root()->self_ticks());
   ProfileTreeTestHelper single_child_helper(&single_child_tree);
-  ProfileNode* node1 = single_child_helper.Walk(&entry1);
+  ProfileNode* node1 = single_child_helper.Walk(entry1);
   CHECK(node1);
   CHECK_EQ(1u, single_child_tree.root()->self_ticks());
   CHECK_EQ(1u, node1->self_ticks());
 
-  CodeEntry entry2(i::CodeEventListener::FUNCTION_TAG, "bbb");
-  CodeEntry* e2_e1_path[] = {&entry2, &entry1};
-  std::vector<CodeEntry*> e2_e1_path_vec(e2_e1_path,
-                                         e2_e1_path + arraysize(e2_e1_path));
+  auto entry2 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  std::shared_ptr<CodeEntry> e2_e1_path[] = {entry2, entry1};
+  std::vector<std::shared_ptr<CodeEntry>> e2_e1_path_vec(
+      e2_e1_path, e2_e1_path + arraysize(e2_e1_path));
 
   ProfileTree flat_tree(CcTest::i_isolate());
   ProfileTreeTestHelper flat_helper(&flat_tree);
@@ -253,21 +269,24 @@ TEST(ProfileTreeCalculateTotalTicks) {
   flat_tree.AddPathFromEnd(e2_e1_path_vec);
   // Results in {root,0,0} -> {entry1,0,2} -> {entry2,0,3}
   CHECK_EQ(0u, flat_tree.root()->self_ticks());
-  node1 = flat_helper.Walk(&entry1);
+  node1 = flat_helper.Walk(entry1);
   CHECK(node1);
   CHECK_EQ(2u, node1->self_ticks());
-  ProfileNode* node2 = flat_helper.Walk(&entry1, &entry2);
+  ProfileNode* node2 = flat_helper.Walk(entry1, entry2);
   CHECK(node2);
   CHECK_EQ(3u, node2->self_ticks());
   // Must calculate {root,5,0} -> {entry1,5,2} -> {entry2,3,3}
   CHECK_EQ(0u, flat_tree.root()->self_ticks());
   CHECK_EQ(2u, node1->self_ticks());
 
-  CodeEntry* e2_path[] = {&entry2};
-  std::vector<CodeEntry*> e2_path_vec(e2_path, e2_path + arraysize(e2_path));
-  CodeEntry entry3(i::CodeEventListener::FUNCTION_TAG, "ccc");
-  CodeEntry* e3_path[] = {&entry3};
-  std::vector<CodeEntry*> e3_path_vec(e3_path, e3_path + arraysize(e3_path));
+  std::shared_ptr<CodeEntry> e2_path[] = {entry2};
+  std::vector<std::shared_ptr<CodeEntry>> e2_path_vec(
+      e2_path, e2_path + arraysize(e2_path));
+  auto entry3 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "ccc");
+  std::shared_ptr<CodeEntry> e3_path[] = {entry3};
+  std::vector<std::shared_ptr<CodeEntry>> e3_path_vec(
+      e3_path, e3_path + arraysize(e3_path));
 
   ProfileTree wide_tree(CcTest::i_isolate());
   ProfileTreeTestHelper wide_helper(&wide_tree);
@@ -285,16 +304,16 @@ TEST(ProfileTreeCalculateTotalTicks) {
   //            {root,0,0} -> {entry2,0,3}
   //                       -> {entry3,0,4}
   CHECK_EQ(0u, wide_tree.root()->self_ticks());
-  node1 = wide_helper.Walk(&entry1);
+  node1 = wide_helper.Walk(entry1);
   CHECK(node1);
   CHECK_EQ(2u, node1->self_ticks());
-  ProfileNode* node1_2 = wide_helper.Walk(&entry1, &entry2);
+  ProfileNode* node1_2 = wide_helper.Walk(entry1, entry2);
   CHECK(node1_2);
   CHECK_EQ(1u, node1_2->self_ticks());
-  node2 = wide_helper.Walk(&entry2);
+  node2 = wide_helper.Walk(entry2);
   CHECK(node2);
   CHECK_EQ(3u, node2->self_ticks());
-  ProfileNode* node3 = wide_helper.Walk(&entry3);
+  ProfileNode* node3 = wide_helper.Walk(entry3);
   CHECK(node3);
   CHECK_EQ(4u, node3->self_ticks());
   // Calculates             -> {entry1,3,2} -> {entry2,1,1}
@@ -313,10 +332,14 @@ static inline void* ToPointer(int n) { return reinterpret_cast<void*>(n); }
 
 TEST(CodeMapAddCode) {
   CodeMap code_map;
-  CodeEntry* entry1 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "bbb");
-  CodeEntry* entry3 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "ccc");
-  CodeEntry* entry4 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "ddd");
+  auto entry1 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  auto entry2 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  auto entry3 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "ccc");
+  auto entry4 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "ddd");
   code_map.AddCode(ToAddress(0x1500), entry1, 0x200);
   code_map.AddCode(ToAddress(0x1700), entry2, 0x100);
   code_map.AddCode(ToAddress(0x1900), entry3, 0x50);
@@ -342,8 +365,10 @@ TEST(CodeMapAddCode) {
 
 TEST(CodeMapMoveAndDeleteCode) {
   CodeMap code_map;
-  CodeEntry* entry1 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  auto entry1 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  auto entry2 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "bbb");
   code_map.AddCode(ToAddress(0x1500), entry1, 0x200);
   code_map.AddCode(ToAddress(0x1700), entry2, 0x100);
   CHECK_EQ(entry1, code_map.FindEntry(ToAddress(0x1500)));
@@ -351,7 +376,8 @@ TEST(CodeMapMoveAndDeleteCode) {
   code_map.MoveCode(ToAddress(0x1500), ToAddress(0x1700));  // Deprecate bbb.
   CHECK(!code_map.FindEntry(ToAddress(0x1500)));
   CHECK_EQ(entry1, code_map.FindEntry(ToAddress(0x1700)));
-  CodeEntry* entry3 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "ccc");
+  auto entry3 =
+      std::make_shared<CodeEntry>(i::CodeEventListener::FUNCTION_TAG, "ccc");
   code_map.AddCode(ToAddress(0x1750), entry3, 0x100);
   CHECK(!code_map.FindEntry(ToAddress(0x1700)));
   CHECK_EQ(entry3, code_map.FindEntry(ToAddress(0x1750)));
@@ -385,9 +411,9 @@ TEST(RecordTickSample) {
   profiles.StartProfiling("");
   CodeMap code_map;
   ProfileGenerator generator(&profiles, &code_map);
-  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::Logger::FUNCTION_TAG, "bbb");
-  CodeEntry* entry3 = new CodeEntry(i::Logger::FUNCTION_TAG, "ccc");
+  auto entry1 = std::make_shared<CodeEntry>(i::Logger::FUNCTION_TAG, "aaa");
+  auto entry2 = std::make_shared<CodeEntry>(i::Logger::FUNCTION_TAG, "bbb");
+  auto entry3 = std::make_shared<CodeEntry>(i::Logger::FUNCTION_TAG, "ccc");
   generator.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
   generator.code_map()->AddCode(ToAddress(0x1700), entry2, 0x100);
   generator.code_map()->AddCode(ToAddress(0x1900), entry3, 0x50);
@@ -425,16 +451,16 @@ TEST(RecordTickSample) {
   CHECK(!top_down_test_helper.Walk(entry3));
   ProfileNode* node1 = top_down_test_helper.Walk(entry1);
   CHECK(node1);
-  CHECK_EQ(entry1, node1->entry());
+  CHECK_EQ(entry1.get(), node1->entry());
   ProfileNode* node2 = top_down_test_helper.Walk(entry1, entry1);
   CHECK(node2);
-  CHECK_EQ(entry1, node2->entry());
+  CHECK_EQ(entry1.get(), node2->entry());
   ProfileNode* node3 = top_down_test_helper.Walk(entry1, entry2, entry3);
   CHECK(node3);
-  CHECK_EQ(entry3, node3->entry());
+  CHECK_EQ(entry3.get(), node3->entry());
   ProfileNode* node4 = top_down_test_helper.Walk(entry1, entry3, entry1);
   CHECK(node4);
-  CHECK_EQ(entry1, node4->entry());
+  CHECK_EQ(entry1.get(), node4->entry());
 }
 
 static void CheckNodeIds(const ProfileNode* node, unsigned* expectedId) {
@@ -454,9 +480,9 @@ TEST(SampleIds) {
   profiles.StartProfiling("", {CpuProfilingMode::kLeafNodeLineNumbers});
   CodeMap code_map;
   ProfileGenerator generator(&profiles, &code_map);
-  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::Logger::FUNCTION_TAG, "bbb");
-  CodeEntry* entry3 = new CodeEntry(i::Logger::FUNCTION_TAG, "ccc");
+  auto entry1 = std::make_shared<CodeEntry>(i::Logger::FUNCTION_TAG, "aaa");
+  auto entry2 = std::make_shared<CodeEntry>(i::Logger::FUNCTION_TAG, "bbb");
+  auto entry3 = std::make_shared<CodeEntry>(i::Logger::FUNCTION_TAG, "ccc");
   generator.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
   generator.code_map()->AddCode(ToAddress(0x1700), entry2, 0x100);
   generator.code_map()->AddCode(ToAddress(0x1900), entry3, 0x50);
@@ -509,7 +535,7 @@ TEST(NoSamples) {
   profiles.StartProfiling("");
   CodeMap code_map;
   ProfileGenerator generator(&profiles, &code_map);
-  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
+  auto entry1 = std::make_shared<CodeEntry>(i::Logger::FUNCTION_TAG, "aaa");
   generator.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
 
   // We are building the following calls tree:
@@ -680,7 +706,7 @@ int GetFunctionLineNumber(CpuProfiler* profiler, LocalContext* env,
   i::Handle<i::JSFunction> func = i::Handle<i::JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           (*env)->Global()->Get(env->local(), v8_str(name)).ToLocalChecked())));
-  CodeEntry* func_entry =
+  auto func_entry =
       code_map->FindEntry(func->abstract_code().InstructionStart());
   if (!func_entry) FATAL("%s", name);
   return func_entry->line_number();
@@ -764,16 +790,21 @@ TEST(BailoutReason) {
 
 TEST(NodeSourceTypes) {
   ProfileTree tree(CcTest::i_isolate());
-  CodeEntry function_entry(CodeEventListener::FUNCTION_TAG, "function");
-  tree.AddPathFromEnd({&function_entry});
-  CodeEntry builtin_entry(CodeEventListener::BUILTIN_TAG, "builtin");
-  tree.AddPathFromEnd({&builtin_entry});
-  CodeEntry callback_entry(CodeEventListener::CALLBACK_TAG, "callback");
-  tree.AddPathFromEnd({&callback_entry});
-  CodeEntry regex_entry(CodeEventListener::REG_EXP_TAG, "regex");
-  tree.AddPathFromEnd({&regex_entry});
-  CodeEntry stub_entry(CodeEventListener::STUB_TAG, "stub");
-  tree.AddPathFromEnd({&stub_entry});
+  auto function_entry =
+      std::make_shared<CodeEntry>(CodeEventListener::FUNCTION_TAG, "function");
+  tree.AddPathFromEnd({function_entry});
+  auto builtin_entry =
+      std::make_shared<CodeEntry>(CodeEventListener::BUILTIN_TAG, "builtin");
+  tree.AddPathFromEnd({builtin_entry});
+  auto callback_entry =
+      std::make_shared<CodeEntry>(CodeEventListener::CALLBACK_TAG, "callback");
+  tree.AddPathFromEnd({callback_entry});
+  auto regex_entry =
+      std::make_shared<CodeEntry>(CodeEventListener::REG_EXP_TAG, "regex");
+  tree.AddPathFromEnd({regex_entry});
+  auto stub_entry =
+      std::make_shared<CodeEntry>(CodeEventListener::STUB_TAG, "stub");
+  tree.AddPathFromEnd({stub_entry});
 
   tree.AddPathFromEnd({CodeEntry::gc_entry()});
   tree.AddPathFromEnd({CodeEntry::idle_entry()});

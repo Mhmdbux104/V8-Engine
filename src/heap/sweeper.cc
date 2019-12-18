@@ -259,6 +259,15 @@ int Sweeper::RawSweep(
 
   CodeObjectRegistry* code_object_registry = p->GetCodeObjectRegistry();
 
+  // Track freed segments to clear the off-thread codemap.
+  // TODO(acomminos): racy, move this check to the main thread when the profiler
+  // starts up.
+  ProfilerHeapTracker* profiler_heap_tracker = heap_->profiler_heap_tracker();
+  std::shared_ptr<FreeRegionList> profiler_region_list;
+  if (profiler_heap_tracker->HasObservers()) {
+    profiler_region_list = std::make_shared<FreeRegionList>();
+  }
+
   // TODO(ulan): we don't have to clear type old-to-old slots in code space
   // because the concurrent marker doesn't mark code objects. This requires
   // the write barrier for code objects to check the color of the code object.
@@ -327,6 +336,10 @@ int Sweeper::RawSweep(
             static_cast<uint32_t>(free_end - p->address())));
       }
 
+      if (profiler_region_list) {
+        profiler_region_list->push_back({free_start, free_end});
+      }
+
       old_to_new_cleanup.Free(free_start, free_end);
     }
     Map map = object.synchronized_map();
@@ -361,7 +374,15 @@ int Sweeper::RawSweep(
           static_cast<uint32_t>(p->area_end() - p->address())));
     }
 
+    if (profiler_region_list) {
+      profiler_region_list->push_back({free_start, p->area_end()});
+    }
+
     old_to_new_cleanup.Free(free_start, p->area_end());
+  }
+
+  if (profiler_region_list) {
+    profiler_heap_tracker->ClearRegions(profiler_region_list);
   }
 
   // Clear invalid typed slots after collection all free ranges.

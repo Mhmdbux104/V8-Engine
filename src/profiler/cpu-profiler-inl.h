@@ -15,7 +15,8 @@ namespace v8 {
 namespace internal {
 
 void CodeCreateEventRecord::UpdateCodeMap(CodeMap* code_map) {
-  code_map->AddCode(instruction_start, entry, instruction_size);
+  code_map->AddCode(instruction_start, std::shared_ptr<CodeEntry>(entry),
+                    instruction_size);
 }
 
 
@@ -25,16 +26,16 @@ void CodeMoveEventRecord::UpdateCodeMap(CodeMap* code_map) {
 
 
 void CodeDisableOptEventRecord::UpdateCodeMap(CodeMap* code_map) {
-  CodeEntry* entry = code_map->FindEntry(instruction_start);
-  if (entry != nullptr) {
+  std::shared_ptr<CodeEntry> entry = code_map->FindEntry(instruction_start);
+  if (entry) {
     entry->set_bailout_reason(bailout_reason);
   }
 }
 
 
 void CodeDeoptEventRecord::UpdateCodeMap(CodeMap* code_map) {
-  CodeEntry* entry = code_map->FindEntry(instruction_start);
-  if (entry == nullptr) return;
+  std::shared_ptr<CodeEntry> entry = code_map->FindEntry(instruction_start);
+  if (!entry) return;
   std::vector<CpuProfileDeoptFrame> frames_vector(
       deopt_frames, deopt_frames + deopt_frame_count);
   entry->set_deopt_info(deopt_reason, deopt_id, std::move(frames_vector));
@@ -43,13 +44,20 @@ void CodeDeoptEventRecord::UpdateCodeMap(CodeMap* code_map) {
 
 
 void ReportBuiltinEventRecord::UpdateCodeMap(CodeMap* code_map) {
-  CodeEntry* entry = code_map->FindEntry(instruction_start);
+  std::shared_ptr<CodeEntry> entry = code_map->FindEntry(instruction_start);
   if (!entry) {
     // Code objects for builtins should already have been added to the map but
     // some of them have been filtered out by CpuProfiler.
     return;
   }
   entry->SetBuiltinId(builtin_id);
+}
+
+void ReportFreeRegionsEventRecord::UpdateCodeMap(CodeMap* code_map) {
+  for (auto region : **regions) {
+    code_map->ClearCodesInRange(region.first, region.second);
+  }
+  delete regions;
 }
 
 TickSample* SamplingEventsProcessor::StartTickSample() {
