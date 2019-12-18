@@ -1123,20 +1123,23 @@ action("run_torque") {
     "$target_gen_dir/torque-generated/builtin-definitions-tq.h",
     "$target_gen_dir/torque-generated/interface-descriptors-tq.inc",
     "$target_gen_dir/torque-generated/field-offsets-tq.h",
+    "$target_gen_dir/torque-generated/factory-tq.h",
+    "$target_gen_dir/torque-generated/factory-tq.cc",
     "$target_gen_dir/torque-generated/class-verifiers-tq.cc",
     "$target_gen_dir/torque-generated/class-verifiers-tq.h",
-    "$target_gen_dir/torque-generated/objects-printer-tq.cc",
     "$target_gen_dir/torque-generated/class-definitions-tq.cc",
     "$target_gen_dir/torque-generated/class-definitions-tq-inl.h",
     "$target_gen_dir/torque-generated/class-definitions-tq.h",
     "$target_gen_dir/torque-generated/class-debug-readers-tq.cc",
     "$target_gen_dir/torque-generated/class-debug-readers-tq.h",
+    "$target_gen_dir/torque-generated/csa-types-tq.h",
     "$target_gen_dir/torque-generated/exported-macros-assembler-tq.cc",
     "$target_gen_dir/torque-generated/exported-macros-assembler-tq.h",
-    "$target_gen_dir/torque-generated/csa-types-tq.h",
     "$target_gen_dir/torque-generated/instance-types-tq.h",
     "$target_gen_dir/torque-generated/internal-class-definitions-tq.h",
     "$target_gen_dir/torque-generated/internal-class-definitions-tq-inl.h",
+    "$target_gen_dir/torque-generated/objects-body-descriptors-tq-inl-inl.h",
+    "$target_gen_dir/torque-generated/objects-printer-tq.cc",
   ]
   foreach(file, torque_files) {
     filetq = string_replace(file, ".tq", "-tq-csa")
@@ -1210,6 +1213,7 @@ v8_source_set("torque_generated_definitions") {
     "$target_gen_dir/torque-generated/class-definitions-tq.cc",
     "$target_gen_dir/torque-generated/class-verifiers-tq.cc",
     "$target_gen_dir/torque-generated/class-verifiers-tq.h",
+    "$target_gen_dir/torque-generated/factory-tq.cc",
     "$target_gen_dir/torque-generated/objects-printer-tq.cc",
   ]
 
