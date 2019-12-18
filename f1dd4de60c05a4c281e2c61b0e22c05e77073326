@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc351d56_94fd1344",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T20:21:21Z",
+      "side": 1,
+      "message": "This is so general, it feels like the wrong file to declare it. How about base.tq next to ReThrow?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d1ccdc_dee0e9db",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T20:21:21Z",
+      "side": 1,
+      "message": "What kind of context slots are these? They\u0027re not on every context, no? Perhaps there should be a subtype for these contexts.",
+      "range": {
+        "startLine": 19,
+        "startChar": 51,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28543547_0caea67c",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T20:21:21Z",
+      "side": 1,
+      "message": "Is this really a NativeContext? I guess the context argument should have a different type.",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78bd143_5b405f92",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T20:21:21Z",
+      "side": 1,
+      "message": "Instead of declaring these with Object, you can give them more precise types like JSAny for arguments and results. That\u0027ll be somewhat unchecked, but not pollute the callsites and give more guidance when porting these.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40225a89_9d410f26",
+        "filename": "src/builtins/promise-finally.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T20:21:21Z",
+      "side": 1,
+      "message": "Yes, because it\u0027s not the native context.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 53
+      },
+      "revId": "f1dd4de60c05a4c281e2c61b0e22c05e77073326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
