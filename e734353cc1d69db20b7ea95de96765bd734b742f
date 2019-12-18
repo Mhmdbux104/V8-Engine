@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cdbf1b5_9151d1eb",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T11:02:52Z",
+      "side": 1,
+      "message": "Can you move all methods to this list that do this?\nShould be Cvtlsi2sd, Cvtlsi2ss, Cvtqsi2sd, and CvtQsi2ss.",
+      "revId": "e734353cc1d69db20b7ea95de96765bd734b742f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
