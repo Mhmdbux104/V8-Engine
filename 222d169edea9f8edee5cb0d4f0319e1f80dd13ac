@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b9ab951_28cb3c4f",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:25:15Z",
+      "side": 1,
+      "message": "When I run on my PC, the x86 version doesn\u0027t produce any files in torque-generated_x86",
+      "range": {
+        "startLine": 1117,
+        "startChar": 7,
+        "endLine": 1117,
+        "endChar": 13
+      },
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba8ace3e_669ab5f4",
         "filename": "BUILD.gn",
         "patchSetId": 6
