@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a339a0_14214903",
+        "filename": "src/compiler/loop-variable-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T15:00:41Z",
+      "side": 1,
+      "message": "How about just putting\n\nif (input \u003d\u003d phi) {\n  incr_index \u003d 1 - i;\n  break;\n}\n\nat the end of the loop?",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 34
+      },
+      "revId": "6272f897824791e601dbc5aefd15a4d118e5934e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
