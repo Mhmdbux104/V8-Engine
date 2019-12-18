@@ -593,6 +593,12 @@ TNode<Boolean> GraphAssembler::ToBoolean(TNode<Object> value) {
   return AddNode<Boolean>(graph()->NewNode(simplified()->ToBoolean(), value));
 }
 
+TNode<Object> GraphAssembler::ConvertTaggedHoleToUndefined(
+    TNode<Object> value) {
+  return AddNode<Object>(
+      graph()->NewNode(simplified()->ConvertTaggedHoleToUndefined(), value));
+}
+
 TNode<FixedArrayBase> GraphAssembler::MaybeGrowFastElements(
     ElementsKind kind, const FeedbackSource& feedback, TNode<JSArray> array,
     TNode<FixedArrayBase> elements, TNode<Number> new_length,
