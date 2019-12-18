@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f339b1ac_65aaf16b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T10:52:56Z",
+      "side": 1,
+      "message": "Can you leave a TODO to parallelize this eventually?",
+      "revId": "47c252a40b2a61fbfca16adf08125fc26c3de6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc1cf643_874f5bda",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T10:52:56Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "47c252a40b2a61fbfca16adf08125fc26c3de6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debb3790_80764983",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T10:52:56Z",
+      "side": 1,
+      "message": "If these accessors are only used internally, we should drop them and access the field directly.",
+      "revId": "47c252a40b2a61fbfca16adf08125fc26c3de6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e350977_184fc83c",
+        "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T10:52:56Z",
+      "side": 1,
+      "message": "Please give this function a unique name, preferable including \"Async\".",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "47c252a40b2a61fbfca16adf08125fc26c3de6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
