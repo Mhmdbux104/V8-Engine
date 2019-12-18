@@ -61,7 +61,8 @@ namespace string {
           otherwise Slow;
     }
     label Slow {
-      for (let i: intptr = SmiUntag(fromIndex); i < string.length_intptr; i++) {
+      for (let i: intptr = SmiUntag(fromIndex);
+           i + searchString.length_intptr <= string.length_intptr; i++) {
         if (StringCompareSequence(
                 context, string, searchString, Convert<Number>(SmiTag(i))) ==
             True) {
