@@ -105,6 +105,30 @@
     },
     {
       "key": {
+        "uuid": "7925d421_39ff9803",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-18T10:22:30Z",
+      "side": 1,
+      "message": "Note also, on my PC this script is executed with cwd in the output dir.",
+      "parentUuid": "cf3ca217_0f42a286",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "222d169edea9f8edee5cb0d4f0319e1f80dd13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db945973_68e44dfc",
         "filename": "tools/compare_torque_output.py",
         "patchSetId": 6
