@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dee440b_544b6675",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "Can we use the same logic to define both kGpRegPair and kFpRegPair?\nI see two options:\n\nOption 1 (easier, but kNoReg is not the last case any more):\nkGpReg,\nkFpReg,\nkNoReg,\nkGpRegPair \u003d kNoReg + kNeedI64RegPair,\nkFpRegPair \u003d kGpRegPair + kNeedS128RegPair\n\nOption 2 (a bit more complex, but kNoReg is still the biggest value, which is nice, because many switches do not need to handle that case):\nkGpReg,\nkFpReg,\nkGpRegPair,\nkFpRegPair \u003d kGpRegPair + kNeedI64RegPair,\nkNoReg \u003d kGpRegPair + kNeedI64RegPair + kNeedS128RegPair\n\nTogether with the diagram below it should still be easy enough to understand.",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8106ece6_68b3c955",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "Isn\u0027t this \"kBitsPerRegPair\" now, since it handles both gp-pairs and fp-pairs?",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 38
+      },
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a052341_43f036a5",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "Staring at this a bit more, I realized that this only works if {2 * kBitsPerGpRegCode \u003e kBitsPerFpRegCode}, right? Otherwise the \"pair bit\" might be set by constructing a fp reg.\nIf you agree, then we should add a static assertion for that.\nAnd if you like ascii diagrams, we could add one somewhere which describes how the different register kinds are encoded, similar to your design doc.",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908781fe_413b0e6c",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "mini-nit: I like the convention of putting the constant first. It reads similar to \"DCHECK_NULL(value)\" then.",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "421e1087_326a08ef",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "It looks like we should rename this to \"is_gp_pair\", and potentially add another \"is_pair\" method (if needed) which implements {is_gp_pair() || is_fp_pair()}, but via a single bit masking.",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d279390f_17d4c723",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "The style guide forbids else after return. Why not just a ternary operator?\nreturn is_pair() ? LiftoffRegister(low_gp()) : LiftoffRegister(low_fp());\n\nAnd I would like to optimize for the case that only one type of pair is supported (everything except arm). In that case, no dynamic condition should be evaluated here.\nI think it can be solved this way:\nif (!kNeedS128RegPair) return {low_gp()};\nif (!kNeedI64RegPair) return {low_fp()};\nreturn is_pair() ? LiftoffRegister(low_gp()) : LiftoffRegister(low_fp());\n\nAnd that can be simplified to this:\nbool is_gp_pair \u003d !kNeedS128RegPair || (kNeedI64RegPair \u0026\u0026 is_pair());\nreturn is_gp_pair ? LiftoffRegister(low_gp()) : LiftoffRegister(low_fp());",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70900b84_9feb3a21",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "Similarly here.",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38e53cb_eb4651b1",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "Should we just merge this with the case above? (The body is the same anyway.)",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc96a31_b3501290",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-18T13:09:07Z",
+      "side": 1,
+      "message": "Similarly here (can be merged with the case above).",
+      "revId": "6035c161501dfe8b04736efaaf2d6aa80b297ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
