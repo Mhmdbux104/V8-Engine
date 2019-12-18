@@ -763,9 +763,10 @@ DEF_GETTER(JSObject, GetElementsKind, ElementsKind) {
       DCHECK(kind > DICTIONARY_ELEMENTS ||
              IsAnyNonextensibleElementsKind(kind));
     }
-    DCHECK(
-        !IsSloppyArgumentsElementsKind(kind) ||
-        (elements(isolate).IsFixedArray() && elements(isolate).length() >= 2));
+    if (IsSloppyArgumentsElementsKind(kind)) {
+      SloppyArgumentsElements::cast(elements(isolate))
+          .HeapObjectVerify(isolate);
+    }
   }
 #endif
   return kind;
