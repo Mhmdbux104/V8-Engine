@@ -22,6 +22,8 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi-inl.h"
+#include "torque-generated/class-definitions-tq.h"
+#include "torque-generated/class-verifiers-tq.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -765,9 +767,10 @@ DEF_GETTER(JSObject, GetElementsKind, ElementsKind) {
       DCHECK(kind > DICTIONARY_ELEMENTS ||
              IsAnyNonextensibleElementsKind(kind));
     }
-    DCHECK(
-        !IsSloppyArgumentsElementsKind(kind) ||
-        (elements(isolate).IsFixedArray() && elements(isolate).length() >= 2));
+    if (IsSloppyArgumentsElementsKind(kind)) {
+      TorqueGeneratedClassVerifiers::SloppyArgumentsElementsVerify(
+          SloppyArgumentsElements::cast(elements(isolate)), isolate);
+    }
   }
 #endif
   return kind;
