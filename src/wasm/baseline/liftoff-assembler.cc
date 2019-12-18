@@ -779,6 +779,9 @@ bool LiftoffAssembler::ValidateCacheState() const {
     if (kNeedI64RegPair && reg.is_pair()) {
       ++register_use_count[reg.low().liftoff_code()];
       ++register_use_count[reg.high().liftoff_code()];
+    } else if (kNeedS128RegPair && reg.is_simd_pair()) {
+      ++register_use_count[reg.low().liftoff_code()];
+      ++register_use_count[reg.high().liftoff_code()];
     } else {
       ++register_use_count[reg.liftoff_code()];
     }
@@ -805,6 +808,45 @@ LiftoffRegister LiftoffAssembler::SpillOneRegister(LiftoffRegList candidates,
   LiftoffRegister spill_reg = cache_state_.GetNextSpillReg(candidates, pinned);
   SpillRegister(spill_reg);
   return spill_reg;
+}
+
+LiftoffRegister LiftoffAssembler::SpillOneFpRegister(LiftoffRegList candidates,
+                                                     LiftoffRegList pinned) {
+  // We end up in this call only when:
+  // - kNeedS128RegPair
+  // - there is no adjacent pair of FP registers that are both free
+  // So we can try to optimize the spilling here:
+  // - if there is a free even register, spill the next odd register
+  // - if there is a free odd register, spill the previous even register
+  // - otherwise, we need to spill two registers
+  DCHECK(kNeedS128RegPair);
+  LiftoffRegList unpinned = candidates.MaskOut(pinned);
+  DCHECK(!unpinned.is_empty());
+  LiftoffRegList unused = unpinned.MaskOut(cache_state_.used_registers);
+  DCHECK(!unused.HasAdjacentFpRegsSet());
+
+  if (unused.is_empty()) {
+    // Everything is used, we need to spill two registers.
+    LiftoffRegister spill_reg = LiftoffRegister::from_code(kFpReg, 0);
+    SpillRegister(spill_reg);
+    SpillRegister(LiftoffRegister::from_code(kFpReg, 1));
+    return spill_reg;
+  }
+
+  LiftoffRegister reg = unused.GetFirstRegSet();
+  if (reg.fp().code() % 2 == 0) {
+    // Even register is unused, spill the next odd
+    LiftoffRegister spill_reg =
+        LiftoffRegister::from_liftoff_code(reg.liftoff_code() + 1);
+    SpillRegister(spill_reg);
+    return spill_reg;
+  } else {
+    // Odd register is unused, spill the previous even
+    LiftoffRegister spill_reg =
+        LiftoffRegister::from_liftoff_code(reg.liftoff_code() - 1);
+    SpillRegister(spill_reg);
+    return spill_reg;
+  }
 }
 
 void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
