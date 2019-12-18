@@ -236,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "f95b7084_abfd5d00",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-18T12:29:40Z",
+      "side": 1,
+      "message": "Having just the constructor declaration\n\n  AvailableLocales();\n\nhere and then\n\n  template \u003ctypename T, typename C\u003e\n  AvailableLocales\u003cT, C\u003e::AvailableLocales() {\n    ...\n  }\n\nin the .cc file should work? We have existing examples like that in the codebase.\n\nThat said, now that this constructor got smaller, I\u0027m also fine with keeping it here.",
+      "parentUuid": "3594435c_a34c782c",
+      "range": {
+        "startLine": 317,
+        "startChar": 23,
+        "endLine": 317,
+        "endChar": 24
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f517095_ad282fb7",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 6
@@ -327,6 +351,30 @@
       "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8cd757d_4e622247",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-18T12:29:40Z",
+      "side": 1,
+      "message": "I understand that the purpose was caching; but even if it\u0027s only done once it matters how fast it is ;-)\n\nAnyway, obsolete now that the code is gone.",
+      "parentUuid": "b523ee0d_8a069342",
+      "range": {
+        "startLine": 327,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 55
+      },
+      "revId": "5d849b445ffc10a4f33aa9af155f17a6d6c9c08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
