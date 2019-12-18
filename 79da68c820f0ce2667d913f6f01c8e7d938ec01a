@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "322762dd_c05df9e0",
+        "filename": "src/compiler/diamond.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T13:27:42Z",
+      "side": 1,
+      "message": "This is not really half a diamond, it\u0027s just a branch.\nHow about calling this BranchGenerator?",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "79da68c820f0ce2667d913f6f01c8e7d938ec01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d247c63e_af327ded",
+        "filename": "src/compiler/diamond.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-18T13:27:42Z",
+      "side": 1,
+      "message": "The Chain() function is really unnecessary, it could just be a constructor argument. That\u0027s also true for all existing uses of Chain().",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "79da68c820f0ce2667d913f6f01c8e7d938ec01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
