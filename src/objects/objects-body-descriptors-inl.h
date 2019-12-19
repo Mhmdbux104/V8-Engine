@@ -1062,6 +1062,12 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
     case SYNTHETIC_MODULE_TYPE:
       return Op::template apply<SyntheticModule::BodyDescriptor>(p1, p2, p3,
                                                                  p4);
+#define MAKE_TQ_BODY_DESCRIPTOR_APPLY(TYPE, TypeName) \
+  case TYPE:                                          \
+    return Op::template apply<TypeName##BodyDescriptor>(p1, p2, p3, p4);
+      TQ_OBJECT_BODY_LIST(MAKE_TQ_BODY_DESCRIPTOR_APPLY)
+#undef MAKE_TQ_BODY_DESCRIPTOR_APPLY
+
     default:
       PrintF("Unknown type: %d\n", type);
       UNREACHABLE();
