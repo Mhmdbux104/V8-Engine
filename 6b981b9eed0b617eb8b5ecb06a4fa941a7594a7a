@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "985bfbf4_4e2581e9",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-12-19T23:45:53Z",
+      "side": 1,
+      "message": "I can\u0027t to include this file directly in wasm-code-manager.cc. What should I do?",
+      "revId": "6b981b9eed0b617eb8b5ecb06a4fa941a7594a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
