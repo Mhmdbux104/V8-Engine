@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69b4d8f2_494f4a4e",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-19T13:42:24Z",
+      "side": 1,
+      "message": "That\u0027s a good question, and it\u0027s kind of a result of not previously having a clear separation between the construction and execution parts of the runtime.\n\nI would be concerened about requiring everything that depends on the factory to move to FactoryBase though, because it risks making factory-base.cc another giant \"do everything\" file that has heavy introspection into object fields that src/heap code probably shouldn\u0027t really care about (e.g. the lit-\u003eShouldEagerCompile() branch in this function is *very* compilation specific). It\u0027s tough to figure out where the right boundary is here.",
+      "parentUuid": "6e66a130_db815cd7",
+      "range": {
+        "startLine": 5241,
+        "startChar": 22,
+        "endLine": 5241,
+        "endChar": 35
+      },
+      "revId": "3efa558c6e7e05aec742e9cf0df06b3f42c4b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11927a29_cf1afb94",
         "filename": "src/objects/string.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4e3f6b5f_77334b33",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-19T13:42:24Z",
+      "side": 1,
+      "message": "Yeah, this is pretty unfortunate, but it\u0027s somewhat necessary for any method that is templated on Factory. Note that in this particular case, Flattening can and does happen on the background thread (for SFI names), so it\u0027s necessary to have this sort of code somewhere.\n\nI could make this a bit easier to stomach by adding per-factory overloads for the `handle` method, so that this would become:\n\n    cons \u003d handle(ConsString::cast(cons-\u003esecond()), factory)\n\nWDYT?",
+      "parentUuid": "11927a29_cf1afb94",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "3efa558c6e7e05aec742e9cf0df06b3f42c4b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86e3bc0a_0e28631c",
         "filename": "src/parsing/preparse-data.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-19T13:29:19Z",
       "side": 1,
       "message": "Is code duplication here intentional (or side-effect of WIP)?",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 60
+      },
+      "revId": "3efa558c6e7e05aec742e9cf0df06b3f42c4b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f4e5b8_c7a1e998",
+        "filename": "src/parsing/preparse-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-12-19T13:42:24Z",
+      "side": 1,
+      "message": "This one is semi-intentional, mirroring the existing code duplication with the Zone version below. Possibly all three could be merged but that\u0027s yet more template magic which I found hard to justify.",
+      "parentUuid": "86e3bc0a_0e28631c",
       "range": {
         "startLine": 463,
         "startChar": 0,
