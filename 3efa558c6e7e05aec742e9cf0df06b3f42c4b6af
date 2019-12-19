@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e66a130_db815cd7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-19T13:29:19Z",
+      "side": 1,
+      "message": "I am concerned that this code is spreading outside FactoryBase without clear boundary.\n\nShould all code that depend on factory move to FactoryBase?",
+      "range": {
+        "startLine": 5241,
+        "startChar": 22,
+        "endLine": 5241,
+        "endChar": 35
+      },
+      "revId": "3efa558c6e7e05aec742e9cf0df06b3f42c4b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11927a29_cf1afb94",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-19T13:29:19Z",
+      "side": 1,
+      "message": "I was hoping that this kind of code would be limited to FactoryBase.",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "3efa558c6e7e05aec742e9cf0df06b3f42c4b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e3bc0a_0e28631c",
+        "filename": "src/parsing/preparse-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-12-19T13:29:19Z",
+      "side": 1,
+      "message": "Is code duplication here intentional (or side-effect of WIP)?",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 60
+      },
+      "revId": "3efa558c6e7e05aec742e9cf0df06b3f42c4b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
