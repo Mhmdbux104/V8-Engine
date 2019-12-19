@@ -46,6 +46,30 @@
       "revId": "4ef241881f5eab92b552dcfc8b5854232a370411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "816b928a_712f3b4b",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-19T14:48:59Z",
+      "side": 1,
+      "message": "Makes sense :)",
+      "parentUuid": "c2d3e904_469b0ea9",
+      "range": {
+        "startLine": 106,
+        "startChar": 39,
+        "endLine": 106,
+        "endChar": 73
+      },
+      "revId": "4ef241881f5eab92b552dcfc8b5854232a370411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
