@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b42d00b_401aa22c",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-19T08:00:28Z",
+      "side": 1,
+      "message": "This might need 10 as well. There\u0027s no big difference in number of tests. Could be though that armv8a is faster...",
+      "range": {
+        "startLine": 1367,
+        "startChar": 18,
+        "endLine": 1367,
+        "endChar": 19
+      },
+      "revId": "cf814f896151ce07b81e4ea883ac27e0baaf0c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
