@@ -301,6 +301,9 @@ class LiftoffRegList {
   static constexpr storage_t kGpMask = storage_t{kLiftoffAssemblerGpCacheRegs};
   static constexpr storage_t kFpMask = storage_t{kLiftoffAssemblerFpCacheRegs}
                                        << kAfterMaxLiftoffGpRegCode;
+  // Sets all even numbered fp registers.
+  static constexpr uint64_t kEvenFpSetMask = UINT64_C(0x5555555555555555)
+                                             << kAfterMaxLiftoffGpRegCode;
 
   constexpr LiftoffRegList() = default;
 
@@ -351,6 +354,18 @@ class LiftoffRegList {
 
   constexpr LiftoffRegList operator|(const LiftoffRegList other) const {
     return LiftoffRegList(regs_ | other.regs_);
+  }
+
+  constexpr LiftoffRegList GetAdjacentFpRegsSet() const {
+    // And regs_ with a right shifted version of itself, so reg[i] is set only
+    // if reg[i+1] is set. We only care about the even fp registers.
+    storage_t available = (regs_ >> 1) & regs_ & kEvenFpSetMask;
+    // This shifted value is not a valid liftoff code.
+    return LiftoffRegList(available);
+  }
+
+  constexpr bool HasAdjacentFpRegsSet() const {
+    return !GetAdjacentFpRegsSet().is_empty();
   }
 
   constexpr bool operator==(const LiftoffRegList other) const {
