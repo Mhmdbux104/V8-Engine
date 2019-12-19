@@ -22,6 +22,30 @@
       "revId": "4ef241881f5eab92b552dcfc8b5854232a370411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d3e904_469b0ea9",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-19T12:58:47Z",
+      "side": 1,
+      "message": "That\u0027s the plan but for this immediate fix which I\u0027ll need to back-merge I think it\u0027s better not to include a refactoring",
+      "parentUuid": "a1da79b4_6ee7fe97",
+      "range": {
+        "startLine": 106,
+        "startChar": 39,
+        "endLine": 106,
+        "endChar": 73
+      },
+      "revId": "4ef241881f5eab92b552dcfc8b5854232a370411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
