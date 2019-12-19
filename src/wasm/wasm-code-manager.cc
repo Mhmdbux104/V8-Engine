@@ -15,6 +15,7 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/common/globals.h"
 #include "src/diagnostics/disassembler.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/objects/objects-inl.h"
@@ -1810,32 +1811,70 @@ bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
   return has_interpreter_redirection(func_index);
 }
 
+class CompileFunctionItem : public ItemParallelJob::Item {
+ public:
+  explicit CompileFunctionItem(Isolate* isolate, NativeModule* native_module,
+                               uint32_t index, ExecutionTier tier)
+      : isolate_(isolate),
+        native_module_(native_module),
+        function_index_(index),
+        tier_(tier) {}
+  void Process() {
+    isolate_->wasm_engine()->CompileFunction(isolate_, native_module_,
+                                             function_index_, tier_);
+    DCHECK(!native_module_->compilation_state()->failed());
+  }
+
+ private:
+  Isolate* isolate_;
+  NativeModule* native_module_;
+  uint32_t function_index_;
+  ExecutionTier tier_;
+};
+
+class CompileFunctionTask : public ItemParallelJob::Task {
+ public:
+  explicit CompileFunctionTask(Isolate* isolate)
+      : ItemParallelJob::Task(isolate) {}
+
+  void RunInParallel(Runner runner) override {
+    CompileFunctionItem* item = nullptr;
+    while ((item = GetItem<CompileFunctionItem>()) != nullptr) {
+      item->Process();
+      item->MarkFinished();
+    }
+  }
+};
+
+void CompileAllFunctions(Isolate* isolate, NativeModule* native_module,
+                         ExecutionTier tier) {
+  base::Semaphore parallel_job_semaphore{0};
+  ItemParallelJob job(isolate->cancelable_task_manager(),
+                      &parallel_job_semaphore);
+  job.AddTask(new CompileFunctionTask(isolate));
+
+  for (uint32_t index = native_module->num_imported_functions();
+       index < native_module->num_functions(); index++) {
+    job.AddItem(new CompileFunctionItem(isolate, native_module, index, tier));
+  }
+
+  job.Run();
+}
+
 void NativeModule::TierDown(Isolate* isolate) {
   // Set the flag.
   tier_down_ = true;
 
-  // Tier down all functions.
-  // TODO(duongn): parallelize this eventually.
-  for (uint32_t index = module_->num_imported_functions;
-       index < num_functions(); index++) {
-    isolate->wasm_engine()->CompileFunction(isolate, this, index,
-                                            ExecutionTier::kLiftoff);
-    DCHECK(!compilation_state()->failed());
-  }
+  // Tier down all functions to Liftoff.
+  CompileAllFunctions(isolate, this, ExecutionTier::kLiftoff);
 }
 
 void NativeModule::TierUp(Isolate* isolate) {
   // Set the flag.
   tier_down_ = false;
 
-  // Tier up all functions.
-  // TODO(duongn): parallelize this eventually.
-  for (uint32_t index = module_->num_imported_functions;
-       index < num_functions(); index++) {
-    isolate->wasm_engine()->CompileFunction(isolate, this, index,
-                                            ExecutionTier::kTurbofan);
-    DCHECK(!compilation_state()->failed());
-  }
+  // Tier up all functions to Turbofan.
+  CompileAllFunctions(isolate, this, ExecutionTier::kTurbofan);
 }
 
 void NativeModule::FreeCode(Vector<WasmCode* const> codes) {
