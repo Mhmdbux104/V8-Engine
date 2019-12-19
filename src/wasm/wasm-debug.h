@@ -6,8 +6,10 @@
 #define V8_WASM_WASM_DEBUG_H_
 
 #include <algorithm>
+#include <memory>
 #include <vector>
 
+#include "include/v8-internal.h"
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
@@ -21,6 +23,8 @@ class JSObject;
 class WasmInstanceObject;
 
 namespace wasm {
+
+class NativeModule;
 
 // Side table storing information used to inspect Liftoff frames at runtime.
 // This table is only created on demand for debugging, so it is not optimized
@@ -105,6 +109,26 @@ class DebugSideTable {
 // Get the global scope for a given instance. This will contain the wasm memory
 // (if the instance has a memory) and the values of all globals.
 Handle<JSObject> GetGlobalScopeObject(Handle<WasmInstanceObject>);
+
+// Debug info per NativeModule, created lazily on demand.
+// Implementation in {wasm-debug.cc} using PIMPL.
+class DebugInfo {
+ public:
+  // Construct via static {New} method.
+  DebugInfo() = delete;
+
+  ~DebugInfo();
+
+  Handle<JSObject> GetLocalScopeObject(Isolate*, Address pc, Address fp);
+
+  static std::unique_ptr<DebugInfo> New(NativeModule*);
+
+  // Override {operator delete} to avoid implicit instantiation of {operator
+  // delete} with {size_t} argument. The {size_t} argument would be incorrect.
+  void operator delete(void* ptr) { ::operator delete(ptr); }
+
+  DISALLOW_COPY_AND_ASSIGN(DebugInfo);
+};
 
 }  // namespace wasm
 }  // namespace internal
