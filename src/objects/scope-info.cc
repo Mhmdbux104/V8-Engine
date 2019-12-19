@@ -88,16 +88,16 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
       scope->AsDeclarationScope()->has_this_declaration()) {
     Variable* var = scope->AsDeclarationScope()->receiver();
     if (!var->is_used()) {
-      receiver_info = UNUSED;
+      receiver_info = VariableAllocationInfo::UNUSED;
     } else if (var->IsContextSlot()) {
-      receiver_info = CONTEXT;
+      receiver_info = VariableAllocationInfo::CONTEXT;
       context_local_count++;
     } else {
       DCHECK(var->IsParameter());
-      receiver_info = STACK;
+      receiver_info = VariableAllocationInfo::STACK;
     }
   } else {
-    receiver_info = NONE;
+    receiver_info = VariableAllocationInfo::NONE;
   }
 
   DCHECK(module_vars_count == 0 || scope->is_module_scope());
@@ -117,23 +117,23 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
     if (scope->AsDeclarationScope()->function_var() != nullptr) {
       Variable* var = scope->AsDeclarationScope()->function_var();
       if (!var->is_used()) {
-        function_name_info = UNUSED;
+        function_name_info = VariableAllocationInfo::UNUSED;
       } else if (var->IsContextSlot()) {
-        function_name_info = CONTEXT;
+        function_name_info = VariableAllocationInfo::CONTEXT;
       } else {
         DCHECK(var->IsStackLocal());
-        function_name_info = STACK;
+        function_name_info = VariableAllocationInfo::STACK;
       }
     } else {
       // Always reserve space for the debug name in the scope info.
-      function_name_info = UNUSED;
+      function_name_info = VariableAllocationInfo::UNUSED;
     }
   } else if (scope->is_module_scope() || scope->is_script_scope() ||
              scope->is_eval_scope()) {
     // Always reserve space for the debug name in the scope info.
-    function_name_info = UNUSED;
+    function_name_info = VariableAllocationInfo::UNUSED;
   } else {
-    function_name_info = NONE;
+    function_name_info = VariableAllocationInfo::NONE;
   }
 
   const bool has_brand = scope->is_class_scope()
@@ -143,9 +143,11 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
       scope->is_class_scope()
           ? scope->AsClassScope()->should_save_class_variable_index()
           : false;
-  const bool has_function_name = function_name_info != NONE;
+  const bool has_function_name =
+      function_name_info != VariableAllocationInfo::NONE;
   const bool has_position_info = NeedsPositionInfo(scope->scope_type());
-  const bool has_receiver = receiver_info == STACK || receiver_info == CONTEXT;
+  const bool has_receiver = receiver_info == VariableAllocationInfo::STACK ||
+                            receiver_info == VariableAllocationInfo::CONTEXT;
   const int parameter_count =
       scope->is_declaration_scope()
           ? scope->AsDeclarationScope()->num_parameters()
@@ -188,16 +190,16 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
 
     // Encode the flags.
     int flags =
-        ScopeTypeField::encode(scope->scope_type()) |
-        SloppyEvalCanExtendVarsField::encode(sloppy_eval_can_extend_vars) |
-        LanguageModeField::encode(scope->language_mode()) |
-        DeclarationScopeField::encode(scope->is_declaration_scope()) |
-        ReceiverVariableField::encode(receiver_info) |
-        HasClassBrandField::encode(has_brand) |
-        HasSavedClassVariableIndexField::encode(
+        ScopeTypeBits::encode(scope->scope_type()) |
+        SloppyEvalCanExtendVarsBit::encode(sloppy_eval_can_extend_vars) |
+        LanguageModeBit::encode(scope->language_mode()) |
+        DeclarationScopeBit::encode(scope->is_declaration_scope()) |
+        ReceiverVariableBits::encode(receiver_info) |
+        HasClassBrandBit::encode(has_brand) |
+        HasSavedClassVariableIndexBit::encode(
             should_save_class_variable_index) |
-        HasNewTargetField::encode(has_new_target) |
-        FunctionVariableField::encode(function_name_info) |
+        HasNewTargetBit::encode(has_new_target) |
+        FunctionVariableBits::encode(function_name_info) |
         HasInferredFunctionNameField::encode(has_inferred_function_name) |
         IsAsmModuleField::encode(is_asm_module) |
         HasSimpleParametersField::encode(has_simple_parameters) |
@@ -384,23 +386,25 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
   Handle<ScopeInfo> scope_info = factory->NewScopeInfo(length);
 
   // Encode the flags.
-  int flags =
-      ScopeTypeField::encode(WITH_SCOPE) |
-      SloppyEvalCanExtendVarsField::encode(false) |
-      LanguageModeField::encode(LanguageMode::kSloppy) |
-      DeclarationScopeField::encode(false) |
-      ReceiverVariableField::encode(NONE) | HasClassBrandField::encode(false) |
-      HasSavedClassVariableIndexField::encode(false) |
-      HasNewTargetField::encode(false) | FunctionVariableField::encode(NONE) |
-      IsAsmModuleField::encode(false) | HasSimpleParametersField::encode(true) |
-      FunctionKindField::encode(kNormalFunction) |
-      HasOuterScopeInfoField::encode(has_outer_scope_info) |
-      IsDebugEvaluateScopeField::encode(false) |
-      ForceContextAllocationField::encode(false) |
-      PrivateNameLookupSkipsOuterClassField::encode(false) |
-      HasContextExtensionSlotField::encode(true) |
-      IsReplModeScopeField::encode(false) |
-      HasLocalsBlackListField::encode(false);
+  int flags = ScopeTypeBits::encode(WITH_SCOPE) |
+              SloppyEvalCanExtendVarsBit::encode(false) |
+              LanguageModeBit::encode(LanguageMode::kSloppy) |
+              DeclarationScopeBit::encode(false) |
+              ReceiverVariableBits::encode(VariableAllocationInfo::NONE) |
+              HasClassBrandBit::encode(false) |
+              HasSavedClassVariableIndexBit::encode(false) |
+              HasNewTargetBit::encode(false) |
+              FunctionVariableBits::encode(VariableAllocationInfo::NONE) |
+              IsAsmModuleField::encode(false) |
+              HasSimpleParametersField::encode(true) |
+              FunctionKindField::encode(kNormalFunction) |
+              HasOuterScopeInfoField::encode(has_outer_scope_info) |
+              IsDebugEvaluateScopeField::encode(false) |
+              ForceContextAllocationField::encode(false) |
+              PrivateNameLookupSkipsOuterClassField::encode(false) |
+              HasContextExtensionSlotField::encode(true) |
+              IsReplModeScopeField::encode(false) |
+              HasLocalsBlackListField::encode(false);
   scope_info->SetFlags(flags);
 
   scope_info->SetParameterCount(0);
@@ -459,27 +463,29 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
       factory->NewScopeInfo(length, AllocationType::kReadOnly);
 
   // Encode the flags.
-  int flags = ScopeTypeField::encode(is_empty_function ? FUNCTION_SCOPE
-                                                       : SCRIPT_SCOPE) |
-              SloppyEvalCanExtendVarsField::encode(false) |
-              LanguageModeField::encode(LanguageMode::kSloppy) |
-              DeclarationScopeField::encode(true) |
-              ReceiverVariableField::encode(is_script ? CONTEXT : UNUSED) |
-              HasClassBrandField::encode(false) |
-              HasSavedClassVariableIndexField::encode(false) |
-              HasNewTargetField::encode(false) |
-              FunctionVariableField::encode(is_empty_function ? UNUSED : NONE) |
-              HasInferredFunctionNameField::encode(has_inferred_function_name) |
-              IsAsmModuleField::encode(false) |
-              HasSimpleParametersField::encode(true) |
-              FunctionKindField::encode(FunctionKind::kNormalFunction) |
-              HasOuterScopeInfoField::encode(false) |
-              IsDebugEvaluateScopeField::encode(false) |
-              ForceContextAllocationField::encode(false) |
-              PrivateNameLookupSkipsOuterClassField::encode(false) |
-              HasContextExtensionSlotField::encode(is_native_context) |
-              IsReplModeScopeField::encode(false) |
-              HasLocalsBlackListField::encode(false);
+  int flags =
+      ScopeTypeBits::encode(is_empty_function ? FUNCTION_SCOPE : SCRIPT_SCOPE) |
+      SloppyEvalCanExtendVarsBit::encode(false) |
+      LanguageModeBit::encode(LanguageMode::kSloppy) |
+      DeclarationScopeBit::encode(true) |
+      ReceiverVariableBits::encode(is_script ? VariableAllocationInfo::CONTEXT
+                                             : VariableAllocationInfo::UNUSED) |
+      HasClassBrandBit::encode(false) |
+      HasSavedClassVariableIndexBit::encode(false) |
+      HasNewTargetBit::encode(false) |
+      FunctionVariableBits::encode(is_empty_function
+                                       ? VariableAllocationInfo::UNUSED
+                                       : VariableAllocationInfo::NONE) |
+      HasInferredFunctionNameField::encode(has_inferred_function_name) |
+      IsAsmModuleField::encode(false) | HasSimpleParametersField::encode(true) |
+      FunctionKindField::encode(FunctionKind::kNormalFunction) |
+      HasOuterScopeInfoField::encode(false) |
+      IsDebugEvaluateScopeField::encode(false) |
+      ForceContextAllocationField::encode(false) |
+      PrivateNameLookupSkipsOuterClassField::encode(false) |
+      HasContextExtensionSlotField::encode(is_native_context) |
+      IsReplModeScopeField::encode(false) |
+      HasLocalsBlackListField::encode(false);
   scope_info->SetFlags(flags);
   scope_info->SetParameterCount(parameter_count);
   scope_info->SetContextLocalCount(context_local_count);
@@ -574,31 +580,31 @@ ScopeInfo ScopeInfo::Empty(Isolate* isolate) {
 
 ScopeType ScopeInfo::scope_type() const {
   DCHECK_LT(0, length());
-  return ScopeTypeField::decode(Flags());
+  return ScopeTypeBits::decode(Flags());
 }
 
 bool ScopeInfo::SloppyEvalCanExtendVars() const {
   bool sloppy_eval_can_extend_vars =
-      length() > 0 && SloppyEvalCanExtendVarsField::decode(Flags());
+      length() > 0 && SloppyEvalCanExtendVarsBit::decode(Flags());
   DCHECK_IMPLIES(sloppy_eval_can_extend_vars, is_sloppy(language_mode()));
   DCHECK_IMPLIES(sloppy_eval_can_extend_vars, is_declaration_scope());
   return sloppy_eval_can_extend_vars;
 }
 
 LanguageMode ScopeInfo::language_mode() const {
-  return length() > 0 ? LanguageModeField::decode(Flags())
+  return length() > 0 ? LanguageModeBit::decode(Flags())
                       : LanguageMode::kSloppy;
 }
 
 bool ScopeInfo::is_declaration_scope() const {
-  return DeclarationScopeField::decode(Flags());
+  return DeclarationScopeBit::decode(Flags());
 }
 
 int ScopeInfo::ContextLength() const {
   if (length() > 0) {
     int context_locals = ContextLocalCount();
-    bool function_name_context_slot =
-        FunctionVariableField::decode(Flags()) == CONTEXT;
+    bool function_name_context_slot = FunctionVariableBits::decode(Flags()) ==
+                                      VariableAllocationInfo::CONTEXT;
     bool force_context = ForceContextAllocationField::decode(Flags());
     bool has_context =
         context_locals > 0 || force_context || function_name_context_slot ||
@@ -628,30 +634,31 @@ int ScopeInfo::ContextHeaderLength() const {
 
 bool ScopeInfo::HasReceiver() const {
   if (length() == 0) return false;
-  return NONE != ReceiverVariableField::decode(Flags());
+  return VariableAllocationInfo::NONE != ReceiverVariableBits::decode(Flags());
 }
 
 bool ScopeInfo::HasAllocatedReceiver() const {
   if (length() == 0) return false;
-  VariableAllocationInfo allocation = ReceiverVariableField::decode(Flags());
-  return allocation == STACK || allocation == CONTEXT;
+  VariableAllocationInfo allocation = ReceiverVariableBits::decode(Flags());
+  return allocation == VariableAllocationInfo::STACK ||
+         allocation == VariableAllocationInfo::CONTEXT;
 }
 
 bool ScopeInfo::HasClassBrand() const {
-  return HasClassBrandField::decode(Flags());
+  return HasClassBrandBit::decode(Flags());
 }
 
 bool ScopeInfo::HasSavedClassVariableIndex() const {
-  return HasSavedClassVariableIndexField::decode(Flags());
+  return HasSavedClassVariableIndexBit::decode(Flags());
 }
 
 bool ScopeInfo::HasNewTarget() const {
-  return HasNewTargetField::decode(Flags());
+  return HasNewTargetBit::decode(Flags());
 }
 
 bool ScopeInfo::HasFunctionName() const {
   if (length() == 0) return false;
-  return NONE != FunctionVariableField::decode(Flags());
+  return VariableAllocationInfo::NONE != FunctionVariableBits::decode(Flags());
 }
 
 bool ScopeInfo::HasInferredFunctionName() const {
@@ -898,7 +905,7 @@ int ScopeInfo::ContextSlotIndex(ScopeInfo scope_info, String name,
 }
 
 int ScopeInfo::SavedClassVariableContextLocalIndex() const {
-  if (length() > 0 && HasSavedClassVariableIndexField::decode(Flags())) {
+  if (length() > 0 && HasSavedClassVariableIndexBit::decode(Flags())) {
     int index = Smi::ToInt(get(SavedClassVariableInfoIndex()));
     return index - Context::MIN_CONTEXT_SLOTS;
   }
@@ -906,7 +913,8 @@ int ScopeInfo::SavedClassVariableContextLocalIndex() const {
 }
 
 int ScopeInfo::ReceiverContextSlotIndex() const {
-  if (length() > 0 && ReceiverVariableField::decode(Flags()) == CONTEXT) {
+  if (length() > 0 && ReceiverVariableBits::decode(Flags()) ==
+                          VariableAllocationInfo::CONTEXT) {
     return Smi::ToInt(get(ReceiverInfoIndex()));
   }
   return -1;
@@ -915,7 +923,8 @@ int ScopeInfo::ReceiverContextSlotIndex() const {
 int ScopeInfo::FunctionContextSlotIndex(String name) const {
   DCHECK(name.IsInternalizedString());
   if (length() > 0) {
-    if (FunctionVariableField::decode(Flags()) == CONTEXT &&
+    if (FunctionVariableBits::decode(Flags()) ==
+            VariableAllocationInfo::CONTEXT &&
         FunctionName() == name) {
       return Smi::ToInt(get(FunctionNameInfoIndex() + 1));
     }
@@ -1005,16 +1014,15 @@ void ScopeInfo::ModuleVariable(int i, String* name, int* index,
   }
 }
 
-std::ostream& operator<<(std::ostream& os,
-                         ScopeInfo::VariableAllocationInfo var_info) {
+std::ostream& operator<<(std::ostream& os, VariableAllocationInfo var_info) {
   switch (var_info) {
-    case ScopeInfo::VariableAllocationInfo::NONE:
+    case VariableAllocationInfo::NONE:
       return os << "NONE";
-    case ScopeInfo::VariableAllocationInfo::STACK:
+    case VariableAllocationInfo::STACK:
       return os << "STACK";
-    case ScopeInfo::VariableAllocationInfo::CONTEXT:
+    case VariableAllocationInfo::CONTEXT:
       return os << "CONTEXT";
-    case ScopeInfo::VariableAllocationInfo::UNUSED:
+    case VariableAllocationInfo::UNUSED:
       return os << "UNUSED";
   }
   UNREACHABLE();
