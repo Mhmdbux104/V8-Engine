@@ -1222,7 +1222,8 @@ class ProfilingMigrationObserver final : public MigrationObserver {
                    int size) final {
     if (dest == CODE_SPACE || (dest == OLD_SPACE && dst.IsBytecodeArray())) {
       PROFILE(heap_->isolate(),
-              CodeMoveEvent(AbstractCode::cast(src), AbstractCode::cast(dst)));
+              CodeMoveEvent(handle(AbstractCode::cast(src), heap_->isolate()),
+                            handle(AbstractCode::cast(dst), heap_->isolate())));
     }
     heap_->OnMoveEvent(dst, src, size);
   }
