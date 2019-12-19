@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "099ae90a_60913d5c",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-19T10:10:49Z",
+      "side": 1,
+      "message": "By making this a {CHECK}, we could make the rest of this method dead code on most architectures. Probably the linker would remove this method from the final binary anyway, but it might save some object file size and/or compile time.",
+      "revId": "30c295f31e5bfa3db4b3b2775c8b00505a4e6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c75cd2_ff73bd22",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-19T10:10:49Z",
+      "side": 1,
+      "message": "This check is correct, but not complete in this case. In other locations this check served as a precondition so there is at least one register we can return. Here, even if there are several unpinned registers, there might still not be adjacent pair of unpinned registers.\nSo I think we should either just drop this DCHECK, or make it better so it really checks the precondition we need here: There must be any unpinned fp-pair.",
+      "revId": "30c295f31e5bfa3db4b3b2775c8b00505a4e6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210a8929_89e2e336",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-19T10:10:49Z",
+      "side": 1,
+      "message": "I like this optimization! I would propose to reuse this also for case 3 (below), which seems suboptimal currently.\nDo you think we could implement this whole method just using this approach:\n\n- Get any free fp register (spilling if neccessary), using the current logic for fp registers.\n- Check if the \"sibling\" fp register is free. It not, spill it (DCHECK that if the first register was free, this sibling needs spilling, otherwise we should not have ended up here).\n- Return the lower of the two registers.",
+      "revId": "30c295f31e5bfa3db4b3b2775c8b00505a4e6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a869ae1f_afd244da",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-19T10:10:49Z",
+      "side": 1,
+      "message": "I think we have to be careful here if {spill_code} does not represent a valid fp cache register. On arm, we have {d12} as a fp cache reg, but not {d13}. So the liftoff code of {d12} plus one would be invalid, and would hit a DCHECK in {from_liftoff_code}.",
+      "revId": "30c295f31e5bfa3db4b3b2775c8b00505a4e6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10c89a2e_73735fec",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-19T10:10:49Z",
+      "side": 1,
+      "message": "nit: you could just use {kFpCacheRegList} instead of {candidates}.",
+      "revId": "30c295f31e5bfa3db4b3b2775c8b00505a4e6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66dcbe8e_2728f699",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-19T10:10:49Z",
+      "side": 1,
+      "message": "Please use C++11 here: uint64_t{0x555...}",
+      "range": {
+        "startLine": 305,
+        "startChar": 45,
+        "endLine": 305,
+        "endChar": 53
+      },
+      "revId": "30c295f31e5bfa3db4b3b2775c8b00505a4e6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ee981d_46de10b3",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-19T10:10:49Z",
+      "side": 1,
+      "message": "I don\u0027t get what this comment wants to tell me.",
+      "revId": "30c295f31e5bfa3db4b3b2775c8b00505a4e6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
