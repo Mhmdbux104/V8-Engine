@@ -450,6 +450,33 @@ class InterpreterHandle {
   DISALLOW_COPY_AND_ASSIGN(InterpreterHandle);
 };
 
+// Implementation of the {DebugInfo} opaque class (PIMPL).
+class DebugInfoImpl {
+ public:
+  explicit DebugInfoImpl(NativeModule* native_module)
+      : native_module_(native_module) {}
+
+  Handle<JSObject> GetLocalScopeObject(Isolate* isolate, Address pc,
+                                       Address fp) {
+    Handle<JSObject> local_scope_object =
+        isolate->factory()->NewJSObjectWithNullProto();
+
+    // TODO(clemensb): Fill this with actual values.
+    USE(native_module_);
+
+    return local_scope_object;
+  }
+
+ private:
+  NativeModule* const native_module_;
+
+  DISALLOW_COPY_AND_ASSIGN(DebugInfoImpl);
+};
+
+DebugInfoImpl* Impl(DebugInfo* debug_info) {
+  return reinterpret_cast<DebugInfoImpl*>(debug_info);
+}
+
 }  // namespace
 
 Handle<JSObject> GetGlobalScopeObject(Handle<WasmInstanceObject> instance) {
@@ -493,6 +520,21 @@ Handle<JSObject> GetGlobalScopeObject(Handle<WasmInstanceObject> instance) {
 
   return global_scope_object;
 }
+
+// DebugInfo PIMPL.
+DebugInfo::~DebugInfo() { Impl(this)->~DebugInfoImpl(); }
+
+// static
+std::unique_ptr<DebugInfo> DebugInfo::New(NativeModule* native_module) {
+  return std::unique_ptr<DebugInfo>(
+      reinterpret_cast<DebugInfo*>(new DebugInfoImpl(native_module)));
+}
+
+Handle<JSObject> DebugInfo::GetLocalScopeObject(Isolate* isolate, Address pc,
+                                                Address fp) {
+  return Impl(this)->GetLocalScopeObject(isolate, pc, fp);
+}
+// End of DebugInfo PIMPL.
 
 }  // namespace wasm
 
