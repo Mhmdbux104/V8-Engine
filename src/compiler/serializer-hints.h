@@ -60,6 +60,8 @@ class FunctionalSet {
     return !(*this == other);
   }
 
+  size_t Size() const { return data_.Size(); }
+
   using iterator = typename FunctionalList<T>::iterator;
 
   iterator begin() const { return data_.begin(); }
@@ -135,15 +137,15 @@ class Hints {
   // Make {this} an alias of {other}.
   void Reset(Hints* other, Zone* zone);
 
-  void Merge(Hints const& other, Zone* zone);
+  bool Merge(Hints const& other, Zone* zone);
 
   // Destructive updates: if the hints are shared by several registers,
   // then the following updates will be seen by all of them:
-  void AddConstant(Handle<Object> constant, Zone* zone);
-  void AddMap(Handle<Map> map, Zone* zone, bool check_zone_equality = true);
-  void AddVirtualClosure(VirtualClosure const& virtual_closure, Zone* zone);
-  void AddVirtualContext(VirtualContext const& virtual_context, Zone* zone);
-  void AddVirtualBoundFunction(VirtualBoundFunction const& bound_function,
+  bool AddConstant(Handle<Object> constant, Zone* zone);
+  bool AddMap(Handle<Map> map, Zone* zone, bool check_zone_equality = true);
+  bool AddVirtualClosure(VirtualClosure const& virtual_closure, Zone* zone);
+  bool AddVirtualContext(VirtualContext const& virtual_context, Zone* zone);
+  bool AddVirtualBoundFunction(VirtualBoundFunction const& bound_function,
                                Zone* zone);
   void Add(Hints const& other, Zone* zone);
 
@@ -154,7 +156,9 @@ class Hints {
   void EnsureAllocated(Zone* zone, bool check_zone_equality = true);
 
   // Helper for Add and Merge.
-  void Union(Hints const& other);
+  bool Union(Hints const& other);
+
+  static const size_t kMaxHintsSize = 50;
 };
 
 using HintsVector = ZoneVector<Hints>;

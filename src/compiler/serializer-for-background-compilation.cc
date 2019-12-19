@@ -652,35 +652,55 @@ VirtualBoundFunctionsSet Hints::virtual_bound_functions() const {
                        : VirtualBoundFunctionsSet();
 }
 
-void Hints::AddVirtualContext(VirtualContext const& virtual_context,
+bool Hints::AddVirtualContext(VirtualContext const& virtual_context,
                               Zone* zone) {
   EnsureAllocated(zone);
+  if (impl_->virtual_contexts_.Size() >= kMaxHintsSize) {
+    return false;
+  }
   impl_->virtual_contexts_.Add(virtual_context, impl_->zone_);
+  return true;
 }
 
-void Hints::AddConstant(Handle<Object> constant, Zone* zone) {
+bool Hints::AddConstant(Handle<Object> constant, Zone* zone) {
   EnsureAllocated(zone);
+  if (impl_->constants_.Size() >= kMaxHintsSize) {
+    return false;
+  }
   impl_->constants_.Add(constant, impl_->zone_);
+  return true;
 }
 
-void Hints::AddMap(Handle<Map> map, Zone* zone, bool check_zone_equality) {
+bool Hints::AddMap(Handle<Map> map, Zone* zone, bool check_zone_equality) {
   EnsureAllocated(zone, check_zone_equality);
+  if (impl_->maps_.Size() >= kMaxHintsSize) {
+    return false;
+  }
   impl_->maps_.Add(map, impl_->zone_);
+  return true;
 }
 
-void Hints::AddVirtualClosure(VirtualClosure const& virtual_closure,
+bool Hints::AddVirtualClosure(VirtualClosure const& virtual_closure,
                               Zone* zone) {
   EnsureAllocated(zone);
+  if (impl_->virtual_closures_.Size() >= kMaxHintsSize) {
+    return false;
+  }
   impl_->virtual_closures_.Add(virtual_closure, impl_->zone_);
+  return true;
 }
 
-void Hints::AddVirtualBoundFunction(VirtualBoundFunction const& bound_function,
+bool Hints::AddVirtualBoundFunction(VirtualBoundFunction const& bound_function,
                                     Zone* zone) {
   EnsureAllocated(zone);
+  if (impl_->virtual_bound_functions_.Size() >= kMaxHintsSize) {
+    return false;
+  }
   // TODO(mslekova): Consider filtering the hints in the added bound function,
   // for example: a) Remove any non-JS(Bound)Function constants, b) Truncate the
   // argument vector the formal parameter count.
   impl_->virtual_bound_functions_.Add(bound_function, impl_->zone_);
+  return true;
 }
 
 void Hints::Add(Hints const& other, Zone* zone) {
@@ -805,7 +825,7 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
   }
 
   // Merge {other} into {this} environment (leaving {other} unmodified).
-  void Merge(Environment* other, Zone* zone);
+  bool Merge(Environment* other, Zone* zone);
 
   Hints const& current_context_hints() const { return current_context_hints_; }
   Hints const& accumulator_hints() const { return accumulator_hints_; }
@@ -895,13 +915,14 @@ Hints& SerializerForBackgroundCompilation::Environment::register_hints(
   return locals_hints_[reg.index()];
 }
 
-void SerializerForBackgroundCompilation::Environment::Merge(Environment* other,
+bool SerializerForBackgroundCompilation::Environment::Merge(Environment* other,
                                                             Zone* zone) {
   // {other} is guaranteed to have the same layout because it comes from an
   // earlier bytecode in the same function.
   DCHECK_EQ(parameters_hints_.size(), other->parameters_hints_.size());
   DCHECK_EQ(locals_hints_.size(), other->locals_hints_.size());
 
+  bool result = true;
   if (IsDead()) {
     parameters_hints_ = other->parameters_hints_;
     locals_hints_ = other->locals_hints_;
@@ -910,40 +931,69 @@ void SerializerForBackgroundCompilation::Environment::Merge(Environment* other,
     Resurrect();
   } else {
     for (size_t i = 0; i < parameters_hints_.size(); ++i) {
-      parameters_hints_[i].Merge(other->parameters_hints_[i], zone);
+      result &= parameters_hints_[i].Merge(other->parameters_hints_[i], zone);
     }
     for (size_t i = 0; i < locals_hints_.size(); ++i) {
-      locals_hints_[i].Merge(other->locals_hints_[i], zone);
+      result &= locals_hints_[i].Merge(other->locals_hints_[i], zone);
     }
-    current_context_hints_.Merge(other->current_context_hints_, zone);
-    accumulator_hints_.Merge(other->accumulator_hints_, zone);
+    result &= current_context_hints_.Merge(other->current_context_hints_, zone);
+    result &= accumulator_hints_.Merge(other->accumulator_hints_, zone);
   }
 
   CHECK(!IsDead());
+  return result;
 }
 
-void Hints::Union(Hints const& other) {
+bool Hints::Union(Hints const& other) {
   CHECK(IsAllocated());
+  bool result = true;
   Zone* zone = impl_->zone_;
-  impl_->constants_.Union(other.constants(), zone);
-  impl_->maps_.Union(other.maps(), zone);
-  impl_->virtual_closures_.Union(other.virtual_closures(), zone);
-  impl_->virtual_contexts_.Union(other.virtual_contexts(), zone);
-  impl_->virtual_bound_functions_.Union(other.virtual_bound_functions(), zone);
+  if (impl_->constants_.Size() + other.constants().Size() <= kMaxHintsSize) {
+    impl_->constants_.Union(other.constants(), zone);
+  } else {
+    result = false;
+  }
+  if (impl_->maps_.Size() + other.maps().Size() <= kMaxHintsSize) {
+    impl_->maps_.Union(other.maps(), zone);
+  } else {
+    result = false;
+  }
+  if (impl_->virtual_closures_.Size() + other.virtual_closures().Size() <=
+      kMaxHintsSize) {
+    impl_->virtual_closures_.Union(other.virtual_closures(), zone);
+  } else {
+    result = false;
+  }
+  if (impl_->virtual_contexts_.Size() + other.virtual_contexts().Size() <=
+      kMaxHintsSize) {
+    impl_->virtual_contexts_.Union(other.virtual_contexts(), zone);
+  } else {
+    result = false;
+  }
+  if (impl_->virtual_bound_functions_.Size() +
+          other.virtual_bound_functions().Size() <=
+      kMaxHintsSize) {
+    impl_->virtual_bound_functions_.Union(other.virtual_bound_functions(),
+                                          zone);
+  } else {
+    result = false;
+  }
+  return result;
 }
 
-void Hints::Merge(Hints const& other, Zone* zone) {
+bool Hints::Merge(Hints const& other, Zone* zone) {
   if (impl_ == other.impl_) {
-    return;
+    return true;
   }
   if (!IsAllocated()) {
     *this = other.Copy(zone);
     DCHECK(IsAllocated());
-    return;
+    return true;
   }
   *this = this->Copy(zone);
-  Union(other);
+  bool result = Union(other);
   DCHECK(IsAllocated());
+  return result;
 }
 
 std::ostream& operator<<(
@@ -999,7 +1049,9 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
       environment_(new (zone()) Environment(
           zone(), CompilationSubject(closure, broker_->isolate(), zone()))),
       arguments_(zone()) {
-  closure_hints_.AddConstant(closure, zone());
+  if (!closure_hints_.AddConstant(closure, zone())) {
+    TRACE_BROKER_MISSING(broker_, "opportunity - limit for constants reached.");
+  }
   JSFunctionRef(broker, closure).Serialize();
 
   TRACE_BROKER(broker_, "Hints for <closure>: " << closure_hints_);
@@ -1026,10 +1078,16 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
       nesting_level_(nesting_level) {
   Handle<JSFunction> closure;
   if (function.closure().ToHandle(&closure)) {
-    closure_hints_.AddConstant(closure, zone());
+    if (!closure_hints_.AddConstant(closure, zone())) {
+      TRACE_BROKER_MISSING(broker_,
+                           "opportunity - limit for constants reached.");
+    }
     JSFunctionRef(broker, closure).Serialize();
   } else {
-    closure_hints_.AddVirtualClosure(function.virtual_closure(), zone());
+    if (!closure_hints_.AddVirtualClosure(function.virtual_closure(), zone())) {
+      TRACE_BROKER_MISSING(broker_,
+                           "opportunity - limit for virtual closures reached.");
+    }
   }
 
   TRACE_BROKER(broker_, "Hints for <closure>: " << closure_hints_);
@@ -1071,9 +1129,9 @@ Hints SerializerForBackgroundCompilation::Run() {
   FeedbackVectorRef feedback_vector_ref(broker(), feedback_vector());
   if (!broker()->ShouldBeSerializedForCompilation(shared, feedback_vector_ref,
                                                   arguments_)) {
-    TRACE_BROKER_MISSING(
-        broker(), "opportunity - Already ran serializer for SharedFunctionInfo "
-                      << Brief(*shared.object()) << ", bailing out.\n");
+    TRACE_BROKER(broker(),
+                 "opportunity - Already ran serializer for SharedFunctionInfo "
+                     << Brief(*shared.object()) << ", bailing out.\n");
     return Hints();
   }
 
@@ -1292,7 +1350,10 @@ void SerializerForBackgroundCompilation::VisitGetSuperConstructor(
     map.SerializePrototype();
     ObjectRef proto = map.prototype();
     if (proto.IsHeapObject() && proto.AsHeapObject().map().is_constructor()) {
-      result_hints.AddConstant(proto.object(), zone());
+      if (!result_hints.AddConstant(proto.object(), zone())) {
+        TRACE_BROKER_MISSING(broker_,
+                             "opportunity - limit for constants reached.");
+      }
     }
   }
   register_hints(dst) = result_hints;
@@ -1468,7 +1529,10 @@ void SerializerForBackgroundCompilation::ProcessImmutableLoad(
 
   // If requested, record the object as a hint for the result value.
   if (result_hints != nullptr && slot_value.has_value()) {
-    result_hints->AddConstant(slot_value.value().object(), zone());
+    if (!result_hints->AddConstant(slot_value.value().object(), zone())) {
+      TRACE_BROKER_MISSING(broker_,
+                           "opportunity - limit for constants reached.");
+    }
   }
 }
 
@@ -1714,15 +1778,22 @@ void SerializerForBackgroundCompilation::ProcessCreateContext(
   for (auto x : current_context_hints.constants()) {
     if (x->IsContext()) {
       Handle<Context> as_context(Handle<Context>::cast(x));
-      result_hints.AddVirtualContext(VirtualContext(1, as_context), zone());
+      if (!result_hints.AddVirtualContext(VirtualContext(1, as_context),
+                                          zone())) {
+        TRACE_BROKER_MISSING(
+            broker_, "opportunity - limit for virtual contexts reached.");
+      }
     }
   }
 
   // For each virtual context, we must create a virtual context from
   // it of distance {existing distance} + 1.
   for (auto x : current_context_hints.virtual_contexts()) {
-    result_hints.AddVirtualContext(VirtualContext(x.distance + 1, x.context),
-                                   zone());
+    if (!result_hints.AddVirtualContext(
+            VirtualContext(x.distance + 1, x.context), zone())) {
+      TRACE_BROKER_MISSING(broker_,
+                           "opportunity - limit for virtual contexts reached.");
+    }
   }
 
   environment()->accumulator_hints() = result_hints;
@@ -1743,7 +1814,10 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
     VirtualClosure virtual_closure(shared,
                                    Handle<FeedbackVector>::cast(cell_value),
                                    environment()->current_context_hints());
-    result_hints.AddVirtualClosure(virtual_closure, zone());
+    if (!result_hints.AddVirtualClosure(virtual_closure, zone())) {
+      TRACE_BROKER_MISSING(broker_,
+                           "opportunity - limit for virtual closures reached.");
+    }
   }
   environment()->accumulator_hints() = result_hints;
 }
@@ -2044,11 +2118,20 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
         if (new_target.has_value()) {
           // Construct; feedback is new_target, which often is also the callee.
           new_target = new_target->Copy(zone());
-          new_target->AddConstant(target->object(), zone());
-          callee.AddConstant(target->object(), zone());
+          if (!new_target->AddConstant(target->object(), zone())) {
+            TRACE_BROKER_MISSING(broker_,
+                                 "opportunity - limit for constants reached.");
+          }
+          if (!callee.AddConstant(target->object(), zone())) {
+            TRACE_BROKER_MISSING(broker_,
+                                 "opportunity - limit for constants reached.");
+          }
         } else {
           // Call; target is callee.
-          callee.AddConstant(target->object(), zone());
+          if (!callee.AddConstant(target->object(), zone())) {
+            TRACE_BROKER_MISSING(broker_,
+                                 "opportunity - limit for constants reached.");
+          }
         }
       }
     }
@@ -2113,8 +2196,12 @@ void SerializerForBackgroundCompilation::ProcessNewTargetForConstruct(
       Handle<JSFunction> new_target(Handle<JSFunction>::cast(target));
       if (new_target->has_prototype_slot(broker()->isolate()) &&
           new_target->has_initial_map()) {
-        result_hints->AddMap(
-            handle(new_target->initial_map(), broker()->isolate()), zone());
+        if (!result_hints->AddMap(
+                handle(new_target->initial_map(), broker()->isolate()),
+                zone())) {
+          TRACE_BROKER_MISSING(broker_,
+                               "opportunity - limit for maps reached.");
+        }
       }
     }
   }
@@ -2421,8 +2508,12 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
         ProcessHintsForFunctionBind(bound_target);
         HintsVector new_arguments(arguments.begin() + 1, arguments.end(),
                                   zone());
-        result_hints->AddVirtualBoundFunction(
-            VirtualBoundFunction(bound_target, new_arguments), zone());
+        if (!result_hints->AddVirtualBoundFunction(
+                VirtualBoundFunction(bound_target, new_arguments), zone())) {
+          TRACE_BROKER_MISSING(
+              broker_,
+              "opportunity - limit for virtual bound functions reached.");
+        }
       }
       break;
     case Builtins::kObjectGetPrototypeOf:
@@ -2619,7 +2710,10 @@ void SerializerForBackgroundCompilation::ContributeToJumpTargetEnvironment(
     jump_target_environments_[target_offset] =
         new (zone()) Environment(*environment());
   } else {
-    it->second->Merge(environment(), zone());
+    if (!it->second->Merge(environment(), zone())) {
+      TRACE_BROKER_MISSING(
+          broker_, "opportunity - limit for hints reached when merging.");
+    }
   }
 }
 
@@ -2627,7 +2721,10 @@ void SerializerForBackgroundCompilation::IncorporateJumpTargetEnvironment(
     int target_offset) {
   auto it = jump_target_environments_.find(target_offset);
   if (it != jump_target_environments_.end()) {
-    environment()->Merge(it->second, zone());
+    if (!environment()->Merge(it->second, zone())) {
+      TRACE_BROKER_MISSING(
+          broker_, "opportunity - limit for hints reached when merging.");
+    }
     jump_target_environments_.erase(it);
   }
 }
@@ -2706,7 +2803,10 @@ void SerializerForBackgroundCompilation::ProcessGlobalAccess(FeedbackSlot slot,
       base::Optional<ObjectRef> value =
           feedback.AsGlobalAccess().GetConstantHint();
       if (value.has_value()) {
-        result_hints.AddConstant(value->object(), zone());
+        if (!result_hints.AddConstant(value->object(), zone())) {
+          TRACE_BROKER_MISSING(broker_,
+                               "opportunity - limit for constants reached.");
+        }
       }
     } else {
       DCHECK(feedback.IsInsufficient());
@@ -2865,7 +2965,10 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
     base::Optional<PropertyCellRef> cell = global_object.GetPropertyCell(
         name, SerializationPolicy::kSerializeIfNeeded);
     if (access_mode == AccessMode::kLoad && cell.has_value()) {
-      result_hints->AddConstant(cell->value().object(), zone());
+      if (!result_hints->AddConstant(cell->value().object(), zone())) {
+        TRACE_BROKER_MISSING(broker_,
+                             "opportunity - limit for constants reached.");
+      }
     }
   }
 
@@ -2934,7 +3037,10 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
               access_info.field_representation(), access_info.field_index(),
               SerializationPolicy::kSerializeIfNeeded));
           if (constant.has_value()) {
-            result_hints->AddConstant(constant->object(), zone());
+            if (!result_hints->AddConstant(constant->object(), zone())) {
+              TRACE_BROKER_MISSING(
+                  broker_, "opportunity - limit for constants reached.");
+            }
           }
         }
       }
@@ -2948,7 +3054,10 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
           MapRef map_ref(broker(), transition_map);
           TRACE_BROKER(broker(), "Propagating transition map "
                                      << map_ref << " to receiver hints.");
-          receiver->AddMap(transition_map, zone(), false);
+          if (!receiver->AddMap(transition_map, zone(), false)) {
+            TRACE_BROKER_MISSING(broker_,
+                                 "opportunity - limit for maps reached.");
+          }
         }
       }
       break;
@@ -3034,7 +3143,9 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
     MapRef map_ref(broker(), map);
     TRACE_BROKER(broker(), "Propagating feedback map "
                                << map_ref << " to receiver hints.");
-    receiver->AddMap(map, zone(), false);
+    if (!receiver->AddMap(map, zone(), false)) {
+      TRACE_BROKER_MISSING(broker_, "opportunity - limit for maps reached.");
+    }
   }
 
   for (Handle<Map> map :
@@ -3059,7 +3170,10 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
       JSFunctionRef function = object.AsJSFunction();
       function.Serialize();
       if (result_hints != nullptr && function.has_prototype()) {
-        result_hints->AddConstant(function.prototype().object(), zone());
+        if (!result_hints->AddConstant(function.prototype().object(), zone())) {
+          TRACE_BROKER_MISSING(broker_,
+                               "opportunity - limit for constants reached.");
+        }
       }
     }
     // TODO(neis): Also record accumulator hint for string.length and maybe
@@ -3251,7 +3365,10 @@ void SerializerForBackgroundCompilation::VisitTestInstanceOf(
     if (rhs_feedback.value().has_value()) {
       rhs = rhs.Copy(zone());
       Handle<JSObject> constructor = rhs_feedback.value()->object();
-      rhs.AddConstant(constructor, zone());
+      if (!rhs.AddConstant(constructor, zone())) {
+        TRACE_BROKER_MISSING(broker_,
+                             "opportunity - limit for constants reached.");
+      }
     }
   }
 
