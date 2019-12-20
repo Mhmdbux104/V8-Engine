@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efc53b08_c3765872",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-12-20T12:24:07Z",
+      "side": 1,
+      "message": "\"If a non-static member function of a class X is called for an object that is not of type X, or of a type derived from X, the behavior is undefined.\" [class.mfct.non-static] (2).\n\nI\u0027m aware that the pattern is somewhat common and we have existing examples of it, but let\u0027s not add another one.\n\nAlternative: forward-declare the impl as a private nested class and use a unique_ptr to store an instance of it, as in the example at https://en.cppreference.com/w/cpp/language/pimpl. Then you can drop the custom operator delete(), the function Impl(), and all the reinterpret_casts.\n\nAlternative 2: forward-declare DebugInfo (making the entire class opaque) and have a namespace with functions that operate on DebugInfo* pointers.",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 47
+      },
+      "revId": "fea1cb06b5c73f05cae4876fe5338c0587ad98a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
