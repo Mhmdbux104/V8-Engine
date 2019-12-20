@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed80e832_bf179b81",
+        "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T13:22:42Z",
+      "side": 1,
+      "message": "I refactored this to use Protocol.Debugger.onPaused. It\u0027s much nicer to read now IMO.",
+      "parentUuid": "342b84af_cd07428e",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "e4124afd684f0fd8b9f04c9a6de99896827f8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b80e4e55_5fd8f69f",
         "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "e4124afd684f0fd8b9f04c9a6de99896827f8966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308c51c4_9779e9b0",
+        "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b80e4e55_5fd8f69f",
+      "range": {
+        "startLine": 64,
+        "startChar": 26,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "e4124afd684f0fd8b9f04c9a6de99896827f8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5a5e95ed_c1af1d41",
+        "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bffb1a22_d68f6f17",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 12
+      },
+      "revId": "e4124afd684f0fd8b9f04c9a6de99896827f8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc9a78e2_c3eb91fa",
         "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d0044125_6739e086",
+        "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc9a78e2_c3eb91fa",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "e4124afd684f0fd8b9f04c9a6de99896827f8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aed73e31_655167a6",
         "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "e4124afd684f0fd8b9f04c9a6de99896827f8966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeeade33_ca43aa78",
+        "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed73e31_655167a6",
+      "range": {
+        "startLine": 158,
+        "startChar": 64,
+        "endLine": 158,
+        "endChar": 83
+      },
+      "revId": "e4124afd684f0fd8b9f04c9a6de99896827f8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
