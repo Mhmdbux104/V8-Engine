@@ -22,6 +22,30 @@
       "revId": "be30d7504049ea72285b3afae9abede1f0ec88cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667a7624_6ed39df6",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2019-12-20T19:23:18Z",
+      "side": 1,
+      "message": "oh, and it should probably be Android-only, which would then pass the CQ ..",
+      "parentUuid": "f2e76b5d_2db4b8ae",
+      "range": {
+        "startLine": 799,
+        "startChar": 2,
+        "endLine": 799,
+        "endChar": 63
+      },
+      "revId": "be30d7504049ea72285b3afae9abede1f0ec88cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
