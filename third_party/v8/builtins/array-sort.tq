@@ -303,7 +303,7 @@ namespace array {
   transitioning builtin Delete<ElementsAccessor : type extends ElementsKind>(
       context: Context, sortState: SortState, index: Smi): Smi {
     const receiver = sortState.receiver;
-    DeleteProperty(receiver, index, LanguageMode::kStrict);
+    DeleteProperty(receiver, index, kStrictSmi);
     return kSuccess;
   }
 

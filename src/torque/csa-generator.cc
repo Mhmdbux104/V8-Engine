@@ -241,6 +241,8 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
       out_ << "ca_.UintPtrConstant";
     } else if (return_type->IsSubtypeOf(TypeOracle::GetInt32Type())) {
       out_ << "ca_.Int32Constant";
+    } else if (return_type->IsSubtypeOf(TypeOracle::GetBoolType())) {
+      out_ << "ca_.ReinterpretCast<BoolT>(ca_.Int32Constant(static_cast<int>";
     } else {
       std::stringstream s;
       s << "%FromConstexpr does not support return type " << *return_type;
@@ -253,6 +255,11 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
 
   out_ << "(";
   PrintCommaSeparatedList(out_, args);
+  if (instruction.intrinsic->ExternalName() == "%FromConstexpr") {
+    if (return_type->IsSubtypeOf(TypeOracle::GetBoolType())) {
+      out_ << "))";
+    }
+  }
   if (return_type->IsStructType()) {
     out_ << ").Flatten();\n";
   } else {

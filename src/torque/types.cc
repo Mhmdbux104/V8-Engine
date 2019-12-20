@@ -837,7 +837,8 @@ base::Optional<std::tuple<size_t, std::string>> SizeOf(const Type* type) {
     size = struct_type->PackedSize();
     size_string = std::to_string(size);
   } else {
-    return {};
+    if (type->parent() == nullptr) return {};
+    return SizeOf(type->parent());
   }
   return std::make_tuple(size, size_string);
 }
