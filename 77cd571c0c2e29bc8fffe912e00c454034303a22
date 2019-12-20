@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9272680_01a9e11a",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-20T13:13:31Z",
+      "side": 1,
+      "message": "This can happen, no? Can you add proper error reporting to avoid crashing Torque in this case?",
+      "range": {
+        "startLine": 227,
+        "startChar": 3,
+        "endLine": 227,
+        "endChar": 14
+      },
+      "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f6ccd8_bbec7731",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3853,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-20T13:13:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this header file is necessary, since it\u0027s not supposed to be included anywhere else anyway.",
+      "range": {
+        "startLine": 3853,
+        "startChar": 2,
+        "endLine": 3853,
+        "endChar": 31
+      },
+      "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08254914_9eab0788",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-20T13:13:31Z",
+      "side": 1,
+      "message": "You can just put it in the .cc file, preferably in an anonymous namespace. The linker should throw out this unused symbol anyway.",
+      "range": {
+        "startLine": 3869,
+        "startChar": 23,
+        "endLine": 3869,
+        "endChar": 29
+      },
+      "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5163b32_cb8e37b0",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-20T13:13:31Z",
+      "side": 1,
+      "message": "This just uses move-construction anyway, no? push_back is the same and expresses this more clearly.",
+      "range": {
+        "startLine": 1259,
+        "startChar": 31,
+        "endLine": 1259,
+        "endChar": 43
+      },
+      "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
