@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "349aaecb_1dcfe209",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-12-20T15:14:06Z",
+      "side": 1,
+      "message": "This is \"corrupting\" with the root register. This shouldn\u0027t cause any failures since we are doing the same thing on DecompressedAnyTagged. However, it is failing.\n\nOpened up a bug: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10078",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 33
+      },
+      "revId": "34bf8b1b1d0905f1b32dd2189a4b3f7f0a6453d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
