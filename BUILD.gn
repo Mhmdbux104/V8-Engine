@@ -793,6 +793,12 @@ config("always_optimize") {
   }
 }
 
+config("default_optimization") {
+  configs = [ ":internal_config" ]
+
+  configs += [ "//build/config/compiler:default_optimization" ]
+}
+
 # Configs for code coverage with gcov. Separate configs for cflags and ldflags
 # to selectively influde cflags in non-test targets only.
 config("v8_gcov_coverage_cflags") {
@@ -1945,7 +1951,7 @@ v8_source_set("v8_compiler") {
     ":v8_maybe_icu",
   ]
 
-  configs = [ ":internal_config" ]
+  configs = [ ":default_optimization" ]
 }
 
 group("v8_compiler_for_mksnapshot") {
