@@ -105,6 +105,8 @@ class Smi : public Object {
 
 CAST_ACCESSOR(Smi)
 
+typedef Smi LanguageModeSmi;
+
 }  // namespace internal
 }  // namespace v8
 

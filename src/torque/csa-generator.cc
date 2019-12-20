@@ -241,10 +241,20 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
       out_ << "ca_.UintPtrConstant";
     } else if (return_type->IsSubtypeOf(TypeOracle::GetInt32Type())) {
       out_ << "ca_.Int32Constant";
+    } else if (return_type->IsSubtypeOf(TypeOracle::GetUint32Type())) {
+      out_ << "ca_.Uint32Constant";
+    } else if (return_type->IsSubtypeOf(TypeOracle::GetBoolType())) {
+      out_ << "ca_.ReinterpretCast<BoolT>(ca_.Int32Constant";
     } else {
       std::stringstream s;
       s << "%FromConstexpr does not support return type " << *return_type;
       ReportError(s.str());
+    }
+    // Wrap the raw constexpr value in a static_cast to ensure that
+    // enums get properly casted to their backing integral value.
+    if (!return_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+      out_ << "(static_cast<" << return_type->GetConstexprGeneratedTypeName()
+           << ">";
     }
   } else {
     ReportError("no built in intrinsic with name " +
@@ -253,6 +263,14 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
 
   out_ << "(";
   PrintCommaSeparatedList(out_, args);
+  if (instruction.intrinsic->ExternalName() == "%FromConstexpr") {
+    if (return_type->IsSubtypeOf(TypeOracle::GetBoolType())) {
+      out_ << ")";
+    }
+    if (!return_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+      out_ << ")";
+    }
+  }
   if (return_type->IsStructType()) {
     out_ << ").Flatten();\n";
   } else {
