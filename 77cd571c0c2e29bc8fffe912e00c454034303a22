@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "bb51805f_22ade975",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3853,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-20T15:35:01Z",
+      "side": 1,
+      "message": "Right, don\u0027t know why I didn\u0027t do this in the first place.",
+      "parentUuid": "77f6ccd8_bbec7731",
+      "range": {
+        "startLine": 3853,
+        "startChar": 2,
+        "endLine": 3853,
+        "endChar": 31
+      },
+      "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08254914_9eab0788",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "402f47b7_2ea36e30",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-20T15:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08254914_9eab0788",
+      "range": {
+        "startLine": 3869,
+        "startChar": 23,
+        "endLine": 3869,
+        "endChar": 29
+      },
+      "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5163b32_cb8e37b0",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 2
@@ -91,6 +139,30 @@
       "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9118b69b_d8b35f24",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2019-12-20T15:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5163b32_cb8e37b0",
+      "range": {
+        "startLine": 1259,
+        "startChar": 31,
+        "endLine": 1259,
+        "endChar": 43
+      },
+      "revId": "77cd571c0c2e29bc8fffe912e00c454034303a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
