@@ -3179,6 +3179,7 @@ void ImplementationVisitor::GenerateBitFields(
   {
     IncludeGuardScope include_guard(header, file_name);
     header << "#include \"src/base/bit-field.h\"\n\n";
+
     NamespaceScope namespaces(header, {"v8", "internal"});
 
     // TODO(v8:7793): Once we can define enums in Torque, we should be able to

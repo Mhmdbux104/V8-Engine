@@ -46,7 +46,7 @@ namespace array {
           SetProperty(object, to, fromValue);
         } else {
           // 1. Perform ? DeletePropertyOrThrow(O, to).
-          DeleteProperty(object, to, LanguageMode::kStrict);
+          DeleteProperty(object, to, kStrictSmi);
         }
 
         // vi. Decrease k by 1.
