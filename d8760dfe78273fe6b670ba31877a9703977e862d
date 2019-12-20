@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "61a8b20f_d7d5c125",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T08:52:26Z",
+      "side": 1,
+      "message": "nit: I think it would be nicer to just store \"LiftoffRegister lower_reg \u003d first_reg;\" here and reassign to second_reg in the else case below.",
+      "revId": "d8760dfe78273fe6b670ba31877a9703977e862d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f79532c_1e4574c5",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 4
@@ -13,6 +30,30 @@
       "writtenOn": "2019-12-19T21:47:45Z",
       "side": 1,
       "message": "Not proud of this, do you have a suggestion how we can work around this?",
+      "range": {
+        "startLine": 856,
+        "startChar": 1,
+        "endLine": 856,
+        "endChar": 23
+      },
+      "revId": "d8760dfe78273fe6b670ba31877a9703977e862d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c49fd8_3ac8e4df",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T08:52:26Z",
+      "side": 1,
+      "message": "Either use the USE macro, which is there specifically for this purpose, or just skip the invariant check :)\nWe already checked invariant two above, so not sure if this is worth the hassle here.",
+      "parentUuid": "3f79532c_1e4574c5",
       "range": {
         "startLine": 856,
         "startChar": 1,
