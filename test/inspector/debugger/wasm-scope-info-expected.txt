@@ -1,7 +1,7 @@
 Test retrieving scope information when pausing in wasm functions
-Installing code and global variable.
-Calling instantiate function.
+Installing instantiate code.
 Waiting for two wasm scripts to be parsed.
+Calling instantiate function.
 Got wasm script!
 Got wasm script!
 Setting breakpoint on line 2 (first instruction) of second function
