@@ -79,7 +79,7 @@ namespace reflect {
     const objectJSReceiver = Cast<JSReceiver>(object)
         otherwise ThrowTypeError(
         MessageTemplate::kCalledOnNonObject, 'Reflect.deleteProperty');
-    return DeleteProperty(objectJSReceiver, key, LanguageMode::kSloppy);
+    return DeleteProperty(objectJSReceiver, key, kSloppySmi);
   }
 
   // ES section #sec-reflect.has

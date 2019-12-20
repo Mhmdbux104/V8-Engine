@@ -124,10 +124,10 @@ namespace array {
         SetProperty(object, lower, upperValue);
 
         // ii. Perform ? DeletePropertyOrThrow(O, upperP).
-        DeleteProperty(object, upper, LanguageMode::kStrict);
+        DeleteProperty(object, upper, kStrictSmi);
       } else if (lowerExists == True && upperExists == False) {
         // i. Perform ? DeletePropertyOrThrow(O, lowerP).
-        DeleteProperty(object, lower, LanguageMode::kStrict);
+        DeleteProperty(object, lower, kStrictSmi);
 
         // ii. Perform ? Set(O, upperP, lowerValue, true).
         SetProperty(object, upper, lowerValue);

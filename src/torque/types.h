@@ -152,12 +152,13 @@ class V8_EXPORT_PRIVATE Type : public TypeBase {
     return nullptr;
   }
 
+  const Type* parent() const { return parent_; }
+
  protected:
   Type(TypeBase::Kind kind, const Type* parent,
        MaybeSpecializationKey specialized_from = base::nullopt);
   Type(const Type& other) V8_NOEXCEPT;
   Type& operator=(const Type& other) = delete;
-  const Type* parent() const { return parent_; }
   void set_parent(const Type* t) { parent_ = t; }
   int Depth() const;
   virtual std::string ToExplicitString() const = 0;

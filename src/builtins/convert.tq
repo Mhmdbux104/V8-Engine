@@ -81,6 +81,10 @@ FromConstexpr<ContextSlot, constexpr ContextSlot>(c: constexpr ContextSlot):
     ContextSlot {
   return IntPtrConstant(c);
 }
+FromConstexpr<LanguageModeSmi, constexpr LanguageModeSmi>(
+    c: constexpr LanguageModeSmi): LanguageModeSmi {
+  return %RawDownCast<LanguageModeSmi>(SmiConstant(c));
+}
 
 macro Convert<To: type, From: type>(i: From): To {
   return i;
@@ -182,6 +186,12 @@ Convert<PositiveSmi, intptr>(i: intptr): PositiveSmi labels IfOverflow {
 Convert<int32, Smi>(s: Smi): int32 {
   return SmiToInt32(s);
 }
+Convert<uint32, Number>(n: Number): uint32 {
+  return ChangeNumberToUint32(n);
+}
+Convert<uint32, Smi>(s: Smi): uint32 {
+  return ChangeNumberToUint32(s);
+}
 Convert<float64, HeapNumber>(h: HeapNumber): float64 {
   return LoadHeapNumberValue(h);
 }
@@ -242,4 +252,7 @@ Convert<Smi, bint>(v: bint): Smi {
 }
 Convert<PromiseState, int32>(s: int32): PromiseState {
   return %RawDownCast<PromiseState>(s);
+}
+Convert<ScopeFlags, Smi>(s: Smi): ScopeFlags {
+  return %RawDownCast<ScopeFlags>(Convert<uint32>(s));
 }
