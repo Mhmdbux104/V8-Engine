@@ -3847,6 +3847,43 @@ void ImplementationVisitor::GenerateClassVerifiers(
   WriteFile(output_directory + "/" + file_name + ".cc", cc_contents.str());
 }
 
+void ImplementationVisitor::GenerateEnumVerifiers(
+    const std::string& output_directory) {
+  std::string file_name = "enum-verifiers-tq";
+  std::stringstream h_contents;
+  std::stringstream cc_contents;
+  {
+    IncludeGuardScope include_guard(h_contents, file_name + ".h");
+
+    h_contents << "#include \"src/compiler/code-assembler.h\"\n";
+    for (const std::string& include_path : GlobalContext::CppIncludes()) {
+      h_contents << "#include " << StringLiteralQuote(include_path) << "\n";
+    }
+    h_contents << "\n";
+
+    NamespaceScope h_namespaces(h_contents, {"v8", "internal"});
+
+    for (const auto& desc : GlobalContext::Get().ast()->EnumDescriptions()) {
+      if (!desc.is_open) {
+        h_contents << "// " << desc.name << " (" << desc.pos << ")\n";
+        h_contents << "inline void VerifyEnum_" << desc.name << "("
+                   << desc.constexpr_generates
+                   << " x) {\n"
+                      "  switch(x) {\n";
+        for (const auto& entry : desc.entries) {
+          h_contents << "    case " << entry << ": break;\n";
+        }
+        h_contents << "  }\n}\n\n";
+      }
+    }
+
+    cc_contents << "#include \"torque-generated/" << file_name << ".h\"\n";
+  }
+
+  WriteFile(output_directory + "/" + file_name + ".h", h_contents.str());
+  WriteFile(output_directory + "/" + file_name + ".cc", cc_contents.str());
+}
+
 void ImplementationVisitor::GenerateExportedMacrosAssembler(
     const std::string& output_directory) {
   std::string file_name = "exported-macros-assembler-tq";
