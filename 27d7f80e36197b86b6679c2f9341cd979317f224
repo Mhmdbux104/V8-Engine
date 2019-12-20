@@ -22,6 +22,30 @@
       "revId": "27d7f80e36197b86b6679c2f9341cd979317f224",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9152a621_9b68b944",
+        "filename": "src/logging/code-events.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-12-20T10:25:36Z",
+      "side": 1,
+      "message": "Yeh I was experimenting with this section and forgot... I changed them all to by-value now.\n\nI also had a version which used std::bind, but initial feedback from nearby team members was ... let\u0027s say negative.",
+      "parentUuid": "2eba0fb4_b3869ae5",
+      "range": {
+        "startLine": 147,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "27d7f80e36197b86b6679c2f9341cd979317f224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
