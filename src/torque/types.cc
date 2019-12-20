@@ -648,7 +648,7 @@ bool Signature::HasSameTypesAs(const Signature& other,
 bool IsAssignableFrom(const Type* to, const Type* from) {
   if (to == from) return true;
   if (from->IsSubtypeOf(to)) return true;
-  return TypeOracle::IsImplicitlyConvertableFrom(to, from);
+  return TypeOracle::ImplicitlyConvertableFrom(to, from).has_value();
 }
 
 bool operator<(const Type& a, const Type& b) { return a.id() < b.id(); }
@@ -837,7 +837,8 @@ base::Optional<std::tuple<size_t, std::string>> SizeOf(const Type* type) {
     size = struct_type->PackedSize();
     size_string = std::to_string(size);
   } else {
-    return {};
+    if (type->parent() == nullptr) return {};
+    return SizeOf(type->parent());
   }
   return std::make_tuple(size, size_string);
 }

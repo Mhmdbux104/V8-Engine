@@ -1085,6 +1085,7 @@ torque_files = [
   "src/objects/property-cell.tq",
   "src/objects/prototype-info.tq",
   "src/objects/regexp-match-info.tq",
+  "src/objects/scope-info.tq",
   "src/objects/script.tq",
   "src/objects/shared-function-info.tq",
   "src/objects/source-text-module.tq",
