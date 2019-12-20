@@ -22,6 +22,30 @@
       "revId": "fea1cb06b5c73f05cae4876fe5338c0587ad98a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c1011b_34977661",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T14:16:56Z",
+      "side": 1,
+      "message": "Ack, thanks for pointing that out.\nI went for the straight and simple standard PIMPL implementation for now. This code is really totally not performance critical anyway.",
+      "parentUuid": "efc53b08_c3765872",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 47
+      },
+      "revId": "fea1cb06b5c73f05cae4876fe5338c0587ad98a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
