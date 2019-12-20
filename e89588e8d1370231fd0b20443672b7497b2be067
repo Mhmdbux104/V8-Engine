@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51cfbf5c_4979b6de",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-20T10:51:58Z",
+      "side": 1,
+      "message": "nit: you can avoid the {handle} function here and use the constructor directly.",
+      "revId": "e89588e8d1370231fd0b20443672b7497b2be067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
