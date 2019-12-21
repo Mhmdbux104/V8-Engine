@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1b65823_a8ef42df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "nit: a 64-bit Torque generating 32 bit code",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fecf55eb_2fabe75d",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "nit: torque_output_files",
+      "range": {
+        "startLine": 1096,
+        "startChar": 0,
+        "endLine": 1096,
+        "endChar": 12
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8533502_772ed6d4",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "nit: Could we for simplicity just store the list of files and make the path manipulation below? E.g. omit $target_gen_dir/torque-generated/ here.",
+      "range": {
+        "startLine": 1097,
+        "startChar": 3,
+        "endLine": 1097,
+        "endChar": 51
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92bce48_dc2aba9c",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "Please hide this logic behind a separate gn flag. Otherwise it affects all 32 and 64 bit builds. This if-clause and passing the -m32 flag in the else clause should only be made if the new gn flag is true. It should be false by default.\n\nYou can add the flag around line 32. E.g. call it v8_compare_torque_output \u003d false",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1150,
+        "endChar": 28
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ef03ff_75a31477",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "You don\u0027t need to do this. The deps in line 1170 will already end up in different subdirectories. One (clang_x64) will probably stay in the default out dir. The other will end up in a subdir clang_x86.\n\nI.e. here is no special handling for you feature required. Only passing the -m32 in the x64 case behind a gn flag.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 42,
+        "endLine": 1152,
+        "endChar": 85
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5b254d_a9626c1a",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "nit: 2019 - or 2020 :)",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1a188d_77ad2037",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "nit: alpha sort imports",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e2ce9e_a2fe39a8",
+        "filename": "tools/compare_torque_output.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-12-21T12:54:27Z",
+      "side": 1,
+      "message": "Not sure if this works. When you build torque with two different toolchains, one would be in a sub directory called clang_x86.",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 71
+      },
+      "revId": "82e17273b28bbe5fda615f92401d58e54b4f6555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
