@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a050ed_d88db65f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-23T16:25:46Z",
+      "side": 1,
+      "message": "Michael, this is another fix that is required. \n\nCode objects don\u0027t live in ReadOnly space. Earlier ReadOnlyHeap::Contains check was prior to this check. That function accesses flags on the MemoryChunk. These flags are also updated by GC. Though the particular bit ReadOnlyHeap::Contains was looking would never be updated after the initial setup. So, it should be safe to access it too. So, there are two options here:\n\n1. Add ReadOnlyHeap::Contains to TSAN suppressions. This should be very safe to do.\n\n2. Change the order so we do the check for code first. On background thread, if it isn\u0027t a code object it should be a ReadOnly object and ReadOnly memory chunks are never written to so no race. I guess a check for builtin is slightly more expensive than ReadOnlyHeap::Contains, though I am not sure if it does have any real performance impact.\n\nLet me know which of these are better. If we are going with 1, I will also check with ulan to check I haven\u0027t missed anything.",
+      "revId": "2925d234efeb6f2fef61e66b82e20fc7850be5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
