@@ -16,6 +16,24 @@
       "revId": "2925d234efeb6f2fef61e66b82e20fc7850be5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b0f5f3_17912e24",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-12-23T20:19:03Z",
+      "side": 1,
+      "message": "I think 2. is better, it would be good to avoid adding a suppression. Since this needs to be done multiple times (and it *is* slightly tricky), it would be nice if we had a predicate that wrapped (object-\u003eIsCode() \u0026\u0026 Code::cast(*object).is_builtin()). Predicate on the broker called is_builtin_code(Object); ?",
+      "parentUuid": "f7a050ed_d88db65f",
+      "revId": "2925d234efeb6f2fef61e66b82e20fc7850be5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

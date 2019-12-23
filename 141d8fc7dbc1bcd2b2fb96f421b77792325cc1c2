@@ -34,6 +34,24 @@
       "revId": "141d8fc7dbc1bcd2b2fb96f421b77792325cc1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23533ded_f51a4dc8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-12-23T20:19:03Z",
+      "side": 1,
+      "message": "Yeah, I do like the IMPLIES better than \"last of the ors\" style.",
+      "parentUuid": "56c2ef4b_3d56e45c",
+      "revId": "141d8fc7dbc1bcd2b2fb96f421b77792325cc1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
