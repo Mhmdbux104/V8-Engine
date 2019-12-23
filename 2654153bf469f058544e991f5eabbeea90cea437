@@ -16,6 +16,24 @@
       "revId": "2654153bf469f058544e991f5eabbeea90cea437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a801099a_eaef2419",
+        "filename": "tools/generate-runtime-call-stats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-12-23T16:14:03Z",
+      "side": 1,
+      "message": "Yeah I moved Row and Bucket out of main as I pulled more stuff out into separate methods. Basically so I could wrap most of main in a try...finally so it can clean up the temporary files on exit.",
+      "parentUuid": "2b72946a_6843e795",
+      "revId": "2654153bf469f058544e991f5eabbeea90cea437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
