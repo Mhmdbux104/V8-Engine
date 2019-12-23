@@ -285,11 +285,6 @@ ArchOpcode SelectLoadOpcode(Node* node) {
     case MachineRepresentation::kWord16:
       opcode = load_rep.IsSigned() ? kS390_LoadWordS16 : kS390_LoadWordU16;
       break;
-#if !V8_TARGET_ARCH_S390X
-    case MachineRepresentation::kTaggedSigned:   // Fall through.
-    case MachineRepresentation::kTaggedPointer:  // Fall through.
-    case MachineRepresentation::kTagged:         // Fall through.
-#endif
     case MachineRepresentation::kWord32:
       opcode = kS390_LoadWordU32;
       break;
@@ -297,17 +292,41 @@ ArchOpcode SelectLoadOpcode(Node* node) {
       opcode = kS390_LoadSimd128;
       break;
 #if V8_TARGET_ARCH_S390X
+#if defined(V8_COMPRESS_POINTERS)
+    case MachineRepresentation::kTaggedSigned:
+      opcode = kS390_LgDecompressTaggedSigned;
+      break;
+    case MachineRepresentation::kTaggedPointer:
+      opcode = kS390_LgDecompressTaggedPointer;
+      break;
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LgDecompressAnyTaged;
+      break;
+#else
     case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
     case MachineRepresentation::kTagged:         // Fall through.
+#endif  // defined(V8_COMPRESS_POINTERS)
     case MachineRepresentation::kWord64:
       opcode = kS390_LoadWord64;
       break;
 #else
-    case MachineRepresentation::kWord64:  // Fall through.
-#endif
+    case MachineRepresentation::kWord64:
+      UNREACHABLE();
+    case MachineRepresentation::kTaggedSigned:   // Fall through.
+    case MachineRepresentation::kTaggedPointer:  // Fall through.
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LoadWordU32;
+      break;
+#endif  // V8_TARGET_ARCH_S390X
     case MachineRepresentation::kCompressedPointer:  // Fall through.
-    case MachineRepresentation::kCompressed:         // Fall through.
+    case MachineRepresentation::kCompressed:
+#ifdef V8_COMPRESS_POINTERS
+      opcode = kS390_LoadWordS32;
+      break;
+#else
+      UNREACHABLE();
+#endif
     case MachineRepresentation::kNone:
     default:
       UNREACHABLE();
@@ -2255,7 +2274,9 @@ bool InstructionSelector::IsTailCallAddressImmediate() { return false; }
 int InstructionSelector::GetTempsCountForTailCallFromJSFunction() { return 3; }
 
 void InstructionSelector::VisitChangeTaggedToCompressed(Node* node) {
-  UNIMPLEMENTED();
+  // The top 32 bits in the 64-bit register will be undefined, and
+  // must not be used by a dependent node.
+  return EmitIdentity(node);
 }
 
 void InstructionSelector::VisitWord32AtomicLoad(Node* node) {

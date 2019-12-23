@@ -140,9 +140,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kS390_LoadAndTestWord64:
     case kS390_LoadAndTestFloat32:
     case kS390_LoadAndTestFloat64:
-    case kS390_CompressSigned:
-    case kS390_CompressPointer:
-    case kS390_CompressAny:
     case kS390_F32x4Add:
     case kS390_F32x4AddHoriz:
     case kS390_F32x4Sub:
@@ -159,6 +156,12 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kS390_I8x16Sub:
     case kS390_I8x16Mul:
       return kNoOpcodeFlags;
+
+    case kS390_LgDecompressTaggedSigned:
+    case kS390_LgDecompressTaggedPointer:
+    case kS390_LgDecompressAnyTaged:
+    case kS390_LgCompressTagged:
+      return instr->HasOutput() ? kIsLoadOperation : kHasSideEffect;
 
     case kS390_LoadWordS8:
     case kS390_LoadWordU8:
