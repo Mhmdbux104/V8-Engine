@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ee66a7a_403e4a0e",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-23T12:58:01Z",
+      "side": 1,
+      "message": "Why not \"ca_.BoolConstant\"?",
+      "range": {
+        "startLine": 245,
+        "startChar": 19,
+        "endLine": 245,
+        "endChar": 59
+      },
+      "revId": "d1bc2d51710483e10a7342c7203714124a069686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f6bb746_186251d9",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-23T12:58:01Z",
+      "side": 1,
+      "message": "This disables a whole bunch of C++ sanity checking. A milder approach would be to just cast enums to their underlying type, with something like this:\n\ntemplate\u003cclass T\u003e\nusing UnderlyingTypeIfEnum \u003d std::conditional_t\u003cstd::is_enum\u003cT\u003e::value,\n                                                std::underlying_type_t\u003cT\u003e,\n                                                T\u003e;\ntemplate\u003cclass T\u003e\nUnderlyingTypeIfEnum\u003cT\u003e CastToUnderlyingTypeIfEnum(T x) {\n  return static_cast\u003cUnderlyingTypeIfEnum\u003cT\u003e\u003e(x);\n}\n\nCastToUnderlyingTypeIfEnum() could also be applied to everything including\ntagged values (where it does nothing).",
+      "range": {
+        "startLine": 254,
+        "startChar": 13,
+        "endLine": 255,
+        "endChar": 18
+      },
+      "revId": "d1bc2d51710483e10a7342c7203714124a069686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4551a7a5_7f6a6ac9",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-12-23T12:58:01Z",
+      "side": 1,
+      "message": "I don\u0027t think this change is necessary.",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 841,
+        "endChar": 34
+      },
+      "revId": "d1bc2d51710483e10a7342c7203714124a069686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
