@@ -160,6 +160,12 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kS390_I8x16Mul:
       return kNoOpcodeFlags;
 
+    case kS390_LgDecompressTaggedSigned:
+    case kS390_LgDecompressTaggedPointer:
+    case kS390_LgDecompressAnyTaged:
+    case kS390_LgCompressTagged:
+      return instr->HasOutput() ? kIsLoadOperation : kHasSideEffect;
+
     case kS390_LoadWordS8:
     case kS390_LoadWordU8:
     case kS390_LoadWordS16:
