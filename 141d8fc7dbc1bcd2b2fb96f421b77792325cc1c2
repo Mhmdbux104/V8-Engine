@@ -16,6 +16,24 @@
       "revId": "141d8fc7dbc1bcd2b2fb96f421b77792325cc1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c2ef4b_3d56e45c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-23T11:49:53Z",
+      "side": 1,
+      "message": "Right.  Another way to fix this is to do the (ReadOnlyHeap::Contains(HeapObject::cast(*object)) || (Code::cast(*object).is_builtin()) || broker-\u003eisolate()-\u003ehandle_scope_data()-\u003ecanonical_scope !\u003d nullptr) , basically move the canonical_scope thread to last and we would access it only for non read-only space objects on main thread but I thought these checks make it explicit on what we are expecting.",
+      "parentUuid": "91cb8ff1_1c1664f2",
+      "revId": "141d8fc7dbc1bcd2b2fb96f421b77792325cc1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
