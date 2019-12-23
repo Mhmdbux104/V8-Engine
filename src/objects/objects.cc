@@ -3971,6 +3971,82 @@ Handle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
   return array;
 }
 
+// static
+Handle<WeakArrayList> WeakArrayList::Append(Isolate* isolate,
+                                            Handle<WeakArrayList> array,
+                                            const MaybeObjectHandle& value,
+                                            AllocationType allocation) {
+  int length = array->length();
+
+  if (length < array->capacity()) {
+    array->Set(length, *value);
+    array->set_length(length + 1);
+    return array;
+  }
+
+  int new_length = array->CountLiveWeakReferences() + 1;
+
+  bool shrink = new_length < length / 4;
+  bool grow = 3 * (length / 4) < new_length;
+
+  if (shrink || grow) {
+    // Grow or shrink array and compact out-of-place
+    array = Compact(isolate, array, new_length, allocation);
+
+  } else {
+    array->InPlaceCompact(isolate);
+  }
+
+  array->Set(new_length - 1, *value);
+  array->set_length(new_length);
+  return array;
+}
+
+// static
+Handle<WeakArrayList> WeakArrayList::Compact(Isolate* isolate,
+                                             Handle<WeakArrayList> array,
+                                             int live_elements,
+                                             AllocationType allocation) {
+  int capacity = CapacityForLength(live_elements);
+  Handle<WeakArrayList> new_array =
+      isolate->factory()->NewUninitializedWeakArrayList(capacity, allocation);
+
+  int copy_to = 0, length = array->length();
+  for (int i = 0; i < length; i++) {
+    MaybeObject element = array->Get(i);
+    if (!element->IsWeak()) continue;
+    new_array->Set(copy_to++, element);
+  }
+  new_array->set_length(copy_to);
+
+  // Initialize rest of array
+  MaybeObject undefined_value =
+      MaybeObject::FromObject(*isolate->factory()->undefined_value());
+  for (int i = copy_to; i < capacity; i++) {
+    new_array->Set(i, undefined_value);
+  }
+  return new_array;
+}
+
+void WeakArrayList::InPlaceCompact(Isolate* isolate) {
+  int length = this->length();
+
+  for (int i = 0; i < length;) {
+    if (Get(isolate, i)->IsWeak()) {
+      ++i;
+    } else {
+      // replace current value with last element
+      --length;
+
+      if (i < length) {
+        Set(i, Get(isolate, length));
+      }
+    }
+  }
+
+  set_length(length);
+}
+
 bool WeakArrayList::IsFull() { return length() == capacity(); }
 
 // static
@@ -3980,9 +4056,7 @@ Handle<WeakArrayList> WeakArrayList::EnsureSpace(Isolate* isolate,
                                                  AllocationType allocation) {
   int capacity = array->capacity();
   if (capacity < length) {
-    int new_capacity = length;
-    new_capacity = new_capacity + Max(new_capacity / 2, 2);
-    int grow_by = new_capacity - capacity;
+    int grow_by = CapacityForLength(length) - capacity;
     array = isolate->factory()->CopyWeakArrayListAndGrow(array, grow_by,
                                                          allocation);
   }
