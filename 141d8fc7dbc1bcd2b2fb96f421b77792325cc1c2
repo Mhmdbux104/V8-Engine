@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91cb8ff1_1c1664f2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-12-23T11:39:47Z",
+      "side": 1,
+      "message": "Just to be sure I understand the fix, here, you are *only* accessing this isolate pointer *after* verifying that the broker mode condition holds, rather than accessing it every time.",
+      "revId": "141d8fc7dbc1bcd2b2fb96f421b77792325cc1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
