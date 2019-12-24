@@ -34,6 +34,24 @@
       "revId": "2925d234efeb6f2fef61e66b82e20fc7850be5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ae2609_824afb2e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-12-24T09:36:44Z",
+      "side": 1,
+      "message": "Done. Thanks! code is easier to read with that helper function.",
+      "parentUuid": "76b0f5f3_17912e24",
+      "revId": "2925d234efeb6f2fef61e66b82e20fc7850be5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
