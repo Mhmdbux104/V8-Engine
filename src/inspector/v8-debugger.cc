@@ -176,6 +176,12 @@ std::vector<std::unique_ptr<V8DebuggerScript>> V8Debugger::getCompiledScripts(
     }
     result.push_back(V8DebuggerScript::Create(m_isolate, script, false, agent,
                                               m_inspector->client()));
+    if (script->IsWasm() && script->SourceMappingURL().IsEmpty()) {
+      // In this case we also create fake scripts corresponding to each
+      // function.
+      // TODO(leese): Get rid of this once frontend no longer uses these.
+      m_wasmTranslation.AddScript(script.As<v8::debug::WasmScript>(), agent);
+    }
   }
   return result;
 }
