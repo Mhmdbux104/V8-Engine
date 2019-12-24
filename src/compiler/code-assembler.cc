@@ -302,6 +302,28 @@ TNode<Float64T> CodeAssembler::Float64Constant(double value) {
   return UncheckedCast<Float64T>(raw_assembler()->Float64Constant(value));
 }
 
+bool CodeAssembler::IsMapOffsetConstant(Node* node) {
+  {
+    Int64Matcher m(node);
+    if (m.HasValue() && m.IsInRange(std::numeric_limits<int32_t>::min(),
+                                    std::numeric_limits<int32_t>::max()))
+      return (static_cast<int32_t>(m.Value()) == HeapObject::kMapOffset ||
+              static_cast<int32_t>(m.Value()) ==
+                  (HeapObject::kMapOffset - kHeapObjectTag));
+    else
+      return false;
+  }
+
+  /*
+  {
+    Int32Matcher m(node);
+    DCHECK(m.HasValue());
+    return m.Value() == HeapObject::kMapOffset;
+  }*/
+  DCHECK(false);
+  return false;
+}
+
 bool CodeAssembler::ToInt32Constant(Node* node, int32_t* out_value) {
   {
     Int64Matcher m(node);
@@ -957,6 +979,7 @@ Node* CodeAssembler::Load(MachineType type, Node* base,
 
 Node* CodeAssembler::Load(MachineType type, Node* base, Node* offset,
                           LoadSensitivity needs_poisoning) {
+  // DCHECK(!IsMapOffsetConstant(offset));
   return raw_assembler()->Load(type, base, offset, needs_poisoning);
 }
 
@@ -968,20 +991,38 @@ TNode<Object> CodeAssembler::LoadFullTagged(Node* base,
 
 TNode<Object> CodeAssembler::LoadFullTagged(Node* base, Node* offset,
                                             LoadSensitivity needs_poisoning) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return BitcastWordToTagged(
       Load(MachineType::Pointer(), base, offset, needs_poisoning));
 }
 
 Node* CodeAssembler::AtomicLoad(MachineType type, Node* base, Node* offset) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return raw_assembler()->AtomicLoad(type, base, offset);
 }
 
 Node* CodeAssembler::LoadFromObject(MachineType type, TNode<HeapObject> object,
                                     TNode<IntPtrT> offset) {
-  return raw_assembler()->LoadFromObject(type, object, offset);
+  Node* value = raw_assembler()->LoadFromObject(type, object, offset);
+  if (IsMapOffsetConstant(offset))
+    return WordXor(value, IntPtrConstant(Internals::kXorMask));
+  else
+    return value;
+}
+
+Node* CodeAssembler::LoadFiller(RootIndex root_index) {
+  DCHECK(root_index == RootIndex::kOnePointerFillerMap);
+  Handle<Object> root = isolate()->root_handle(root_index);
+  Node* map = HeapConstant(Handle<HeapObject>::cast(root));
+  // TODO(steveblackburn) would be nice to use the xor'd constant
+  return WordXor(map, IntPtrConstant(Internals::kXorMask));
 }
 
 TNode<Object> CodeAssembler::LoadRoot(RootIndex root_index) {
+  DCHECK(root_index != RootIndex::kOnePointerFillerMap);
+  DCHECK(root_index != RootIndex::kTwoPointerFillerMap);
+  DCHECK(root_index != RootIndex::kFreeSpaceMap);
+
   if (RootsTable::IsImmortalImmovable(root_index)) {
     Handle<Object> root = isolate()->root_handle(root_index);
     if (root->IsSmi()) {
@@ -1051,23 +1092,25 @@ void CodeAssembler::OptimizedStoreFieldUnsafeNoWriteBarrier(
                                        WriteBarrierKind::kNoWriteBarrier);
 }
 
-void CodeAssembler::OptimizedStoreMap(TNode<HeapObject> object,
-                                      TNode<Map> map) {
+void CodeAssembler::OptimizedStoreMapWord(TNode<HeapObject> object, Node* map) {
   raw_assembler()->OptimizedStoreMap(object, map);
 }
 
 Node* CodeAssembler::Store(Node* base, Node* offset, Node* value) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return raw_assembler()->Store(MachineRepresentation::kTagged, base, offset,
                                 value, kFullWriteBarrier);
 }
 
 Node* CodeAssembler::StoreEphemeronKey(Node* base, Node* offset, Node* value) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return raw_assembler()->Store(MachineRepresentation::kTagged, base, offset,
                                 value, kEphemeronKeyWriteBarrier);
 }
 
 Node* CodeAssembler::StoreNoWriteBarrier(MachineRepresentation rep, Node* base,
                                          Node* value) {
+  // FIXME what's happening here?
   return raw_assembler()->Store(
       rep, base, value,
       CanBeTaggedPointer(rep) ? kAssertNoWriteBarrier : kNoWriteBarrier);
@@ -1075,6 +1118,7 @@ Node* CodeAssembler::StoreNoWriteBarrier(MachineRepresentation rep, Node* base,
 
 Node* CodeAssembler::StoreNoWriteBarrier(MachineRepresentation rep, Node* base,
                                          Node* offset, Node* value) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return raw_assembler()->Store(
       rep, base, offset, value,
       CanBeTaggedPointer(rep) ? kAssertNoWriteBarrier : kNoWriteBarrier);
@@ -1088,6 +1132,7 @@ Node* CodeAssembler::UnsafeStoreNoWriteBarrier(MachineRepresentation rep,
 Node* CodeAssembler::UnsafeStoreNoWriteBarrier(MachineRepresentation rep,
                                                Node* base, Node* offset,
                                                Node* value) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return raw_assembler()->Store(rep, base, offset, value, kNoWriteBarrier);
 }
 
@@ -1099,12 +1144,14 @@ Node* CodeAssembler::StoreFullTaggedNoWriteBarrier(Node* base,
 
 Node* CodeAssembler::StoreFullTaggedNoWriteBarrier(Node* base, Node* offset,
                                                    Node* tagged_value) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return StoreNoWriteBarrier(MachineType::PointerRepresentation(), base, offset,
                              BitcastTaggedToWord(tagged_value));
 }
 
 Node* CodeAssembler::AtomicStore(MachineRepresentation rep, Node* base,
                                  Node* offset, Node* value, Node* value_high) {
+  DCHECK(!IsMapOffsetConstant(offset));
   return raw_assembler()->AtomicStore(rep, base, offset, value, value_high);
 }
 

@@ -1234,6 +1234,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                            Label* if_cleared, Label* if_weak, Label* if_strong,
                            TVariable<Object>* extracted);
   // See MaybeObject for semantics of these functions.
+  TNode<BoolT> IsNotMapOffset(SloppyTNode<IntPtrT> value);
   TNode<BoolT> IsStrong(TNode<MaybeObject> value);
   TNode<HeapObject> GetHeapObjectIfStrong(TNode<MaybeObject> value,
                                           Label* if_not_strong);
@@ -3789,6 +3790,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // complaining about this method, don't make it public, add your root to
   // HEAP_(IM)MUTABLE_IMMOVABLE_OBJECT_LIST instead. If you *really* need
   // LoadRoot, use CodeAssembler::LoadRoot.
+  Node* LoadFiller(RootIndex root_index) {
+    return CodeAssembler::LoadFiller(root_index);
+  }
   TNode<Object> LoadRoot(RootIndex root_index) {
     return CodeAssembler::LoadRoot(root_index);
   }

@@ -177,6 +177,7 @@ inline void GenerationalBarrierForCode(Code host, RelocInfo* rinfo,
 inline void MarkingBarrier(HeapObject object, ObjectSlot slot, Object value) {
   DCHECK_IMPLIES(slot.address() != kNullAddress, !HasWeakHeapObjectTag(*slot));
   DCHECK(!HasWeakHeapObjectTag(value));
+  DCHECK(!Internals::IsMapWord(value.ptr()));
   if (!value.IsHeapObject()) return;
   heap_internals::MarkingBarrierInternal(object, slot.address(),
                                          HeapObject::cast(value));
@@ -185,6 +186,7 @@ inline void MarkingBarrier(HeapObject object, ObjectSlot slot, Object value) {
 inline void MarkingBarrier(HeapObject object, MaybeObjectSlot slot,
                            MaybeObject value) {
   HeapObject value_heap_object;
+  DCHECK(!Internals::IsMapWord(value.ptr()));
   if (!value->GetHeapObject(&value_heap_object)) return;
   heap_internals::MarkingBarrierInternal(object, slot.address(),
                                          value_heap_object);

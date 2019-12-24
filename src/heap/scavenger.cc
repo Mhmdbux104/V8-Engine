@@ -110,14 +110,14 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
   inline void VisitEphemeron(HeapObject obj, int entry, ObjectSlot key,
                              ObjectSlot value) override {
     DCHECK(Heap::IsLargeObject(obj) || obj.IsEphemeronHashTable());
-    VisitPointer(obj, value);
+    VisitPointer(obj, value);  // TODO(steveblackburn) do we need anything here?
 
     if (ObjectInYoungGeneration(*key)) {
       // We cannot check the map here, as it might be a large object.
       scavenger_->RememberPromotedEphemeron(
           EphemeronHashTable::unchecked_cast(obj), entry);
     } else {
-      VisitPointer(obj, key);
+      VisitPointer(obj, key);  // TODO(steveblackburn) do we need anything here?
     }
   }
 
@@ -641,7 +641,10 @@ void RootScavengeVisitor::VisitRootPointers(Root root, const char* description,
                                             FullObjectSlot start,
                                             FullObjectSlot end) {
   // Copy all HeapObject pointers in [start, end)
-  for (FullObjectSlot p = start; p < end; ++p) ScavengePointer(p);
+  for (FullObjectSlot p = start; p < end; ++p) {
+    DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
+    ScavengePointer(p);
+  }
 }
 
 void RootScavengeVisitor::ScavengePointer(FullObjectSlot p) {
