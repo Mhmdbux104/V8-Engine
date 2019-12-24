@@ -134,22 +134,42 @@ DebugWasmScopeIterator::DebugWasmScopeIterator(Isolate* isolate,
     : isolate_(isolate),
       frame_(frame),
       inlined_frame_index_(inlined_frame_index),
-      type_(debug::ScopeIterator::ScopeTypeGlobal) {}
+      type_(debug::ScopeIterator::ScopeTypeStack) {
+  // TODO(bmeurer): Stack and local information is available for
+  // interpreter frames only at this point.
+  if (!frame_->is_wasm_interpreter_entry()) {
+    type_ = debug::ScopeIterator::ScopeTypeModule;
+  }
+}
 
 bool DebugWasmScopeIterator::Done() {
-  return type_ != debug::ScopeIterator::ScopeTypeGlobal &&
-         type_ != debug::ScopeIterator::ScopeTypeLocal;
+  // We use ScopeTypeWith as marker for done.
+  return type_ == debug::ScopeIterator::ScopeTypeWith;
 }
 
 void DebugWasmScopeIterator::Advance() {
-  DCHECK(!Done());
-  // Local scope information is only available for interpreted frames currently.
-  if (type_ == debug::ScopeIterator::ScopeTypeGlobal &&
-      frame_->is_wasm_interpreter_entry()) {
-    type_ = debug::ScopeIterator::ScopeTypeLocal;
-  } else {
-    // We use ScopeTypeWith type as marker for done.
-    type_ = debug::ScopeIterator::ScopeTypeWith;
+  switch (type_) {
+    case debug::ScopeIterator::ScopeTypeStack: {
+      type_ = debug::ScopeIterator::ScopeTypeLocal;
+      break;
+    }
+    case debug::ScopeIterator::ScopeTypeLocal: {
+      type_ = debug::ScopeIterator::ScopeTypeModule;
+      break;
+    }
+    case debug::ScopeIterator::ScopeTypeModule: {
+      // We use ScopeTypeWith as marker for done.
+      type_ = debug::ScopeIterator::ScopeTypeWith;
+      break;
+    }
+    case debug::ScopeIterator::ScopeTypeBlock:
+    case debug::ScopeIterator::ScopeTypeCatch:
+    case debug::ScopeIterator::ScopeTypeClosure:
+    case debug::ScopeIterator::ScopeTypeEval:
+    case debug::ScopeIterator::ScopeTypeGlobal:
+    case debug::ScopeIterator::ScopeTypeScript:
+    case debug::ScopeIterator::ScopeTypeWith:
+      UNREACHABLE();
   }
 }
 
@@ -159,12 +179,12 @@ v8::debug::ScopeIterator::ScopeType DebugWasmScopeIterator::GetType() {
 }
 
 v8::Local<v8::Object> DebugWasmScopeIterator::GetObject() {
-  DCHECK(!Done());
   switch (type_) {
-    case debug::ScopeIterator::ScopeTypeGlobal: {
-      Handle<WasmInstanceObject> instance =
-          FrameSummary::GetTop(frame_).AsWasm().wasm_instance();
-      return Utils::ToLocal(wasm::GetGlobalScopeObject(instance));
+    case debug::ScopeIterator::ScopeTypeStack: {
+      Handle<WasmDebugInfo> debug_info(
+          WasmInterpreterEntryFrame::cast(frame_)->debug_info(), isolate_);
+      return Utils::ToLocal(WasmDebugInfo::GetStackScopeObject(
+          debug_info, frame_->fp(), inlined_frame_index_));
     }
     case debug::ScopeIterator::ScopeTypeLocal: {
       Handle<WasmDebugInfo> debug_info(
@@ -172,8 +192,19 @@ v8::Local<v8::Object> DebugWasmScopeIterator::GetObject() {
       return Utils::ToLocal(WasmDebugInfo::GetLocalScopeObject(
           debug_info, frame_->fp(), inlined_frame_index_));
     }
-    default:
-      return v8::Local<v8::Object>();
+    case debug::ScopeIterator::ScopeTypeModule: {
+      Handle<WasmInstanceObject> instance =
+          FrameSummary::GetTop(frame_).AsWasm().wasm_instance();
+      return Utils::ToLocal(wasm::GetModuleScopeObject(instance));
+    }
+    case debug::ScopeIterator::ScopeTypeBlock:
+    case debug::ScopeIterator::ScopeTypeCatch:
+    case debug::ScopeIterator::ScopeTypeClosure:
+    case debug::ScopeIterator::ScopeTypeEval:
+    case debug::ScopeIterator::ScopeTypeGlobal:
+    case debug::ScopeIterator::ScopeTypeScript:
+    case debug::ScopeIterator::ScopeTypeWith:
+      UNREACHABLE();
   }
   return v8::Local<v8::Object>();
 }

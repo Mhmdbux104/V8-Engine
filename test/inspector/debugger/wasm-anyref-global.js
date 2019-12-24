@@ -48,30 +48,28 @@ let {session, contextGroup, Protocol} =
 
     InspectorTest.log('Setting breakpoint in wasm.');
     await Protocol.Debugger.setBreakpoint(
-        {location: {scriptId, lineNumber: 2}});
+      { location: { scriptId, lineNumber: 2 } });
 
     InspectorTest.log('Running main.');
-    Protocol.Runtime.evaluate({expression: 'instance.exports.main()'});
+    Protocol.Runtime.evaluate({ expression: 'instance.exports.main()' });
 
     let msg = await Protocol.Debugger.oncePaused();
     let callFrames = msg.params.callFrames;
     InspectorTest.log('Paused in debugger.');
     let scopeChain = callFrames[0].scopeChain;
     for (let scope of scopeChain) {
-      if (scope.type != 'global') continue;
+      if (scope.type !== 'module') continue;
 
-      let globalObjectProps = (await Protocol.Runtime.getProperties({
-                              'objectId': scope.object.objectId
-                            })).result.result;
+      const { result: { result: { value } } } =
+        await Protocol.Runtime.callFunctionOn({
+          objectId: scope.object.objectId,
+          functionDeclaration: 'function() { return this; }',
+          returnByValue: true
+        });
+      for (const [propName, propValue] of Object.entries(value)) {
+        if (!propName.startsWith('$')) continue;
 
-      for (let prop of globalObjectProps) {
-        let subProps = (await Protocol.Runtime.getProperties({
-                              objectId: prop.value.objectId
-                            })).result.result;
-        let values =
-            subProps.map((value) => `"${value.name}": ${value.value.value}`)
-                .join(', ');
-        InspectorTest.log(`   ${prop.name}: {${values}}`);
+        InspectorTest.log(`   ${propName}: ${JSON.stringify(propValue)}`);
       }
     }
 

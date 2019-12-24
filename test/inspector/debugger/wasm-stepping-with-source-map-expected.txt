@@ -12,294 +12,302 @@ Setting breakpoint on offset 54 (on the setlocal before the call), url wasm://wa
 }
 Paused at wasm://wasm/3697f0fe:0:54
 at wasm_B (0:54):
- - scope (global):
-   -- skipped
+ - scope (stack):
+   0: 3
  - scope (local):
-   locals: {"arg#0":4}
-   stack: {"0":3}
+   $var0: 4
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:56
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":3}
-   stack: {}
+   $var0: 3
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:38
 at wasm_A (0:38):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   stack: {}
+ - scope (module):
+   -- skipped
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":3}
-   stack: {}
+   $var0: 3
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepOver called
 Paused at wasm://wasm/3697f0fe:0:39
 at wasm_A (0:39):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   stack: {}
+ - scope (module):
+   -- skipped
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":3}
-   stack: {}
+   $var0: 3
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepOut called
 Paused at wasm://wasm/3697f0fe:0:58
 at wasm_B (0:58):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":3}
-   stack: {}
+   $var0: 3
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepOut called
 Paused at wasm://wasm/3697f0fe:0:54
 at wasm_B (0:54):
- - scope (global):
-   -- skipped
+ - scope (stack):
+   0: 2
  - scope (local):
-   locals: {"arg#0":3}
-   stack: {"0":2}
+   $var0: 3
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepOver called
 Paused at wasm://wasm/3697f0fe:0:56
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":2}
-   stack: {}
+   $var0: 2
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepOver called
 Paused at wasm://wasm/3697f0fe:0:58
 at wasm_B (0:58):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":2}
-   stack: {}
+   $var0: 2
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.resume called
 Paused at wasm://wasm/3697f0fe:0:54
 at wasm_B (0:54):
- - scope (global):
-   -- skipped
+ - scope (stack):
+   0: 1
  - scope (local):
-   locals: {"arg#0":2}
-   stack: {"0":1}
+   $var0: 2
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:56
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:38
 at wasm_A (0:38):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   stack: {}
+ - scope (module):
+   -- skipped
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepOut called
 Paused at wasm://wasm/3697f0fe:0:58
 at wasm_B (0:58):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:43
 at wasm_B (0:43):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:45
 at wasm_B (0:45):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:47
 at wasm_B (0:47):
- - scope (global):
-   -- skipped
+ - scope (stack):
+   0: 1
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {"0":1}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:49
 at wasm_B (0:49):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:51
 at wasm_B (0:51):
- - scope (global):
-   -- skipped
+ - scope (stack):
+   0: 1
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {"0":1}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:53
 at wasm_B (0:53):
- - scope (global):
-   -- skipped
+ - scope (stack):
+   0: 1
+   1: 1
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {"0":1,"1":1}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:54
 at wasm_B (0:54):
- - scope (global):
-   -- skipped
+ - scope (stack):
+   0: 0
  - scope (local):
-   locals: {"arg#0":1}
-   stack: {"0":0}
+   $var0: 1
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:56
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":0}
-   stack: {}
+   $var0: 0
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:38
 at wasm_A (0:38):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   stack: {}
+ - scope (module):
+   -- skipped
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":0}
-   stack: {}
+   $var0: 0
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:39
 at wasm_A (0:39):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   stack: {}
+ - scope (module):
+   -- skipped
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":0}
-   stack: {}
+   $var0: 0
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:40
 at wasm_A (0:40):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   stack: {}
+ - scope (module):
+   -- skipped
 at wasm_B (0:56):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":0}
-   stack: {}
+   $var0: 0
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped
 Debugger.stepInto called
 Paused at wasm://wasm/3697f0fe:0:58
 at wasm_B (0:58):
- - scope (global):
-   -- skipped
+ - scope (stack):
  - scope (local):
-   locals: {"arg#0":0}
-   stack: {}
+   $var0: 0
+ - scope (module):
+   -- skipped
 at (anonymous) (0:17):
  - scope (global):
    -- skipped

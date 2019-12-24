@@ -18,17 +18,21 @@ Paused:
 
 Scope:
 at C (interpreted) (2:2):
- - scope (global):
-   globals: "global#0": 0 (number)
+ - scope (stack):
  - scope (local):
-   locals: "i32_arg": 42 (number), "i32_local": 0 (number)
-   stack: 
+   $i32_arg: 42 (number)
+   $i32_local: 0 (number)
+ - scope (module):
+   $global0: 0 (number)
+   exports: {} (Object)
 at B (liftoff) (7:2):
- - scope (global):
-   globals: "global#0": 0 (number)
+ - scope (module):
+   $global0: 0 (number)
+   exports: {} (Object)
 at A (liftoff) (2:2):
- - scope (global):
-   globals: "global#0": 0 (number)
+ - scope (module):
+   $global0: 0 (number)
+   exports: {} (Object)
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -40,17 +44,22 @@ Paused:
 
 Scope:
 at C (interpreted) (3:2):
- - scope (global):
-   globals: "global#0": 0 (number)
+ - scope (stack):
+   0: 42 (number)
  - scope (local):
-   locals: "i32_arg": 42 (number), "i32_local": 0 (number)
-   stack: "0": 42 (number)
+   $i32_arg: 42 (number)
+   $i32_local: 0 (number)
+ - scope (module):
+   $global0: 0 (number)
+   exports: {} (Object)
 at B (liftoff) (7:2):
- - scope (global):
-   globals: "global#0": 0 (number)
+ - scope (module):
+   $global0: 0 (number)
+   exports: {} (Object)
 at A (liftoff) (2:2):
- - scope (global):
-   globals: "global#0": 0 (number)
+ - scope (module):
+   $global0: 0 (number)
+   exports: {} (Object)
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -62,17 +71,21 @@ Paused:
 
 Scope:
 at C (interpreted) (4:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (stack):
  - scope (local):
-   locals: "i32_arg": 42 (number), "i32_local": 0 (number)
-   stack: 
+   $i32_arg: 42 (number)
+   $i32_local: 0 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at B (liftoff) (7:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at A (liftoff) (2:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -84,17 +97,22 @@ end
 
 Scope:
 at C (interpreted) (5:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (stack):
+   0: 47 (number)
  - scope (local):
-   locals: "i32_arg": 42 (number), "i32_local": 0 (number)
-   stack: "0": 47 (number)
+   $i32_arg: 42 (number)
+   $i32_local: 0 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at B (liftoff) (7:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at A (liftoff) (2:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -106,17 +124,21 @@ Paused:
 
 Scope:
 at C (interpreted) (6:0):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (stack):
  - scope (local):
-   locals: "i32_arg": 42 (number), "i32_local": 47 (number)
-   stack: 
+   $i32_arg: 42 (number)
+   $i32_local: 47 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at B (liftoff) (7:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at A (liftoff) (2:2):
- - scope (global):
-   globals: "global#0": 42 (number)
+ - scope (module):
+   $global0: 42 (number)
+   exports: {} (Object)
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals

@@ -877,9 +877,13 @@ class WasmDebugInfo : public Struct {
   // Returns the number of calls / function frames executed in the interpreter.
   V8_EXPORT_PRIVATE uint64_t NumInterpretedCalls();
 
-  // Get local scope details for a specific interpreted frame. It contains
-  // information about parameters, locals, and stack values.
+  // Get local scope details for a specific interpreted frame.
   static Handle<JSObject> GetLocalScopeObject(Handle<WasmDebugInfo>,
+                                              Address frame_pointer,
+                                              int frame_index);
+
+  // Get stack value details for a specific interpreted frame.
+  static Handle<JSObject> GetStackScopeObject(Handle<WasmDebugInfo>,
                                               Address frame_pointer,
                                               int frame_index);
 

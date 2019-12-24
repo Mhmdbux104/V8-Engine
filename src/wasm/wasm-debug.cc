@@ -33,12 +33,13 @@ namespace {
 template <bool internal, typename... Args>
 Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
                                      Args... args) {
-  // Maximum length of a formatted value name ("arg#%d", "local#%d",
-  // "global#%d", i32 constants, i64 constants), including null character.
+  // Maximum length of a formatted value name ("$var%d", "$global%d",
+  // i32 constants, i64 constants), including null character.
   static constexpr int kMaxStrLen = 21;
   EmbeddedVector<char, kMaxStrLen> value;
   int len = SNPrintF(value, format, args...);
-  CHECK(len > 0 && len < value.length());
+  CHECK_LT(0, len);
+  CHECK_LT(len, value.length());
   Vector<const uint8_t> name =
       Vector<const uint8_t>::cast(value.SubVector(0, len));
   return internal
@@ -396,54 +397,46 @@ class InterpreterHandle {
     Handle<JSObject> local_scope_object =
         isolate_->factory()->NewJSObjectWithNullProto();
     // Fill parameters and locals.
-    int num_params = frame->GetParameterCount();
     int num_locals = frame->GetLocalCount();
-    DCHECK_LE(num_params, num_locals);
-    if (num_locals > 0) {
-      Handle<JSObject> locals_obj =
-          isolate_->factory()->NewJSObjectWithNullProto();
-      Handle<String> locals_name =
-          isolate_->factory()->InternalizeString(StaticCharVector("locals"));
-      JSObject::SetOwnPropertyIgnoreAttributes(local_scope_object, locals_name,
-                                               locals_obj, NONE)
-          .Assert();
-      for (int i = 0; i < num_locals; ++i) {
-        MaybeHandle<String> name =
-            GetLocalName(isolate, debug_info, frame->function()->func_index, i);
-        if (name.is_null()) {
-          // Parameters should come before locals in alphabetical ordering, so
-          // we name them "args" here.
-          const char* label = i < num_params ? "arg#%d" : "local#%d";
-          name = PrintFToOneByteString<true>(isolate_, label, i);
-        }
-        WasmValue value = frame->GetLocalValue(i);
-        Handle<Object> value_obj = WasmValueToValueObject(isolate_, value);
-        JSObject::SetOwnPropertyIgnoreAttributes(
-            locals_obj, name.ToHandleChecked(), value_obj, NONE)
-            .Assert();
+    Handle<String> dollar =
+        isolate_->factory()->InternalizeString(StaticCharVector("$"));
+    for (int i = 0; i < num_locals; ++i) {
+      Handle<String> name;
+      if (GetLocalName(isolate, debug_info, frame->function()->func_index, i)
+              .ToHandle(&name)) {
+        name =
+            isolate_->factory()->NewConsString(dollar, name).ToHandleChecked();
+      } else {
+        name = PrintFToOneByteString<true>(isolate_, "$var%d", i);
       }
+      WasmValue value = frame->GetLocalValue(i);
+      Handle<Object> value_obj = WasmValueToValueObject(isolate_, value);
+      JSObject::SetOwnPropertyIgnoreAttributes(local_scope_object, name,
+                                               value_obj, NONE)
+          .Assert();
     }
 
-    // Fill stack values.
-    int stack_count = frame->GetStackHeight();
+    return local_scope_object;
+  }
+
+  Handle<JSObject> GetStackScopeObject(InterpretedFrame* frame) {
     // Use an object without prototype instead of an Array, for nicer displaying
     // in DevTools. For Arrays, the length field and prototype is displayed,
     // which does not make too much sense here.
-    Handle<JSObject> stack_obj =
+    Handle<JSObject> stack_scope_object =
         isolate_->factory()->NewJSObjectWithNullProto();
-    Handle<String> stack_name =
-        isolate_->factory()->InternalizeString(StaticCharVector("stack"));
-    JSObject::SetOwnPropertyIgnoreAttributes(local_scope_object, stack_name,
-                                             stack_obj, NONE)
-        .Assert();
+
+    // Fill stack values.
+    int stack_count = frame->GetStackHeight();
     for (int i = 0; i < stack_count; ++i) {
-      WasmValue value = frame->GetStackValue(i);
+      WasmValue value = frame->GetStackValue(stack_count - i - 1);
       Handle<Object> value_obj = WasmValueToValueObject(isolate_, value);
       JSObject::SetOwnElementIgnoreAttributes(
-          stack_obj, static_cast<uint32_t>(i), value_obj, NONE)
+          stack_scope_object, static_cast<uint32_t>(i), value_obj, NONE)
           .Assert();
     }
-    return local_scope_object;
+
+    return stack_scope_object;
   }
 
  private:
@@ -452,46 +445,43 @@ class InterpreterHandle {
 
 }  // namespace
 
-Handle<JSObject> GetGlobalScopeObject(Handle<WasmInstanceObject> instance) {
+Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
   Isolate* isolate = instance->GetIsolate();
 
-  Handle<JSObject> global_scope_object =
+  Handle<JSObject> module_scope_object =
       isolate->factory()->NewJSObjectWithNullProto();
+
+  auto& globals = instance->module()->globals;
+  for (size_t i = 0; i < globals.size(); ++i) {
+    const char* label = "$global%d";
+    Handle<String> name = PrintFToOneByteString<true>(isolate, label, i);
+    WasmValue value = WasmInstanceObject::GetGlobalValue(instance, globals[i]);
+    Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
+    JSObject::SetOwnPropertyIgnoreAttributes(module_scope_object, name,
+                                             value_obj, NONE)
+        .Assert();
+  }
+
   if (instance->has_memory_object()) {
     Handle<String> name =
-        isolate->factory()->InternalizeString(StaticCharVector("memory"));
+        isolate->factory()->InternalizeString(StaticCharVector("$memory0"));
     Handle<JSArrayBuffer> memory_buffer(
         instance->memory_object().array_buffer(), isolate);
     Handle<JSTypedArray> uint8_array = isolate->factory()->NewJSTypedArray(
         kExternalUint8Array, memory_buffer, 0, memory_buffer->byte_length());
-    JSObject::SetOwnPropertyIgnoreAttributes(global_scope_object, name,
+    JSObject::SetOwnPropertyIgnoreAttributes(module_scope_object, name,
                                              uint8_array, NONE)
         .Assert();
   }
 
-  auto& globals = instance->module()->globals;
-  if (globals.size() > 0) {
-    Handle<JSObject> globals_obj =
-        isolate->factory()->NewJSObjectWithNullProto();
-    Handle<String> globals_name =
-        isolate->factory()->InternalizeString(StaticCharVector("globals"));
-    JSObject::SetOwnPropertyIgnoreAttributes(global_scope_object, globals_name,
-                                             globals_obj, NONE)
-        .Assert();
+  Handle<String> name =
+      isolate->factory()->InternalizeString(StaticCharVector("exports"));
+  Handle<JSObject> exports_object(instance->exports_object(), isolate);
+  JSObject::SetOwnPropertyIgnoreAttributes(module_scope_object, name,
+                                           exports_object, NONE)
+      .Assert();
 
-    for (size_t i = 0; i < globals.size(); ++i) {
-      const char* label = "global#%d";
-      Handle<String> name = PrintFToOneByteString<true>(isolate, label, i);
-      WasmValue value =
-          WasmInstanceObject::GetGlobalValue(instance, globals[i]);
-      Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
-      JSObject::SetOwnPropertyIgnoreAttributes(globals_obj, name, value_obj,
-                                               NONE)
-          .Assert();
-    }
-  }
-
-  return global_scope_object;
+  return module_scope_object;
 }
 
 }  // namespace wasm
@@ -668,6 +658,14 @@ Handle<JSObject> WasmDebugInfo::GetLocalScopeObject(
   auto* interp_handle = GetInterpreterHandle(*debug_info);
   auto frame = interp_handle->GetInterpretedFrame(frame_pointer, frame_index);
   return interp_handle->GetLocalScopeObject(frame.get(), debug_info);
+}
+
+// static
+Handle<JSObject> WasmDebugInfo::GetStackScopeObject(
+    Handle<WasmDebugInfo> debug_info, Address frame_pointer, int frame_index) {
+  auto* interp_handle = GetInterpreterHandle(*debug_info);
+  auto frame = interp_handle->GetInterpretedFrame(frame_pointer, frame_index);
+  return interp_handle->GetStackScopeObject(frame.get());
 }
 
 // static
