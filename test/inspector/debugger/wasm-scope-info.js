@@ -119,24 +119,22 @@ async function waitForWasmScripts() {
   return wasm_script_ids;
 }
 
-async function getScopeValues(value) {
-  if (value.type != 'object') {
-    InspectorTest.log('Expected object. Found:');
-    InspectorTest.logObject(value);
-    return;
+async function getValueString(value) {
+  if (value.type == 'object') {
+    let msg = await Protocol.Runtime.callFunctionOn({
+      objectId: value.objectId,
+      functionDeclaration: 'function () { return JSON.stringify(this); }'
+    });
+    printFailure(msg);
+    return msg.result.result.value + ' (' + value.description + ')';
   }
-
-  let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
-  printFailure(msg);
-  let printProperty = elem => '"' + elem.name + '"' +
-      ': ' + elem.value.value + ' (' + elem.value.type + ')';
-  return msg.result.result.map(printProperty).join(', ');
+  return value.value + ' (' + value.type + ')';
 }
 
 async function dumpScopeProperties(message) {
   printFailure(message);
   for (var value of message.result.result) {
-    var value_str = await getScopeValues(value.value);
+    var value_str = await getValueString(value.value);
     InspectorTest.log('   ' + value.name + ': ' + value_str);
   }
 }

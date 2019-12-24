@@ -174,7 +174,7 @@ async function dumpScopeChainsOnPause(message) {
     InspectorTest.log(`at ${functionName} (${lineNumber}:${columnNumber}):`);
     for (let scope of frame.scopeChain) {
       InspectorTest.logObject(' - scope (' + scope.type + '):');
-      if (scope.type == 'global') {
+      if (scope.type === 'global' || scope.type === 'module') {
         InspectorTest.logObject('   -- skipped');
       } else {
         let properties = await Protocol.Runtime.getProperties(

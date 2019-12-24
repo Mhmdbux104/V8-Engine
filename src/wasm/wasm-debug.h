@@ -102,9 +102,9 @@ class DebugSideTable {
   std::vector<Entry> entries_;
 };
 
-// Get the global scope for a given instance. This will contain the wasm memory
-// (if the instance has a memory) and the values of all globals.
-Handle<JSObject> GetGlobalScopeObject(Handle<WasmInstanceObject>);
+// Get the module scope for a given instance. This will contain the wasm
+// memory (if the instance has a memory) and the values of all globals.
+Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject>);
 
 }  // namespace wasm
 }  // namespace internal
