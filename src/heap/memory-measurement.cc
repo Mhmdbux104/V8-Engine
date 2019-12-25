@@ -76,5 +76,29 @@ Handle<JSPromise> MemoryMeasurement::EnqueueRequest(
   return promise;
 }
 
+bool NativeContextInferrer::InferForJSFunction(Map map, JSFunction function,
+                                               Address* native_context) {
+  if (function.has_context()) {
+    *native_context = function.context().native_context().ptr();
+    return true;
+  }
+  return false;
+}
+
+bool NativeContextInferrer::InferForJSObject(Map map, JSObject object,
+                                             Address* native_context) {
+  if (map.instance_type() == JS_GLOBAL_OBJECT) {
+    *native_context = JSGlobalObject::cast(object)->native_context().ptr();
+    return true;
+  }
+  return false;
+}
+
+void NativeContextStats::Merge(const NativeContextStats& other) {
+  for (auto it : other) {
+    size_by_context_[it->first] += it->second;
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
