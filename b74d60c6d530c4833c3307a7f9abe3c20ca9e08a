@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "361dc649_50070fdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-12-25T11:16:06Z",
+      "side": 1,
+      "message": "IMO it\u0027d be better to say what was wrong and how it was fixed here ;) Please add a repro test case if possible.",
+      "revId": "b74d60c6d530c4833c3307a7f9abe3c20ca9e08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62e6da7_6933d34b",
+        "filename": "src/builtins/string-replaceall.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-12-25T11:16:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure if torque is smart enough not to load length in each iteration here; I\u0027d prefer storing the length (for both searchString and string) in a separate variable.",
+      "revId": "b74d60c6d530c4833c3307a7f9abe3c20ca9e08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
