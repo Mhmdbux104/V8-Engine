@@ -16,6 +16,23 @@
       "revId": "688a255c9b131eee2847f14f97e547ea9fa19b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0bd293_191fa3f9",
+        "filename": "test/mjsunit/code-coverage-block.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-12-25T11:12:36Z",
+      "side": 1,
+      "message": "Nit: the convention was originally to also annotate the last line with a line nr, and put the trailing \u0027`\u0027 on a newline. That way the outermost range was easy to read since it starts at 0 and ends at `50x - 1`.",
+      "revId": "688a255c9b131eee2847f14f97e547ea9fa19b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
