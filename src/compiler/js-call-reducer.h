@@ -93,9 +93,8 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Reduction ReduceArrayFindIndex(Node* node,
                                  const SharedFunctionInfoRef& shared);
   Reduction ReduceArrayEvery(Node* node, const SharedFunctionInfoRef& shared);
-  enum class SearchVariant { kIncludes, kIndexOf };
-  Reduction ReduceArrayIndexOfIncludes(SearchVariant search_variant,
-                                       Node* node);
+  Reduction ReduceArrayIncludes(Node* node);
+  Reduction ReduceArrayIndexOf(Node* node);
   Reduction ReduceArraySome(Node* node, const SharedFunctionInfoRef& shared);
   Reduction ReduceArrayPrototypePush(Node* node);
   Reduction ReduceArrayPrototypePop(Node* node);
