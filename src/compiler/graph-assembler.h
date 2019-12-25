@@ -113,6 +113,7 @@ class BasicBlock;
   V(FixedArrayMap, Map)                         \
   V(FixedDoubleArrayMap, Map)                   \
   V(HeapNumberMap, Map)                         \
+  V(MinusOne, Number)                           \
   V(NaN, Number)                                \
   V(NoContext, Object)                          \
   V(Null, Oddball)                              \
