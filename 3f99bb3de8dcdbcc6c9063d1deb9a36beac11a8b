@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cda4aa72_2664bfb5",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "I think we may need LookupIterator::Key approach here if we are assigning large index named properties to a TypedArray.\nIf it\u0027s not the case then we probably don\u0027t need LookupIterator::Key for the use case above.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80479ae1_c46b7c64",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "I think GC-mole will complain about two arguments that may allocate, however if you call the next constructor from here (at line 28) then you can remove the internalization call.\nBTW, the bottleneck constructor also does internalization.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29efeed7_94e73ed2",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "Please add UBSan trybot.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf8af48_93597b4c",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "TODO: Probably it would be better to call this on JS side instead of here.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27736290_e11180d2",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "This can be dropped.",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dea7491_62614e37",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "It looks trivial enough to make it inline-able.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d419db6_ec769e67",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "It looks strange that we have to call side-effectful ToName during deserialization.",
+      "range": {
+        "startLine": 2175,
+        "startChar": 50,
+        "endLine": 2175,
+        "endChar": 60
+      },
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f025464b_9ecaba7b",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2210,
+        "startChar": 48,
+        "endLine": 2210,
+        "endChar": 58
+      },
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f446df1b_ec2ab5bd",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "Maybe just static_cast\u003cdouble\u003e(index)?",
+      "range": {
+        "startLine": 305,
+        "startChar": 39,
+        "endLine": 305,
+        "endChar": 48
+      },
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39178ec6_e5025214",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 403,
+        "startChar": 39,
+        "endLine": 403,
+        "endChar": 48
+      },
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e0961c_c7fe56ef",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "Thinking out loud: maybe it would make sense to do ToName outside in order to avoid crossing runtime boundary twice. Maybe add a TODO.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52486463_f420584b",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "Same here: TODO.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f966e0_2a4400c5",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-12-26T08:51:52Z",
+      "side": 1,
+      "message": "Same here: TODO.",
+      "revId": "3f99bb3de8dcdbcc6c9063d1deb9a36beac11a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
