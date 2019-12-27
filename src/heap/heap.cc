@@ -2074,6 +2074,12 @@ bool Heap::PerformGarbageCollection(
     }
   }
 
+  {
+    AllowHeapAllocation allow_allocation;
+    AllowJavascriptExecution allow_js(isolate());
+    memory_measurement_->ReportResults();
+  }
+
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap) {
     VerifyStringTable(this->isolate());
@@ -3802,7 +3808,7 @@ bool Heap::InvokeNearHeapLimitCallback() {
 
 Handle<JSPromise> Heap::MeasureMemory(Handle<NativeContext> context,
                                       v8::MeasureMemoryMode mode) {
-  return memory_measurement_->EnqueueRequest(context, mode);
+  return memory_measurement_->EnqueueRequest({context}, mode);
 }
 
 void Heap::CollectCodeStatistics() {

@@ -582,6 +582,7 @@ class Heap {
   Handle<JSPromise> MeasureMemory(Handle<NativeContext> context,
                                   v8::MeasureMemoryMode mode);
   std::vector<Address> FindNativeContexts();
+  MemoryMeasurement* memory_measurement() { return memory_measurement_.get(); }
 
   // Check new space expansion criteria and expand semispaces if it was hit.
   void CheckNewSpaceExpansionCriteria();

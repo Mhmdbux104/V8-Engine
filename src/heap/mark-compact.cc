@@ -503,6 +503,8 @@ void MarkCompactCollector::StartMarking() {
   std::vector<Address> contexts;
   if (FLAG_stress_per_context_marking_worklist) {
     contexts = heap()->FindNativeContexts();
+  } else {
+    contexts = heap()->memory_measurement()->StartProcessing();
   }
   marking_worklists_holder()->CreateContextWorklists(contexts);
   marking_worklists_ = std::make_unique<MarkingWorklists>(
@@ -895,6 +897,7 @@ void MarkCompactCollector::Finish() {
   if (FLAG_trace_per_context_marking_worklist) {
     native_context_stats_.Print();
   }
+  heap()->memory_measurement()->FinishProcessing(native_context_stats_);
   native_context_stats_.Clear();
 
   CHECK(weak_objects_.current_ephemerons.IsEmpty());
