@@ -244,20 +244,21 @@ const StructType* TypeVisitor::ComputeType(
 
 const ClassType* TypeVisitor::ComputeType(
     ClassDeclaration* decl, MaybeSpecializationKey specialized_from) {
-  ClassType* new_class;
   // TODO(sigurds): Remove this hack by introducing a declarable for classes.
   const TypeAlias* alias =
       Declarations::LookupTypeAlias(QualifiedName(decl->name->value));
   GlobalContext::RegisterClass(alias);
   DCHECK_EQ(*alias->delayed_, decl);
-  bool is_shape = decl->flags & ClassFlag::kIsShape;
-  if (is_shape && !(decl->flags & ClassFlag::kExtern)) {
+  ClassFlags flags = decl->flags;
+  bool is_shape = flags & ClassFlag::kIsShape;
+  if (is_shape && !(flags & ClassFlag::kExtern)) {
     ReportError("Shapes must be extern, add \"extern\" to the declaration.");
   }
-  if (is_shape && decl->flags & ClassFlag::kUndefinedLayout) {
+  if (is_shape && flags & ClassFlag::kUndefinedLayout) {
     ReportError("Shapes need to define their layout.");
   }
-  if (decl->flags & ClassFlag::kExtern) {
+  std::string generates = decl->name->value;
+  if (flags & ClassFlag::kExtern) {
     if (!decl->super) {
       ReportError("Extern class must extend another type.");
     }
@@ -270,14 +271,12 @@ const ClassType* TypeVisitor::ComputeType(
             "\" must extend either StrongTagged or an already declared class");
       }
       if (super_class->HasUndefinedLayout() &&
-          !(decl->flags & ClassFlag::kUndefinedLayout)) {
+          !(flags & ClassFlag::kUndefinedLayout)) {
         Error("Class \"", decl->name->value,
               "\" defines its layout but extends a class which does not")
             .Position(decl->pos);
       }
     }
-
-    std::string generates = decl->name->value;
     if (is_shape) {
       const ClassType* super_class = ClassType::DynamicCast(super_type);
       if (!super_class ||
@@ -294,31 +293,46 @@ const ClassType* TypeVisitor::ComputeType(
       bool enforce_tnode_type = true;
       generates = ComputeGeneratesType(decl->generates, enforce_tnode_type);
     }
-
-    new_class = TypeOracle::GetClassType(super_type, decl->name->value,
-                                         decl->flags, generates, decl, alias);
   } else {
-    if (!decl->super) {
-      ReportError("Intern class ", decl->name->value,
-                  " must extend class Struct.");
-    }
-    const Type* super_type = TypeVisitor::ComputeType(*decl->super);
-    const ClassType* super_class = ClassType::DynamicCast(super_type);
-    const Type* struct_type =
-        Declarations::LookupGlobalType(QualifiedName("Struct"));
-    if (!super_class || super_class != struct_type) {
-      ReportError("Intern class ", decl->name->value,
-                  " must extend class Struct.");
-    }
     if (decl->generates) {
       ReportError("Only extern classes can specify a generated type.");
     }
-    new_class = TypeOracle::GetClassType(
-        super_type, decl->name->value,
-        decl->flags | ClassFlag::kGeneratePrint | ClassFlag::kGenerateVerify,
-        decl->name->value, decl, alias);
+    flags = flags | ClassFlag::kGeneratePrint | ClassFlag::kGenerateVerify;
   }
-  return new_class;
+  if (!decl->super) {
+    ReportError("Classes must extend another type.");
+  }
+  const Type* super_type = TypeVisitor::ComputeType(*decl->super);
+  if (super_type != TypeOracle::GetStrongTaggedType()) {
+    const ClassType* super_class = ClassType::DynamicCast(super_type);
+    if (!super_class) {
+      ReportError(
+          "class \"", decl->name->value,
+          "\" must extend either StrongTagged or an already declared class");
+    }
+    if (super_class->HasUndefinedLayout() &&
+        !(flags & ClassFlag::kUndefinedLayout)) {
+      Error("Class \"", decl->name->value,
+            "\" defines its layout but extends a class which does not")
+          .Position(decl->pos);
+    }
+    if (!(flags & ClassFlag::kExtern)) {
+      const Type* struct_type =
+          Declarations::LookupGlobalType(QualifiedName("Struct"));
+      const Type* fixed_array_base =
+          Declarations::LookupGlobalType(QualifiedName("FixedArrayBase"));
+      if (super_type != struct_type && super_class->IsExtern() &&
+          super_type != fixed_array_base &&
+          super_class != TypeOracle::GetHeapObjectType()) {
+        ReportError(
+            "internal class \"", decl->name->value,
+            "\" must extend HeapObject, Struct or another internal class");
+      }
+    }
+  }
+
+  return TypeOracle::GetClassType(super_type, decl->name->value, flags,
+                                  generates, decl, alias);
 }
 
 const Type* TypeVisitor::ComputeType(TypeExpression* type_expression) {
