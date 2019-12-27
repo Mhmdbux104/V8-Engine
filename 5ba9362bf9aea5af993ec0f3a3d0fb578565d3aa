@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90601b4e_6a62c4dd",
+        "filename": "test/debugger/regress/regress-crbug-1032042.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-12-27T14:38:07Z",
+      "side": 1,
+      "message": "This looks fragile. Can we check that this is indeed the wasm script we are expecting?",
+      "revId": "5ba9362bf9aea5af993ec0f3a3d0fb578565d3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
