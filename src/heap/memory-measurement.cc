@@ -76,5 +76,42 @@ Handle<JSPromise> MemoryMeasurement::EnqueueRequest(
   return promise;
 }
 
+bool NativeContextInferrer::InferForJSFunction(Map map, JSFunction function,
+                                               Address* native_context) {
+  if (function.has_context()) {
+    *native_context = function.context().native_context().ptr();
+    return true;
+  }
+  return false;
+}
+
+bool NativeContextInferrer::InferForJSObject(Map map, JSObject object,
+                                             Address* native_context) {
+  if (map.instance_type() == JS_GLOBAL_OBJECT_TYPE) {
+    *native_context = JSGlobalObject::cast(object).native_context().ptr();
+    return true;
+  }
+  return false;
+}
+
+void NativeContextStats::Clear() { size_by_context_.clear(); }
+
+void NativeContextStats::Merge(const NativeContextStats& other) {
+  for (const auto& it : other.size_by_context_) {
+    size_by_context_[it.first] += it.second;
+  }
+}
+
+void NativeContextStats::Print() {
+  std::vector<std::pair<size_t, Address>> size_context_list;
+  std::sort(size_context_list.rbegin(), size_context_list.rend());
+  for (const auto& it : size_context_list) {
+    NativeContext context = NativeContext::cast(Object(it.second));
+    PrintF("NativeContext %zx [", context.ptr());
+    context.security_token().Print();
+    PrintF("]: %zuKB\n", it.first / KB);
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
