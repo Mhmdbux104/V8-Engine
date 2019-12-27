@@ -690,6 +690,27 @@ V8_INLINE void ZapCode(Address addr, size_t size_in_bytes) {
   std::memset(reinterpret_cast<void*>(addr), kZapByte, size_in_bytes);
 }
 
+template <class T>
+struct Identity {
+  using type = T;
+};
+
+template <class T>
+struct UnderlyingTypeHelper : Identity<typename std::underlying_type<T>::type> {
+};
+
+template <class T>
+using UnderlyingTypeIfEnum =
+    typename std::conditional_t<std::is_enum<T>::value, UnderlyingTypeHelper<T>,
+                                Identity<T>>::type;
+
+// Utility for extracting the underlying type of an enum, returns the type
+// itself if not an enum.
+template <class T>
+UnderlyingTypeIfEnum<T> CastToUnderlyingTypeIfEnum(T x) {
+  return static_cast<UnderlyingTypeIfEnum<T>>(x);
+}
+
 }  // namespace internal
 }  // namespace v8
 
