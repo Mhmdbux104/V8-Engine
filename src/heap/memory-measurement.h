@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_MEMORY_MEASUREMENT_H_
 #define V8_HEAP_MEMORY_MEASUREMENT_H_
 
+#include <list>
 #include <unordered_map>
 
 #include "src/common/globals.h"
@@ -16,13 +17,26 @@ namespace v8 {
 namespace internal {
 
 class Heap;
+class NativeContextStats;
 
 class V8_EXPORT_PRIVATE MemoryMeasurement {
  public:
+  struct Request {
+    Handle<JSPromise> promise;
+    Handle<WeakFixedArray> contexts;
+    std::vector<size_t> sizes;
+    size_t shared;
+    v8::MeasureMemoryMode mode;
+  };
   explicit MemoryMeasurement(Isolate* isolate);
-  Handle<JSPromise> EnqueueRequest(Handle<NativeContext> context,
+  Handle<JSPromise> EnqueueRequest(std::vector<Handle<NativeContext>> contexts,
                                    v8::MeasureMemoryMode mode);
+  void ReportResults(std::list<Request> done);
+  void SetResults(const NativeContextStats& stats);
+
  private:
+  std::list<Request> received_;
+  std::list<Request> processing_;
   Isolate* isolate_;
 };
 
@@ -40,6 +54,12 @@ class V8_EXPORT_PRIVATE NativeContextStats {
  public:
   void IncrementSize(Address context, size_t size) {
     size_by_context_[context] += size;
+  }
+
+  size_t Get(Address context) const {
+    const auto it = size_by_context_.find(context);
+    if (it == size_by_context_.end()) return 0;
+    return it->second;
   }
   void Clear();
   void Merge(const NativeContextStats& other);
