@@ -579,9 +579,10 @@ class Heap {
 
   void RecordStats(HeapStats* stats, bool take_snapshot = false);
 
-  Handle<JSPromise> MeasureMemory(Handle<NativeContext> context,
-                                  v8::MeasureMemoryMode mode);
-  std::vector<Address> FindNativeContexts();
+  bool MeasureMemory(Handle<NativeContext> context, Handle<JSPromise> promise,
+                     v8::MeasureMemoryMode mode,
+                     v8::MeasureMemoryContextCallback context_callback,
+                     v8::MeasureMemoryCompletionCallback completion_callback);
 
   // Check new space expansion criteria and expand semispaces if it was hit.
   void CheckNewSpaceExpansionCriteria();
@@ -1825,6 +1826,9 @@ class Heap {
 #ifdef DEBUG
   V8_EXPORT_PRIVATE void IncrementObjectCounters();
 #endif  // DEBUG
+
+  std::vector<Handle<NativeContext>> FindAllNativeContexts();
+  MemoryMeasurement* memory_measurement() { return memory_measurement_.get(); }
 
   // The amount of memory that has been freed concurrently.
   std::atomic<uintptr_t> external_memory_concurrently_freed_{0};

@@ -5,43 +5,57 @@
 // Test the performance.measureMemory() function of d8.  This test only makes
 // sense with d8.
 
+// Flags: --expose-gc
+
 load('test/mjsunit/mjsunit.js');
 
 function assertLessThanOrEqual(a, b) {
   assertTrue(a <= b, `Expected ${a} <= ${b}`);
 }
 
-function checkMeasureMemoryResult(result) {
+function checkMeasureMemoryResultField(field) {
+  assertTrue('jsMemoryEstimate' in field);
+  assertTrue('jsMemoryRange' in field);
+  assertEquals('number', typeof field.jsMemoryEstimate);
+  assertEquals(2, field.jsMemoryRange.length);
+  assertEquals('number', typeof field.jsMemoryRange[0]);
+  assertEquals('number', typeof field.jsMemoryRange[1]);
+  assertLessThanOrEqual(field.jsMemoryRange[0],
+                        field.jsMemoryRange[1]);
+  assertLessThanOrEqual(field.jsMemoryRange[0],
+                        field.jsMemoryEstimate);
+  assertLessThanOrEqual(field.jsMemoryEstimate,
+                        field.jsMemoryRange[1]);
+}
+
+function checkMeasureMemoryResult(result, detailed) {
   assertTrue('total' in result);
-  assertTrue('jsMemoryEstimate' in result.total);
-  assertTrue('jsMemoryRange' in result.total);
-  assertEquals('number', typeof result.total.jsMemoryEstimate);
-  assertEquals(2, result.total.jsMemoryRange.length);
-  assertEquals('number', typeof result.total.jsMemoryRange[0]);
-  assertEquals('number', typeof result.total.jsMemoryRange[1]);
-  assertLessThanOrEqual(result.total.jsMemoryRange[0],
-                        result.total.jsMemoryRange[1]);
-  assertLessThanOrEqual(result.total.jsMemoryRange[0],
-                        result.total.jsMemoryEstimate);
-  assertLessThanOrEqual(result.total.jsMemoryEstimate,
-                        result.total.jsMemoryRange[1]);
+  checkMeasureMemoryResultField(result.total);
+  if (detailed) {
+    assertTrue('current' in result);
+    checkMeasureMemoryResultField(result.current);
+    assertTrue('other' in result);
+    for (let other of result.other) {
+      checkMeasureMemoryResultField(other);
+    }
+  }
 }
 
 if (this.performance && performance.measureMemory) {
   assertPromiseResult((async () => {
     let result = await performance.measureMemory();
-    checkMeasureMemoryResult(result);
+    checkMeasureMemoryResult(result, false);
   })());
 
   assertPromiseResult((async () => {
     let result = await performance.measureMemory({detailed: false});
-    checkMeasureMemoryResult(result);
+    checkMeasureMemoryResult(result, false);
   })());
 
   assertPromiseResult((async () => {
     let result = await performance.measureMemory({detailed: true});
-    // TODO(ulan): Also check the detailed results once measureMemory
-    // supports them.
-    checkMeasureMemoryResult(result);
+    checkMeasureMemoryResult(result, true);
   })());
+  // Force GC to complete the memory measurement requests.
+  gc();
 }

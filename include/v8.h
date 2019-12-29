@@ -8034,6 +8034,31 @@ struct DeserializeInternalFieldsCallback {
 typedef DeserializeInternalFieldsCallback DeserializeEmbedderFieldsCallback;
 
 enum class MeasureMemoryMode { kSummary, kDetailed };
+/**
+ * This callback is invoked for each context on the heap to check if
+ * it should be included in the memory measurement.
+ *
+ * \param measure_memory_context the context initiated the memory measurement.
+ * \param context the context that is being checked.
+ * \true true if |context| should be included the memory measurement initiated
+ * by |measure_memory_context|.
+ */
+typedef bool (*MeasureMemoryContextCallback)(
+    Local<Context> measure_memory_context, Local<Context> context);
+/**
+ * This callback is invoked on completion of a MeasureMemory request.
+ *
+ * \param promise_resolver the promise resolver of the request.
+ * \param mode the mode of the request.
+ * \param sizes_in_bytes a vector of (context, size) pairs that includes
+ * each context for which MeasureMemoryContextCallback returned true and
+ * that was not garbage collected while the memory measurement was in progress.
+ * The first context in the vector is the one that inititated this request.
+ */
+typedef void (*MeasureMemoryCompletionCallback)(
+    Local<Promise::Resolver> promise_resolver, MeasureMemoryMode mode,
+    const std::vector<std::pair<Local<Context>, size_t>>& sizes_in_bytes,
+    size_t unattributed_size_in_bytes);
 
 /**
  * Isolate represents an isolated instance of the V8 engine.  V8 isolates have
@@ -8579,15 +8604,28 @@ class V8_EXPORT Isolate {
   bool GetHeapCodeAndMetadataStatistics(HeapCodeStatistics* object_statistics);
 
   /**
-   * Enqueues a memory measurement request for the given context and mode.
    * This API is experimental and may change significantly.
    *
-   * \param mode Indicates whether the result should include per-context
-   *   memory usage or just the total memory usage.
-   * \returns a promise that will be resolved with memory usage estimate.
+   * Enqueues a memory measurement request for the given context.
+   *
+   * \param context the context of the request.
+   * \param promise_resolver the promise resolver of the request.
+   * \param mode the mode of the request.
+   * \param context_callback a callback that is invoked for each discovered
+   *  context to check if it is related to the original context and should
+   *  be included in this memory measurement.
+   * \param completion_callback a callback that will be invoked with the
+   * results. \returns true on success. The function may fail if too many
+   * requests are pending.
    */
-  v8::MaybeLocal<v8::Promise> MeasureMemory(v8::Local<v8::Context> context,
-                                            MeasureMemoryMode mode);
+  bool MeasureMemory(Local<Context> context,
+                     Local<Promise::Resolver> promise_resolver,
+                     MeasureMemoryMode mode,
+                     MeasureMemoryContextCallback context_callback,
+                     MeasureMemoryCompletionCallback completion_callback);
+  V8_DEPRECATE_SOON("Use the version with a callback")
+  MaybeLocal<Promise> MeasureMemory(Local<Context> context,
+                                    MeasureMemoryMode mode);
 
   /**
    * Get a call stack sample from the isolate.

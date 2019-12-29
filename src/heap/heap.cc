@@ -3800,9 +3800,24 @@ bool Heap::InvokeNearHeapLimitCallback() {
   return false;
 }
 
-Handle<JSPromise> Heap::MeasureMemory(Handle<NativeContext> context,
-                                      v8::MeasureMemoryMode mode) {
-  return memory_measurement_->EnqueueRequest(context, mode);
+bool Heap::MeasureMemory(
+    Handle<NativeContext> context, Handle<JSPromise> promise,
+    v8::MeasureMemoryMode mode,
+    v8::MeasureMemoryContextCallback context_callback,
+    v8::MeasureMemoryCompletionCallback completion_callback) {
+  HandleScope handle_scope(isolate());
+  std::vector<Handle<NativeContext>> all_contexts = FindAllNativeContexts();
+  std::vector<Handle<NativeContext>> contexts;
+  contexts.push_back(context);
+  for (auto& current : all_contexts) {
+    if (context_callback(v8::Utils::ToLocal(Handle<Context>::cast(context)),
+                         v8::Utils::ToLocal(Handle<Context>::cast(current))) &&
+        *context != *current) {
+      contexts.push_back(current);
+    }
+  }
+  return memory_measurement_->EnqueueRequest(promise, mode, contexts,
+                                             completion_callback);
 }
 
 void Heap::CollectCodeStatistics() {
@@ -6006,12 +6021,12 @@ size_t Heap::NumberOfNativeContexts() {
   return result;
 }
 
-std::vector<Address> Heap::FindNativeContexts() {
-  std::vector<Address> result;
+std::vector<Handle<NativeContext>> Heap::FindAllNativeContexts() {
+  std::vector<Handle<NativeContext>> result;
   Object context = native_contexts_list();
   while (!context.IsUndefined(isolate())) {
-    Context native_context = Context::cast(context);
-    result.push_back(native_context.ptr());
+    NativeContext native_context = NativeContext::cast(context);
+    result.push_back(handle(native_context, isolate()));
     context = native_context.next_context_link();
   }
   return result;
