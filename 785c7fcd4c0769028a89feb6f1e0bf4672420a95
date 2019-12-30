@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d29bc3c_140d24f7",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2019-12-30T06:56:28Z",
+      "side": 1,
+      "message": "Second function can be implemented using first function. e.g.\n  void haddps(XMMRegister dst, Operand src);\n  void haddps(XMMRegister dst, XMMRegister src) { haddps(dst, Operand(src)); }\n\nSimilar for vmovddup",
+      "revId": "785c7fcd4c0769028a89feb6f1e0bf4672420a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0021b81f_18282a94",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2019-12-30T06:56:28Z",
+      "side": 1,
+      "message": "Use vinstr to implement both instruction.\nAnd use tricks like void haddps(XMMRegister dst, XMMRegister src) { haddps(dst, Operand(src)); }",
+      "revId": "785c7fcd4c0769028a89feb6f1e0bf4672420a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0220e2ea_14050f89",
+        "filename": "src/codegen/ia32/sse-instr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2019-12-30T06:56:28Z",
+      "side": 1,
+      "message": "Go after pmovsxwd.\nSimiliar for pmovzxdq",
+      "revId": "785c7fcd4c0769028a89feb6f1e0bf4672420a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
