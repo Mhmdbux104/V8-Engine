@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0daec3f_476bb66f",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-12-31T12:06:30Z",
+      "side": 1,
+      "message": "How about changing this to the same as vqsub below, check for Bit(6) \u003d\u003d 1, and then \u0027Unknown\u0027 in the else?",
+      "revId": "8faf9ec9502729117a745bb0ccad4aba7c31e06a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
