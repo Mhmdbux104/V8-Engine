@@ -952,6 +952,7 @@ torque_files = [
   "src/builtins/array-filter.tq",
   "src/builtins/array-find.tq",
   "src/builtins/array-findindex.tq",
+  "src/builtins/array-from.tq",
   "src/builtins/array-foreach.tq",
   "src/builtins/array-isarray.tq",
   "src/builtins/array-join.tq",
