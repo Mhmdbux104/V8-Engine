@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ac535fa_f84bce7d",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-02T17:28:00Z",
+      "side": 1,
+      "message": "We can remove this #if (and the corresponding #endif for IA32)",
+      "range": {
+        "startLine": 2644,
+        "startChar": 0,
+        "endLine": 2644,
+        "endChar": 24
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43219550_0d70217d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-02T17:28:00Z",
+      "side": 1,
+      "message": "This #if (and the #endif below) can be removed.",
+      "range": {
+        "startLine": 3285,
+        "startChar": 0,
+        "endLine": 3286,
+        "endChar": 23
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
