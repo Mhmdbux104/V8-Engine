@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "442120bb_ad9fcf83",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-03T20:17:47Z",
+      "side": 1,
+      "message": "I thought offset was a size_t byte offset. Looks like it\u0027s being dereference like a pointer value here. Is that right?",
+      "range": {
+        "startLine": 49,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "017c4fb951024052a79f338859030eaf2d417a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
