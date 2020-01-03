@@ -298,11 +298,11 @@ uint32_t RelocInfo::wasm_call_tag() const {
 // Implementation of Operand and MemOperand
 // See assembler-s390-inl.h for inlined constructors
 
-Operand::Operand(Handle<HeapObject> handle) {
+Operand::Operand(Handle<HeapObject> handle, RelocInfo::Mode rmode) {
   AllowHandleDereference using_location;
   rm_ = no_reg;
   value_.immediate = static_cast<intptr_t>(handle.address());
-  rmode_ = RelocInfo::FULL_EMBEDDED_OBJECT;
+  rmode_ = rmode;
 }
 
 Operand Operand::EmbeddedNumber(double value) {
