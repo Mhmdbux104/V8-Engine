@@ -22,6 +22,30 @@
       "revId": "017c4fb951024052a79f338859030eaf2d417a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f18bda1_800caf97",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-01-03T23:18:49Z",
+      "side": 1,
+      "message": "It recently changed from size_t to base::Optional\u003csize_t\u003e, so now we have to use `*` to get the size_t value out of it. This is safe to do here because any struct used as a field value within a class has already been verified to have a known size, implying all of its fields have known offsets. This verification happened in GetFieldSizeInformation, called by VisitClassFieldsAndMethods.",
+      "parentUuid": "442120bb_ad9fcf83",
+      "range": {
+        "startLine": 49,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "017c4fb951024052a79f338859030eaf2d417a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
