@@ -234,18 +234,17 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
   }
 
   HandleScope handle_scope(hooks->isolate_);
-
   TryCatch try_catch(hooks->isolate_);
-  try_catch.SetVerbose(true);
 
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(hooks->isolate_);
   if (isolate->has_scheduled_exception()) {
     isolate->ScheduleThrow(isolate->scheduled_exception());
 
     DCHECK(try_catch.HasCaught());
-    Shell::ReportException(hooks->isolate_, &try_catch);
     return;
   }
+
+  try_catch.SetVerbose(true);
 
   Local<Value> rcv = Undefined(hooks->isolate_);
   Local<Context> context = hooks->isolate_->GetCurrentContext();
@@ -284,10 +283,6 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
     if (!wrap->promiseResolve_function().IsEmpty()) {
       result = wrap->promiseResolve_function()->Call(context, rcv, 1, args);
     }
-  }
-
-  if (try_catch.HasCaught()) {
-    Shell::ReportException(hooks->isolate_, &try_catch);
   }
 }
 
