@@ -5894,33 +5894,6 @@ class V8_EXPORT RegExp : public Object {
 };
 
 /**
- * An instance of the built-in FinalizationGroup constructor.
- *
- * This API is experimental and may change significantly.
- */
-class V8_EXPORT FinalizationGroup : public Object {
- public:
-  /**
-   * Runs the cleanup callback of the given FinalizationGroup.
-   *
-   * V8 will inform the embedder that there are finalizer callbacks be
-   * called through HostCleanupFinalizationGroupCallback.
-   *
-   * HostCleanupFinalizationGroupCallback should schedule a task to
-   * call FinalizationGroup::Cleanup() at some point in the
-   * future. It's the embedders responsiblity to make this call at a
-   * time which does not interrupt synchronous ECMAScript code
-   * execution.
-   *
-   * If the result is Nothing<bool> then an exception has
-   * occurred. Otherwise the result is |true| if the cleanup callback
-   * was called successfully. The result is never |false|.
-   */
-  static V8_WARN_UNUSED_RESULT Maybe<bool> Cleanup(
-      Local<FinalizationGroup> finalization_group);
-};
-
-/**
  * A JavaScript value that wraps a C++ void*. This type of value is mainly used
  * to associate C++ data structures with JavaScript objects.
  */
@@ -7168,20 +7141,6 @@ typedef void (*BeforeCallEnteredCallback)(Isolate*);
 typedef void (*CallCompletedCallback)(Isolate*);
 
 /**
- * HostCleanupFinalizationGroupCallback is called when we require the
- * embedder to enqueue a task that would call
- * FinalizationGroup::Cleanup().
- *
- * The FinalizationGroup is the one for which the embedder needs to
- * call FinalizationGroup::Cleanup() on.
- *
- * The context provided is the one in which the FinalizationGroup was
- * created in.
- */
-typedef void (*HostCleanupFinalizationGroupCallback)(
-    Local<Context> context, Local<FinalizationGroup> fg);
-
-/**
  * HostImportModuleDynamicallyCallback is called when we require the
  * embedder to load a module. This is used as part of the dynamic
  * import syntax.
@@ -8033,6 +7992,18 @@ struct DeserializeInternalFieldsCallback {
 };
 typedef DeserializeInternalFieldsCallback DeserializeEmbedderFieldsCallback;
 
+/**
+ * Policy for running FinalizationGroup cleanup callbacks:
+ *   - explicit: callbacks are invoked with the
+ *     Isolate::RunFinalizationGroupCleanupCallbacks() method;
+ *   - auto: callbacks are scheduled via non-nestable tasks by the GC.
+ *
+ * The auto mode requires V8::GetCurrentPlatform()
+ *                            ->GetForegroundTaskRunner()
+ *                            ->NonNestableTasksEnabled() to be true.
+ */
+enum class FinalizationGroupCleanupPolicy { kExplicit, kAuto };
+
 enum class MeasureMemoryMode { kSummary, kDetailed };
 
 /**
@@ -8059,7 +8030,9 @@ class V8_EXPORT Isolate {
           array_buffer_allocator_shared(),
           external_references(nullptr),
           allow_atomics_wait(true),
-          only_terminate_in_safe_scope(false) {}
+          only_terminate_in_safe_scope(false),
+          finalization_group_cleanup_policy(
+              FinalizationGroupCleanupPolicy::kAuto) {}
 
     /**
      * Allows the host application to provide the address of a function that is
@@ -8123,6 +8096,12 @@ class V8_EXPORT Isolate {
      * Termination is postponed when there is no active SafeForTerminationScope.
      */
     bool only_terminate_in_safe_scope;
+
+    /**
+     * Policy for running FinalizationGroup cleanup callbacks. This can also be
+     * configured via SetFinalizationGroupCleanupPolicy.
+     */
+    FinalizationGroupCleanupPolicy finalization_group_cleanup_policy;
   };
 
 
@@ -8402,6 +8381,22 @@ class V8_EXPORT Isolate {
   static Isolate* GetCurrent();
 
   /**
+   * Set the policy for running FinalizationGroup cleanup callbacks.
+   */
+  void SetFinalizationGroupCleanupPolicy(FinalizationGroupCleanupPolicy policy);
+
+  /**
+   * Runs the cleanup callbacks of FinalizationGroups that have dead objects.
+   *
+   * If the FinalizationGroupCleanupPolicy of this isolate is auto, this method
+   * is scheduled to be called automatically by the GC.
+   *
+   * Otherwise, it is the embedder's responsibility to make this call at a time
+   * which does not interrupt synchronous ECMAScript code execution.
+   */
+  void RunFinalizationGroupCleanupCallbacks();
+
+  /**
    * Clears the set of objects held strongly by the heap. This set of
    * objects are originally built when a WeakRef is created or
    * successfully dereferenced.
@@ -8425,14 +8420,6 @@ class V8_EXPORT Isolate {
   typedef bool (*AbortOnUncaughtExceptionCallback)(Isolate*);
   void SetAbortOnUncaughtExceptionCallback(
       AbortOnUncaughtExceptionCallback callback);
-
-  /**
-   * This specifies the callback to be called when finalization groups
-   * are ready to be cleaned up and require FinalizationGroup::Cleanup()
-   * to be called in a future task.
-   */
-  void SetHostCleanupFinalizationGroupCallback(
-      HostCleanupFinalizationGroupCallback callback);
 
   /**
    * This specifies the callback called by the upcoming dynamic

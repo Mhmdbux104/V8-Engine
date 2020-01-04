@@ -1387,9 +1387,10 @@ class Isolate final : private HiddenFactory {
   bool IsInAnyContext(Object object, uint32_t index);
 
   void ClearKeptObjects();
-  void SetHostCleanupFinalizationGroupCallback(
-      HostCleanupFinalizationGroupCallback callback);
-  void RunHostCleanupFinalizationGroupCallback(Handle<JSFinalizationGroup> fg);
+  void SetFinalizationGroupCleanupPolicy(
+      v8::FinalizationGroupCleanupPolicy policy);
+  v8::FinalizationGroupCleanupPolicy GetFinalizationGroupCleanupPolicy();
+  void RunFinalizationGroupCleanupCallbacks();
 
   void SetHostImportModuleDynamicallyCallback(
       HostImportModuleDynamicallyCallback callback);
@@ -1646,8 +1647,6 @@ class Isolate final : private HiddenFactory {
   v8::Isolate::AtomicsWaitCallback atomics_wait_callback_ = nullptr;
   void* atomics_wait_callback_data_ = nullptr;
   PromiseHook promise_hook_ = nullptr;
-  HostCleanupFinalizationGroupCallback
-      host_cleanup_finalization_group_callback_ = nullptr;
   HostImportModuleDynamicallyCallback host_import_module_dynamically_callback_ =
       nullptr;
   HostInitializeImportMetaObjectCallback
@@ -1828,6 +1827,8 @@ class Isolate final : private HiddenFactory {
   // predefined set of data as crash keys to be used in postmortem debugging
   // in case of a crash.
   AddCrashKeyCallback add_crash_key_callback_ = nullptr;
+
+  v8::FinalizationGroupCleanupPolicy finalization_group_cleanup_policy_;
 
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.

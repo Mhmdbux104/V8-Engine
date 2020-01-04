@@ -8093,6 +8093,17 @@ bool Isolate::InContext() {
   return !isolate->context().is_null();
 }
 
+void Isolate::SetFinalizationGroupCleanupPolicy(
+    FinalizationGroupCleanupPolicy policy) {
+  auto isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->SetFinalizationGroupCleanupPolicy(policy);
+}
+
+void Isolate::RunFinalizationGroupCleanupCallbacks() {
+  auto isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->RunFinalizationGroupCleanupCallbacks();
+}
+
 void Isolate::ClearKeptObjects() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->ClearKeptObjects();
@@ -8305,6 +8316,10 @@ void Isolate::Initialize(Isolate* isolate,
         reinterpret_cast<uintptr_t>(params.constraints.stack_limit());
     i_isolate->stack_guard()->SetStackLimit(limit);
   }
+
+  i_isolate->SetFinalizationGroupCleanupPolicy(
+      params.finalization_group_cleanup_policy);
+
   // TODO(jochen): Once we got rid of Isolate::Current(), we can remove this.
   Isolate::Scope isolate_scope(isolate);
   if (!i::Snapshot::Initialize(i_isolate)) {
@@ -8366,28 +8381,6 @@ void Isolate::SetAbortOnUncaughtExceptionCallback(
     AbortOnUncaughtExceptionCallback callback) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetAbortOnUncaughtExceptionCallback(callback);
-}
-
-void Isolate::SetHostCleanupFinalizationGroupCallback(
-    HostCleanupFinalizationGroupCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
-  isolate->SetHostCleanupFinalizationGroupCallback(callback);
-}
-
-Maybe<bool> FinalizationGroup::Cleanup(
-    Local<FinalizationGroup> finalization_group) {
-  i::Handle<i::JSFinalizationGroup> fg = Utils::OpenHandle(*finalization_group);
-  i::Isolate* isolate = fg->native_context().GetIsolate();
-  i::Handle<i::Context> i_context(fg->native_context(), isolate);
-  Local<Context> context = Utils::ToLocal(i_context);
-  ENTER_V8(isolate, context, FinalizationGroup, Cleanup, Nothing<bool>(),
-           i::HandleScope);
-  i::Handle<i::Object> callback(fg->cleanup(), isolate);
-  fg->set_scheduled_for_cleanup(false);
-  has_pending_exception =
-      i::JSFinalizationGroup::Cleanup(isolate, fg, callback).IsNothing();
-  RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
-  return Just(true);
 }
 
 void Isolate::SetHostImportModuleDynamicallyCallback(
