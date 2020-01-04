@@ -285,29 +285,49 @@ ArchOpcode SelectLoadOpcode(Node* node) {
     case MachineRepresentation::kWord16:
       opcode = load_rep.IsSigned() ? kS390_LoadWordS16 : kS390_LoadWordU16;
       break;
-#if !V8_TARGET_ARCH_S390X
-    case MachineRepresentation::kTaggedSigned:   // Fall through.
-    case MachineRepresentation::kTaggedPointer:  // Fall through.
-    case MachineRepresentation::kTagged:         // Fall through.
-#endif
     case MachineRepresentation::kWord32:
       opcode = kS390_LoadWordU32;
       break;
     case MachineRepresentation::kSimd128:
       opcode = kS390_LoadSimd128;
       break;
-#if V8_TARGET_ARCH_S390X
+#if V8_TARGET_ARCH_S390X && defined(V8_COMPRESS_POINTERS)
+    case MachineRepresentation::kTaggedSigned:
+      opcode = kS390_LgDecompressTaggedSigned;
+      break;
+    case MachineRepresentation::kTaggedPointer:
+      opcode = kS390_LgDecompressTaggedPointer;
+      break;
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LgDecompressAnyTaged;
+      break;
+    case MachineRepresentation::kCompressedPointer:  // Fall through.
+    case MachineRepresentation::kCompressed:
+      opcode = kS390_LoadWordS32;
+      break;
+#else
     case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
-    case MachineRepresentation::kTagged:         // Fall through.
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LoadWord64;
+      break;
+    case MachineRepresentation::kCompressedPointer:  // Fall through.
+    case MachineRepresentation::kCompressed:
+      UNREACHABLE();
+#endif  // V8_TARGET_ARCH_S390X && defined(V8_COMPRESS_POINTERS)
+#if V8_TARGET_ARCH_S390X
     case MachineRepresentation::kWord64:
       opcode = kS390_LoadWord64;
       break;
 #else
-    case MachineRepresentation::kWord64:  // Fall through.
-#endif
-    case MachineRepresentation::kCompressedPointer:  // Fall through.
-    case MachineRepresentation::kCompressed:         // Fall through.
+    case MachineRepresentation::kWord64:
+      UNREACHABLE();
+    case MachineRepresentation::kTaggedSigned:   // Fall through.
+    case MachineRepresentation::kTaggedPointer:  // Fall through.
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LoadWordU32;
+      break;
+#endif  // V8_TARGET_ARCH_S390X
     case MachineRepresentation::kNone:
     default:
       UNREACHABLE();
@@ -2255,7 +2275,9 @@ bool InstructionSelector::IsTailCallAddressImmediate() { return false; }
 int InstructionSelector::GetTempsCountForTailCallFromJSFunction() { return 3; }
 
 void InstructionSelector::VisitChangeTaggedToCompressed(Node* node) {
-  UNIMPLEMENTED();
+  // The top 32 bits in the 64-bit register will be undefined, and
+  // must not be used by a dependent node.
+  return EmitIdentity(node);
 }
 
 void InstructionSelector::VisitWord32AtomicLoad(Node* node) {
