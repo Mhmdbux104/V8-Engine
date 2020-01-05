@@ -16,6 +16,24 @@
       "revId": "7ab26d57f298d8f61207b2d7200f37998d1b060a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c4bf3f_d4be8aa9",
+        "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-05T13:38:09Z",
+      "side": 1,
+      "message": "I think there are two separate issues:\n1) Every access to {tier_down_} needs to be protected by a lock, because there are concurrent accesses by the different compilation tasks. This was found by tsan and seems to be fixed in this CL.\n2) If there are multiple isolates that create the same wasm module, the underlying NativeModule will be shared (this changed recently, see https://crbug.com/v8/6847). If both isolates run this test, they are kind of racing on the {tier_down_} flag, hence you get unexpected results. The multi-isolate case is not important right now for debugging. I would propose to open a bug about this (to eventually implement/fix this), and just skip this test in the multi-isolate test configuration, triggered by the --isolates flag of run-tests.py. For skipping, add something here: https://cs.chromium.org/chromium/src/v8/test/mjsunit/mjsunit.status?q\u003dmjsunit.status\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d839",
+      "parentUuid": "56ddaf0d_55f8d634",
+      "revId": "7ab26d57f298d8f61207b2d7200f37998d1b060a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
