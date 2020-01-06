@@ -34,6 +34,24 @@
       "revId": "7ab26d57f298d8f61207b2d7200f37998d1b060a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b855a75_9dd0d5d2",
+        "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-06T18:04:26Z",
+      "side": 1,
+      "message": "Thanks a lot @Clemens!!\n\nI opened a bug here: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10099",
+      "parentUuid": "74c4bf3f_d4be8aa9",
+      "revId": "7ab26d57f298d8f61207b2d7200f37998d1b060a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
