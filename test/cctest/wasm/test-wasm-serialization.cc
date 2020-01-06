@@ -255,22 +255,6 @@ TEST(DeserializeWireBytesAndSerializedDataInvalid) {
   Cleanup();
 }
 
-bool False(v8::Local<v8::Context> context, v8::Local<v8::String> source) {
-  return false;
-}
-
-TEST(BlockWasmCodeGenAtDeserialization) {
-  WasmSerializationTest test;
-  {
-    HandleScope scope(test.current_isolate());
-    test.current_isolate_v8()->SetAllowCodeGenerationFromStringsCallback(False);
-    v8::MaybeLocal<v8::WasmModuleObject> nothing = test.Deserialize();
-    CHECK(nothing.IsEmpty());
-  }
-  Cleanup(test.current_isolate());
-  Cleanup();
-}
-
 UNINITIALIZED_TEST(CompiledWasmModulesTransfer) {
   i::wasm::WasmEngine::InitializeOncePerProcess();
   v8::internal::AccountingAllocator allocator;
