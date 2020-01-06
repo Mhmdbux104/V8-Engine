@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aa694db_d3724113",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-06T19:10:03Z",
+      "side": 1,
+      "message": "Looks like we unconditionally disassemble when Q\u003d1. Should there be a check for this case from the manual?\nif Q \u003d\u003d ‘1’ \u0026\u0026 (Vd\u003c0\u003e \u003d\u003d ‘1’ || Vn\u003c0\u003e \u003d\u003d ‘1’ || Vm\u003c0\u003e \u003d\u003d ‘1’) then UNDEFINED;\n\nOr do we already check for it somewhere that I\u0027m missing?",
+      "revId": "5faf5723b77df92d1f463ff06f5f42011634e5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
