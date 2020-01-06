@@ -15,7 +15,7 @@
 #include "src/compiler/access-info.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/graph-reducer.h"
-#include "src/compiler/per-isolate-compiler-cache.h"
+#include "src/compiler/per-native-context-compiler-cache.h"
 #include "src/execution/protectors-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/allocation-site-inl.h"
@@ -2394,12 +2394,12 @@ bool IsShareable(Handle<Object> object, Isolate* isolate) {
          isolate->roots_table().IsRootHandle(object, &root_index);
 }
 
-void JSHeapBroker::InitializeRefsMap() {
+void JSHeapBroker::InitializeRefsMap(Handle<NativeContext> native_context) {
   TraceScope tracer(this, "JSHeapBroker::InitializeRefsMap");
 
   DCHECK_NULL(compiler_cache_);
-  PerIsolateCompilerCache::Setup(isolate());
-  compiler_cache_ = isolate()->compiler_cache();
+  PerNativeContextCompilerCache::Setup(isolate());
+  compiler_cache_ = native_context->compiler_cache();
 
   if (compiler_cache_->HasSnapshot()) {
     TRACE(this, "Importing existing RefsMap snapshot");
