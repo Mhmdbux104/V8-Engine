@@ -16,6 +16,24 @@
       "revId": "5faf5723b77df92d1f463ff06f5f42011634e5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c7e4b1_e51126ae",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-06T19:21:39Z",
+      "side": 1,
+      "message": "This check is implicitly done with the calls to `instr-\u003eVFPDRegValue` above, line 2060.\nVFPDRegValue calls VFPGlueRegValue, which does a `DCHECK_EQ(reg_num \u0026 1, 0)`, guarding against this undefined case.",
+      "parentUuid": "0aa694db_d3724113",
+      "revId": "5faf5723b77df92d1f463ff06f5f42011634e5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
