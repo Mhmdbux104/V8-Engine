@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15a5f80f_ad18f857",
+        "filename": "src/objects/feedback-cell-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-01-06T10:04:08Z",
+      "side": 1,
+      "message": "This doesn\u0027t work. We reset feedback vector when we clear non-live references during GC. Evacuation of pages happens after this pass. GC uses RememberedSet to update all the references correctly after evacuation. Changing the FeedbackCell\u0027s value without updating RememberedSet leaves incorrect pointers here. I will upload the correct fix for this later today.",
+      "revId": "f2e955c3d82cd335795b73913141fbc6ef534630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
