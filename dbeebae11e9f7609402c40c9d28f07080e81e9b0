@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4d681bd8_7167657d",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-06T16:43:47Z",
+      "side": 1,
+      "message": "Ah you\u0027re right, in that case we can remove the whole:\n\n#if !V8_TARGET_ARCH_ARM\nvoid InstructionSelector::VisitLoadTransform(Node* node) { UNIMPLEMENTED(); }\n#endif  // !V8_TARGET_ARCH_ARM\n\nSince after this change all 4 archs in the #if here will be supported.",
+      "parentUuid": "3f127b83_375b480d",
+      "range": {
+        "startLine": 2644,
+        "startChar": 0,
+        "endLine": 2644,
+        "endChar": 24
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43219550_0d70217d",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I\u0027m not sure if other platforms without load_splat and load_extend support, such as MIPS and PPC, suffer from this modification when these tests are added.",
       "parentUuid": "43219550_0d70217d",
+      "range": {
+        "startLine": 3285,
+        "startChar": 0,
+        "endLine": 3286,
+        "endChar": 23
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5fc951_08843c9e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-06T16:43:47Z",
+      "side": 1,
+      "message": "You are right, I usually remove the #if after x64, ia32, arm, and arm64 is implemented. MIPS and PPC can fail to compile, which is a signal for the ports team to implement them, so that\u0027s okay.",
+      "parentUuid": "6b13ee74_e8e377e8",
       "range": {
         "startLine": 3285,
         "startChar": 0,
