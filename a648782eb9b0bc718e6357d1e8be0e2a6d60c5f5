@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5803511_160da617",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7997,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-06T11:28:24Z",
+      "side": 1,
+      "message": "The explicit mode seems like it could be error prone. Do we need it for testing?",
+      "range": {
+        "startLine": 7997,
+        "startChar": 7,
+        "endLine": 7997,
+        "endChar": 47
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf58219_752a08e3",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8386,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-06T11:28:24Z",
+      "side": 1,
+      "message": "Do we need to change this after Isolate creation? What happens if the policy was set to auto, and V8 schedules a task to run the cleanup then the embedder changes it to explicit while that task is still outstanding?",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a5f1a2_6f798e7c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3997,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-06T11:28:24Z",
+      "side": 1,
+      "message": "There could be archived threads paused with JS activations still on their stack (e.g., if v8::Locker is in use). Presumably you want to ensure this doesn\u0027t run with those either, in which case you might want to use a ThreadVisitor, e.g.:\n\nhttps://cs.chromium.org/chromium/src/v8/src/deoptimizer/deoptimizer.cc?q\u003ddeoptimizer.cc\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d229",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9a226a_fec2fd39",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4000,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-06T11:28:24Z",
+      "side": 1,
+      "message": "Could we add a basic TRACE_EVENT here so that we can spot these in traces",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89527c32_c92cd726",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4004,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-06T11:28:24Z",
+      "side": 1,
+      "message": "I\u0027d prefer no acronyms",
+      "range": {
+        "startLine": 4004,
+        "startChar": 49,
+        "endLine": 4004,
+        "endChar": 52
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43dd6278_4b6c1928",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4006,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-06T11:28:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 4006,
+        "startChar": 12,
+        "endLine": 4006,
+        "endChar": 14
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
