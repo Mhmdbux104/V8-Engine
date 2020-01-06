@@ -459,7 +459,6 @@ namespace internal {
   F(DebugTrackRetainingPath, -1, 1)           \
   F(DeoptimizeFunction, 1, 1)                 \
   F(DeserializeWasmModule, 2, 1)              \
-  F(DisallowCodegenFromStrings, 1, 1)         \
   F(DisallowWasmCodegen, 1, 1)                \
   F(DisassembleFunction, 1, 1)                \
   F(EnableCodeLoggingForTesting, 0, 1)        \

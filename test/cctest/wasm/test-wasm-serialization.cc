@@ -255,15 +255,17 @@ TEST(DeserializeWireBytesAndSerializedDataInvalid) {
   Cleanup();
 }
 
-bool False(v8::Local<v8::Context> context, v8::Local<v8::String> source) {
-  return false;
+ModifyCodeGenerationFromStringsResult False(v8::Local<v8::Context> context,
+                                            v8::Local<v8::Value> value) {
+  return {false, {}};
 }
 
 TEST(BlockWasmCodeGenAtDeserialization) {
   WasmSerializationTest test;
   {
     HandleScope scope(test.current_isolate());
-    test.current_isolate_v8()->SetAllowCodeGenerationFromStringsCallback(False);
+    test.current_isolate_v8()->SetModifyCodeGenerationFromStringsCallback(
+        False);
     v8::MaybeLocal<v8::WasmModuleObject> nothing = test.Deserialize();
     CHECK(nothing.IsEmpty());
   }

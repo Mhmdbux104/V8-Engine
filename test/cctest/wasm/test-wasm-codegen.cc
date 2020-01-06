@@ -36,12 +36,10 @@ const char* TestValueName[kNumTestValues] = {"null", "false", "true"};
 const TestValue AllTestValues[kNumTestValues] = {
     kTestUsingNull, kTestUsingFalse, kTestUsingTrue};
 
-// This matrix holds the results of setting allow_code_gen_callback
-// (first index) and allow_wasm_code_gen_callback (second index) using
-// TestValue's. The value in the matrix is true if compilation is
-// allowed, and false otherwise.
-const bool ExpectedResults[kNumTestValues][kNumTestValues] = {
-    {true, false, true}, {false, false, true}, {true, false, true}};
+// This matrix holds the results of setting allow_wasm_code_gen_callback using
+// TestValue's. The value in the matrix is true if compilation is allowed, and
+// false otherwise.
+const bool ExpectedResults[kNumTestValues] = {true, false, true};
 
 bool TrueCallback(Local<v8::Context>, Local<v8::String>) { return true; }
 
@@ -80,17 +78,13 @@ TEST(PropertiesOfCodegenCallbacks) {
   HandleScope scope(isolate);
   testing::SetupIsolateForWasmModule(isolate);
 
-  for (TestValue codegen : AllTestValues) {
-    for (TestValue wasm_codegen : AllTestValues) {
-      fprintf(stderr, "Test codegen = %s, wasm_codegen = %s\n",
-              TestValueName[codegen], TestValueName[wasm_codegen]);
-      isolate->set_allow_code_gen_callback(Callback[codegen]);
-      isolate->set_allow_wasm_code_gen_callback(Callback[wasm_codegen]);
-      bool found = TestModule(isolate, wire_bytes);
-      bool expected = ExpectedResults[codegen][wasm_codegen];
-      CHECK_EQ(expected, found);
-      CcTest::CollectAllAvailableGarbage();
-    }
+  for (TestValue wasm_codegen : AllTestValues) {
+    fprintf(stderr, "wasm_codegen = %s\n", TestValueName[wasm_codegen]);
+    isolate->set_allow_wasm_code_gen_callback(Callback[wasm_codegen]);
+    bool found = TestModule(isolate, wire_bytes);
+    bool expected = ExpectedResults[wasm_codegen];
+    CHECK_EQ(expected, found);
+    CcTest::CollectAllAvailableGarbage();
   }
 }
 

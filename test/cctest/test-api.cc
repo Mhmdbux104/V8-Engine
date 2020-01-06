@@ -19309,19 +19309,20 @@ void CheckCodeGenerationDisallowed() {
 
 char first_fourty_bytes[41];
 
-bool CodeGenerationAllowed(Local<Context> context, Local<String> source) {
+v8::ModifyCodeGenerationFromStringsResult ModifyCodeGenerationAllow(
+    Local<Context> context, Local<Value> source) {
   String::Utf8Value str(CcTest::isolate(), source);
   size_t len = std::min(sizeof(first_fourty_bytes) - 1,
                         static_cast<size_t>(str.length()));
   strncpy(first_fourty_bytes, *str, len);
   first_fourty_bytes[len] = 0;
   ApiTestFuzzer::Fuzz();
-  return true;
+  return {/* codegen_allowed= */ true, v8::MaybeLocal<String>()};
 }
 
-bool CodeGenerationDisallowed(Local<Context> context, Local<String> source) {
-  ApiTestFuzzer::Fuzz();
-  return false;
+v8::ModifyCodeGenerationFromStringsResult ModifyCodeGenerationDeny(
+    Local<Context> context, Local<Value> source) {
+  return {/* codegen_allowed= */ false, v8::MaybeLocal<String>()};
 }
 
 v8::ModifyCodeGenerationFromStringsResult ModifyCodeGeneration(
@@ -19370,19 +19371,6 @@ THREADED_TEST(AllowCodeGenFromStrings) {
   // Allow again.
   context->AllowCodeGenerationFromStrings(true);
   CheckCodeGenerationAllowed();
-
-  // Disallow but setting a global callback that will allow the calls.
-  context->AllowCodeGenerationFromStrings(false);
-  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
-      &CodeGenerationAllowed);
-  CHECK(!context->IsCodeGenerationFromStringsAllowed());
-  CheckCodeGenerationAllowed();
-
-  // Set a callback that disallows the code generation.
-  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
-      &CodeGenerationDisallowed);
-  CHECK(!context->IsCodeGenerationFromStringsAllowed());
-  CheckCodeGenerationDisallowed();
 }
 
 TEST(ModifyCodeGenFromStrings) {
@@ -19429,8 +19417,8 @@ TEST(SetErrorMessageForCodeGenFromStrings) {
 
   Local<String> message = v8_str("Message");
   Local<String> expected_message = v8_str("Uncaught EvalError: Message");
-  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
-      &CodeGenerationDisallowed);
+  context->GetIsolate()->SetModifyCodeGenerationFromStringsCallback(
+      &ModifyCodeGenerationDeny);
   context->AllowCodeGenerationFromStrings(false);
   context->SetErrorMessageForCodeGenerationFromStrings(message);
   Local<Value> result = CompileRun("eval('42')");
@@ -19445,8 +19433,8 @@ TEST(CaptureSourceForCodeGenFromStrings) {
   v8::HandleScope scope(context->GetIsolate());
   TryCatch try_catch(context->GetIsolate());
 
-  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
-      &CodeGenerationAllowed);
+  context->GetIsolate()->SetModifyCodeGenerationFromStringsCallback(
+      &ModifyCodeGenerationAllow);
   context->AllowCodeGenerationFromStrings(false);
   CompileRun("eval('42')");
   CHECK(!strcmp(first_fourty_bytes, "42"));
