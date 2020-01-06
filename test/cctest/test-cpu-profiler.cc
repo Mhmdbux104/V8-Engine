@@ -512,8 +512,10 @@ static const v8::CpuProfileNode* FindChild(v8::Local<v8::Context> context,
                                            const char* name) {
   int count = node->GetChildrenCount();
   v8::Local<v8::String> name_handle = v8_str(name);
+  printf("FindChild for %s %s\n", node->GetFunctionNameStr(), name);
   for (int i = 0; i < count; i++) {
     const v8::CpuProfileNode* child = node->GetChild(i);
+    printf("  Child %s\n", child->GetFunctionNameStr());
     if (name_handle->Equals(context, child->GetFunctionName()).FromJust()) {
       return child;
     }
@@ -523,8 +525,10 @@ static const v8::CpuProfileNode* FindChild(v8::Local<v8::Context> context,
 
 static const v8::CpuProfileNode* FindChild(const v8::CpuProfileNode* node,
                                            const char* name) {
+  printf("FindChild for %s %s\n", node->GetFunctionNameStr(), name);
   for (int i = 0, count = node->GetChildrenCount(); i < count; ++i) {
     const v8::CpuProfileNode* child = node->GetChild(i);
+    printf("  Child %s\n", child->GetFunctionNameStr());
     if (strcmp(child->GetFunctionNameStr(), name) == 0) {
       return child;
     }
@@ -566,10 +570,14 @@ struct NameLinePair {
 
 static const v8::CpuProfileNode* FindChild(const v8::CpuProfileNode* node,
                                            NameLinePair pair) {
+  printf("FindChild for %s %s %d\n", node->GetFunctionNameStr(), pair.name,
+         pair.line_number);
   for (int i = 0, count = node->GetChildrenCount(); i < count; ++i) {
     const v8::CpuProfileNode* child = node->GetChild(i);
     // The name and line number must match, or if the requested line number was
     // -1, then match any function of the same name.
+    printf("  Child %s %d\n", child->GetFunctionNameStr(),
+           child->GetLineNumber());
     if (strcmp(child->GetFunctionNameStr(), pair.name) == 0 &&
         (child->GetLineNumber() == pair.line_number ||
          pair.line_number == -1)) {
