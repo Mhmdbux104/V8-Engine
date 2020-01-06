@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5761f756_556212ba",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7997,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-06T20:23:33Z",
+      "side": 1,
+      "message": "No, we don\u0027t need it for testing. We need it for embedders that don\u0027t provide a task runner that has non-nestable tasks enabled, because then V8 doesn\u0027t have a way to schedule tasks that are guaranteed to not interrupt synchronous JS execution (AFAIU). \n\nThe default virtual platform has non-nestable tasks disabled: https://cs.chromium.org/chromium/src/v8/include/v8-platform.h?q\u003dNonNestableTasksEnabled\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d99-102\n\nChromium, Node, and d8 all have non-nestable tasks enabled task runners though. I am not sure why it\u0027s optional to have non-nestable tasks.\n\nAs for error proneness, are you worried about the case of an embedder invoking it in a way that interrupts synchronous execution, against the spec?",
+      "parentUuid": "a5803511_160da617",
+      "range": {
+        "startLine": 7997,
+        "startChar": 7,
+        "endLine": 7997,
+        "endChar": 47
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf58219_752a08e3",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca2ba3e_a03bf398",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8386,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-06T20:23:33Z",
+      "side": 1,
+      "message": "Good point. Those tasks aren\u0027t cancelable in this CL it doesn\u0027t seem worth building the cancellation mechanism in. I\u0027ll remove this API.",
+      "parentUuid": "edf58219_752a08e3",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "e52ad63d_1a782eb2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3997,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-06T20:23:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55a5f1a2_6f798e7c",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c9a226a_fec2fd39",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57cf7eea_de78320e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4000,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-06T20:23:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c9a226a_fec2fd39",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "e89dbf34_a4983d88",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4004,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-06T20:23:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89527c32_c92cd726",
+      "range": {
+        "startLine": 4004,
+        "startChar": 49,
+        "endLine": 4004,
+        "endChar": 52
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43dd6278_4b6c1928",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -116,6 +218,47 @@
         "endLine": 4006,
         "endChar": 14
       },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b8ef9fb_c921efa9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4006,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-06T20:23:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43dd6278_4b6c1928",
+      "range": {
+        "startLine": 4006,
+        "startChar": 12,
+        "endLine": 4006,
+        "endChar": 14
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e55a8d2_6d598a17",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-06T20:23:33Z",
+      "side": 1,
+      "message": "Upon re-reading the HTML integration spec parts, looks like my current approach of scheduling a single task that runs the cleanup callbacks of all dirty FinalizationGroups is wrong. The HTML integration PR schedules a separate task for each FinalizationGroup cleanup, which means microtasks are observable in between.\n\nThis means the API needs to be reworked to be more like the old one, since we cannot run all callbacks at once.",
       "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
