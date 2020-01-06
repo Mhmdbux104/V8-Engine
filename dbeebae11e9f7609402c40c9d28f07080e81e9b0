@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f127b83_375b480d",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-01-06T07:36:42Z",
+      "side": 1,
+      "message": "Please correct me if I misunderstood this comment, but I found the removal of this pair of #if and #endif may result in multiple definitions of VisitLoadTransform and VisitI64x2Mul on IA32 platform.",
+      "parentUuid": "6ac535fa_f84bce7d",
+      "range": {
+        "startLine": 2644,
+        "startChar": 0,
+        "endLine": 2644,
+        "endChar": 24
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43219550_0d70217d",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-02T17:28:00Z",
       "side": 1,
       "message": "This #if (and the #endif below) can be removed.",
+      "range": {
+        "startLine": 3285,
+        "startChar": 0,
+        "endLine": 3286,
+        "endChar": 23
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b13ee74_e8e377e8",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-01-06T07:36:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure if other platforms without load_splat and load_extend support, such as MIPS and PPC, suffer from this modification when these tests are added.",
+      "parentUuid": "43219550_0d70217d",
       "range": {
         "startLine": 3285,
         "startChar": 0,
