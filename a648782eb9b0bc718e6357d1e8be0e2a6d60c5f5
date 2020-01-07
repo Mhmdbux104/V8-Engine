@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "46138240_73df56fe",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7997,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-07T19:47:12Z",
+      "side": 1,
+      "message": "We could beef up the FATAL message for choosing the auto policy without having a non-nestable task runner, like having it say very sternly the need to periodically manually invoke the cleanup callbacks. Since the default mode is auto, a naive embedder would hit the FATAL message immediately.\n\nV8 can also have no explicit API and not invoke the cleanup callbacks if it doesn\u0027t have an appropriate taskrunner. That seems too inflexible a solution to me, but then again I also don\u0027t know any embedders that do NOT already provide an appropriate taskrunner.\n\nAny other ideas?",
+      "parentUuid": "8822caac_66460c4a",
+      "range": {
+        "startLine": 7997,
+        "startChar": 7,
+        "endLine": 7997,
+        "endChar": 47
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf58219_752a08e3",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -220,6 +244,24 @@
     },
     {
       "key": {
+        "uuid": "f1542cfe_61fc8ad3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4000,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-07T19:47:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24d7f797_a8822dc6",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89527c32_c92cd726",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -325,6 +367,30 @@
       "writtenOn": "2020-01-07T12:16:10Z",
       "side": 1,
       "message": "Not sure if we want v8::MicrotasksScope microtasks_scope here.",
+      "range": {
+        "startLine": 4008,
+        "startChar": 3,
+        "endLine": 4008,
+        "endChar": 66
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f705f0_57bc2b03",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-07T19:47:12Z",
+      "side": 1,
+      "message": "I don\u0027t think so once the code is reworked to post a separate task per FinalizationGroup.",
+      "parentUuid": "79439847_20a9a450",
       "range": {
         "startLine": 4008,
         "startChar": 3,
