@@ -1811,6 +1811,8 @@ static const char* inlining_test_source2 = R"(
 //     2    (program):0 0 #2
 TEST(Inlining2) {
   FLAG_allow_natives_syntax = true;
+  FLAG_trace_opt = true;
+  FLAG_trace_deopt = true;
   v8::Isolate* isolate = CcTest::isolate();
   LocalContext env;
   v8::CpuProfiler::UseDetailedSourcePositionsForProfiling(isolate);

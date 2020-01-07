@@ -111,6 +111,11 @@ void ProfilerListener::CodeCreateEvent(LogEventsAndTags tag,
 
     is_shared_cross_origin = script->origin_options().IsSharedCrossOrigin();
 
+    if (abstract_code->kind() == AbstractCode::OPTIMIZED_FUNCTION) {
+      Handle<Code> code = handle(abstract_code->GetCode(), isolate_);
+      code->Print();
+    }
+
     // Add each position to the source position table and store inlining stacks
     // for inline positions. We store almost the same information in the
     // profiler as is stored on the code object, except that we transform source
