@@ -1298,6 +1298,7 @@ class Assembler : public AssemblerBase {
   int WriteCodeComments();
 
   friend class RegExpMacroAssemblerPPC;
+  friend class RegExpMacroAssemblerPPC64;
   friend class RelocInfo;
   friend class BlockTrampolinePoolScope;
   friend class EnsureSpace;
