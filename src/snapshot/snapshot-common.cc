@@ -8,6 +8,7 @@
 
 #include "src/base/platform/platform.h"
 #include "src/logging/counters.h"
+#include "src/snapshot/compressed-snapshot-data.h"
 #include "src/snapshot/partial-deserializer.h"
 #include "src/snapshot/read-only-deserializer.h"
 #include "src/snapshot/startup-deserializer.h"
@@ -42,10 +43,15 @@ bool Snapshot::Initialize(Isolate* isolate) {
   const v8::StartupData* blob = isolate->snapshot_blob();
   CheckVersion(blob);
   CHECK(VerifyChecksum(blob));
+
   Vector<const byte> startup_data = ExtractStartupData(blob);
-  SnapshotData startup_snapshot_data(startup_data);
+  CompressedSnapshotData startup_data_compressed(startup_data);
+  SnapshotData startup_snapshot_data(startup_data_compressed.Decompress());
+
   Vector<const byte> read_only_data = ExtractReadOnlyData(blob);
-  SnapshotData read_only_snapshot_data(read_only_data);
+  CompressedSnapshotData read_only_data_compressed(read_only_data);
+  SnapshotData read_only_snapshot_data(read_only_data_compressed.Decompress());
+
   StartupDeserializer startup_deserializer(&startup_snapshot_data);
   ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot_data);
   startup_deserializer.SetRehashability(ExtractRehashability(blob));
@@ -73,7 +79,8 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
   bool can_rehash = ExtractRehashability(blob);
   Vector<const byte> context_data =
       ExtractContextData(blob, static_cast<uint32_t>(context_index));
-  SnapshotData snapshot_data(context_data);
+  CompressedSnapshotData context_data_compressed(context_data);
+  SnapshotData snapshot_data(context_data_compressed.Decompress());
 
   MaybeHandle<Context> maybe_result = PartialDeserializer::DeserializeContext(
       isolate, &snapshot_data, can_rehash, global_proxy,
@@ -119,17 +126,27 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
     const SnapshotData* startup_snapshot,
     const SnapshotData* read_only_snapshot,
     const std::vector<SnapshotData*>& context_snapshots, bool can_be_rehashed) {
+  CompressedSnapshotData startup_snapshot_compressed(startup_snapshot);
+  CompressedSnapshotData read_only_snapshot_compressed(read_only_snapshot);
+  std::vector<CompressedSnapshotData> context_snapshots_compressed;
+  std::vector<Vector<const byte>> context_data_compressed;
+  for (unsigned int i = 0; i < context_snapshots.size(); ++i) {
+    context_snapshots_compressed.emplace_back(context_snapshots[i]);
+    context_data_compressed.push_back(
+        context_snapshots_compressed[i].Compress());
+  }
+  Vector<const byte> startup_data_compressed =
+      startup_snapshot_compressed.Compress();
+  Vector<const byte> read_only_data_compressed =
+      read_only_snapshot_compressed.Compress();
+
   uint32_t num_contexts = static_cast<uint32_t>(context_snapshots.size());
   uint32_t startup_snapshot_offset = StartupSnapshotOffset(num_contexts);
   uint32_t total_length = startup_snapshot_offset;
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  total_length += static_cast<uint32_t>(startup_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  total_length += static_cast<uint32_t>(read_only_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  for (const auto context_snapshot : context_snapshots) {
-    total_length += static_cast<uint32_t>(context_snapshot->RawData().length());
-    DCHECK(IsAligned(total_length, kPointerAlignment));
+  total_length += static_cast<uint32_t>(startup_data_compressed.length());
+  total_length += static_cast<uint32_t>(read_only_data_compressed.length());
+  for (const auto context_data : context_data_compressed) {
+    total_length += static_cast<uint32_t>(context_data.length());
   }
 
   ProfileDeserialization(read_only_snapshot, startup_snapshot,
@@ -150,9 +167,9 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   // Startup snapshot (isolate-specific data).
   uint32_t payload_offset = startup_snapshot_offset;
   uint32_t payload_length =
-      static_cast<uint32_t>(startup_snapshot->RawData().length());
+      static_cast<uint32_t>(startup_data_compressed.length());
   CopyBytes(data + payload_offset,
-            reinterpret_cast<const char*>(startup_snapshot->RawData().begin()),
+            reinterpret_cast<const char*>(startup_data_compressed.begin()),
             payload_length);
   if (FLAG_profile_deserialization) {
     PrintF("Snapshot blob consists of:\n%10d bytes in %d chunks for startup\n",
@@ -163,11 +180,10 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
 
   // Read-only.
   SetHeaderValue(data, kReadOnlyOffsetOffset, payload_offset);
-  payload_length = read_only_snapshot->RawData().length();
-  CopyBytes(
-      data + payload_offset,
-      reinterpret_cast<const char*>(read_only_snapshot->RawData().begin()),
-      payload_length);
+  payload_length = read_only_data_compressed.length();
+  CopyBytes(data + payload_offset,
+            reinterpret_cast<const char*>(read_only_data_compressed.begin()),
+            payload_length);
   if (FLAG_profile_deserialization) {
     PrintF("%10d bytes for read-only\n", payload_length);
   }
@@ -176,15 +192,14 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   // Partial snapshots (context-specific data).
   for (uint32_t i = 0; i < num_contexts; i++) {
     SetHeaderValue(data, ContextSnapshotOffsetOffset(i), payload_offset);
-    SnapshotData* context_snapshot = context_snapshots[i];
-    payload_length = context_snapshot->RawData().length();
-    CopyBytes(
-        data + payload_offset,
-        reinterpret_cast<const char*>(context_snapshot->RawData().begin()),
-        payload_length);
+    payload_length = context_data_compressed[i].length();
+    CopyBytes(data + payload_offset,
+              reinterpret_cast<const char*>(context_data_compressed[i].begin()),
+              payload_length);
     if (FLAG_profile_deserialization) {
       PrintF("%10d bytes in %d chunks for context #%d\n", payload_length,
-             static_cast<uint32_t>(context_snapshot->Reservations().size()), i);
+             static_cast<uint32_t>(context_snapshots[i]->Reservations().size()),
+             i);
     }
     payload_offset += payload_length;
   }
