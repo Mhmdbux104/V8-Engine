@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a40f6894_0792cfc0",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T19:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c318931_6ddf4cff",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6da414e_0cdcd1b5",
         "filename": "src/builtins/array-from.tq",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-07T11:47:37Z",
       "side": 1,
       "message": "Nice cleanup. Should we keep the ToObject_Inline call as in the original code (including comment) instead of pushing it to the IteratorIsUndefined branch?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4801ca5_ed097ef9",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T19:33:26Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s needed? GetMethod just uses GetProperty, and it\u0027s not like work is being duplicated, since the ToObject_Inline call is in the other branch.",
+      "parentUuid": "a6da414e_0cdcd1b5",
       "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -106,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "e3cc71bb_14317418",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T19:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51de46a2_fff59b59",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc297898_9f12ea68",
         "filename": "src/builtins/array-from.tq",
         "patchSetId": 1
@@ -123,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "e8c4176b_422e4b5e",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T19:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc297898_9f12ea68",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e54e9f5_176fc5be",
         "filename": "src/builtins/array-from.tq",
         "patchSetId": 1
@@ -137,6 +209,24 @@
       "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e35df7_dd686a8a",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T19:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e54e9f5_176fc5be",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +262,24 @@
       "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537e9a48_d1738b8d",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T19:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f0dd1e_c2e0deb8",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
