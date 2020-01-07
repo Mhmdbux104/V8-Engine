@@ -2,8 +2,10 @@ ahaas@chromium.org
 bbudge@chromium.org
 binji@chromium.org
 clemensb@chromium.org
+ecmziegler@chromium.org
 gdeepti@chromium.org
-titzer@chromium.org
+jkummerow@chromium.org
+thibaudm@chromium.org
 
 per-file wasm-js.*=adamk@chromium.org
 
