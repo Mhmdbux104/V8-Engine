@@ -33,6 +33,24 @@
       "revId": "688a255c9b131eee2847f14f97e547ea9fa19b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3394f562_f97a2946",
+        "filename": "test/mjsunit/code-coverage-block.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-07T09:44:29Z",
+      "side": 1,
+      "message": "Yes, we stopped following that after some tests needed to be added that could not follow that convention because the test required it not to. I restored the convention for the tests where it is possible.",
+      "parentUuid": "ce0bd293_191fa3f9",
+      "revId": "688a255c9b131eee2847f14f97e547ea9fa19b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
