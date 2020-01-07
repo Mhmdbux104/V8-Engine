@@ -34,6 +34,24 @@
       "revId": "b96687f721158489a1b9cb1896cf84a1fad29981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86cadcce_7781df7a",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-07T11:46:04Z",
+      "side": 0,
+      "message": "+1, we should follow the deprecation process.",
+      "parentUuid": "011d23e8_eae4d175",
+      "revId": "b96687f721158489a1b9cb1896cf84a1fad29981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

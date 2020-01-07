@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "504bc204_bae55dbe",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7997,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-07T11:46:04Z",
+      "side": 1,
+      "message": "Non-nestable tasks are optional because they were added recently to support unified heap GC.\n\nInstead of requiring the embedder to call RunFinalizationGroupCleanupCallbacks, would it be better to require them to support non-nestable tasks?\n\nOne way to enforce that would be to throw an exception (or crash) in constructor of FinalizationGroup if !NonNestableTasksEnabled()",
+      "parentUuid": "5761f756_556212ba",
+      "range": {
+        "startLine": 7997,
+        "startChar": 7,
+        "endLine": 7997,
+        "endChar": 47
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf58219_752a08e3",
         "filename": "include/v8.h",
         "patchSetId": 2
