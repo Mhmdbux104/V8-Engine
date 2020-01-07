@@ -225,6 +225,8 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
     if (return_type->IsConstexpr()) {
       ReportError("%FromConstexpr must return a non-constexpr type");
     }
+    out_ << "ca_.UncheckedCast<" << return_type->GetGeneratedTNodeTypeName()
+         << ">(";
     if (return_type->IsSubtypeOf(TypeOracle::GetSmiType())) {
       out_ << "ca_.SmiConstant";
     } else if (return_type->IsSubtypeOf(TypeOracle::GetNumberType())) {
@@ -241,6 +243,8 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
       out_ << "ca_.UintPtrConstant";
     } else if (return_type->IsSubtypeOf(TypeOracle::GetInt32Type())) {
       out_ << "ca_.Int32Constant";
+    } else if (return_type->IsSubtypeOf(TypeOracle::GetUint32Type())) {
+      out_ << "ca_.Uint32Constant";
     } else if (return_type->IsSubtypeOf(TypeOracle::GetBoolType())) {
       out_ << "ca_.BoolConstant";
     } else {
@@ -259,7 +263,7 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
   out_ << "(";
   PrintCommaSeparatedList(out_, args);
   if (instruction.intrinsic->ExternalName() == "%FromConstexpr") {
-    out_ << ")";
+    out_ << "))";
   }
   if (return_type->IsStructType()) {
     out_ << ").Flatten();\n";

@@ -2113,7 +2113,8 @@ Reduction JSCallReducer::ReduceFunctionPrototypeBind(Node* node) {
     int minimum_nof_descriptors = i::Max(JSFunction::kLengthDescriptorIndex,
                                            JSFunction::kNameDescriptorIndex) +
                                   1;
-    if (receiver_map.NumberOfOwnDescriptors() < minimum_nof_descriptors) {
+    if (receiver_map.NumberOfOwnDescriptors() <
+        static_cast<uint32_t>(minimum_nof_descriptors)) {
       return inference.NoChange();
     }
     const InternalIndex kLengthIndex(JSFunction::kLengthDescriptorIndex);
@@ -4395,9 +4396,10 @@ Node* JSCallReducer::LoadReceiverElementsKind(Node* receiver, Node** effect,
       *effect, *control);
   Node* receiver_elements_kind = graph()->NewNode(
       simplified()->NumberShiftRightLogical(),
-      graph()->NewNode(simplified()->NumberBitwiseAnd(), receiver_bit_field2,
-                       jsgraph()->Constant(Map::ElementsKindBits::kMask)),
-      jsgraph()->Constant(Map::ElementsKindBits::kShift));
+      graph()->NewNode(
+          simplified()->NumberBitwiseAnd(), receiver_bit_field2,
+          jsgraph()->Constant(Map::Bits2::ElementsKindBits::kMask)),
+      jsgraph()->Constant(Map::Bits2::ElementsKindBits::kShift));
   return receiver_elements_kind;
 }
 
@@ -6216,9 +6218,10 @@ Reduction JSCallReducer::ReduceTypedArrayPrototypeToStringTag(Node* node) {
       effect, control);
   Node* receiver_elements_kind = graph()->NewNode(
       simplified()->NumberShiftRightLogical(),
-      graph()->NewNode(simplified()->NumberBitwiseAnd(), receiver_bit_field2,
-                       jsgraph()->Constant(Map::ElementsKindBits::kMask)),
-      jsgraph()->Constant(Map::ElementsKindBits::kShift));
+      graph()->NewNode(
+          simplified()->NumberBitwiseAnd(), receiver_bit_field2,
+          jsgraph()->Constant(Map::Bits2::ElementsKindBits::kMask)),
+      jsgraph()->Constant(Map::Bits2::ElementsKindBits::kShift));
 
   // Offset the elements kind by FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND,
   // so that the branch cascade below is turned into a simple table

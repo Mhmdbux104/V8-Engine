@@ -570,7 +570,7 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   InstanceType instance_type() const;
   int GetInObjectProperties() const;
   int GetInObjectPropertiesStartInWords() const;
-  int NumberOfOwnDescriptors() const;
+  uint32_t NumberOfOwnDescriptors() const;
   int GetInObjectPropertyOffset(int index) const;
   int constructor_function_index() const;
   int NextFreePropertyIndex() const;

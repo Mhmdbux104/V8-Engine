@@ -200,7 +200,7 @@ TypedArrayBuiltinsAssembler::GetTypedArrayElementsInfo(
 
 TorqueStructTypedArrayElementsInfo
 TypedArrayBuiltinsAssembler::GetTypedArrayElementsInfo(TNode<Map> map) {
-  TNode<Int32T> elements_kind = LoadMapElementsKind(map);
+  TNode<Uint8T> elements_kind = LoadMapElementsKind(map);
   TVARIABLE(UintPtrT, var_size_log2);
   TVARIABLE(Map, var_map);
   ReadOnlyRoots roots(isolate());

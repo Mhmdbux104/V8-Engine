@@ -1190,7 +1190,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Load the instance type of a map.
   TNode<Uint16T> LoadMapInstanceType(SloppyTNode<Map> map);
   // Load the ElementsKind of a map.
-  TNode<Int32T> LoadMapElementsKind(SloppyTNode<Map> map);
+  TNode<Uint8T> LoadMapElementsKind(SloppyTNode<Map> map);
   TNode<Int32T> LoadElementsKind(SloppyTNode<HeapObject> object);
   // Load the instance descriptors of a map.
   TNode<DescriptorArray> LoadMapDescriptors(SloppyTNode<Map> map);
@@ -1708,7 +1708,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   //   2. Is not a dictionary.
   //   3. Has a writeable length property.
   // It returns ElementsKind as a node for further division into cases.
-  TNode<Int32T> EnsureArrayPushable(TNode<Context> context, TNode<Map> map,
+  TNode<Uint8T> EnsureArrayPushable(TNode<Context> context, TNode<Map> map,
                                     Label* bailout);
 
   void TryStoreArrayElement(ElementsKind kind, ParameterMode mode,

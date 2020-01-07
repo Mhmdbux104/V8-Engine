@@ -522,7 +522,7 @@ Cast<FastJSArray>(implicit context: Context)(o: HeapObject): FastJSArray
   if (!IsJSArrayMap(map)) goto CastError;
 
   // Bailout if receiver has slow elements.
-  const elementsKind: ElementsKind = LoadMapElementsKind(map);
+  const elementsKind: ElementsKind = map.elements_kind;
   if (!IsFastElementsKind(elementsKind)) goto CastError;
 
   // Verify that our prototype is the initial array prototype.
@@ -539,7 +539,7 @@ Cast<FastJSArrayForRead>(implicit context: Context)(o: HeapObject):
   if (!IsJSArrayMap(map)) goto CastError;
 
   // Bailout if receiver has slow elements.
-  const elementsKind: ElementsKind = LoadMapElementsKind(map);
+  const elementsKind: ElementsKind = map.elements_kind;
   if (!IsElementsKindLessThanOrEqual(
           elementsKind, ElementsKind::LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND))
     goto CastError;

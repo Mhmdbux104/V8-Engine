@@ -179,7 +179,7 @@ const kSmiTagSize: constexpr int31 generates 'kSmiTagSize';
 const V8_INFINITY: constexpr float64 generates 'V8_INFINITY';
 const MINUS_V8_INFINITY: constexpr float64 generates '-V8_INFINITY';
 
-extern enum ElementsKind extends int32 {
+extern enum ElementsKind extends uint8 {
   NO_ELEMENTS,
 
   PACKED_SMI_ELEMENTS,
@@ -891,9 +891,13 @@ extern macro IsPrototypeTypedArrayPrototype(implicit context: Context)(Map):
 
 extern operator '.data_ptr' macro LoadJSTypedArrayDataPtr(JSTypedArray): RawPtr;
 
-extern operator '.elements_kind' macro LoadMapElementsKind(Map): ElementsKind;
-extern operator '.elements_kind' macro LoadElementsKind(JSTypedArray):
-    ElementsKind;
+operator '.elements_kind' macro LoadMapElementsKind(map: Map): ElementsKind {
+  return map.bit_field2.elements_kind;
+}
+operator '.elements_kind' macro LoadElementsKind(arr: JSTypedArray):
+    ElementsKind {
+  return arr.map.elements_kind;
+}
 
 extern operator '.length' macro LoadFastJSArrayLength(FastJSArray): Smi;
 operator '.length=' macro StoreFastJSArrayLength(

@@ -2652,7 +2652,8 @@ void ProcessMapForFunctionBind(MapRef map) {
   int min_nof_descriptors = i::Max(JSFunction::kLengthDescriptorIndex,
                                    JSFunction::kNameDescriptorIndex) +
                             1;
-  if (map.NumberOfOwnDescriptors() >= min_nof_descriptors) {
+  if (map.NumberOfOwnDescriptors() >=
+      static_cast<uint32_t>(min_nof_descriptors)) {
     map.SerializeOwnDescriptor(
         InternalIndex(JSFunction::kLengthDescriptorIndex));
     map.SerializeOwnDescriptor(InternalIndex(JSFunction::kNameDescriptorIndex));
