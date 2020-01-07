@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "758f874a_6c956cb3",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-01-07T09:44:41Z",
+      "side": 1,
+      "message": "I think this would crash on an empty v8Frame already? Maybe on in debug... Still happy to add the check",
+      "range": {
+        "startLine": 1080,
+        "startChar": 25,
+        "endLine": 1080,
+        "endChar": 40
+      },
+      "revId": "9268019edf82c8559b971feec74f5589d08a836a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
