@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "b0a1275a_4dd349f6",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T16:45:57Z",
+      "side": 1,
+      "message": "I wanted to do so, but Construct is called with different argument lengths, which is visible to user code.",
+      "parentUuid": "5a0a6ce7_f32a1290",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f01b78b0_18578aad",
         "filename": "src/builtins/array-from.tq",
         "patchSetId": 1
@@ -64,6 +82,24 @@
       "writtenOn": "2020-01-07T11:47:37Z",
       "side": 1,
       "message": "Why not preserve original behavior of ignoring this case (with a comment and debug check)?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51de46a2_fff59b59",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T16:45:57Z",
+      "side": 1,
+      "message": "I didn\u0027t realize CSA_ASSERT was a debug check. I will do that instead.",
+      "parentUuid": "f01b78b0_18578aad",
       "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "98f0dd1e_c2e0deb8",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T16:45:57Z",
+      "side": 1,
+      "message": "The auto formatter did this. I can try to fight it a bit more, but I\u0027m not sure I\u0027ll win.",
+      "parentUuid": "bd709b90_228ae8fd",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4cf0aaa_3647419f",
         "filename": "src/builtins/array-from.tq",
         "patchSetId": 1
@@ -132,6 +186,24 @@
       "writtenOn": "2020-01-07T11:47:37Z",
       "side": 1,
       "message": "nit: why not a for-loop?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9316461c_9bbdcea7",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-01-07T16:45:57Z",
+      "side": 1,
+      "message": "Just to match the spec. If there aren\u0027t perf concerns I\u0027d prefer to leave it this way.",
+      "parentUuid": "e4cf0aaa_3647419f",
       "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
