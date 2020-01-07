@@ -75,6 +75,30 @@
       "revId": "5faf5723b77df92d1f463ff06f5f42011634e5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f14feb9f_7f2641c4",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4228,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-07T17:28:43Z",
+      "side": 1,
+      "message": "Good point. I was trying to follow existing code, I think I would prefer removing SIZE completely, it doesn\u0027t do anything right now, and it\u0027s always the same. Thanks!",
+      "parentUuid": "83d1139a_85e0a239",
+      "range": {
+        "startLine": 4228,
+        "startChar": 30,
+        "endLine": 4228,
+        "endChar": 45
+      },
+      "revId": "5faf5723b77df92d1f463ff06f5f42011634e5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
