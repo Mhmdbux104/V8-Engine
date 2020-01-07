@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a6e35be_bcb888f3",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:50:48Z",
+      "side": 1,
+      "message": "Is `tmp` needed / could we instead do the dispatch between r7 and r8 in line 137 below?",
+      "revId": "8561feb3e4a0fcb5f6dd69fe6cef69ee3b95e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
