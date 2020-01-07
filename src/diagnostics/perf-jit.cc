@@ -33,6 +33,7 @@
 #include "src/codegen/source-position-table.h"
 #include "src/diagnostics/eh-frame.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/shared-function-info.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/wasm-code-manager.h"
@@ -220,7 +221,16 @@ void PerfJitLogger::LogRecordedBuffer(AbstractCode abstract_code,
     // TODO(herhut): This currently breaks for js2wasm/wasm2js functions.
     if (code.kind() != Code::JS_TO_WASM_FUNCTION &&
         code.kind() != Code::WASM_TO_JS_FUNCTION) {
-      LogWriteDebugInfo(code, shared);
+      // LogWriteDebugInfo can allocate, so use handles for code and shared.
+      Handle<Code> code_handle(code, isolate_);
+      Handle<SharedFunctionInfo> shared_handle(shared, isolate_);
+
+      LogWriteDebugInfo(code_handle, shared_handle);
+
+      // Read off the code and shared locations from the handles, in case the
+      // objects moved during allocation.
+      code = *code_handle;
+      shared = *shared_handle;
     }
   }
 
@@ -328,24 +338,24 @@ SourcePositionInfo GetSourcePositionInfo(Handle<Code> code,
 
 }  // namespace
 
-void PerfJitLogger::LogWriteDebugInfo(Code code, SharedFunctionInfo shared) {
+void PerfJitLogger::LogWriteDebugInfo(Handle<Code> code,
+                                      Handle<SharedFunctionInfo> shared) {
   // Compute the entry count and get the name of the script.
   uint32_t entry_count = 0;
-  for (SourcePositionTableIterator iterator(code.SourcePositionTable());
+  for (SourcePositionTableIterator iterator(code->SourcePositionTable());
        !iterator.done(); iterator.Advance()) {
     entry_count++;
   }
   if (entry_count == 0) return;
   // The WasmToJS wrapper stubs have source position entries.
-  if (!shared.HasSourceCode()) return;
-  Isolate* isolate = shared.GetIsolate();
-  Handle<Script> script(Script::cast(shared.script()), isolate);
+  if (!shared->HasSourceCode()) return;
+  Handle<Script> script(Script::cast(shared->script()), isolate_);
 
   PerfJitCodeDebugInfo debug_info;
 
   debug_info.event_ = PerfJitCodeLoad::kDebugInfo;
   debug_info.time_stamp_ = GetTimestamp();
-  debug_info.address_ = code.InstructionStart();
+  debug_info.address_ = code->InstructionStart();
   debug_info.entry_count_ = entry_count;
 
   uint32_t size = sizeof(debug_info);
@@ -353,12 +363,10 @@ void PerfJitLogger::LogWriteDebugInfo(Code code, SharedFunctionInfo shared) {
   size += entry_count * sizeof(PerfJitDebugEntry);
   // Add the size of the name after each entry.
 
-  Handle<Code> code_handle(code, isolate);
-  Handle<SharedFunctionInfo> function_handle(shared, isolate);
-  for (SourcePositionTableIterator iterator(code.SourcePositionTable());
+  for (SourcePositionTableIterator iterator(code->SourcePositionTable());
        !iterator.done(); iterator.Advance()) {
-    SourcePositionInfo info(GetSourcePositionInfo(code_handle, function_handle,
-                                                  iterator.source_position()));
+    SourcePositionInfo info(
+        GetSourcePositionInfo(code, shared, iterator.source_position()));
     size += GetScriptNameLength(info) + 1;
   }
 
@@ -366,12 +374,12 @@ void PerfJitLogger::LogWriteDebugInfo(Code code, SharedFunctionInfo shared) {
   debug_info.size_ = size + padding;
   LogWriteBytes(reinterpret_cast<const char*>(&debug_info), sizeof(debug_info));
 
-  Address code_start = code.InstructionStart();
+  Address code_start = code->InstructionStart();
 
-  for (SourcePositionTableIterator iterator(code.SourcePositionTable());
+  for (SourcePositionTableIterator iterator(code->SourcePositionTable());
        !iterator.done(); iterator.Advance()) {
-    SourcePositionInfo info(GetSourcePositionInfo(code_handle, function_handle,
-                                                  iterator.source_position()));
+    SourcePositionInfo info(
+        GetSourcePositionInfo(code, shared, iterator.source_position()));
     PerfJitDebugEntry entry;
     // The entry point of the function will be placed straight after the ELF
     // header when processed by "perf inject". Adjust the position addresses
