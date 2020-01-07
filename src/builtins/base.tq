@@ -1000,15 +1000,16 @@ macro GetFastAliasedArgumentsMap(implicit context: Context)(): Map {
       context)[NativeContextSlot::FAST_ALIASED_ARGUMENTS_MAP_INDEX]);
 }
 
-extern transitioning macro Call(Context, Callable, JSAny): JSAny;
-extern transitioning macro Call(Context, Callable, JSAny, JSAny): JSAny;
-extern transitioning macro Call(Context, Callable, JSAny, JSAny, JSAny): JSAny;
+// Call(Context, Property, Receiver, ...Args)
+extern transitioning macro Call(Context, JSAny, JSAny): JSAny;
+extern transitioning macro Call(Context, JSAny, JSAny, JSAny): JSAny;
+extern transitioning macro Call(Context, JSAny, JSAny, JSAny, JSAny): JSAny;
 extern transitioning macro Call(
-    Context, Callable, JSAny, JSAny, JSAny, JSAny): JSAny;
+    Context, JSAny, JSAny, JSAny, JSAny, JSAny): JSAny;
 extern transitioning macro Call(
-    Context, Callable, JSAny, JSAny, JSAny, JSAny, JSAny): JSAny;
+    Context, JSAny, JSAny, JSAny, JSAny, JSAny, JSAny): JSAny;
 extern transitioning macro Call(
-    Context, Callable, JSAny, JSAny, JSAny, JSAny, JSAny, JSAny): JSAny;
+    Context, JSAny, JSAny, JSAny, JSAny, JSAny, JSAny, JSAny): JSAny;
 
 extern macro TransitionElementsKind(
     JSObject, Map, constexpr ElementsKind,
