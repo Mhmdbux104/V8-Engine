@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <queue>
+#include <type_traits>
 
 #include "src/api/api.h"
 #include "src/asmjs/asm-js.h"
@@ -367,7 +368,10 @@ class CompilationUnitQueues {
 // It contains a task manager to allow parallel and asynchronous background
 // compilation of functions.
 // Its public interface {CompilationState} lives in compilation-environment.h.
-class CompilationStateImpl {
+class CompilationStateImpl : public CompilationState {
+  static_assert(std::is_empty<CompilationState>::value,
+                "API class should be empty");
+
  public:
   CompilationStateImpl(const std::shared_ptr<NativeModule>& native_module,
                        std::shared_ptr<Counters> async_counters);
@@ -546,10 +550,10 @@ class CompilationStateImpl {
 };
 
 CompilationStateImpl* Impl(CompilationState* compilation_state) {
-  return reinterpret_cast<CompilationStateImpl*>(compilation_state);
+  return static_cast<CompilationStateImpl*>(compilation_state);
 }
 const CompilationStateImpl* Impl(const CompilationState* compilation_state) {
-  return reinterpret_cast<const CompilationStateImpl*>(compilation_state);
+  return static_cast<const CompilationStateImpl*>(compilation_state);
 }
 
 CompilationStateImpl* BackgroundCompileScope::compilation_state() {
@@ -601,8 +605,8 @@ bool CompilationState::top_tier_compilation_finished() const {
 std::unique_ptr<CompilationState> CompilationState::New(
     const std::shared_ptr<NativeModule>& native_module,
     std::shared_ptr<Counters> async_counters) {
-  return std::unique_ptr<CompilationState>(reinterpret_cast<CompilationState*>(
-      new CompilationStateImpl(native_module, std::move(async_counters))));
+  return std::make_unique<CompilationStateImpl>(native_module,
+                                                std::move(async_counters));
 }
 
 // End of PIMPL implementation of {CompilationState}.

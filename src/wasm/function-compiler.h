@@ -29,7 +29,7 @@ class WasmCode;
 class WasmEngine;
 struct WasmFunction;
 
-class WasmInstructionBuffer final {
+class WasmInstructionBuffer {
  public:
   ~WasmInstructionBuffer();
   std::unique_ptr<AssemblerBuffer> CreateView();
@@ -43,8 +43,10 @@ class WasmInstructionBuffer final {
   // delete} with {size_t} argument. The {size_t} argument would be incorrect.
   void operator delete(void* ptr) { ::operator delete(ptr); }
 
+ protected:
+  WasmInstructionBuffer() = default;
+
  private:
-  WasmInstructionBuffer() = delete;
   DISALLOW_COPY_AND_ASSIGN(WasmInstructionBuffer);
 };
 

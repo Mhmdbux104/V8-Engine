@@ -4,6 +4,8 @@
 
 #include "src/wasm/function-compiler.h"
 
+#include <type_traits>
+
 #include "src/codegen/compiler.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/optimized-compilation-info.h"
@@ -21,7 +23,10 @@ namespace wasm {
 
 namespace {
 
-class WasmInstructionBufferImpl {
+class WasmInstructionBufferImpl : public WasmInstructionBuffer {
+  static_assert(std::is_empty<WasmInstructionBuffer>::value,
+                "API class should be empty");
+
  public:
   class View : public AssemblerBuffer {
    public:
@@ -83,7 +88,7 @@ class WasmInstructionBufferImpl {
 };
 
 WasmInstructionBufferImpl* Impl(WasmInstructionBuffer* buf) {
-  return reinterpret_cast<WasmInstructionBufferImpl*>(buf);
+  return static_cast<WasmInstructionBufferImpl*>(buf);
 }
 
 }  // namespace
@@ -103,9 +108,8 @@ std::unique_ptr<uint8_t[]> WasmInstructionBuffer::ReleaseBuffer() {
 
 // static
 std::unique_ptr<WasmInstructionBuffer> WasmInstructionBuffer::New(size_t size) {
-  return std::unique_ptr<WasmInstructionBuffer>{
-      reinterpret_cast<WasmInstructionBuffer*>(new WasmInstructionBufferImpl(
-          std::max(size_t{AssemblerBase::kMinimalBufferSize}, size)))};
+  return std::make_unique<WasmInstructionBufferImpl>(
+      std::max(size_t{AssemblerBase::kMinimalBufferSize}, size));
 }
 // End of PIMPL interface WasmInstructionBuffer for WasmInstBufferImpl
 
