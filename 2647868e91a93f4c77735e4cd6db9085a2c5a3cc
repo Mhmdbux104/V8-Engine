@@ -16,6 +16,24 @@
       "revId": "2647868e91a93f4c77735e4cd6db9085a2c5a3cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b628447_7595c264",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-07T14:05:46Z",
+      "side": 1,
+      "message": "LoadBufferData can definitely go. For now, I\u0027d prefer to keep LoadObjectField for now since it\u0027s  several times and is not totally trivial (so annoying to replicate). Once full tnodification is done and the SloppyTNode can be converted to a TNode, then the CSA_ASSERT can go and perhaps we can add a helper to to do the offset calculation.\n\nFull current code:\n\nNode* CodeStubAssembler::LoadObjectField(SloppyTNode\u003cHeapObject\u003e object,\n                                         int offset, MachineType type) {\n  CSA_ASSERT(this, IsStrong(object));\n  return LoadFromObject(type, object, IntPtrConstant(offset - kHeapObjectTag));\n}\n\nNode* CodeStubAssembler::LoadObjectField(SloppyTNode\u003cHeapObject\u003e object,\n                                         SloppyTNode\u003cIntPtrT\u003e offset,\n                                         MachineType type) {\n  CSA_ASSERT(this, IsStrong(object));\n  return LoadFromObject(type, object,\n                        IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)));\n}",
+      "parentUuid": "1643d5df_5aa04930",
+      "revId": "2647868e91a93f4c77735e4cd6db9085a2c5a3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "d873128a671e2c318648395cbf1f2e7bd3981672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762522ed_85ddb1a0",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3836,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-07T14:05:46Z",
+      "side": 0,
+      "message": "Yes it\u0027s redundant as there\u0027s a private on line 3764 and no public/protected in between.",
+      "parentUuid": "ea158614_41c977da",
+      "revId": "d873128a671e2c318648395cbf1f2e7bd3981672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
