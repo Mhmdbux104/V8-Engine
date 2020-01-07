@@ -16,6 +16,24 @@
       "revId": "5ba9362bf9aea5af993ec0f3a3d0fb578565d3aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c38c4dba_a4b2a147",
+        "filename": "test/debugger/regress/regress-crbug-1032042.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-07T06:53:43Z",
+      "side": 1,
+      "message": "Unfortunately we don\u0027t expose more information via the `DebugWrapper`.",
+      "parentUuid": "90601b4e_6a62c4dd",
+      "revId": "5ba9362bf9aea5af993ec0f3a3d0fb578565d3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
