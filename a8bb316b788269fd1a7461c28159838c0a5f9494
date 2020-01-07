@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e1468b6_aead5917",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-07T15:15:01Z",
+      "side": 1,
+      "message": "This is the context for throwing an exception if the target is non-callable, no? I think it could/should be an implicit context parameter.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 32,
+        "endLine": 1004,
+        "endChar": 39
+      },
+      "revId": "a8bb316b788269fd1a7461c28159838c0a5f9494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
