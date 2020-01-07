@@ -131,17 +131,17 @@ void TurboAssembler::LoadFromConstantsTable(Register destination,
   const bool could_clobber_ip = !is_uint12(offset);
 
   Register reg = destination;
+  Register tmp = reg != r7 ? r7 : r8;
   if (could_clobber_ip) {
-    Push(r7);
-    reg = r7;
+    Push(tmp);
+    reg = tmp;
   }
 
   LoadRoot(reg, RootIndex::kBuiltinsConstantsTable);
   ldr(destination, MemOperand(reg, offset));
 
   if (could_clobber_ip) {
-    DCHECK_EQ(reg, r7);
-    Pop(r7);
+    Pop(tmp);
   }
 }
 
