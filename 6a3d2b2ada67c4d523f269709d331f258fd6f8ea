@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c318931_6ddf4cff",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "nit: alpha-sort",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6da414e_0cdcd1b5",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "Nice cleanup. Should we keep the ToObject_Inline call as in the original code (including comment) instead of pushing it to the IteratorIsUndefined branch?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0a6ce7_f32a1290",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "nit: Maybe a ConstructArrayLike helper macro would be slightly more readable here and at the other similar spot, wdyt?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f01b78b0_18578aad",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "Why not preserve original behavior of ignoring this case (with a comment and debug check)?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc297898_9f12ea68",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "Was the fast case (passing the original map) removed intentionally?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e54e9f5_176fc5be",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd709b90_228ae8fd",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "nit: Add a linebreak before the ix step please.",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4cf0aaa_3647419f",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T11:47:37Z",
+      "side": 1,
+      "message": "nit: why not a for-loop?",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
