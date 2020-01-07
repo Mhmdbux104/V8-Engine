@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ffd8d4f_be700bfa",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-07T12:11:47Z",
+      "side": 1,
+      "message": "From Michi I learned that going from unhandlified to handlified is a no-go. Can we handlify all the way up?",
+      "revId": "2fad6f2df719bd34a9bc23bd0902ab90e810937c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
