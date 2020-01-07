@@ -94,6 +94,13 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
   // Mark the value inputs.
   switch (node->opcode()) {
     // UNOPS.
+    case IrOpcode::kBitcastTaggedToWord:
+    case IrOpcode::kBitcastTaggedToWordForTagAndSmiBits:
+      // Replicate the bitcast's state for its inputs.
+      DCHECK_EQ(node->op()->ValueInputCount(), 1);
+      MaybeMarkAndQueueForRevisit(node->InputAt(0),
+                                  states_.Get(node));  // value
+      break;
     // TODO(v8:7703): ChangeTaggedToCompressed case to be removed when the
     // TaggedEqual implementation stops using ChangeTaggedToCompressed.
     case IrOpcode::kChangeTaggedToCompressed:
