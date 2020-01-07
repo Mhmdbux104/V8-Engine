@@ -24,6 +24,7 @@
 #include "src/objects/allocation-site.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/heap-object.h"
+#include "src/objects/js-array-buffer.h"
 #include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/string-table.h"
@@ -1894,6 +1895,15 @@ class Heap {
   ReadOnlySpace* read_only_space_ = nullptr;
   // Map from the space id to the space.
   Space* space_[LAST_SPACE + 1];
+
+  // Lists for tracking ArrayBufferExtensions
+  struct JSArrayBufferLists {
+    ArrayBufferExtension* young;
+    ArrayBufferExtension* intermediate;
+    ArrayBufferExtension* old;
+  };
+
+  JSArrayBufferLists array_buffer_lists{nullptr, nullptr, nullptr};
 
   // Determines whether code space is write-protected. This is essentially a
   // race-free copy of the {FLAG_write_protect_code_memory} flag.
