@@ -16,6 +16,24 @@
       "revId": "2fad6f2df719bd34a9bc23bd0902ab90e810937c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5acec34_f8f0d748",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-07T12:17:04Z",
+      "side": 1,
+      "message": "We probably can, it\u0027s a touch more invasive since this caller is a virtual method. I\u0027ll see how invasive it really is.",
+      "parentUuid": "3ffd8d4f_be700bfa",
+      "revId": "2fad6f2df719bd34a9bc23bd0902ab90e810937c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
