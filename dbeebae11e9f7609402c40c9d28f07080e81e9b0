@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c6a8649b_b4798ade",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-01-07T07:13:45Z",
+      "side": 1,
+      "message": "Revised accordingly, thanks!",
+      "parentUuid": "4d681bd8_7167657d",
+      "range": {
+        "startLine": 2644,
+        "startChar": 0,
+        "endLine": 2644,
+        "endChar": 24
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43219550_0d70217d",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 4
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "You are right, I usually remove the #if after x64, ia32, arm, and arm64 is implemented. MIPS and PPC can fail to compile, which is a signal for the ports team to implement them, so that\u0027s okay.",
       "parentUuid": "6b13ee74_e8e377e8",
+      "range": {
+        "startLine": 3285,
+        "startChar": 0,
+        "endLine": 3286,
+        "endChar": 23
+      },
+      "revId": "dbeebae11e9f7609402c40c9d28f07080e81e9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e17eed4c_38422bbb",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-01-07T07:13:45Z",
+      "side": 1,
+      "message": "Revised accordingly. Thanks!",
+      "parentUuid": "2d5fc951_08843c9e",
       "range": {
         "startLine": 3285,
         "startChar": 0,
