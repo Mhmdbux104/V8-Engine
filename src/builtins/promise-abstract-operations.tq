@@ -535,4 +535,14 @@ namespace promise {
         return Call(context, UnsafeCast<Callable>(resolve), constructor, value);
       }
   }
+
+  transitioning javascript builtin
+  PromiseConstructorLazyDeoptContinuation(
+      js-implicit context: NativeContext, receiver: JSAny)(
+      promise: JSAny, reject: JSAny, exception: Object, _result: JSAny): JSAny {
+    if (exception != TheHole) {
+      Call(context, reject, Undefined, UnsafeCast<JSAny>(exception));
+    }
+    return promise;
+  }
 }
