@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0b153cf_1d3d051b",
+        "filename": "src/builtins/promise-race.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-07T10:22:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is the right fix; `Call` already contains the IsCallable check [0], that\u0027s why it takes a TNode\u003cObject\u003e target (in CSA at least). I think we should fix the Call declarations in base.tq to take an Object instead of Callable, and remove the Cast/UncheckedCast/ThrowTypeError here. Wdyt?\n\n[0] https://cs.chromium.org/chromium/src/v8/src/builtins/x64/builtins-x64.cc?l\u003d2358\u0026rcl\u003d2fff8d9182bd6ac3bace3e691ee404a192281242",
+      "revId": "528ac80a34b530576decd83e62a75d01d7c46454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
