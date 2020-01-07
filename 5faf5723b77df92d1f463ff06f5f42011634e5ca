@@ -52,6 +52,29 @@
       "revId": "5faf5723b77df92d1f463ff06f5f42011634e5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d1139a_85e0a239",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4228,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-07T09:09:40Z",
+      "side": 1,
+      "message": "nit for next time: I would prefer not having a default value, and being explicit at the call site(s) instead.",
+      "range": {
+        "startLine": 4228,
+        "startChar": 30,
+        "endLine": 4228,
+        "endChar": 45
+      },
+      "revId": "5faf5723b77df92d1f463ff06f5f42011634e5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
