@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1643d5df_5aa04930",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-07T13:01:27Z",
+      "side": 1,
+      "message": "Do you need these Node* versions, or could we inline their implementations into the header?",
+      "revId": "2647868e91a93f4c77735e4cd6db9085a2c5a3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
