@@ -2645,7 +2645,6 @@ void InstructionSelector::VisitI8x16RoundingAverageU(Node* node) {
 }
 #if !V8_TARGET_ARCH_ARM
 void InstructionSelector::VisitLoadTransform(Node* node) { UNIMPLEMENTED(); }
-void InstructionSelector::VisitS128AndNot(Node* node) { UNIMPLEMENTED(); }
 #endif  // !V8_TARGET_ARCH_ARM
 #if !V8_TARGET_ARCH_IA32
 void InstructionSelector::VisitI64x2Mul(Node* node) { UNIMPLEMENTED(); }
