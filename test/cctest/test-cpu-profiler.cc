@@ -476,7 +476,7 @@ v8::CpuProfile* ProfilerHelper::Run(v8::Local<v8::Function> function,
                                     v8::Local<v8::Context> context) {
   v8::Local<v8::String> profile_name = v8_str("my_profile");
 
-  profiler_->SetSamplingInterval(100);
+  profiler_->SetSamplingInterval(107);
   profiler_->StartProfiling(profile_name, {mode, max_samples, 0, context});
 
   v8::internal::CpuProfiler* iprofiler =
@@ -1811,6 +1811,8 @@ static const char* inlining_test_source2 = R"(
 //     2    (program):0 0 #2
 TEST(Inlining2) {
   FLAG_allow_natives_syntax = true;
+  FLAG_trace_opt = true;
+  FLAG_trace_deopt = true;
   v8::Isolate* isolate = CcTest::isolate();
   LocalContext env;
   v8::CpuProfiler::UseDetailedSourcePositionsForProfiling(isolate);
