@@ -202,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "24d7f797_a8822dc6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4000,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-07T12:16:10Z",
+      "side": 1,
+      "message": "+1, it would be also great to have a runtime-callstats scope, so that this time is properly accounted in benchmarks.",
+      "parentUuid": "57cf7eea_de78320e",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89527c32_c92cd726",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -296,6 +314,29 @@
     },
     {
       "key": {
+        "uuid": "79439847_20a9a450",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-07T12:16:10Z",
+      "side": 1,
+      "message": "Not sure if we want v8::MicrotasksScope microtasks_scope here.",
+      "range": {
+        "startLine": 4008,
+        "startChar": 3,
+        "endLine": 4008,
+        "endChar": 66
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e55a8d2_6d598a17",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -307,6 +348,24 @@
       "writtenOn": "2020-01-06T20:23:33Z",
       "side": 1,
       "message": "Upon re-reading the HTML integration spec parts, looks like my current approach of scheduling a single task that runs the cleanup callbacks of all dirty FinalizationGroups is wrong. The HTML integration PR schedules a separate task for each FinalizationGroup cleanup, which means microtasks are observable in between.\n\nThis means the API needs to be reworked to be more like the old one, since we cannot run all callbacks at once.",
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a3d8a0_2531489c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-07T12:16:10Z",
+      "side": 1,
+      "message": "+1. The current implementation also has an issue that it may post a task even if there are no callbacks to clean up or if there a task already pending.",
+      "parentUuid": "6e55a8d2_6d598a17",
       "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
