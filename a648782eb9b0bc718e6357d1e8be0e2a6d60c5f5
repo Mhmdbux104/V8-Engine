@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8822caac_66460c4a",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7997,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-07T11:53:20Z",
+      "side": 1,
+      "message": "+1, I\u0027d prefer that we required non-nestable tasks if finalizers are used. Could we just add support for them in the default platform and enforce that any embedders also support them? That way we wouldn\u0027t need to disable finalization at all.\n\n\u003e As for error proneness, are you worried about the case of an embedder invoking it in a way that interrupts synchronous execution, against the spec?\n\nYes that is a worry, but also simply never invoking it at all. If an embedder doesn\u0027t bother to implement non-nestable tasks, then I would be surprised if they went to the bother of constantly calling RunFinalizationGroupCleanupCallbacks() to cleanup finalizers.",
+      "parentUuid": "504bc204_bae55dbe",
+      "range": {
+        "startLine": 7997,
+        "startChar": 7,
+        "endLine": 7997,
+        "endChar": 47
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf58219_752a08e3",
         "filename": "include/v8.h",
         "patchSetId": 2
