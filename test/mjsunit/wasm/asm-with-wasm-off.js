@@ -7,7 +7,7 @@
 // NOTE: This is in its own file because it calls %DisallowCodegenFromStrings,
 // which messes with the isolate's state.
 (function testAsmWithWasmOff() {
-  %DisallowCodegenFromStrings(true);
+  %DisallowWasmCodegen(true);
   function Module() {
     'use asm';
     function foo() {
