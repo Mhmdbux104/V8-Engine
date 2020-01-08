@@ -1122,3 +1122,25 @@ namespace test {
     check(val3.e == 1234);
   }
 }
+
+struct TestExportedClassStructElement {
+  a: Smi;
+  b: Smi;
+}
+
+// TODO(danno): move this to the testing namespace when it can become an
+// internal class.
+@exportCppClass
+extern class TestExportedClassWithStructElements extends FixedArrayBase {
+  data: Smi;
+  object: FixedArray;
+  entries[length]: Smi;
+}
+
+@exportCppClass
+extern class TestExportedClassWithStructElementsWithCount extends HeapObject {
+  count: Smi;
+  data: Smi;
+  object: FixedArray;
+  entries[count]: Smi;
+}
