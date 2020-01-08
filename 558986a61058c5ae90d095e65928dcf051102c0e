@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef07be2a_7928c9b5",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-08T12:43:16Z",
+      "side": 1,
+      "message": "JSAny|TheHole?",
+      "range": {
+        "startLine": 542,
+        "startChar": 48,
+        "endLine": 542,
+        "endChar": 54
+      },
+      "revId": "558986a61058c5ae90d095e65928dcf051102c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426aaf3e_fcf19157",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-08T12:43:16Z",
+      "side": 1,
+      "message": "You can use a typeswitch here instead of UnsafeCast.",
+      "range": {
+        "startLine": 544,
+        "startChar": 39,
+        "endLine": 544,
+        "endChar": 56
+      },
+      "revId": "558986a61058c5ae90d095e65928dcf051102c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
