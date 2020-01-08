@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daccdaa9_a5b44026",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-01-08T15:46:12Z",
+      "side": 1,
+      "message": "Wrap this up into a little helper predicate (is_osr() or something similar?).",
+      "range": {
+        "startLine": 989,
+        "startChar": 5,
+        "endLine": 989,
+        "endChar": 57
+      },
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56902c5a_57457333",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-01-08T15:46:12Z",
+      "side": 1,
+      "message": "I think the nesting would be better, it hurts my soul to see the cast like that (lol 😄). Better yet, some massaging of the statement with the aid of a predicate to simplify it a bit?",
+      "range": {
+        "startLine": 990,
+        "startChar": 4,
+        "endLine": 991,
+        "endChar": 66
+      },
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ab03b2_3872f9fa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-01-08T15:46:12Z",
+      "side": 1,
+      "message": "I\u0027d prefer a predicate for this:\nbool is_disallow_heap_access() const { \n  return FLAG_concurrent_inlining \u0026\u0026 !(flags() \u0026 kIsOsr); \n}",
+      "range": {
+        "startLine": 1825,
+        "startChar": 45,
+        "endLine": 1826,
+        "endChar": 63
+      },
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a8f08f1_8dff304f",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-01-08T15:46:12Z",
+      "side": 1,
+      "message": "Actually, if you can initialize the broker with\n\nbool is_osr_;\n\nthen you don\u0027t need to pass these (because they will always be either true or false for a given pipeline).",
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
