@@ -758,6 +758,9 @@ void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
       tagged_globals_->set(global.offset, *value->GetRef());
       break;
     }
+    case kWasmNullRef:
+      tagged_globals_->set(global.offset, *isolate_->factory()->null_value());
+      break;
     default:
       UNREACHABLE();
   }

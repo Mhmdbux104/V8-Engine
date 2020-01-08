@@ -241,7 +241,19 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
                   kSystemPointerSize);
         Handle<Object> ref(base::ReadUnalignedValue<Object>(arg_buf_ptr),
                            isolate);
-        wasm_args[i] = wasm::WasmValue(ref);
+        if (ref->IsNull()) {
+          wasm_args[i] = wasm::WasmValue(ref, wasm::kWasmNullRef);
+        } else {
+          wasm_args[i] = wasm::WasmValue(ref);
+        }
+        arg_buf_ptr += kSystemPointerSize;
+        break;
+      }
+      case wasm::kWasmNullRef: {
+        DCHECK_EQ(wasm::ValueTypes::ElementSizeInBytes(sig->GetParam(i)),
+                  kSystemPointerSize);
+        wasm_args[i] = wasm::WasmValue(isolate->factory()->null_value(),
+                                       wasm::kWasmNullRef);
         arg_buf_ptr += kSystemPointerSize;
         break;
       }
@@ -290,8 +302,21 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
       case wasm::kWasmExnRef: {
         DCHECK_EQ(wasm::ValueTypes::ElementSizeInBytes(sig->GetReturn(i)),
                   kSystemPointerSize);
+        if (wasm_rets[i].type() == wasm::kWasmNullRef) {
+          base::WriteUnalignedValue<Object>(arg_buf_ptr,
+                                            *isolate->factory()->null_value());
+        } else {
+          base::WriteUnalignedValue<Object>(arg_buf_ptr,
+                                            *wasm_rets[i].to_anyref());
+        }
+        arg_buf_ptr += kSystemPointerSize;
+        break;
+      }
+      case wasm::kWasmNullRef: {
+        DCHECK_EQ(wasm::ValueTypes::ElementSizeInBytes(sig->GetReturn(i)),
+                  kSystemPointerSize);
         base::WriteUnalignedValue<Object>(arg_buf_ptr,
-                                          *wasm_rets[i].to_anyref());
+                                          *isolate->factory()->null_value());
         arg_buf_ptr += kSystemPointerSize;
         break;
       }

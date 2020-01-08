@@ -62,8 +62,7 @@ class Simd128 {
   V(f32_boxed, kWasmF32, Float32) \
   V(f64, kWasmF64, double)        \
   V(f64_boxed, kWasmF64, Float64) \
-  V(s128, kWasmS128, Simd128)     \
-  V(anyref, kWasmAnyRef, Handle<Object>)
+  V(s128, kWasmS128, Simd128)
 
 ASSERT_TRIVIALLY_COPYABLE(Handle<Object>);
 
@@ -89,6 +88,25 @@ class WasmValue {
   }
   FOREACH_WASMVAL_TYPE(DEFINE_TYPE_SPECIFIC_METHODS)
 #undef DEFINE_TYPE_SPECIFIC_METHODS
+
+  explicit WasmValue(Handle<Object> v, ValueType t = kWasmAnyRef)
+      : type_(t), bit_pattern_{} {
+    static_assert(sizeof(Handle<Object>) <= sizeof(bit_pattern_),
+                  "size too big for WasmValue");
+    base::WriteUnalignedValue<Handle<Object>>(
+        reinterpret_cast<Address>(bit_pattern_), v);
+  }
+
+  Handle<Object> to_anyref() const {
+    DCHECK(type_ == kWasmAnyRef || type_ == kWasmNullRef ||
+           type_ == kWasmExnRef || type_ == kWasmFuncRef);
+    return to_anyref_unchecked();
+  }
+
+  Handle<Object> to_anyref_unchecked() const {
+    return base::ReadUnalignedValue<Handle<Object>>(
+        reinterpret_cast<Address>(bit_pattern_));
+  }
 
   ValueType type() const { return type_; }
 
@@ -119,6 +137,7 @@ class WasmValue {
     return to_##name();                           \
   }
 FOREACH_WASMVAL_TYPE(DECLARE_CAST)
+DECLARE_CAST(anyref, kWasmAnyRef, Handle<Object>)
 #undef DECLARE_CAST
 
 }  // namespace wasm

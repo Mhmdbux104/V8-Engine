@@ -1223,6 +1223,9 @@ bool GetValueType(Isolate* isolate, MaybeLocal<Value> maybe,
   } else if (enabled_features.has_anyref() &&
              string->StringEquals(v8_str(isolate, "anyfunc"))) {
     *type = i::wasm::kWasmFuncRef;
+  } else if (enabled_features.has_anyref() &&
+             string->StringEquals(v8_str(isolate, "nullref"))) {
+    *type = i::wasm::kWasmNullRef;
   } else if (enabled_features.has_eh() &&
              string->StringEquals(v8_str(isolate, "exnref"))) {
     *type = i::wasm::kWasmExnRef;
@@ -1351,6 +1354,9 @@ void WebAssemblyGlobal(const v8::FunctionCallbackInfo<v8::Value>& args) {
       global_obj->SetAnyRef(Utils::OpenHandle(*value));
       break;
     }
+    case i::wasm::kWasmNullRef:
+      global_obj->SetAnyRef(i_isolate->factory()->null_value());
+      break;
     case i::wasm::kWasmFuncRef: {
       if (args.Length() < 2) {
         // When no inital value is provided, we have to use the WebAssembly
@@ -1785,6 +1791,9 @@ void WebAssemblyGlobalGetValueCommon(
     case i::wasm::kWasmExnRef:
       return_value.Set(Utils::ToLocal(receiver->GetRef()));
       break;
+    case i::wasm::kWasmNullRef:
+      return_value.Set(Utils::ToLocal(i_isolate->factory()->null_value()));
+      break;
     default:
       UNREACHABLE();
   }
@@ -1855,6 +1864,9 @@ void WebAssemblyGlobalSetValue(
       receiver->SetAnyRef(Utils::OpenHandle(*args[0]));
       break;
     }
+    case i::wasm::kWasmNullRef:
+      receiver->SetAnyRef(i_isolate->factory()->null_value());
+      break;
     case i::wasm::kWasmFuncRef: {
       if (!receiver->SetFuncRef(i_isolate, Utils::OpenHandle(*args[0]))) {
         thrower.TypeError(

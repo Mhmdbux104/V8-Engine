@@ -179,8 +179,9 @@ void WasmGlobalObject::SetF64(double value) {
 }
 
 void WasmGlobalObject::SetAnyRef(Handle<Object> value) {
-  // We use this getter anyref and exnref.
-  DCHECK(type() == wasm::kWasmAnyRef || type() == wasm::kWasmExnRef);
+  // We use this getter anyref, nullref and exnref.
+  DCHECK(type() == wasm::kWasmAnyRef || type() == wasm::kWasmNullRef ||
+         type() == wasm::kWasmExnRef);
   tagged_buffer().set(offset(), *value);
 }
 

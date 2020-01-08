@@ -1412,6 +1412,7 @@ void PushArgs(i::wasm::FunctionSig* sig, const Val args[],
         break;
       case i::wasm::kWasmAnyRef:
       case i::wasm::kWasmFuncRef:
+      case i::wasm::kWasmNullRef:
         packer->Push(WasmRefToV8(store->i_isolate(), args[i].ref())->ptr());
         break;
       case i::wasm::kWasmExnRef:
@@ -1447,6 +1448,12 @@ void PopArgs(i::wasm::FunctionSig* sig, Val results[],
         i::Address raw = packer->Pop<i::Address>();
         i::Handle<i::Object> obj(i::Object(raw), store->i_isolate());
         results[i] = Val(V8RefValueToWasm(store, obj));
+        break;
+      }
+      case i::wasm::kWasmNullRef: {
+        packer->Pop<i::Address>();
+        results[i] = Val(V8RefValueToWasm(
+            store, store->i_isolate()->factory()->null_value()));
         break;
       }
       case i::wasm::kWasmExnRef:

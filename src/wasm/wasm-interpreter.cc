@@ -1464,8 +1464,10 @@ class ThreadImpl {
 #undef CASE_TYPE
         case kWasmAnyRef:
         case kWasmFuncRef:
+        case kWasmNullRef:
         case kWasmExnRef: {
-          val = WasmValue(isolate_->factory()->null_value());
+          val = WasmValue(isolate_->factory()->null_value(),
+                          p == kWasmNullRef ? kWasmNullRef : kWasmAnyRef);
           break;
         }
         default:
@@ -2861,6 +2863,10 @@ class ThreadImpl {
           encoded_values->set(encoded_index++, *anyref);
           break;
         }
+        case kWasmNullRef:
+          encoded_values->set(encoded_index++,
+                              *isolate_->factory()->null_value());
+          break;
         default:
           UNREACHABLE();
       }
@@ -2963,6 +2969,9 @@ class ThreadImpl {
           value = WasmValue(anyref);
           break;
         }
+        case kWasmNullRef:
+          value = WasmValue(isolate_->factory()->null_value(), kWasmNullRef);
+          break;
         default:
           UNREACHABLE();
       }
@@ -3117,6 +3126,7 @@ class ThreadImpl {
           V8_FALLTHROUGH;
         }
         case kExprSelect: {
+          HandleScope scope(isolate_);  // Avoid leaking handles.
           WasmValue cond = Pop();
           WasmValue fval = Pop();
           WasmValue tval = Pop();
@@ -3196,7 +3206,7 @@ class ThreadImpl {
           break;
         }
         case kExprRefNull: {
-          Push(WasmValue(isolate_->factory()->null_value()));
+          Push(WasmValue(isolate_->factory()->null_value(), kWasmNullRef));
           break;
         }
         case kExprRefFunc: {
@@ -3880,6 +3890,9 @@ class ThreadImpl {
         case kWasmExnRef:
           packer.Push(arg.to_anyref()->ptr());
           break;
+        case kWasmNullRef:
+          packer.Push(isolate_->factory()->null_value()->ptr());
+          break;
         default:
           UNIMPLEMENTED();
       }
@@ -3921,6 +3934,10 @@ class ThreadImpl {
           Push(WasmValue(ref));
           break;
         }
+        case kWasmNullRef:
+          packer.Pop<Address>();  // Ignore address as it must be NULL.
+          Push(WasmValue(isolate_->factory()->null_value(), kWasmNullRef));
+          break;
         default:
           UNIMPLEMENTED();
       }
