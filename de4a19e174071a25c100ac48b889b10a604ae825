@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab55fcb0_174c9977",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-08T08:16:47Z",
+      "side": 1,
+      "message": "is_element() seems appropriate here.",
+      "revId": "de4a19e174071a25c100ac48b889b10a604ae825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
