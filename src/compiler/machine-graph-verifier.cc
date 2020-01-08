@@ -394,7 +394,7 @@ class MachineRepresentationChecker {
           case IrOpcode::kBitcastTaggedToWord:
           case IrOpcode::kBitcastTaggedToWordForTagAndSmiBits:
           case IrOpcode::kTaggedPoisonOnSpeculation:
-            CheckValueInputIsTagged(node, 0);
+            CheckValueInputIsCompressedOrTagged(node, 0);
             break;
           case IrOpcode::kTruncateFloat64ToWord32:
           case IrOpcode::kTruncateFloat64ToUint32:
@@ -617,11 +617,11 @@ class MachineRepresentationChecker {
             switch (inferrer_->GetRepresentation(node)) {
               case MachineRepresentation::kTagged:
               case MachineRepresentation::kTaggedPointer:
-              case MachineRepresentation::kTaggedSigned:
                 for (int i = 0; i < node->op()->ValueInputCount(); ++i) {
                   CheckValueInputIsTagged(node, i);
                 }
                 break;
+              case MachineRepresentation::kTaggedSigned:
               case MachineRepresentation::kCompressed:
               case MachineRepresentation::kCompressedPointer:
                 for (int i = 0; i < node->op()->ValueInputCount(); ++i) {
