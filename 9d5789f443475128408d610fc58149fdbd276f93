@@ -16,6 +16,24 @@
       "revId": "9d5789f443475128408d610fc58149fdbd276f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6ead31_dbfc9b8d",
+        "filename": "src/compiler/functional-list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-08T12:10:58Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "07b7283c_1a06c966",
+      "revId": "9d5789f443475128408d610fc58149fdbd276f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
