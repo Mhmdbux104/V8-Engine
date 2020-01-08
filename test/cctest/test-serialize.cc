@@ -49,6 +49,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/runtime/runtime.h"
 #include "src/snapshot/code-serializer.h"
+#include "src/snapshot/compressed-snapshot-data.h"
 #include "src/snapshot/partial-deserializer.h"
 #include "src/snapshot/partial-serializer.h"
 #include "src/snapshot/read-only-deserializer.h"
@@ -412,6 +413,22 @@ static void PartiallySerializeContext(Vector<const byte>* startup_blob_out,
   }
   v8_isolate->Dispose();
   ReadOnlyHeap::ClearSharedHeapForTest();
+}
+
+UNINITIALIZED_TEST(CompressedSnapshotData) {
+  DisableAlwaysOpt();
+  Vector<const byte> startup_blob;
+  Vector<const byte> read_only_blob;
+  Vector<const byte> partial_blob;
+  PartiallySerializeContext(&startup_blob, &read_only_blob, &partial_blob);
+  SnapshotData snapshot_data(partial_blob);
+  CompressedSnapshotData compressed(&snapshot_data);
+  CompressedSnapshotData decompressed(compressed.Compress());
+  CHECK(partial_blob == decompressed.Decompress());
+
+  startup_blob.Dispose();
+  read_only_blob.Dispose();
+  partial_blob.Dispose();
 }
 
 UNINITIALIZED_TEST(PartialSerializerContext) {
@@ -2456,7 +2473,9 @@ TEST(CodeSerializerBitFlip) {
   v8::ScriptCompiler::CachedData* cache = CompileRunAndProduceCache(source);
 
   // Random bit flip.
-  const_cast<uint8_t*>(cache->data)[337] ^= 0x40;
+  int random_spot = 121;
+  CHECK(random_spot < cache->length);
+  const_cast<uint8_t*>(cache->data)[random_spot] ^= 0x40;
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
