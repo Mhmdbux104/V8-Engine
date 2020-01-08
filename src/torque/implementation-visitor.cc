@@ -383,6 +383,23 @@ void ImplementationVisitor::Visit(Method* method) {
 
 namespace {
 
+const Type* CppTypeForField(const Field& f) {
+  if (f.aggregate == TypeOracle::GetFixedArrayBaseType() &&
+      f.name_and_type.name == "length") {
+    return TypeOracle::GetInt32Type();
+  }
+  return f.name_and_type.type;
+}
+
+std::string CppTypeNameForField(const Field& f) {
+  const Type* field_type = CppTypeForField(f);
+  if (field_type->IsSubtypeOf(TypeOracle::GetHeapObjectType())) {
+    return "Handle<" + field_type->GetGeneratedTNodeTypeName() + ">";
+  } else {
+    return field_type->ConstexprVersion()->GetGeneratedTypeName();
+  }
+}
+
 std::string AddParameter(size_t i, Builtin* builtin,
                          Stack<std::string>* parameters,
                          Stack<const Type*>* parameter_types,
@@ -3149,6 +3166,18 @@ class MacroFieldOffsetsGenerator : public FieldOffsetsGenerator {
   std::ostream& out_;
 };
 
+void GenerateClassExport(const ClassType* type, std::ostream& header,
+                         std::ostream& inl_header) {
+  const ClassType* super = type->GetSuperClass();
+  std::string parent = "TorqueGenerated" + type->name() + "<" + type->name() +
+                       ", " + super->name() + ">";
+  header << "class " << type->name() << ": public " << parent << " {\n";
+  header << " public:\n";
+  header << "  TQ_OBJECT_CONSTRUCTORS(" << type->name() << ")\n";
+  header << "};\n\n";
+  inl_header << "TQ_OBJECT_CONSTRUCTORS_IMPL(" << type->name() << ")\n";
+}
+
 }  // namespace
 
 void ImplementationVisitor::GenerateCppForInternalClasses(
@@ -3175,15 +3204,7 @@ void ImplementationVisitor::GenerateCppForInternalClasses(
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
       if (type->IsExtern()) continue;
-      const ClassType* super = type->GetSuperClass();
-      std::string parent = "TorqueGenerated" + type->name() + "<" +
-                           type->name() + ", " + super->name() + ">";
-      header << "class " << type->name() << ": public " << parent << " {\n";
-      header << " public:\n";
-      header << "   TQ_OBJECT_CONSTRUCTORS(" << type->name() << ")\n";
-      header << "};\n\n";
-
-      inl << "TQ_OBJECT_CONSTRUCTORS_IMPL(" << type->name() << ")\n";
+      GenerateClassExport(type, header, inl);
     }
   }
   std::string dir_basename = output_directory + "/" + base_name;
@@ -3213,6 +3234,28 @@ void ImplementationVisitor::GenerateClassFieldOffsets(
         header << "\n";
       }
     }
+
+    header << "#define TQ_OBJECT_BODY_LIST_GENERATOR(V, _)\\\n";
+    for (const TypeAlias* alias : GlobalContext::GetClasses()) {
+      const ClassType* type = ClassType::DynamicCast(alias->type());
+      if (type->ShouldGenerateBodyDescriptor()) {
+        std::string type_name =
+            CapifyStringWithUnderscores(type->name()) + "_TYPE";
+        header << "V(_, " << type_name << ", " << type->name() << ")\\\n";
+      }
+    }
+    header << "\n";
+
+    header << "#define TQ_OBJECT_BODY_TO_VISITOR_ID_LIST_ADAPTER(V, TYPE, "
+              "TypeName) V(TypeName)\n";
+    header << "#define TQ_OBJECT_BODY_LIST_ADAPTER(V, TYPE, TypeName) V(TYPE, "
+              "TypeName)\n";
+
+    header << "#define TQ_VISITOR_ID_LIST(V) "
+              "TQ_OBJECT_BODY_LIST_GENERATOR(TQ_OBJECT_BODY_TO_VISITOR_ID_LIST_"
+              "ADAPTER, V)\n";
+    header << "#define TQ_OBJECT_BODY_LIST(V) "
+              "TQ_OBJECT_BODY_LIST_GENERATOR(TQ_OBJECT_BODY_LIST_ADAPTER, V)\n";
   }
   const std::string output_header_path = output_directory + "/" + file_name;
   WriteFile(output_header_path, header.str());
@@ -3322,6 +3365,35 @@ class CppClassGenerator {
   std::ostream& impl_;
 };
 
+base::Optional<std::vector<const Field*>> GetIndexFields(
+    const ClassType& type) {
+  std::vector<const Field*> result;
+  std::set<std::string> index_names;
+  auto hierarchy = type.GetHierarchy();
+  for (const AggregateType* aggregate_type : hierarchy) {
+    for (const Field& field : aggregate_type->fields()) {
+      if (field.index && aggregate_type->IsClassType()) {
+        auto name_and_type = ExtractSimpleFieldArraySize(
+            *ClassType::cast(aggregate_type), *field.index);
+        if (!name_and_type) {
+          return base::nullopt;
+        }
+        index_names.insert(name_and_type->name);
+      }
+    }
+  }
+
+  for (const AggregateType* aggregate_type : hierarchy) {
+    for (const Field& field : aggregate_type->fields()) {
+      if (index_names.count(field.name_and_type.name) != 0) {
+        result.push_back(&field);
+      }
+    }
+  }
+
+  return result;
+}
+
 void CppClassGenerator::GenerateClass() {
   hdr_ << template_decl() << "\n";
   hdr_ << "class " << gen_name_ << " : public P {\n";
@@ -3366,9 +3438,46 @@ void CppClassGenerator::GenerateClass() {
   g.Finish();
   hdr_ << "\n";
 
+  auto index_fields = GetIndexFields(*type_);
+
+  if (index_fields.has_value()) {
+    hdr_ << "  V8_INLINE static constexpr int32_t SizeFor(";
+    for (auto field : *index_fields) {
+      hdr_ << CppTypeNameForField(*field) << " " << field->name_and_type.name;
+    }
+    hdr_ << ") {\n";
+    hdr_ << "    int32_t size = kEndOfWeakFieldsOffset;\n";
+    for (auto field : *index_fields) {
+      NameAndType field_name_and_type = field->name_and_type;
+      size_t field_size = 0;
+      std::tie(field_size, std::ignore) = field->GetFieldSizeInformation();
+      hdr_ << "    size += " << field_name_and_type.name << " * " << field_size
+           << ";\n";
+    }
+    hdr_ << "    return size;\n";
+    hdr_ << "  }\n\n";
+    hdr_ << "  V8_INLINE static constexpr int32_t SizeFor(D o) {\n";
+    hdr_ << "    return SizeFor(";
+    bool first = true;
+    for (auto field : *index_fields) {
+      if (!first) hdr_ << ", ";
+      hdr_ << "o." << field->name_and_type.name << "()";
+      first = false;
+    }
+    hdr_ << ");\n  }\n";
+    hdr_ << "\n";
+  } else {
+    hdr_ << "  // SizeFor implementations not generated due to complex array "
+            "lengths\n\n";
+  }
+
   GenerateClassConstructors();
 
   hdr_ << "};\n\n";
+
+  if (type_->ShouldExportCppClass()) {
+    GenerateClassExport(type_, hdr_, inl_);
+  }
 }
 
 void CppClassGenerator::GenerateClassCasts() {
@@ -3404,7 +3513,7 @@ void CppClassGenerator::GenerateClassConstructors() {
 // TODO(sigurds): Keep in sync with DECL_ACCESSORS and ACCESSORS macro.
 void CppClassGenerator::GenerateFieldAccessor(const Field& f) {
   const Type* field_type = f.name_and_type.type;
-  if (field_type == TypeOracle::GetVoidType() || f.index.has_value()) return;
+  if (field_type == TypeOracle::GetVoidType()) return;
   if (!f.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
     return GenerateFieldAccessorForUntagged(f);
   }
@@ -3435,24 +3544,47 @@ void CppClassGenerator::GenerateFieldAccessorForUntagged(const Field& f) {
   }
   const std::string& name = f.name_and_type.name;
   const std::string type = constexpr_version->GetGeneratedTypeName();
-  const std::string offset = "k" + CamelifyString(name) + "Offset";
+  std::string offset = "k" + CamelifyString(name) + "Offset";
 
   // Generate declarations in header.
-  hdr_ << "  inline " << type << " " << name << "() const;\n";
-  hdr_ << "  inline void set_" << name << "(" << type << " value);\n\n";
+  if (f.index) {
+    hdr_ << "  inline " << type << " " << name << "(int i) const;\n";
+    hdr_ << "  inline void set_" << name << "(int i, " << type
+         << " value);\n\n";
+  } else {
+    hdr_ << "  inline " << type << " " << name << "() const;\n";
+    hdr_ << "  inline void set_" << name << "(" << type << " value);\n\n";
+  }
 
   // Generate implementation in inline header.
   inl_ << "template <class D, class P>\n";
-  inl_ << type << " " << gen_name_ << "<D, P>::" << name << "() const {\n";
-  inl_ << "  return this->template ReadField<" << type << ">(" << offset
-       << ");\n";
+  inl_ << type << " " << gen_name_ << "<D, P>::" << name << "(";
+  if (f.index) {
+    inl_ << "int i";
+  }
+  inl_ << ") const {\n";
+  if (f.index) {
+    inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
+    inl_ << "  return this->template ReadField<" << type << ">(offset);\n";
+  } else {
+    inl_ << "  return this->template ReadField<" << type << ">(" << offset
+         << ");\n";
+  }
   inl_ << "}\n";
 
   inl_ << "template <class D, class P>\n";
-  inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(" << type
-       << " value) {\n";
-  inl_ << "  this->template WriteField<" << type << ">(" << offset
-       << ", value);\n";
+  inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(";
+  if (f.index) {
+    inl_ << "int i, ";
+  }
+  inl_ << type << " value) {\n";
+  if (f.index) {
+    inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
+    inl_ << "  this->template WriteField<" << type << ">(offset, value);\n";
+  } else {
+    inl_ << "  this->template WriteField<" << type << ">(" << offset
+         << ", value);\n";
+  }
   inl_ << "}\n\n";
 }
 
@@ -3463,20 +3595,36 @@ void CppClassGenerator::GenerateFieldAccessorForSmi(const Field& f) {
   const std::string offset = "k" + CamelifyString(name) + "Offset";
 
   // Generate declarations in header.
+  if (f.index) {
+    hdr_ << "  inline " << type << " " << name << "(int i) const;\n";
+    hdr_ << "  inline void set_" << name << "(int i, " << type
+         << " value);\n\n";
+  }
   hdr_ << "  inline " << type << " " << name << "() const;\n";
   hdr_ << "  inline void set_" << name << "(" << type << " value);\n\n";
 
   // Generate implementation in inline header.
   inl_ << "template <class D, class P>\n";
   inl_ << type << " " << gen_name_ << "<D, P>::" << name << "() const {\n";
-  inl_ << "  return TaggedField<Smi, " << offset << ">::load(*this);\n";
-  inl_ << "}\n";
+  if (f.index) {
+    inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
+    inl_ << "  return this->template ReadField<Smi>(" << offset << ");\n";
+    inl_ << "}\n";
+  } else {
+    inl_ << "  return TaggedField<Smi, " << offset << ">::load(*this);\n";
+    inl_ << "}\n";
+  }
 
   inl_ << "template <class D, class P>\n";
   inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(" << type
        << " value) {\n";
   inl_ << "  DCHECK(value.IsSmi());\n";
-  inl_ << "  WRITE_FIELD(*this, " << offset << ", value);\n";
+  if (f.index) {
+    inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
+    inl_ << "  WRITE_FIELD(*this, offset, value);\n";
+  } else {
+    inl_ << "  WRITE_FIELD(*this, " << offset << ", value);\n";
+  }
   inl_ << "}\n\n";
 }
 
@@ -3494,11 +3642,13 @@ void CppClassGenerator::GenerateFieldAccessorForObject(const Field& f) {
   if (!class_type && field_type != TypeOracle::GetObjectType()) {
     hdr_ << "  // Torque type: " << field_type->ToString() << "\n";
   }
-  hdr_ << "  inline " << type << " " << name << "() const;\n";
-  hdr_ << "  inline " << type << " " << name
-       << "(const Isolate* isolate) const;\n";
-  hdr_ << "  inline void set_" << name << "(" << type
-       << " value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);\n\n";
+
+  hdr_ << "  inline " << type << " " << name << "(" << (f.index ? "int i" : "")
+       << ") const;\n";
+  hdr_ << "  inline " << type << " " << name << "(const Isolate* isolates"
+       << (f.index ? ", int i" : "") << ") const;\n";
+  hdr_ << "  inline void set_" << name << "(" << (f.index ? "int i, " : "")
+       << type << " value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);\n\n";
 
   std::string type_check;
   for (const RuntimeType& runtime_type : field_type->GetRuntimeTypes()) {
@@ -3508,31 +3658,54 @@ void CppClassGenerator::GenerateFieldAccessorForObject(const Field& f) {
 
   // Generate implementation in inline header.
   inl_ << "template <class D, class P>\n";
-  inl_ << type << " " << gen_name_ << "<D, P>::" << name << "() const {\n";
+  inl_ << type << " " << gen_name_ << "<D, P>::" << name << "("
+       << (f.index ? "int i" : "") << ") const {\n";
   inl_ << "  const Isolate* isolate = GetIsolateForPtrCompr(*this);\n";
-  inl_ << "  return " << gen_name_ << "::" << name << "(isolate);\n";
+  inl_ << "  return " << gen_name_ << "::" << name << "(isolate"
+       << (f.index ? ", i" : "") << ");\n";
   inl_ << "}\n";
 
   inl_ << "template <class D, class P>\n";
   inl_ << type << " " << gen_name_ << "<D, P>::" << name
-       << "(const Isolate* isolate) const {\n";
+       << "(const Isolate* isolate" << (f.index ? ", int i" : "")
+       << ") const {\n";
+
   if (class_type) {
-    inl_ << "  return TaggedField<" << type << ", " << offset
-         << ">::load(isolate, *this);\n";
+    if (f.index) {
+      inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
+      inl_ << "  return " << type
+           << "::cast(RELAXED_READ_FIELD(*this, offset));\n";
+    } else {
+      inl_ << "  return TaggedField<" << type << ", " << offset
+           << ">::load(isolate, *this);\n";
+    }
   } else {
     // TODO(tebbi): load value as HeapObject when possible
-    inl_ << "  Object value = TaggedField<Object, " << offset
-         << ">::load(isolate, *this);\n";
-    inl_ << "  DCHECK(" << type_check << ");\n";
-    inl_ << "  return value;\n";
+    if (f.index) {
+      inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
+      inl_ << "  return Object::cast(RELAXED_READ_FIELD(*this, offset));\n";
+    } else {
+      inl_ << "  Object value = TaggedField<Object, " << offset
+           << ">::load(isolate, *this);\n";
+      inl_ << "  DCHECK(" << type_check << ");\n";
+      inl_ << "  return value;\n";
+    }
   }
   inl_ << "}\n";
 
   inl_ << "template <class D, class P>\n";
-  inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(" << type
-       << " value, WriteBarrierMode mode) {\n";
+  inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(";
+  if (f.index) {
+    inl_ << "int i, ";
+  }
+  inl_ << type << " value, WriteBarrierMode mode) {\n";
   inl_ << "  SLOW_DCHECK(" << type_check << ");\n";
-  inl_ << "  WRITE_FIELD(*this, " << offset << ", value);\n";
+  if (f.index) {
+    inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
+    inl_ << "  WRITE_FIELD(*this, offset, value);\n";
+  } else {
+    inl_ << "  WRITE_FIELD(*this, " << offset << ", value);\n";
+  }
   inl_ << "  CONDITIONAL_WRITE_BARRIER(*this, " << offset
        << ", value, mode);\n";
   inl_ << "}\n\n";
@@ -3545,11 +3718,16 @@ void ImplementationVisitor::GenerateClassDefinitions(
   std::stringstream header;
   std::stringstream inline_header;
   std::stringstream implementation;
+  std::stringstream factory_header;
+  std::stringstream factory_impl;
   std::string basename = "class-definitions-tq";
   std::string file_basename = output_directory + "/" + basename;
+  std::string factory_basename = "factory-tq";
+  std::string factory_file_basename = output_directory + "/" + factory_basename;
 
   {
     IncludeGuardScope header_guard(header, basename + ".h");
+    header << "#include \"src/objects/fixed-array.h\"\n";
     header << "#include \"src/objects/objects.h\"\n";
     header << "#include \"src/objects/smi.h\"\n";
     header << "#include \"torque-generated/field-offsets-tq.h\"\n";
@@ -3559,13 +3737,17 @@ void ImplementationVisitor::GenerateClassDefinitions(
     header << "using BuiltinPtr = Smi;\n\n";
 
     IncludeGuardScope inline_header_guard(inline_header, basename + "-inl.h");
-    inline_header << "#include \"torque-generated/class-definitions-tq.h\"\n\n";
+    inline_header << "#include \"torque-generated/class-definitions-tq.h\"\n";
+    inline_header
+        << "#include "
+           "\"torque-generated/objects-body-descriptors-tq-inl.h\"\n\n";
     inline_header << "#include \"src/objects/js-promise.h\"\n";
     inline_header << "#include \"src/objects/js-weak-refs.h\"\n";
     inline_header << "#include \"src/objects/module.h\"\n";
     inline_header << "#include \"src/objects/objects-inl.h\"\n";
     inline_header << "#include \"src/objects/script.h\"\n";
-    inline_header << "#include \"src/objects/shared-function-info.h\"\n\n";
+    inline_header << "#include \"src/objects/shared-function-info.h\"\n";
+    inline_header << "#include \"src/objects/tagged-field.h\"\n\n";
     IncludeObjectMacrosScope inline_header_macros(inline_header);
     NamespaceScope inline_header_namespaces(inline_header, {"v8", "internal"});
 
@@ -3593,6 +3775,17 @@ void ImplementationVisitor::GenerateClassDefinitions(
     NamespaceScope implementation_namespaces(implementation,
                                              {"v8", "internal"});
 
+    factory_impl << "#include \"src/heap/factory.h\"\n";
+    factory_impl << "#include \"src/heap/factory-inl.h\"\n";
+    factory_impl << "#include \"src/heap/heap.h\"\n";
+    factory_impl << "#include \"src/heap/heap-inl.h\"\n";
+    factory_impl << "#include \"src/execution/isolate.h\"\n\n";
+    factory_impl
+        << "#include "
+           "\"torque-generated/internal-class-definitions-tq-inl.h\"\n\n";
+    NamespaceScope factory_impl_namespaces(factory_impl, {"v8", "internal"});
+    factory_impl << "\n";
+
     // Generate forward declarations for every class.
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
@@ -3605,11 +3798,94 @@ void ImplementationVisitor::GenerateClassDefinitions(
         CppClassGenerator g(type, header, inline_header, implementation);
         g.GenerateClass();
       }
+      if (type->ShouldExportCppClass()) {
+        factory_header << "Handle<" << type->name() << "> New" << type->name()
+                       << "(";
+        factory_impl << "Handle<" << type->name() << "> Factory::New"
+                     << type->name() << "(";
+
+        auto hierarchy = type->GetHierarchy();
+        for (const AggregateType* aggregate_type : hierarchy) {
+          for (const Field& f : aggregate_type->fields()) {
+            if (f.name_and_type.name == "map") continue;
+            if (!f.index) {
+              std::string type_string = CppTypeNameForField(f);
+              factory_header << type_string << " " << f.name_and_type.name
+                             << ", ";
+              factory_impl << type_string << " " << f.name_and_type.name
+                           << ", ";
+            }
+          }
+        }
+
+        factory_header << "AllocationType allocation_type);\n";
+        factory_impl << "AllocationType allocation_type) {\n";
+
+        factory_impl << " int size = ";
+        const ClassType* super = type->GetSuperClass();
+        std::string gen_name = "TorqueGenerated" + type->name();
+        std::string gen_name_T =
+            gen_name + "<" + type->name() + ", " + super->name() + ">";
+        factory_impl << gen_name_T << "::SizeFor(";
+
+        bool first = true;
+        for (const AggregateType* aggregate_type : hierarchy) {
+          for (const Field& f : aggregate_type->fields()) {
+            if (f.index) {
+              if (!first) {
+                factory_impl << ", ";
+              }
+              auto field_name_and_type = ExtractSimpleFieldArraySize(
+                  *ClassType::cast(aggregate_type), *f.index);
+              if (!field_name_and_type) {
+                Error(f.pos,
+                      "cannot generate cpp class export for complex field");
+              }
+              factory_impl << field_name_and_type->name;
+              first = false;
+            }
+          }
+        }
+        factory_impl << ");\n";
+        factory_impl << "  ReadOnlyRoots roots(isolate());\n";
+        factory_impl << "  HeapObject result =\n";
+        factory_impl << "    "
+                        "isolate()->heap()->AllocateRawWith<Heap::kRetryOrFail>"
+                        "(size, allocation_type);\n";
+        factory_impl << "  result.set_map_after_allocation(roots."
+                     << SnakeifyString(type->name())
+                     << "_map(), SKIP_WRITE_BARRIER);\n";
+        factory_impl << "  Handle<" << type->name() << "> result_handle("
+                     << type->name() << "::cast(result), isolate());\n";
+
+        for (const AggregateType* aggregate_type : hierarchy) {
+          for (const Field& f : aggregate_type->fields()) {
+            if (f.name_and_type.name == "map") continue;
+            if (!f.index) {
+              factory_impl << "  result_handle->set_"
+                           << SnakeifyString(f.name_and_type.name) << "(";
+              if (f.name_and_type.type->IsSubtypeOf(
+                      TypeOracle::GetHeapObjectType())) {
+                factory_impl << "*" << f.name_and_type.name
+                             << ", SKIP_WRITE_BARRIER";
+              } else {
+                factory_impl << f.name_and_type.name;
+              }
+              factory_impl << ");\n";
+            }
+          }
+        }
+
+        factory_impl << "  return result_handle;\n";
+        factory_impl << "}\n\n";
+      }
     }
   }
   WriteFile(file_basename + ".h", header.str());
   WriteFile(file_basename + "-inl.h", inline_header.str());
   WriteFile(file_basename + ".cc", implementation.str());
+  WriteFile(factory_file_basename + ".h", factory_header.str());
+  WriteFile(factory_file_basename + ".cc", factory_impl.str());
 }
 
 namespace {
@@ -3626,8 +3902,17 @@ void GeneratePrintDefinitionsForClass(std::ostream& impl, const ClassType* type,
   for (const AggregateType* aggregate_type : hierarchy) {
     for (const Field& f : aggregate_type->fields()) {
       if (f.name_and_type.name == "map") continue;
-      impl << "  os << \"\\n - " << f.name_and_type.name << ": \" << "
-           << "Brief(this->" << f.name_and_type.name << "());\n";
+      if (f.index) {
+      } else {
+        if (aggregate_type == TypeOracle::GetFixedArrayBaseType() &&
+            f.name_and_type.name == "length") {
+          impl << "  os << \"\\n - " << f.name_and_type.name << ": \" << "
+               << "this->" << f.name_and_type.name << "();\n";
+        } else {
+          impl << "  os << \"\\n - " << f.name_and_type.name << ": \" << "
+               << "Brief(this->" << f.name_and_type.name << "());\n";
+        }
+      }
     }
   }
   impl << "  os << \"\\n\";\n";
@@ -3672,6 +3957,92 @@ void ImplementationVisitor::GeneratePrintDefinitions(
 
   std::string new_contents(impl.str());
   WriteFile(output_directory + "/" + file_name, new_contents);
+}
+
+namespace {}
+
+void ImplementationVisitor::GenerateBodyDescriptors(
+    const std::string& output_directory) {
+  std::string file_name = "objects-body-descriptors-tq-inl";
+  std::stringstream h_contents;
+  {
+    IncludeGuardScope include_guard(h_contents, file_name + ".h");
+
+    h_contents << "\n#include \"src/objects/objects-body-descriptors.h\"\n";
+    h_contents << "\n#include \"torque-generated/class-definitions-tq.h\"\n";
+
+    NamespaceScope h_namespaces(h_contents, {"v8", "internal"});
+
+    for (const TypeAlias* alias : GlobalContext::GetClasses()) {
+      const ClassType* type = ClassType::DynamicCast(alias->type());
+      std::string name = type->name();
+      if (!type->ShouldGenerateBodyDescriptor()) continue;
+
+      h_contents << "class " << name
+                 << "BodyDescriptor final : public BodyDescriptorBase {\n";
+
+      h_contents << " public:\n";
+
+      h_contents << "  static bool IsValidSlot(Map map, HeapObject obj, int "
+                    "offset) {\n";
+      h_contents << "   return offset < " << name
+                 << "::kEndOfStrongFieldsOffset;\n";
+      h_contents << "  }\n\n";
+
+      h_contents << "  template <typename ObjectVisitor>\n";
+      h_contents << "  static inline void IterateBody(Map map, HeapObject obj, "
+                    "int object_size, ObjectVisitor* v) {\n";
+      h_contents << "    if (" << name
+                 << "::kStartOfStrongFieldsOffset != " << name
+                 << "::kEndOfStrongFieldsOffset) {\n";
+      h_contents << "      IteratePointers(obj, " << name
+                 << "::kStartOfStrongFieldsOffset, " << name
+                 << "::kEndOfStrongFieldsOffset, v);\n";
+      h_contents << "    }\n";
+
+      h_contents << "    if (" << name
+                 << "::kStartOfWeakFieldsOffset != " << name
+                 << "::kEndOfWeakFieldsOffset) {\n";
+      h_contents << "      IterateCustomWeakPointers(obj, " << name
+                 << "::kStartOfWeakFieldsOffset, " << name
+                 << "::kEndOfWeakFieldsOffset, v);\n";
+      h_contents << "    }\n";
+
+      auto hierarchy = type->GetHierarchy();
+      for (const AggregateType* aggregate_type : hierarchy) {
+        for (const Field& field : aggregate_type->fields()) {
+          if (field.index) {
+            std::string indexed_field_name =
+                CamelifyString(field.name_and_type.name);
+            if (field.name_and_type.type->IsSubtypeOf(
+                    TypeOracle::GetTaggedType())) {
+              h_contents << "    BodyDescriptorBase::IteratePointers(obj, "
+                         << name << "::k" << indexed_field_name << "Offset, "
+                         << name << "::SizeFor(" << name
+                         << "::cast(obj)), v);\n";
+            } else {
+              Error(
+                  "generating body descriptors for non-tagged indexed fields "
+                  "isn't (yet) supported");
+            }
+          }
+        }
+      }
+
+      h_contents << "  }\n\n";
+
+      h_contents
+          << "  static inline int SizeOf(Map map, HeapObject raw_object) {\n";
+      h_contents << "    " << name << " object = " << name
+                 << "::cast(raw_object);\n";
+      h_contents << "    return " << name << "::SizeFor(object);\n";
+      h_contents << "  }\n\n";
+
+      h_contents << "};\n";
+    }
+  }
+
+  WriteFile(output_directory + "/" + file_name + ".h", h_contents.str());
 }
 
 namespace {
