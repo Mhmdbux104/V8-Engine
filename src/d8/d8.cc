@@ -1154,6 +1154,74 @@ void Shell::PerformanceNow(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
 }
 
+namespace {
+
+Local<String> NewStringFromUtf8(Isolate* isolate, const char* str) {
+  return String::NewFromUtf8(isolate, str, NewStringType::kNormal)
+      .ToLocalChecked();
+}
+
+Local<Object> NewMeasureMemoryResult(Local<Context> context, size_t size,
+                                     size_t unattributed) {
+  Isolate* isolate = context->GetIsolate();
+  Local<Object> result = Object::New(isolate);
+  Local<Array> array = Array::New(isolate, 2);
+  array
+      ->Set(context, v8::Number::New(isolate, 0),
+            v8::Number::New(isolate, size))
+      .FromJust();
+  array
+      ->Set(context, v8::Number::New(isolate, 1),
+            v8::Number::New(isolate, size + unattributed))
+      .FromJust();
+  result
+      ->Set(context, NewStringFromUtf8(isolate, "jsMemoryEstimate"),
+            v8::Number::New(isolate, size))
+      .FromJust();
+  result->Set(context, NewStringFromUtf8(isolate, "jsMemoryRange"), array)
+      .FromJust();
+  return result;
+}
+
+void ResolveMeasureMemoryPromise(
+    Local<v8::Promise::Resolver> promise_resolver, v8::MeasureMemoryMode mode,
+    const std::vector<std::pair<Local<Context>, size_t>>& context_sizes,
+    size_t unattributed) {
+  Local<Context> context = context_sizes[0].first;
+  Isolate* isolate = context->GetIsolate();
+  Context::Scope scope(context);
+  Local<Object> result = Object::New(isolate);
+  size_t total = 0;
+  for (auto cs : context_sizes) {
+    total += cs.second;
+  }
+  result
+      ->Set(context, NewStringFromUtf8(isolate, "total"),
+            NewMeasureMemoryResult(context, total, unattributed))
+      .FromJust();
+  if (mode == v8::MeasureMemoryMode::kDetailed) {
+    result
+        ->Set(context, NewStringFromUtf8(isolate, "current"),
+              NewMeasureMemoryResult(context, context_sizes[0].second,
+                                     unattributed))
+        .FromJust();
+    int length = static_cast<int>(context_sizes.size()) - 1;
+    Local<Array> array = Array::New(isolate, length);
+    for (int i = 0; i < length; i++) {
+      Local<Number> index = v8::Number::New(isolate, i);
+      array
+          ->Set(context, index,
+                NewMeasureMemoryResult(context, context_sizes[i + 1].second,
+                                       unattributed))
+          .FromJust();
+    }
+    result->Set(context, NewStringFromUtf8(isolate, "other"), array).FromJust();
+  }
+  promise_resolver->Resolve(context, result).FromJust();
+}
+
+}  // namespace
+
 // performance.measureMemory() implements JavaScript Memory API proposal.
 // See https://github.com/ulan/javascript-agent-memory/blob/master/explainer.md.
 void Shell::PerformanceMeasureMemory(
@@ -1170,9 +1238,13 @@ void Shell::PerformanceMeasureMemory(
       mode = v8::MeasureMemoryMode::kDetailed;
     }
   }
-  v8::MaybeLocal<v8::Promise> result =
-      args.GetIsolate()->MeasureMemory(context, mode);
-  args.GetReturnValue().Set(result.FromMaybe(v8::Local<v8::Promise>()));
+  Local<v8::Promise::Resolver> promise_resolver =
+      v8::Promise::Resolver::New(context).ToLocalChecked();
+  args.GetIsolate()->MeasureMemory(
+      context, promise_resolver, mode, v8::MeasureMemoryExecution::kEager,
+      [](Local<Context>, Local<Context>) { return true; },
+      ResolveMeasureMemoryPromise);
+  args.GetReturnValue().Set(promise_resolver->GetPromise());
 }
 
 // Realm.current() returns the index of the currently active realm.

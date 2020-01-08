@@ -8608,11 +8608,22 @@ bool Isolate::GetHeapCodeAndMetadataStatistics(
 
 v8::MaybeLocal<v8::Promise> Isolate::MeasureMemory(
     v8::Local<v8::Context> context, MeasureMemoryMode mode) {
+  return v8::MaybeLocal<v8::Promise>();
+}
+
+bool Isolate::MeasureMemory(
+    Local<Context> context, Local<Promise::Resolver> promise_resolver,
+    MeasureMemoryMode mode, MeasureMemoryExecution execution,
+    MeasureMemoryContextCallback context_callback,
+    MeasureMemoryCompletionCallback completion_callback) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Handle<i::NativeContext> native_context =
       handle(Utils::OpenHandle(*context)->native_context(), isolate);
-  return v8::Utils::PromiseToLocal(
-      isolate->heap()->MeasureMemory(native_context, mode));
+  i::Handle<i::JSPromise> js_promise =
+      i::Handle<i::JSPromise>::cast(Utils::OpenHandle(*promise_resolver));
+  return isolate->heap()->MeasureMemory(native_context, js_promise, mode,
+                                        execution, context_callback,
+                                        completion_callback);
 }
 
 void Isolate::GetStackSample(const RegisterState& state, void** frames,

@@ -873,6 +873,11 @@ DEFINE_BOOL(incremental_marking, true, "use incremental marking")
 DEFINE_BOOL(incremental_marking_wrappers, true,
             "use incremental marking for marking wrappers")
 DEFINE_BOOL(trace_unmapper, false, "Trace the unmapping")
+DEFINE_BOOL(trace_per_context_marking_worklist, false,
+            "print the result of marking using per-context worklist")
+DEFINE_IMPLICATION(trace_per_context_marking_worklist,
+                   stress_per_context_marking_worklist)
+DEFINE_BOOL(trace_measure_memory, false, "trace measure memory requests")
 DEFINE_BOOL(parallel_scavenge, true, "parallel scavenge")
 DEFINE_BOOL(trace_parallel_scavenge, false, "trace parallel scavenge")
 DEFINE_BOOL(write_protect_code_memory, true, "write protect code memory")
