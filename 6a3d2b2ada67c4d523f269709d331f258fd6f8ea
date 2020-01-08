@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "46c8faa3_470ca72f",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-08T06:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4801ca5_ed097ef9",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a0a6ce7_f32a1290",
         "filename": "src/builtins/array-from.tq",
         "patchSetId": 1
@@ -104,6 +122,24 @@
       "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b95c1542_e956e511",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-08T06:39:22Z",
+      "side": 1,
+      "message": "I meant 2 helpers, one used here, one below.. but I guess it\u0027s a matter of taste and others would perhaps ask for single-use helpers to be inlined, up to you..",
+      "parentUuid": "b0a1275a_4dd349f6",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -315,6 +351,24 @@
       "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0744dbfe_10bfee72",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-08T06:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9316461c_9bbdcea7",
+      "revId": "6a3d2b2ada67c4d523f269709d331f258fd6f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
