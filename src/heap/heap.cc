@@ -3779,6 +3779,18 @@ void Heap::RemoveNearHeapLimitCallback(v8::NearHeapLimitCallback callback,
   UNREACHABLE();
 }
 
+void Heap::ReleaseArrayBufferExtensions() {
+  ArrayBufferExtension* current = array_buffer_extensions_;
+
+  while (current) {
+    ArrayBufferExtension* next = current->next();
+    delete current;
+    current = next;
+  }
+
+  array_buffer_extensions_ = nullptr;
+}
+
 void Heap::AutomaticallyRestoreInitialHeapLimit(double threshold_percent) {
   initial_max_old_generation_size_threshold_ =
       initial_max_old_generation_size_ * threshold_percent;
@@ -5237,6 +5249,8 @@ void Heap::TearDown() {
     Verify();
   }
 #endif
+
+  ReleaseArrayBufferExtensions();
 
   UpdateMaximumCommitted();
 
