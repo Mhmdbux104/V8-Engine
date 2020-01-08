@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76627d6e_396a7742",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4984,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-08T16:20:04Z",
+      "side": 1,
+      "message": "Please add DisallowHeapAllocationScope",
+      "range": {
+        "startLine": 4984,
+        "startChar": 2,
+        "endLine": 4984,
+        "endChar": 40
+      },
+      "revId": "2d049e646af0f80fcace54f8e16c1f5205796911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d2831d_c4c50a7c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5311,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-08T16:20:04Z",
+      "side": 1,
+      "message": "Nit: move this to line 5301 in \"if (lit-\u003eShouldEagerCompile())\" branch and make \"else\" branch unconditional?",
+      "range": {
+        "startLine": 5311,
+        "startChar": 2,
+        "endLine": 5311,
+        "endChar": 40
+      },
+      "revId": "2d049e646af0f80fcace54f8e16c1f5205796911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
