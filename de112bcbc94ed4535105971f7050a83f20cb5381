@@ -22,6 +22,30 @@
       "revId": "de112bcbc94ed4535105971f7050a83f20cb5381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fad64ea_43294c94",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-08T13:31:59Z",
+      "side": 1,
+      "message": "That\u0027s true. I think it wasn\u0027t failing on CQ since we are not testing for that configuration.",
+      "parentUuid": "5edb8cdc_7cb0d49a",
+      "range": {
+        "startLine": 473,
+        "startChar": 16,
+        "endLine": 473,
+        "endChar": 45
+      },
+      "revId": "de112bcbc94ed4535105971f7050a83f20cb5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
