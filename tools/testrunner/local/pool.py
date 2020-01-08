@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from multiprocessing import Process, Queue
 import os
 import signal
+import subprocess
 import time
 import traceback
 
@@ -19,6 +20,7 @@ except ImportError:
   from Queue import Empty  # Python 2
 
 from . import command
+from . import utils
 
 
 def setup_testing():
@@ -242,6 +244,13 @@ class Pool():
     hard timeout is reached.
     """
     self.abort_now = True
+
+  def _terminate_processes(self):
+    for p in self.processes:
+      if utils.isWindows():
+        command.taskkill_windows(p, verbose=True, force=False)
+      else:
+        os.kill(p.pid, signal.SIGTERM)
 
   def _terminate(self):
     """Terminates execution and cleans up the queues.
