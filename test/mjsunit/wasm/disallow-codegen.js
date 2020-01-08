@@ -21,7 +21,7 @@ let buffer = (function CreateBuffer() {
 %DisallowCodegenFromStrings(true);
 %DisallowWasmCodegen(true);
 
-async function SyncTestOk() {
+function SyncTestOk() {
   print('sync module compile (ok)...');
   %DisallowCodegenFromStrings(false);
   %DisallowWasmCodegen(false);
@@ -29,20 +29,7 @@ async function SyncTestOk() {
   assertInstanceof(module, WebAssembly.Module);
 }
 
-async function SyncTestFail() {
-  print('sync module compile (fail)...');
-  %DisallowCodegenFromStrings(true);
-  %DisallowWasmCodegen(false);
-  try {
-    let module = new WebAssembly.Module(buffer);
-    assertUnreachable();
-  } catch (e) {
-    print("  " + e);
-    assertInstanceof(e, WebAssembly.CompileError);
-  }
-}
-
-async function SyncTestWasmFail(disallow_codegen) {
+function SyncTestWasmFail(disallow_codegen) {
   print('sync wasm module compile (fail)...');
   %DisallowCodegenFromStrings(disallow_codegen);
   %DisallowWasmCodegen(true);
@@ -72,32 +59,6 @@ async function AsyncTestWithInstantiateOk() {
   assertPromiseResult(
       promise,
       module => assertInstanceof(module.instance, WebAssembly.Instance));
-}
-
-async function AsyncTestFail() {
-  print('async module compile (fail)...');
-  %DisallowCodegenFromStrings(true);
-  %DisallowWasmCodegen(false);
-  try {
-    let m = await WebAssembly.compile(buffer);
-    assertUnreachable();
-  } catch (e) {
-    print("  " + e);
-    assertInstanceof(e, WebAssembly.CompileError);
-  }
-}
-
-async function AsyncTestWithInstantiateFail() {
-  print('async module instantiate (fail)...');
-  %DisallowCodegenFromStrings(true);
-  %DisallowWasmCodegen(false);
-  try {
-    let m = await WebAssembly.instantiate(buffer);
-    assertUnreachable();
-  } catch (e) {
-    print("  " + e);
-    assertInstanceof(e, WebAssembly.CompileError);
-  }
 }
 
 async function AsyncTestWasmFail(disallow_codegen) {
@@ -137,7 +98,7 @@ async function StreamingTestOk() {
     return;
   }
   let promise = WebAssembly.compileStreaming(buffer);
-  assertPromiseResult(
+  await assertPromiseResult(
     promise, module => assertInstanceof(module, WebAssembly.Module));
 }
 
@@ -181,21 +142,17 @@ async function StreamingTestWasmFail(disallow_codegen) {
 }
 
 async function RunAll() {
-  await SyncTestOk();
-  await SyncTestFail();
-  await AsyncTestOk();
-  await AsyncTestWithInstantiateOk();
-  await AsyncTestFail();
-  await AsyncTestWithInstantiateFail();
+  SyncTestOk();
+  AsyncTestOk();
   await StreamingTestOk();
   await StreamingTestFail();
 
   disallow_codegen = false;
   for (count = 0; count < 2; ++count) {
     SyncTestWasmFail(disallow_codegen);
-    AsyncTestWasmFail(disallow_codegen);
-    AsyncTestWasmWithInstantiateFail(disallow_codegen);
-    StreamingTestWasmFail(disallow_codegen)
+    await AsyncTestWasmFail(disallow_codegen);
+    await AsyncTestWasmWithInstantiateFail(disallow_codegen);
+    await StreamingTestWasmFail(disallow_codegen)
     disallow_codegen = true;
   }
 }
