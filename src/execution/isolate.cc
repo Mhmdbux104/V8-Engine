@@ -3971,17 +3971,35 @@ void Isolate::ClearKeptObjects() { heap()->ClearKeptObjects(); }
 
 void Isolate::SetHostCleanupFinalizationGroupCallback(
     HostCleanupFinalizationGroupCallback callback) {
+  DCHECK(GetFinalizationGroupCleanupPolicy() ==
+         v8::FinalizationGroupCleanupPolicy::kExplicit);
   host_cleanup_finalization_group_callback_ = callback;
 }
 
 void Isolate::RunHostCleanupFinalizationGroupCallback(
     Handle<JSFinalizationGroup> fg) {
+  DCHECK(GetFinalizationGroupCleanupPolicy() ==
+         v8::FinalizationGroupCleanupPolicy::kExplicit);
   if (host_cleanup_finalization_group_callback_ != nullptr) {
     v8::Local<v8::Context> api_context =
         v8::Utils::ToLocal(handle(Context::cast(fg->native_context()), this));
     host_cleanup_finalization_group_callback_(api_context,
                                               v8::Utils::ToLocal(fg));
   }
+}
+
+void Isolate::SetFinalizationGroupCleanupPolicy(
+    v8::FinalizationGroupCleanupPolicy policy) {
+  if (policy == v8::FinalizationGroupCleanupPolicy::kAuto &&
+      !V8::GetCurrentPlatform()
+           ->GetForegroundTaskRunner(reinterpret_cast<v8::Isolate*>(this))
+           ->NonNestableTasksEnabled()) {
+    FATAL(
+        "Automatic running of FinalizationGroup cleanup callbacks requires "
+        "V8::GetCurrentPlatform()->GetForegroundTaskRunner()->"
+        "NonNestableTasksEnabled() to be true.");
+  }
+  finalization_group_cleanup_policy_ = policy;
 }
 
 void Isolate::SetHostImportModuleDynamicallyCallback(

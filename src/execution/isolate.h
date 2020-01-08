@@ -1390,6 +1390,11 @@ class Isolate final : private HiddenFactory {
   void SetHostCleanupFinalizationGroupCallback(
       HostCleanupFinalizationGroupCallback callback);
   void RunHostCleanupFinalizationGroupCallback(Handle<JSFinalizationGroup> fg);
+  void SetFinalizationGroupCleanupPolicy(
+      v8::FinalizationGroupCleanupPolicy policy);
+  v8::FinalizationGroupCleanupPolicy GetFinalizationGroupCleanupPolicy() const {
+    return finalization_group_cleanup_policy_;
+  }
 
   void SetHostImportModuleDynamicallyCallback(
       HostImportModuleDynamicallyCallback callback);
@@ -1828,6 +1833,8 @@ class Isolate final : private HiddenFactory {
   // predefined set of data as crash keys to be used in postmortem debugging
   // in case of a crash.
   AddCrashKeyCallback add_crash_key_callback_ = nullptr;
+
+  v8::FinalizationGroupCleanupPolicy finalization_group_cleanup_policy_;
 
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.

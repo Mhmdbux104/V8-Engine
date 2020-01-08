@@ -1084,6 +1084,40 @@ void Heap::DeoptMarkedAllocationSites() {
   Deoptimizer::DeoptimizeMarkedCode(isolate_);
 }
 
+class FinalizationGroupCleanupTask : public Task {
+ public:
+  FinalizationGroupCleanupTask(
+      Isolate* isolate, v8::Global<v8::FinalizationGroup> finalization_group)
+      : isolate_(isolate), finalization_group_(std::move(finalization_group)) {}
+
+  ~FinalizationGroupCleanupTask() override = default;
+
+  FinalizationGroupCleanupTask(const FinalizationGroupCleanupTask&) = delete;
+  void operator=(const FinalizationGroupCleanupTask&) = delete;
+
+ private:
+  void Run() override;
+
+  Isolate* isolate_;
+  v8::Global<v8::FinalizationGroup> finalization_group_;
+};
+
+void FinalizationGroupCleanupTask::Run() {
+  HandleScope handle_scope(isolate_);
+  v8::Local<v8::FinalizationGroup> finalization_group =
+      finalization_group_.Get(reinterpret_cast<v8::Isolate*>(isolate_));
+  Handle<JSFinalizationGroup> i_finalization_group =
+      Utils::OpenHandle(*finalization_group);
+  Handle<Context> context(Context::cast(i_finalization_group->native_context()),
+                          isolate_);
+  v8::Context::Scope context_scope(v8::Utils::ToLocal(context));
+  // Automatically scheduled FinalizationGroup cleanup functions are invoked
+  // from an empty JS stack, so exceptions are not catchable. Uncaught
+  // exceptions are reported via the message handler.
+  if (v8::FinalizationGroup::Cleanup(finalization_group).IsNothing()) {
+    isolate_->clear_pending_exception();
+  }
+}
 
 void Heap::GarbageCollectionEpilogue() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE);
@@ -1181,17 +1215,25 @@ void Heap::GarbageCollectionEpilogue() {
   }
 
   if (FLAG_harmony_weak_refs) {
-    HandleScope handle_scope(isolate());
-    while (!isolate()->heap()->dirty_js_finalization_groups().IsUndefined(
-        isolate())) {
-      Handle<JSFinalizationGroup> finalization_group(
-          JSFinalizationGroup::cast(
-              isolate()->heap()->dirty_js_finalization_groups()),
-          isolate());
-      isolate()->heap()->set_dirty_js_finalization_groups(
-          finalization_group->next());
-      finalization_group->set_next(ReadOnlyRoots(isolate()).undefined_value());
-      isolate()->RunHostCleanupFinalizationGroupCallback(finalization_group);
+    if (isolate()->GetFinalizationGroupCleanupPolicy() ==
+        v8::FinalizationGroupCleanupPolicy::kAuto) {
+      v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate());
+      auto taskrunner =
+          V8::GetCurrentPlatform()->GetForegroundTaskRunner(v8_isolate);
+      DCHECK(taskrunner->NonNestableTasksEnabled());
+      Handle<JSFinalizationGroup> finalization_group;
+      while (TakeOneDirtyJSFinalizationGroup().ToHandle(&finalization_group)) {
+        v8::Global<v8::FinalizationGroup> global_finalization_group(
+            v8_isolate, v8::Utils::ToLocal(finalization_group));
+        taskrunner->PostNonNestableTask(
+            std::make_unique<FinalizationGroupCleanupTask>(
+                isolate(), std::move(global_finalization_group)));
+      }
+    } else {
+      Handle<JSFinalizationGroup> finalization_group;
+      while (TakeOneDirtyJSFinalizationGroup().ToHandle(&finalization_group)) {
+        isolate()->RunHostCleanupFinalizationGroupCallback(finalization_group);
+      }
     }
   }
 }
@@ -5931,6 +5973,17 @@ void Heap::AddDirtyJSFinalizationGroup(
   set_dirty_js_finalization_groups(finalization_group);
   // Roots are rescanned after objects are moved, so no need to record a slot
   // for the root pointing to the first JSFinalizationGroup.
+}
+
+MaybeHandle<JSFinalizationGroup> Heap::TakeOneDirtyJSFinalizationGroup() {
+  if (!dirty_js_finalization_groups().IsUndefined(isolate())) {
+    Handle<JSFinalizationGroup> finalization_group(
+        JSFinalizationGroup::cast(dirty_js_finalization_groups()), isolate());
+    set_dirty_js_finalization_groups(finalization_group->next());
+    finalization_group->set_next(ReadOnlyRoots(isolate()).undefined_value());
+    return finalization_group;
+  }
+  return MaybeHandle<JSFinalizationGroup>();
 }
 
 void Heap::KeepDuringJob(Handle<JSReceiver> target) {

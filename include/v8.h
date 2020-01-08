@@ -5903,7 +5903,7 @@ class V8_EXPORT FinalizationGroup : public Object {
   /**
    * Runs the cleanup callback of the given FinalizationGroup.
    *
-   * V8 will inform the embedder that there are finalizer callbacks be
+   * When V8 will inform the embedder that there are finalizer callbacks be
    * called through HostCleanupFinalizationGroupCallback.
    *
    * HostCleanupFinalizationGroupCallback should schedule a task to
@@ -8033,6 +8033,25 @@ struct DeserializeInternalFieldsCallback {
 };
 typedef DeserializeInternalFieldsCallback DeserializeEmbedderFieldsCallback;
 
+/**
+ * Policy for running FinalizationGroups' cleanup functions:
+ *   - explicit: V8 will inform the embedder of FinalizationGroups that should
+ *     have their cleanup functions called via the callback set by
+ *     Isolate::SetHostCleanupFinalizationGroupCallback, and the embedder is
+ *     responsible for invoking FinalizationGroup::Cleanup on those finalization
+ *     groups in such a way that does not interrupt synchronous JavaScript
+ *     execution;
+ *   - auto: cleanup functions are called automatically via non-nestable tasks
+ *     scheduled by the GC.
+ *
+ * The auto mode requires V8::GetCurrentPlatform()
+ *                            ->GetForegroundTaskRunner()
+ *                            ->NonNestableTasksEnabled() to be true.
+ *
+ * The default mode is auto.
+ */
+enum class FinalizationGroupCleanupPolicy { kExplicit, kAuto };
+
 enum class MeasureMemoryMode { kSummary, kDetailed };
 
 /**
@@ -8059,7 +8078,9 @@ class V8_EXPORT Isolate {
           array_buffer_allocator_shared(),
           external_references(nullptr),
           allow_atomics_wait(true),
-          only_terminate_in_safe_scope(false) {}
+          only_terminate_in_safe_scope(false),
+          finalization_group_cleanup_policy(
+              FinalizationGroupCleanupPolicy::kAuto) {}
 
     /**
      * Allows the host application to provide the address of a function that is
@@ -8123,6 +8144,11 @@ class V8_EXPORT Isolate {
      * Termination is postponed when there is no active SafeForTerminationScope.
      */
     bool only_terminate_in_safe_scope;
+
+    /**
+     * Policy for running FinalizationGroup cleanup callbacks.
+     */
+    FinalizationGroupCleanupPolicy finalization_group_cleanup_policy;
   };
 
 
