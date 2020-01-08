@@ -500,9 +500,14 @@ bool MarkCompactCollector::StartCompaction() {
 }
 
 void MarkCompactCollector::StartMarking() {
-  std::vector<Address> contexts;
+  std::vector<Address> contexts =
+      heap()->memory_measurement()->StartProcessing();
   if (FLAG_stress_per_context_marking_worklist) {
-    contexts = heap()->FindNativeContexts();
+    contexts.clear();
+    HandleScope handle_scope(heap()->isolate());
+    for (auto context : heap()->FindAllNativeContexts()) {
+      contexts.push_back(context->ptr());
+    }
   }
   marking_worklists_holder()->CreateContextWorklists(contexts);
   marking_worklists_ = std::make_unique<MarkingWorklists>(
@@ -892,6 +897,7 @@ void MarkCompactCollector::Finish() {
   marking_visitor_.reset();
   marking_worklists_.reset();
   marking_worklists_holder_.ReleaseContextWorklists();
+  heap()->memory_measurement()->FinishProcessing(native_context_stats_);
   native_context_stats_.Clear();
 
   CHECK(weak_objects_.current_ephemerons.IsEmpty());
@@ -1806,7 +1812,7 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
     Map map = object.map();
     if (is_per_context_mode) {
       Address context;
-      if (native_context_inferrer_.Infer(map, object, &context)) {
+      if (native_context_inferrer_.Infer(isolate(), map, object, &context)) {
         marking_worklists()->SwitchToContext(context);
       }
     }
