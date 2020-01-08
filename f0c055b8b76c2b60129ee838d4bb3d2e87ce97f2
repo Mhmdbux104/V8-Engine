@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0576cdce_786fb5c9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "nit: please update this comment too. (Or drop it; it doesn\u0027t really add any information.)",
+      "range": {
+        "startLine": 5478,
+        "startChar": 31,
+        "endLine": 5478,
+        "endChar": 52
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e690bb7_589900d3",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "Is there a particular benefit to this opportunistic narrowing of the type? If we\u0027re calling a function that expects e.g. an anyref, would it even notice if the incoming WasmValue has type nullref?",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 66
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2311d3_2c07cffb",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "nit: we know that this is wasm::kWasmNullRef at this point.",
+      "range": {
+        "startLine": 253,
+        "startChar": 55,
+        "endLine": 253,
+        "endChar": 71
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9c4f63_1845b80e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "I\u0027m surprised by this check. Is it not guaranteed that wasm_rets[i].type() \u003d\u003d sig-\u003eGetReturn(i) ?",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 54
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70199b86_d0d85b32",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "Is there a reason this case is handled separately? AFAICS other parts of this patch specifically ensure that `*wasm_rets[i].to_anyref()` would work just fine for nullref values/types.",
+      "range": {
+        "startLine": 315,
+        "startChar": 6,
+        "endLine": 315,
+        "endChar": 30
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc0d5ca_8f0dfddf",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "Let\u0027s be efficient and write `own\u003cRef\u003e()` directly.",
+      "range": {
+        "startLine": 1455,
+        "startChar": 25,
+        "endLine": 1456,
+        "endChar": 63
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd85fb78_15b361fb",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "Does this need updating maybe?",
+      "range": {
+        "startLine": 1174,
+        "startChar": 4,
+        "endLine": 1175,
+        "endChar": 52
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85f2e85_4e44d9da",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "While you\u0027re here, please spell out the two remaining enum values here...",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 14
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce00efc4_975a918b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "...and here, and then the compiler will tell you that this switch-statement needs kWasmNullRef support as well ;-)",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 13
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9f3677_95f52c74",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "same here, and twice more below.",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 13
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6efbbd_b24de144",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "Why do we need to treat nullref specially here, but funcref and exnref can both be treated as anyref?",
+      "range": {
+        "startLine": 1470,
+        "startChar": 46,
+        "endLine": 1470,
+        "endChar": 72
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a054d35_b86bcdad",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "Why this change? I don\u0027t think the code below creates any handles, and setting up a HandleScope is not free.",
+      "range": {
+        "startLine": 3129,
+        "startChar": 10,
+        "endLine": 3129,
+        "endChar": 65
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477a93e5_8017f666",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-08T19:56:32Z",
+      "side": 1,
+      "message": "This isn\u0027t quite enough. The spec [1] says:\n\n\u003e 8. If type is nullref,\n\u003e   1. If v is not null, throw error.\n\nSo you need something like:\n\n  if (!Utils::OpenHandle(*args[0])-\u003eIsNull()) {\n    thrower.TypeError(\"...\");\n    return;\n  }\n\n[1] https://webassembly.github.io/reference-types/js-api/index.html#towebassemblyvalue",
+      "range": {
+        "startLine": 1868,
+        "startChar": 6,
+        "endLine": 1868,
+        "endChar": 62
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
