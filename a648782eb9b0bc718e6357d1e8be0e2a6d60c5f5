@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "6e84f979_dd14bafd",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7997,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-08T09:54:40Z",
+      "side": 1,
+      "message": "Is there any reason we can\u0027t make a non-nestable task runner a required part of the V8 platform?\n\nI\u0027m very skeptical that the explicit mode is at all useful - it seems like it would be easier to build an non-nestable task runner (or use one provided by default platform) than build a system in the embedder that periodically calls the cleanup callback.",
+      "parentUuid": "46138240_73df56fe",
+      "range": {
+        "startLine": 7997,
+        "startChar": 7,
+        "endLine": 7997,
+        "endChar": 47
+      },
+      "revId": "a648782eb9b0bc718e6357d1e8be0e2a6d60c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf58219_752a08e3",
         "filename": "include/v8.h",
         "patchSetId": 2
