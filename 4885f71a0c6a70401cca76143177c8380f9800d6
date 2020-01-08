@@ -16,6 +16,24 @@
       "revId": "4885f71a0c6a70401cca76143177c8380f9800d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2d4c49_81c9955e",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-08T12:13:41Z",
+      "side": 1,
+      "message": "Just saw your comment now, you could add arch \u003d\u003d ia32, though I don\u0027t see what makes the test particularly flaky on win32 only.",
+      "parentUuid": "8bcb3717_0766e9b1",
+      "revId": "4885f71a0c6a70401cca76143177c8380f9800d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
