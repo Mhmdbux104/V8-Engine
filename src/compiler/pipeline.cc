@@ -1026,7 +1026,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   if (FLAG_turbo_loop_peeling) {
     compilation_info()->MarkAsLoopPeelingEnabled();
   }
-  if (FLAG_turbo_inlining) {
+  if (FLAG_turbo_inlining && !compilation_info()->awaiting_reoptimization()) {
     compilation_info()->MarkAsInliningEnabled();
   }
 
@@ -1321,6 +1321,9 @@ struct GraphBuilderPhase {
     }
     if (data->info()->is_bailout_on_uninitialized()) {
       flags |= BytecodeGraphBuilderFlag::kBailoutOnUninitialized;
+    }
+    if (data->info()->awaiting_reoptimization()) {
+      flags |= BytecodeGraphBuilderFlag::kAwaitingReoptimization;
     }
 
     JSFunctionRef closure(data->broker(), data->info()->closure());
