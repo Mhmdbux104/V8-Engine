@@ -425,10 +425,16 @@ class LiftoffAssembler : public TurboAssembler {
   inline void LoadTaggedPointer(Register dst, Register src_addr,
                                 Register offset_reg, uint32_t offset_imm,
                                 LiftoffRegList pinned);
+  inline void AtomicLoad(LiftoffRegister dst, Register src_addr,
+                         Register offset_reg, uint32_t offset_imm,
+                         LoadType type, LiftoffRegList pinned);
   inline void Load(LiftoffRegister dst, Register src_addr, Register offset_reg,
                    uint32_t offset_imm, LoadType type, LiftoffRegList pinned,
                    uint32_t* protected_load_pc = nullptr,
                    bool is_load_mem = false);
+  inline void AtomicStore(Register dst_addr, Register offset_reg,
+                          uint32_t offset_imm, LiftoffRegister src,
+                          StoreType type, LiftoffRegList pinned);
   inline void Store(Register dst_addr, Register offset_reg, uint32_t offset_imm,
                     LiftoffRegister src, StoreType type, LiftoffRegList pinned,
                     uint32_t* protected_store_pc = nullptr,
