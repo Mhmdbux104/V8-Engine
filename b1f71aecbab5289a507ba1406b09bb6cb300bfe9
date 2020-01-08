@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0abe52e2_3af98b44",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-08T15:39:35Z",
+      "side": 1,
+      "message": "Phi[kRepTaggedSigned] could have as input both TaggedSigned or AnyTagged. If some of the AnyTagged gets compressed down to AnyCompressed this check fails.\nAs a reminder, TaggedSigned is always compressed in pointer compression since we are smi-corrupting.",
+      "range": {
+        "startLine": 630,
+        "startChar": 14,
+        "endLine": 638,
+        "endChar": 22
+      },
+      "revId": "b1f71aecbab5289a507ba1406b09bb6cb300bfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
