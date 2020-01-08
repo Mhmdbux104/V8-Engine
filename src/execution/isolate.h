@@ -1323,6 +1323,14 @@ class Isolate final : private HiddenFactory {
     return builtins_constants_table_builder() != nullptr;
   }
 
+  bool IsGeneratingEmbeddedBuiltinsForSimulator() const {
+    return generating_embedded_builtins_for_simulator_;
+  }
+
+  void SetGeneratingEmbeddedBuiltinsForSimulator() {
+    generating_embedded_builtins_for_simulator_ = true;
+  }
+
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder() const {
     return builtins_constants_table_builder_;
   }
@@ -1759,6 +1767,10 @@ class Isolate final : private HiddenFactory {
   v8::Isolate::UseCounterCallback use_counter_callback_ = nullptr;
 
   std::vector<Object> partial_snapshot_cache_;
+
+  // If true, the generated builtins are only meant to run inside the simulator
+  // and therefore we may generate simulator-specific instructions.
+  bool generating_embedded_builtins_for_simulator_ = false;
 
   // Used during builtins compilation to build the builtins constants table,
   // which is stored on the root list prior to serialization.

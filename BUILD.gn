@@ -1286,6 +1286,9 @@ template("run_mksnapshot") {
       "--target_os=$current_os",
       "--target_arch=$current_cpu",
 
+      # v8_current_cpu may differ from current_cpu if we have a simulator build.
+      "--v8_target_arch=$v8_current_cpu",
+
       "--embedded_src",
       rebase_path("$target_gen_dir/embedded${suffix}.S", root_build_dir),
     ]

@@ -257,6 +257,15 @@ int main(int argc, char** argv) {
       // Set code range such that relative jumps for builtins to
       // builtin calls in the snapshot are possible.
       i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+
+      // If target_arch and v8_target_arch differ, then we are generating code
+      // for the simulator *only*. Note that this is different from
+      // cross-compiling where we need to generate builtins that may run in
+      // either the simulator or real hardware.
+      if (strcmp(i::FLAG_target_arch, i::FLAG_v8_target_arch) != 0) {
+        i_isolate->SetGeneratingEmbeddedBuiltinsForSimulator();
+      }
+
       size_t code_range_size_mb =
           i::kMaximalCodeRangeSize == 0
               ? i::kMaxPCRelativeCodeRangeInMB

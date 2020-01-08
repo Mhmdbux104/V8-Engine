@@ -1328,6 +1328,9 @@ DEFINE_STRING(startup_blob, nullptr,
               "Write V8 startup blob file. (mksnapshot only)")
 DEFINE_STRING(target_arch, nullptr,
               "The mksnapshot target arch. (mksnapshot only)")
+DEFINE_STRING(v8_target_arch, nullptr,
+              "The mksnapshot V8 target arch, which will be different from the "
+              "target arch if running with a simulator. (mksnapshot only)")
 DEFINE_STRING(target_os, nullptr, "The mksnapshot target os. (mksnapshot only)")
 
 //
