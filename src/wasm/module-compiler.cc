@@ -379,12 +379,14 @@ class CompilationStateImpl {
   // Initialize compilation progress. Set compilation tiers to expect for
   // baseline and top tier compilation. Must be set before {AddCompilationUnits}
   // is invoked which triggers background compilation.
-  void InitializeCompilationProgress(bool lazy_module, int num_wrappers);
+  void InitializeCompilationProgress(bool lazy_module, int num_wrappers,
+                                     ExecutionTier tier = ExecutionTier::kNone);
 
   // Add the callback function to be called on compilation events. Needs to be
   // set before {AddCompilationUnits} is run to ensure that it receives all
   // events. The callback object must support being deleted from any thread.
   void AddCallback(CompilationState::callback_t);
+  void ClearCallback();
 
   // Inserts new functions to compile and kicks off compilation.
   void AddCompilationUnits(
@@ -749,6 +751,10 @@ class CompilationUnitBuilder {
                                  func_index, lazy_module));
 #endif
     tiering_units_.emplace_back(func_index, tiers.top_tier);
+  }
+
+  void AddBaselineUnit(int func_index) {
+    baseline_units_.emplace_back(func_index, ExecutionTier::kLiftoff);
   }
 
   bool Commit() {
@@ -1170,7 +1176,8 @@ int AddImportWrapperUnits(NativeModule* native_module,
   return static_cast<int>(keys.size());
 }
 
-void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module) {
+void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module,
+                                ExecutionTier tier = ExecutionTier::kNone) {
   CompilationStateImpl* compilation_state =
       Impl(native_module->compilation_state());
   const bool lazy_module = IsLazyModule(native_module->module());
@@ -1180,7 +1187,14 @@ void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module) {
 
   uint32_t start = module->num_imported_functions;
   uint32_t end = start + module->num_declared_functions;
+  bool is_recompilation = tier != ExecutionTier::kNone;
+  DCHECK_IMPLIES(is_recompilation, tier == ExecutionTier::kLiftoff);
   for (uint32_t func_index = start; func_index < end; func_index++) {
+    if (is_recompilation) {
+      // Support tier down to liftoff only for now.
+      builder.AddBaselineUnit(func_index);
+      continue;
+    }
     CompileStrategy strategy = GetCompileStrategy(
         module, native_module->enabled_features(), func_index, lazy_module);
     if (strategy == CompileStrategy::kLazy) {
@@ -1193,12 +1207,18 @@ void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module) {
       builder.AddUnits(func_index);
     }
   }
-  int num_import_wrappers = AddImportWrapperUnits(native_module, &builder);
-  int num_export_wrappers =
-      AddExportWrapperUnits(isolate, isolate->wasm_engine(), native_module,
-                            &builder, WasmFeatures::FromIsolate(isolate));
-  compilation_state->InitializeCompilationProgress(
-      lazy_module, num_import_wrappers + num_export_wrappers);
+
+  if (!is_recompilation) {
+    int num_import_wrappers = AddImportWrapperUnits(native_module, &builder);
+    int num_export_wrappers =
+        AddExportWrapperUnits(isolate, isolate->wasm_engine(), native_module,
+                              &builder, WasmFeatures::FromIsolate(isolate));
+    compilation_state->InitializeCompilationProgress(
+        lazy_module, num_import_wrappers + num_export_wrappers);
+  } else {
+    // We don't need to recompile import wrappers.
+    compilation_state->InitializeCompilationProgress(lazy_module, 0, tier);
+  }
   builder.Commit();
 }
 
@@ -1393,6 +1413,56 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
   isolate->wasm_engine()->LogOutstandingCodesForIsolate(isolate);
 
   return native_module;
+}
+
+void RecompileNativeModule(Isolate* isolate, NativeModule* native_module,
+                           ExecutionTier tier) {
+  // Turn on the {CanonicalHandleScope} so that the background threads can
+  // use the node cache.
+  CanonicalHandleScope canonical(isolate);
+
+  DCHECK_GE(kMaxInt, native_module->module()->num_declared_functions);
+
+  // Install a callback to notify us once background compilation finished, or
+  // compilation failed.
+  auto recompilation_finished_semaphore = std::make_shared<base::Semaphore>(0);
+  // The callback captures a shared ptr to the semaphore.
+  auto* compilation_state = Impl(native_module->compilation_state());
+  // Existing compilations can still be in progress so we ignore these event.
+  compilation_state->ClearCallback();
+
+  DCHECK(tier == ExecutionTier::kLiftoff);
+  compilation_state->AddCallback(
+      [recompilation_finished_semaphore](CompilationEvent event) {
+        if (event == CompilationEvent::kFinishedBaselineCompilation ||
+            event == CompilationEvent::kFailedCompilation) {
+          recompilation_finished_semaphore->Signal();
+        }
+      });
+  if (base::TimeTicks::IsHighResolution()) {
+    compilation_state->AddCallback(CompilationTimeCallback{
+        isolate->async_counters(), CompilationTimeCallback::kSynchronous});
+  }
+
+  // Initialize the compilation units and kick off background compile tasks.
+  InitializeCompilationUnits(isolate, native_module, tier);
+
+  auto baseline_only = kBaselineOnly;
+  // The main threads contributes to the compilation, except if we need
+  // deterministic compilation; in that case, the single background task will
+  // execute all compilation.
+  if (!NeedsDeterministicCompile()) {
+    while (ExecuteCompilationUnits(
+        compilation_state->background_compile_token(), isolate->counters(),
+        kMainThreadTaskId, baseline_only)) {
+      // Continue executing compilation units.
+    }
+  }
+
+  // Now wait until baseline compilation finished.
+  recompilation_finished_semaphore->Wait();
+  DCHECK(!compilation_state->failed());
+  compilation_state->PublishDetectedFeatures(isolate);
 }
 
 AsyncCompileJob::AsyncCompileJob(
@@ -2265,7 +2335,8 @@ void CompilationStateImpl::AbortCompilation() {
 }
 
 void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
-                                                         int num_wrappers) {
+                                                         int num_wrappers,
+                                                         ExecutionTier tier) {
   DCHECK(!failed());
   auto enabled_features = native_module_->enabled_features();
   auto* module = native_module_->module();
@@ -2273,6 +2344,12 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
   base::MutexGuard guard(&callbacks_mutex_);
   DCHECK_EQ(0, outstanding_baseline_units_);
   DCHECK_EQ(0, outstanding_top_tier_functions_);
+  bool is_recompilation = tier != ExecutionTier::kNone;
+  DCHECK_IMPLIES(is_recompilation, tier == ExecutionTier::kLiftoff);
+  if (is_recompilation) {
+    // Need to reset compilation progress.
+    compilation_progress_.clear();
+  }
   compilation_progress_.reserve(module->num_declared_functions);
   int start = module->num_imported_functions;
   int end = start + module->num_declared_functions;
@@ -2281,12 +2358,17 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
         module, compile_mode(), enabled_features, func_index);
     CompileStrategy strategy =
         GetCompileStrategy(module, enabled_features, func_index, lazy_module);
-
     bool required_for_baseline = strategy == CompileStrategy::kEager;
     bool required_for_top_tier = strategy != CompileStrategy::kLazy;
     DCHECK_EQ(required_for_top_tier,
               strategy == CompileStrategy::kEager ||
                   strategy == CompileStrategy::kLazyBaselineEagerTopTier);
+
+    if (is_recompilation) {
+      // Currently we only tier down to Liftoff here.
+      required_for_baseline = true;
+      required_for_top_tier = false;
+    }
 
     // Count functions to complete baseline and top tier compilation.
     if (required_for_baseline) outstanding_baseline_units_++;
@@ -2308,7 +2390,11 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
   DCHECK_IMPLIES(lazy_module, outstanding_baseline_units_ == 0);
   DCHECK_IMPLIES(lazy_module, outstanding_top_tier_functions_ == 0);
   DCHECK_LE(0, outstanding_baseline_units_);
-  DCHECK_LE(outstanding_baseline_units_, outstanding_top_tier_functions_);
+  DCHECK_IMPLIES(!is_recompilation, outstanding_baseline_units_ <=
+                                        outstanding_top_tier_functions_);
+  DCHECK_IMPLIES(
+      tier == ExecutionTier::kLiftoff,
+      outstanding_baseline_units_ >= 0 && 0 == outstanding_top_tier_functions_);
   outstanding_baseline_units_ += num_wrappers;
 
   // Trigger callbacks if module needs no baseline or top tier compilation. This
@@ -2330,6 +2416,11 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
 void CompilationStateImpl::AddCallback(CompilationState::callback_t callback) {
   base::MutexGuard callbacks_guard(&callbacks_mutex_);
   callbacks_.emplace_back(std::move(callback));
+}
+
+void CompilationStateImpl::ClearCallback() {
+  base::MutexGuard callbacks_guard(&callbacks_mutex_);
+  callbacks_.clear();
 }
 
 void CompilationStateImpl::AddCompilationUnits(
