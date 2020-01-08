@@ -264,13 +264,13 @@ Isolate* JSTypeHintLowering::isolate() const { return jsgraph()->isolate(); }
 BinaryOperationHint JSTypeHintLowering::GetBinaryOperationHint(
     FeedbackSlot slot) const {
   FeedbackSource source(feedback_vector(), slot);
-  return broker()->GetFeedbackForBinaryOperation(source);
+  return broker()->GetFeedbackForBinaryOperation(source, (flags() & kIsOsr));
 }
 
 CompareOperationHint JSTypeHintLowering::GetCompareOperationHint(
     FeedbackSlot slot) const {
   FeedbackSource source(feedback_vector(), slot);
-  return broker()->GetFeedbackForCompareOperation(source);
+  return broker()->GetFeedbackForCompareOperation(source, (flags() & kIsOsr));
 }
 
 JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceUnaryOperation(
@@ -568,7 +568,8 @@ Node* JSTypeHintLowering::TryBuildSoftDeopt(FeedbackSlot slot, Node* effect,
   if (!(flags() & kBailoutOnUninitialized)) return nullptr;
 
   FeedbackSource source(feedback_vector(), slot);
-  if (!broker()->FeedbackIsInsufficient(source)) return nullptr;
+  if (!broker()->FeedbackIsInsufficient(source, (flags() & kIsOsr)))
+    return nullptr;
 
   Node* deoptimize = jsgraph()->graph()->NewNode(
       jsgraph()->common()->Deoptimize(DeoptimizeKind::kSoft, reason,

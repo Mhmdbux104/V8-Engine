@@ -19,7 +19,7 @@ class JSHeapBroker;
 // ObjetRef-derived reference to refer to the heap data.
 class V8_EXPORT_PRIVATE JSHeapCopyReducer : public Reducer {
  public:
-  explicit JSHeapCopyReducer(JSHeapBroker* broker);
+  explicit JSHeapCopyReducer(JSHeapBroker* broker, bool is_osr);
 
   const char* reducer_name() const override { return "JSHeapCopyReducer"; }
 
@@ -29,6 +29,7 @@ class V8_EXPORT_PRIVATE JSHeapCopyReducer : public Reducer {
   JSHeapBroker* broker();
 
   JSHeapBroker* broker_;
+  bool is_osr_;
 };
 
 }  // namespace compiler

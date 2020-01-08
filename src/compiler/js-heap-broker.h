@@ -112,7 +112,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   void SetFeedback(FeedbackSource const& source,
                    ProcessedFeedback const* feedback);
   ProcessedFeedback const& GetFeedback(FeedbackSource const& source) const;
-  FeedbackSlotKind GetFeedbackSlotKind(FeedbackSource const& source) const;
+  FeedbackSlotKind GetFeedbackSlotKind(FeedbackSource const& source,
+                                       bool is_osr) const;
 
   // TODO(neis): Move these into serializer when we're always in the background.
   ElementAccessFeedback const& ProcessFeedbackMapsForElementAccess(
@@ -126,25 +127,26 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   // Binary, comparison and for-in hints can be fully expressed via
   // an enum. Insufficient feedback is signaled by <Hint enum>::kNone.
   BinaryOperationHint GetFeedbackForBinaryOperation(
-      FeedbackSource const& source);
+      FeedbackSource const& source, bool is_osr);
   CompareOperationHint GetFeedbackForCompareOperation(
-      FeedbackSource const& source);
-  ForInHint GetFeedbackForForIn(FeedbackSource const& source);
+      FeedbackSource const& source, bool is_osr);
+  ForInHint GetFeedbackForForIn(FeedbackSource const& source, bool is_osr);
 
-  ProcessedFeedback const& GetFeedbackForCall(FeedbackSource const& source);
+  ProcessedFeedback const& GetFeedbackForCall(FeedbackSource const& source,
+                                              bool is_osr);
   ProcessedFeedback const& GetFeedbackForGlobalAccess(
-      FeedbackSource const& source);
+      FeedbackSource const& source, bool is_osr);
   ProcessedFeedback const& GetFeedbackForInstanceOf(
-      FeedbackSource const& source);
+      FeedbackSource const& source, bool is_osr);
   ProcessedFeedback const& GetFeedbackForArrayOrObjectLiteral(
-      FeedbackSource const& source);
+      FeedbackSource const& source, bool is_osr);
   ProcessedFeedback const& GetFeedbackForRegExpLiteral(
-      FeedbackSource const& source);
+      FeedbackSource const& source, bool is_osr);
   ProcessedFeedback const& GetFeedbackForTemplateObject(
-      FeedbackSource const& source);
+      FeedbackSource const& source, bool is_osr);
   ProcessedFeedback const& GetFeedbackForPropertyAccess(
       FeedbackSource const& source, AccessMode mode,
-      base::Optional<NameRef> static_name);
+      base::Optional<NameRef> static_name, bool is_osr);
 
   ProcessedFeedback const& ProcessFeedbackForBinaryOperation(
       FeedbackSource const& source);
@@ -167,7 +169,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   ProcessedFeedback const& ProcessFeedbackForTemplateObject(
       FeedbackSource const& source);
 
-  bool FeedbackIsInsufficient(FeedbackSource const& source) const;
+  bool FeedbackIsInsufficient(FeedbackSource const& source, bool is_osr) const;
 
   base::Optional<NameRef> GetNameFeedback(FeedbackNexus const& nexus);
 

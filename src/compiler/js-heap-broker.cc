@@ -4035,13 +4035,13 @@ bool JSFunctionRef::serialized() const {
 
 JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
     TemplateObjectDescriptionRef description, FeedbackSource const& source,
-    SerializationPolicy policy) {
+    bool is_osr, SerializationPolicy policy) {
   // First, see if we have processed feedback from the vector, respecting
   // the serialization policy.
   ProcessedFeedback const& feedback =
       policy == SerializationPolicy::kSerializeIfNeeded
           ? broker()->ProcessFeedbackForTemplateObject(source)
-          : broker()->GetFeedbackForTemplateObject(source);
+          : broker()->GetFeedbackForTemplateObject(source, is_osr);
 
   if (!feedback.IsInsufficient()) {
     return feedback.AsTemplateObject().value();
@@ -4449,9 +4449,9 @@ ProcessedFeedback const& JSHeapBroker::GetFeedback(
   return *it->second;
 }
 
-FeedbackSlotKind JSHeapBroker::GetFeedbackSlotKind(
-    FeedbackSource const& source) const {
-  if (FLAG_concurrent_inlining) {
+FeedbackSlotKind JSHeapBroker::GetFeedbackSlotKind(FeedbackSource const& source,
+                                                   bool is_osr) const {
+  if (FLAG_concurrent_inlining && !is_osr) {
     ProcessedFeedback const& processed = GetFeedback(source);
     return processed.slot_kind();
   }
@@ -4459,8 +4459,9 @@ FeedbackSlotKind JSHeapBroker::GetFeedbackSlotKind(
   return nexus.kind();
 }
 
-bool JSHeapBroker::FeedbackIsInsufficient(FeedbackSource const& source) const {
-  return FLAG_concurrent_inlining
+bool JSHeapBroker::FeedbackIsInsufficient(FeedbackSource const& source,
+                                          bool is_osr) const {
+  return (FLAG_concurrent_inlining && !is_osr)
              ? GetFeedback(source).IsInsufficient()
              : FeedbackNexus(source.vector, source.slot).IsUninitialized();
 }
@@ -4657,25 +4658,28 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForCall(
 }
 
 BinaryOperationHint JSHeapBroker::GetFeedbackForBinaryOperation(
-    FeedbackSource const& source) {
+    FeedbackSource const& source, bool is_osr) {
   ProcessedFeedback const& feedback =
-      FLAG_concurrent_inlining ? GetFeedback(source)
-                               : ProcessFeedbackForBinaryOperation(source);
+      (FLAG_concurrent_inlining && !is_osr)
+          ? GetFeedback(source)
+          : ProcessFeedbackForBinaryOperation(source);
   return feedback.IsInsufficient() ? BinaryOperationHint::kNone
                                    : feedback.AsBinaryOperation().value();
 }
 
 CompareOperationHint JSHeapBroker::GetFeedbackForCompareOperation(
-    FeedbackSource const& source) {
+    FeedbackSource const& source, bool is_osr) {
   ProcessedFeedback const& feedback =
-      FLAG_concurrent_inlining ? GetFeedback(source)
-                               : ProcessFeedbackForCompareOperation(source);
+      (FLAG_concurrent_inlining && !is_osr)
+          ? GetFeedback(source)
+          : ProcessFeedbackForCompareOperation(source);
   return feedback.IsInsufficient() ? CompareOperationHint::kNone
                                    : feedback.AsCompareOperation().value();
 }
 
-ForInHint JSHeapBroker::GetFeedbackForForIn(FeedbackSource const& source) {
-  ProcessedFeedback const& feedback = FLAG_concurrent_inlining
+ForInHint JSHeapBroker::GetFeedbackForForIn(FeedbackSource const& source,
+                                            bool is_osr) {
+  ProcessedFeedback const& feedback = (FLAG_concurrent_inlining && !is_osr)
                                           ? GetFeedback(source)
                                           : ProcessFeedbackForForIn(source);
   return feedback.IsInsufficient() ? ForInHint::kNone
@@ -4684,47 +4688,51 @@ ForInHint JSHeapBroker::GetFeedbackForForIn(FeedbackSource const& source) {
 
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForPropertyAccess(
     FeedbackSource const& source, AccessMode mode,
-    base::Optional<NameRef> static_name) {
-  return FLAG_concurrent_inlining
+    base::Optional<NameRef> static_name, bool is_osr) {
+  return (FLAG_concurrent_inlining && !is_osr)
              ? GetFeedback(source)
              : ProcessFeedbackForPropertyAccess(source, mode, static_name);
 }
 
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForInstanceOf(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining ? GetFeedback(source)
-                                  : ProcessFeedbackForInstanceOf(source);
+    FeedbackSource const& source, bool is_osr) {
+  return (FLAG_concurrent_inlining && !is_osr)
+             ? GetFeedback(source)
+             : ProcessFeedbackForInstanceOf(source);
 }
 
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForCall(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining ? GetFeedback(source)
-                                  : ProcessFeedbackForCall(source);
+    FeedbackSource const& source, bool is_osr) {
+  return (FLAG_concurrent_inlining && !is_osr) ? GetFeedback(source)
+                                               : ProcessFeedbackForCall(source);
 }
 
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForGlobalAccess(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining ? GetFeedback(source)
-                                  : ProcessFeedbackForGlobalAccess(source);
+    FeedbackSource const& source, bool is_osr) {
+  return (FLAG_concurrent_inlining && !is_osr)
+             ? GetFeedback(source)
+             : ProcessFeedbackForGlobalAccess(source);
 }
 
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForArrayOrObjectLiteral(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining
+    FeedbackSource const& source, bool is_osr) {
+  return (FLAG_concurrent_inlining && !is_osr)
              ? GetFeedback(source)
              : ProcessFeedbackForArrayOrObjectLiteral(source);
 }
 
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForRegExpLiteral(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining ? GetFeedback(source)
-                                  : ProcessFeedbackForRegExpLiteral(source);
+    FeedbackSource const& source, bool is_osr) {
+  return (FLAG_concurrent_inlining && !is_osr)
+             ? GetFeedback(source)
+             : ProcessFeedbackForRegExpLiteral(source);
 }
 
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForTemplateObject(
-    FeedbackSource const& source) {
-  return FLAG_concurrent_inlining ? GetFeedback(source)
-                                  : ProcessFeedbackForTemplateObject(source);
+    FeedbackSource const& source, bool is_osr) {
+  return (FLAG_concurrent_inlining && !is_osr)
+             ? GetFeedback(source)
+             : ProcessFeedbackForTemplateObject(source);
 }
 
 ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForArrayOrObjectLiteral(

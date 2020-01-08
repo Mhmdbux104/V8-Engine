@@ -69,7 +69,8 @@ JSNativeContextSpecialization::JSNativeContextSpecialization(
       type_cache_(TypeCache::Get()) {}
 
 Reduction JSNativeContextSpecialization::Reduce(Node* node) {
-  DisallowHeapAccessIf disallow_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf disallow_heap_access(FLAG_concurrent_inlining &&
+                                            !(flags() & kIsOsr));
 
   switch (node->opcode()) {
     case IrOpcode::kJSAdd:
@@ -388,8 +389,8 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
   if (m.HasValue() && m.Ref(broker()).IsJSObject()) {
     receiver = m.Ref(broker()).AsJSObject().object();
   } else if (p.feedback().IsValid()) {
-    ProcessedFeedback const& feedback =
-        broker()->GetFeedbackForInstanceOf(FeedbackSource(p.feedback()));
+    ProcessedFeedback const& feedback = broker()->GetFeedbackForInstanceOf(
+        FeedbackSource(p.feedback()), flags() & kIsOsr);
     if (feedback.IsInsufficient()) return NoChange();
     base::Optional<JSObjectRef> maybe_receiver =
         feedback.AsInstanceOf().value();
@@ -979,8 +980,8 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadGlobal(Node* node) {
   LoadGlobalParameters const& p = LoadGlobalParametersOf(node->op());
   if (!p.feedback().IsValid()) return NoChange();
 
-  ProcessedFeedback const& processed =
-      broker()->GetFeedbackForGlobalAccess(FeedbackSource(p.feedback()));
+  ProcessedFeedback const& processed = broker()->GetFeedbackForGlobalAccess(
+      FeedbackSource(p.feedback()), flags() & kIsOsr);
   if (processed.IsInsufficient()) return NoChange();
 
   GlobalAccessFeedback const& feedback = processed.AsGlobalAccess();
@@ -1009,8 +1010,8 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreGlobal(Node* node) {
   StoreGlobalParameters const& p = StoreGlobalParametersOf(node->op());
   if (!p.feedback().IsValid()) return NoChange();
 
-  ProcessedFeedback const& processed =
-      broker()->GetFeedbackForGlobalAccess(FeedbackSource(p.feedback()));
+  ProcessedFeedback const& processed = broker()->GetFeedbackForGlobalAccess(
+      FeedbackSource(p.feedback()), flags() & kIsOsr);
   if (processed.IsInsufficient()) return NoChange();
 
   GlobalAccessFeedback const& feedback = processed.AsGlobalAccess();
@@ -1421,7 +1422,7 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
 
   // Call iterator property operator
   ProcessedFeedback const& feedback =
-      broker()->GetFeedbackForCall(p.callFeedback());
+      broker()->GetFeedbackForCall(p.callFeedback(), flags() & kIsOsr);
   SpeculationMode mode = feedback.IsInsufficient()
                              ? SpeculationMode::kDisallowSpeculation
                              : feedback.AsCall().speculation_mode();
@@ -1622,7 +1623,8 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
     base::Optional<JSTypedArrayRef> typed_array =
         GetTypedArrayConstant(broker(), receiver);
     if (typed_array.has_value()) {
-      if (FLAG_concurrent_inlining && !typed_array->serialized()) {
+      if (FLAG_concurrent_inlining && !(flags() & kIsOsr) &&
+          !typed_array->serialized()) {
         TRACE_BROKER_MISSING(broker(), "data for typed array " << *typed_array);
         return NoChange();
       }
@@ -1839,7 +1841,8 @@ Reduction JSNativeContextSpecialization::ReduceElementLoadFromHeapConstant(
 Reduction JSNativeContextSpecialization::ReducePropertyAccess(
     Node* node, Node* key, base::Optional<NameRef> static_name, Node* value,
     FeedbackSource const& source, AccessMode access_mode) {
-  DisallowHeapAccessIf disallow_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf disallow_heap_access(FLAG_concurrent_inlining &&
+                                            !(flags() & kIsOsr));
 
   DCHECK_EQ(key == nullptr, static_name.has_value());
   DCHECK(node->opcode() == IrOpcode::kJSLoadProperty ||
@@ -1852,8 +1855,8 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
          node->opcode() == IrOpcode::kJSStoreNamedOwn);
   DCHECK_GE(node->op()->ControlOutputCount(), 1);
 
-  ProcessedFeedback const& feedback =
-      broker()->GetFeedbackForPropertyAccess(source, access_mode, static_name);
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForPropertyAccess(
+      source, access_mode, static_name, flags() & kIsOsr);
   switch (feedback.kind()) {
     case ProcessedFeedback::kInsufficient:
       return ReduceSoftDeoptimize(

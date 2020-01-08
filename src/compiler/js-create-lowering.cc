@@ -1078,7 +1078,8 @@ Reduction JSCreateLowering::ReduceJSCreateLiteralArrayOrObject(Node* node) {
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
   ProcessedFeedback const& feedback =
-      broker()->GetFeedbackForArrayOrObjectLiteral(p.feedback());
+      broker()->GetFeedbackForArrayOrObjectLiteral(p.feedback(),
+                                                   flags() & kIsOsr);
   if (!feedback.IsInsufficient()) {
     AllocationSiteRef site = feedback.AsLiteral().value();
     if (site.IsFastLiteral()) {
@@ -1102,7 +1103,8 @@ Reduction JSCreateLowering::ReduceJSCreateEmptyLiteralArray(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCreateEmptyLiteralArray, node->opcode());
   FeedbackParameter const& p = FeedbackParameterOf(node->op());
   ProcessedFeedback const& feedback =
-      broker()->GetFeedbackForArrayOrObjectLiteral(p.feedback());
+      broker()->GetFeedbackForArrayOrObjectLiteral(p.feedback(),
+                                                   flags() & kIsOsr);
   if (!feedback.IsInsufficient()) {
     AllocationSiteRef site = feedback.AsLiteral().value();
     DCHECK(!site.PointsToLiteral());
@@ -1159,7 +1161,7 @@ Reduction JSCreateLowering::ReduceJSCreateLiteralRegExp(Node* node) {
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
   ProcessedFeedback const& feedback =
-      broker()->GetFeedbackForRegExpLiteral(p.feedback());
+      broker()->GetFeedbackForRegExpLiteral(p.feedback(), flags() & kIsOsr);
   if (!feedback.IsInsufficient()) {
     JSRegExpRef literal = feedback.AsRegExpLiteral().value();
     Node* value = effect = AllocateLiteralRegExp(effect, control, literal);
@@ -1176,7 +1178,7 @@ Reduction JSCreateLowering::ReduceJSGetTemplateObject(Node* node) {
   SharedFunctionInfoRef shared(broker(), parameters.shared());
   JSArrayRef template_object = shared.GetTemplateObject(
       TemplateObjectDescriptionRef(broker(), parameters.description()),
-      parameters.feedback());
+      parameters.feedback(), flags() & kIsOsr);
   Node* value = jsgraph()->Constant(template_object);
   ReplaceWithValue(node, value);
   return Replace(value);

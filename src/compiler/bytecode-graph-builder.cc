@@ -433,6 +433,8 @@ class BytecodeGraphBuilder {
 
   SourcePosition const start_position_;
 
+  BytecodeGraphBuilderFlags const flags_;
+
   TickCounter* const tick_counter_;
 
   static int const kBinaryOperationHintIndex = 1;
@@ -962,8 +964,10 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       bytecode_analysis_(broker_->GetBytecodeAnalysis(
           bytecode_array().object(), osr_offset,
           flags & BytecodeGraphBuilderFlag::kAnalyzeEnvironmentLiveness,
-          FLAG_concurrent_inlining ? SerializationPolicy::kAssumeSerialized
-                                   : SerializationPolicy::kSerializeIfNeeded)),
+          (FLAG_concurrent_inlining &&
+           !(flags & BytecodeGraphBuilderFlag::kIsOsr))
+              ? SerializationPolicy::kAssumeSerialized
+              : SerializationPolicy::kSerializeIfNeeded)),
       environment_(nullptr),
       osr_(!osr_offset.IsNone()),
       currently_peeled_loop_offset_(-1),
@@ -980,8 +984,13 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       state_values_cache_(jsgraph),
       source_positions_(source_positions),
       start_position_(shared_info.StartPosition(), inlining_id),
+      flags_(flags),
       tick_counter_(tick_counter) {
-  if (FLAG_concurrent_inlining) {
+  if (osr_ || (flags & BytecodeGraphBuilderFlag::kIsOsr)) {
+    // This cast is to avoid nested ternary operator in the initializer list.
+    const_cast<JSTypeHintLowering&>(type_hint_lowering_).SetOsr();
+  }
+  if (FLAG_concurrent_inlining && osr_offset.IsNone()) {
     // With concurrent inlining on, the source position address doesn't change
     // because it's been copied from the heap.
     source_position_iterator_ = std::make_unique<SourcePositionTableIterator>(
@@ -1018,7 +1027,9 @@ FeedbackSource BytecodeGraphBuilder::CreateFeedbackSource(int slot_id) {
 }
 
 void BytecodeGraphBuilder::CreateGraph() {
-  DisallowHeapAccessIf disallow_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf disallow_heap_access(
+      FLAG_concurrent_inlining && !osr_ &&
+      !(flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   SourcePositionTable::Scope pos_scope(source_positions_, start_position_);
 
   // Set up the basic structure of the graph. Outputs for {Start} are the formal
@@ -1313,7 +1324,9 @@ void BytecodeGraphBuilder::VisitBytecodes() {
     VisitSingleBytecode();
   }
 
-  if (!FLAG_concurrent_inlining && has_one_shot_bytecode) {
+  if ((!FLAG_concurrent_inlining || osr_ ||
+       (flags_ & BytecodeGraphBuilderFlag::kIsOsr)) &&
+      has_one_shot_bytecode) {
     // (For concurrent inlining this is done in the serializer instead.)
     isolate()->CountUsage(
         v8::Isolate::UseCounterFeature::kOptimizedFunctionWithOneShotBytecode);
@@ -1385,7 +1398,8 @@ Node* BytecodeGraphBuilder::BuildLoadGlobal(NameRef name,
                                             uint32_t feedback_slot_index,
                                             TypeofMode typeof_mode) {
   FeedbackSource feedback = CreateFeedbackSource(feedback_slot_index);
-  DCHECK(IsLoadGlobalICKind(broker()->GetFeedbackSlotKind(feedback)));
+  DCHECK(IsLoadGlobalICKind(broker()->GetFeedbackSlotKind(
+      feedback, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr))));
   const Operator* op =
       javascript()->LoadGlobal(name.object(), feedback, typeof_mode);
   return NewNode(op);
@@ -1420,7 +1434,8 @@ void BytecodeGraphBuilder::VisitStaGlobal() {
   Node* value = environment()->LookupAccumulator();
 
   LanguageMode language_mode =
-      GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(feedback));
+      GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(
+          feedback, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr)));
   const Operator* op =
       javascript()->StoreGlobal(language_mode, name.object(), feedback);
   Node* node = NewNode(op, value);
@@ -1879,14 +1894,17 @@ void BytecodeGraphBuilder::BuildNamedStore(StoreMode store_mode) {
 
   const Operator* op;
   if (store_mode == StoreMode::kOwn) {
-    DCHECK_EQ(FeedbackSlotKind::kStoreOwnNamed,
-              broker()->GetFeedbackSlotKind(feedback));
+    DCHECK_EQ(
+        FeedbackSlotKind::kStoreOwnNamed,
+        broker()->GetFeedbackSlotKind(
+            feedback, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr)));
 
     op = javascript()->StoreNamedOwn(name.object(), feedback);
   } else {
     DCHECK_EQ(StoreMode::kNormal, store_mode);
     LanguageMode language_mode =
-        GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(feedback));
+        GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(
+            feedback, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr)));
     op = javascript()->StoreNamed(language_mode, name.object(), feedback);
   }
 
@@ -1937,7 +1955,8 @@ void BytecodeGraphBuilder::VisitStaKeyedProperty() {
   FeedbackSource source =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
   LanguageMode language_mode =
-      GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(source));
+      GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(
+          source, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr)));
   const Operator* op = javascript()->StoreProperty(language_mode, source);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -2007,7 +2026,9 @@ void BytecodeGraphBuilder::VisitCreateClosure() {
 }
 
 void BytecodeGraphBuilder::VisitCreateBlockContext() {
-  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf no_heap_access(
+      FLAG_concurrent_inlining && !osr_ &&
+      !(flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   ScopeInfoRef scope_info(
       broker(), bytecode_iterator().GetConstantForIndexOperand(0, isolate()));
   const Operator* op = javascript()->CreateBlockContext(scope_info.object());
@@ -2016,7 +2037,9 @@ void BytecodeGraphBuilder::VisitCreateBlockContext() {
 }
 
 void BytecodeGraphBuilder::VisitCreateFunctionContext() {
-  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf no_heap_access(
+      FLAG_concurrent_inlining && !osr_ &&
+      !(flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   ScopeInfoRef scope_info(
       broker(), bytecode_iterator().GetConstantForIndexOperand(0, isolate()));
   uint32_t slots = bytecode_iterator().GetUnsignedImmediateOperand(1);
@@ -2027,7 +2050,9 @@ void BytecodeGraphBuilder::VisitCreateFunctionContext() {
 }
 
 void BytecodeGraphBuilder::VisitCreateEvalContext() {
-  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf no_heap_access(
+      FLAG_concurrent_inlining && !osr_ &&
+      !(flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   ScopeInfoRef scope_info(
       broker(), bytecode_iterator().GetConstantForIndexOperand(0, isolate()));
   uint32_t slots = bytecode_iterator().GetUnsignedImmediateOperand(1);
@@ -2038,7 +2063,9 @@ void BytecodeGraphBuilder::VisitCreateEvalContext() {
 }
 
 void BytecodeGraphBuilder::VisitCreateCatchContext() {
-  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf no_heap_access(
+      FLAG_concurrent_inlining && !osr_ &&
+      !(flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   interpreter::Register reg = bytecode_iterator().GetRegisterOperand(0);
   Node* exception = environment()->LookupRegister(reg);
   ScopeInfoRef scope_info(
@@ -2050,7 +2077,9 @@ void BytecodeGraphBuilder::VisitCreateCatchContext() {
 }
 
 void BytecodeGraphBuilder::VisitCreateWithContext() {
-  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf no_heap_access(
+      FLAG_concurrent_inlining && !osr_ &&
+      !(flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   Node* object =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   ScopeInfoRef scope_info(
@@ -2157,7 +2186,9 @@ void BytecodeGraphBuilder::VisitCloneObject() {
 }
 
 void BytecodeGraphBuilder::VisitGetTemplateObject() {
-  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
+  DisallowHeapAccessIf no_heap_access(
+      FLAG_concurrent_inlining && !osr_ &&
+      !(flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   FeedbackSource source =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
   TemplateObjectDescriptionRef description(
@@ -2720,7 +2751,8 @@ BinaryOperationHint BytecodeGraphBuilder::GetBinaryOperationHint(
     int operand_index) {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(operand_index);
   FeedbackSource source(feedback_vector(), slot);
-  return broker()->GetFeedbackForBinaryOperation(source);
+  return broker()->GetFeedbackForBinaryOperation(
+      source, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr));
 }
 
 // Helper function to create compare operation hint from the recorded type
@@ -2728,14 +2760,16 @@ BinaryOperationHint BytecodeGraphBuilder::GetBinaryOperationHint(
 CompareOperationHint BytecodeGraphBuilder::GetCompareOperationHint() {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(1);
   FeedbackSource source(feedback_vector(), slot);
-  return broker()->GetFeedbackForCompareOperation(source);
+  return broker()->GetFeedbackForCompareOperation(
+      source, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr));
 }
 
 // Helper function to create for-in mode from the recorded type feedback.
 ForInMode BytecodeGraphBuilder::GetForInMode(int operand_index) {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(operand_index);
   FeedbackSource source(feedback_vector(), slot);
-  switch (broker()->GetFeedbackForForIn(source)) {
+  switch (broker()->GetFeedbackForForIn(
+      source, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr))) {
     case ForInHint::kNone:
     case ForInHint::kEnumCacheKeysAndIndices:
       return ForInMode::kUseEnumCacheKeysAndIndices;
@@ -2751,7 +2785,8 @@ CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
   if (invocation_frequency_.IsUnknown()) return CallFrequency();
   FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
   FeedbackSource source(feedback_vector(), slot);
-  ProcessedFeedback const& feedback = broker()->GetFeedbackForCall(source);
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForCall(
+      source, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   float feedback_frequency =
       feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
   if (feedback_frequency == 0.0f) {  // Prevent multiplying zero and infinity.
@@ -2764,7 +2799,8 @@ CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
 SpeculationMode BytecodeGraphBuilder::GetSpeculationMode(int slot_id) const {
   FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
   FeedbackSource source(feedback_vector(), slot);
-  ProcessedFeedback const& feedback = broker()->GetFeedbackForCall(source);
+  ProcessedFeedback const& feedback = broker()->GetFeedbackForCall(
+      source, osr_ || (flags_ & BytecodeGraphBuilderFlag::kIsOsr));
   return feedback.IsInsufficient() ? SpeculationMode::kDisallowSpeculation
                                    : feedback.AsCall().speculation_mode();
 }

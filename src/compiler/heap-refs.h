@@ -810,6 +810,7 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
   // necessary.
   JSArrayRef GetTemplateObject(
       TemplateObjectDescriptionRef description, FeedbackSource const& source,
+      bool is_osr,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
   void SerializeFunctionTemplateInfo();

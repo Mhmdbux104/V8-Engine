@@ -21,7 +21,8 @@ namespace compiler {
 // In the functions below, we call the ObjectRef (or subclass) constructor in
 // order to trigger serialization if not yet done.
 
-JSHeapCopyReducer::JSHeapCopyReducer(JSHeapBroker* broker) : broker_(broker) {}
+JSHeapCopyReducer::JSHeapCopyReducer(JSHeapBroker* broker, bool is_osr)
+    : broker_(broker), is_osr_(is_osr) {}
 
 JSHeapBroker* JSHeapCopyReducer::broker() { return broker_; }
 
@@ -105,7 +106,7 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
           GetTemplateObjectParametersOf(node->op());
       SharedFunctionInfoRef shared(broker(), p.shared());
       TemplateObjectDescriptionRef description(broker(), p.description());
-      shared.GetTemplateObject(description, p.feedback(),
+      shared.GetTemplateObject(description, p.feedback(), is_osr_,
                                SerializationPolicy::kSerializeIfNeeded);
       break;
     }

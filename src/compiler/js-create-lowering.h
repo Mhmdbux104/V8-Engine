@@ -32,12 +32,17 @@ class SlackTrackingPrediction;
 class V8_EXPORT_PRIVATE JSCreateLowering final
     : public NON_EXPORTED_BASE(AdvancedReducer) {
  public:
+  enum Flag { kNoFlags = 0u, kIsOsr = 1u << 1 };
+  using Flags = base::Flags<Flag>;
+
   JSCreateLowering(Editor* editor, CompilationDependencies* dependencies,
-                   JSGraph* jsgraph, JSHeapBroker* broker, Zone* zone)
+                   JSGraph* jsgraph, JSHeapBroker* broker, Flags flags,
+                   Zone* zone)
       : AdvancedReducer(editor),
         dependencies_(dependencies),
         jsgraph_(jsgraph),
         broker_(broker),
+        flags_(flags),
         zone_(zone) {}
   ~JSCreateLowering() final = default;
 
@@ -118,11 +123,13 @@ class V8_EXPORT_PRIVATE JSCreateLowering final
   SimplifiedOperatorBuilder* simplified() const;
   CompilationDependencies* dependencies() const { return dependencies_; }
   JSHeapBroker* broker() const { return broker_; }
+  Flags flags() const { return flags_; }
   Zone* zone() const { return zone_; }
 
   CompilationDependencies* const dependencies_;
   JSGraph* const jsgraph_;
   JSHeapBroker* const broker_;
+  Flags const flags_;
   Zone* const zone_;
 };
 

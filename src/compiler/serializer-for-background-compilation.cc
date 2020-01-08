@@ -1371,7 +1371,7 @@ void SerializerForBackgroundCompilation::VisitGetTemplateObject(
   FeedbackSource source(feedback_vector(), slot);
   SharedFunctionInfoRef shared(broker(), function().shared());
   JSArrayRef template_object = shared.GetTemplateObject(
-      description, source, SerializationPolicy::kSerializeIfNeeded);
+      description, source, false, SerializationPolicy::kSerializeIfNeeded);
   environment()->accumulator_hints() =
       Hints::SingleConstant(template_object.object(), zone(), broker());
 }
