@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30c6dbe4_376e1eb6",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-08T19:27:08Z",
+      "side": 1,
+      "message": "As only the register version is declared, is it possible to fold this into one of the SSE macros?",
+      "revId": "4826cd3c36a27b86786b0198f81817889e4fcebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915b409d_6e073c0a",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-08T19:27:08Z",
+      "side": 1,
+      "message": "Nit: Move this lower to be grouped with the other vinstr format instructions.",
+      "revId": "4826cd3c36a27b86786b0198f81817889e4fcebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
