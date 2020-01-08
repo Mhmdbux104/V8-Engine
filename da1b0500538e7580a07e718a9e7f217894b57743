@@ -22,6 +22,30 @@
       "revId": "da1b0500538e7580a07e718a9e7f217894b57743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfe3504_063d83d9",
+        "filename": "tools/gcmole/gcmole.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-08T09:40:06Z",
+      "side": 1,
+      "message": "I didn\u0027t, but it shouldn\u0027t given that the old one was implicitly .*Collect.*Garbage.*",
+      "parentUuid": "7ad0755f_cfd09707",
+      "range": {
+        "startLine": 343,
+        "startChar": 22,
+        "endLine": 343,
+        "endChar": 24
+      },
+      "revId": "da1b0500538e7580a07e718a9e7f217894b57743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
