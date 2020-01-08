@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91857b3e_7924e130",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-08T21:29:21Z",
+      "side": 1,
+      "message": "I don\u0027t think it really matters for the deopt continuation, but as a general performance advice:\nIn a typeswitch, the fast to check cases should always go first, since it desugars to a sequence of Cast\u003c\u003e() calls with the last case being for free, that is, without any Cast. So in this case, checking TheHole is a simple equality comparison, while checking JSAny has to go through all the different kinds of JS objects.",
+      "revId": "c2fcb6d9dffd1a15e082f44ddf95407700ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
