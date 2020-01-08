@@ -6,18 +6,23 @@
 #define V8_COMPILER_FUNCTIONAL_LIST_H_
 
 #include <iterator>
+#include "src/base/functional.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
 
+struct PlainHash {
+  size_t operator()() { return 0u; }
+};
+
 // A generic stack implemented as a purely functional singly-linked list, which
 // results in an O(1) copy operation. It is the equivalent of functional lists
 // in ML-like languages, with the only difference that it also caches the length
 // of the list in each node.
 // TODO(tebbi): Use this implementation also for RedundancyElimination.
-template <class A>
+template <typename A, typename Hasher = PlainHash>
 class FunctionalList {
  private:
   struct Cons : ZoneObject {
@@ -31,7 +36,7 @@ class FunctionalList {
  public:
   FunctionalList() : elements_(nullptr) {}
 
-  bool operator==(const FunctionalList<A>& other) const {
+  bool operator==(const FunctionalList<A, Hasher>& other) const {
     if (Size() != other.Size()) return false;
     iterator it = begin();
     iterator other_it = other.begin();
@@ -42,12 +47,25 @@ class FunctionalList {
       ++other_it;
     }
   }
-  bool operator!=(const FunctionalList<A>& other) const {
+  bool operator!=(const FunctionalList<A, Hasher>& other) const {
     return !(*this == other);
   }
 
-  bool TriviallyEquals(const FunctionalList<A>& other) const {
+  bool TriviallyEquals(const FunctionalList<A, Hasher>& other) const {
     return elements_ == other.elements_;
+  }
+
+  size_t Hash() const {
+    if (hash_ != 0) return hash_;
+    if (Size() == 0) return 0u;
+
+    auto el = begin();
+    hash_ = hasher(*el);
+    ++el;
+    for (; el != end(); ++el) {
+      hash_ = base::hash_combine(hash_, hasher(*el));
+    }
+    return hash_;
   }
 
   const A& Front() const {
@@ -62,17 +80,20 @@ class FunctionalList {
   }
 
   void DropFront() {
+    hash_ = 0;
     CHECK_GT(Size(), 0);
     elements_ = elements_->rest;
   }
 
   void PushFront(A a, Zone* zone) {
+    hash_ = 0;
     elements_ = new (zone) Cons(std::move(a), elements_);
   }
 
   // If {hint} happens to be exactly what we want to allocate, avoid allocation
   // by reusing {hint}.
   void PushFront(A a, Zone* zone, FunctionalList hint) {
+    hash_ = 0;
     if (hint.Size() == Size() + 1 && hint.Front() == a &&
         hint.Rest() == *this) {
       *this = hint;
@@ -95,7 +116,10 @@ class FunctionalList {
 
   size_t Size() const { return elements_ ? elements_->size : 0; }
 
-  void Clear() { elements_ = nullptr; }
+  void Clear() {
+    hash_ = 0;
+    elements_ = nullptr;
+  }
 
   class iterator : public std::iterator<std::forward_iterator_tag, A> {
    public:
@@ -128,7 +152,12 @@ class FunctionalList {
 
  private:
   Cons* elements_;
+  static Hasher hasher;
+  mutable size_t hash_ = 0;
 };
+
+template <typename A, typename Hasher>
+Hasher FunctionalList<A, Hasher>::hasher;
 
 }  // namespace compiler
 }  // namespace internal
