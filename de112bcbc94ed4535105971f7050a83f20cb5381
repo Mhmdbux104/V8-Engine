@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5edb8cdc_7cb0d49a",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-08T13:02:31Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing to allow \"compressed\" values in non-pointer-compression builds. I guess we should allow Tagged on 32bit platforms instead.",
+      "range": {
+        "startLine": 473,
+        "startChar": 16,
+        "endLine": 473,
+        "endChar": 45
+      },
+      "revId": "de112bcbc94ed4535105971f7050a83f20cb5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
