@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb44bdb3_1c9c78ac",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3622,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-09T17:12:50Z",
+      "side": 1,
+      "message": "Nit: Move this above the DCHECK so you can use dst for the DCHECK as well? Also as you are using both input registers only once, maybe a local variable for input[1] is not required.",
+      "revId": "9c8004c56d30bdeb88d4e26bd9129e39a52c26a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
