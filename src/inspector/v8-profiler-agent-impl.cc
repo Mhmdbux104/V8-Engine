@@ -299,8 +299,7 @@ Response V8ProfilerAgentImpl::startPreciseCoverage(Maybe<bool> callCount,
                                                    double* out_timestamp) {
   if (!m_enabled) return Response::Error("Profiler is not enabled");
   *out_timestamp =
-      (v8::base::TimeTicks::HighResolutionNow() - v8::base::TimeTicks())
-          .InMilliseconds();
+      v8::base::TimeTicks::HighResolutionNow().since_origin().InMilliseconds();
   bool callCountValue = callCount.fromMaybe(false);
   bool detailedValue = detailed.fromMaybe(false);
   m_state->setBoolean(ProfilerAgentState::preciseCoverageStarted, true);
@@ -411,8 +410,7 @@ Response V8ProfilerAgentImpl::takePreciseCoverage(
   v8::HandleScope handle_scope(m_isolate);
   v8::debug::Coverage coverage = v8::debug::Coverage::CollectPrecise(m_isolate);
   *out_timestamp =
-      (v8::base::TimeTicks::HighResolutionNow() - v8::base::TimeTicks())
-          .InMilliseconds();
+      v8::base::TimeTicks::HighResolutionNow().since_origin().InMilliseconds();
   return coverageToProtocol(m_session->inspector(), coverage, out_result);
 }
 
@@ -428,8 +426,7 @@ void V8ProfilerAgentImpl::triggerPreciseCoverageDeltaUpdate(
       out_result;
   coverageToProtocol(m_session->inspector(), coverage, &out_result);
   double now =
-      (v8::base::TimeTicks::HighResolutionNow() - v8::base::TimeTicks())
-          .InMilliseconds();
+      v8::base::TimeTicks::HighResolutionNow().since_origin().InMilliseconds();
   m_frontend.preciseCoverageDeltaUpdate(now, occassion, std::move(out_result));
 }
 
