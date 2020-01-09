@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78d89824_e64be78b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-09T16:09:52Z",
+      "side": 1,
+      "message": "nit: while you\u0027re here: this multi-line `if` deserves surrounding {}. Speaking of which: you could put lines 452 to 459 into another block, then the LookupIterator can be called `it` since it won\u0027t leak into the code below.",
+      "range": {
+        "startLine": 458,
+        "startChar": 4,
+        "endLine": 459,
+        "endChar": 59
+      },
+      "revId": "bd5e82a6b624950b6b87e776002e2f5418a61437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
