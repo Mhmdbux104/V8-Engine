@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1006732_cb38aa7c",
+        "filename": "test/mjsunit/regress/regress-1040403.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-09T12:22:19Z",
+      "side": 1,
+      "message": "Will this make the test actually output anything when ran? Do we care if it does?",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "1d6045a7f738bb8296ee3f544b76bc8962a14e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
