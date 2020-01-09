@@ -69,6 +69,29 @@
       "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911608a7_ff3aea17",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-09T16:53:39Z",
+      "side": 1,
+      "message": "We need to set markbits if marking is in progress and also increment object sizes and start marking if we crossed the allocation limit.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 63
+      },
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
