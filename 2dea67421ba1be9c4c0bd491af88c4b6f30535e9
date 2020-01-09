@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2070bf47_1bf283fd",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-09T14:55:54Z",
+      "side": 1,
+      "message": "This is unfortunate. Can we somehow restore this DCHECK?",
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "083e8caf_1ca27079",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-09T14:55:54Z",
+      "side": 1,
+      "message": "Why don\u0027t we delay using an internalized map from the get-go?",
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
