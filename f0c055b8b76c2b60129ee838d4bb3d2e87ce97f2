@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "f45a2832_bbedfe25",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "Is the special handling of nullref needed here? Can it not be handled the same as the other reference types?",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab2311d3_2c07cffb",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 2
@@ -117,6 +134,23 @@
     },
     {
       "key": {
+        "uuid": "eedbad2a_dcfe2d16",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "Is the special handling of nullref needed here? would `raw` not contain null_value anyways?",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bc0d5ca_8f0dfddf",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 2
@@ -134,6 +168,46 @@
         "endLine": 1456,
         "endChar": 63
       },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02af472c_bc96d93a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "null ref -\u003e nullref",
+      "range": {
+        "startLine": 870,
+        "startChar": 46,
+        "endLine": 870,
+        "endChar": 54
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35cd763_151fd766",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "Why do we need special handling here? Shouldn\u0027t `value-\u003eGetRef()` return null_value anyways?",
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -255,6 +329,40 @@
     },
     {
       "key": {
+        "uuid": "4eeaa66a_05b9c218",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "Is the special handling necessary here? Shouldn\u0027t `value.to_anyref()` also return null_value(), by design? If so, you could handle kWasmNullRef together with the other references above.",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fbdd665_4ac9aaf7",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "Same here, do we really need the special handling for nullref?",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a054d35_b86bcdad",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -272,6 +380,64 @@
         "endLine": 3129,
         "endChar": 65
       },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da7fd62_6f79ba0f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "I think the code below does create handles, but there should already be an open HandleScope at the entrance of the interpreter.",
+      "parentUuid": "4a054d35_b86bcdad",
+      "range": {
+        "startLine": 3129,
+        "startChar": 10,
+        "endLine": 3129,
+        "endChar": 65
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1eeded_09613f0b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3893,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "Also here I would assume that the special handling is not necessary.",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd537668_fcddbe8a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-09T09:42:23Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
