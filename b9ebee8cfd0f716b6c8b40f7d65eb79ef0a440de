@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4da6a027_107e418e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-09T17:44:10Z",
+      "side": 1,
+      "message": "Yes. TODO(bugnumber) is a common pattern, and encouraged by the style guide.",
+      "parentUuid": "fa7be044_2d148d28",
+      "range": {
+        "startLine": 673,
+        "startChar": 3,
+        "endLine": 673,
+        "endChar": 13
+      },
+      "revId": "b9ebee8cfd0f716b6c8b40f7d65eb79ef0a440de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "292af7cd_e9bcc5b3",
         "filename": "test/mjsunit/regress/wasm/regress-724846.js",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "b9ebee8cfd0f716b6c8b40f7d65eb79ef0a440de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99a880e_62321f21",
+        "filename": "test/mjsunit/regress/wasm/regress-724846.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-09T17:44:10Z",
+      "side": 1,
+      "message": "No: the test asserts that the instantiation attempt throws a RangeError, which happens when the requested size is larger than the configured limit. The test used to pass (i.e. throw as expected) because the flag didn\u0027t do anything: the effective limit is max(flag, value_in_wasm_limits_h), so the test used to run with ~32K pages before this CL.",
+      "parentUuid": "292af7cd_e9bcc5b3",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "b9ebee8cfd0f716b6c8b40f7d65eb79ef0a440de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
