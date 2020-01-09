@@ -217,8 +217,8 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate,
         V8_FALLTHROUGH;
       case MachineRepresentation::kFloat64:
         __ StoreObjectFieldNoWriteBarrier(
-            __ LoadFixedArrayElement(result_array, i), HeapNumber::kValueOffset,
-            param, MachineRepresentation::kFloat64);
+            __ Cast(__ LoadFixedArrayElement(result_array, i)),
+            HeapNumber::kValueOffset, param, MachineRepresentation::kFloat64);
         break;
       case MachineRepresentation::kSimd128: {
         TNode<FixedArray> vector =

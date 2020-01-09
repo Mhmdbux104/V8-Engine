@@ -2810,7 +2810,8 @@ void CodeStubAssembler::StoreObjectField(TNode<HeapObject> object, int offset,
                       UncheckedCast<HeapObject>(object), offset, value);
 }
 
-void CodeStubAssembler::StoreObjectField(TNode<HeapObject> object, Node* offset,
+void CodeStubAssembler::StoreObjectField(TNode<HeapObject> object,
+                                         TNode<IntPtrT> offset,
                                          TNode<Object> value) {
   int const_offset;
   if (ToInt32Constant(offset, &const_offset)) {
@@ -2821,7 +2822,8 @@ void CodeStubAssembler::StoreObjectField(TNode<HeapObject> object, Node* offset,
 }
 
 void CodeStubAssembler::StoreObjectFieldNoWriteBarrier(
-    Node* object, int offset, Node* value, MachineRepresentation rep) {
+    SloppyTNode<HeapObject> object, int offset, Node* value,
+    MachineRepresentation rep) {
   if (CanBeTaggedPointer(rep)) {
     OptimizedStoreFieldAssertNoWriteBarrier(
         rep, UncheckedCast<HeapObject>(object), offset, value);
@@ -2838,7 +2840,7 @@ void CodeStubAssembler::UnsafeStoreObjectFieldNoWriteBarrier(
 }
 
 void CodeStubAssembler::StoreObjectFieldNoWriteBarrier(
-    Node* object, SloppyTNode<IntPtrT> offset, Node* value,
+    SloppyTNode<HeapObject> object, SloppyTNode<IntPtrT> offset, Node* value,
     MachineRepresentation rep) {
   int const_offset;
   if (ToInt32Constant(offset, &const_offset)) {
