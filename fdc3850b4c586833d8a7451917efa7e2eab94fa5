@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ea0c4cd_735059e7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-09T15:37:52Z",
+      "side": 1,
+      "message": "Drive-by change: Support reading of references to structs.",
+      "range": {
+        "startLine": 2158,
+        "startChar": 6,
+        "endLine": 2166,
+        "endChar": 56
+      },
+      "revId": "fdc3850b4c586833d8a7451917efa7e2eab94fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
