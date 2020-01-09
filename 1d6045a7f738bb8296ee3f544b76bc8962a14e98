@@ -22,6 +22,30 @@
       "revId": "1d6045a7f738bb8296ee3f544b76bc8962a14e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5be0f5_ec802ca7",
+        "filename": "test/mjsunit/regress/regress-1040403.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-01-09T12:52:50Z",
+      "side": 1,
+      "message": "It does output when we run an individual test. If we are running using run-tests, the script doesn\u0027t show the output on the screen. There are some profiler and debug tests that output as well, so it shouldn\u0027t break anything. Though I agree it is cleaner if we don\u0027t output anything. After an offline discussion there is no easy way to test --trace-turbo-graph without either outputing or writing to a tmp file and cleaning it up later. So for now leaving it as is.",
+      "parentUuid": "c1006732_cb38aa7c",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "1d6045a7f738bb8296ee3f544b76bc8962a14e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
