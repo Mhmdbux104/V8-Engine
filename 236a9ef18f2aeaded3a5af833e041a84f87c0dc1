@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63327f0f_d811ac6e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T14:51:12Z",
+      "side": 1,
+      "message": "The whole v8_current_cpu vs. current_cpu topic is pretty confusing; I\u0027d prefer not spreading that inside the V8 codebase. \n\nWe already have is_target_simulator in this file, does that express what you want? Wdyt about passing that to mksnapshot with a --target-is-simulator flag or so?",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e854d7_eb055d5a",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T14:51:12Z",
+      "side": 1,
+      "message": "Is this #ifdef still needed, given this new assembler option (that is, if we also unconditionally define the option instead of putting it behind USE_SIMULATOR)? That might be slightly nicer, if so.",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a55f6c8_d6e08414",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T14:51:12Z",
+      "side": 1,
+      "message": "Could this read the value of FLAG_target_is_simulator directly?",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
