@@ -424,7 +424,8 @@ Handle<T> Factory::NewWeakFixedArrayWithMap(RootIndex map_root_index,
 
   Handle<WeakFixedArray> array(WeakFixedArray::cast(result), isolate());
   array->set_length(length);
-  MemsetTagged(ObjectSlot(array->data_start()), *undefined_value(), length);
+  MemsetTagged(ObjectSlot(array->data_start()), *undefined_value(),
+               length);  // FIXME check
 
   return Handle<T>::cast(array);
 }
@@ -450,7 +451,8 @@ Handle<WeakFixedArray> Factory::NewWeakFixedArray(int length,
   result.set_map_after_allocation(*weak_fixed_array_map(), SKIP_WRITE_BARRIER);
   Handle<WeakFixedArray> array(WeakFixedArray::cast(result), isolate());
   array->set_length(length);
-  MemsetTagged(ObjectSlot(array->data_start()), *undefined_value(), length);
+  MemsetTagged(ObjectSlot(array->data_start()), *undefined_value(),
+               length);  // FIXME check
   return array;
 }
 
@@ -528,7 +530,8 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector->set_closure_feedback_cell_array(*closure_feedback_cell_array);
 
   // TODO(leszeks): Initialize based on the feedback metadata.
-  MemsetTagged(ObjectSlot(vector->slots_start()), *undefined_value(), length);
+  MemsetTagged(ObjectSlot(vector->slots_start()), *undefined_value(),
+               length);  // FIXME check
   return vector;
 }
 
@@ -545,7 +548,7 @@ Handle<EmbedderDataArray> Factory::NewEmbedderDataArray(int length) {
     ObjectSlot start(array->slots_start());
     ObjectSlot end(array->slots_end());
     size_t slot_count = end - start;
-    MemsetTagged(start, *undefined_value(), slot_count);
+    MemsetTagged(start, *undefined_value(), slot_count);  // FIXME check
   }
   return array;
 }
@@ -1422,7 +1425,7 @@ Handle<Context> Factory::NewContext(Handle<Map> map, int size,
     ObjectSlot start = context->RawField(Context::kTodoHeaderSize);
     ObjectSlot end = context->RawField(size);
     size_t slot_count = end - start;
-    MemsetTagged(start, *undefined_value(), slot_count);
+    MemsetTagged(start, *undefined_value(), slot_count);  // FIXME check
   }
   return context;
 }
@@ -2059,7 +2062,8 @@ Handle<T> Factory::CopyArrayAndGrow(Handle<T> src, int grow_by,
   WriteBarrierMode mode = obj.GetWriteBarrierMode(no_gc);
   result->CopyElements(isolate(), 0, *src, 0, old_len, mode);
   MemsetTagged(ObjectSlot(result->data_start() + old_len),
-               ReadOnlyRoots(isolate()).undefined_value(), grow_by);
+               ReadOnlyRoots(isolate()).undefined_value(),
+               grow_by);  // FIXME check
   return result;
 }
 
@@ -2097,7 +2101,7 @@ Handle<WeakArrayList> Factory::CopyWeakArrayListAndGrow(
   WriteBarrierMode mode = obj.GetWriteBarrierMode(no_gc);
   result.CopyElements(isolate(), 0, *src, 0, old_len, mode);
   MemsetTagged(ObjectSlot(result.data_start() + old_len),
-               ReadOnlyRoots(isolate()).undefined_value(),
+               ReadOnlyRoots(isolate()).undefined_value(),  // FIXME check
                new_capacity - old_len);
   return Handle<WeakArrayList>(result, isolate());
 }
@@ -2820,13 +2824,9 @@ void Factory::InitializeJSObjectBody(Handle<JSObject> obj, Handle<Map> map,
   // In case of Array subclassing the |map| could already be transitioned
   // to different elements kind from the initial map on which we track slack.
   bool in_progress = map->IsInobjectSlackTrackingInProgress();
-  Object filler;
-  if (in_progress) {
-    filler = *one_pointer_filler_map();
-  } else {
-    filler = *undefined_value();
-  }
-  obj->InitializeBody(*map, start_offset, *undefined_value(), filler);
+  obj->InitializeBody(*map, start_offset, in_progress,
+                      ReadOnlyRoots(isolate()).one_pointer_filler_map_word(),
+                      *undefined_value());
   if (in_progress) {
     map->FindRootMap(isolate()).InobjectSlackTrackingStep(isolate());
   }
