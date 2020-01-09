@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed9dc72a_3c0cd81b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-09T16:00:46Z",
+      "side": 1,
+      "message": "nit: JSObject::AddProperty(isolate, object, name, value, attributes) would be slightly more efficient, and is safe since we don\u0027t have to worry about existing properties here. Again below.",
+      "range": {
+        "startLine": 531,
+        "startChar": 16,
+        "endLine": 531,
+        "endChar": 46
+      },
+      "revId": "47fa2a675c7de7d6821af1ebc2db332b8d8c2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b4d412_f1b1ca7a",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-09T16:00:46Z",
+      "side": 1,
+      "message": "Similarly, you can use JSObject::AddDataElement here.",
+      "range": {
+        "startLine": 565,
+        "startChar": 16,
+        "endLine": 565,
+        "endChar": 45
+      },
+      "revId": "47fa2a675c7de7d6821af1ebc2db332b8d8c2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
