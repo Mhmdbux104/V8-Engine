@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414abcd1_f9e0f3db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-09T18:21:10Z",
+      "side": 1,
+      "message": "I like it, this way it\u0027s less probable to use the the flags from the wrong bitfield struct, and moving a flag from one bitfield struct to the other would generate nice C++ compile errors making refactoring easier.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "37d810b37556b3761c978f6bde65c0e93886cd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
