@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2779554_f8172e00",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T15:50:48Z",
+      "side": 1,
+      "message": "I don\u0027t think this is transitioning, is it?",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac8dfac_46e4ea5d",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T15:50:48Z",
+      "side": 1,
+      "message": "Let\u0027s make this enum name (or value names) shorter :) E.g. I don\u0027t think it\u0027s necessary to repeat PromiseAllResolveElement in both enum and value names.",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4a4d4b_17a1725a",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T15:50:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037cb8a6_476d1881",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T15:50:48Z",
+      "side": 1,
+      "message": "Also here (no cast).",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f9a7a0_bbd1b900",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T15:50:48Z",
+      "side": 1,
+      "message": "Could this be expressed as a JSAny type check? Actually I think we can just remove this due to the UnsafeCast below.",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc017b76_8ac607db",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-09T15:50:48Z",
+      "side": 1,
+      "message": "Is this cast still needed?",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
