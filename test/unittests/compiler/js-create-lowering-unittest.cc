@@ -46,7 +46,7 @@ class JSCreateLoweringTest : public TypedGraphTest {
     // TODO(titzer): mock the GraphReducer here for better unit testing.
     GraphReducer graph_reducer(zone(), graph(), tick_counter());
     JSCreateLowering reducer(&graph_reducer, &deps_, &jsgraph, broker(),
-                             zone());
+                             JSCreateLowering::kNoFlags, zone());
     return reducer.Reduce(node);
   }
 

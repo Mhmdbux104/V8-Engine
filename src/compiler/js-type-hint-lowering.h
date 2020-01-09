@@ -38,7 +38,11 @@ class Operator;
 class JSTypeHintLowering {
  public:
   // Flags that control the mode of operation.
-  enum Flag { kNoFlags = 0u, kBailoutOnUninitialized = 1u << 1 };
+  enum Flag {
+    kNoFlags = 0u,
+    kBailoutOnUninitialized = 1u << 1,
+    kIsOsr = 1u << 2
+  };
   using Flags = base::Flags<Flag>;
 
   JSTypeHintLowering(JSHeapBroker* broker, JSGraph* jsgraph,
