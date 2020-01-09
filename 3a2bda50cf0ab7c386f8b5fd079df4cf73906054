@@ -16,6 +16,24 @@
       "revId": "3a2bda50cf0ab7c386f8b5fd079df4cf73906054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5763abef_0baf3b79",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-09T15:45:50Z",
+      "side": 1,
+      "message": "I got rid of most of the FLAG_concurrent_inlining, thanks for the idea!",
+      "parentUuid": "81daa140_10bffb05",
+      "revId": "3a2bda50cf0ab7c386f8b5fd079df4cf73906054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
