@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f52d6115_bdf62b49",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-09T11:57:50Z",
+      "side": 1,
+      "message": "handle(..., factory) seems nice to me.",
+      "parentUuid": "4e3f6b5f_77334b33",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "3efa558c6e7e05aec742e9cf0df06b3f42c4b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86e3bc0a_0e28631c",
         "filename": "src/parsing/preparse-data.cc",
         "patchSetId": 1
