@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81daa140_10bffb05",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-01-09T11:19:02Z",
+      "side": 1,
+      "message": "Since we made the pipeline take FLAG_concurrent_inlining, is it possible to remove all (or almost all) uses of FLAG_concurrent_inlining for all the components in /src/compiler which are controlled by the pipeline? With the heap broker being one. Also call reducer \u0026 native context specialization?",
+      "revId": "3a2bda50cf0ab7c386f8b5fd079df4cf73906054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
