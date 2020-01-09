@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6277101a_650e98ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-01-09T13:39:34Z",
+      "side": 1,
+      "message": "Bug: v8:10021\n\nFor moar cleanup friday badges xD",
+      "revId": "d2ec9ffda0631a8ab36a7407674e95a6a5f92e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
