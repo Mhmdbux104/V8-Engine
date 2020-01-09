@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65e7f21d_6fc3c135",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-01-09T11:50:16Z",
+      "side": 1,
+      "message": "leave it as 0, should be quiet when run test on server.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "dec8eea69faf96fc2912d0c0cd4348a1ecaf0453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f50d61_a1bbe837",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-01-09T11:50:16Z",
+      "side": 1,
+      "message": "we’d better change it to commit page size, some kernel set it to 16kb.",
+      "range": {
+        "startLine": 36,
+        "startChar": 36,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "dec8eea69faf96fc2912d0c0cd4348a1ecaf0453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
