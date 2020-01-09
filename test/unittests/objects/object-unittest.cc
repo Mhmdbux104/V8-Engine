@@ -48,6 +48,11 @@ void CheckOneInstanceType(InstanceType instance_type) {
 
 }  // namespace
 
+TEST(ArrayBufferExtension, RawBackingStore) {
+  ArrayBufferExtension* extension = new ArrayBufferExtension();
+  CHECK_NULL(extension->backing_store_raw());
+}
+
 TEST(Object, InstanceTypeList) {
 #define TEST_INSTANCE_TYPE(type) CheckOneInstanceType(InstanceType::type);
 
