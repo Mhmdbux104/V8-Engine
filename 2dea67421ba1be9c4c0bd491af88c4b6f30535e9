@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0f84c26_d592eaaa",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-09T15:02:30Z",
+      "side": 1,
+      "message": "I couldn\u0027t think of a way of restoring it without adding a new customization point, so I guess I\u0027ll have to do that.",
+      "parentUuid": "2070bf47_1bf283fd",
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "083e8caf_1ca27079",
         "filename": "src/heap/off-thread-factory.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-09T14:55:54Z",
       "side": 1,
       "message": "Why don\u0027t we delay using an internalized map from the get-go?",
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a3cbc3_d48c8b3f",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-09T15:02:30Z",
+      "side": 1,
+      "message": "Because we (probably?) want to distinguish internalized and non-internalized sequential strings (e.g. currently the function name is not internalized if it is a flattened cons string, in the future we may want to avoid internalizing large strings, etc).",
+      "parentUuid": "083e8caf_1ca27079",
       "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
