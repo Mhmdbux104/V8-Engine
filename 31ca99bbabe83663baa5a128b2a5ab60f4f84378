@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a50bf2c2_1183232a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-09T10:17:41Z",
+      "side": 1,
+      "message": "This is used now in only one place, PTAL again.",
+      "parentUuid": "daccdaa9_a5b44026",
+      "range": {
+        "startLine": 989,
+        "startChar": 5,
+        "endLine": 989,
+        "endChar": 57
+      },
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56902c5a_57457333",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b30ed0_3d6dfb78",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-09T10:17:41Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Moved the flags computation out of the initializer list.",
+      "parentUuid": "56902c5a_57457333",
+      "range": {
+        "startLine": 990,
+        "startChar": 4,
+        "endLine": 991,
+        "endChar": 66
+      },
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7e64a709_5cc135d4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-09T10:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ab03b2_3872f9fa",
+      "range": {
+        "startLine": 1825,
+        "startChar": 45,
+        "endLine": 1826,
+        "endChar": 63
+      },
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a8f08f1_8dff304f",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 1
@@ -85,6 +157,24 @@
       "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "523dbeb5_f1c9d605",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-09T10:17:41Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "2a8f08f1_8dff304f",
+      "revId": "31ca99bbabe83663baa5a128b2a5ab60f4f84378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
