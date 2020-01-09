@@ -1122,3 +1122,70 @@ namespace test {
     check(val3.e == 1234);
   }
 }
+
+// TODO(danno): move this to the testing namespace when it can become an
+// internal class.
+@exportCppClass
+extern class ExportedClassWithSmiElements extends FixedArrayBase {
+  data: Smi;
+  object: Oddball;
+  entries[length]: Smi;
+}
+
+struct ExportedClassStructElement {
+  a: Smi;
+  b: Smi;
+}
+
+@exportCppClass
+extern class ExportedClassWithStructElements extends HeapObject {
+  dummy: int32;
+  count: Smi;
+  data: Smi;
+  object: Object;
+  entries[count]: Smi;
+  more_entries[count]: ExportedClassStructElement;
+}
+
+namespace test {
+
+  struct SmiGeneratorIterator {
+    macro Next(): Smi labels _NoMore {
+      return this.value++;
+    }
+    value: Smi;
+  }
+
+  struct ExportedClassStructElementGeneratorIterator {
+    macro Next(): ExportedClassStructElement labels _NoMore {
+      return ExportedClassStructElement{a: this.value++, b: this.value++};
+    }
+    value: Smi;
+  }
+
+  @export
+  macro TestExportedClassWithSmiElements() {
+    const length: Smi = Convert<Smi>(3);
+    new ExportedClassWithSmiElements{
+      map: ExportedClassWithSmiElementsMapConstant(),
+      length,
+      data: 0,
+      object: Undefined,
+      entries: ...SmiGeneratorIterator {
+        value: 0
+      }
+    };
+    new ExportedClassWithStructElements{
+      map: ExportedClassWithStructElementsMapConstant(),
+      dummy: 0,
+      count: length,
+      data: 0,
+      object: Undefined,
+      entries: ...SmiGeneratorIterator{value: 0},
+      more_entries: ...ExportedClassStructElementGeneratorIterator {
+        value: 0
+      }
+    };
+  }
+
+}

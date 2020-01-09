@@ -244,81 +244,92 @@ const StructType* TypeVisitor::ComputeType(
 
 const ClassType* TypeVisitor::ComputeType(
     ClassDeclaration* decl, MaybeSpecializationKey specialized_from) {
-  ClassType* new_class;
   // TODO(sigurds): Remove this hack by introducing a declarable for classes.
   const TypeAlias* alias =
       Declarations::LookupTypeAlias(QualifiedName(decl->name->value));
   GlobalContext::RegisterClass(alias);
   DCHECK_EQ(*alias->delayed_, decl);
-  bool is_shape = decl->flags & ClassFlag::kIsShape;
-  if (is_shape && !(decl->flags & ClassFlag::kExtern)) {
-    ReportError("Shapes must be extern, add \"extern\" to the declaration.");
+  ClassFlags flags = decl->flags;
+  bool is_shape = flags & ClassFlag::kIsShape;
+  std::string generates = decl->name->value;
+  const Type* super_type = TypeVisitor::ComputeType(*decl->super);
+  if (is_shape) {
+    if (!(flags & ClassFlag::kExtern)) {
+      ReportError("Shapes must be extern, add \"extern\" to the declaration.");
+    }
+    if (flags & ClassFlag::kUndefinedLayout) {
+      ReportError("Shapes need to define their layout.");
+    }
+    const ClassType* super_class = ClassType::DynamicCast(super_type);
+    if (!super_class ||
+        !super_class->IsSubtypeOf(TypeOracle::GetJSObjectType())) {
+      Error("Shapes need to extend a subclass of ",
+            *TypeOracle::GetJSObjectType())
+          .Throw();
+    }
+    // Shapes use their super class in CSA code since they have incomplete
+    // support for type-checks on the C++ side.
+    generates = super_class->name();
   }
-  if (is_shape && decl->flags & ClassFlag::kUndefinedLayout) {
-    ReportError("Shapes need to define their layout.");
+  if (!decl->super) {
+    ReportError("Extern class must extend another type.");
   }
-  if (decl->flags & ClassFlag::kExtern) {
-    if (!decl->super) {
-      ReportError("Extern class must extend another type.");
+  if (super_type != TypeOracle::GetStrongTaggedType()) {
+    const ClassType* super_class = ClassType::DynamicCast(super_type);
+    if (!super_class) {
+      ReportError(
+          "class \"", decl->name->value,
+          "\" must extend either StrongTagged or an already declared class");
     }
-    const Type* super_type = TypeVisitor::ComputeType(*decl->super);
-    if (super_type != TypeOracle::GetStrongTaggedType()) {
-      const ClassType* super_class = ClassType::DynamicCast(super_type);
-      if (!super_class) {
-        ReportError(
-            "class \"", decl->name->value,
-            "\" must extend either StrongTagged or an already declared class");
-      }
-      if (super_class->HasUndefinedLayout() &&
-          !(decl->flags & ClassFlag::kUndefinedLayout)) {
-        Error("Class \"", decl->name->value,
-              "\" defines its layout but extends a class which does not")
-            .Position(decl->pos);
-      }
+    if (super_class->HasUndefinedLayout() &&
+        !(flags & ClassFlag::kUndefinedLayout)) {
+      Error("Class \"", decl->name->value,
+            "\" defines its layout but extends a class which does not")
+          .Position(decl->pos);
     }
-
-    std::string generates = decl->name->value;
-    if (is_shape) {
-      const ClassType* super_class = ClassType::DynamicCast(super_type);
-      if (!super_class ||
-          !super_class->IsSubtypeOf(TypeOracle::GetJSObjectType())) {
-        Error("Shapes need to extend a subclass of ",
-              *TypeOracle::GetJSObjectType())
-            .Throw();
-      }
-      // Shapes use their super class in CSA code since they have incomplete
-      // support for type-checks on the C++ side.
-      generates = super_class->name();
-    }
+  }
+  if ((flags & ClassFlag::kGenerateBodyDescriptor ||
+       flags & ClassFlag::kExportCppClass) &&
+      flags & ClassFlag::kUndefinedLayout) {
+    Error("Class \"", decl->name->value,
+          "\" requires a layout but doesn't have one");
+  }
+  if (flags & ClassFlag::kExtern) {
     if (decl->generates) {
       bool enforce_tnode_type = true;
       generates = ComputeGeneratesType(decl->generates, enforce_tnode_type);
     }
-
-    new_class = TypeOracle::GetClassType(super_type, decl->name->value,
-                                         decl->flags, generates, decl, alias);
   } else {
-    if (!decl->super) {
-      ReportError("Intern class ", decl->name->value,
-                  " must extend class Struct.");
-    }
-    const Type* super_type = TypeVisitor::ComputeType(*decl->super);
-    const ClassType* super_class = ClassType::DynamicCast(super_type);
-    const Type* struct_type =
-        Declarations::LookupGlobalType(QualifiedName("Struct"));
-    if (!super_class || super_class != struct_type) {
-      ReportError("Intern class ", decl->name->value,
-                  " must extend class Struct.");
-    }
     if (decl->generates) {
       ReportError("Only extern classes can specify a generated type.");
     }
-    new_class = TypeOracle::GetClassType(
-        super_type, decl->name->value,
-        decl->flags | ClassFlag::kGeneratePrint | ClassFlag::kGenerateVerify,
-        decl->name->value, decl, alias);
+    flags = flags | ClassFlag::kGeneratePrint | ClassFlag::kGenerateVerify;
+    // TODO(danno): For now, only a few super class types are supported for
+    // non-exported class (Struct and FixedArrayBase)
+    const Type* struct_type =
+        Declarations::LookupGlobalType(QualifiedName("Struct"));
+    if (super_type != struct_type &&
+        (!super_type->IsClassType() ||
+         ClassType::cast(super_type)->IsExtern()) &&
+        super_type != TypeOracle::GetHeapObjectType()) {
+      ReportError(
+          "internal class \"", decl->name->value,
+          "\" must extend HeapObject, Struct or another internal class");
+    }
+    if (super_type == struct_type) {
+      if (flags & ClassFlag::kGenerateBodyDescriptor) {
+        ReportError("internal class \"", decl->name->value,
+                    "\" derived from Struct cannot have a body descriptor");
+      }
+      if (flags & ClassFlag::kExportCppClass) {
+        ReportError("internal class \"", decl->name->value,
+                    "\" cannot be exported to C++");
+      }
+    }
   }
-  return new_class;
+
+  return TypeOracle::GetClassType(super_type, decl->name->value, flags,
+                                  generates, decl, alias);
 }
 
 const Type* TypeVisitor::ComputeType(TypeExpression* type_expression) {
