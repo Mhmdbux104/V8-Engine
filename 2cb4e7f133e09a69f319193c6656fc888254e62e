@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "356b4b57_ebd8c721",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-09T13:06:47Z",
+      "side": 1,
+      "message": "Only since the last update, I\u0027m adding it to the description, thanks!",
+      "parentUuid": "4c23e5f3_26e0c52a",
+      "range": {
+        "startLine": 891,
+        "startChar": 71,
+        "endLine": 892,
+        "endChar": 7
+      },
+      "revId": "2cb4e7f133e09a69f319193c6656fc888254e62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40600832_8d196553",
         "filename": "src/inspector/v8-profiler-agent-impl.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2cb4e7f133e09a69f319193c6656fc888254e62e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1e3bbe_bf5d3886",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-09T13:06:47Z",
+      "side": 1,
+      "message": "It\u0027s a work around, because only `TimeTicks` has `InMilliseconds`, but TimeTicks doesn\u0027t. This has been fixed in chrome\u0027s version of TimeBase, I\u0027m doing a follow up to clean it up.",
+      "parentUuid": "40600832_8d196553",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 28
+      },
+      "revId": "2cb4e7f133e09a69f319193c6656fc888254e62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
