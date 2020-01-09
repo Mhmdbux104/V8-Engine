@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c23e5f3_26e0c52a",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-01-09T12:37:01Z",
+      "side": 1,
+      "message": "Missing \"coverage\"?\n\nSo does this notification contain all coverage information since \"startPreciseCoverage\" was called or only the information since the last \"DeltaUpdate\"?",
+      "range": {
+        "startLine": 891,
+        "startChar": 71,
+        "endLine": 892,
+        "endChar": 7
+      },
+      "revId": "2cb4e7f133e09a69f319193c6656fc888254e62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40600832_8d196553",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-01-09T12:37:01Z",
+      "side": 1,
+      "message": "nit: Third use-site, maybe we should introduce some static helper in the inspector \"CurrentTimeInMilliseconds\" or similar.\n\nDrive-by question: Why do we subtract v8::base::TimeTicks() which seems to be \"0 us\"?",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 28
+      },
+      "revId": "2cb4e7f133e09a69f319193c6656fc888254e62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
