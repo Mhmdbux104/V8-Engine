@@ -381,6 +381,11 @@ class CompilationStateImpl {
   // is invoked which triggers background compilation.
   void InitializeCompilationProgress(bool lazy_module, int num_wrappers);
 
+  // Initialize recompilation progress. Set compilation tiers to expect for
+  // recompilation. Must be set before {AddCompilationUnits} is invoked which
+  // triggers background compilation.
+  void InitializeRecompilationProgress();
+
   // Add the callback function to be called on compilation events. Needs to be
   // set before {AddCompilationUnits} is run to ensure that it receives all
   // events. The callback object must support being deleted from any thread.
@@ -404,7 +409,8 @@ class CompilationStateImpl {
   void OnFinishedUnits(Vector<WasmCode*>);
   void OnFinishedJSToWasmWrapperUnits(int num);
   void TriggerCallbacks(bool completes_baseline_compilation,
-                        bool completes_top_tier_compilation);
+                        bool completes_top_tier_compilation,
+                        bool completes_recompilation = false);
 
   void OnBackgroundTaskStopped(int task_id, const WasmFeatures& detected);
   void UpdateDetectedFeatures(const WasmFeatures& detected);
@@ -536,6 +542,7 @@ class CompilationStateImpl {
   int outstanding_top_tier_functions_ = 0;
   std::vector<uint8_t> compilation_progress_;
 
+  int outstanding_recompilation_functions_ = 0;
   // End of fields protected by {callbacks_mutex_}.
   //////////////////////////////////////////////////////////////////////////////
 
@@ -745,6 +752,10 @@ class CompilationUnitBuilder {
                                  func_index, lazy_module));
 #endif
     tiering_units_.emplace_back(func_index, tiers.top_tier);
+  }
+
+  void AddBaselineUnit(int func_index) {
+    baseline_units_.emplace_back(func_index, ExecutionTier::kLiftoff);
   }
 
   bool Commit() {
@@ -1188,12 +1199,31 @@ void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module) {
       builder.AddUnits(func_index);
     }
   }
+
   int num_import_wrappers = AddImportWrapperUnits(native_module, &builder);
   int num_export_wrappers =
       AddExportWrapperUnits(isolate, isolate->wasm_engine(), native_module,
                             &builder, WasmFeatures::FromIsolate(isolate));
   compilation_state->InitializeCompilationProgress(
       lazy_module, num_import_wrappers + num_export_wrappers);
+  builder.Commit();
+}
+
+void AddBaselineCompilationUnits(Isolate* isolate,
+                                 NativeModule* native_module) {
+  CompilationStateImpl* compilation_state =
+      Impl(native_module->compilation_state());
+  CompilationUnitBuilder builder(native_module);
+  auto* module = native_module->module();
+
+  uint32_t start = module->num_imported_functions;
+  uint32_t end = start + module->num_declared_functions;
+  for (uint32_t func_index = start; func_index < end; func_index++) {
+    // Support tier down to liftoff only for now.
+    builder.AddBaselineUnit(func_index);
+  }
+
+  compilation_state->InitializeRecompilationProgress();
   builder.Commit();
 }
 
@@ -1388,6 +1418,44 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
   isolate->wasm_engine()->LogOutstandingCodesForIsolate(isolate);
 
   return native_module;
+}
+
+void RecompileNativeModule(Isolate* isolate, NativeModule* native_module,
+                           ExecutionTier tier) {
+  DCHECK_GE(kMaxInt, native_module->module()->num_declared_functions);
+
+  // Install a callback to notify us once background compilation finished, or
+  // compilation failed.
+  auto recompilation_finished_semaphore = std::make_shared<base::Semaphore>(0);
+  // The callback captures a shared ptr to the semaphore.
+  auto* compilation_state = Impl(native_module->compilation_state());
+  DCHECK(tier == ExecutionTier::kLiftoff);
+  compilation_state->AddCallback(
+      [recompilation_finished_semaphore](CompilationEvent event) {
+        if (event == CompilationEvent::kFinishedRecompilation ||
+            event == CompilationEvent::kFailedCompilation) {
+          recompilation_finished_semaphore->Signal();
+        }
+      });
+
+  // Initialize the compilation units and kick off background compile tasks.
+  AddBaselineCompilationUnits(isolate, native_module);
+
+  auto baseline_only = kBaselineOnly;
+  // The main threads contributes to the compilation, except if we need
+  // deterministic compilation; in that case, the single background task will
+  // execute all compilation.
+  if (!NeedsDeterministicCompile()) {
+    while (ExecuteCompilationUnits(
+        compilation_state->background_compile_token(), isolate->counters(),
+        kMainThreadTaskId, baseline_only)) {
+      // Continue executing compilation units.
+    }
+  }
+
+  // Now wait until baseline compilation finished.
+  recompilation_finished_semaphore->Wait();
+  DCHECK(!compilation_state->failed());
 }
 
 AsyncCompileJob::AsyncCompileJob(
@@ -1933,6 +2001,7 @@ class SampleTopTierCodeSizeCallback {
   void operator()(CompilationEvent event) {
     // This callback is registered after baseline compilation finished, so the
     // only possible event to follow is {kFinishedTopTierCompilation}.
+    if (event == CompilationEvent::kFinishedRecompilation) return;
     DCHECK_EQ(CompilationEvent::kFinishedTopTierCompilation, event);
     if (std::shared_ptr<NativeModule> native_module = native_module_.lock()) {
       native_module->engine()->SampleTopTierCodeSizeInAllIsolates(
@@ -2276,7 +2345,6 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
         module, compile_mode(), enabled_features, func_index);
     CompileStrategy strategy =
         GetCompileStrategy(module, enabled_features, func_index, lazy_module);
-
     bool required_for_baseline = strategy == CompileStrategy::kEager;
     bool required_for_top_tier = strategy != CompileStrategy::kLazy;
     DCHECK_EQ(required_for_top_tier,
@@ -2303,7 +2371,6 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
   DCHECK_IMPLIES(lazy_module, outstanding_baseline_units_ == 0);
   DCHECK_IMPLIES(lazy_module, outstanding_top_tier_functions_ == 0);
   DCHECK_LE(0, outstanding_baseline_units_);
-  DCHECK_LE(outstanding_baseline_units_, outstanding_top_tier_functions_);
   outstanding_baseline_units_ += num_wrappers;
 
   // Trigger callbacks if module needs no baseline or top tier compilation. This
@@ -2318,6 +2385,23 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
       }
       // Clear the callbacks because no more events will be delivered.
       callbacks_.clear();
+    }
+  }
+}
+
+void CompilationStateImpl::InitializeRecompilationProgress() {
+  DCHECK(!failed());
+  auto* module = native_module_->module();
+
+  base::MutexGuard guard(&callbacks_mutex_);
+  DCHECK_EQ(0, outstanding_baseline_units_);
+  outstanding_recompilation_functions_ = module->num_declared_functions;
+  DCHECK_LE(0, outstanding_recompilation_functions_);
+
+  // Trigger callbacks if module needs no recompilation.
+  if (outstanding_recompilation_functions_ == 0) {
+    for (auto& callback : callbacks_) {
+      callback(CompilationEvent::kFinishedRecompilation);
     }
   }
 }
@@ -2393,7 +2477,8 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
   // This is especially important for lazy modules that were deserialized.
   // Compilation progress was not set up in these cases.
   if (outstanding_baseline_units_ == 0 &&
-      outstanding_top_tier_functions_ == 0) {
+      outstanding_top_tier_functions_ == 0 &&
+      outstanding_recompilation_functions_ == 0) {
     return;
   }
 
@@ -2409,6 +2494,7 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
 
   bool completes_baseline_compilation = false;
   bool completes_top_tier_compilation = false;
+  bool completes_recompilation = false;
 
   for (WasmCode* code : code_vector) {
     DCHECK_NOT_NULL(code);
@@ -2456,6 +2542,17 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
         }
       }
 
+      // If there is recompilation in progress.
+      if (outstanding_recompilation_functions_ > 0) {
+        // TODO(duongn): Use required_recompilation_tier.
+        if (code->tier() == ExecutionTier::kLiftoff) {
+          outstanding_recompilation_functions_--;
+          if (outstanding_recompilation_functions_ == 0) {
+            completes_recompilation = true;
+          }
+        }
+      }
+
       // Update function's compilation progress.
       if (code->tier() > reached_tier) {
         compilation_progress_[slot_index] = ReachedTierField::update(
@@ -2466,7 +2563,7 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
   }
 
   TriggerCallbacks(completes_baseline_compilation,
-                   completes_top_tier_compilation);
+                   completes_top_tier_compilation, completes_recompilation);
 }
 
 void CompilationStateImpl::OnFinishedJSToWasmWrapperUnits(int num) {
@@ -2477,8 +2574,14 @@ void CompilationStateImpl::OnFinishedJSToWasmWrapperUnits(int num) {
   TriggerCallbacks(completes_baseline_compilation, false);
 }
 
-void CompilationStateImpl::TriggerCallbacks(
-    bool completes_baseline_compilation, bool completes_top_tier_compilation) {
+void CompilationStateImpl::TriggerCallbacks(bool completes_baseline_compilation,
+                                            bool completes_top_tier_compilation,
+                                            bool completes_recompilation) {
+  if (completes_recompilation) {
+    for (auto& callback : callbacks_) {
+      callback(CompilationEvent::kFinishedRecompilation);
+    }
+  }
   if (completes_baseline_compilation) {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"), "BaselineFinished");
     for (auto& callback : callbacks_) {

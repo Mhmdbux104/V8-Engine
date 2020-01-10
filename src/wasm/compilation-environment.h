@@ -93,6 +93,7 @@ enum class CompilationEvent : uint8_t {
   kFinishedBaselineCompilation,
   kFinishedTopTierCompilation,
   kFailedCompilation,
+  kFinishedRecompilation,
 
   // Marker:
   // After an event >= kFirstFinalEvent, no further events are generated.
