@@ -976,8 +976,13 @@ class InterpreterBitwiseBinaryOpAssembler : public InterpreterAssembler {
     TVARIABLE(Smi, var_right_feedback);
     TVARIABLE(Word32T, var_left_word32);
     TVARIABLE(Word32T, var_right_word32);
-    TVARIABLE(Object, var_left_bigint, left);
-    TVARIABLE(Object, var_right_bigint);
+    TVARIABLE(BigInt, var_left_bigint);
+    TVARIABLE(BigInt, var_right_bigint);
+    // These are the variables that are passed to BigIntBinaryOp. They are not
+    // guaranteed to be BigInts because the Runtime call handles throwing
+    // exceptions when only one side is a BigInt.
+    TVARIABLE(Object, var_left_maybe_bigint, left);
+    TVARIABLE(Numeric, var_right_maybe_bigint);
     Label if_left_number(this), do_number_op(this);
     Label if_left_bigint(this), do_bigint_op(this);
 
@@ -985,9 +990,17 @@ class InterpreterBitwiseBinaryOpAssembler : public InterpreterAssembler {
                                        &var_left_word32, &if_left_bigint,
                                        &var_left_bigint, &var_left_feedback);
     BIND(&if_left_number);
+    Label right_is_bigint(this);
     TaggedToWord32OrBigIntWithFeedback(context, right, &do_number_op,
-                                       &var_right_word32, &do_bigint_op,
+                                       &var_right_word32, &right_is_bigint,
                                        &var_right_bigint, &var_right_feedback);
+    BIND(&right_is_bigint);
+    // At this point it's guaranteed that the op will fail because the RHS is a
+    // BigInt while the LHS is not, but that's ok because the Runtime call will
+    // throw the exception.
+    var_right_maybe_bigint = var_right_bigint.value();
+    Goto(&do_bigint_op);
+
     BIND(&do_number_op);
     TNode<Number> result = BitwiseOp(var_left_word32.value(),
                                      var_right_word32.value(), bitwise_op);
@@ -1003,13 +1016,17 @@ class InterpreterBitwiseBinaryOpAssembler : public InterpreterAssembler {
 
     // BigInt cases.
     BIND(&if_left_bigint);
-    TaggedToNumericWithFeedback(context, right, &do_bigint_op,
-                                &var_right_bigint, &var_right_feedback);
+    Label fallthrough(this);
+    TaggedToNumericWithFeedback(context, right, &fallthrough,
+                                &var_right_maybe_bigint, &var_right_feedback);
+    BIND(&fallthrough);
+    var_left_maybe_bigint = var_left_bigint.value();
+    Goto(&do_bigint_op);
 
     BIND(&do_bigint_op);
-    SetAccumulator(
-        CallRuntime(Runtime::kBigIntBinaryOp, context, var_left_bigint.value(),
-                    var_right_bigint.value(), SmiConstant(bitwise_op)));
+    SetAccumulator(CallRuntime(
+        Runtime::kBigIntBinaryOp, context, var_left_maybe_bigint.value(),
+        var_right_maybe_bigint.value(), SmiConstant(bitwise_op)));
     UpdateFeedback(SmiOr(var_left_feedback.value(), var_right_feedback.value()),
                    maybe_feedback_vector, slot_index);
     Dispatch();
@@ -1024,9 +1041,7 @@ class InterpreterBitwiseBinaryOpAssembler : public InterpreterAssembler {
 
     TVARIABLE(Smi, var_left_feedback);
     TVARIABLE(Word32T, var_left_word32);
-    // TODO(v8:6949): var_left_bigint should be BigInt, but before that we need
-    // to clean up TaggedToWord32OrBigIntWithFeedback and related methods.
-    TVARIABLE(Object, var_left_bigint);
+    TVARIABLE(BigInt, var_left_bigint);
     Label do_smi_op(this), if_bigint_mix(this);
 
     TaggedToWord32OrBigIntWithFeedback(context, left, &do_smi_op,
@@ -1133,9 +1148,7 @@ IGNITION_HANDLER(BitwiseNot, InterpreterAssembler) {
 
   TVARIABLE(Word32T, var_word32);
   TVARIABLE(Smi, var_feedback);
-  // TODO(v8:6949): var_bigint should be BigInt, but before that we need to
-  // clean up TaggedToWord32OrBigIntWithFeedback and related methods.
-  TVARIABLE(Object, var_bigint);
+  TVARIABLE(BigInt, var_bigint);
   Label if_number(this), if_bigint(this);
   TaggedToWord32OrBigIntWithFeedback(context, operand, &if_number, &var_word32,
                                      &if_bigint, &var_bigint, &var_feedback);
