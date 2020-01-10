@@ -44,13 +44,15 @@ TNode<JSPromise> PromiseBuiltinsAssembler::AllocateJSPromise(
 
 void PromiseBuiltinsAssembler::PromiseInit(Node* promise) {
   STATIC_ASSERT(v8::Promise::kPending == 0);
-  StoreObjectFieldNoWriteBarrier(promise, JSPromise::kReactionsOrResultOffset,
+  StoreObjectFieldNoWriteBarrier(CAST(promise),
+                                 JSPromise::kReactionsOrResultOffset,
                                  SmiConstant(Smi::zero()));
-  StoreObjectFieldNoWriteBarrier(promise, JSPromise::kFlagsOffset,
+  StoreObjectFieldNoWriteBarrier(CAST(promise), JSPromise::kFlagsOffset,
                                  SmiConstant(Smi::zero()));
   for (int offset = JSPromise::kHeaderSize;
        offset < JSPromise::kSizeWithEmbedderFields; offset += kTaggedSize) {
-    StoreObjectFieldNoWriteBarrier(promise, offset, SmiConstant(Smi::zero()));
+    StoreObjectFieldNoWriteBarrier(CAST(promise), offset,
+                                   SmiConstant(Smi::zero()));
   }
 }
 
