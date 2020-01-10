@@ -16,6 +16,24 @@
       "revId": "ad73b77942539c40c232d63bc7ccfd13ff3a3244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b3b12a_4f4071cf",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2020-01-10T14:22:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca3531f_d224a5e9",
+      "revId": "ad73b77942539c40c232d63bc7ccfd13ff3a3244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
