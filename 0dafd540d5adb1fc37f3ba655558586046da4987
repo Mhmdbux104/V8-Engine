@@ -22,6 +22,30 @@
       "revId": "0dafd540d5adb1fc37f3ba655558586046da4987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7c70c22_7ecbd432",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-01-10T15:25:53Z",
+      "side": 1,
+      "message": "Thanks for the review! extension is (when enabled) always non-null when there is a backing store - in the new system ArrayBufferExtension contains the backing store. I had to explicitly set extension to null here, because this field contained the old/stale address when creating the snapshot.\n\nThe next 3 lines recreate the backing store later by inserting into\nnew_off_heap_array_buffers. extension is set when calling JSArrayBuffer::Setup in object-deserializer when iterating all new_off_heap_array_buffers/",
+      "parentUuid": "aa7e41d1_93ab1378",
+      "range": {
+        "startLine": 304,
+        "startChar": 25,
+        "endLine": 304,
+        "endChar": 32
+      },
+      "revId": "0dafd540d5adb1fc37f3ba655558586046da4987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
