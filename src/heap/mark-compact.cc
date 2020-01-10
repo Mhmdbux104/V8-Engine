@@ -878,6 +878,27 @@ void MarkCompactCollector::VerifyMarking() {
 void MarkCompactCollector::Finish() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_FINISH);
 
+  if (V8_ARRAY_BUFFER_EXTENSION_BOOL) {
+    ArrayBufferExtension* current = heap_->array_buffer_extensions();
+    ArrayBufferExtension* last = nullptr;
+
+    while (current) {
+      ArrayBufferExtension* next = current->next();
+
+      if (!current->IsMarked()) {
+        delete current;
+      } else {
+        current->Unmark();
+        current->set_next(last);
+        last = current;
+      }
+
+      current = next;
+    }
+
+    heap_->set_array_buffer_extensions(last);
+  }
+
 #ifdef DEBUG
   heap()->VerifyCountersBeforeConcurrentSweeping();
 #endif
