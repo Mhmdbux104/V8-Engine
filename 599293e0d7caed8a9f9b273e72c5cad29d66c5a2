@@ -70,6 +70,24 @@
       "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8f86bc_c9d96777",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T13:07:55Z",
+      "side": 1,
+      "message": "If you see it fail, feel free to change the code.\nOtherwise I would propose to just extend the (previously) existing comment to make clear what \"safe commit page size\" means. What about just changing it to:\n// Must be a multiple of the commit page size.",
+      "parentUuid": "f1accf35_27dae072",
+      "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
