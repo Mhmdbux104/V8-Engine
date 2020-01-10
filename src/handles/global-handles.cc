@@ -617,6 +617,8 @@ class GlobalHandles::TracedNode final
  public:
   TracedNode() { set_in_young_list(false); }
 
+  TracedNode(TracedNode&& other) V8_NOEXCEPT = default;
+
   enum State { FREE = 0, NORMAL, NEAR_DEATH };
 
   State state() const { return NodeState::decode(flags_); }
@@ -640,6 +642,9 @@ class GlobalHandles::TracedNode final
   bool markbit() const { return Markbit::decode(flags_); }
   void clear_markbit() { flags_ = Markbit::update(flags_, false); }
   void set_markbit() { flags_ = Markbit::update(flags_, true); }
+
+  bool is_on_stack() const { return IsOnStack::decode(flags_); }
+  void set_is_on_stack(bool v) { flags_ = IsOnStack::update(flags_, v); }
 
   void SetFinalizationCallback(void* parameter,
                                WeakCallbackInfo<void>::Callback callback) {
@@ -683,12 +688,14 @@ class GlobalHandles::TracedNode final
   using IsRoot = IsInYoungList::Next<bool, 1>;
   using HasDestructor = IsRoot::Next<bool, 1>;
   using Markbit = HasDestructor::Next<bool, 1>;
+  using IsOnStack = Markbit::Next<bool, 1>;
 
   void ClearImplFields() {
     set_root(true);
     // Nodes are black allocated for simplicity.
     set_markbit();
     callback_ = nullptr;
+    set_is_on_stack(false);
   }
 
   void CheckImplFieldsAreCleared() const {
@@ -704,10 +711,84 @@ class GlobalHandles::TracedNode final
   DISALLOW_COPY_AND_ASSIGN(TracedNode);
 };
 
+class GlobalHandles::OnStackTracedNodeSpace final {
+ public:
+  explicit OnStackTracedNodeSpace(GlobalHandles* global_handles)
+      : global_handles_(global_handles) {}
+
+  void SetStackStart(void* stack_start) { stack_start_ = stack_start; }
+
+  bool V8_INLINE IsOnStack(Address* slot) {
+    void* stack_limit;
+    return (stack_start_ >= slot) &&
+           slot > reinterpret_cast<void*>(&stack_limit);
+  }
+
+  void Iterate(RootVisitor* v);
+  TracedNode* Acquire(Object value, Address* slot);
+
+ private:
+  struct NodeEntry {
+    size_t stack_delta;
+    TracedNode node;
+    // Used to find back to GlobalHandles from a Node on copy.
+    GlobalHandles* global_handles;
+  };
+
+  void Cleanup(void* limit);
+
+  std::vector<NodeEntry> on_stack_nodes_;
+  void* stack_start_ = nullptr;
+  GlobalHandles* global_handles_ = nullptr;
+};
+
+void GlobalHandles::OnStackTracedNodeSpace::Iterate(RootVisitor* v) {
+  void* dummy;
+  Cleanup(&dummy);
+  for (auto& pair : on_stack_nodes_) {
+    TracedNode& node = pair.node;
+    if (node.IsRetainer()) {
+      v->VisitRootPointer(Root::kGlobalHandles, "on-stack TracedReference",
+                          node.location());
+    }
+  }
+}
+
+GlobalHandles::TracedNode* GlobalHandles::OnStackTracedNodeSpace::Acquire(
+    Object value, Address* slot) {
+  DCHECK(IsOnStack(slot));
+  Cleanup(slot);
+  NodeEntry entry;
+  entry.stack_delta = reinterpret_cast<uintptr_t>(stack_start_) -
+                      reinterpret_cast<uintptr_t>(slot);
+  entry.node.Free(nullptr);
+  entry.global_handles = global_handles_;
+  on_stack_nodes_.emplace_back(std::move(entry));
+  TracedNode* result = &on_stack_nodes_.back().node;
+  result->Acquire(value);
+  result->set_is_on_stack(true);
+  return result;
+}
+
+void GlobalHandles::OnStackTracedNodeSpace::Cleanup(void* limit) {
+  const size_t delta = reinterpret_cast<uintptr_t>(stack_start_) -
+                       reinterpret_cast<uintptr_t>(limit);
+  while (!on_stack_nodes_.empty() &&
+         (on_stack_nodes_.back().stack_delta > delta)) {
+    printf("Cleanup stack handle\n");
+    on_stack_nodes_.pop_back();
+  }
+}
+
+void GlobalHandles::SetStackStart(void* stack_start) {
+  on_stack_nodes_->SetStackStart(stack_start);
+}
+
 GlobalHandles::GlobalHandles(Isolate* isolate)
     : isolate_(isolate),
       regular_nodes_(new NodeSpace<GlobalHandles::Node>(this)),
-      traced_nodes_(new NodeSpace<GlobalHandles::TracedNode>(this)) {}
+      traced_nodes_(new NodeSpace<GlobalHandles::TracedNode>(this)),
+      on_stack_nodes_(new OnStackTracedNodeSpace(this)) {}
 
 GlobalHandles::~GlobalHandles() { regular_nodes_.reset(nullptr); }
 
@@ -726,10 +807,15 @@ Handle<Object> GlobalHandles::Create(Address value) {
 
 Handle<Object> GlobalHandles::CreateTraced(Object value, Address* slot,
                                            bool has_destructor) {
-  GlobalHandles::TracedNode* result = traced_nodes_->Acquire(value);
-  if (ObjectInYoungGeneration(value) && !result->is_in_young_list()) {
-    traced_young_nodes_.push_back(result);
-    result->set_in_young_list(true);
+  GlobalHandles::TracedNode* result;
+  if (on_stack_nodes_->IsOnStack(slot)) {
+    result = on_stack_nodes_->Acquire(value, slot);
+  } else {
+    result = traced_nodes_->Acquire(value);
+    if (ObjectInYoungGeneration(value) && !result->is_in_young_list()) {
+      traced_young_nodes_.push_back(result);
+      result->set_in_young_list(true);
+    }
   }
   result->set_parameter(slot);
   result->set_has_destructor(has_destructor);
@@ -762,8 +848,12 @@ void GlobalHandles::CopyTracedGlobal(const Address* const* from, Address** to) {
   // the callback may require knowing about multiple copies of the traced
   // handle.
   CHECK(!node->HasFinalizationCallback());
+
   GlobalHandles* global_handles =
-      NodeBlock<TracedNode>::From(node)->global_handles();
+      (node->is_on_stack())
+          ? *reinterpret_cast<GlobalHandles**>(const_cast<TracedNode*>(node) +
+                                               1)
+          : NodeBlock<TracedNode>::From(node)->global_handles();
   Handle<Object> o = global_handles->CreateTraced(
       node->object(), reinterpret_cast<Address*>(to), node->has_destructor());
   *to = o.location();
@@ -815,7 +905,12 @@ void GlobalHandles::Destroy(Address* location) {
 
 void GlobalHandles::DestroyTraced(Address* location) {
   if (location != nullptr) {
-    NodeSpace<TracedNode>::Release(TracedNode::FromLocation(location));
+    TracedNode* node = TracedNode::FromLocation(location);
+    if (node->is_on_stack()) {
+      node->Release(nullptr);
+    } else {
+      NodeSpace<TracedNode>::Release(node);
+    }
   }
 }
 
@@ -957,6 +1052,7 @@ void GlobalHandles::IterateYoungStrongAndDependentRoots(RootVisitor* v) {
       v->VisitRootPointer(Root::kGlobalHandles, nullptr, node->location());
     }
   }
+  on_stack_nodes_->Iterate(v);
 }
 
 void GlobalHandles::MarkYoungWeakUnmodifiedObjectsPending(
@@ -1241,6 +1337,7 @@ void GlobalHandles::IterateStrongRoots(RootVisitor* v) {
                           node->location());
     }
   }
+  on_stack_nodes_->Iterate(v);
 }
 
 void GlobalHandles::IterateWeakRoots(RootVisitor* v) {
@@ -1270,6 +1367,7 @@ void GlobalHandles::IterateAllRoots(RootVisitor* v) {
       v->VisitRootPointer(Root::kGlobalHandles, nullptr, node->location());
     }
   }
+  on_stack_nodes_->Iterate(v);
 }
 
 DISABLE_CFI_PERF
@@ -1285,6 +1383,7 @@ void GlobalHandles::IterateAllYoungRoots(RootVisitor* v) {
       v->VisitRootPointer(Root::kGlobalHandles, nullptr, node->location());
     }
   }
+  on_stack_nodes_->Iterate(v);
 }
 
 DISABLE_CFI_PERF

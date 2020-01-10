@@ -7871,6 +7871,12 @@ class V8_EXPORT EmbedderHeapTracer {
   void IterateTracedGlobalHandles(TracedGlobalHandleVisitor* visitor);
 
   /**
+   * Sets the start of the stack which is used to determine whether handles are
+   * used from stack or heap.
+   */
+  void SetStackStart(void* stark_start);
+
+  /**
    * Called by v8 to register internal fields of found wrappers.
    *
    * The embedder is expected to store them somewhere and trace reachable
