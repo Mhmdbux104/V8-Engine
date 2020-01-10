@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_MEMORY_MEASUREMENT_H_
 #define V8_HEAP_MEMORY_MEASUREMENT_H_
 
+#include <list>
 #include <unordered_map>
 
 #include "src/common/globals.h"
@@ -16,25 +17,54 @@ namespace v8 {
 namespace internal {
 
 class Heap;
+class NativeContextStats;
 
 class V8_EXPORT_PRIVATE MemoryMeasurement {
  public:
   explicit MemoryMeasurement(Isolate* isolate);
-  Handle<JSPromise> EnqueueRequest(Handle<NativeContext> context,
-                                   v8::MeasureMemoryMode mode);
+  bool EnqueueRequest(Handle<JSPromise> promise, v8::MeasureMemoryMode mode,
+                      v8::MeasureMemoryExecution execution,
+                      const std::vector<Handle<NativeContext>> contexts,
+                      v8::MeasureMemoryCompletionCallback callback);
+
+  std::vector<Address> StartProcessing();
+  void FinishProcessing(const NativeContextStats& stats);
+
  private:
+  static const int kGCTaskDelayInSeconds = 60;
+  struct Request {
+    size_t id;
+    Handle<JSPromise> promise;
+    Handle<WeakFixedArray> contexts;
+    std::vector<size_t> sizes;
+    size_t shared;
+    v8::MeasureMemoryMode mode;
+    v8::MeasureMemoryCompletionCallback callback;
+  };
+  void ScheduleGCTask();
+  void ScheduleReportingTask();
+  void ReportResults();
+
+  std::list<Request> received_;
+  std::list<Request> processing_;
+  std::list<Request> done_;
   Isolate* isolate_;
+  size_t next_id_ = 0;
+  bool reporting_task_pending_ = false;
+  bool gc_task_pending_ = false;
 };
 
 // Infers the native context for some of the heap objects.
 class V8_EXPORT_PRIVATE NativeContextInferrer {
  public:
-  V8_INLINE bool Infer(Map map, HeapObject object, Address* native_context);
+  V8_INLINE bool Infer(Isolate* isolate, Map map, HeapObject object,
+                       Address* native_context);
 
  private:
-  bool InferForJSFunction(Map map, JSFunction function,
+  bool InferForJSFunction(Isolate* isolate, JSFunction function,
                           Address* native_context);
-  bool InferForJSObject(Map map, JSObject object, Address* native_context);
+  bool InferForJSObject(Isolate* isolate, Map map, JSObject object,
+                        Address* native_context);
 };
 
 // Maintains mapping from native contexts to their sizes.
@@ -49,9 +79,9 @@ class V8_EXPORT_PRIVATE NativeContextStats {
     if (it == size_by_context_.end()) return 0;
     return it->second;
   }
-
   void Clear();
   void Merge(const NativeContextStats& other);
+  void Print();
 
  private:
   std::unordered_map<Address, size_t> size_by_context_;

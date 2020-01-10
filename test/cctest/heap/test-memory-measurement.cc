@@ -29,7 +29,7 @@ TEST(NativeContextInferrerGlobalObject) {
       handle(native_context->global_object(), isolate);
   NativeContextInferrer inferrer;
   Address inferred_context;
-  CHECK(inferrer.Infer(global->map(), *global, &inferred_context));
+  CHECK(inferrer.Infer(isolate, global->map(), *global, &inferred_context));
   CHECK_EQ(native_context->ptr(), inferred_context);
 }
 
@@ -43,7 +43,7 @@ TEST(NativeContextInferrerJSFunction) {
   Handle<HeapObject> function = Handle<HeapObject>::cast(object);
   NativeContextInferrer inferrer;
   Address inferred_context;
-  CHECK(inferrer.Infer(function->map(), *function, &inferred_context));
+  CHECK(inferrer.Infer(isolate, function->map(), *function, &inferred_context));
   CHECK_EQ(native_context->ptr(), inferred_context);
 }
 
