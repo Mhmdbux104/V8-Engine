@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37a25af5_e5aab5d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-01-10T14:09:15Z",
+      "side": 1,
+      "message": "Good point. CodeStubAssembler::UpdateWord and UpdateWord32 already check that the value being stored can round-trip safely, which would imply that it\u0027s non-negative unless the bitfield is big enough to store the entire value.",
+      "parentUuid": "fdc800ed_793d9cd1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "37d810b37556b3761c978f6bde65c0e93886cd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "414abcd1_f9e0f3db",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
