@@ -1184,6 +1184,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Load the length of a fixed array base instance.
   TNode<IntPtrT> LoadAndUntagFixedArrayBaseLength(
       SloppyTNode<FixedArrayBase> array);
+  TNode<RawPtrT> LoadFixedArrayBaseStrongFieldsOffset(
+      TNode<FixedArrayBase> array);
+  TNode<RawPtrT> LoadFixedArrayBaseWeakFieldsOffset(
+      TNode<FixedArrayBase> array);
   // Load the length of a WeakFixedArray.
   TNode<Smi> LoadWeakFixedArrayLength(TNode<WeakFixedArray> array);
   TNode<IntPtrT> LoadAndUntagWeakFixedArrayLength(
@@ -3300,12 +3304,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // TODO(turbofan): For BIGINT64_ELEMENTS and BIGUINT64_ELEMENTS
   // we pass {value} as BigInt object instead of int64_t. We should
   // teach TurboFan to handle int64_t on 32-bit platforms eventually.
-  void StoreElement(Node* elements, ElementsKind kind, Node* index, Node* value,
-                    ParameterMode mode);
-  void StoreElement(TNode<RawPtrT> elements, ElementsKind kind,
-                    TNode<UintPtrT> index, Node* value) {
-    return StoreElement(elements, kind, index, value, INTPTR_PARAMETERS);
-  }
+  void StoreElement(SloppyTNode<FixedArrayBase> elements, ElementsKind kind,
+                    Node* index, Node* value, ParameterMode mode);
+  void StoreElementInTypedArray(TNode<RawPtrT> elements, ElementsKind kind,
+                                Node* index, Node* value,
+                                ParameterMode mode = INTPTR_PARAMETERS);
 
   // Implements the BigInt part of
   // https://tc39.github.io/proposal-bigint/#sec-numbertorawbytes,
