@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa7e41d1_93ab1378",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-01-10T15:04:51Z",
+      "side": 1,
+      "message": "It seems like extensions are optional but I\u0027m not clear on when they are expect to be non null? In any case as long as there is no special concerns needed for deserialization/deserialization then I\u0027m fine with this",
+      "range": {
+        "startLine": 304,
+        "startChar": 25,
+        "endLine": 304,
+        "endChar": 32
+      },
+      "revId": "0dafd540d5adb1fc37f3ba655558586046da4987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
