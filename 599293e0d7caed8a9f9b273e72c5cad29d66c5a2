@@ -88,6 +88,24 @@
       "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976c668b_1174a3ef",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-01-10T13:21:01Z",
+      "side": 1,
+      "message": "OK, I will fix this problem in a new patch, because it\u0027s not related with this patch\u0027s main\nfunction, could you please help me to land this patch first? Thanks!",
+      "parentUuid": "1c8f86bc_c9d96777",
+      "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
