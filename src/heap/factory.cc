@@ -127,11 +127,13 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     AllocationType allocation_type =
         is_executable_ ? AllocationType::kCode : AllocationType::kReadOnly;
     if (retry_allocation_or_fail) {
-      result = heap->AllocateRawWith<Heap::kRetryOrFail>(object_size,
-                                                         allocation_type);
+      result = heap->AllocateRawWith<Heap::kRetryOrFail>(
+          object_size, allocation_type, AllocationOrigin::kRuntime,
+          AllocationAlignment::kCodeAligned);
     } else {
-      result = heap->AllocateRawWith<Heap::kLightRetry>(object_size,
-                                                        allocation_type);
+      result = heap->AllocateRawWith<Heap::kLightRetry>(
+          object_size, allocation_type, AllocationOrigin::kRuntime,
+          AllocationAlignment::kCodeAligned);
       // Return an empty handle if we cannot allocate the code object.
       if (result.is_null()) return MaybeHandle<Code>();
     }
@@ -146,8 +148,9 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
 
     result.set_map_after_allocation(*factory->code_map(), SKIP_WRITE_BARRIER);
     code = handle(Code::cast(result), isolate_);
+
+    DCHECK(IsAligned(code->address(), kCodeAlignment));
     if (is_executable_) {
-      DCHECK(IsAligned(code->address(), kCodeAlignment));
       DCHECK_IMPLIES(
           !V8_ENABLE_THIRD_PARTY_HEAP_BOOL &&
               !heap->memory_allocator()->code_range().is_empty(),
