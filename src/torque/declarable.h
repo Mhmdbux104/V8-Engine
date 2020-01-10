@@ -153,6 +153,8 @@ struct SpecializationRequester {
     return position == SourcePosition::Invalid() && scope == nullptr &&
            name == "";
   }
+  inline SpecializationRequester(SourcePosition position, Scope* scope,
+                                 std::string name);
 };
 
 class Scope : public Declarable {
@@ -211,6 +213,16 @@ class Scope : public Declarable {
   // can construct useful error messages.
   SpecializationRequester requester_ = SpecializationRequester::None();
 };
+
+SpecializationRequester::SpecializationRequester(SourcePosition position,
+                                                 Scope* scope, std::string name)
+    : position(position), name(std::move(name)) {
+  // Skip scopes that are not related to template specializations, they might be
+  // stack-allocated and not live for long enough.
+  while (scope && scope->GetSpecializationRequester().IsNone())
+    scope = scope->ParentScope();
+  this->scope = scope;
+}
 
 class Namespace : public Scope {
  public:
