@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93044d26_1da0425f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6808,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-10T09:44:44Z",
+      "side": 1,
+      "message": "nit: can this be HeapObject?",
+      "range": {
+        "startLine": 6808,
+        "startChar": 12,
+        "endLine": 6808,
+        "endChar": 18
+      },
+      "revId": "737ff9f3c61f3131396146dd32d8670b7e1cb0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6bac7a3_b6c553b9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6816,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-10T09:44:44Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 6816,
+        "startChar": 4,
+        "endLine": 6816,
+        "endChar": 17
+      },
+      "revId": "737ff9f3c61f3131396146dd32d8670b7e1cb0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
