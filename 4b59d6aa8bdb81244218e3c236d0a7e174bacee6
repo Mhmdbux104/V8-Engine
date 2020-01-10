@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bc227fa_b5ad774c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-10T15:32:00Z",
+      "side": 1,
+      "message": "nit: RuntimeCallStats",
+      "range": {
+        "startLine": 1022,
+        "startChar": 11,
+        "endLine": 1022,
+        "endChar": 23
+      },
+      "revId": "4b59d6aa8bdb81244218e3c236d0a7e174bacee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09773e1_0a8c57ca",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-10T15:32:00Z",
+      "side": 1,
+      "message": "nit: \"a background or foreground thread.\"",
+      "range": {
+        "startLine": 1022,
+        "startChar": 0,
+        "endLine": 1023,
+        "endChar": 17
+      },
+      "revId": "4b59d6aa8bdb81244218e3c236d0a7e174bacee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
