@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d30307f_075b21df",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T09:45:08Z",
+      "side": 1,
+      "message": "This comment seems not very useful in this form. Can you elaborate *what* and *why* it would fail? And on which platform(s) if that makes a difference?",
+      "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
