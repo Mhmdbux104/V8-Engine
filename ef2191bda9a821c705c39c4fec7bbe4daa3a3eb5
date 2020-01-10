@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21b5dda6_3b649c5e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5596,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-10T16:44:10Z",
+      "side": 1,
+      "message": "nit: either remove the initializer or change to a ternary operator",
+      "range": {
+        "startLine": 5594,
+        "startChar": 42,
+        "endLine": 5596,
+        "endChar": 45
+      },
+      "revId": "ef2191bda9a821c705c39c4fec7bbe4daa3a3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
