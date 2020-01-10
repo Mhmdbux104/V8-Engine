@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df48be0e_676fd169",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2020-01-10T13:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd342f49_a1a7200b",
+      "revId": "9a4d6f568778600e7db5d382a9c59fe05d511ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7795fc3_6ab9760c",
         "filename": "test/mjsunit/wasm/wasm-module-builder.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "9a4d6f568778600e7db5d382a9c59fe05d511ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f158cf3_9c3a3cea",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2020-01-10T13:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7795fc3_6ab9760c",
+      "revId": "9a4d6f568778600e7db5d382a9c59fe05d511ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
