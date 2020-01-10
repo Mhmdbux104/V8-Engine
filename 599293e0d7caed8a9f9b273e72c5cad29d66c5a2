@@ -34,6 +34,24 @@
       "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd78e8c_a2bd11c5",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T12:24:23Z",
+      "side": 1,
+      "message": "According to the comment, wouldn\u0027t it fail currently if the memory page size is bigger than 4kB?\n\nSo is 4kB actually ok, or do we need to increase to 16kB?",
+      "parentUuid": "2b2ce04f_5e8e070a",
+      "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
