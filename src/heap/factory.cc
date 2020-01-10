@@ -130,8 +130,9 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       result = heap->AllocateRawWith<Heap::kRetryOrFail>(object_size,
                                                          allocation_type);
     } else {
-      result = heap->AllocateRawWith<Heap::kLightRetry>(object_size,
-                                                        allocation_type);
+      result = heap->AllocateRawWith<Heap::kLightRetry>(
+          object_size, allocation_type, AllocationOrigin::kRuntime,
+          AllocationAlignment::kCodeAligned);
       // Return an empty handle if we cannot allocate the code object.
       if (result.is_null()) return MaybeHandle<Code>();
     }
