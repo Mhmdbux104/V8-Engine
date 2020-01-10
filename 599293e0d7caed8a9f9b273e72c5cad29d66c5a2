@@ -52,6 +52,24 @@
       "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1accf35_27dae072",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-01-10T12:45:29Z",
+      "side": 1,
+      "message": "I think it may fail as long as the memory page size is bigger than kThunkBufferSize, but even \nwe increase it to 16KB, it still fail if memory page size is 32KB. So maybe we shouldn\u0027t use a\nconstant value here?",
+      "parentUuid": "6fd78e8c_a2bd11c5",
+      "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
