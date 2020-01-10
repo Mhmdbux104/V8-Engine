@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1cd6445_8750add7",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-10T16:09:32Z",
+      "side": 1,
+      "message": "As discussed, could we move the throwing of exception to here and require the runtime function to only get BigInt arguments. I think this would be cleaner.",
+      "revId": "45d399efae742cd89c90d7e7a5428c327bd96a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
