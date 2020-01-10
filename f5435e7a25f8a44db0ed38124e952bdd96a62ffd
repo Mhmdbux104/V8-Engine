@@ -33,6 +33,24 @@
       "revId": "f5435e7a25f8a44db0ed38124e952bdd96a62ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0e3718_3d42a4a7",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-10T17:26:50Z",
+      "side": 1,
+      "message": "Haha :)\nYou\u0027re right though, I will split this in a separate CL and let Seth review it since it\u0027s his feature I\u0027m modifying.",
+      "parentUuid": "0752db17_d89fd4d0",
+      "revId": "f5435e7a25f8a44db0ed38124e952bdd96a62ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
