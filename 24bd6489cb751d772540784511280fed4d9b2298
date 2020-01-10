@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c897c8f_6bbd0763",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-10T23:43:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8f4118a_9e2a4806",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eab052c_d2f328e2",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 7
@@ -65,6 +83,24 @@
       "writtenOn": "2020-01-10T16:19:37Z",
       "side": 1,
       "message": "That does not look safe. What if initial tier-up did not complete yet? There would be callbacks that never get triggered.",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25efb8db_8d225d56",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-10T23:43:30Z",
+      "side": 1,
+      "message": "@Clemens: please educate me on this. What can go wrong if callbacks for tier-up won\u0027t get triggered? I thought it is just like we throw away compiled code, no?",
+      "parentUuid": "bdcefef6_7146009d",
       "revId": "24bd6489cb751d772540784511280fed4d9b2298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +191,24 @@
       "revId": "24bd6489cb751d772540784511280fed4d9b2298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "562f19b2_18ffee54",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-10T23:43:30Z",
+      "side": 1,
+      "message": "got it! thanks for pointing out this!",
+      "parentUuid": "45be9215_0b9875d7",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
