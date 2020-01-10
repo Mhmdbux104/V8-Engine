@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0fab5ed6_b94e1c99",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T11:22:44Z",
+      "side": 1,
+      "message": "Ack, done here and in other places in this file where we know that the property does not exist yet.",
+      "parentUuid": "ed9dc72a_3c0cd81b",
+      "range": {
+        "startLine": 531,
+        "startChar": 16,
+        "endLine": 531,
+        "endChar": 46
+      },
+      "revId": "47fa2a675c7de7d6821af1ebc2db332b8d8c2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40b4d412_f1b1ca7a",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "47fa2a675c7de7d6821af1ebc2db332b8d8c2fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3fe319b_ac18be8c",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T11:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b4d412_f1b1ca7a",
+      "range": {
+        "startLine": 565,
+        "startChar": 16,
+        "endLine": 565,
+        "endChar": 45
+      },
+      "revId": "47fa2a675c7de7d6821af1ebc2db332b8d8c2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
