@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d09d3d2b_2263b833",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T10:46:53Z",
+      "side": 1,
+      "message": "I am wondering if this constant is even correct. Should lower it to 32767 and use it as the default for the --wasm-max-mem-pages flag?",
+      "revId": "aa1d7582a14ba7fe8c7d36921d27e308ace7f7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
