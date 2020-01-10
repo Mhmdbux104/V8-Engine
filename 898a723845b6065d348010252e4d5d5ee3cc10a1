@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d42e3edc_f6b9b288",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7218,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-10T10:38:04Z",
+      "side": 1,
+      "message": "nit: outdated comment",
+      "range": {
+        "startLine": 7218,
+        "startChar": 63,
+        "endLine": 7218,
+        "endChar": 73
+      },
+      "revId": "898a723845b6065d348010252e4d5d5ee3cc10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
