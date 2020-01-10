@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9942878_d676dbe1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-10T08:43:10Z",
+      "side": 1,
+      "message": "This kind of code requires me to think more than necessary since it diverges from how we check enum values otherwise. Can we just spell it out: SetVerbose(report_exceptions \u003d\u003d kReportExceptions).",
+      "revId": "3179b2caf99c659649e13c488ac5123ef4d1c7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba3c92f_607e37e6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-10T08:43:10Z",
+      "side": 1,
+      "message": "Does this still log non-error messages?",
+      "revId": "3179b2caf99c659649e13c488ac5123ef4d1c7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
