@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8f4118a_9e2a4806",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T16:19:37Z",
+      "side": 1,
+      "message": "I think in this case it would be simpler to create another function (maybe \"AddBaselineCompilationUnits\") instead of modifying this existing one. It\u0027s purpose was to add the *initial* compilation units, and it gets way more complex with this change, now basically doing two very different things depending on the parameters.",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eab052c_d2f328e2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T16:19:37Z",
+      "side": 1,
+      "message": "This is not needed.",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcefef6_7146009d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T16:19:37Z",
+      "side": 1,
+      "message": "That does not look safe. What if initial tier-up did not complete yet? There would be callbacks that never get triggered.",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc957654_928879ee",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T16:19:37Z",
+      "side": 1,
+      "message": "This can also be removed. We don\u0027t need to time this recompilation.",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489de388_6f485d3f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T16:19:37Z",
+      "side": 1,
+      "message": "This is also not needed on recompilation.",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45be9215_0b9875d7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T16:19:37Z",
+      "side": 1,
+      "message": "This would also interfere with running tiering.",
+      "revId": "24bd6489cb751d772540784511280fed4d9b2298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
