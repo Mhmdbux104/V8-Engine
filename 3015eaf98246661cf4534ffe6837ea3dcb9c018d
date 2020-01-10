@@ -22,6 +22,30 @@
       "revId": "3015eaf98246661cf4534ffe6837ea3dcb9c018d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45772722_ca2bbc1d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2020-01-10T15:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae0a2c3_c6ab6e89",
+      "range": {
+        "startLine": 131,
+        "startChar": 57,
+        "endLine": 131,
+        "endChar": 72
+      },
+      "revId": "3015eaf98246661cf4534ffe6837ea3dcb9c018d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
