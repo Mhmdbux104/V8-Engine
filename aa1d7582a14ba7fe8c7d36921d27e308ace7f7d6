@@ -16,6 +16,24 @@
       "revId": "aa1d7582a14ba7fe8c7d36921d27e308ace7f7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91f23961_840d5872",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-10T11:19:05Z",
+      "side": 1,
+      "message": "Recording offline discussion: it\u0027s unclear where this value came from. The JS embedding spec currently sets a limit of 32767, which we will want to bump. In the meantime, the static_assert in line 46 gets in the way of temporarily changing the \"spec\" constant. I\u0027ll land this as-is to make incremental progress towards a more consistent state.",
+      "parentUuid": "d09d3d2b_2263b833",
+      "revId": "aa1d7582a14ba7fe8c7d36921d27e308ace7f7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
