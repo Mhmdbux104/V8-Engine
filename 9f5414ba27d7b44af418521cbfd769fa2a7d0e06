@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bba714c7_be50c4ad",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-10T15:00:17Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s associative.",
+      "revId": "9f5414ba27d7b44af418521cbfd769fa2a7d0e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
