@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f93c7e01_1954c28b",
+        "filename": "src/objects/fixed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-01-10T17:23:29Z",
+      "side": 1,
+      "message": "I think this is a really nice way of bringing together that \"hidden knowledge\" about arrays (the canonical empty fixed array situation). Great!",
+      "revId": "f5435e7a25f8a44db0ed38124e952bdd96a62ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0752db17_d89fd4d0",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-01-10T17:23:29Z",
+      "side": 1,
+      "message": "This is not so easy for me to review...but it\u0027s short, so I\u0027ll allow it! 😂",
+      "revId": "f5435e7a25f8a44db0ed38124e952bdd96a62ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
