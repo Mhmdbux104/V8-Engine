@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "daef2333_076a3942",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-10T20:20:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9942878_d676dbe1",
+      "revId": "3179b2caf99c659649e13c488ac5123ef4d1c7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ba3c92f_607e37e6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-10T08:43:10Z",
       "side": 1,
       "message": "Does this still log non-error messages?",
+      "revId": "3179b2caf99c659649e13c488ac5123ef4d1c7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f2c947_ea069f8f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-10T20:20:37Z",
+      "side": 1,
+      "message": "Yeah. Non-error messages are reported via i::MessageHandler::ReportMessage, which always calls the host message callback. Isolate::ReportPendingMessages, which is what checks TryCatch instances\u0027 is_verbose_ flag, is for thrown exceptions.",
+      "parentUuid": "8ba3c92f_607e37e6",
       "revId": "3179b2caf99c659649e13c488ac5123ef4d1c7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
