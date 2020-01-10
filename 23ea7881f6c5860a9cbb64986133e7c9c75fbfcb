@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94dd173a_a1d0aea4",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-10T14:20:42Z",
+      "side": 1,
+      "message": "perhaps factor this one out, since it will generate (kSizeWithEmbedderFields - kHeaderSize) + 1 casts",
+      "parentUuid": "7419cb12_a5707938",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "23ea7881f6c5860a9cbb64986133e7c9c75fbfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "084c2b57_9e1cf022",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 2
