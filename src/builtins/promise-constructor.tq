@@ -44,7 +44,7 @@ namespace promise {
   extern macro ConstructorBuiltinsAssembler::EmitFastNewObject(
       Context, JSFunction, JSReceiver): JSObject;
 
-  extern macro PromiseBuiltinsAssembler::PromiseInit(Object): void;
+  extern macro PromiseBuiltinsAssembler::PromiseInit(HeapObject): void;
 
   extern macro
   PromiseBuiltinsAssembler::IsPromiseHookEnabledOrHasAsyncEventDelegate(): bool;
