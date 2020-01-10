@@ -1672,8 +1672,8 @@ Handle<Script> Factory::CloneScript(Handle<Script> script) {
   new_script->set_flags(script->flags());
   new_script->set_host_defined_options(script->host_defined_options());
   Handle<WeakArrayList> scripts = script_list();
-  scripts = WeakArrayList::AddToEnd(isolate(), scripts,
-                                    MaybeObjectHandle::Weak(new_script));
+  scripts = WeakArrayList::Append(isolate(), scripts,
+                                  MaybeObjectHandle::Weak(new_script));
   heap->set_script_list(*scripts);
   LOG(isolate(), ScriptEvent(Logger::ScriptEventType::kCreate, script_id));
   return new_script;

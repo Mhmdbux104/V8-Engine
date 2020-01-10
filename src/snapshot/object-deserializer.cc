@@ -86,8 +86,8 @@ void ObjectDeserializer::CommitPostProcessedObjects() {
     LogScriptEvents(*script);
     // Add script to list.
     Handle<WeakArrayList> list = factory->script_list();
-    list = WeakArrayList::AddToEnd(isolate(), list,
-                                   MaybeObjectHandle::Weak(script));
+    list =
+        WeakArrayList::Append(isolate(), list, MaybeObjectHandle::Weak(script));
     heap->SetRootScriptList(*list);
   }
 
