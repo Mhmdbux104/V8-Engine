@@ -106,6 +106,24 @@
       "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59930d6_1562bf7f",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-10T13:26:59Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "976c668b_1174a3ef",
+      "revId": "599293e0d7caed8a9f9b273e72c5cad29d66c5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
