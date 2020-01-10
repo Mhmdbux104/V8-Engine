@@ -1665,6 +1665,20 @@ TNode<Smi> CodeStubAssembler::LoadFixedArrayBaseLength(
   return CAST(LoadObjectField(array, FixedArrayBase::kLengthOffset));
 }
 
+TNode<RawPtrT> CodeStubAssembler::LoadFixedArrayBaseStrongFieldsOffset(
+    TNode<FixedArrayBase> array) {
+  CSA_SLOW_ASSERT(this, IsNotWeakFixedArraySubclass(array));
+  return LoadObjectField<RawPtrT>(array,
+                                  JSArrayBuffer::kStartOfStrongFieldsOffset);
+}
+
+TNode<RawPtrT> CodeStubAssembler::LoadFixedArrayBaseWeakFieldsOffset(
+    TNode<FixedArrayBase> array) {
+  CSA_SLOW_ASSERT(this, IsNotWeakFixedArraySubclass(array));
+  return LoadObjectField<RawPtrT>(array,
+                                  JSArrayBuffer::kStartOfWeakFieldsOffset);
+}
+
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
     SloppyTNode<FixedArrayBase> array) {
   return LoadAndUntagObjectField(array, FixedArrayBase::kLengthOffset);
@@ -9582,9 +9596,32 @@ MachineRepresentation ElementsKindToMachineRepresentation(ElementsKind kind) {
 
 }  // namespace
 
-void CodeStubAssembler::StoreElement(Node* elements, ElementsKind kind,
-                                     Node* index, Node* value,
-                                     ParameterMode mode) {
+void CodeStubAssembler::StoreElement(SloppyTNode<FixedArrayBase> elements,
+                                     ElementsKind kind, Node* index,
+                                     Node* value, ParameterMode mode) {
+  // We handle those in StoreElementInTypedArray.
+  if (kind == BIGINT64_ELEMENTS || kind == BIGUINT64_ELEMENTS) {
+    Unreachable();
+    return;
+  } else if (IsTypedArrayElementsKind(kind)) {
+    Unreachable();
+    return;
+  } else if (IsDoubleElementsKind(kind)) {
+    TNode<Float64T> value_float64 = UncheckedCast<Float64T>(value);
+    StoreFixedDoubleArrayElement(CAST(elements), index, value_float64, mode);
+  } else {
+    WriteBarrierMode barrier_mode = IsSmiElementsKind(kind)
+                                        ? UNSAFE_SKIP_WRITE_BARRIER
+                                        : UPDATE_WRITE_BARRIER;
+    TNode<FixedArray> array = UncheckedCast<FixedArray>(elements);
+    StoreFixedArrayElement(array, index, value, barrier_mode, 0, mode);
+  }
+}
+
+void CodeStubAssembler::StoreElementInTypedArray(TNode<RawPtrT> elements,
+                                                 ElementsKind kind, Node* index,
+                                                 Node* value,
+                                                 ParameterMode mode) {
   if (kind == BIGINT64_ELEMENTS || kind == BIGUINT64_ELEMENTS) {
     TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, mode, 0);
     TVARIABLE(UintPtrT, var_low);
@@ -9610,25 +9647,18 @@ void CodeStubAssembler::StoreElement(Node* elements, ElementsKind kind,
                           var_high.value());
     }
 #endif
-  } else if (IsTypedArrayElementsKind(kind)) {
-    if (kind == UINT8_CLAMPED_ELEMENTS) {
-      CSA_ASSERT(this, Word32Equal(UncheckedCast<Word32T>(value),
-                                   Word32And(Int32Constant(0xFF), value)));
-    }
-    TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, mode, 0);
-    // TODO(cbruni): Add OOB check once typed.
-    MachineRepresentation rep = ElementsKindToMachineRepresentation(kind);
-    StoreNoWriteBarrier(rep, elements, offset, value);
     return;
-  } else if (IsDoubleElementsKind(kind)) {
-    TNode<Float64T> value_float64 = UncheckedCast<Float64T>(value);
-    StoreFixedDoubleArrayElement(CAST(elements), index, value_float64, mode);
-  } else {
-    WriteBarrierMode barrier_mode = IsSmiElementsKind(kind)
-                                        ? UNSAFE_SKIP_WRITE_BARRIER
-                                        : UPDATE_WRITE_BARRIER;
-    StoreFixedArrayElement(CAST(elements), index, value, barrier_mode, 0, mode);
   }
+
+  CHECK(IsTypedArrayElementsKind(kind));
+  if (kind == UINT8_CLAMPED_ELEMENTS) {
+    CSA_ASSERT(this, Word32Equal(UncheckedCast<Word32T>(value),
+                                 Word32And(Int32Constant(0xFF), value)));
+  }
+  TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, mode, 0);
+  // TODO(cbruni): Add OOB check once typed.
+  MachineRepresentation rep = ElementsKindToMachineRepresentation(kind);
+  StoreNoWriteBarrier(rep, elements, offset, value);
 }
 
 TNode<Uint8T> CodeStubAssembler::Int32ToUint8Clamped(
@@ -9840,8 +9870,8 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     }
 
     TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(CAST(object));
-    StoreElement(data_ptr, elements_kind, intptr_key, converted_value,
-                 parameter_mode);
+    StoreElementInTypedArray(data_ptr, elements_kind, intptr_key,
+                             converted_value, parameter_mode);
     Goto(&done);
 
     BIND(&update_value_and_bailout);
