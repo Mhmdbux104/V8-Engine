@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7419cb12_a5707938",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-10T14:08:03Z",
+      "side": 1,
+      "message": "Temporary casts, will be torquified by Joshua so it doesn\u0027t make sense to Tnodify.",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "23ea7881f6c5860a9cbb64986133e7c9c75fbfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084c2b57_9e1cf022",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-10T14:08:03Z",
+      "side": 1,
+      "message": "We already had templates. I ended up combining the version with MachineRepresentation and the one without. As a result, I had to modify all occurrences that were using the version with a MachineRepresentation parameter.",
+      "range": {
+        "startLine": 1547,
+        "startChar": 7,
+        "endLine": 1547,
+        "endChar": 37
+      },
+      "revId": "23ea7881f6c5860a9cbb64986133e7c9c75fbfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
