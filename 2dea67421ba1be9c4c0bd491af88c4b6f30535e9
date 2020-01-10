@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "472ab52f_562f3341",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-10T10:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0f84c26_d592eaaa",
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "083e8caf_1ca27079",
         "filename": "src/heap/off-thread-factory.cc",
         "patchSetId": 5
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "cb9cdc9c_4fd91eda",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-10T10:28:04Z",
+      "side": 1,
+      "message": "(marking resolved).",
+      "parentUuid": "87a3cbc3_d48c8b3f",
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "911608a7_ff3aea17",
         "filename": "src/heap/off-thread-factory.cc",
         "patchSetId": 5
@@ -83,6 +119,30 @@
       "writtenOn": "2020-01-09T16:53:39Z",
       "side": 1,
       "message": "We need to set markbits if marking is in progress and also increment object sizes and start marking if we crossed the allocation limit.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 63
+      },
+      "revId": "2dea67421ba1be9c4c0bd491af88c4b6f30535e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1eec7e_d5fdd7f2",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-10T10:28:04Z",
+      "side": 1,
+      "message": "Done, in the merging functions themselves. PTAL.",
+      "parentUuid": "911608a7_ff3aea17",
       "range": {
         "startLine": 128,
         "startChar": 2,
