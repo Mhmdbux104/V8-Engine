@@ -16,6 +16,24 @@
       "revId": "31af5b6561b06eba67f6f2bbb2a79797d0803f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da413bb_bcc57be3",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-10T16:47:02Z",
+      "side": 1,
+      "message": "Actually, given that we want to rename these enums, does anyone object to me doing the enumification after renaming PromiseBuiltins?",
+      "parentUuid": "cfe52aae_376eeac9",
+      "revId": "31af5b6561b06eba67f6f2bbb2a79797d0803f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

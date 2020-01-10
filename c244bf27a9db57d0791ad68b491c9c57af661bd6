@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "06c6eecd_f2c5ad7c",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-10T16:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2779554_f8172e00",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ac8dfac_46e4ea5d",
         "filename": "src/builtins/promise-all.tq",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-09T15:50:48Z",
       "side": 1,
       "message": "Let\u0027s make this enum name (or value names) shorter :) E.g. I don\u0027t think it\u0027s necessary to repeat PromiseAllResolveElement in both enum and value names.",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0d23057_5510c84e",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-10T16:47:02Z",
+      "side": 1,
+      "message": "I agree completely. Do you mind if I do this in a follow on? I think the correct thing to do is to to move the enums out of PromiseBuiltins so that we can cleanup the enum names / values in C++ first.",
+      "parentUuid": "0ac8dfac_46e4ea5d",
       "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0bad1453_fb528f35",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-10T16:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be4a4d4b_17a1725a",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "037cb8a6_476d1881",
         "filename": "src/builtins/promise-all.tq",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4337c5e0_28b6d0b6",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-10T16:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037cb8a6_476d1881",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f7d516f3_48b54ba2",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-10T16:47:02Z",
+      "side": 1,
+      "message": "Unfortunately, I can\u0027t just type Reject(e: JSAny) because this needs to be called by iterator::IteratorCloseOnException. However, I can just do the cast.",
+      "parentUuid": "a2f9a7a0_bbd1b900",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc017b76_8ac607db",
         "filename": "src/builtins/promise-all.tq",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43096e03_2d4fd3b8",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-10T16:47:02Z",
+      "side": 1,
+      "message": "Ahh good catch, yea I need to cast it to JSAny until the types on PromiseCapability can be fixed.",
+      "parentUuid": "dc017b76_8ac607db",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
