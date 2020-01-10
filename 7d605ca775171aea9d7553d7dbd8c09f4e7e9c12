@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d63593cf_8e8f1c11",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-10T09:37:43Z",
+      "side": 1,
+      "message": "The way to do it is like this:\nhttps://cs.chromium.org/chromium/src/v8/src/codegen/code-stub-assembler.h?l\u003d1048\u0026rcl\u003dc83d5e246faef119952f4ad645062d380b79781c",
+      "parentUuid": "b822dfb3_e52c7568",
+      "range": {
+        "startLine": 1547,
+        "startChar": 50,
+        "endLine": 1547,
+        "endChar": 62
+      },
+      "revId": "7d605ca775171aea9d7553d7dbd8c09f4e7e9c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a82a0344_47181e66",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 1
