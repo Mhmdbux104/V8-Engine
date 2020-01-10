@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ff9d31c9_7b9243cf",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-10T20:27:41Z",
+      "side": 1,
+      "message": "Though, all those enums are `enum Foo : bool`, which I figured were an invitation to use like bools. Most of the code that was deleted used them as such: `if (report_exceptions) ...`. Is this style discouraged for new code?",
+      "parentUuid": "daef2333_076a3942",
+      "revId": "3179b2caf99c659649e13c488ac5123ef4d1c7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ba3c92f_607e37e6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 2
