@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60e4f0ee_59321887",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-01-10T11:24:28Z",
+      "side": 1,
+      "message": "I realize that this is a bit implicit. Other option would probably be to introduce\n  TracedNode::GetGlobalHandles()\nwhich either gets it from the NodeBlock or from the next pointer.\n\n(Wouldn\u0027t reduce the magic though, just contain it better.)",
+      "range": {
+        "startLine": 854,
+        "startChar": 47,
+        "endLine": 854,
+        "endChar": 57
+      },
+      "revId": "3f07fa04b50761b1b1259ecac62bea038d087905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
