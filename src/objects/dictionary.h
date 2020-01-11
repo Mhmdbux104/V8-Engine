@@ -209,7 +209,7 @@ class GlobalDictionaryShape : public NameDictionaryShape {
                                   InternalIndex entry, PropertyDetails value);
 
   static inline Object Unwrap(Object key);
-  static inline bool IsKey(ReadOnlyRoots roots, Object k);
+  V8_EXPORT_PRIVATE static inline bool IsKey(ReadOnlyRoots roots, Object k);
   static inline bool IsLive(ReadOnlyRoots roots, Object key);
   static inline RootIndex GetMapRootIndex();
 };

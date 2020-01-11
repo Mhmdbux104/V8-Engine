@@ -819,8 +819,12 @@ void TestEntryToIndex() {
   }
 }
 
+#if defined(USING_V8_SHARED) && defined(V8_CC_MSVC)
+// TODO(billti@microsoft.com): Fix linker error when building DLLs with MSVC
+#else
 TEST(NameDictionaryEntryToIndex) { TestEntryToIndex<NameDictionary>(); }
 TEST(GlobalDictionaryEntryToIndex) { TestEntryToIndex<GlobalDictionary>(); }
+#endif
 
 }  // namespace
 
