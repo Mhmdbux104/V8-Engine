@@ -767,7 +767,7 @@ namespace test {
     check(a.b.GetX() == 2);
   }
 
-  class InternalClass extends Struct {
+  class InternalClass extends HeapObject {
     macro Flip() labels NotASmi {
       const tmp = Cast<Smi>(this.b) otherwise NotASmi;
       this.b = this.a;
@@ -833,7 +833,7 @@ namespace test {
     return new FixedArray{map: kFixedArrayMap, length: 5, objects: ...i};
   }
 
-  class SmiPair extends Struct {
+  class SmiPair extends HeapObject {
     macro GetA():&Smi {
       return & this.a;
     }
@@ -921,7 +921,7 @@ namespace test {
     StaticAssert(1 + 2 == 3);
   }
 
-  class SmiBox extends Struct {
+  class SmiBox extends HeapObject {
     value: Smi;
     unrelated: Smi;
   }
@@ -1120,5 +1120,62 @@ namespace test {
     check(val3.c);
     check(val3.d == 99);
     check(val3.e == 1234);
+  }
+
+  class ExportedClassWithSmiElements extends FixedArrayBase {
+    data: Smi;
+    object: Oddball;
+    entries[length]: Smi;
+  }
+
+  struct ExportedClassStructElement {
+    a: Smi;
+    b: Smi;
+  }
+
+  class ExportedClassWithStructElements extends HeapObject {
+    dummy: int32;
+    count: Smi;
+    data: Smi;
+    object: Object;
+    entries[count]: Smi;
+    more_entries[count]: ExportedClassStructElement;
+  }
+
+  struct SmiGeneratorIterator {
+    macro Next(): Smi labels _NoMore {
+      return this.value++;
+    }
+    value: Smi;
+  }
+
+  struct ExportedClassStructElementGeneratorIterator {
+    macro Next(): ExportedClassStructElement labels _NoMore {
+      return ExportedClassStructElement{a: this.value++, b: this.value++};
+    }
+    value: Smi;
+  }
+
+  @export
+  macro TestExportedClassWithSmiElements() {
+    const length: Smi = Convert<Smi>(3);
+    new ExportedClassWithSmiElements{
+      length,
+      data: 0,
+      object: Undefined,
+      entries: ...SmiGeneratorIterator {
+        value: 0
+      }
+    };
+    new ExportedClassWithStructElements{
+      dummy: 0,
+      count: length,
+      data: 0,
+      object: Undefined,
+      entries: ...SmiGeneratorIterator{value: 0},
+      more_entries: ...ExportedClassStructElementGeneratorIterator {
+        value: 0
+      }
+    };
   }
 }
