@@ -227,7 +227,10 @@ namespace compiler {
   V(S390_I8x16Sub)                          \
   V(S390_I8x16Mul)                          \
   V(S390_StoreSimd128)                      \
-  V(S390_LoadSimd128)
+  V(S390_LoadSimd128)                       \
+  V(S390_LoadDecompressTaggedSigned)        \
+  V(S390_LoadDecompressTaggedPointer)       \
+  V(S390_LoadDecompressAnyTagged)
 
 // Addressing modes represent the "shape" of inputs to an instruction.
 // Many instructions support multiple addressing modes. Addressing modes
