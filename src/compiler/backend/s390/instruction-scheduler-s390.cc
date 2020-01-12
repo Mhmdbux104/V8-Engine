@@ -188,6 +188,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kS390_LoadReverse32:
     case kS390_LoadReverse64:
     case kS390_Peek:
+    case kS390_LoadDecompressTaggedSigned:
+    case kS390_LoadDecompressTaggedPointer:
+    case kS390_LoadDecompressAnyTagged:
       return kIsLoadOperation;
 
     case kS390_StoreWord8:
