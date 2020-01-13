@@ -93,6 +93,30 @@
       "revId": "47cf9129bd3a429aa8a05767b7e735cb786c0138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232b941d_7cf72e9b",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-13T13:00:00Z",
+      "side": 1,
+      "message": "But why? You are setting the values into the object as if it was a JSPromise with no checks as to its type.",
+      "parentUuid": "bf89db33_f617297d",
+      "range": {
+        "startLine": 45,
+        "startChar": 49,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "47cf9129bd3a429aa8a05767b7e735cb786c0138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
