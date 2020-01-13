@@ -427,25 +427,27 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromNumeric(
     case INT8_ELEMENTS:
     case UINT16_ELEMENTS:
     case INT16_ELEMENTS:
-      StoreElement(data_ptr, elements_kind, index, SmiToInt32(CAST(value)));
+      StoreElementInTypedArray(data_ptr, elements_kind, index,
+                               SmiToInt32(CAST(value)));
       break;
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
-      StoreElement(data_ptr, elements_kind, index,
-                   TruncateTaggedToWord32(context, value));
+      StoreElementInTypedArray(data_ptr, elements_kind, index,
+                               TruncateTaggedToWord32(context, value));
       break;
     case FLOAT32_ELEMENTS:
-      StoreElement(data_ptr, elements_kind, index,
-                   TruncateFloat64ToFloat32(LoadHeapNumberValue(CAST(value))));
+      StoreElementInTypedArray(
+          data_ptr, elements_kind, index,
+          TruncateFloat64ToFloat32(LoadHeapNumberValue(CAST(value))));
       break;
     case FLOAT64_ELEMENTS:
-      StoreElement(data_ptr, elements_kind, index,
-                   LoadHeapNumberValue(CAST(value)));
+      StoreElementInTypedArray(data_ptr, elements_kind, index,
+                               LoadHeapNumberValue(CAST(value)));
       break;
     case BIGUINT64_ELEMENTS:
     case BIGINT64_ELEMENTS:
-      StoreElement(data_ptr, elements_kind, index,
-                   UncheckedCast<BigInt>(value));
+      StoreElementInTypedArray(data_ptr, elements_kind, index,
+                               UncheckedCast<BigInt>(value));
       break;
     default:
       UNREACHABLE();
@@ -466,7 +468,8 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
   GotoIf(IsDetachedBuffer(buffer), if_detached);
 
   TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
-  StoreElement(data_ptr, elements_kind, index, prepared_value);
+  StoreElementInTypedArray(data_ptr, elements_kind, index,
+                           UncheckedCast<UntaggedT>(prepared_value));
 }
 
 // ES #sec-get-%typedarray%.prototype-@@tostringtag
