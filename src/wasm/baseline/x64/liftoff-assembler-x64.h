@@ -376,9 +376,11 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
   DCHECK_NE(dst, src);
   if (type == kWasmF32) {
     Movss(dst, src);
-  } else {
-    DCHECK_EQ(kWasmF64, type);
+  } else if (type == kWasmF64) {
     Movsd(dst, src);
+  } else {
+    DCHECK_EQ(kWasmS128, type);
+    Movapd(dst, src);
   }
 }
 
@@ -446,6 +448,9 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
       break;
     case kWasmF64:
       Movsd(reg.fp(), src);
+      break;
+    case kWasmS128:
+      Movdqu(reg.fp(), src);
       break;
     default:
       UNREACHABLE();
