@@ -213,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "532c214f_ce450287",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T14:27:36Z",
+      "side": 1,
+      "message": "Yeah, the comment is not right. Currently allocation groups are not handled properly by the sampling allocation profiler. As a workaround users disable allocation folding.",
+      "parentUuid": "df63960b_c024e5cc",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 30
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5335de6f_93b9b0d7",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T14:27:36Z",
+      "side": 1,
+      "message": "p-\u003esize() includes the header size and is larger that p-\u003earea_size().",
+      "parentUuid": "c371d017_4c7d93e1",
+      "range": {
+        "startLine": 1755,
+        "startChar": 68,
+        "endLine": 1755,
+        "endChar": 72
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32aa219d_757f843c",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 8
