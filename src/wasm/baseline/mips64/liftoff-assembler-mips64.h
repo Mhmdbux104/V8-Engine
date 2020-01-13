@@ -43,11 +43,11 @@ namespace liftoff {
 // slot is located at fp-16-offset.
 constexpr int32_t kConstantStackSpace = 16;
 
-inline int GetStackSlotOffset(uint32_t offset) {
+inline int GetStackSlotOffset(int offset) {
   return kConstantStackSpace + offset;
 }
 
-inline MemOperand GetStackSlot(uint32_t offset) {
+inline MemOperand GetStackSlot(int offset) {
   return MemOperand(fp, -GetStackSlotOffset(offset));
 }
 
@@ -259,7 +259,7 @@ void LiftoffAssembler::FinishCode() {}
 
 void LiftoffAssembler::AbortCompilation() {}
 
-uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
+int LiftoffAssembler::SlotSizeForType(ValueType type) {
   switch (type) {
     case kWasmS128:
       return ValueTypes::ElementSizeInBytes(type);
@@ -473,8 +473,7 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
   TurboAssembler::Move(dst, src);
 }
 
-void LiftoffAssembler::Spill(uint32_t offset, LiftoffRegister reg,
-                             ValueType type) {
+void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueType type) {
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (type) {
@@ -495,7 +494,7 @@ void LiftoffAssembler::Spill(uint32_t offset, LiftoffRegister reg,
   }
 }
 
-void LiftoffAssembler::Spill(uint32_t offset, WasmValue value) {
+void LiftoffAssembler::Spill(int offset, WasmValue value) {
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (value.type()) {
@@ -518,8 +517,7 @@ void LiftoffAssembler::Spill(uint32_t offset, WasmValue value) {
   }
 }
 
-void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
-                            ValueType type) {
+void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueType type) {
   MemOperand src = liftoff::GetStackSlot(offset);
   switch (type) {
     case kWasmI32:
@@ -539,7 +537,7 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
   }
 }
 
-void LiftoffAssembler::FillI64Half(Register, uint32_t offset, RegPairHalf) {
+void LiftoffAssembler::FillI64Half(Register, int offset, RegPairHalf) {
   UNREACHABLE();
 }
 
