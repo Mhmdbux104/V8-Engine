@@ -23,6 +23,8 @@ class Serializable {
 
   virtual void AppendSerialized(std::vector<uint8_t>* out) const = 0;
 
+  std::vector<uint8_t> ToJSON() const;
+
   virtual ~Serializable() = default;
 };
 }  // namespace v8_crdtp
