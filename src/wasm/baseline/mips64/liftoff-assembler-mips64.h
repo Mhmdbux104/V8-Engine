@@ -534,6 +534,11 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
     case kWasmF64:
       TurboAssembler::Ldc1(reg.fp(), src);
       break;
+    case kWasmS128: {
+      CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
+      ld_b(reg.fp(), src);
+      break;
+    }
     default:
       UNREACHABLE();
   }
