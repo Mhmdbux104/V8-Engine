@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ee8bb417_1cdd11e4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5198,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-13T13:45:28Z",
+      "side": 1,
+      "message": "This makes sense for merging, for the allocating case will we have to add a mutex/atomics to accessing paged space size?",
+      "parentUuid": "e1ed181d_959a34ad",
+      "range": {
+        "startLine": 5198,
+        "startChar": 11,
+        "endLine": 5198,
+        "endChar": 37
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd3b4c06_a5d7cf5c",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 8
