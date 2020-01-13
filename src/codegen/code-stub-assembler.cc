@@ -1665,6 +1665,20 @@ TNode<Smi> CodeStubAssembler::LoadFixedArrayBaseLength(
   return CAST(LoadObjectField(array, FixedArrayBase::kLengthOffset));
 }
 
+TNode<RawPtrT> CodeStubAssembler::LoadFixedArrayBaseStrongFieldsOffset(
+    TNode<FixedArrayBase> array) {
+  CSA_SLOW_ASSERT(this, IsNotWeakFixedArraySubclass(array));
+  return LoadObjectField<RawPtrT>(array,
+                                  JSArrayBuffer::kStartOfStrongFieldsOffset);
+}
+
+TNode<RawPtrT> CodeStubAssembler::LoadFixedArrayBaseWeakFieldsOffset(
+    TNode<FixedArrayBase> array) {
+  CSA_SLOW_ASSERT(this, IsNotWeakFixedArraySubclass(array));
+  return LoadObjectField<RawPtrT>(array,
+                                  JSArrayBuffer::kStartOfWeakFieldsOffset);
+}
+
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
     SloppyTNode<FixedArrayBase> array) {
   return LoadAndUntagObjectField(array, FixedArrayBase::kLengthOffset);
@@ -3064,8 +3078,10 @@ void CodeStubAssembler::TryStoreArrayElement(ElementsKind kind,
   }
   if (IsDoubleElementsKind(kind)) {
     value = ChangeNumberToFloat64(CAST(value));
+    StoreElement(elements, kind, index, UncheckedCast<Float64T>(value), mode);
+    return;
   }
-  StoreElement(elements, kind, index, value, mode);
+  StoreElement(elements, kind, index, UncheckedCast<Object>(value), mode);
 }
 
 void CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
@@ -9582,15 +9598,69 @@ MachineRepresentation ElementsKindToMachineRepresentation(ElementsKind kind) {
 
 }  // namespace
 
-void CodeStubAssembler::StoreElement(Node* elements, ElementsKind kind,
-                                     Node* index, Node* value,
-                                     ParameterMode mode) {
+template <typename T,
+          typename std::enable_if<
+              std::is_convertible<TNode<T>, TNode<Object>>::value, int>::type>
+void CodeStubAssembler::StoreElement(SloppyTNode<FixedArrayBase> elements,
+                                     ElementsKind kind,
+                                     SloppyTNode<UintPtrT> index,
+                                     TNode<T> value, ParameterMode mode) {
+  // We handle those in StoreElementInTypedArray.
+  if (kind == BIGINT64_ELEMENTS || kind == BIGUINT64_ELEMENTS) {
+    Unreachable();
+    return;
+  } else if (IsTypedArrayElementsKind(kind)) {
+    Unreachable();
+    return;
+  } else if (IsDoubleElementsKind(kind)) {
+    Unreachable();
+    return;
+  } else {
+    WriteBarrierMode barrier_mode = IsSmiElementsKind(kind)
+                                        ? UNSAFE_SKIP_WRITE_BARRIER
+                                        : UPDATE_WRITE_BARRIER;
+    StoreFixedArrayElement(CAST(elements), index, value, barrier_mode, 0, mode);
+  }
+}
+
+template <
+    typename T,
+    typename std::enable_if<
+        std::is_convertible<TNode<T>, TNode<UntaggedT>>::value, int>::type>
+void CodeStubAssembler::StoreElement(SloppyTNode<FixedArrayBase> elements,
+                                     ElementsKind kind,
+                                     SloppyTNode<UintPtrT> index,
+                                     TNode<T> value, ParameterMode mode) {
+  // We handle those in StoreElementInTypedArray.
+  if (kind == BIGINT64_ELEMENTS || kind == BIGUINT64_ELEMENTS) {
+    Unreachable();
+    return;
+  } else if (IsTypedArrayElementsKind(kind)) {
+    Unreachable();
+    return;
+  } else if (IsDoubleElementsKind(kind)) {
+    TNode<Float64T> value_float64 = UncheckedCast<Float64T>(value);
+    StoreFixedDoubleArrayElement(CAST(elements), index, value_float64, mode);
+  } else {
+    Unreachable();
+    return;
+  }
+}
+
+template <typename T,
+          typename std::enable_if<
+              std::is_convertible<TNode<T>, TNode<Object>>::value, int>::type>
+void CodeStubAssembler::StoreElementInTypedArray(TNode<RawPtrT> elements,
+                                                 ElementsKind kind,
+                                                 SloppyTNode<UintPtrT> index,
+                                                 TNode<T> value,
+                                                 ParameterMode mode) {
   if (kind == BIGINT64_ELEMENTS || kind == BIGUINT64_ELEMENTS) {
     TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, mode, 0);
     TVARIABLE(UintPtrT, var_low);
     // Only used on 32-bit platforms.
     TVARIABLE(UintPtrT, var_high);
-    BigIntToRawBytes(CAST(value), &var_low, &var_high);
+    BigIntToRawBytes(UncheckedCast<BigInt>(value), &var_low, &var_high);
 
     MachineRepresentation rep = WordT::kMachineRepresentation;
 #if defined(V8_TARGET_BIG_ENDIAN)
@@ -9610,26 +9680,56 @@ void CodeStubAssembler::StoreElement(Node* elements, ElementsKind kind,
                           var_high.value());
     }
 #endif
-  } else if (IsTypedArrayElementsKind(kind)) {
-    if (kind == UINT8_CLAMPED_ELEMENTS) {
-      CSA_ASSERT(this, Word32Equal(UncheckedCast<Word32T>(value),
-                                   Word32And(Int32Constant(0xFF), value)));
-    }
-    TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, mode, 0);
-    // TODO(cbruni): Add OOB check once typed.
-    MachineRepresentation rep = ElementsKindToMachineRepresentation(kind);
-    StoreNoWriteBarrier(rep, elements, offset, value);
     return;
-  } else if (IsDoubleElementsKind(kind)) {
-    TNode<Float64T> value_float64 = UncheckedCast<Float64T>(value);
-    StoreFixedDoubleArrayElement(CAST(elements), index, value_float64, mode);
-  } else {
-    WriteBarrierMode barrier_mode = IsSmiElementsKind(kind)
-                                        ? UNSAFE_SKIP_WRITE_BARRIER
-                                        : UPDATE_WRITE_BARRIER;
-    StoreFixedArrayElement(CAST(elements), index, value, barrier_mode, 0, mode);
   }
+
+  CHECK(IsTypedArrayElementsKind(kind));
+  TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, mode, 0);
+  // TODO(cbruni): Add OOB check once typed.
+  MachineRepresentation rep = ElementsKindToMachineRepresentation(kind);
+  StoreNoWriteBarrier(rep, elements, offset, value);
 }
+
+template <
+    typename T,
+    typename std::enable_if<
+        std::is_convertible<TNode<T>, TNode<UntaggedT>>::value, int>::type>
+void CodeStubAssembler::StoreElementInTypedArray(TNode<RawPtrT> elements,
+                                                 ElementsKind kind,
+                                                 SloppyTNode<UintPtrT> index,
+                                                 TNode<T> value,
+                                                 ParameterMode mode) {
+  CHECK(kind != BIGINT64_ELEMENTS && kind != BIGUINT64_ELEMENTS);
+  CHECK(IsTypedArrayElementsKind(kind));
+  // TODO(mslekova): Get this check back.
+  // if (kind == UINT8_CLAMPED_ELEMENTS) {
+  //   CSA_ASSERT(this, Word32Equal(UncheckedCast<Word32T>(value),
+  //                                Word32And(Int32Constant(0xFF), value)));
+  // }
+  TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, mode, 0);
+  // TODO(cbruni): Add OOB check once typed.
+  MachineRepresentation rep = ElementsKindToMachineRepresentation(kind);
+  StoreNoWriteBarrier(rep, elements, offset, value);
+}
+
+template void CodeStubAssembler::StoreElementInTypedArray<Int32T>(
+    TNode<RawPtrT> elements, ElementsKind kind, SloppyTNode<UintPtrT> index,
+    TNode<Int32T> value, ParameterMode mode);
+template void CodeStubAssembler::StoreElementInTypedArray<Word32T>(
+    TNode<RawPtrT> elements, ElementsKind kind, SloppyTNode<UintPtrT> index,
+    TNode<Word32T> value, ParameterMode mode);
+template void CodeStubAssembler::StoreElementInTypedArray<BigInt>(
+    TNode<RawPtrT> elements, ElementsKind kind, SloppyTNode<UintPtrT> index,
+    TNode<BigInt> value, ParameterMode mode);
+template void CodeStubAssembler::StoreElementInTypedArray<Float32T>(
+    TNode<RawPtrT> elements, ElementsKind kind, SloppyTNode<UintPtrT> index,
+    TNode<Float32T> value, ParameterMode mode);
+template void CodeStubAssembler::StoreElementInTypedArray<Float64T>(
+    TNode<RawPtrT> elements, ElementsKind kind, SloppyTNode<UintPtrT> index,
+    TNode<Float64T> value, ParameterMode mode);
+template void CodeStubAssembler::StoreElementInTypedArray<UntaggedT>(
+    TNode<RawPtrT> elements, ElementsKind kind, SloppyTNode<UintPtrT> index,
+    TNode<UntaggedT> value, ParameterMode mode);
 
 TNode<Uint8T> CodeStubAssembler::Int32ToUint8Clamped(
     TNode<Int32T> int32_value) {
@@ -9840,8 +9940,10 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     }
 
     TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(CAST(object));
-    StoreElement(data_ptr, elements_kind, intptr_key, converted_value,
-                 parameter_mode);
+    TNode<UintPtrT> index = Unsigned(intptr_key);
+    StoreElementInTypedArray(data_ptr, elements_kind, index,
+                             UncheckedCast<Object>(converted_value),
+                             parameter_mode);
     Goto(&done);
 
     BIND(&update_value_and_bailout);
@@ -9931,10 +10033,12 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
   // In case value is stored into a fast smi array, assure that the value is
   // a smi before manipulating the backing store. Otherwise the backing store
   // may be left in an invalid state.
+  bool isFloat64 = false;
   if (IsSmiElementsKind(elements_kind)) {
     GotoIfNot(TaggedIsSmi(value), bailout);
   } else if (IsDoubleElementsKind(elements_kind)) {
     value = TryTaggedToFloat64(CAST(value), bailout);
+    isFloat64 = true;
   }
 
   if (IsGrowStoreMode(store_mode) &&
@@ -9967,7 +10071,14 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
   }
 
   CSA_ASSERT(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
-  StoreElement(elements, elements_kind, intptr_key, value, parameter_mode);
+  TNode<UintPtrT> index = Unsigned(intptr_key);
+  if (isFloat64) {
+    StoreElement(elements, elements_kind, index, UncheckedCast<Float64T>(value),
+                 parameter_mode);
+  } else {
+    StoreElement(elements, elements_kind, index, UncheckedCast<Object>(value),
+                 parameter_mode);
+  }
 }
 
 Node* CodeStubAssembler::CheckForCapacityGrow(Node* object, Node* elements,
