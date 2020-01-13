@@ -336,7 +336,24 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
 void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
                                   Register offset_reg, uint32_t offset_imm,
                                   LoadType type, LiftoffRegList pinned) {
-  bailout(kUnsupportedArchitecture, "AtomicLoad");
+  if (type.value() != LoadType::kI64Load) {
+    Load(dst, src_addr, offset_reg, offset_imm, type, pinned, nullptr, true);
+    return;
+  }
+
+  DCHECK_EQ(type.value_type() == kWasmI64, dst.is_gp_pair());
+  // Wasm memory is limited to a size <2GB, so all offsets can be encoded as
+  // immediate value (in 31 bits, interpreted as signed value).
+  // If the offset is bigger, we always trap and this code is not reached.
+  // Note: We shouldn't have memories larger than 2GiB on 32-bit, but if we
+  // did, we encode {offset_im} as signed, and it will simply wrap around.
+  Operand src_op = offset_reg == no_reg
+                       ? Operand(src_addr, bit_cast<int32_t>(offset_imm))
+                       : Operand(src_addr, offset_reg, times_1, offset_imm);
+
+  movsd(liftoff::kScratchDoubleReg, src_op);
+  Pextrd(dst.low().gp(), liftoff::kScratchDoubleReg, 0);
+  Pextrd(dst.high().gp(), liftoff::kScratchDoubleReg, 1);
 }
 
 void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
@@ -413,7 +430,88 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
                                    uint32_t offset_imm, LiftoffRegister src,
                                    StoreType type, LiftoffRegList pinned) {
-  bailout(kUnsupportedArchitecture, "AtomicStore");
+  DCHECK_NE(offset_reg, no_reg);
+  // Wasm memory is limited to a size <2GB, so all offsets can be encoded as
+  // immediate value (in 31 bits, interpreted as signed value).
+  // If the offset is bigger, we always trap and this code is not reached.
+  Operand dst_op = Operand(dst_addr, offset_reg, times_1, offset_imm);
+
+  switch (type.value()) {
+    case StoreType::kI64Store8:
+      src = src.low();
+      V8_FALLTHROUGH;
+    case StoreType::kI32Store8:
+      // Only the lower 4 registers can be addressed as 8-bit registers.
+      if (src.gp().is_byte_register()) {
+        xchg_b(src.gp(), dst_op);
+      } else {
+        // We know that {src} is not a byte register, so the only pinned byte
+        // registers (beside the outer {pinned}) are {dst_addr} and potentially
+        // {offset_reg}.
+        LiftoffRegList pinned_byte = pinned | LiftoffRegList::ForRegs(dst_addr);
+        pinned_byte.set(offset_reg);
+        Register byte_src =
+            GetUnusedRegister(liftoff::kByteRegs, pinned_byte).gp();
+        xchg_b(byte_src, dst_op);
+      }
+      break;
+    case StoreType::kI64Store16:
+      src = src.low();
+      V8_FALLTHROUGH;
+    case StoreType::kI32Store16:
+      xchg_w(src.gp(), dst_op);
+      break;
+    case StoreType::kI64Store32:
+      src = src.low();
+      V8_FALLTHROUGH;
+    case StoreType::kI32Store:
+      xchg(src.gp(), dst_op);
+      break;
+    case StoreType::kI64Store: {
+      // We want to use the compare-exchange instruction here. It uses registers
+      // as follows: old-value = EDX:EAX; new-value = ECX:EBX.
+      Register old_hi = edx;
+      Register old_lo = eax;
+      Register new_hi = ecx;
+      Register new_lo = ebx;
+      // Base and offset need separate registers that do not alias with the
+      // ones above.
+      Register base = esi;
+      Register offset = edi;
+
+      // Swap base and offset register if necessary to avoid unnecessary
+      // moves.
+      if (dst_addr == offset || offset_reg == base) {
+        Register tmp = dst_addr;
+        dst_addr = offset_reg;
+        offset_reg = tmp;
+      }
+      // Spill all these registers if they are still holding other values.
+      liftoff::SpillRegisters(this, old_hi, old_lo, new_hi, new_lo, base,
+                              offset);
+      // Move `new` and the memory address into the respective registers.
+      ParallelRegisterMoveTuple reg_moves[]{
+          {LiftoffRegister::ForPair(new_lo, new_hi), src, kWasmI64},
+          {LiftoffRegister::ForPair(base, offset),
+           LiftoffRegister::ForPair(dst_addr, offset_reg), kWasmI64}};
+      ParallelRegisterMove(ArrayVector(reg_moves));
+
+      Operand dst_op_lo = Operand(base, offset, times_1, offset_imm);
+      Operand dst_op_hi = Operand(base, offset, times_1, offset_imm + 4);
+
+      Label store;
+      bind(&store);
+      // Load the old value from memory.
+      mov(old_lo, dst_op_lo);
+      mov(old_hi, dst_op_hi);
+      lock();
+      cmpxchg8b(dst_op_lo);
+      j(not_equal, &store);
+      break;
+    }
+    default:
+      UNREACHABLE();
+  }
 }
 
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
