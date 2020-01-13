@@ -233,6 +233,30 @@
     },
     {
       "key": {
+        "uuid": "d95bc1cf_bf83e03b",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-13T18:54:40Z",
+      "side": 1,
+      "message": "Yeah, I was going to try that next and see how much work it is. (Exporting at the class level does some helpful transitive stuff).",
+      "parentUuid": "9af31716_3c23aa8f",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35bb19d1_5ebadc2f",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 2
