@@ -309,6 +309,54 @@
     },
     {
       "key": {
+        "uuid": "83a7a218_1f5a2cee",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T15:08:19Z",
+      "side": 1,
+      "message": "We could check if the page contains the current linear allocation area of the space.\nIn that case top() would the upper bound.\nFor all other pages are full and area_end is the upper bound.",
+      "parentUuid": "800a5daa_f74cabba",
+      "range": {
+        "startLine": 1755,
+        "startChar": 68,
+        "endLine": 1755,
+        "endChar": 72
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21cb1f6_05b73358",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T15:08:19Z",
+      "side": 1,
+      "message": "I don\u0027t know. To avoid blocking this CL, let\u0027s add a TODO here and come up with a solution before shipping the off-thread heap.",
+      "parentUuid": "e114e120_4338b9a2",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 30
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32aa219d_757f843c",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 8
@@ -344,6 +392,30 @@
       "side": 1,
       "message": "Yes, this suggests that I should add incremental marking support to the tests. Would it make sense in the spaces unittest to add tests which (manually?) start incremental marking?",
       "parentUuid": "32aa219d_757f843c",
+      "range": {
+        "startLine": 1757,
+        "startChar": 65,
+        "endLine": 1757,
+        "endChar": 69
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cfb0e57_fd6ebc1b",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T15:08:19Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "f4ecae1c_34791add",
       "range": {
         "startLine": 1757,
         "startChar": 65,
