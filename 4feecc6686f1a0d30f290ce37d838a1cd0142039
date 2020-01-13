@@ -22,6 +22,30 @@
       "revId": "4feecc6686f1a0d30f290ce37d838a1cd0142039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1daee7d9_52fea55c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3307,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-13T15:41:16Z",
+      "side": 0,
+      "message": "Thanks for the idea! Here\u0027s a follow-up CL: https://chromium-review.googlesource.com/c/v8/v8/+/1997444",
+      "parentUuid": "9380f313_a20a0cfc",
+      "range": {
+        "startLine": 3305,
+        "startChar": 2,
+        "endLine": 3307,
+        "endChar": 73
+      },
+      "revId": "4feecc6686f1a0d30f290ce37d838a1cd0142039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
