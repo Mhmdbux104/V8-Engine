@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a976193f_092e3e9d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-13T11:57:43Z",
+      "side": 1,
+      "message": "I\u0027m planning to remove VisitGlobalDeclarations (and matching VisitDeclarations) entirely, and rather make this be the replacement (moved there I suppose, adding eager-literal collecting). I\u0027ll leave it as is for now to not entangle it into VisitVariable/FunctionDeclaration of UNALLOCATED, which will become UNREACHABLE().",
+      "parentUuid": "97a47ea0_29f7c5b1",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 5
+      },
+      "revId": "c13c9be721f14663cb47761ee62ded5e97d2a1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c95845f_b0c60bf3",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-13T10:02:27Z",
       "side": 1,
       "message": "would it be worth changing DeclareGlobal to only take is_car or is_function -- or even, to take an enum along the lines of GlobalDeclarationType?",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "c13c9be721f14663cb47761ee62ded5e97d2a1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dcdf6e0_4d2a9c1f",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-13T11:57:43Z",
+      "side": 1,
+      "message": "Agreed, this seems like leftover code from when const was still a global property rather than a scriptcontext thing.",
+      "parentUuid": "8c95845f_b0c60bf3",
       "range": {
         "startLine": 150,
         "startChar": 4,
