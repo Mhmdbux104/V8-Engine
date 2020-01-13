@@ -117,6 +117,30 @@
       "revId": "47cf9129bd3a429aa8a05767b7e735cb786c0138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc530fc0_ab6e9c8c",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-13T13:14:19Z",
+      "side": 1,
+      "message": "We are doing the same thing on the function above (AllocateJSPromise). The only difference in the top one is the CAST at the end.\n\nShould we treat this function different since it is an \u0027init\u0027 vs an \u0027allocate\u0027?",
+      "parentUuid": "232b941d_7cf72e9b",
+      "range": {
+        "startLine": 45,
+        "startChar": 49,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "47cf9129bd3a429aa8a05767b7e735cb786c0138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
