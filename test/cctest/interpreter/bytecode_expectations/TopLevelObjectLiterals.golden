@@ -10,7 +10,7 @@ top level: yes
 snippet: "
   var a = { func: function() { } };
 "
-frame size: 4
+frame size: 5
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
@@ -21,12 +21,12 @@ bytecodes: [
                 B(Star), R(2),
                 B(Mov), R(closure), R(3),
                 B(CallRuntime), U16(Runtime::kDeclareGlobals), R(1), U8(3),
-  /*    8 S> */ B(CreateObjectLiteral), U8(1), U8(2), U8(41),
-                B(Star), R(1),
+  /*    8 S> */ B(CreateObjectLiteral), U8(1), U8(0), U8(41),
+                B(Star), R(4),
   /*   16 E> */ B(CreateClosure), U8(2), U8(0), U8(0),
-                B(StaNamedOwnProperty), R(1), U8(3), U8(3),
-                B(Ldar), R(1),
-  /*    8 E> */ B(StaGlobal), U8(4), U8(5),
+                B(StaNamedOwnProperty), R(4), U8(3), U8(1),
+                B(Ldar), R(4),
+  /*    8 E> */ B(StaGlobal), U8(4), U8(3),
                 B(LdaUndefined),
   /*   34 S> */ B(Return),
 ]
