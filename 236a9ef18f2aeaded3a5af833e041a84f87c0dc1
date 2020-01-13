@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "531f6430_e5b1fe7f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-13T13:28:19Z",
+      "side": 1,
+      "message": "Nvm, there\u0027s no bug. I didn\u0027t see that v8_multi_arch_build was once negated and once not. In this case is_target_simulator is correct and could be used as input for a flag to mksnapshot.",
+      "parentUuid": "d3f85238_ae131515",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4e854d7_eb055d5a",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
