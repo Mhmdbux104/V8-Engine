@@ -457,8 +457,8 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
     TNode<UintPtrT> index, TNode<Object> value, ElementsKind elements_kind,
     Label* if_detached) {
   // |prepared_value| is Word32T or Float64T or Float32T or BigInt.
-  Node* prepared_value =
-      PrepareValueForWriteToTypedArray(value, elements_kind, context);
+  TNode<UntaggedT> prepared_value = UncheckedCast<UntaggedT>(
+      PrepareValueForWriteToTypedArray(value, elements_kind, context));
 
   // ToNumber/ToBigInt may execute JavaScript code, which could detach
   // the array's buffer.

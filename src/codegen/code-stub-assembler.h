@@ -3312,8 +3312,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // teach TurboFan to handle int64_t on 32-bit platforms eventually.
   void StoreElement(Node* elements, ElementsKind kind, Node* index, Node* value,
                     ParameterMode mode);
+
+  template <typename T>
   void StoreElement(TNode<RawPtrT> elements, ElementsKind kind,
-                    TNode<UintPtrT> index, Node* value) {
+                    TNode<UintPtrT> index, TNode<T> value) {
     return StoreElement(elements, kind, index, value, INTPTR_PARAMETERS);
   }
 
