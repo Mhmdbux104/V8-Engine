@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "06c6d56c_9ad96b34",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-01-13T17:34:42Z",
+      "side": 1,
+      "message": "Should we document here the reasoning why we use this data structure?",
+      "revId": "f36819d032c29f0f8436cfa764b4a59436506276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a4822f_be324b0a",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-01-13T17:34:42Z",
+      "side": 1,
+      "message": "Does it make sense to rename this method to clarify what stack references are cleaned up? E.g. something like CleanupOnStackReferencesBelowCurrentPosition",
+      "revId": "f36819d032c29f0f8436cfa764b4a59436506276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "614cffb4_6996388d",
         "filename": "src/handles/global-handles.cc",
         "patchSetId": 17
