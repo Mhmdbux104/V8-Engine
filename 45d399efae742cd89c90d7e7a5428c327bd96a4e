@@ -16,6 +16,24 @@
       "revId": "45d399efae742cd89c90d7e7a5428c327bd96a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92be9cda_b9c2f980",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-13T10:42:51Z",
+      "side": 1,
+      "message": "This is not the only use of kBigIntBinaryOp. These are the other binary ops:\n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/builtins-number-gen.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d592\n\nIt could be fixed up by changing NumberBuiltinsAssembler::BinaryOp, to only call out to the bigints label if both are binary ops but this is becoming a much larger change than a simple tnodification.",
+      "parentUuid": "f1cd6445_8750add7",
+      "revId": "45d399efae742cd89c90d7e7a5428c327bd96a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
