@@ -2954,6 +2954,14 @@ class RepresentationSelector {
         VisitUnop(node, UseInfoForBasePointer(access), representation);
         return;
       }
+      case IrOpcode::kLoadFromObject: {
+        if (truncation.IsUnused()) return VisitUnused(node);
+        ObjectAccess access = ObjectAccessOf(node->op());
+        MachineRepresentation const representation =
+            access.machine_type.representation();
+        VisitBinop(node, UseInfo::AnyTagged(), UseInfo::Word(), representation);
+        return;
+      }
       case IrOpcode::kStoreField: {
         FieldAccess access = FieldAccessOf(node->op());
         Node* value_node = node->InputAt(1);

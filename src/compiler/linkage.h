@@ -357,6 +357,12 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     return allocatable_registers_ != 0;
   }
 
+  void set_type_info(const v8::CFunction::TypeInfo* type_info) {
+    type_info_ = type_info;
+  }
+
+  const v8::CFunction::TypeInfo* get_type_info() const { return type_info_; }
+
  private:
   friend class Linkage;
 
@@ -374,6 +380,7 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   const RegList allocatable_registers_;
   const Flags flags_;
   const char* const debug_name_;
+  const v8::CFunction::TypeInfo* type_info_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(CallDescriptor);
 };

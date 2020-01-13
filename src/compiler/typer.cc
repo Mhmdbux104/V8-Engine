@@ -2219,7 +2219,12 @@ Type Typer::Visitor::TypeLoadStackArgument(Node* node) {
   return Type::NonInternal();
 }
 
-Type Typer::Visitor::TypeLoadFromObject(Node* node) { UNREACHABLE(); }
+Type Typer::Visitor::TypeLoadFromObject(Node* node) {
+  if (ObjectAccessOf(node->op()).machine_type == MachineType::Pointer()) {
+    return Type::ExternalPointer();
+  }
+  UNREACHABLE();
+}
 
 Type Typer::Visitor::TypeLoadTypedElement(Node* node) {
   switch (ExternalArrayTypeOf(node->op())) {
