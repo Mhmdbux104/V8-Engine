@@ -22,6 +22,30 @@
       "revId": "c13c9be721f14663cb47761ee62ded5e97d2a1a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02ee186_52a5e4ed",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-13T11:59:45Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6956da5c_bc1c19f7",
+      "range": {
+        "startLine": 1445,
+        "startChar": 22,
+        "endLine": 1445,
+        "endChar": 44
+      },
+      "revId": "c13c9be721f14663cb47761ee62ded5e97d2a1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
