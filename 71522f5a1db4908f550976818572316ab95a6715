@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "bb047e38_6ca9a194",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-13T18:49:40Z",
+      "side": 1,
+      "message": "OK, fine to keep it separate then.",
+      "parentUuid": "885b2d23_636ec52d",
+      "range": {
+        "startLine": 764,
+        "startChar": 79,
+        "endLine": 764,
+        "endChar": 86
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69b64413_35f2e0b4",
         "filename": "src/objects/dictionary.h",
         "patchSetId": 2
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "This is confusing to me. VC++ has supported DLL export/import of classes with inline functions forever and this has always worked. I don\u0027t recall any problems. Do you know when this broke?\n\nThis change is also more concerning because it involves taking two functions which used to be inline and defining them out of line. This has performance implications.",
       "parentUuid": "672f05e5_697a7f97",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3df5b2a4_1d97be86",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-13T18:49:40Z",
+      "side": 1,
+      "message": "Bill, thank you for the detailed explanation! The performance impact of un-inlining such simple accessors is what I\u0027m worried about, especially if we have to do this in more places. Unfortunately I don\u0027t know of an alternative solution.",
+      "parentUuid": "8ba083cc_6b2debab",
       "range": {
         "startLine": 202,
         "startChar": 2,
