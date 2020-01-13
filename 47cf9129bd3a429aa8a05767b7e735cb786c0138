@@ -141,6 +141,30 @@
       "revId": "47cf9129bd3a429aa8a05767b7e735cb786c0138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b0957e_5a684997",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-13T13:53:57Z",
+      "side": 1,
+      "message": "The only thing that determines the type of the object is it\u0027s map. Therefore in AllocateJSPromise the we can\u0027t use Node\u003cJSPromise\u003e on line 35 because we\u0027ve not yet set its map (we could after line 37 if we wanted, but there\u0027s no real point until we return it.\n\nHere we aren\u0027t setting the map, it must already have been done, so we can use JSPromise.",
+      "parentUuid": "cc530fc0_ab6e9c8c",
+      "range": {
+        "startLine": 45,
+        "startChar": 49,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "47cf9129bd3a429aa8a05767b7e735cb786c0138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
