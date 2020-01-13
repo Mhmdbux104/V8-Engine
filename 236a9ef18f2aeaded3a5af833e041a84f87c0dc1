@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d3f85238_ae131515",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-13T12:38:06Z",
+      "side": 1,
+      "message": "current_cpu points to the cpu of the current toolchain (only relevant if multiple toolchains are used e.g. in cross builds). E.g. cross-compile for arm64 compiles V8 once with (v8_)current_cpu\u003d(arm64)x64 for the host and once with (v8_)current_cpu\u003d(arm64)arm64 for the target build.\n\nThe GN files are interpreted twice for each toolchain. Therefore I think the is_target_simulator definition is wrong (not sure what it\u0027s purpose was). In the mksnapshot host build during cross compilation it would be true, but should be false.",
+      "parentUuid": "6d377311_c591bf48",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4e854d7_eb055d5a",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
