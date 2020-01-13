@@ -148,6 +148,14 @@ void SharedFunctionInfo::SetName(String name) {
   UpdateFunctionMapIndex();
 }
 
+bool SharedFunctionInfo::needs_script_context() const {
+  return scope_info().length() > 0 &&
+         scope_info().scope_type() == SCRIPT_SCOPE &&
+         Script::cast(script()).compilation_type() ==
+             Script::COMPILATION_TYPE_HOST &&
+         scope_info().ContextLocalCount() > 0;
+}
+
 AbstractCode SharedFunctionInfo::abstract_code() {
   if (HasBytecodeArray()) {
     return AbstractCode::cast(GetBytecodeArray());
