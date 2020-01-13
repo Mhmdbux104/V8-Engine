@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d8e63a0_d7a69e5a",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T13:30:42Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "575f8512_ce4bffa0",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T13:30:42Z",
+      "side": 1,
+      "message": "Nite: \"b\"",
+      "range": {
+        "startLine": 180,
+        "startChar": 15,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1ed181d_959a34ad",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5198,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T13:30:42Z",
+      "side": 1,
+      "message": "If (!CanExpandOldGeneration(0)) then we should crash with OOM here to avoid exceeding the hard limit of max_old_generation_size_.\n\nIdeally we test for this condition when we allocate pages for the OffThreadHeap so that we can do GC proactively.",
+      "range": {
+        "startLine": 5198,
+        "startChar": 11,
+        "endLine": 5198,
+        "endChar": 37
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd3b4c06_a5d7cf5c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T13:30:42Z",
+      "side": 1,
+      "message": "Hmm, this breaks allocation observers. They expect to be invoked for each object.",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 30
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5859e33a_1339d6f9",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T13:30:42Z",
+      "side": 1,
+      "message": "Should be area_size",
+      "range": {
+        "startLine": 1755,
+        "startChar": 68,
+        "endLine": 1755,
+        "endChar": 72
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32aa219d_757f843c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T13:30:42Z",
+      "side": 1,
+      "message": "area_size, I am surprised that this passes tests.",
+      "range": {
+        "startLine": 1757,
+        "startChar": 65,
+        "endLine": 1757,
+        "endChar": 69
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
