@@ -447,6 +447,9 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
     case kWasmF64:
       Movsd(reg.fp(), src);
       break;
+    case kWasmS128:
+      Movdqu(reg.fp(), src);
+      break;
     default:
       UNREACHABLE();
   }
