@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b8e5bc1_6b5c9ea5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-01-13T16:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bc227fa_b5ad774c",
+      "range": {
+        "startLine": 1022,
+        "startChar": 11,
+        "endLine": 1022,
+        "endChar": 23
+      },
+      "revId": "4b59d6aa8bdb81244218e3c236d0a7e174bacee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f09773e1_0a8c57ca",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7531499b_5cf0a0e5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-01-13T16:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09773e1_0a8c57ca",
+      "range": {
+        "startLine": 1022,
+        "startChar": 0,
+        "endLine": 1023,
+        "endChar": 17
+      },
+      "revId": "4b59d6aa8bdb81244218e3c236d0a7e174bacee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f65f02ef_a4115214",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "4b59d6aa8bdb81244218e3c236d0a7e174bacee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f093b69_eb4555c9",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-01-13T16:18:11Z",
+      "side": 1,
+      "message": "I added it to make it future proof. For now we don\u0027t need it since we don\u0027t Run any passes.",
+      "parentUuid": "f65f02ef_a4115214",
+      "range": {
+        "startLine": 1142,
+        "startChar": 55,
+        "endLine": 1142,
+        "endChar": 70
+      },
+      "revId": "4b59d6aa8bdb81244218e3c236d0a7e174bacee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
