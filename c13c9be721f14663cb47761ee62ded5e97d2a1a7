@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a47ea0_29f7c5b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-13T10:02:27Z",
+      "side": 1,
+      "message": "we could do this size collection during VisitDeclarations, as part of record_global_declaration (possibly recording num_var_decls and num_func_decls?). Then we could maybe even also DCHECK that the number of declarations visited there match the ones visited here",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 5
+      },
+      "revId": "c13c9be721f14663cb47761ee62ded5e97d2a1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c95845f_b0c60bf3",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-13T10:02:27Z",
+      "side": 1,
+      "message": "would it be worth changing DeclareGlobal to only take is_car or is_function -- or even, to take an enum along the lines of GlobalDeclarationType?",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "c13c9be721f14663cb47761ee62ded5e97d2a1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
