@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "885b2d23_636ec52d",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-13T18:10:37Z",
+      "side": 1,
+      "message": "These flags apply to building with clang-cl on Windows too though, right? I didn\u0027t want to loosen checks on the \"official\" build unnecessarily, but can if you think that\u0027s preferable. Let me know. (And will fix the 80 column thing then - interesting \u0027git cl presubmit\u0027 doesn\u0027t check .gn files).",
+      "parentUuid": "87cbd009_d5ccb592",
+      "range": {
+        "startLine": 764,
+        "startChar": 79,
+        "endLine": 764,
+        "endChar": 86
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca5dfd3c_602ef0b2",
         "filename": "src/utils/allocation.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "71522f5a1db4908f550976818572316ab95a6715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672f05e5_697a7f97",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-13T18:10:37Z",
+      "side": 1,
+      "message": "I spent the weekend digging a lot more into this, and here is what I understand of it, which explains your question (hopefully).\n\nHere’s part one of the problem:\n•\tSeveral header files include the method body inline in the class, so these are automatically “inline” (such as “address” was here).\n•\tHowever, inlining is always at the compiler’s discretion, so sometimes these are inlined, sometimes they aren’t.\n•\tIf the compiler chooses to NOT inline a function at a call-site, then it basically “instantiates” the function, and also creates a symbol for it in the .obj file for the translation unit.\n•\tSo basically whether or not an inline function has an ‘external’ symbol in an .obj file depends both on if it is called, and if the compiler chooses not to inline that call.\n•\tThis explain why only some symbols (inline functions) are impacted, and it occurs more on debug builds (where NOT inlining happens more often).\n\nPart two of the problem:\n•\tWith the same header in multiple translation units, the same symbol for an inline function can be defined in multiple .obj files.\n•\tIf a symbol is in several .obj files when linking, this is fine, and the compiler picks the first one it encounters.\n•\tHowever, if the class that the inline function is defined in is marked __declspec(dllexport), then the symbol is also defined in the DLL interface/.lib file for the resulting DLL.\n•\tWhen consuming code is linked, (which now sees the interface declared as __declspec(dllimport)), and tries to resolve the symbol, is sees both a matching DLL import, and symbols in .obj files being linked.\n•\tThis causes a build error.\n\nWhy does this only affect MSVC?\n•\tClang-cl does not suffer this problem as it introduced the “/Zc:dllexportInlines-“ flag (http://blog.llvm.org/2018/11/30-faster-windows-builds-with-clang-cl_14.html).\n•\tThis effectively stops the inline function in the dllexport class from being exported from the DLL, so there is no DLLEXPORT of the symbol to clash.\n•\tThe symbol may still exist one or more times in various .obj files, but as outlined above, this is fine.\n\nFor now I’ve fixed this by changing V8_PRIVATE_EXPORT classes so that impacted functions are no longer defined inline (as I’ve done here, and still need to do further for debug builds). But long term, MSVC probably needs to implement the same flag as clang-cl so this isn’t an ongoing issue. (There are already requests opened for this).\n\nLet me know if this is a clear and sufficient explanation, and if you have a preferable solution in mind. Thanks!",
+      "parentUuid": "ca5dfd3c_602ef0b2",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
