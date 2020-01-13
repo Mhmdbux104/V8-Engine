@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e6b5d6dc_0cd1af76",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-13T08:32:17Z",
+      "side": 1,
+      "message": "I\u0027d prefer a boolean that states if we are building for simulator or for native. But I wonder if is_target_simulator has a bug?\n\nTo the code here: Is knowing only v8_current_cpu helping with deciding if the build is for a simulator? I thought the definition would be something like:\n\ncurrent_cpu !\u003d v8_current_cpu \u0026\u0026 current_cpu !\u003d target_cpu",
+      "parentUuid": "63327f0f_d811ac6e",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4e854d7_eb055d5a",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
