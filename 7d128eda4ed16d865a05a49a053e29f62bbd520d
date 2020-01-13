@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16094a27_84c0d684",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-13T14:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25669b57_c38c7219",
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "371bd15f_099e551f",
         "filename": "src/codegen/arm64/constants-arm64.h",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6deaefb2_c372bdfe",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-13T14:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371bd15f_099e551f",
+      "range": {
+        "startLine": 399,
+        "startChar": 5,
+        "endLine": 399,
+        "endChar": 27
+      },
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d1d08e2_f2d1fe7f",
         "filename": "src/codegen/arm64/constants-arm64.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c516f3_a2c7f3b0",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-13T14:38:40Z",
+      "side": 1,
+      "message": "Changed. I\u0027ve changed the names and added some more comments, hope this makes it more understandable.",
+      "parentUuid": "6d1d08e2_f2d1fe7f",
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b931ada_4da714ef",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-13T14:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb05bf1e_253ba2ee",
+      "range": {
+        "startLine": 2094,
+        "startChar": 21,
+        "endLine": 2094,
+        "endChar": 33
+      },
+      "revId": "7d128eda4ed16d865a05a49a053e29f62bbd520d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
