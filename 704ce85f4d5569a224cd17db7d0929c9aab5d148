@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae404da3_3f716e44",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-13T13:43:38Z",
+      "side": 1,
+      "message": "Just a drive-by, since the constructor is implicit",
+      "parentUuid": "0d8e63a0_d7a69e5a",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "575f8512_ce4bffa0",
         "filename": "src/handles/handles.h",
         "patchSetId": 8
@@ -105,6 +129,54 @@
       "writtenOn": "2020-01-13T13:30:42Z",
       "side": 1,
       "message": "Should be area_size",
+      "range": {
+        "startLine": 1755,
+        "startChar": 68,
+        "endLine": 1755,
+        "endChar": 72
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df63960b_c024e5cc",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-13T13:43:38Z",
+      "side": 1,
+      "message": "There\u0027s an explicit comment in AllocationObserver::Step that we are allowed to pass in allocation groups, is this not right?",
+      "parentUuid": "fd3b4c06_a5d7cf5c",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 30
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c371d017_4c7d93e1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-13T13:43:38Z",
+      "side": 1,
+      "message": "Why? I was under the impression that we only wanted to step by the amount of space used, not the amount available?",
+      "parentUuid": "5859e33a_1339d6f9",
       "range": {
         "startLine": 1755,
         "startChar": 68,
