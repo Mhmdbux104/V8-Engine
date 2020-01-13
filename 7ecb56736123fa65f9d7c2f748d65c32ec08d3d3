@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e6ee54_c3ae95bc",
+        "filename": "include/v8.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 7875,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T11:36:36Z",
+      "side": 1,
+      "message": "Should this function be called only once at the start up?",
+      "range": {
+        "startLine": 7875,
+        "startChar": 2,
+        "endLine": 7875,
+        "endChar": 62
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e21ee2_03159eab",
+        "filename": "include/v8.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 7877,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T11:36:36Z",
+      "side": 1,
+      "message": "\"Top\" is ambiguous. I think it is common to refer to \"top\" as the position of RSP -- the position of the last pushed element.",
+      "range": {
+        "startLine": 7877,
+        "startChar": 15,
+        "endLine": 7877,
+        "endChar": 18
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37123cde_bd689ba1",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T11:36:36Z",
+      "side": 1,
+      "message": "Shall we DCHECK that all entries are below the GetCurrentStackPosition here?",
+      "range": {
+        "startLine": 728,
+        "startChar": 35,
+        "endLine": 728,
+        "endChar": 60
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3227e1d0_b474ed22",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T11:36:36Z",
+      "side": 1,
+      "message": "Let\u0027s use the absolute addresses so that we don\u0027t depend on stack_top_ changes.",
+      "range": {
+        "startLine": 777,
+        "startChar": 23,
+        "endLine": 777,
+        "endChar": 33
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713db393_878095d7",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T11:36:36Z",
+      "side": 1,
+      "message": "Should this be private?",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
