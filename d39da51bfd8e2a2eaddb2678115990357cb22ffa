@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa56b722_3862a02d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "This comment does not apply to the new method.\nWhat about just:\n  // Initialize compilation progress for recompilation of the whole module.",
+      "range": {
+        "startLine": 384,
+        "startChar": 39,
+        "endLine": 386,
+        "endChar": 37
+      },
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5994c6_bda7644c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "This comment seems unrelated to the surrounding code.",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe24edf_1135d2ff",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "This is unrelated to adding the units. Please move this before the call to {AddBaselineCompilationUnits}.",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ccbbcb_f8bceaf4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "I don\u0027t see why we need this check here.",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da9c315f_94ed743d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "Can you move this comment down by two or three lines, just before the callback?",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca45063_33297c1a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "{kFailedCompilation} cannot happen here, since we only trigger recompilation for complete modules. (See also the DCHECK at the end of this method.)",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6b7bc7_79b6c8e0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "Please just inline this variable below.",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f7ddaa_62e61bdc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "This should be \"outstanding_recompilation_functions_\", to ensure that we don\u0027t trigger recompilation if another recompilation is already happening. That\u0027s a scenario which we do not need to support now, but eventually we might have to, since modules are shared across isolates, and we might start debuggers in different isolates at the same time.",
+      "range": {
+        "startLine": 2399,
+        "startChar": 15,
+        "endLine": 2399,
+        "endChar": 42
+      },
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae02f55a_da16a4a0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T10:27:43Z",
+      "side": 1,
+      "message": "This logic is a bit fragile. It\u0027s only correct because we know that no other Liftoff compilation is running concurrently (otherwise we might have two units for the same function, both decrementing the counter, thus triggering the callback early).\nPlease add a comment explaining this here, so we know that we need to handle this once we implement tier-up.\n\nAlternatively, you could use the {compilation_progress_} counter, both here and in {InitializeRecompilationProgress}. We would only count the functions which are not Liftoff already, and would only decrement the counter once a function reaches Liftoff.\nThat looks like a more robust solution long-term.",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
