@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f557cd5f_cce92a4a",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-13T23:14:01Z",
+      "side": 0,
+      "message": "When I was working on the offsets stuff I was thinking if this could be a bug, that was hidden because we have the RoundUp call anyway. Good to see this removed in your change!",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 56
+      },
+      "revId": "bd51a5ea473222f7934ae9a72726b1b9e5f3dc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
