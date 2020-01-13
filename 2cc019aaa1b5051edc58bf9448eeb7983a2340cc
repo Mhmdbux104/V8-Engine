@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "001648ab_cd08185a",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T17:52:03Z",
+      "side": 1,
+      "message": "How sure are you about the 1 here? I would have said it should be 0, since the register is already popped from the cache state when we reach here.\nSo you could also use \"if (cache_state()-\u003eis_used(src)) {\".\n\nDid you run the fuzzer locally for a while? That often helps to find such bugs before landing.",
+      "revId": "2cc019aaa1b5051edc58bf9448eeb7983a2340cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e976ab_8996a002",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T17:52:03Z",
+      "side": 1,
+      "message": "nit: This is more generic than just for atomics. Should we name it \"EmitWithPrefix\"? And add a DCHECK that the prefix (upper 8 bits in the 16 bits) is not 0x00?",
+      "revId": "2cc019aaa1b5051edc58bf9448eeb7983a2340cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
