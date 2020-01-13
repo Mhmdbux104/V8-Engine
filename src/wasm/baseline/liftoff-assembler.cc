@@ -158,6 +158,13 @@ class StackTransferRecipe {
       if (dst.high() != src.high())
         MoveRegister(dst.high(), src.high(), kWasmI32);
       return;
+    } else if (src.is_fp_pair()) {
+      DCHECK_EQ(kWasmS128, type);
+      if (dst.low() != src.low()) {
+        MoveRegister(dst.low(), src.low(), kWasmI32);
+        MoveRegister(dst.high(), src.high(), kWasmI32);
+      }
+      return;
     }
     if (move_dst_regs_.has(dst)) {
       DCHECK_EQ(register_move(dst)->src, src);
@@ -342,6 +349,7 @@ class RegisterReuseMap {
   base::Optional<LiftoffRegister> Lookup(LiftoffRegister src) {
     for (auto it = map_.begin(), end = map_.end(); it != end; it += 2) {
       if (it->is_gp_pair() == src.is_gp_pair() && *it == src) return *(it + 1);
+      if (it->is_fp_pair() == src.is_fp_pair() && *it == src) return *(it + 1);
     }
     return {};
   }
@@ -737,6 +745,8 @@ void LiftoffAssembler::Move(LiftoffRegister dst, LiftoffRegister src,
     // Use the {StackTransferRecipe} to move pairs, as the registers in the
     // pairs might overlap.
     StackTransferRecipe(this).MoveRegister(dst, src, type);
+  } else if (kNeedS128RegPair && dst.is_fp_pair()) {
+    Move(dst.low_gp(), src.low_gp(), type);
   } else if (dst.is_gp()) {
     Move(dst.gp(), src.gp(), type);
   } else {
