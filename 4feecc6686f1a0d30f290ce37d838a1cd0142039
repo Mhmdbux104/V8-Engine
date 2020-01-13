@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9380f313_a20a0cfc",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3307,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-13T13:25:47Z",
+      "side": 0,
+      "message": "I took a first look at the CL.\nI think it would be easier to TNodify only this version first. You\u0027d still need templates for the value, but it should be easier than having to deal with FixedArrayBase and RawPtr at the same time. I did a similar Store function with templates (https://chromium-review.googlesource.com/c/v8/v8/+/1993296).\nIt could be a bit different and maybe you do need the enable_if. What I would do is start with the enable_if and then if you don\u0027t need it, just delete it.\n\nThis would simplify the CL, but maybe the BigInt issue that you mention will still be there. It could have to with the TODO above.\n\"\n  // TODO(turbofan): For BIGINT64_ELEMENTS and BIGUINT64_ELEMENTS\n  // we pass {value} as BigInt object instead of int64_t. We should\n  // teach TurboFan to handle int64_t on 32-bit platforms eventually.\n\"",
+      "range": {
+        "startLine": 3305,
+        "startChar": 2,
+        "endLine": 3307,
+        "endChar": 73
+      },
+      "revId": "4feecc6686f1a0d30f290ce37d838a1cd0142039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
