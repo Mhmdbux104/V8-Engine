@@ -16,6 +16,24 @@
       "revId": "52f88e1b937a46cb39087149a76615ced7e539f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f558bb67_7a92cb33",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-01-13T15:05:09Z",
+      "side": 0,
+      "message": "Yeah, they\u0027re equivalent in that they\u0027ll both cause a crash. I\u0027d say it\u0027s a bit clearer that the crash is intended when you hit a brk rather that branching to zero. But more importantly I think, TurboFan implements Unreachable() with a debug break: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/instruction-selector.cc;l\u003d3017?q\u003dVisitUnrea\u0026ss\u003dchromium so I thought it\u0027d be OK for the assembler method to behave the same way.",
+      "parentUuid": "81ab1eea_e986f250",
+      "revId": "52f88e1b937a46cb39087149a76615ced7e539f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
