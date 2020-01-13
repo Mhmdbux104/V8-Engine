@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "4c1c0b08_f8259d50",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-13T06:34:04Z",
+      "side": 1,
+      "message": "Sure thing.",
+      "parentUuid": "a0d23057_5510c84e",
+      "revId": "c244bf27a9db57d0791ad68b491c9c57af661bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be4a4d4b_17a1725a",
         "filename": "src/builtins/promise-all.tq",
         "patchSetId": 4

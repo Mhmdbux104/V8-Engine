@@ -34,6 +34,24 @@
       "revId": "31af5b6561b06eba67f6f2bbb2a79797d0803f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380e293b_4b441d0b",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-13T06:34:04Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "6da413bb_bcc57be3",
+      "revId": "31af5b6561b06eba67f6f2bbb2a79797d0803f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

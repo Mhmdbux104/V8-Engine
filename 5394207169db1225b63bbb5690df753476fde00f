@@ -34,6 +34,24 @@
       "revId": "5394207169db1225b63bbb5690df753476fde00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab206c58_98605b8d",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-13T06:34:04Z",
+      "side": 0,
+      "message": "👍",
+      "parentUuid": "0762598e_ee8e86b9",
+      "revId": "5394207169db1225b63bbb5690df753476fde00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
