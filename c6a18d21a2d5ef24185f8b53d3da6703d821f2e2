@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0e08a0f_29c06c31",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T15:29:47Z",
+      "side": 1,
+      "message": "Nit: IMO HandleOrOffThreadHandle is more a clear name.",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 25
+      },
+      "revId": "c6a18d21a2d5ef24185f8b53d3da6703d821f2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9351f5_d055cc71",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T15:29:47Z",
+      "side": 1,
+      "message": "Nit: can this be named FactoryType. Having Factory as a class and typename is confusing.",
+      "range": {
+        "startLine": 257,
+        "startChar": 21,
+        "endLine": 257,
+        "endChar": 28
+      },
+      "revId": "c6a18d21a2d5ef24185f8b53d3da6703d821f2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe91256a_fd95ea4a",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T15:29:47Z",
+      "side": 1,
+      "message": "Nit: the first letter should be capitalized according to coding style.",
+      "range": {
+        "startLine": 272,
+        "startChar": 9,
+        "endLine": 272,
+        "endChar": 12
+      },
+      "revId": "c6a18d21a2d5ef24185f8b53d3da6703d821f2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae0ee2f_1d07a1f6",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T15:29:47Z",
+      "side": 1,
+      "message": "Nit: newline before this?",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 51
+      },
+      "revId": "c6a18d21a2d5ef24185f8b53d3da6703d821f2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
