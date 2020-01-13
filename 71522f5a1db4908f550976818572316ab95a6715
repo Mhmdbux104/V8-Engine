@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87cbd009_d5ccb592",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-13T12:11:37Z",
+      "side": 1,
+      "message": "nit: please maintain 80col. \n\nSuggestion: the block above (lines 741 through 761) already looks very MSVC-specific, so I guess you could just add this entry there?\n\n      \"/wd4506\",  # No definition for inline function.",
+      "range": {
+        "startLine": 764,
+        "startChar": 79,
+        "endLine": 764,
+        "endChar": 86
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5dfd3c_602ef0b2",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-13T12:11:37Z",
+      "side": 1,
+      "message": "Can you explain why the changes in this file are required? In particular, the resulting asymmetry of address() and end() seems surprising. I would have guessed that the V8_EXPORT_PRIVATE annotation on the class (line 151) would be enough...",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
