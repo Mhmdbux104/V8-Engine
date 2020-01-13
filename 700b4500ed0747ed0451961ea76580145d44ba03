@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3981cd57_b94208cd",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "This should still be reported as a {kAtomics} bailout (or all architectures).",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbdf715e_ce694f2e",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "Can you keep the order here consistent with the order of the methods in the platform-specific assemblers?\nSince this requires some reordering anyway, I would propose: Load, Store, AtomicLoad, AtomicStore. That way, atomic operations are (for now) in one block.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4426cc_c3592fc6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "Hm, not sure if these DCHECKs are still worth it. I\u0027d say we can just drop them.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e69805_3aa1a0b6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "nit: the parentheses are redundant.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009be356_d70aac07",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1743,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "As an optimization, we could skip this addition if {offset % access_size \u003d\u003d 0}. We would not even need the temporary register then (once the issue below is fixed).",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b8d49e_b5e91890",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "Instead of \"and\" + \"test\" (on intel), we should just have a \"test\" instruction (which implicitly computes the AND of the two operands).\nThis would require an extension to the platform-specific interface, either as an extension to the existing \"emit_cond_jump\", or as another method.\nCan you leave a TODO to optimize this eventually?",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f48814_01da6c1b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be another candidate for a boolean enum?",
+      "range": {
+        "startLine": 1865,
+        "startChar": 23,
+        "endLine": 1865,
+        "endChar": 44
+      },
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67fbc444_cd4f3f1d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "I think long-term we should avoid this switch by not having the single \"AtomicOp\" interface, but individual methods as for other operations. It\u0027s interesting that \"AtomicFence\" is already decoupled 😊\nThis is not actionable, just a random thought I had.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "176d5d3d_1c68ff91",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "nit: Braces are not needed.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecbc8ca_97dfa9d8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2248,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "nit: Braces are not needed.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad992763_28fd3412",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2254,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "nit: Braces are not needed.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4502f199_a78426e8",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T14:40:31Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this overwrite the {src} register? That could still have other uses within Liftoff. You could check {CacheState::get_use_count}, and if this is non-zero, copy to a temporary register (or better {kScratchRegister}) first.",
+      "revId": "700b4500ed0747ed0451961ea76580145d44ba03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
