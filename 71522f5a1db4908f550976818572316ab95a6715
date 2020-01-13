@@ -209,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "9af31716_3c23aa8f",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-01-13T18:52:43Z",
+      "side": 1,
+      "message": "I suspect that the answer to avoid un-inlining is to remove the class-level V8_EXPORT_PRIVATE and instead add it on every function that needs it (which should not include these inline ones).",
+      "parentUuid": "3df5b2a4_1d97be86",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35bb19d1_5ebadc2f",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 2
