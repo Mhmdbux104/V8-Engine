@@ -206,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "93e3692c_b90fe4ed",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-13T22:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ca45063_33297c1a",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba6b7bc7_79b6c8e0",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 10
@@ -302,6 +320,24 @@
       "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a913cb_0838a616",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-13T22:24:49Z",
+      "side": 1,
+      "message": "I changed this logic per your suggestions. Please let me know.",
+      "parentUuid": "ae02f55a_da16a4a0",
+      "revId": "d39da51bfd8e2a2eaddb2678115990357cb22ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
