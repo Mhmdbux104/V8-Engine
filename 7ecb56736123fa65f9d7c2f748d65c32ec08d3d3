@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2147d935_d3f63b37",
+        "filename": "include/v8.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 7875,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-01-13T15:59:27Z",
+      "side": 1,
+      "message": "Added a CHECK that there are no on-stack handles recorded when we set a new stack limit",
+      "parentUuid": "58e6ee54_c3ae95bc",
+      "range": {
+        "startLine": 7875,
+        "startChar": 2,
+        "endLine": 7875,
+        "endChar": 62
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3e21ee2_03159eab",
         "filename": "include/v8.h",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e6f020_87286e63",
+        "filename": "include/v8.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 7877,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-01-13T15:59:27Z",
+      "side": 1,
+      "message": "Renamed to SetStackStart.",
+      "parentUuid": "a3e21ee2_03159eab",
+      "range": {
+        "startLine": 7877,
+        "startChar": 15,
+        "endLine": 7877,
+        "endChar": 18
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2e97f017_49ca4897",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-01-13T15:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37123cde_bd689ba1",
+      "range": {
+        "startLine": 728,
+        "startChar": 35,
+        "endLine": 728,
+        "endChar": 60
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3227e1d0_b474ed22",
         "filename": "src/handles/global-handles.cc",
         "patchSetId": 16
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fa8618d0_21a27164",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-01-13T15:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3227e1d0_b474ed22",
+      "range": {
+        "startLine": 777,
+        "startChar": 23,
+        "endLine": 777,
+        "endChar": 33
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "713db393_878095d7",
         "filename": "src/handles/global-handles.h",
         "patchSetId": 16
@@ -114,6 +210,30 @@
       "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d76929_09be9b6b",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-01-13T15:59:27Z",
+      "side": 1,
+      "message": "It\u0027s called by Heap which is not a friend, so it needs to stay public.",
+      "parentUuid": "713db393_878095d7",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "7ecb56736123fa65f9d7c2f748d65c32ec08d3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
