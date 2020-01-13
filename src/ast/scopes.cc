@@ -7,6 +7,7 @@
 #include <set>
 
 #include "src/ast/ast.h"
+#include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
@@ -428,6 +429,10 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
     if (innermost_scope == nullptr) innermost_scope = current_scope;
     scope_info = scope_info.HasOuterScopeInfo() ? scope_info.OuterScopeInfo()
                                                 : ScopeInfo();
+  }
+
+  if (cache_scope_found) {
+    script_scope->set_deserialized_scope_uses_external_cache();
   }
 
   if (deserialization_mode == DeserializationMode::kIncludingVariables &&
@@ -1899,12 +1904,24 @@ template <Scope::ScopeLookupMode mode>
 Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
                         Scope* outer_scope_end, Scope* cache_scope,
                         bool force_context_allocation) {
-  // If we have already passed it in earlier recursions though, so we should
-  // first quickly check if it is an outer scope before continuing.
-  if (mode == kDeserializedScope &&
-      scope->deserialized_scope_uses_external_cache()) {
-    Variable* var = cache_scope->variables_.Lookup(proxy->raw_name());
-    if (var != nullptr) return var;
+  if (mode == kDeserializedScope) {
+    if (cache_scope == nullptr) {
+      // We use the first non-eval deserialized declaration scope as the cache,
+      // to avoid complexity around sloppy block function hoisting and conflict
+      // detection through catch scopes in the eval.
+      if (scope->is_declaration_scope() && !scope->is_eval_scope()) {
+        DCHECK(!scope->deserialized_scope_uses_external_cache());
+        DCHECK_IMPLIES(
+            scope->outer_scope() != nullptr,
+            scope->outer_scope()->deserialized_scope_uses_external_cache());
+        cache_scope = scope;
+
+        Variable* var = cache_scope->variables_.Lookup(proxy->raw_name());
+        if (var != nullptr) return var;
+      }
+    } else {
+      DCHECK(scope->deserialized_scope_uses_external_cache());
+    }
   }
 
   while (true) {
@@ -1935,6 +1952,16 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
         // cache before the loop).
         Variable* var = scope->variables_.Lookup(proxy->raw_name());
         if (var != nullptr) return var;
+
+        // Set up the cache scope if this is an appropriate scope.
+        if (scope->is_declaration_scope() && !scope->is_eval_scope()) {
+          DCHECK_IMPLIES(
+              scope->outer_scope() != nullptr,
+              scope->outer_scope()->deserialized_scope_uses_external_cache());
+          cache_scope = scope;
+        }
+      } else {
+        DCHECK_NOT_NULL(cache_scope);
       }
       var = scope->LookupInScopeInfo(proxy->raw_name(),
                                      external_cache ? cache_scope : scope);
@@ -1982,9 +2009,7 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
     // TODO(verwaest): Separate through AnalyzePartially.
     if (mode == kParsedScope && !scope->scope_info_.is_null()) {
       DCHECK_NULL(cache_scope);
-      Scope* cache_scope = scope->GetNonEvalDeclarationScope();
-      return Lookup<kDeserializedScope>(proxy, scope, outer_scope_end,
-                                        cache_scope);
+      return Lookup<kDeserializedScope>(proxy, scope, outer_scope_end, nullptr);
     }
   }
 
@@ -1998,7 +2023,7 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
   // No binding has been found. Declare a variable on the global object.
   return scope->AsDeclarationScope()->DeclareDynamicGlobal(
       proxy->raw_name(), NORMAL_VARIABLE,
-      mode == kDeserializedScope ? cache_scope : scope);
+      mode == kDeserializedScope && cache_scope ? cache_scope : scope);
 }
 
 template Variable* Scope::Lookup<Scope::kParsedScope>(
@@ -2048,19 +2073,12 @@ Variable* Scope::LookupSloppyEval(VariableProxy* proxy, Scope* scope,
   DCHECK(scope->is_declaration_scope() &&
          scope->AsDeclarationScope()->sloppy_eval_can_extend_vars());
 
-  // If we're compiling eval, it's possible that the outer scope is the first
-  // ScopeInfo-backed scope. We use the next declaration scope as the cache for
-  // this case, to avoid complexity around sloppy block function hoisting and
-  // conflict detection through catch scopes in the eval.
-  Scope* entry_cache = cache_scope == nullptr
-                           ? scope->outer_scope()->GetNonEvalDeclarationScope()
-                           : cache_scope;
   Variable* var =
       scope->outer_scope_->scope_info_.is_null()
           ? Lookup<kParsedScope>(proxy, scope->outer_scope_, outer_scope_end,
                                  nullptr, force_context_allocation)
           : Lookup<kDeserializedScope>(proxy, scope->outer_scope_,
-                                       outer_scope_end, entry_cache);
+                                       outer_scope_end, cache_scope);
   if (var == nullptr) return var;
 
   // A variable binding may have been found in an outer scope, but the current
