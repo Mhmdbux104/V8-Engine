@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "614cffb4_6996388d",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-13T16:12:33Z",
+      "side": 1,
+      "message": "I would prefer a static cast to  GlobalHandles::OnStackTracedNodeSpace::NodeEntry here",
+      "range": {
+        "startLine": 883,
+        "startChar": 76,
+        "endLine": 884,
+        "endChar": 48
+      },
+      "revId": "f36819d032c29f0f8436cfa764b4a59436506276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
