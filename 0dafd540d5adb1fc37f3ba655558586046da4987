@@ -46,6 +46,30 @@
       "revId": "0dafd540d5adb1fc37f3ba655558586046da4987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f295a6fc_4b8ef23e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-01-13T10:00:15Z",
+      "side": 1,
+      "message": "Thanks for the explanation, sgtm",
+      "parentUuid": "f7c70c22_7ecbd432",
+      "range": {
+        "startLine": 304,
+        "startChar": 25,
+        "endLine": 304,
+        "endChar": 32
+      },
+      "revId": "0dafd540d5adb1fc37f3ba655558586046da4987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
