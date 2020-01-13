@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c15c992a_782862dd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-13T20:55:36Z",
+      "side": 1,
+      "message": "Note: This is an unrelated optimization. We were clearing a little bit too much, which didn\u0027t hurt, but is not needed.",
+      "revId": "d85cbf735cf2943dcaebea11ef72edc99b990e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
