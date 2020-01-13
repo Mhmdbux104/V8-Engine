@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6d377311_c591bf48",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-01-13T12:00:21Z",
+      "side": 1,
+      "message": "I\u0027ve added a new `--target-is-simulator` flag, I agree it\u0027s much better than the \"v8\" target vs regular target, it\u0027s confused me before.\n\n\u003e To the code here: Is knowing only v8_current_cpu helping with deciding if the build is for a simulator? I thought the definition would be something like:\n\u003e current_cpu !\u003d v8_current_cpu \u0026\u0026 current_cpu !\u003d target_cpu\n\nIt works when testing simulator vs cross-compiled builds for Arm64, that is:\n\n- Simulator build:\n\n    target_cpu \u003d \"x64\"\n    v8_target_cpu \u003d \"arm64\"\n\nWhich, with the `--v8_target_arch` option would give us:\n\n    mksnapshot --target_os\u003dlinux --target_arch\u003dx64 --v8_target_arch\u003darm64\n\n- Cross-compiled build:\n\n    target_cpu \u003d \"arm64\"\n    v8_target_cpu \u003d \"arm64\"\n\nWhich would give us:\n\n    mksnapshot --target_os\u003dlinux --target_arch\u003darm64 --v8_target_arch\u003darm64\n\nSo looking at `current_cpu` vs `v8_current_cpu` was enough, although in both case `mksnapshot` is an x86_64 binary with the macro `USE_SIMULATOR` on. With the `target_is_simulator` it works as well.\n\nAlthough I\u0027m not sure I understand the difference between `target_cpu` and `current_cpu` in GN, at least `v8_target_cpu` and `v8_current_cpu` seem equivalent? https://source.chromium.org/chromium/chromium/src/+/master:build/config/v8_target_cpu.gni;l\u003d60?q\u003dv8_target_cpu\u0026ss\u003dchromium\n\nI\u0027m not super clear how `target_is_simulator` works so I\u0027ll dig a bit more to see if I can spot any issues.",
+      "parentUuid": "e6b5d6dc_0cd1af76",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4e854d7_eb055d5a",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "09e8b418_8b0e34cb",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-01-13T12:00:21Z",
+      "side": 1,
+      "message": "I agree it\u0027s nicer to remove the `USE_SIMULATOR` macro all together! Done for this but also for `Assembler::debug()` and `Assembler::Unreachable()`.",
+      "parentUuid": "e4e854d7_eb055d5a",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a55f6c8_d6e08414",
         "filename": "src/codegen/assembler.cc",
         "patchSetId": 1
@@ -68,6 +104,24 @@
       "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faeabf16_7e82784a",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-01-13T12:00:21Z",
+      "side": 1,
+      "message": "Ah, of course it can! That\u0027s much better, done.",
+      "parentUuid": "8a55f6c8_d6e08414",
+      "revId": "236a9ef18f2aeaded3a5af833e041a84f87c0dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
