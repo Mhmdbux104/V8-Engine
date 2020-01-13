@@ -928,9 +928,14 @@ void MarkCompactCollector::Finish() {
 }
 
 void MarkCompactCollector::SweepArrayBufferExtensions() {
-  if (!V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
-  ArrayBufferExtension* current = heap_->array_buffer_extensions();
-  ArrayBufferExtension* last = nullptr;
+  ArrayBufferExtension* promoted_list = SweepYoungArrayBufferExtensions();
+  SweepOldArrayBufferExtensions(promoted_list);
+}
+
+void MarkCompactCollector::SweepOldArrayBufferExtensions(
+    ArrayBufferExtension* promoted_list) {
+  ArrayBufferExtension* current = heap_->old_array_buffer_extensions();
+  ArrayBufferExtension* last = promoted_list;
 
   while (current) {
     ArrayBufferExtension* next = current->next();
@@ -946,7 +951,34 @@ void MarkCompactCollector::SweepArrayBufferExtensions() {
     current = next;
   }
 
-  heap_->set_array_buffer_extensions(last);
+  heap_->set_old_array_buffer_extensions(last);
+}
+
+ArrayBufferExtension* MarkCompactCollector::SweepYoungArrayBufferExtensions() {
+  ArrayBufferExtension* current = heap_->young_array_buffer_extensions();
+  ArrayBufferExtension* last_young = nullptr;
+  ArrayBufferExtension* last_old = nullptr;
+
+  while (current) {
+    ArrayBufferExtension* next = current->next();
+
+    if (!current->IsMarked()) {
+      delete current;
+    } else if (current->WasPromoted()) {
+      current->Unmark();
+      current->set_next(last_old);
+      last_old = current;
+    } else {
+      current->Unmark();
+      current->set_next(last_young);
+      last_young = current;
+    }
+
+    current = next;
+  }
+
+  heap_->set_young_array_buffer_extensions(last_young);
+  return last_old;
 }
 
 class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
@@ -1411,12 +1443,16 @@ class EvacuateNewSpaceVisitor final : public EvacuateVisitorBase {
             "MarkCompactCollector: young object promotion failed");
       }
 
+      if (target_object.IsJSArrayBuffer())
+        JSArrayBuffer::cast(target_object).MarkExtensionAsPromoted();
       promoted_size_ += size;
       return true;
     }
 
     if (heap_->ShouldBePromoted(object.address()) &&
         TryEvacuateObject(OLD_SPACE, object, size, &target_object)) {
+      if (target_object.IsJSArrayBuffer())
+        JSArrayBuffer::cast(target_object).MarkExtensionAsPromoted();
       promoted_size_ += size;
       return true;
     }
