@@ -20,6 +20,32 @@ bool IsTracked(i::JSArrayBuffer buf) {
   return i::ArrayBufferTracker::IsTracked(buf);
 }
 
+bool ExtensionInYoung(i::Heap* heap, i::ArrayBufferExtension* extension) {
+  i::ArrayBufferExtension* current = heap->young_array_buffer_extensions();
+
+  while (current) {
+    if (current == extension) return true;
+    current = current->next();
+  }
+
+  return false;
+}
+
+bool ExtensionInOld(i::Heap* heap, i::ArrayBufferExtension* extension) {
+  i::ArrayBufferExtension* current = heap->old_array_buffer_extensions();
+
+  while (current) {
+    if (current == extension) return true;
+    current = current->next();
+  }
+
+  return false;
+}
+
+bool IsExtensionTracked(i::Heap* heap, i::ArrayBufferExtension* extension) {
+  return ExtensionInYoung(heap, extension) || ExtensionInOld(heap, extension);
+}
+
 }  // namespace
 
 namespace v8 {
@@ -30,96 +56,83 @@ namespace heap {
 // moving the objects through various spaces during GC phases.
 
 TEST(ArrayBuffer_OnlyMC) {
-  if (V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
+  if (!V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
+
   ManualGCScope manual_gc_scope;
   CcTest::InitializeVM();
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
 
-  JSArrayBuffer raw_ab;
+  ArrayBufferExtension* extension;
   {
     v8::HandleScope handle_scope(isolate);
     Local<v8::ArrayBuffer> ab = v8::ArrayBuffer::New(isolate, 100);
     Handle<JSArrayBuffer> buf = v8::Utils::OpenHandle(*ab);
-    CHECK(IsTracked(*buf));
+    extension = buf->extension();
+    CHECK(ExtensionInYoung(heap, extension));
     heap::GcAndSweep(heap, OLD_SPACE);
-    CHECK(IsTracked(*buf));
+    CHECK(ExtensionInYoung(heap, extension));
     heap::GcAndSweep(heap, OLD_SPACE);
-    CHECK(IsTracked(*buf));
-    raw_ab = *buf;
-    // Prohibit page from being released.
-    Page::FromHeapObject(*buf)->MarkNeverEvacuate();
+    CHECK(ExtensionInOld(heap, extension));
   }
-  // 2 GCs are needed because we promote to old space as live, meaning that
-  // we will survive one GC.
   heap::GcAndSweep(heap, OLD_SPACE);
-  heap::GcAndSweep(heap, OLD_SPACE);
-  CHECK(!IsTracked(raw_ab));
+  CHECK(!IsExtensionTracked(heap, extension));
 }
 
 TEST(ArrayBuffer_OnlyScavenge) {
-  if (V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
+  if (!V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
+
   ManualGCScope manual_gc_scope;
   CcTest::InitializeVM();
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
 
-  JSArrayBuffer raw_ab;
+  ArrayBufferExtension* extension;
   {
     v8::HandleScope handle_scope(isolate);
     Local<v8::ArrayBuffer> ab = v8::ArrayBuffer::New(isolate, 100);
     Handle<JSArrayBuffer> buf = v8::Utils::OpenHandle(*ab);
-    CHECK(IsTracked(*buf));
+    extension = buf->extension();
+    CHECK(ExtensionInYoung(heap, extension));
     heap::GcAndSweep(heap, NEW_SPACE);
-    CHECK(IsTracked(*buf));
+    CHECK(ExtensionInYoung(heap, extension));
     heap::GcAndSweep(heap, NEW_SPACE);
-    CHECK(IsTracked(*buf));
+    CHECK(ExtensionInOld(heap, extension));
     heap::GcAndSweep(heap, NEW_SPACE);
-    CHECK(IsTracked(*buf));
-    raw_ab = *buf;
-    // Prohibit page from being released.
-    Page::FromHeapObject(*buf)->MarkNeverEvacuate();
+    CHECK(ExtensionInOld(heap, extension));
   }
-  // 2 GCs are needed because we promote to old space as live, meaning that
-  // we will survive one GC.
   heap::GcAndSweep(heap, OLD_SPACE);
-  heap::GcAndSweep(heap, OLD_SPACE);
-  CHECK(!IsTracked(raw_ab));
+  CHECK(!IsExtensionTracked(heap, extension));
 }
 
 TEST(ArrayBuffer_ScavengeAndMC) {
-  if (V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
+  if (!V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
   ManualGCScope manual_gc_scope;
   CcTest::InitializeVM();
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
 
-  JSArrayBuffer raw_ab;
+  ArrayBufferExtension* extension;
   {
     v8::HandleScope handle_scope(isolate);
     Local<v8::ArrayBuffer> ab = v8::ArrayBuffer::New(isolate, 100);
     Handle<JSArrayBuffer> buf = v8::Utils::OpenHandle(*ab);
-    CHECK(IsTracked(*buf));
+    extension = buf->extension();
+    CHECK(ExtensionInYoung(heap, extension));
     heap::GcAndSweep(heap, NEW_SPACE);
-    CHECK(IsTracked(*buf));
+    CHECK(ExtensionInYoung(heap, extension));
     heap::GcAndSweep(heap, NEW_SPACE);
-    CHECK(IsTracked(*buf));
+    CHECK(ExtensionInOld(heap, extension));
     heap::GcAndSweep(heap, OLD_SPACE);
-    CHECK(IsTracked(*buf));
+    CHECK(ExtensionInOld(heap, extension));
     heap::GcAndSweep(heap, NEW_SPACE);
-    CHECK(IsTracked(*buf));
-    raw_ab = *buf;
-    // Prohibit page from being released.
-    Page::FromHeapObject(*buf)->MarkNeverEvacuate();
+    CHECK(ExtensionInOld(heap, extension));
   }
-  // 2 GCs are needed because we promote to old space as live, meaning that
-  // we will survive one GC.
   heap::GcAndSweep(heap, OLD_SPACE);
-  heap::GcAndSweep(heap, OLD_SPACE);
-  CHECK(!IsTracked(raw_ab));
+  CHECK(!IsExtensionTracked(heap, extension));
 }
 
 TEST(ArrayBuffer_Compaction) {
@@ -305,6 +318,40 @@ TEST(ArrayBuffer_SemiSpaceCopyThenPagePromotion) {
     heap::SimulateIncrementalMarking(heap, true);
     heap::GcAndSweep(heap, OLD_SPACE);
     CHECK(IsTracked(JSArrayBuffer::cast(root->get(0))));
+  }
+}
+
+TEST(ArrayBuffer_PagePromotion_Extension) {
+  if (!i::FLAG_incremental_marking || !V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
+  i::FLAG_always_promote_young_mc = true;
+  ManualGCScope manual_gc_scope;
+  // The test verifies that the marking state is preserved across semispace
+  // copy.
+  CcTest::InitializeVM();
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
+
+  heap::SealCurrentObjects(heap);
+  {
+    v8::HandleScope handle_scope(isolate);
+    Handle<FixedArray> root =
+        heap->isolate()->factory()->NewFixedArray(1, AllocationType::kOld);
+    ArrayBufferExtension* extension;
+    {
+      v8::HandleScope handle_scope(isolate);
+      Local<v8::ArrayBuffer> ab = v8::ArrayBuffer::New(isolate, 100);
+      Handle<JSArrayBuffer> buf = v8::Utils::OpenHandle(*ab);
+      extension = buf->extension();
+      root->set(0, *buf);  // Buffer that should be promoted as live.
+    }
+    std::vector<Handle<FixedArray>> handles;
+    // Create live objects such that the whole page gets promoted
+    heap::FillCurrentPage(heap->new_space(), &handles);
+    CHECK(ExtensionInYoung(heap, extension));
+    heap::SimulateIncrementalMarking(heap, true);
+    heap::GcAndSweep(heap, OLD_SPACE);
+    CHECK(ExtensionInOld(heap, extension));
   }
 }
 
