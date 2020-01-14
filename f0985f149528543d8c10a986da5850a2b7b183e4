@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2bb8cd31_de3bd031",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-01-14T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4274f9bf_071f5d4e",
+      "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fc012ce_893f2f96",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "887c5629_61a19ab7",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-01-14T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc012ce_893f2f96",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08f97a73_70f65efe",
         "filename": "src/compiler/machine-operator-reducer.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a273425_bb1cbf8e",
+        "filename": "src/compiler/machine-operator-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-01-14T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f97a73_70f65efe",
+      "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +151,24 @@
       "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029b6d2d_fc2e4fc7",
+        "filename": "src/compiler/machine-operator-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-01-14T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d318d4d_f6dd4f72",
+      "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
