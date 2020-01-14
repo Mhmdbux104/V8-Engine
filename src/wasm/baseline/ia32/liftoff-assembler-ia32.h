@@ -328,6 +328,9 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     case LoadType::kF64Load:
       movsd(dst.fp(), src_op);
       break;
+    case LoadType::kS128Load:
+      movdqu(dst.fp(), src_op);
+      break;
     default:
       UNREACHABLE();
   }
@@ -461,6 +464,9 @@ void LiftoffAssembler::Spill(uint32_t offset, LiftoffRegister reg,
     case kWasmF64:
       movsd(dst, reg.fp());
       break;
+    case kWasmS128:
+      movdqu(dst, reg.fp());
+      break;
     default:
       UNREACHABLE();
   }
@@ -502,6 +508,9 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
       break;
     case kWasmF64:
       movsd(reg.fp(), src);
+      break;
+    case kWasmS128:
+      movdqu(reg.fp(), src);
       break;
     default:
       UNREACHABLE();
