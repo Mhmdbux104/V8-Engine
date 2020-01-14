@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a4ba128_6ba12673",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T11:32:40Z",
+      "side": 1,
+      "message": "As discussed offline: This does not have to be lazy, just use \"base::Mutex\".",
+      "revId": "e31ff9a2bf022f6230546b37ff9bde5e2ac5ebfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
