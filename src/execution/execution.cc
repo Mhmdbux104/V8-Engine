@@ -157,6 +157,58 @@ Handle<Code> JSEntry(Isolate* isolate, Execution::Target execution_target,
   UNREACHABLE();
 }
 
+static MaybeHandle<Object> FindNameClash(
+    Isolate* isolate, Handle<ScopeInfo> scope_info,
+    Handle<JSGlobalObject> global_object,
+    Handle<ScriptContextTable> script_context, Handle<Script> script) {
+  for (int var = 0; var < scope_info->ContextLocalCount(); var++) {
+    Handle<String> name(scope_info->ContextLocalName(var), isolate);
+    VariableMode mode = scope_info->ContextLocalMode(var);
+    ScriptContextTable::LookupResult lookup;
+    if (ScriptContextTable::Lookup(isolate, *script_context, *name, &lookup)) {
+      if (IsLexicalVariableMode(mode) || IsLexicalVariableMode(lookup.mode)) {
+        Handle<Context> context = ScriptContextTable::GetContext(
+            isolate, script_context, lookup.context_index);
+        // If we are trying to re-declare a REPL-mode let as a let, allow it.
+        if (!(mode == VariableMode::kLet && lookup.mode == VariableMode::kLet &&
+              scope_info->IsReplModeScope() &&
+              context->scope_info().IsReplModeScope())) {
+          // ES#sec-globaldeclarationinstantiation 5.b:
+          // If envRec.HasLexicalDeclaration(name) is true, throw a SyntaxError
+          // exception.
+          MessageLocation location(script, 0, 1);
+          isolate->ThrowAt(isolate->factory()->NewSyntaxError(
+                               MessageTemplate::kVarRedeclaration, name),
+                           &location);
+          return MaybeHandle<Object>();
+        }
+      }
+    }
+
+    if (IsLexicalVariableMode(mode)) {
+      LookupIterator it(isolate, global_object, name, global_object,
+                        LookupIterator::OWN_SKIP_INTERCEPTOR);
+      Maybe<PropertyAttributes> maybe = JSReceiver::GetPropertyAttributes(&it);
+      if (maybe.IsNothing()) return isolate->factory()->exception();
+      if ((maybe.FromJust() & DONT_DELETE) != 0) {
+        // ES#sec-globaldeclarationinstantiation 5.a:
+        // If envRec.HasVarDeclaration(name) is true, throw a SyntaxError
+        // exception.
+        // ES#sec-globaldeclarationinstantiation 5.d:
+        // If hasRestrictedGlobal is true, throw a SyntaxError exception.
+        MessageLocation location(script, 0, 1);
+        isolate->ThrowAt(isolate->factory()->NewSyntaxError(
+                             MessageTemplate::kVarRedeclaration, name),
+                         &location);
+        return MaybeHandle<Object>();
+      }
+
+      JSGlobalObject::InvalidatePropertyCell(global_object, name);
+    }
+  }
+  return isolate->factory()->undefined_value();
+}
+
 V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
                                                  const InvokeParams& params) {
   RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kInvoke);
@@ -205,6 +257,37 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
         isolate->clear_pending_message();
       }
       return value;
+    }
+
+    // Set up a ScriptContext when running scripts that need it.
+    SharedFunctionInfo sfi = function->shared();
+    if (sfi.needs_script_context()) {
+      Handle<Script> script(Script::cast(sfi.script()), isolate);
+      Handle<ScopeInfo> scope_info(sfi.scope_info(), isolate);
+      Handle<NativeContext> native_context(
+          NativeContext::cast(function->context()), isolate);
+      Handle<JSGlobalObject> global_object(native_context->global_object(),
+                                           isolate);
+      Handle<ScriptContextTable> script_context_table(
+          native_context->script_context_table(), isolate);
+      if (FindNameClash(isolate, scope_info, global_object,
+                        script_context_table, script)
+              .is_null()) {
+        if (params.message_handling == Execution::MessageHandling::kReport) {
+          isolate->ReportPendingMessages();
+        }
+        return MaybeHandle<Object>();
+      }
+      Handle<Context> result =
+          isolate->factory()->NewScriptContext(native_context, scope_info);
+
+      Handle<ScriptContextTable> new_script_context_table =
+          ScriptContextTable::Extend(script_context_table, result);
+      native_context->set_script_context_table(*new_script_context_table);
+      // We mutate the context if we allocate a script context. This is
+      // guaranteed to only happen once in a native context since scripts will
+      // always produce name clashes with themselves.
+      function->set_context(*result);
     }
   }
 
