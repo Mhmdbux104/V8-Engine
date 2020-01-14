@@ -398,6 +398,7 @@ void MicrotaskQueueBuiltinsAssembler::RewindEnteredContext(
   TNode<IntPtrT> size = Load<IntPtrT>(hsi, size_offset);
   CSA_ASSERT(this, IntPtrLessThan(IntPtrConstant(0), size));
   CSA_ASSERT(this, IntPtrLessThanOrEqual(saved_entered_context_count, size));
+  USE(size);
 #endif
 
   StoreNoWriteBarrier(MachineType::PointerRepresentation(), hsi, size_offset,
