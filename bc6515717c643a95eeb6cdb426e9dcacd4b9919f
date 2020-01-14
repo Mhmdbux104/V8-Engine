@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ed91592_f6f0f74c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-14T10:31:41Z",
+      "side": 1,
+      "message": "actually, maybe this should even null out the cache_scope...",
+      "range": {
+        "startLine": 2081,
+        "startChar": 4,
+        "endLine": 2081,
+        "endChar": 15
+      },
+      "revId": "bc6515717c643a95eeb6cdb426e9dcacd4b9919f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
