@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "94d3a55c_f964206c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-01-14T15:20:06Z",
+      "side": 1,
+      "message": "Is this comment still accurate?",
+      "range": {
+        "startLine": 2601,
+        "startChar": 2,
+        "endLine": 2603,
+        "endChar": 62
+      },
+      "revId": "fdc3850b4c586833d8a7451917efa7e2eab94fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109c6807_47ec2ed2",
+        "filename": "src/objects/fixed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-01-14T15:20:06Z",
+      "side": 1,
+      "message": "This seems to be a common pattern. Can we provide a Convert from Number to float64_or_hole directly?",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 61
+      },
+      "revId": "fdc3850b4c586833d8a7451917efa7e2eab94fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ea0c4cd_735059e7",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
