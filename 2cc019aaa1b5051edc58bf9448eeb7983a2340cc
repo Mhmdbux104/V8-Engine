@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee1449d4_bc23fdb8",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T18:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "001648ab_cd08185a",
+      "revId": "2cc019aaa1b5051edc58bf9448eeb7983a2340cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13e976ab_8996a002",
         "filename": "src/wasm/wasm-module-builder.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "2cc019aaa1b5051edc58bf9448eeb7983a2340cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7b5039_9ff60c35",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T18:47:10Z",
+      "side": 1,
+      "message": "This is done now in a separate CL.",
+      "parentUuid": "13e976ab_8996a002",
+      "revId": "2cc019aaa1b5051edc58bf9448eeb7983a2340cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
