@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "93f62463_d1f0a426",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-14T11:30:24Z",
+      "side": 1,
+      "message": "I prefer to turn cache_scope \u003d\u003d nullptr into DCHECK_NOT_NULL on the if branch. You could add a CHECK_NOT_NULL if you\u0027re paranoid :) I don\u0027t mind the performance overhead of the check so adding a CHECK is fine, but I prefer to make it clear what\u0027s necessary and what\u0027s not.",
+      "revId": "bc6515717c643a95eeb6cdb426e9dcacd4b9919f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ed91592_f6f0f74c",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 3
@@ -13,6 +30,30 @@
       "writtenOn": "2020-01-14T10:31:41Z",
       "side": 1,
       "message": "actually, maybe this should even null out the cache_scope...",
+      "range": {
+        "startLine": 2081,
+        "startChar": 4,
+        "endLine": 2081,
+        "endChar": 15
+      },
+      "revId": "bc6515717c643a95eeb6cdb426e9dcacd4b9919f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b154535e_c52f83ea",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-14T11:30:24Z",
+      "side": 1,
+      "message": "either way.",
+      "parentUuid": "8ed91592_f6f0f74c",
       "range": {
         "startLine": 2081,
         "startChar": 4,
