@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e35b7b77_b477c8cd",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-14T16:36:28Z",
+      "side": 1,
+      "message": "nit: trailing whitespace?",
+      "range": {
+        "startLine": 1136,
+        "startChar": 66,
+        "endLine": 1136,
+        "endChar": 67
+      },
+      "revId": "8ab8c7967c73bceedd53f9faa89a32dd8ee0a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458c77e1_fde806a7",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-14T16:36:28Z",
+      "side": 1,
+      "message": "Could gen be $target_gen_dir?",
+      "range": {
+        "startLine": 1207,
+        "startChar": 7,
+        "endLine": 1207,
+        "endChar": 10
+      },
+      "revId": "8ab8c7967c73bceedd53f9faa89a32dd8ee0a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
