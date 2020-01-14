@@ -114,6 +114,8 @@ class JSArrayBuffer : public JSObject {
 
   // Marks ArrayBufferExtension
   void MarkExtension();
+  void MinorMarkExtension();
+  void MarkExtensionAsPromoted();
 
   // Dispatched behavior.
   DECL_PRINTER(JSArrayBuffer)
@@ -156,20 +158,36 @@ class JSArrayBuffer : public JSObject {
 // https://docs.google.com/document/d/1-ZrLdlFX1nXT3z-FAgLbKal1gI8Auiaya_My-a0UJ28/edit
 class ArrayBufferExtension : public Malloced {
   std::atomic<bool> marked_;
+  std::atomic<bool> minor_marked_;
+  std::atomic<bool> promoted_;
   std::shared_ptr<BackingStore> backing_store_;
   ArrayBufferExtension* next_;
 
  public:
   ArrayBufferExtension()
       : marked_(false),
+        minor_marked_(false),
+        promoted_(false),
         backing_store_(std::shared_ptr<BackingStore>()),
         next_(nullptr) {}
   explicit ArrayBufferExtension(std::shared_ptr<BackingStore> backing_store)
-      : marked_(false), backing_store_(backing_store), next_(nullptr) {}
+      : marked_(false),
+        minor_marked_(false),
+        promoted_(false),
+        backing_store_(backing_store),
+        next_(nullptr) {}
 
   void Mark() { marked_.store(true, std::memory_order_relaxed); }
   void Unmark() { marked_.store(false, std::memory_order_relaxed); }
   bool IsMarked() { return marked_.load(std::memory_order_relaxed); }
+
+  void MinorMark() { minor_marked_.store(true, std::memory_order_relaxed); }
+  void MinorUnmark() { minor_marked_.store(false, std::memory_order_relaxed); }
+  bool IsMinorMarked() { return minor_marked_.load(std::memory_order_relaxed); }
+
+  bool WasPromoted() { return promoted_.load(std::memory_order_relaxed); }
+
+  void MarkAsPromoted() { promoted_.store(true, std::memory_order_relaxed); }
 
   std::shared_ptr<BackingStore> backing_store() { return backing_store_; }
   BackingStore* backing_store_raw() { return backing_store_.get(); }
