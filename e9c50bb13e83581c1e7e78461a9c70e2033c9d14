@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cecd461_45be50a2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "Please update this comment.",
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3c081d_b3796d05",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "nit: use DCHECK_EQ, for better error messages.",
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e345b76_7e21a633",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 1432,
+        "startChar": 14,
+        "endLine": 1432,
+        "endChar": 21
+      },
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c155f779_bc1cc756",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "nit: \"recompilation\"",
+      "range": {
+        "startLine": 1443,
+        "startChar": 20,
+        "endLine": 1443,
+        "endChar": 40
+      },
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8975161a_6d95f3d6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "nit: no need for the braces here (you can also remove the ones above while you are here).",
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d70e7c01_a77d7a6d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "Please make this a full sentence (e.g. by dropping the \"To\").",
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c11fa3_d01626bc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "nit: missing punctation.",
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c996e872_a2bca134",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T12:21:46Z",
+      "side": 1,
+      "message": "Since errors cannot happen at this point, I would propose to just drop this sentence.",
+      "revId": "e9c50bb13e83581c1e7e78461a9c70e2033c9d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
