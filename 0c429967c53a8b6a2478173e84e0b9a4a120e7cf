@@ -22,6 +22,30 @@
       "revId": "0c429967c53a8b6a2478173e84e0b9a4a120e7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d49dded_f37aaac5",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-14T10:28:31Z",
+      "side": 1,
+      "message": "Yes, I get the following error:\n../../src/compiler/code-assembler.h:414:7: error: static_assert failed due to requirement \u0027types_have_common_values\u003cv8::internal::UntaggedT, v8::internal::Object\u003e::value\u0027 \"Incompatible types: this cast can never succeed.\"\n      static_assert(types_have_common_values\u003cA, PreviousType\u003e::value,\n      ^             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../../src/builtins/builtins-typed-array-gen.cc:460:37: note: in instantiation of function template specialization \u0027v8::internal::compiler::CodeAssembler::CheckedNode\u003cv8::internal::Object, false\u003e::operator TNode\u003cv8::internal::UntaggedT\u003e\u0027 requested here\n  TNode\u003cUntaggedT\u003e prepared_value \u003d CAST(",
+      "parentUuid": "6ca8e203_46cda9a1",
+      "range": {
+        "startLine": 460,
+        "startChar": 36,
+        "endLine": 460,
+        "endChar": 49
+      },
+      "revId": "0c429967c53a8b6a2478173e84e0b9a4a120e7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
