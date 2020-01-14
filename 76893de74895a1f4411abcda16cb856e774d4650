@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7efd93e_cca7975d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T11:59:39Z",
+      "side": 1,
+      "message": "Isn\u0027t that already done in this CL? The test contains a LocalSet.",
+      "revId": "76893de74895a1f4411abcda16cb856e774d4650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7678ee7a_fcbfc28d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd-liftoff.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T11:59:39Z",
+      "side": 1,
+      "message": "In a test, we should just use CHECK_EQ.",
+      "revId": "76893de74895a1f4411abcda16cb856e774d4650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5317f785_df1b3c76",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-14T11:59:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "76893de74895a1f4411abcda16cb856e774d4650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
