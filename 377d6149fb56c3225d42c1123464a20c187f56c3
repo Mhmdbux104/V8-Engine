@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "661eac3d_f771ef71",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-14T17:06:40Z",
+      "side": 1,
+      "message": "Can you move this to a few lines for clarity:\n\nBinaryOpAssembler binop_asm(state());\nReturn(binop_asm.Generate_BitwiseBinaryOp(op, left, right,  context));",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "377d6149fb56c3225d42c1123464a20c187f56c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab15d4e_7fbe155a",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-14T17:06:40Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "377d6149fb56c3225d42c1123464a20c187f56c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
