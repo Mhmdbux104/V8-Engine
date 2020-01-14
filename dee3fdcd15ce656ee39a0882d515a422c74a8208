@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3275ae8_4954e63d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-14T10:13:09Z",
+      "side": 1,
+      "message": "nit: if (cache_scope \u003d\u003d nullptr) { ... } else { ... } reduces mental overhead a little.",
+      "revId": "dee3fdcd15ce656ee39a0882d515a422c74a8208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1d980f_18b215a4",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-14T10:13:09Z",
+      "side": 1,
+      "message": "I think this isn\u0027t relevant if !scope-\u003edeserialized_scope_uses_external_cache(), so simpler overall would be iiuc (this can replace everything starting from line 2042):\n\nif (scope-\u003edeserialized_scope_uses_external_cache()) {\n  DCHECK_NOT_NULL(cache_scope);\n  cache_scope-\u003evariables_.Remove(var);\n  target_scope \u003d cache_scope;\n} else {\n  target_scope \u003d scope;\n}",
+      "revId": "dee3fdcd15ce656ee39a0882d515a422c74a8208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7348c6_7a675b55",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-14T10:13:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right?",
+      "revId": "dee3fdcd15ce656ee39a0882d515a422c74a8208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
