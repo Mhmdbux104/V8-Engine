@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-number-gen.h"
+
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-stub-assembler.h"
@@ -10,65 +12,85 @@
 namespace v8 {
 namespace internal {
 
-// -----------------------------------------------------------------------------
-// ES6 section 20.1 Number Objects
+void NumberBuiltinsAssembler::BitwiseBinaryOpWithOptionalFeedback(
+    Operation bitwise_op, TNode<Object> left, TNode<Object> right,
+    TNode<Context> context, TVariable<Object>* result,
+    TVariable<Smi>* feedback) {
+  DCHECK_NOT_NULL(result);
 
-class NumberBuiltinsAssembler : public CodeStubAssembler {
- public:
-  explicit NumberBuiltinsAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
+  TVARIABLE(Smi, var_left_feedback);
+  TVARIABLE(Smi, var_right_feedback);
+  TVARIABLE(Word32T, var_left_word32);
+  TVARIABLE(Word32T, var_right_word32);
+  TVARIABLE(BigInt, var_left_bigint);
+  TVARIABLE(BigInt, var_right_bigint);
+  // These are the variables that are passed to BigIntBinaryOp. They are not
+  // guaranteed to be BigInts because the Runtime call handles throwing
+  // exceptions when only one side is a BigInt.
+  TVARIABLE(Object, var_left_maybe_bigint, left);
+  TVARIABLE(Numeric, var_right_maybe_bigint);
+  Label done(this);
+  Label if_left_number(this), do_number_op(this);
+  Label if_left_bigint(this), do_bigint_op(this);
 
- protected:
-  template <typename Descriptor>
-  void EmitBitwiseOp(Operation op) {
-    TNode<Object> left = CAST(Parameter(Descriptor::kLeft));
-    TNode<Object> right = CAST(Parameter(Descriptor::kRight));
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TaggedToWord32OrBigIntWithFeedback(
+      context, left, &if_left_number, &var_left_word32, &if_left_bigint,
+      &var_left_bigint, feedback ? &var_left_feedback : nullptr);
 
-    TVARIABLE(Word32T, var_left_word32);
-    TVARIABLE(Word32T, var_right_word32);
-    TVARIABLE(Object, var_left_maybe_bigint, left);
-    TVARIABLE(Object, var_right_maybe_bigint);
-    Label if_left_number(this), do_number_op(this);
-    Label if_left_bigint(this), do_bigint_op(this);
-
-    TaggedToWord32OrBigInt(context, left, &if_left_number, &var_left_word32,
-                           &if_left_bigint, &var_left_maybe_bigint);
-    BIND(&if_left_number);
-    TaggedToWord32OrBigInt(context, right, &do_number_op, &var_right_word32,
-                           &do_bigint_op, &var_right_maybe_bigint);
-    BIND(&do_number_op);
-    Return(BitwiseOp(var_left_word32.value(), var_right_word32.value(), op));
-
-    // BigInt cases.
-    BIND(&if_left_bigint);
-    TaggedToNumeric(context, right, &do_bigint_op, &var_right_maybe_bigint);
-
-    BIND(&do_bigint_op);
-    Return(CallRuntime(Runtime::kBigIntBinaryOp, context,
-                       var_left_maybe_bigint.value(),
-                       var_right_maybe_bigint.value(), SmiConstant(op)));
+  Label right_is_bigint(this);
+  BIND(&if_left_number);
+  {
+    TaggedToWord32OrBigIntWithFeedback(
+        context, right, &do_number_op, &var_right_word32, &right_is_bigint,
+        &var_right_bigint, feedback ? &var_right_feedback : nullptr);
   }
 
-  template <typename Descriptor>
-  void RelationalComparisonBuiltin(Operation op) {
-    TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
-    TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-
-    Return(RelationalComparison(op, lhs, rhs, context));
+  BIND(&right_is_bigint);
+  {
+    // At this point it's guaranteed that the op will fail because the RHS is a
+    // BigInt while the LHS is not, but that's ok because the Runtime call will
+    // throw the exception.
+    var_right_maybe_bigint = var_right_bigint.value();
+    Goto(&do_bigint_op);
   }
 
-  template <typename Descriptor>
-  void UnaryOp(TVariable<Object>* var_input, Label* do_smi, Label* do_double,
-               TVariable<Float64T>* var_input_double, Label* do_bigint);
+  BIND(&do_number_op);
+  {
+    *result = BitwiseOp(var_left_word32.value(), var_right_word32.value(),
+                        bitwise_op);
 
-  template <typename Descriptor>
-  void BinaryOp(Label* smis, TVariable<Object>* var_left,
-                TVariable<Object>* var_right, Label* doubles,
-                TVariable<Float64T>* var_left_double,
-                TVariable<Float64T>* var_right_double, Label* bigints);
-};
+    if (feedback) {
+      TNode<Smi> result_type = SelectSmiConstant(
+          TaggedIsSmi(result->value()), BinaryOperationFeedback::kSignedSmall,
+          BinaryOperationFeedback::kNumber);
+      TNode<Smi> input_feedback =
+          SmiOr(var_left_feedback.value(), var_right_feedback.value());
+      *feedback = SmiOr(result_type, input_feedback);
+    }
+    Goto(&done);
+  }
+
+  // BigInt cases.
+  BIND(&if_left_bigint);
+  {
+    TaggedToNumericWithFeedback(context, right, &var_right_maybe_bigint,
+                                &var_right_feedback);
+    var_left_maybe_bigint = var_left_bigint.value();
+    Goto(&do_bigint_op);
+  }
+
+  BIND(&do_bigint_op);
+  {
+    if (feedback) {
+      *feedback = SmiOr(var_left_feedback.value(), var_right_feedback.value());
+    }
+    *result = CallRuntime(
+        Runtime::kBigIntBinaryOp, context, var_left_maybe_bigint.value(),
+        var_right_maybe_bigint.value(), SmiConstant(bitwise_op));
+    Goto(&done);
+  }
+  BIND(&done);
+}
 
 // ES6 #sec-number.isfinite
 TF_BUILTIN(NumberIsFinite, CodeStubAssembler) {
