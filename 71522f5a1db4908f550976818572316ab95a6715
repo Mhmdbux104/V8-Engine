@@ -355,6 +355,24 @@
       "revId": "71522f5a1db4908f550976818572316ab95a6715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f829873_e01c5dda",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-14T06:00:42Z",
+      "side": 1,
+      "message": "Well that took embarrassingly longer to figure out than it should have...\n\nThis missing exports were template specializations of member functions. Having V8_EXPORT_PRIVATE on the class doesn\u0027t do anything for template definitions within it, as there is nothing instantiated at this point to export. The specializations themselves have to be exported. (See latest patchset).",
+      "parentUuid": "9f73c520_8cd90eea",
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
