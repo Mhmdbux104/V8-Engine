@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "343d58b5_0872025e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-14T12:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f62463_d1f0a426",
+      "revId": "bc6515717c643a95eeb6cdb426e9dcacd4b9919f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ed91592_f6f0f74c",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 3
@@ -63,6 +81,30 @@
       "revId": "bc6515717c643a95eeb6cdb426e9dcacd4b9919f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86670086_8d426eed",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-14T12:20:29Z",
+      "side": 1,
+      "message": "Nulling out so that we don\u0027t try to remove below (to match the actual cache_scope \u003d\u003d nullptr path).",
+      "parentUuid": "b154535e_c52f83ea",
+      "range": {
+        "startLine": 2081,
+        "startChar": 4,
+        "endLine": 2081,
+        "endChar": 15
+      },
+      "revId": "bc6515717c643a95eeb6cdb426e9dcacd4b9919f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
