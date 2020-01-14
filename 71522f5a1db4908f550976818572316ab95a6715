@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "0575d9d2_d9b93387",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-14T01:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb047e38_6ca9a194",
+      "range": {
+        "startLine": 764,
+        "startChar": 79,
+        "endLine": 764,
+        "endChar": 86
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69b64413_35f2e0b4",
         "filename": "src/objects/dictionary.h",
         "patchSetId": 2
@@ -111,6 +135,24 @@
       "revId": "71522f5a1db4908f550976818572316ab95a6715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c2ee27_519f922c",
+        "filename": "src/objects/dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-14T01:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b64413_35f2e0b4",
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +299,30 @@
     },
     {
       "key": {
+        "uuid": "3e9190dd_3a90cc96",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-14T01:11:41Z",
+      "side": 1,
+      "message": "I agree with the concern about changing it from inlined to not inlined. Seems the best solution, especially for classes like this where many functions are inline and may impact perf, it to not export the whole class, but just the functions that need to be. That\u0027s what I\u0027ve done in this latest patchset. Let me know if that works for you.\n\nBruce, as per my bullets, I think there\u0027s a set of conditions that need to be met for this to occur, which is why so many exported inline functions don\u0027t hit the problem. I put a simple repro showing the core issue at https://github.com/billti/LNK2005 if interested in playing with it further.",
+      "parentUuid": "d95bc1cf_bf83e03b",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35bb19d1_5ebadc2f",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 2
@@ -268,6 +334,24 @@
       "writtenOn": "2020-01-13T18:31:11Z",
       "side": 1,
       "message": "Can you specify what the linker error is? Skipping these tests doesn\u0027t seem like an ideal fix, especially without a better understanding.",
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f73c520_8cd90eea",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2020-01-14T01:11:41Z",
+      "side": 1,
+      "message": "It\u0027s unresolved symbols in the DLL build with MSVC. Being that all clang builds work fine, and even statically linking on MSVC is fine, I don\u0027t think we\u0027re missing much coverage here on this technically \u0027unsupported\u0027 build.\n\nI spent a fair bit of time without luck, but I\u0027ll take another crack at it. FYI, the unresolved symbols with MSVC DLL builds are:\n\nC:/src/depot_tools/bootstrap-3_8_0_chromium_8_bin/python/bin/python.exe ../../build/toolchain/win/tool_wrapper.py link-wrapper environment.x64 False link.exe /nologo /OUT:./cctest.exe /PDB:./cctest.exe.pdb @./cctest.exe.rsp\ntest-code-stub-assembler.obj : error LNK2019: unresolved external symbol \"__declspec(dllimport) public: class v8::internal::TNode\u003cstruct v8::internal::IntPtrT\u003e __cdecl v8::internal::CodeStubAssembler::EntryToIndex\u003cclass v8::internal::NameDictionary\u003e(class v8::internal::TNode\u003cstruct v8::internal::IntPtrT\u003e,int)\" (__imp_??$EntryToIndex@VNameDictionary@internal@v8@@@CodeStubAssembler@internal@v8@@QEAA?AV?$TNode@UIntPtrT@internal@v8@@@12@V312@H@Z) referenced in function \"void __cdecl v8::internal::compiler::`anonymous namespace\u0027::TestEntryToIndex\u003cclass v8::internal::NameDictionary\u003e(void)\" (??$TestEntryToIndex@VNameDictionary@internal@v8@@@?A0x11b053ca@compiler@internal@v8@@YAXXZ)\n\ntest-code-stub-assembler.obj : error LNK2019: unresolved external symbol \"__declspec(dllimport) public: class v8::internal::TNode\u003cstruct v8::internal::IntPtrT\u003e __cdecl v8::internal::CodeStubAssembler::EntryToIndex\u003cclass v8::internal::GlobalDictionary\u003e(class v8::internal::TNode\u003cstruct v8::internal::IntPtrT\u003e,int)\" (__imp_??$EntryToIndex@VGlobalDictionary@internal@v8@@@CodeStubAssembler@internal@v8@@QEAA?AV?$TNode@UIntPtrT@internal@v8@@@12@V312@H@Z) referenced in function \"void __cdecl v8::internal::compiler::`anonymous namespace\u0027::TestEntryToIndex\u003cclass v8::internal::GlobalDictionary\u003e(void)\" (??$TestEntryToIndex@VGlobalDictionary@internal@v8@@@?A0x11b053ca@compiler@internal@v8@@YAXXZ)\n\n.\\cctest.exe : fatal error LNK1120: 2 unresolved externals",
+      "parentUuid": "35bb19d1_5ebadc2f",
       "revId": "71522f5a1db4908f550976818572316ab95a6715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
