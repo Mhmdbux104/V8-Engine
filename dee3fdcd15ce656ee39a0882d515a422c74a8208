@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f0e9dcf5_5617a417",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-14T10:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3275ae8_4954e63d",
+      "revId": "dee3fdcd15ce656ee39a0882d515a422c74a8208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1d980f_18b215a4",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e28c07c0_584a33d2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-14T10:30:47Z",
+      "side": 1,
+      "message": "Done, with a cache_scope \u003d\u003d nullptr additional check since that\u0027s a cheap check we can do first.",
+      "parentUuid": "cb1d980f_18b215a4",
+      "revId": "dee3fdcd15ce656ee39a0882d515a422c74a8208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b7348c6_7a675b55",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "dee3fdcd15ce656ee39a0882d515a422c74a8208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07a4239_bb8893c9",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-14T10:30:47Z",
+      "side": 1,
+      "message": "Er, right, this should be an implication. Fixed.\n\nThe check isn\u0027t actually necessary, but I think it\u0027s good documentation that we are replacing, rather than initializing, a cache_scope.",
+      "parentUuid": "7b7348c6_7a675b55",
+      "revId": "dee3fdcd15ce656ee39a0882d515a422c74a8208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
