@@ -1927,10 +1927,8 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
 
     // Try to find the variable in this scope.
     Variable* var;
-    Scope* current_cache_scope = nullptr;
     if (mode == kParsedScope) {
       var = scope->LookupLocal(proxy->raw_name());
-      DCHECK_NULL(cache_scope);
     } else {
       DCHECK_EQ(mode, kDeserializedScope);
       bool external_cache = scope->deserialized_scope_uses_external_cache();
@@ -1942,8 +1940,8 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
         Variable* var = scope->variables_.Lookup(proxy->raw_name());
         if (var != nullptr) return var;
       }
-      current_cache_scope = external_cache ? cache_scope : scope;
-      var = scope->LookupInScopeInfo(proxy->raw_name(), current_cache_scope);
+      var = scope->LookupInScopeInfo(proxy->raw_name(),
+                                     external_cache ? cache_scope : scope);
     }
 
     // We found a variable and we are done. (Even if there is an 'eval' in this
@@ -1972,14 +1970,14 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
 
     DCHECK(!scope->is_script_scope());
     if (V8_UNLIKELY(scope->is_with_scope())) {
-      return LookupWith(proxy, scope, outer_scope_end, current_cache_scope,
+      return LookupWith(proxy, scope, outer_scope_end, cache_scope,
                         force_context_allocation);
     }
     if (V8_UNLIKELY(
             scope->is_declaration_scope() &&
             scope->AsDeclarationScope()->sloppy_eval_can_extend_vars())) {
-      return LookupSloppyEval(proxy, scope, outer_scope_end,
-                              current_cache_scope, force_context_allocation);
+      return LookupSloppyEval(proxy, scope, outer_scope_end, cache_scope,
+                              force_context_allocation);
     }
 
     force_context_allocation |= scope->is_function_scope();
@@ -2040,10 +2038,16 @@ Variable* Scope::LookupWith(VariableProxy* proxy, Scope* scope,
     var->ForceContextAllocation();
     if (proxy->is_assigned()) var->SetMaybeAssigned();
   }
-  if (cache_scope != nullptr) cache_scope->variables_.Remove(var);
-  Scope* target = cache_scope == nullptr ? scope : cache_scope;
+  Scope* target_scope;
+  if (scope->deserialized_scope_uses_external_cache()) {
+    DCHECK_NOT_NULL(cache_scope);
+    cache_scope->variables_.Remove(var);
+    target_scope = cache_scope;
+  } else {
+    target_scope = scope;
+  }
   Variable* dynamic =
-      target->NonLocal(proxy->raw_name(), VariableMode::kDynamic);
+      target_scope->NonLocal(proxy->raw_name(), VariableMode::kDynamic);
   dynamic->set_local_if_not_shadowed(var);
   return dynamic;
 }
@@ -2068,6 +2072,14 @@ Variable* Scope::LookupSloppyEval(VariableProxy* proxy, Scope* scope,
           : Lookup<kDeserializedScope>(proxy, scope->outer_scope_,
                                        outer_scope_end, entry_cache);
   if (var == nullptr) return var;
+
+  // We may not want to use the cache scope, change it back to the given scope
+  // if necessary.
+  if (!scope->deserialized_scope_uses_external_cache()) {
+    // For a deserialized scope, we'll be replacing the cache_scope.
+    DCHECK_IMPLIES(!scope->scope_info_.is_null(), cache_scope != nullptr);
+    cache_scope = nullptr;
+  }
 
   // A variable binding may have been found in an outer scope, but the current
   // scope makes a sloppy 'eval' call, so the found variable may not be the
