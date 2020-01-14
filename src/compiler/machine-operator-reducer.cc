@@ -761,6 +761,21 @@ Reduction MachineOperatorReducer::ReduceInt32Add(Node* node) {
       return Changed(node);
     }
   }
+
+  bool modified_inputs = false;
+  if (m.left().IsTruncateInt64ToInt32()) {
+    node->ReplaceInput(0, m.left().InputAt(0));
+    modified_inputs = true;
+  }
+  if (m.right().IsTruncateInt64ToInt32()) {
+    node->ReplaceInput(1, m.right().InputAt(0));
+    modified_inputs = true;
+  }
+
+  if (modified_inputs) {
+    return Changed(node);
+  }
+
   return NoChange();
 }
 
