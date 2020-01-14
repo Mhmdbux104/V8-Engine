@@ -1464,6 +1464,7 @@ class ThreadImpl {
 #undef CASE_TYPE
         case kWasmAnyRef:
         case kWasmFuncRef:
+        case kWasmNullRef:
         case kWasmExnRef: {
           val = WasmValue(isolate_->factory()->null_value());
           break;
@@ -2856,8 +2857,10 @@ class ThreadImpl {
         }
         case kWasmAnyRef:
         case kWasmFuncRef:
+        case kWasmNullRef:
         case kWasmExnRef: {
           Handle<Object> anyref = value.to_anyref();
+          DCHECK(sig->GetParam(i) != kWasmNullRef || anyref->IsNull());
           encoded_values->set(encoded_index++, *anyref);
           break;
         }
@@ -2958,8 +2961,10 @@ class ThreadImpl {
         }
         case kWasmAnyRef:
         case kWasmFuncRef:
+        case kWasmNullRef:
         case kWasmExnRef: {
           Handle<Object> anyref(encoded_values->get(encoded_index++), isolate_);
+          DCHECK(sig->GetParam(i) != kWasmNullRef || anyref->IsNull());
           value = WasmValue(anyref);
           break;
         }
@@ -3117,6 +3122,7 @@ class ThreadImpl {
           V8_FALLTHROUGH;
         }
         case kExprSelect: {
+          HandleScope scope(isolate_);  // Avoid leaking handles.
           WasmValue cond = Pop();
           WasmValue fval = Pop();
           WasmValue tval = Pop();
@@ -3877,7 +3883,9 @@ class ThreadImpl {
           break;
         case kWasmAnyRef:
         case kWasmFuncRef:
+        case kWasmNullRef:
         case kWasmExnRef:
+          DCHECK(sig->GetParam(i) != kWasmNullRef || arg.to_anyref()->IsNull());
           packer.Push(arg.to_anyref()->ptr());
           break;
         default:
@@ -3916,8 +3924,10 @@ class ThreadImpl {
           break;
         case kWasmAnyRef:
         case kWasmFuncRef:
+        case kWasmNullRef:
         case kWasmExnRef: {
           Handle<Object> ref(Object(packer.Pop<Address>()), isolate);
+          DCHECK(sig->GetReturn(i) != kWasmNullRef || ref->IsNull());
           Push(WasmValue(ref));
           break;
         }

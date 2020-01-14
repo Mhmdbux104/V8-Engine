@@ -101,6 +101,7 @@ let kWasmF64 = 0x7c;
 let kWasmS128 = 0x7b;
 let kWasmAnyRef = 0x6f;
 let kWasmAnyFunc = 0x70;
+let kWasmNullRef = 0x6e;
 let kWasmExnRef = 0x68;
 
 let kExternalFunction = 0;
@@ -162,6 +163,14 @@ let kSig_r_v = makeSig([], [kWasmAnyRef]);
 let kSig_a_v = makeSig([], [kWasmAnyFunc]);
 let kSig_a_i = makeSig([kWasmI32], [kWasmAnyFunc]);
 let kSig_e_v = makeSig([], [kWasmExnRef]);
+let kSig_n_n = makeSig([kWasmNullRef], [kWasmNullRef]);
+let kSig_r_n = makeSig([kWasmNullRef], [kWasmAnyRef]);
+let kSig_a_n = makeSig([kWasmNullRef], [kWasmAnyFunc]);
+let kSig_e_n = makeSig([kWasmNullRef], [kWasmExnRef]);
+let kSig_n_v = makeSig([], [kWasmNullRef]);
+let kSig_n_r = makeSig([kWasmAnyRef], [kWasmNullRef]);
+let kSig_n_a = makeSig([kWasmAnyFunc], [kWasmNullRef]);
+let kSig_n_e = makeSig([kWasmExnRef], [kWasmNullRef]);
 
 function makeSig(params, results) {
   return {params: params, results: results};
@@ -1271,6 +1280,9 @@ class WasmModuleBuilder {
             }
             if (l.anyfunc_count > 0) {
               local_decls.push({count: l.anyfunc_count, type: kWasmAnyFunc});
+            }
+            if (l.nullref_count > 0) {
+              local_decls.push({count: l.nullref_count, type: kWasmNullRef});
             }
             if (l.except_count > 0) {
               local_decls.push({count: l.except_count, type: kWasmExnRef});
