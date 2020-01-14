@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d2bba283_4550ca58",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-14T13:09:29Z",
+      "side": 1,
+      "message": "Not nulling out after all because of failing tests.",
+      "parentUuid": "343d58b5_0872025e",
+      "revId": "bc6515717c643a95eeb6cdb426e9dcacd4b9919f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ed91592_f6f0f74c",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 3
