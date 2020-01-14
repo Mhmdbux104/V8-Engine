@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f595a0b9_9a213f1f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13285,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-14T12:04:23Z",
+      "side": 1,
+      "message": "Can we move this to BinaryOpAssembler please to avoid adding more logic to code-stub-assembler.\n\nAlso could you split the public interface into two functions (one with feedback and one without) and have them call a private implementation function that deals with both cases.",
+      "revId": "0d0507f50750c2908d2a018087d8e07b3d98ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f54358_fd5a64ea",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13292,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-14T12:04:23Z",
+      "side": 1,
+      "message": "Could you make these TVariable* and have them be nullptr if feedback is null to avoid the tertiary operators in TaggedToWord32OrBigIntWithFeedback",
+      "range": {
+        "startLine": 13291,
+        "startChar": 2,
+        "endLine": 13292,
+        "endChar": 37
+      },
+      "revId": "0d0507f50750c2908d2a018087d8e07b3d98ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8bdf5a5_70119d55",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13309,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-14T12:04:23Z",
+      "side": 1,
+      "message": "Could you add scoping to the BIND\u0027s i.e.: \n\nBIND(\u0026if_left_number);\n{ \n   ...\n}",
+      "revId": "0d0507f50750c2908d2a018087d8e07b3d98ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c69c24_0f2de469",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13348,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-14T12:04:23Z",
+      "side": 1,
+      "message": "Can we do this before the runtime call so that we only need to spill one feedback value across the call instead of two.",
+      "revId": "0d0507f50750c2908d2a018087d8e07b3d98ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
