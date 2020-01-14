@@ -207,6 +207,8 @@ declare_args() {
   # Use token threaded dispatch for the regular expression interpreter.
   # Use switch-based dispatch if this is false
   v8_enable_regexp_interpreter_threaded_dispatch = true
+
+  verify_torque_generation_invariance = false
 }
 
 # Derived defaults.
@@ -1106,61 +1108,114 @@ if (!v8_enable_i18n_support) {
   torque_files -= [ "src/objects/intl-objects.tq" ]
 }
 
-action("run_torque") {
-  visibility = [
-    ":*",
-    "tools/debug_helper/:*",
-    "tools/gcmole/:*",
-    "test/cctest/:*",
-  ]
-
-  deps = [
-    ":torque($v8_generator_toolchain)",
-  ]
-
-  script = "tools/run.py"
-
-  sources = torque_files
-
-  outputs = [
-    "$target_gen_dir/torque-generated/bit-fields-tq.h",
-    "$target_gen_dir/torque-generated/builtin-definitions-tq.h",
-    "$target_gen_dir/torque-generated/interface-descriptors-tq.inc",
-    "$target_gen_dir/torque-generated/field-offsets-tq.h",
-    "$target_gen_dir/torque-generated/class-verifiers-tq.cc",
-    "$target_gen_dir/torque-generated/class-verifiers-tq.h",
-    "$target_gen_dir/torque-generated/enum-verifiers-tq.cc",
-    "$target_gen_dir/torque-generated/objects-printer-tq.cc",
-    "$target_gen_dir/torque-generated/class-definitions-tq.cc",
-    "$target_gen_dir/torque-generated/class-definitions-tq-inl.h",
-    "$target_gen_dir/torque-generated/class-definitions-tq.h",
-    "$target_gen_dir/torque-generated/class-debug-readers-tq.cc",
-    "$target_gen_dir/torque-generated/class-debug-readers-tq.h",
-    "$target_gen_dir/torque-generated/exported-macros-assembler-tq.cc",
-    "$target_gen_dir/torque-generated/exported-macros-assembler-tq.h",
-    "$target_gen_dir/torque-generated/csa-types-tq.h",
-    "$target_gen_dir/torque-generated/instance-types-tq.h",
-    "$target_gen_dir/torque-generated/internal-class-definitions-tq.h",
-    "$target_gen_dir/torque-generated/internal-class-definitions-tq-inl.h",
-  ]
-  foreach(file, torque_files) {
-    filetq = string_replace(file, ".tq", "-tq-csa")
-    outputs += [
-      "$target_gen_dir/torque-generated/$filetq.cc",
-      "$target_gen_dir/torque-generated/$filetq.h",
-    ]
+template("torque_runner") {
+  if (target_name == "default") {
+    suffix = ""
+  } else {
+    suffix = "_$target_name"
   }
 
-  args = [
-    "./" + rebase_path(get_label_info(":torque($v8_generator_toolchain)",
-                                      "root_out_dir") + "/torque",
-                       root_build_dir),
-    "-o",
-    rebase_path("$target_gen_dir/torque-generated", root_build_dir),
-    "-v8-root",
-    rebase_path(".", root_build_dir),
-  ]
-  args += torque_files
+  toolchain = invoker.toolchain
+
+  action("run_torque" + suffix) {
+    visibility = [
+      ":*",
+      "tools/debug_helper/:*",
+      "tools/gcmole/:*",
+      "test/cctest/:*",
+    ]
+
+    deps = [
+      ":torque($toolchain)",
+    ]
+
+    script = "tools/run.py"
+
+    sources = torque_files
+
+    destination_folder = "$target_gen_dir/torque-generated$suffix" 
+
+    files = [
+      "bit-fields-tq.h",
+      "builtin-definitions-tq.h",
+      "interface-descriptors-tq.inc",
+      "field-offsets-tq.h",
+      "class-verifiers-tq.cc",
+      "class-verifiers-tq.h",
+      "enum-verifiers-tq.cc",
+      "objects-printer-tq.cc",
+      "class-definitions-tq.cc",
+      "class-definitions-tq-inl.h",
+      "class-definitions-tq.h",
+      "class-debug-readers-tq.cc",
+      "class-debug-readers-tq.h",
+      "exported-macros-assembler-tq.cc",
+      "exported-macros-assembler-tq.h",
+      "csa-types-tq.h",
+      "instance-types-tq.h",
+      "internal-class-definitions-tq.h",
+      "internal-class-definitions-tq-inl.h",
+    ]
+
+    outputs = []
+    foreach(file, files) {
+      outputs += [
+        "$destination_folder/$file"
+      ]
+    }
+
+    foreach(file, torque_files) {
+      filetq = string_replace(file, ".tq", "-tq-csa")
+      outputs += [
+        "$destination_folder/$filetq.cc",
+        "$destination_folder/$filetq.h",
+      ]
+    }
+
+    args = [
+      "./" +
+        rebase_path(
+            get_label_info(":torque($toolchain)", "root_out_dir") + "/torque",
+            root_build_dir),
+      "-o",
+      rebase_path("$destination_folder", root_build_dir),
+      "-v8-root",
+      rebase_path(".", root_build_dir),
+    ]
+    args += invoker.args
+    args += torque_files
+  }
+}
+
+torque_runner("default") {
+  args = []
+  toolchain = v8_generator_toolchain
+}
+
+if(verify_torque_generation_invariance) {
+  torque_runner("x86") {
+    args = []
+    toolchain = "//build/toolchain/linux:clang_x86"
+  }
+  torque_runner("x64") {
+    args = ["-m32"]
+    toolchain = "//build/toolchain/linux:clang_x64"
+  }
+  action("compare_torque_runs") {
+    script = "tools/compare_torque_ouput.py"
+    args = [
+      "gen/torque-generated_x86",
+      "gen/torque-generated_x64",
+      "gen/torque_comparison_result"
+    ]
+    deps = [
+      ":run_torque_x86",
+      ":run_torque_x64"
+    ]
+    outputs = [
+      "$target_gen_dir/torque_comparison_result/result.txt",
+    ]
+  }
 }
 
 group("v8_maybe_icu") {
