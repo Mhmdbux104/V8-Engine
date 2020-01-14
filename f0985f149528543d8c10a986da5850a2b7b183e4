@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4274f9bf_071f5d4e",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-14T11:00:53Z",
+      "side": 1,
+      "message": "Please add a short comment here explaining the purpose of the class.",
+      "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fc012ce_893f2f96",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 1
@@ -19,6 +36,40 @@
         "endLine": 28,
         "endChar": 33
       },
+      "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f97a73_70f65efe",
+        "filename": "src/compiler/machine-operator-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-14T11:00:53Z",
+      "side": 1,
+      "message": "Let\u0027s move this to the private section.",
+      "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5fc3af7_c5012592",
+        "filename": "src/compiler/machine-operator-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-14T11:00:53Z",
+      "side": 1,
+      "message": "How about using \"N\" instead of \"XX\" here and elsewhere? Looks cleaner to me.",
       "revId": "f0985f149528543d8c10a986da5850a2b7b183e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
