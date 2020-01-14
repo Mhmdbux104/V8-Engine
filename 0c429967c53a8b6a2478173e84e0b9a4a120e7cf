@@ -70,6 +70,30 @@
       "revId": "0c429967c53a8b6a2478173e84e0b9a4a120e7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a881b7de_f5650cd2",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-14T15:35:37Z",
+      "side": 1,
+      "message": "As discussed offline, this seems like a bigger change, which is not worth for TNodifying such a small method and a larger refactoring is desirable. TNodifying PrepareValueForWriteToTypedArray first seems to be a cleaner option.",
+      "parentUuid": "926d3216_cfb8ca06",
+      "range": {
+        "startLine": 460,
+        "startChar": 36,
+        "endLine": 460,
+        "endChar": 49
+      },
+      "revId": "0c429967c53a8b6a2478173e84e0b9a4a120e7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
