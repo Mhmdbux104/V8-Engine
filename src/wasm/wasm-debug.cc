@@ -916,6 +916,46 @@ bool WasmScript::SetBreakPoint(Handle<Script> script, int* position,
 }
 
 // static
+bool WasmScript::SetBreakPointForFunction(Handle<Script> script, int func_index,
+                                          Handle<BreakPoint> break_point) {
+  Isolate* isolate = script->GetIsolate();
+
+  // Find the function for this breakpoint.
+  const wasm::WasmModule* module = script->wasm_native_module()->module();
+  // int func_index = GetContainingWasmFunction(module, *position);
+  if (func_index < 0) return false;
+  const wasm::WasmFunction& func = module->functions[func_index];
+  // int offset_in_func = *position - func.code.offset();
+  int offset_in_func = 0;
+
+  int breakable_offset = FindNextBreakablePosition(script->wasm_native_module(),
+                                                   func_index, offset_in_func);
+  if (breakable_offset == 0) return false;
+  int position = func.code.offset() + breakable_offset;
+
+  // Insert new break point into break_positions of module object.
+  WasmScript::AddBreakpointToInfo(script, position, break_point);
+
+  // Iterate over all instances and tell them to set this new breakpoint.
+  // We do this using the weak list of all instances from the script.
+  Handle<WeakArrayList> weak_instance_list(script->wasm_weak_instance_list(),
+                                           isolate);
+  for (int i = 0; i < weak_instance_list->length(); ++i) {
+    MaybeObject maybe_instance = weak_instance_list->Get(i);
+    if (maybe_instance->IsWeak()) {
+      Handle<WasmInstanceObject> instance(
+          WasmInstanceObject::cast(maybe_instance->GetHeapObjectAssumeWeak()),
+          isolate);
+      Handle<WasmDebugInfo> debug_info =
+          WasmInstanceObject::GetOrCreateDebugInfo(instance);
+      WasmDebugInfo::SetBreakpoint(debug_info, func_index, breakable_offset);
+    }
+  }
+
+  return true;
+}
+
+// static
 bool WasmScript::ClearBreakPoint(Handle<Script> script, int position,
                                  Handle<BreakPoint> break_point) {
   Isolate* isolate = script->GetIsolate();
