@@ -46,6 +46,30 @@
       "revId": "0c429967c53a8b6a2478173e84e0b9a4a120e7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926d3216_cfb8ca06",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-14T12:57:16Z",
+      "side": 1,
+      "message": "You are getting that error because you are CASTing from Object to Untagged, which is incompatible. This means that PrepareValueForWriteToTypedArray is returning a value of type Object.\nLooking at PrepareValueForWriteToTypedArray (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/code-stub-assembler.cc;l\u003d9670;drc\u003d9bc175f34c64014a507f39b6a73824cedff746ec;bpv\u003d0;bpt\u003d1?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F) it is returning a Node* but its MachineRepresentation could be Word32T or Float64T or Float32T or BigInt. (The comment above the call also shows this).\n\nI can see an option that might work here: Have two PrepareValueForWriteToTypedArray, one for types that are derived from Object and ones that are Untagged. The enable_if trick should work to split them.",
+      "parentUuid": "7d49dded_f37aaac5",
+      "range": {
+        "startLine": 460,
+        "startChar": 36,
+        "endLine": 460,
+        "endChar": 49
+      },
+      "revId": "0c429967c53a8b6a2478173e84e0b9a4a120e7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
