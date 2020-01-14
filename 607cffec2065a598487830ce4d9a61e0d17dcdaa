@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d516e27a_e3776d63",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5477,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "this comment is wrong now.",
+      "range": {
+        "startLine": 5477,
+        "startChar": 44,
+        "endLine": 5477,
+        "endChar": 51
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e8901d_06ecbbb9",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "Nit: we even have a DCHECK_IMPLIES(sig-\u003eGetParam(i) \u003d\u003d wasm::kWasmNullRef, ref-\u003eIsNull());",
+      "range": {
+        "startLine": 245,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e9867a_92d479dc",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "Nit: also here a DCHECK_IMPLIES would be nice.",
+      "range": {
+        "startLine": 296,
+        "startChar": 8,
+        "endLine": 296,
+        "endChar": 14
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c6b2c2_bed1681b",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1451,
+        "startChar": 8,
+        "endLine": 1451,
+        "endChar": 14
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c670bf7_84d290fb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "You could define \u0027n\u0027 as the short name for nullref. You already do that in the wasm-module-builder.",
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb11f73_514b3237",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 2863,
+        "startChar": 10,
+        "endLine": 2863,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1439cd_76756789",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 2967,
+        "startChar": 10,
+        "endLine": 2967,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81fff14d_a734d55a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "What\u0027s your reasoning behind introducing this HandleScope? Did you see an actual problem? Is it an optimization? I\u0027m not convinced that it is needed here, and that it will not cause problems.",
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0c8204_51ef9e2c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 3888,
+        "startChar": 10,
+        "endLine": 3888,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a79a73_b64f7b6a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3930,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 3930,
+        "startChar": 10,
+        "endLine": 3930,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a17b50_dc358414",
+        "filename": "test/common/wasm/test-signatures.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "What\u0027s the reason why every second argument is of type Anyref here and not of type NullRef?",
+      "range": {
+        "startLine": 68,
+        "startChar": 52,
+        "endLine": 68,
+        "endChar": 63
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de48fcc_ed1e4997",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "Can you add a test where you define an nullref table, and a nullref global? Also importing a nullref table and a nullref global.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5c64e6_474c1bc1",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "this flag is not needed, is it?",
+      "range": {
+        "startLine": 5,
+        "startChar": 63,
+        "endLine": 5,
+        "endChar": 85
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5007e4_3d1dd428",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-14T14:35:36Z",
+      "side": 1,
+      "message": "You can also just define all these signatures in nullref.js. They are not used anywhere else anyways, and it\u0027s not clear it\u0027s worth to define them in every single WebAssembly test. The same is true for most other signatures here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 54
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
