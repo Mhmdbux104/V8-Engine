@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f4130248_89fa1877",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13285,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-14T14:37:08Z",
+      "side": 1,
+      "message": "You moved this to a new NumberBuiltinsAssembler. I was asking for this to be in BinaryOpAssembler in src/ic/binary-op-assembler please. That would avoid the need for a new assembler, and it is already used for other binary ops in both builtin-number-gen and interpreter-generator",
+      "parentUuid": "1725fea9_21369f04",
+      "revId": "0d0507f50750c2908d2a018087d8e07b3d98ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76f54358_fd5a64ea",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
