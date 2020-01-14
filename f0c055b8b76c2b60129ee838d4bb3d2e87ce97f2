@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa23420e_0ef3fddc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5478,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0576cdce_786fb5c9",
+      "range": {
+        "startLine": 5478,
+        "startChar": 31,
+        "endLine": 5478,
+        "endChar": 52
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e690bb7_589900d3",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "93e946ed_7c5b3da9",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Solved by re-moving this stack optimization",
+      "parentUuid": "5e690bb7_589900d3",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 66
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f45a2832_bbedfe25",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e6700c_8bbb846b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45a2832_bbedfe25",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "cc3c9dcc_f2dbe2c1",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2311d3_2c07cffb",
+      "range": {
+        "startLine": 253,
+        "startChar": 55,
+        "endLine": 253,
+        "endChar": 71
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f9c4f63_1845b80e",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66da3e1d_352a4cd6",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Solved by removing the optimized stack storage for nullrefs in interpreter (before it wasn\u0027t guaranteed as a function could return a nullref when an anyref is expected).",
+      "parentUuid": "2f9c4f63_1845b80e",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 54
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "e99cf846_96979449",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Solved by removing the optimized stack storage for nullrefs in interpreter.",
+      "parentUuid": "70199b86_d0d85b32",
+      "range": {
+        "startLine": 315,
+        "startChar": 6,
+        "endLine": 315,
+        "endChar": 30
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eedbad2a_dcfe2d16",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 2
@@ -148,6 +286,24 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd5deb1_077cae19",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Added DCHECK to ensure this.",
+      "parentUuid": "eedbad2a_dcfe2d16",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "395bba76_2a3c5883",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Dropped special handling of nullref.",
+      "parentUuid": "2bc0d5ca_8f0dfddf",
+      "range": {
+        "startLine": 1455,
+        "startChar": 25,
+        "endLine": 1456,
+        "endChar": 63
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02af472c_bc96d93a",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "ffb2e9a5_7807f4be",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02af472c_bc96d93a",
+      "range": {
+        "startLine": 870,
+        "startChar": 46,
+        "endLine": 870,
+        "endChar": 54
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c35cd763_151fd766",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
@@ -211,6 +415,24 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4649f82d_f25a1baa",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Replaced by DCHECK",
+      "parentUuid": "c35cd763_151fd766",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "1fd900c3_099aca11",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd85fb78_15b361fb",
+      "range": {
+        "startLine": 1174,
+        "startChar": 4,
+        "endLine": 1175,
+        "endChar": 52
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a85f2e85_4e44d9da",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 2
@@ -257,6 +503,30 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb41469_8d365c5e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85f2e85_4e44d9da",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 14
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -283,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "320f0080_ed2394fd",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce00efc4_975a918b",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 13
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee9f3677_95f52c74",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 2
@@ -303,6 +597,30 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ae2e54_c3e40620",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9f3677_95f52c74",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 13
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -329,6 +647,30 @@
     },
     {
       "key": {
+        "uuid": "d8f29505_04ba2d68",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "I mostly flag null values when storing WasmValue on the stack, as it would otherwise require creating a GC-controlled handle which is not required for nullrefs since we know where they are pointing at. I have now removed this logic all together as it seemed to cause confusion.",
+      "parentUuid": "9a6efbbd_b24de144",
+      "range": {
+        "startLine": 1470,
+        "startChar": 46,
+        "endLine": 1470,
+        "endChar": 72
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eeaa66a_05b9c218",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -346,6 +688,24 @@
     },
     {
       "key": {
+        "uuid": "4e7eebc0_6169e2e4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "This was to ensure that we never accidentally pass a non-null value when a null is expected. We can replace this by a DCHECK though.",
+      "parentUuid": "4eeaa66a_05b9c218",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fbdd665_4ac9aaf7",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -357,6 +717,41 @@
       "writtenOn": "2020-01-09T09:42:23Z",
       "side": 1,
       "message": "Same here, do we really need the special handling for nullref?",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2bd9e7_f94db9cf",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Could also be changed to a DCHECK.",
+      "parentUuid": "8fbdd665_4ac9aaf7",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a49904a_6f8fee14",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "This line is causing the problem if HandleScope is not in place for kExprSelect.",
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -410,6 +805,30 @@
     },
     {
       "key": {
+        "uuid": "995ecf04_0372cf91",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "The handle is required for non-nullref use cases (nullref can be treated without creating handles). One of the select spec tests using anyref failed because of this (select.wast:255) due to the SealHandleScope shs(isolate_) above.\n\nI\u0027m happy moving this outside to avoid excessive scope management, but I\u0027m not sure where the best place would be as there is likely a reason for sealing the scope and the handle management is similar for other instructions.",
+      "parentUuid": "1da7fd62_6f79ba0f",
+      "range": {
+        "startLine": 3129,
+        "startChar": 10,
+        "endLine": 3129,
+        "endChar": 65
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e1eeded_09613f0b",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -427,6 +846,24 @@
     },
     {
       "key": {
+        "uuid": "76c71976_48c82e75",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3893,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "DCHECK",
+      "parentUuid": "0e1eeded_09613f0b",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd537668_fcddbe8a",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -441,6 +878,24 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a656cbb_58895fe0",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "DCHECK",
+      "parentUuid": "dd537668_fcddbe8a",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -464,6 +919,30 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3f39c4_fd8398dd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-14T13:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477a93e5_8017f666",
+      "range": {
+        "startLine": 1868,
+        "startChar": 6,
+        "endLine": 1868,
+        "endChar": 62
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
