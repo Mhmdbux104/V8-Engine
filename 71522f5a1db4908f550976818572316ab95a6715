@@ -323,6 +323,30 @@
     },
     {
       "key": {
+        "uuid": "63de5370_d7f14173",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2020-01-14T18:22:17Z",
+      "side": 1,
+      "message": "I tried your repro and it is failing because V8_DLL is sometimes defined to neither import or export. Once you avoid that the problem goes away. Maybe that is happening to the export macro in V8 as well? Details here:\n\nhttps://github.com/billti/LNK2005/issues/1",
+      "parentUuid": "3e9190dd_3a90cc96",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "71522f5a1db4908f550976818572316ab95a6715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35bb19d1_5ebadc2f",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 2
