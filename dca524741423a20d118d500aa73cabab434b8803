@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbb9940_8a2ea8ff",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-15T06:45:50Z",
+      "side": 1,
+      "message": "Looks like this is mostly a copy of the function above. Can we refactor this a bit?",
+      "revId": "dca524741423a20d118d500aa73cabab434b8803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e3fc79_5f092b23",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-15T06:45:50Z",
+      "side": 1,
+      "message": "leftover commented out code?",
+      "revId": "dca524741423a20d118d500aa73cabab434b8803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d055fb_f1f2d12c",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-15T06:45:50Z",
+      "side": 1,
+      "message": "leftover commented out code?",
+      "revId": "dca524741423a20d118d500aa73cabab434b8803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
