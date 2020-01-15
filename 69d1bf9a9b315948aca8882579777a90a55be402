@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef1fdecd_caaaa0e2",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-15T10:28:34Z",
+      "side": 1,
+      "message": "Looks like this is only used in the simulator, can we move it there?",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 12
+      },
+      "revId": "69d1bf9a9b315948aca8882579777a90a55be402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800e696d_2544d01c",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-15T10:28:34Z",
+      "side": 1,
+      "message": "Could you add a comment describing these and the restrictions they cause on jumps / calls etc.",
+      "range": {
+        "startLine": 445,
+        "startChar": 11,
+        "endLine": 445,
+        "endChar": 33
+      },
+      "revId": "69d1bf9a9b315948aca8882579777a90a55be402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67d7b8c_ee096f3f",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-15T10:28:34Z",
+      "side": 1,
+      "message": "maybe print out what is wrong about the BType (e.g., expected X, got Y).",
+      "revId": "69d1bf9a9b315948aca8882579777a90a55be402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed5d48c_25c3c9a4",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-15T10:28:34Z",
+      "side": 1,
+      "message": "What do you think of moving these checks, and the one in VisitSystem to the CheckBType function before executing the instruction. I think it would be good to keep all the BTI checking logic together. If you do that we can also avoid the need for next_btype and just update the btype directly after doing the check.",
+      "revId": "69d1bf9a9b315948aca8882579777a90a55be402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc56c208_ad37a554",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-15T10:28:34Z",
+      "side": 1,
+      "message": "Can we move this logic into a helper function (e.g. CheckBtype).",
+      "revId": "69d1bf9a9b315948aca8882579777a90a55be402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
