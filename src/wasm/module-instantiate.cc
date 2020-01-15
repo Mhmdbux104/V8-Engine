@@ -754,7 +754,9 @@ void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
     }
     case kWasmAnyRef:
     case kWasmFuncRef:
+    case kWasmNullRef:
     case kWasmExnRef: {
+      DCHECK_IMPLIES(global.type == kWasmNullRef, value->GetRef()->IsNull());
       tagged_globals_->set(global.offset, *value->GetRef());
       break;
     }
@@ -767,7 +769,12 @@ void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
 
 void InstanceBuilder::WriteGlobalAnyRef(const WasmGlobal& global,
                                         Handle<Object> value) {
-  tagged_globals_->set(global.offset, *value, UPDATE_WRITE_BARRIER);
+  if (value->IsNullOrUndefined()) {
+    tagged_globals_->set(global.offset, *isolate_->factory()->null_value(),
+                         UPDATE_WRITE_BARRIER);
+  } else {
+    tagged_globals_->set(global.offset, *value, UPDATE_WRITE_BARRIER);
+  }
 }
 
 void InstanceBuilder::SanitizeImports() {
@@ -1168,8 +1175,6 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
   }
 
   if (ValueTypes::IsReferenceType(global.type)) {
-    // There shouldn't be any null-ref globals.
-    DCHECK_NE(ValueType::kWasmNullRef, global.type);
     if (global.type == ValueType::kWasmFuncRef) {
       if (!value->IsNull(isolate_) &&
           !WasmExportedFunction::IsWasmExportedFunction(*value)) {
