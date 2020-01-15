@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "60368273_272c882c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "I would just drop the comment: it adds no information that isn\u0027t evident from the code.",
+      "parentUuid": "d516e27a_e3776d63",
+      "range": {
+        "startLine": 5477,
+        "startChar": 44,
+        "endLine": 5477,
+        "endChar": 51
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32e8901d_06ecbbb9",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 4
@@ -87,6 +111,52 @@
         "startChar": 8,
         "endLine": 1451,
         "endChar": 14
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937b9dba_b22926bc",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES",
+      "range": {
+        "startLine": 759,
+        "startChar": 40,
+        "endLine": 759,
+        "endChar": 44
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b72b7f2_e3a97cba",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "another \"default\" that could go.",
+      "range": {
+        "startLine": 349,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 13
       },
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -174,6 +244,24 @@
     },
     {
       "key": {
+        "uuid": "561d3018_054c9839",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "As you pointed out on patch set 2, calling `Pop()` can create a Handle. This HandleScope is needed because of the `SealHandleScope` at the top level.",
+      "parentUuid": "81fff14d_a734d55a",
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da0c8204_51ef9e2c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 4
@@ -220,6 +308,52 @@
     },
     {
       "key": {
+        "uuid": "a2338655_72c29999",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "nit: initial",
+      "range": {
+        "startLine": 1359,
+        "startChar": 19,
+        "endLine": 1359,
+        "endChar": 25
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44f87c2_4ca5ed20",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES",
+      "range": {
+        "startLine": 1801,
+        "startChar": 6,
+        "endLine": 1801,
+        "endChar": 12
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24a17b50_dc358414",
         "filename": "test/common/wasm/test-signatures.h",
         "patchSetId": 4
@@ -236,6 +370,29 @@
         "startChar": 52,
         "endLine": 68,
         "endChar": 63
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1edc09f0_fceb0f1a",
+        "filename": "test/mjsunit/wasm/nullref-interpreter.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
       },
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -266,6 +423,29 @@
     },
     {
       "key": {
+        "uuid": "0af978fc_b3240ac5",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "Welcome to 2020! :-)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a5c64e6_474c1bc1",
         "filename": "test/mjsunit/wasm/nullref.js",
         "patchSetId": 4
@@ -277,6 +457,30 @@
       "writtenOn": "2020-01-14T14:35:36Z",
       "side": 1,
       "message": "this flag is not needed, is it?",
+      "range": {
+        "startLine": 5,
+        "startChar": 63,
+        "endLine": 5,
+        "endChar": 85
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb5a010_16c92dbc",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "I think --expose-wasm is no longer needed either",
+      "parentUuid": "3a5c64e6_474c1bc1",
       "range": {
         "startLine": 5,
         "startChar": 63,

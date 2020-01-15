@@ -758,6 +758,24 @@
     },
     {
       "key": {
+        "uuid": "4402d8a3_bb2d55b4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a49904a_6f8fee14",
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a054d35_b86bcdad",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -826,6 +844,30 @@
       "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4657c1_6b38250a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T09:38:06Z",
+      "side": 1,
+      "message": "The SealHandleScope makes sense as an explanation.",
+      "parentUuid": "995ecf04_0372cf91",
+      "range": {
+        "startLine": 3129,
+        "startChar": 10,
+        "endLine": 3129,
+        "endChar": 65
+      },
+      "revId": "f0c055b8b76c2b60129ee838d4bb3d2e87ce97f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
