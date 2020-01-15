@@ -610,6 +610,8 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
   // Free unmarked ArrayBufferExtensions.
   void SweepArrayBufferExtensions();
+  void SweepOldArrayBufferExtensions(ArrayBufferExtension* promoted_list);
+  ArrayBufferExtension* SweepYoungArrayBufferExtensions();
 
   void MarkLiveObjects() override;
 
@@ -871,6 +873,8 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
   int CollectNewSpaceArrayBufferTrackerItems(ItemParallelJob* job);
 
   int NumberOfParallelMarkingTasks(int pages);
+
+  void SweepArrayBufferExtensions();
 
   MarkingWorklist* worklist_;
 
