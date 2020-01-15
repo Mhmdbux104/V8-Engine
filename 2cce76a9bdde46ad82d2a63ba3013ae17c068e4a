@@ -22,6 +22,30 @@
       "revId": "2cce76a9bdde46ad82d2a63ba3013ae17c068e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96c3451_54755a2a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-15T11:57:35Z",
+      "side": 1,
+      "message": "Oops, no, the offset should be int. That was the purpose of the previous CL. Fixed, and removed the DCHECK and the static_cast.",
+      "parentUuid": "0e80e625_8ba85bf7",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "2cce76a9bdde46ad82d2a63ba3013ae17c068e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
