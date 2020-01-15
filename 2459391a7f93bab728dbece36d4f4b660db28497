@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "807a1b55_faa67998",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-15T12:00:06Z",
+      "side": 1,
+      "message": "nit: please maintain 80col formatting, here and several times below.",
+      "range": {
+        "startLine": 212,
+        "startChar": 76,
+        "endLine": 212,
+        "endChar": 88
+      },
+      "revId": "2459391a7f93bab728dbece36d4f4b660db28497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
