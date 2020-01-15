@@ -192,6 +192,9 @@ CopyAndForwardResult Scavenger::PromoteObject(Map map, THeapObjectSlot slot,
     if (object_fields == ObjectFields::kMaybePointers) {
       promotion_list_.PushRegularObject(target, object_size);
     }
+    if (target.IsJSArrayBuffer()) {
+      JSArrayBuffer::cast(target).MinorMarkExtensionPromoted();
+    }
     promoted_size_ += object_size;
     return CopyAndForwardResult::SUCCESS_OLD_GENERATION;
   }
@@ -474,6 +477,13 @@ void ScavengeVisitor::VisitPointersImpl(HeapObject host, TSlot start,
       VisitHeapObjectImpl(slot, heap_object);
     }
   }
+}
+
+int ScavengeVisitor::VisitJSArrayBuffer(Map map, JSArrayBuffer object) {
+  object.MinorMarkExtension();
+  int size = JSArrayBuffer::BodyDescriptor::SizeOf(map, object);
+  JSArrayBuffer::BodyDescriptor::IterateBody(map, object, size, this);
+  return size;
 }
 
 int ScavengeVisitor::VisitEphemeronHashTable(Map map,
