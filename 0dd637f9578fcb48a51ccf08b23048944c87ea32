@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f2021500_1ab6a75e",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T11:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd3cc640_c31f23c4",
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2134eb61_e8eb62b5",
         "filename": "src/base/ieee754.cc",
         "patchSetId": 1
@@ -47,6 +65,30 @@
       "writtenOn": "2020-01-15T10:50:43Z",
       "side": 1,
       "message": "Isn\u0027t this the same as 0xFFFFFFFFu?",
+      "range": {
+        "startLine": 105,
+        "startChar": 12,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2400001_026d1ddf",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T11:00:23Z",
+      "side": 1,
+      "message": "Yeah, I just kept it like this for consistency with SET_LOW_WORD. Doesn\u0027t make a difference to a sufficiently smart compiler :)",
+      "parentUuid": "2134eb61_e8eb62b5",
       "range": {
         "startLine": 105,
         "startChar": 12,
@@ -73,6 +115,42 @@
       "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b392809_984b5f9a",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T11:00:23Z",
+      "side": 1,
+      "message": "Googling around, looks like an old workaround for gcc issues: https://gitlab-ext.galois.com/sel4-rust/musllibc/commit/6d3f1a39c14b12026df84f386875b094e3652990?view\u003dparallel",
+      "parentUuid": "e6824f26_9606e657",
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3987e24c_0c7293c5",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T11:00:23Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "2b392809_984b5f9a",
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
