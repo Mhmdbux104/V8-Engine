@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "947d84d6_5cc0b38e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5477,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d516e27a_e3776d63",
+      "range": {
+        "startLine": 5477,
+        "startChar": 44,
+        "endLine": 5477,
+        "endChar": 51
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32e8901d_06ecbbb9",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 4
@@ -69,6 +93,30 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255a39fc_cb396c68",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e8901d_06ecbbb9",
+      "range": {
+        "startLine": 245,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "6c304f2a_0a2ccf4f",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e9867a_92d479dc",
+      "range": {
+        "startLine": 296,
+        "startChar": 8,
+        "endLine": 296,
+        "endChar": 14
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68c6b2c2_bed1681b",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 4
@@ -115,6 +187,30 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c280857_9081aca2",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c6b2c2_bed1681b",
+      "range": {
+        "startLine": 1451,
+        "startChar": 8,
+        "endLine": 1451,
+        "endChar": 14
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "da4e2ba6_6f9a6013",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "937b9dba_b22926bc",
+      "range": {
+        "startLine": 759,
+        "startChar": 40,
+        "endLine": 759,
+        "endChar": 44
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b72b7f2_e3a97cba",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 4
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "fef5d7dc_45ac7e4f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b72b7f2_e3a97cba",
+      "range": {
+        "startLine": 349,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 13
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c670bf7_84d290fb",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 4
@@ -178,6 +322,24 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7180fa84_a0147c82",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c670bf7_84d290fb",
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "2612e4d7_0b125967",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb11f73_514b3237",
+      "range": {
+        "startLine": 2863,
+        "startChar": 10,
+        "endLine": 2863,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a1439cd_76756789",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 4
@@ -224,6 +410,30 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ba4e0e_7a3d9f37",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1439cd_76756789",
+      "range": {
+        "startLine": 2967,
+        "startChar": 10,
+        "endLine": 2967,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +490,24 @@
     },
     {
       "key": {
+        "uuid": "8b3ca06b_7b193411",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "As I wrote in my comment on this very question previously, not having a HandleScope here makes selects of anyrefs fail due to potential memory grow when putting these on the stack. The SealHandleScope command above otherwise will make the spec test test/wasm-spec-tests/tests/proposals/reference-types/select.wast:255 fail when run in the interpreter:\n\n#\n# Fatal error in v8::HandleScope::CreateHandle()\n# Cannot create a handle without a HandleScope\n#\n\nThis was sth that was missed earlier because the proposal spec tests are usually run in the interpreter.",
+      "parentUuid": "81fff14d_a734d55a",
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da0c8204_51ef9e2c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 4
@@ -300,6 +528,30 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a33e89_ec91d61f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0c8204_51ef9e2c",
+      "range": {
+        "startLine": 3888,
+        "startChar": 10,
+        "endLine": 3888,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -326,6 +578,30 @@
     },
     {
       "key": {
+        "uuid": "525ad65b_0d86f4af",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3930,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a79a73_b64f7b6a",
+      "range": {
+        "startLine": 3930,
+        "startChar": 10,
+        "endLine": 3930,
+        "endChar": 16
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2338655_72c29999",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 4
@@ -346,6 +622,30 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1931be34_d143d6c9",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2338655_72c29999",
+      "range": {
+        "startLine": 1359,
+        "startChar": 19,
+        "endLine": 1359,
+        "endChar": 25
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -372,6 +672,30 @@
     },
     {
       "key": {
+        "uuid": "025bcf1c_ad76c3fa",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44f87c2_4ca5ed20",
+      "range": {
+        "startLine": 1801,
+        "startChar": 6,
+        "endLine": 1801,
+        "endChar": 12
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a17b50_dc358414",
         "filename": "test/common/wasm/test-signatures.h",
         "patchSetId": 4
@@ -395,6 +719,30 @@
     },
     {
       "key": {
+        "uuid": "8df1b999_63f0dd25",
+        "filename": "test/common/wasm/test-signatures.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "This was originally so I could create n_r and r_n signatures, but it\u0027s not needed anymore.",
+      "parentUuid": "24a17b50_dc358414",
+      "range": {
+        "startLine": 68,
+        "startChar": 52,
+        "endLine": 68,
+        "endChar": 63
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1edc09f0_fceb0f1a",
         "filename": "test/mjsunit/wasm/nullref-interpreter.js",
         "patchSetId": 4
@@ -415,6 +763,30 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5801238a_0527229c",
+        "filename": "test/mjsunit/wasm/nullref-interpreter.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1edc09f0_fceb0f1a",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -461,6 +833,54 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef9c399_5d9f03f2",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af978fc_b3240ac5",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1f5c8e_aa6da638",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Added tests on (imported) tables/globals",
+      "parentUuid": "9de48fcc_ed1e4997",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -511,6 +931,30 @@
     },
     {
       "key": {
+        "uuid": "5a63d562_075d9751",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "It is needed for enabling exnref and testing its ability to handle nullrefs (otherwise the signature creation fails). But actually, both the --expose-wasm and --expose-gc is not needed here 😊",
+      "parentUuid": "3a5c64e6_474c1bc1",
+      "range": {
+        "startLine": 5,
+        "startChar": 63,
+        "endLine": 5,
+        "endChar": 85
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da5007e4_3d1dd428",
         "filename": "test/mjsunit/wasm/wasm-module-builder.js",
         "patchSetId": 4
@@ -531,6 +975,30 @@
       "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "570bf1b0_e8aa946f",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-01-15T13:59:50Z",
+      "side": 1,
+      "message": "Yeah, not sure about the use of those either. Will move the new ones to nullref.js then. Was just trying to be consistent with other signatures.",
+      "parentUuid": "da5007e4_3d1dd428",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 54
+      },
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
