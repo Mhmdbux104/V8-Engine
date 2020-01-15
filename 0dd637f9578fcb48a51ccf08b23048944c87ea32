@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d992268_2b2606eb",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-15T10:50:43Z",
+      "side": 1,
+      "message": "This macro looks dead.",
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd3cc640_c31f23c4",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-15T10:50:43Z",
+      "side": 1,
+      "message": "Also dead.",
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2134eb61_e8eb62b5",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-15T10:50:43Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as 0xFFFFFFFFu?",
+      "range": {
+        "startLine": 105,
+        "startChar": 12,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6824f26_9606e657",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-15T10:50:43Z",
+      "side": 1,
+      "message": "lol, what is this? Should we remove it?",
+      "revId": "0dd637f9578fcb48a51ccf08b23048944c87ea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
