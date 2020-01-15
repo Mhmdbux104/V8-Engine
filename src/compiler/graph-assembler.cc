@@ -404,6 +404,13 @@ Node* GraphAssembler::LoadFramePointer() {
   return AddNode(graph()->NewNode(machine()->LoadFramePointer()));
 }
 
+Node* GraphAssembler::LoadHeapNumberValue(Node* heap_number) {
+  return AddNode(graph()->NewNode(
+      machine()->Load(MachineType::Float64()), heap_number,
+      IntPtrConstant(HeapNumber::kValueOffset - kHeapObjectTag), effect(),
+      control()));
+}
+
 #define SINGLETON_CONST_DEF(Name, Type)              \
   TNode<Type> JSGraphAssembler::Name##Constant() {   \
     return TNode<Type>::UncheckedCast(               \
