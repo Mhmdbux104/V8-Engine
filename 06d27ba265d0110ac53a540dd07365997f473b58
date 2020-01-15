@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1937063_328d4e79",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "Optional: It is a bit disguised that this action is called run_torque. Could you maybe pass the full name to the template? This would obviate the need for the if-else in the beginning of the template. But you\u0027d need to pass the suffix as additional parameter to the template. Action name and suffix are redundant, but so is the toolchain. Maybe it\u0027s easier to read since it would be more explicit.",
+      "range": {
+        "startLine": 1183,
+        "startChar": 10,
+        "endLine": 1183,
+        "endChar": 20
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27696f97_ac40e679",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "Optional: This file is getting more and more monolithic. I wonder if we could move some stuff elsewhere. E.g. this action could be moved into tools/BUILD.gn, but sadly the two template invocations above not (I assume). Only move half of the code makes probably not enough sense. To move the code above as well, the template might need to be inside a .gni file and that might be a rabbit hole.",
+      "range": {
+        "startLine": 1198,
+        "startChar": 2,
+        "endLine": 1198,
+        "endChar": 33
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0823262d_0baea47e",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "nit: Is this extra folder needed? Maybe just qualify the file name a bit more and maybe you can inline this into line 1208. This file will only ever appear on that particular builder and the few folks who run the mode locally.",
+      "range": {
+        "startLine": 1203,
+        "startChar": 35,
+        "endLine": 1203,
+        "endChar": 59
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcd00d9_6bf617df",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "Please write a short doc comment what this script is doing.\n\nAlso I wonder if we could find a better location. tools/ is so filled up. At least we should figure out a place for internal build tools, to separate those from externally facing tools used  by devs.",
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47c69d5c_90818804",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "nit: can you not just call subprocess.check_output?",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c81fab8_85c229e0",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "This sort of limits this to linux and mac developers... but no strong opinion here. And we rely on the contract to \u0027diff\u0027.\n\nMaybe you could give https://docs.python.org/2/library/filecmp.html and https://docs.python.org/2/library/difflib.html some thought? Maybe a pure python implementation is equally short and more readable?",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ce7371_fb473a51",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to write anything into this file. Rather just print everything. On the bots, the users won\u0027t see those file contents.\n\nUnless the output is truncated. Then rather do both.",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ca0b80_9e597ace",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-15T20:39:11Z",
+      "side": 1,
+      "message": "Maybe print to stderr. That\u0027s less likely to be truncated.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
