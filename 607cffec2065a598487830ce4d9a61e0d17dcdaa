@@ -262,6 +262,24 @@
     },
     {
       "key": {
+        "uuid": "b3790aff_6440b469",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-15T10:11:29Z",
+      "side": 1,
+      "message": "Ah, sorry. I was confused because introducing support for nullref should not require an additional HandleScope. However, I see now that the missing HandleScope is actually a bug in ToT. Could you add a small test for this in nullref.js, so that we get coverage in the interpreter?",
+      "parentUuid": "561d3018_054c9839",
+      "revId": "607cffec2065a598487830ce4d9a61e0d17dcdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da0c8204_51ef9e2c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 4

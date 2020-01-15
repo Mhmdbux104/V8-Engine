@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ddbce58_873c4faf",
+        "filename": "test/mjsunit/wasm/nullref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-15T10:11:29Z",
+      "side": 1,
+      "message": "uninitialized",
+      "range": {
+        "startLine": 183,
+        "startChar": 32,
+        "endLine": 183,
+        "endChar": 43
+      },
+      "revId": "b5dc3bdfbb25d4957219f342ed4f82144dab06d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
