@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5faad0da_0d16e23b",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T10:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575f8512_ce4bffa0",
+      "range": {
+        "startLine": 180,
+        "startChar": 15,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1ed181d_959a34ad",
         "filename": "src/heap/heap.cc",
         "patchSetId": 8
@@ -357,6 +381,54 @@
     },
     {
       "key": {
+        "uuid": "e0743ea5_cb12ea57",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T10:19:15Z",
+      "side": 1,
+      "message": "As discussed offline, HighWaterMark sounds like the better option given that other pages may not be quite completely full. We\u0027ll have to revisit this observer issue anyway, so it\u0027s good enough for now.",
+      "parentUuid": "83a7a218_1f5a2cee",
+      "range": {
+        "startLine": 1755,
+        "startChar": 68,
+        "endLine": 1755,
+        "endChar": 72
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a03dfa84_ab1b51e5",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T10:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21cb1f6_05b73358",
+      "range": {
+        "startLine": 1755,
+        "startChar": 6,
+        "endLine": 1755,
+        "endChar": 30
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32aa219d_757f843c",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 8
@@ -425,6 +497,30 @@
       "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00a7d8f_a955b6d1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-15T10:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cfb0e57_fd6ebc1b",
+      "range": {
+        "startLine": 1757,
+        "startChar": 65,
+        "endLine": 1757,
+        "endChar": 69
+      },
+      "revId": "704ce85f4d5569a224cd17db7d0929c9aab5d148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
