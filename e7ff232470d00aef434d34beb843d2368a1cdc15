@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0730cf6_d9c91192",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-15T17:45:46Z",
+      "side": 1,
+      "message": "Without context since sounds like debug support for Liftoff, not support for debugging Liftoff 😊\nCan you rephrase a bit to make clear that this is added to make it easier to debug Liftoff itself (in contrast to using Liftoff for debugging)?",
+      "revId": "e7ff232470d00aef434d34beb843d2368a1cdc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
