@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9b48a3e_e91c91e1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-15T16:36:24Z",
+      "side": 1,
+      "message": "I don\u0027t know, don\u0027t fully understand it. But I don\u0027t think I changed anything that affected it.",
+      "parentUuid": "94d3a55c_f964206c",
+      "range": {
+        "startLine": 2601,
+        "startChar": 2,
+        "endLine": 2603,
+        "endChar": 62
+      },
+      "revId": "fdc3850b4c586833d8a7451917efa7e2eab94fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "109c6807_47ec2ed2",
         "filename": "src/objects/fixed-array.tq",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-14T15:20:06Z",
       "side": 1,
       "message": "This seems to be a common pattern. Can we provide a Convert from Number to float64_or_hole directly?",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 61
+      },
+      "revId": "fdc3850b4c586833d8a7451917efa7e2eab94fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741e7f16_b0c8b771",
+        "filename": "src/objects/fixed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-15T16:36:24Z",
+      "side": 1,
+      "message": "Yes, good idea.",
+      "parentUuid": "109c6807_47ec2ed2",
       "range": {
         "startLine": 80,
         "startChar": 16,
