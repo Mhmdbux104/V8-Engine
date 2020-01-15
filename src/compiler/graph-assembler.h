@@ -181,25 +181,14 @@ class GraphAssemblerLabel {
     return TNode<T>::UncheckedCast(PhiAt(index));
   }
 
-  template <typename... Reps>
-  explicit GraphAssemblerLabel(GraphAssemblerLabelType type,
-                               BasicBlock* basic_block, Reps... reps)
-      : type_(type), basic_block_(basic_block) {
-    STATIC_ASSERT(VarCount == sizeof...(reps));
-    MachineRepresentation reps_array[] = {MachineRepresentation::kNone,
-                                          reps...};
+  GraphAssemblerLabel(GraphAssemblerLabelType type, BasicBlock* basic_block,
+                      int loop_nesting_level,
+                      std::array<MachineRepresentation, VarCount> reps)
+      : type_(type),
+        basic_block_(basic_block),
+        loop_nesting_level_(loop_nesting_level) {
     for (size_t i = 0; i < VarCount; i++) {
-      representations_[i] = reps_array[i + 1];
-    }
-  }
-
-  // Multiple merge variables with the same representation.
-  explicit GraphAssemblerLabel(GraphAssemblerLabelType type,
-                               BasicBlock* basic_block,
-                               MachineRepresentation rep)
-      : type_(type), basic_block_(basic_block) {
-    for (size_t i = 0; i < VarCount; i++) {
-      representations_[i] = rep;
+      representations_[i] = reps[i];
     }
   }
 
@@ -222,6 +211,7 @@ class GraphAssemblerLabel {
   bool is_bound_ = false;
   GraphAssemblerLabelType const type_;
   BasicBlock* basic_block_;
+  const int loop_nesting_level_;
   size_t merged_count_ = 0;
   Node* effect_;
   Node* control_;
@@ -244,9 +234,18 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   template <typename... Reps>
   GraphAssemblerLabel<sizeof...(Reps)> MakeLabelFor(
       GraphAssemblerLabelType type, Reps... reps) {
-    return GraphAssemblerLabel<sizeof...(Reps)>(
+    std::array<MachineRepresentation, sizeof...(Reps)> reps_array = {reps...};
+    return MakeLabel<sizeof...(Reps)>(reps_array, type);
+  }
+
+  // As above, but with an std::array of machine representations.
+  template <int VarCount>
+  GraphAssemblerLabel<VarCount> MakeLabel(
+      std::array<MachineRepresentation, VarCount> reps_array,
+      GraphAssemblerLabelType type) {
+    return GraphAssemblerLabel<VarCount>(
         type, NewBasicBlock(type == GraphAssemblerLabelType::kDeferred),
-        reps...);
+        loop_nesting_level_, reps_array);
   }
 
   // Convenience wrapper for creating non-deferred labels.
@@ -418,6 +417,48 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   CommonOperatorBuilder* common() const { return mcgraph()->common(); }
   MachineOperatorBuilder* machine() const { return mcgraph()->machine(); }
 
+  template <MachineRepresentation... Reps>
+  class LoopScope final {
+   private:
+    // Increments the nesting level prior to label creation below.
+    class LoopScopeInternal {
+     public:
+      explicit LoopScopeInternal(GraphAssembler* gasm)
+          : previous_loop_nesting_level_(gasm->loop_nesting_level_),
+            gasm_(gasm) {
+        gasm->loop_nesting_level_++;
+      }
+
+      ~LoopScopeInternal() {
+        gasm_->loop_nesting_level_--;
+        DCHECK_EQ(gasm_->loop_nesting_level_, previous_loop_nesting_level_);
+      }
+
+     private:
+      const int previous_loop_nesting_level_;
+      GraphAssembler* const gasm_;
+    };
+
+   public:
+    explicit LoopScope(GraphAssembler* gasm)
+        : internal_scope_(gasm),
+          gasm_(gasm),
+          loop_header_label_(gasm->MakeLoopLabel(Reps...)) {
+      gasm->loop_headers_.push_back(&loop_header_label_.control_);
+    }
+
+    ~LoopScope() { gasm_->loop_headers_.pop_back(); }
+
+    GraphAssemblerLabel<sizeof...(Reps)>* loop_header_label() {
+      return &loop_header_label_;
+    }
+
+   private:
+    LoopScopeInternal internal_scope_;
+    GraphAssembler* const gasm_;
+    GraphAssemblerLabel<sizeof...(Reps)> loop_header_label_;
+  };
+
  private:
   template <typename... Vars>
   void BranchImpl(Node* condition,
@@ -434,6 +475,12 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* effect_;
   Node* control_;
   std::unique_ptr<BasicBlockUpdater> block_updater_;
+
+  // Track loop information in order to properly mark loop exits with
+  // {LoopExit,LoopExitEffect,LoopExitValue} nodes. The outermost level has
+  // a nesting level of 0. See also GraphAssembler::LoopScope.
+  int loop_nesting_level_ = 0;
+  ZoneVector<Node**> loop_headers_;
 };
 
 template <size_t VarCount>
@@ -449,7 +496,32 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
   int merged_count = static_cast<int>(label->merged_count_);
   static constexpr int kVarCount = sizeof...(vars);
   std::array<Node*, kVarCount> var_array = {vars...};
+
+  const bool is_loop_exit = label->loop_nesting_level_ != loop_nesting_level_;
+
+  // Currently only the simple case of jumping one level outside the current
+  // loop is supported.
+  DCHECK_IMPLIES(is_loop_exit,
+                 label->loop_nesting_level_ == loop_nesting_level_ - 1);
+  DCHECK_IMPLIES(is_loop_exit, !loop_headers_.empty());
+
+  Effect original_effect(effect());
+  if (is_loop_exit) {
+    DCHECK(!label->IsLoop());  // Jumping from loops to loops not supported.
+    DCHECK_NOT_NULL(*loop_headers_.back());
+
+    // Mark as a candidate for loop peeling (crbug.com/v8/8273).
+    Control loop_header_control(*loop_headers_.back());
+    LoopExit(loop_header_control);
+    LoopExitEffect();
+
+    for (size_t i = 0; i < kVarCount; i++) {
+      var_array[i] = LoopExitValue(var_array[i]);
+    }
+  }
+
   if (label->IsLoop()) {
+    DCHECK(!is_loop_exit);
     if (merged_count == 0) {
       DCHECK(!label->IsBound());
       label->control_ =
@@ -474,10 +546,10 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
       }
     }
   } else {
+    DCHECK(!label->IsLoop());
     DCHECK(!label->IsBound());
     if (merged_count == 0) {
       // Just set the control, effect and variables directly.
-      DCHECK(!label->IsBound());
       label->control_ = control();
       label->effect_ = effect();
       for (size_t i = 0; i < kVarCount; i++) {
@@ -518,6 +590,7 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
     }
   }
   label->merged_count_++;
+  effect_ = original_effect;
 }
 
 template <size_t VarCount>
