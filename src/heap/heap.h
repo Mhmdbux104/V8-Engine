@@ -35,6 +35,8 @@
 
 namespace v8 {
 
+class EmbedderMemoryDelegate;
+
 namespace debug {
 using OutOfMemoryCallback = void (*)(void* data);
 }  // namespace debug
@@ -62,6 +64,7 @@ class AllocationObserver;
 class ArrayBufferCollector;
 class CodeLargeObjectSpace;
 class ConcurrentMarking;
+class EmbedderSampler;
 class GCIdleTimeHandler;
 class GCIdleTimeHeapState;
 class GCTracer;
@@ -752,6 +755,15 @@ class Heap {
   ArrayBufferCollector* array_buffer_collector() {
     return array_buffer_collector_.get();
   }
+
+  // ===========================================================================
+  // Embedder sampling. ========================================================
+  // ===========================================================================
+
+  EmbedderSampler* embedder_sampler() const { return embedder_sampler_.get(); }
+
+  void AddEmbedderMemberDelegate(
+      std::unique_ptr<v8::EmbedderMemoryDelegate> delegate);
 
   // ===========================================================================
   // Root set access. ==========================================================
@@ -2131,6 +2143,8 @@ class Heap {
   std::vector<HeapObjectAllocationTracker*> allocation_trackers_;
 
   std::unique_ptr<third_party_heap::Heap> tp_heap_;
+
+  std::unique_ptr<EmbedderSampler> embedder_sampler_;
 
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;
