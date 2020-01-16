@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bf9f7f4_957be542",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T19:54:35Z",
+      "side": 1,
+      "message": "mini-nit: I think we can save one branch on non-arm if we switch the order:\nif (rc \u003d\u003d kGpReg) { ...\n} else if (kNeedS128RegPair \u0026\u0026 rc \u003d\u003d kFpRegPair) { ...\n} else {\n  ... handle fp ...\n}",
+      "revId": "e41d97235d749502be6f1d6c3a7d31d8dd32130c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
