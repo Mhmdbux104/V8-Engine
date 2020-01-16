@@ -513,6 +513,8 @@ class CallHandlerInfoRef : public HeapObjectRef {
   Handle<CallHandlerInfo> object() const;
 
   Address callback() const;
+  Address c_function() const;
+  const CFunction::TypeInfo* c_signature() const;
 
   void Serialize();
   ObjectRef data() const;

@@ -125,25 +125,27 @@ UseInfo CheckedUseInfoAsFloat64FromHint(
   UNREACHABLE();
 }
 
-UseInfo TruncatingUseInfoFromRepresentation(MachineRepresentation rep) {
+UseInfo TruncatingUseInfoFromRepresentation(
+    MachineRepresentation rep,
+    TypeCheckKind type_check_kind = TypeCheckKind::kNone) {
   switch (rep) {
     case MachineRepresentation::kTaggedSigned:
-      return UseInfo::TaggedSigned();
+      return UseInfo::TaggedSigned(type_check_kind);
     case MachineRepresentation::kTaggedPointer:
     case MachineRepresentation::kTagged:
-      return UseInfo::AnyTagged();
+      return UseInfo::AnyTagged(type_check_kind);
     case MachineRepresentation::kFloat64:
-      return UseInfo::TruncatingFloat64();
+      return UseInfo::TruncatingFloat64(kDistinguishZeros, type_check_kind);
     case MachineRepresentation::kFloat32:
-      return UseInfo::Float32();
+      return UseInfo::Float32(type_check_kind);
     case MachineRepresentation::kWord8:
     case MachineRepresentation::kWord16:
     case MachineRepresentation::kWord32:
-      return UseInfo::TruncatingWord32();
+      return UseInfo::TruncatingWord32(type_check_kind);
     case MachineRepresentation::kWord64:
-      return UseInfo::Word64();
+      return UseInfo::Word64(type_check_kind);
     case MachineRepresentation::kBit:
-      return UseInfo::Bool();
+      return UseInfo::Bool(type_check_kind);
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kCompressed:
     case MachineRepresentation::kSimd128:
@@ -1104,9 +1106,12 @@ class RepresentationSelector {
         // The target of the call.
         ProcessInput(node, i, UseInfo::Any());
       } else if ((i - 1) < params) {
+        TypeCheckKind type_check_kind =
+            call_descriptor->GetInputLocation(i).GetTypeCheckKind();
         ProcessInput(node, i,
                      TruncatingUseInfoFromRepresentation(
-                         call_descriptor->GetInputType(i).representation()));
+                         call_descriptor->GetInputType(i).representation(),
+                         type_check_kind));
       } else {
         ProcessInput(node, i, UseInfo::AnyTagged());
       }
@@ -2952,6 +2957,14 @@ class RepresentationSelector {
         MachineRepresentation const representation =
             access.machine_type.representation();
         VisitUnop(node, UseInfoForBasePointer(access), representation);
+        return;
+      }
+      case IrOpcode::kLoadFromObject: {
+        if (truncation.IsUnused()) return VisitUnused(node);
+        ObjectAccess access = ObjectAccessOf(node->op());
+        MachineRepresentation const representation =
+            access.machine_type.representation();
+        VisitBinop(node, UseInfo::AnyTagged(), UseInfo::Word(), representation);
         return;
       }
       case IrOpcode::kStoreField: {

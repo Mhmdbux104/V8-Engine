@@ -174,8 +174,10 @@ class UseInfo {
         truncation_(truncation),
         type_check_(type_check),
         feedback_(feedback) {}
-  static UseInfo TruncatingWord32() {
-    return UseInfo(MachineRepresentation::kWord32, Truncation::Word32());
+  static UseInfo TruncatingWord32(
+      TypeCheckKind type_check = TypeCheckKind::kNone) {
+    return UseInfo(MachineRepresentation::kWord32, Truncation::Word32(),
+                   type_check);
   }
   static UseInfo TruncatingWord64() {
     return UseInfo(MachineRepresentation::kWord64, Truncation::Word64());
@@ -184,28 +186,34 @@ class UseInfo {
     return UseInfo(MachineRepresentation::kWord64, Truncation::Word64(),
                    TypeCheckKind::kBigInt, feedback);
   }
-  static UseInfo Word64() {
-    return UseInfo(MachineRepresentation::kWord64, Truncation::Any());
+  static UseInfo Word64(TypeCheckKind type_check = TypeCheckKind::kNone) {
+    return UseInfo(MachineRepresentation::kWord64, Truncation::Any(),
+                   type_check);
   }
   static UseInfo Word() {
     return UseInfo(MachineType::PointerRepresentation(), Truncation::Any());
   }
-  static UseInfo Bool() {
-    return UseInfo(MachineRepresentation::kBit, Truncation::Bool());
+  static UseInfo Bool(TypeCheckKind type_check = TypeCheckKind::kNone) {
+    return UseInfo(MachineRepresentation::kBit, Truncation::Bool(), type_check);
   }
-  static UseInfo Float32() {
-    return UseInfo(MachineRepresentation::kFloat32, Truncation::Any());
+  static UseInfo Float32(TypeCheckKind type_check = TypeCheckKind::kNone) {
+    return UseInfo(MachineRepresentation::kFloat32, Truncation::Any(),
+                   type_check);
   }
   static UseInfo TruncatingFloat64(
-      IdentifyZeros identify_zeros = kDistinguishZeros) {
+      IdentifyZeros identify_zeros = kDistinguishZeros,
+      TypeCheckKind type_check = TypeCheckKind::kNone) {
     return UseInfo(MachineRepresentation::kFloat64,
-                   Truncation::OddballAndBigIntToNumber(identify_zeros));
+                   Truncation::OddballAndBigIntToNumber(identify_zeros),
+                   type_check);
   }
-  static UseInfo AnyTagged() {
-    return UseInfo(MachineRepresentation::kTagged, Truncation::Any());
+  static UseInfo AnyTagged(TypeCheckKind type_check = TypeCheckKind::kNone) {
+    return UseInfo(MachineRepresentation::kTagged, Truncation::Any(),
+                   type_check);
   }
-  static UseInfo TaggedSigned() {
-    return UseInfo(MachineRepresentation::kTaggedSigned, Truncation::Any());
+  static UseInfo TaggedSigned(TypeCheckKind type_check = TypeCheckKind::kNone) {
+    return UseInfo(MachineRepresentation::kTaggedSigned, Truncation::Any(),
+                   type_check);
   }
   static UseInfo TaggedPointer() {
     return UseInfo(MachineRepresentation::kTaggedPointer, Truncation::Any());

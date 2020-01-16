@@ -15,6 +15,7 @@
 #include "src/common/globals.h"
 #include "src/compiler/frame.h"
 #include "src/compiler/operator.h"
+#include "src/compiler/representation-change.h"
 #include "src/runtime/runtime.h"
 #include "src/zone/zone.h"
 
@@ -60,10 +61,11 @@ class LinkageLocation {
     return LinkageLocation(REGISTER, ANY_REGISTER, type);
   }
 
-  static LinkageLocation ForRegister(int32_t reg,
-                                     MachineType type = MachineType::None()) {
+  static LinkageLocation ForRegister(
+      int32_t reg, MachineType type = MachineType::None(),
+      TypeCheckKind type_check_kind = TypeCheckKind::kNone) {
     DCHECK_LE(0, reg);
-    return LinkageLocation(REGISTER, reg, type);
+    return LinkageLocation(REGISTER, reg, type, type_check_kind);
   }
 
   static LinkageLocation ForCallerFrameSlot(int32_t slot, MachineType type) {
@@ -154,6 +156,10 @@ class LinkageLocation {
     return GetLocation();
   }
 
+  void SetTypeCheckKind(const TypeCheckKind kind) { type_check_kind_ = kind; }
+
+  TypeCheckKind GetTypeCheckKind() const { return type_check_kind_; }
+
  private:
   enum LocationType { REGISTER, STACK_SLOT };
 
@@ -163,17 +169,19 @@ class LinkageLocation {
   static constexpr int32_t ANY_REGISTER = -1;
   static constexpr int32_t MAX_STACK_SLOT = 32767;
 
-  LinkageLocation(LocationType type, int32_t location,
-                  MachineType machine_type) {
+  LinkageLocation(LocationType type, int32_t location, MachineType machine_type,
+                  TypeCheckKind type_check_kind = TypeCheckKind::kNone) {
     bit_field_ = TypeField::encode(type) |
                  // {location} can be -1 (ANY_REGISTER).
                  ((static_cast<uint32_t>(location) << LocationField::kShift) &
                   LocationField::kMask);
     machine_type_ = machine_type;
+    type_check_kind_ = type_check_kind;
   }
 
   int32_t bit_field_;
   MachineType machine_type_;
+  TypeCheckKind type_check_kind_ = TypeCheckKind::kNone;
 };
 
 using LocationSignature = Signature<LinkageLocation>;
@@ -357,6 +365,12 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     return allocatable_registers_ != 0;
   }
 
+  void set_type_info(const v8::CFunction::TypeInfo* type_info) {
+    type_info_ = type_info;
+  }
+
+  const v8::CFunction::TypeInfo* get_type_info() const { return type_info_; }
+
  private:
   friend class Linkage;
 
@@ -374,6 +388,7 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   const RegList allocatable_registers_;
   const Flags flags_;
   const char* const debug_name_;
+  const v8::CFunction::TypeInfo* type_info_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(CallDescriptor);
 };
@@ -437,7 +452,8 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
   // structs, pointers to members, etc.
   static CallDescriptor* GetSimplifiedCDescriptor(
       Zone* zone, const MachineSignature* sig,
-      CallDescriptor::Flags flags = CallDescriptor::kNoFlags);
+      CallDescriptor::Flags flags = CallDescriptor::kNoFlags,
+      const TypeCheckKind* type_check_kinds = nullptr);
 
   // Get the location of an (incoming) parameter to this function.
   LinkageLocation GetParameterLocation(int index) const {

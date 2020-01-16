@@ -6285,6 +6285,121 @@ typedef bool (*AccessCheckCallback)(Local<Context> accessing_context,
                                     Local<Object> accessed_object,
                                     Local<Value> data);
 
+enum class CFunctionType : uint8_t {
+  kVoid,
+  kBool,
+  kInt32,
+  kUint32,
+  kInt64,
+  kUint64,
+  kFloat32,
+  kFloat64,
+  kApiPointer,
+};
+
+template <typename T>
+struct GetCType;
+
+template <typename T>
+struct GetCType<T*> {
+  static constexpr CFunctionType Get() { return CFunctionType::kApiPointer; }
+};
+
+template <>
+struct GetCType<void> {
+  static constexpr CFunctionType Get() { return CFunctionType::kVoid; }
+};
+
+template <>
+struct GetCType<bool> {
+  static constexpr CFunctionType Get() { return CFunctionType::kBool; }
+};
+
+template <>
+struct GetCType<int32_t> {
+  static constexpr CFunctionType Get() { return CFunctionType::kInt32; }
+};
+
+template <>
+struct GetCType<uint32_t> {
+  static constexpr CFunctionType Get() { return CFunctionType::kUint32; }
+};
+
+template <>
+struct GetCType<int64_t> {
+  static constexpr CFunctionType Get() { return CFunctionType::kInt64; }
+};
+
+template <>
+struct GetCType<uint64_t> {
+  static constexpr CFunctionType Get() { return CFunctionType::kUint64; }
+};
+
+template <>
+struct GetCType<float> {
+  static constexpr CFunctionType Get() { return CFunctionType::kFloat32; }
+};
+
+class V8_EXPORT CFunction {
+ public:
+  class TypeInfo {
+   public:
+    virtual CFunctionType ReturnType() const = 0;
+    virtual CFunctionType ArgumentType(size_t index) const = 0;
+    virtual unsigned int ArgumentCount() const = 0;
+  };
+
+  constexpr CFunction() : address_(nullptr), type_info_(nullptr) {}
+
+  template <typename R, typename... Args>
+  explicit CFunction(R (*function)(Args...))
+      : CFunction(reinterpret_cast<const void*>(function),
+                  TypeInfoInstance<GetCType<R>::Get(),
+                                   GetCType<Args>::Get()...>::Get()) {}
+
+  const void* GetAddress() const { return address_; }
+
+  const TypeInfo* GetTypeInfo() const { return type_info_; }
+
+  CFunctionType ReturnType() const { return type_info_->ReturnType(); }
+
+  CFunctionType ArgumentType(size_t index) const {
+    return type_info_->ArgumentType(index);
+  }
+
+  unsigned int ArgumentCount() const { return type_info_->ArgumentCount(); }
+
+ private:
+  template <CFunctionType R, CFunctionType... Args>
+  class TypeInfoInstance : public TypeInfo {
+   public:
+    static TypeInfoInstance* Get() {
+      static TypeInfoInstance instance;
+      return &instance;
+    }
+
+    CFunctionType ReturnType() const override { return return_type; }
+    CFunctionType ArgumentType(size_t index) const override {
+      return arg_types[index];
+    }
+    unsigned int ArgumentCount() const override {
+      return static_cast<unsigned int>(sizeof...(Args));
+    }
+
+   private:
+    TypeInfoInstance() : return_type(R), arg_types{Args...} {}
+
+    CFunctionType return_type;
+    CFunctionType arg_types[sizeof...(Args)];
+  };
+
+  constexpr CFunction(const void* address, const TypeInfo* type_info)
+      : address_(address), type_info_(type_info) {}
+
+  const void* address_;
+  const TypeInfo* type_info_;
+};
+
 /**
  * A FunctionTemplate is used to create functions at runtime. There
  * can only be one function created from a FunctionTemplate in a
@@ -6393,7 +6508,8 @@ class V8_EXPORT FunctionTemplate : public Template {
       Local<Value> data = Local<Value>(),
       Local<Signature> signature = Local<Signature>(), int length = 0,
       ConstructorBehavior behavior = ConstructorBehavior::kAllow,
-      SideEffectType side_effect_type = SideEffectType::kHasSideEffect);
+      SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
+      CFunction c_function = CFunction());
 
   /** Get a template included in the snapshot by index. */
   V8_DEPRECATED("Use v8::Isolate::GetDataFromSnapshotOnce instead")
@@ -6429,7 +6545,8 @@ class V8_EXPORT FunctionTemplate : public Template {
    */
   void SetCallHandler(
       FunctionCallback callback, Local<Value> data = Local<Value>(),
-      SideEffectType side_effect_type = SideEffectType::kHasSideEffect);
+      SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
+      CFunction c_function = CFunction());
 
   /** Set the predefined length property for the FunctionTemplate. */
   void SetLength(int length);
