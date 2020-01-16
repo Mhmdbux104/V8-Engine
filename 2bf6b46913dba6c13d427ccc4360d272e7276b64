@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "832ce56e_ed0695d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-16T10:48:30Z",
+      "side": 1,
+      "message": "Actually, only ARM currently relies on that. All other platforms have custom handling to put the strictly-correct PC into a frame slot, where the stack walker can find it. See occurrences of \"Label return_location;\".\n\n(Also, extra \u0027\\\u0027 after \u0027pc\u0027.)",
+      "range": {
+        "startLine": 11,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "2bf6b46913dba6c13d427ccc4360d272e7276b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
