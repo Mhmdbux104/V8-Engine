@@ -894,8 +894,6 @@ Handle<Object> GlobalHandles::CreateTraced(Object value, Address* slot,
                                            bool is_on_stack) {
   GlobalHandles::TracedNode* result;
   if (is_on_stack) {
-    CHECK_WITH_MSG(!has_destructor,
-                   "TracedGlobal is prohibited from on-stack usage.");
     result = on_stack_nodes_->Acquire(value, reinterpret_cast<uintptr_t>(slot));
   } else {
     result = traced_nodes_->Acquire(value);
@@ -903,9 +901,9 @@ Handle<Object> GlobalHandles::CreateTraced(Object value, Address* slot,
       traced_young_nodes_.push_back(result);
       result->set_in_young_list(true);
     }
-    result->set_parameter(slot);
-    result->set_has_destructor(has_destructor);
   }
+  result->set_parameter(slot);
+  result->set_has_destructor(has_destructor);
   return result->handle();
 }
 
@@ -983,21 +981,26 @@ void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
         reinterpret_cast<uintptr_t>(to));
   }
 
+  // Moving a traced handle with finalization callback is prohibited because
+  // the callback may require knowing about multiple copies of the traced
+  // handle.
+  CHECK(!from_node->HasFinalizationCallback());
+
   // Moving.
   if (from_on_stack || to_on_stack) {
     // Move involving a stack slot.
-    DCHECK(!from_node->has_destructor());
-    DCHECK(!from_node->HasFinalizationCallback());
     if (!to_node) {
       DCHECK(global_handles);
       Handle<Object> o = global_handles->CreateTraced(
-          from_node->object(), reinterpret_cast<Address*>(to), false,
-          to_on_stack);
+          from_node->object(), reinterpret_cast<Address*>(to),
+          from_node->has_destructor(), to_on_stack);
       *to = o.location();
       DCHECK(TracedNode::FromLocation(*to)->markbit());
     } else {
       // To node already exists, just copy fields.
       *TracedNode::FromLocation(*to) = *from_node;
+      // Fixup back references for callbacks.
+      to_node->set_parameter(to);
     }
     DestroyTraced(*from);
     *from = nullptr;
@@ -1005,12 +1008,11 @@ void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
     // Pure heap move.
     DestroyTraced(*to);
     *to = *from;
+    to_node = from_node;
     DCHECK_NOT_NULL(*from);
     DCHECK_NOT_NULL(*to);
     DCHECK_EQ(*from, *to);
-    if (!from_node->HasFinalizationCallback()) {
-      from_node->set_parameter(to);
-    }
+    to_node->set_parameter(to);
     *from = nullptr;
   }
 }
