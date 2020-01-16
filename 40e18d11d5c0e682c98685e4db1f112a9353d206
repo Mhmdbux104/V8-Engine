@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a3d981_3da9bf8f",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-16T15:16:52Z",
+      "side": 1,
+      "message": "nit: End sentences with .",
+      "revId": "40e18d11d5c0e682c98685e4db1f112a9353d206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e46822_c664cc1c",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-16T15:16:52Z",
+      "side": 1,
+      "message": "nit: use os.path.join",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "40e18d11d5c0e682c98685e4db1f112a9353d206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c734e9d_4350aa4f",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-16T15:16:52Z",
+      "side": 1,
+      "message": "nit: 80 chars?",
+      "range": {
+        "startLine": 24,
+        "startChar": 89,
+        "endLine": 24,
+        "endChar": 90
+      },
+      "revId": "40e18d11d5c0e682c98685e4db1f112a9353d206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7a9ae8_822ec56f",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-16T15:16:52Z",
+      "side": 1,
+      "message": "doesn\u0027t this have lots of list entries also after the iterator runs out?",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "40e18d11d5c0e682c98685e4db1f112a9353d206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b266fb_244cd71e",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-16T15:16:52Z",
+      "side": 1,
+      "message": "Do we need this recursive component? I\u0027d be happier if we keep it simple and only have a flat comparison like we need it. How about just asserting that dcmp.subdirs.values() is empty?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "40e18d11d5c0e682c98685e4db1f112a9353d206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5754744_c7bf30a9",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-16T15:16:52Z",
+      "side": 1,
+      "message": "dircmp alone is not enough as it only does a shallow comparison of the files. I think you also need to iterate over all files and call filecmp.cmp() with shallow\u003dFalse",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "40e18d11d5c0e682c98685e4db1f112a9353d206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
