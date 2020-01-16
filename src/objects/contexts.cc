@@ -496,9 +496,12 @@ STATIC_ASSERT(NativeContext::kStartOfWeakFieldsOffset ==
               Context::OffsetOfElementAt(NativeContext::FIRST_WEAK_SLOT));
 STATIC_ASSERT(NativeContext::kMicrotaskQueueOffset ==
               Context::SizeFor(NativeContext::NATIVE_CONTEXT_SLOTS));
-STATIC_ASSERT(NativeContext::kSize ==
+STATIC_ASSERT(NativeContext::kIncumbentContextOffset ==
               (Context::SizeFor(NativeContext::NATIVE_CONTEXT_SLOTS) +
                kSystemPointerSize));
+STATIC_ASSERT(NativeContext::kSize ==
+              (Context::SizeFor(NativeContext::NATIVE_CONTEXT_SLOTS) +
+               2 * kSystemPointerSize));
 
 void NativeContext::SetDetachedWindowReason(
     v8::Context::DetachedWindowReason reason) {

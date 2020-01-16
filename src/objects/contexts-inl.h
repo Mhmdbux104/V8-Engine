@@ -255,6 +255,14 @@ void NativeContext::set_microtask_queue(MicrotaskQueue* microtask_queue) {
                       reinterpret_cast<Address>(microtask_queue));
 }
 
+Object NativeContext::incumbent_context() const {
+  return Object(ReadField<Address>(kIncumbentContextOffset));
+}
+
+void NativeContext::set_incumbent_context(Object context) {
+  WriteField<Address>(kIncumbentContextOffset, context.ptr());
+}
+
 OSROptimizedCodeCache NativeContext::GetOSROptimizedCodeCache() {
   return OSROptimizedCodeCache::cast(osr_code_cache());
 }

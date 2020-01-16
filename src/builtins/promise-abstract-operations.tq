@@ -5,7 +5,7 @@
 #include 'src/builtins/builtins-promise.h'
 #include 'src/builtins/builtins-promise-gen.h'
 
-namespace runtime {
+    namespace runtime {
   extern transitioning runtime
   RejectPromise(implicit context: Context)(JSPromise, JSAny, Boolean): JSAny;
 
@@ -13,16 +13,16 @@ namespace runtime {
   PromiseRevokeReject(implicit context: Context)(JSPromise): JSAny;
 
   extern transitioning runtime
-  PromiseRejectAfterResolved(implicit context: Context)(JSPromise, JSAny):
-      JSAny;
+  PromiseRejectAfterResolved(implicit context: Context)(
+      JSPromise, JSAny): JSAny;
 
   extern transitioning runtime
-  PromiseResolveAfterResolved(implicit context: Context)(JSPromise, JSAny):
-      JSAny;
+  PromiseResolveAfterResolved(implicit context: Context)(
+      JSPromise, JSAny): JSAny;
 
   extern transitioning runtime
-  PromiseRejectEventFromStack(implicit context: Context)(JSPromise, JSAny):
-      JSAny;
+  PromiseRejectEventFromStack(implicit context: Context)(
+      JSPromise, JSAny): JSAny;
 }
 
 // https://tc39.es/ecma262/#sec-promise-abstract-operations
@@ -414,7 +414,7 @@ namespace promise {
 
   extern macro
   PromiseBuiltinsAssembler::AllocatePromiseReaction(
-      Object, HeapObject, HeapObject, HeapObject): PromiseReaction;
+      Context, Object, HeapObject, HeapObject, HeapObject): PromiseReaction;
 
   extern macro
   PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
@@ -432,7 +432,8 @@ namespace promise {
       // push onto the microtask queue.
       const promiseReactions = promise.reactions_or_result;
       const reaction = AllocatePromiseReaction(
-          promiseReactions, resultPromiseOrCapability, onFulfilled, onRejected);
+          context, promiseReactions, resultPromiseOrCapability, onFulfilled,
+          onRejected);
       promise.reactions_or_result = reaction;
     } else {
       let map: Map;

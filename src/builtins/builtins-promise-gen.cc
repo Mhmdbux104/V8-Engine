@@ -167,14 +167,19 @@ Node* PromiseBuiltinsAssembler::PromiseHasHandler(Node* promise) {
 }
 
 TNode<PromiseReaction> PromiseBuiltinsAssembler::AllocatePromiseReaction(
-    TNode<Object> next, TNode<HeapObject> promise_or_capability,
-    TNode<HeapObject> fulfill_handler, TNode<HeapObject> reject_handler) {
+    TNode<Context> context, TNode<Object> next,
+    TNode<HeapObject> promise_or_capability, TNode<HeapObject> fulfill_handler,
+    TNode<HeapObject> reject_handler) {
+  CSA_ASSERT(this, IsNativeContext(context));
   const TNode<HeapObject> reaction = Allocate(PromiseReaction::kSize);
   StoreMapNoWriteBarrier(reaction, RootIndex::kPromiseReactionMap);
   StoreObjectFieldNoWriteBarrier(reaction, PromiseReaction::kNextOffset, next);
   StoreObjectFieldNoWriteBarrier(reaction,
                                  PromiseReaction::kPromiseOrCapabilityOffset,
                                  promise_or_capability);
+  StoreObjectFieldNoWriteBarrier(
+      reaction, PromiseReaction::kIncumbentContextOffset,
+      LoadObjectField<Object>(context, NativeContext::kIncumbentContextOffset));
   StoreObjectFieldNoWriteBarrier(
       reaction, PromiseReaction::kFulfillHandlerOffset, fulfill_handler);
   StoreObjectFieldNoWriteBarrier(
@@ -186,6 +191,7 @@ TNode<PromiseReactionJobTask>
 PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
     TNode<Map> map, TNode<Context> context, TNode<Object> argument,
     TNode<HeapObject> handler, TNode<HeapObject> promise_or_capability) {
+  CSA_ASSERT(this, IsNativeContext(context));
   const TNode<HeapObject> microtask =
       Allocate(PromiseReactionJobTask::kSizeOfAllPromiseReactionJobTasks);
   StoreMapNoWriteBarrier(microtask, map);
@@ -198,6 +204,9 @@ PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset,
       promise_or_capability);
+  StoreObjectFieldNoWriteBarrier(
+      microtask, PromiseReactionJobTask::kIncumbentContextOffset,
+      LoadObjectField<Object>(context, NativeContext::kIncumbentContextOffset));
   return CAST(microtask);
 }
 

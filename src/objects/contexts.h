@@ -693,6 +693,8 @@ class NativeContext : public Context {
   // [microtask_queue]: pointer to the MicrotaskQueue object.
   DECL_PRIMITIVE_ACCESSORS(microtask_queue, MicrotaskQueue*)
 
+  DECL_PRIMITIVE_ACCESSORS(incumbent_context, Object)
+
   // Dispatched behavior.
   DECL_PRINTER(NativeContext)
   DECL_VERIFIER(NativeContext)
@@ -710,6 +712,7 @@ class NativeContext : public Context {
   V(kEndOfTaggedFieldsOffset, 0)                                            \
   /* Raw data. */                                                           \
   V(kMicrotaskQueueOffset, kSystemPointerSize)                              \
+  V(kIncumbentContextOffset, kSystemPointerSize)                            \
   /* Total size. */                                                         \
   V(kSize, 0)
 
