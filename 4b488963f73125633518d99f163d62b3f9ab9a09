@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ade3abcb_7357d999",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T12:19:21Z",
+      "side": 1,
+      "message": "Here you should be able to DCHECK_NOT_NULL(literal) since you can\u0027t have a double array anything else than smi/double/hole which are all Literals.",
+      "revId": "4b488963f73125633518d99f163d62b3f9ab9a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b28fbc_b30bb8b9",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T12:19:21Z",
+      "side": 1,
+      "message": "What about keeping track of is_holey in BoilerplateShouldUseFixedDoubleArray since you already special-case on the hole anyway? That way you can drop it from both branches.",
+      "revId": "4b488963f73125633518d99f163d62b3f9ab9a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
