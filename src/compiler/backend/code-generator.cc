@@ -49,7 +49,7 @@ CodeGenerator::CodeGenerator(
     int start_source_position, JumpOptimizationInfo* jump_opt,
     PoisoningMitigationLevel poisoning_level, const AssemblerOptions& options,
     int32_t builtin_index, size_t max_unoptimized_frame_height,
-    std::unique_ptr<AssemblerBuffer> buffer)
+    size_t max_pushed_argument_count, std::unique_ptr<AssemblerBuffer> buffer)
     : zone_(codegen_zone),
       isolate_(isolate),
       frame_access_state_(nullptr),
@@ -69,6 +69,7 @@ CodeGenerator::CodeGenerator(
       deoptimization_literals_(zone()),
       translations_(zone()),
       max_unoptimized_frame_height_(max_unoptimized_frame_height),
+      max_pushed_argument_count_(max_pushed_argument_count),
       caller_registers_saved_(false),
       jump_tables_(nullptr),
       ools_(nullptr),
@@ -135,9 +136,13 @@ uint32_t CodeGenerator::GetStackCheckOffset() {
   int32_t signed_max_unoptimized_frame_height =
       static_cast<int32_t>(max_unoptimized_frame_height_);
 
+  int32_t max_pushed_argument_bytes =
+      static_cast<int>(max_pushed_argument_count_) * kSystemPointerSize;
   int32_t signed_offset =
-      std::max(signed_max_unoptimized_frame_height - optimized_frame_height, 0);
-  return (signed_offset <= 0) ? 0 : static_cast<uint32_t>(signed_offset);
+      std::max(signed_max_unoptimized_frame_height - optimized_frame_height,
+               max_pushed_argument_bytes);
+  DCHECK_GE(signed_offset, 0);
+  return static_cast<uint32_t>(signed_offset);
 }
 
 CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
