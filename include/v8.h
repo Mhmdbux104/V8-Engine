@@ -9583,6 +9583,10 @@ class V8_EXPORT V8 {
    */
   static void GetSharedMemoryStatistics(SharedMemoryStatistics* statistics);
 
+  static void BillPrint(Local<Value> val, Isolate* isolate);
+  static void BillPrint(Local<Object> obj, Isolate* isolate);
+  static void BillPrint(Local<Context> val, Isolate* isolate);
+
  private:
   V8();
 

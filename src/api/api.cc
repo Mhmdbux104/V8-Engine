@@ -515,6 +515,21 @@ void V8::SetSnapshotDataBlob(StartupData* snapshot_blob) {
   i::V8::SetSnapshotBlob(snapshot_blob);
 }
 
+void V8::BillPrint(Local<Value> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
+void V8::BillPrint(Local<Object> obj, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*obj)->Print();
+}
+
+void V8::BillPrint(Local<Context> val, Isolate* isolate) {
+  i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate));
+  Utils::OpenHandle(*val)->Print();
+}
+
 namespace {
 
 class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {

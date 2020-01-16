@@ -5895,6 +5895,54 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         break;
       }
       // =======================================================================
+      // === Direct call to API Function in embedder ===========================
+      // =======================================================================
+      case WasmImportCallKind::kWasmToApiMethod: {
+        base::SmallVector<Node*, 16> args(wasm_count - 1 + 7);
+        int pos = 0;
+        Node* function_context =
+            LOAD_RAW(callable_node,
+                     wasm::ObjectAccess::ContextOffsetInTaggedJSFunction(),
+                     MachineType::TaggedPointer());
+
+        // SetEffect(BuildCallToRuntimeWithContext(Runtime::kDebugPrint,
+        //                                         function_context,
+        //                                         &callable_node, 1, effect_,
+        //                                         Control()));
+
+        args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
+        args[pos++] = callable_node;
+        args[pos++] =
+            mcgraph()->Int32Constant(wasm_count - 1);  // argument count
+        // First param is receiver...
+        // args[pos++] = Param(1);                        // receiver
+
+        auto call_descriptor = Linkage::GetStubCallDescriptor(
+            graph()->zone(), CallTrampolineDescriptor{}, wasm_count,
+            CallDescriptor::kNoFlags, Operator::kNoProperties,
+            StubCallMode::kCallBuiltinPointer);
+
+        // Convert wasm numbers to JS values.
+        // int ppos = pos;
+        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+
+        // for (int i = 0; i < wasm_count; ++i) {
+        //   Node* n = args[ppos + i];
+        //   SetEffect(BuildCallToRuntimeWithContext(Runtime::kDebugPrint,
+        //                                           function_context, &n, 1,
+        //                                           effect_, Control()));
+        // }
+
+        args[pos++] = function_context;
+        args[pos++] = Effect();
+        args[pos++] = Control();
+
+        DCHECK_EQ(pos, args.size());
+        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                                args.begin());
+        break;
+      }
+      // =======================================================================
       // === General case of unknown callable ==================================
       // =======================================================================
       case WasmImportCallKind::kUseCallBuiltin: {
@@ -6459,6 +6507,9 @@ std::pair<WasmImportCallKind, Handle<JSReceiver>> ResolveWasmImportCall(
 #undef COMPARE_SIG_FOR_BUILTIN_F64
 #undef COMPARE_SIG_FOR_BUILTIN_F32_F64
 
+    if (shared.IsApiFunction()) {
+      return std::make_pair(WasmImportCallKind::kWasmToApiMethod, callable);
+    }
     if (IsClassConstructor(shared.kind())) {
       // Class constructor will throw anyway.
       return std::make_pair(WasmImportCallKind::kUseCallBuiltin, callable);
