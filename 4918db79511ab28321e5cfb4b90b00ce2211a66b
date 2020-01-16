@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fd34400f_2020728a",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-16T14:05:54Z",
+      "side": 1,
+      "message": "changed to a big ol\u0027 switch :)",
+      "parentUuid": "854c7b6e_aa97fcbd",
+      "revId": "4918db79511ab28321e5cfb4b90b00ce2211a66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c89ddf4a_d5a525a1",
         "filename": "src/ast/ast.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b8dada7f_e1cdf003",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-16T14:05:54Z",
+      "side": 1,
+      "message": "Oh, I like this, much cleaner.",
+      "parentUuid": "c89ddf4a_d5a525a1",
+      "revId": "4918db79511ab28321e5cfb4b90b00ce2211a66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eee6a0f6_eb886c2c",
         "filename": "src/ast/ast.h",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "4918db79511ab28321e5cfb4b90b00ce2211a66b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb3f1d3_b11a05c3",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-16T14:05:54Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "eee6a0f6_eb886c2c",
+      "revId": "4918db79511ab28321e5cfb4b90b00ce2211a66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
