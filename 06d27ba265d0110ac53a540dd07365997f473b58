@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "953b5024_f8fc5c42",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "I have renamed the template to match the original action name. GN forces me to provide a template parameter so I send empty string as default and I think it is now both readable and closer to the original code and thus easy to follow for anyone already accustomed with this file. Since GN also requires at least a parameter in the block section of a template call I will keep the toolchain despite being redundant.",
+      "parentUuid": "c1937063_328d4e79",
+      "range": {
+        "startLine": 1183,
+        "startChar": 10,
+        "endLine": 1183,
+        "endChar": 20
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27696f97_ac40e679",
         "filename": "BUILD.gn",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c26ab0_271aeb7c",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "Ack. Will think about ways to improve on this subject.",
+      "parentUuid": "27696f97_ac40e679",
+      "range": {
+        "startLine": 1198,
+        "startChar": 2,
+        "endLine": 1198,
+        "endChar": 33
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0fea9e80_fefba977",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "I do not need the folder, but GN wants me have an output. Refactored to file.",
+      "parentUuid": "0823262d_0baea47e",
+      "range": {
+        "startLine": 1203,
+        "startChar": 35,
+        "endLine": 1203,
+        "endChar": 59
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdcd00d9_6bf617df",
         "filename": "tools/compare_torque_ouput.py",
         "patchSetId": 10
@@ -85,6 +157,24 @@
       "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5241433_dc9f11f8",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdcd00d9_6bf617df",
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +224,54 @@
     },
     {
       "key": {
+        "uuid": "2c298edf_4cacec9f",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "No need since I managed to solve the issue above.",
+      "parentUuid": "47c69d5c_90818804",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ebba331_99e0c73f",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c81fab8_85c229e0",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04ce7371_fb473a51",
         "filename": "tools/compare_torque_ouput.py",
         "patchSetId": 10
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "76a4ddbc_5f60bdbf",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "I am still required by GN to provide an output file so I might as well use it. I have truncated the output though.",
+      "parentUuid": "04ce7371_fb473a51",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44ca0b80_9e597ace",
         "filename": "tools/compare_torque_ouput.py",
         "patchSetId": 10
@@ -177,6 +339,30 @@
       "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2974d40e_b1eb36d7",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-16T13:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ca0b80_9e597ace",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "06d27ba265d0110ac53a540dd07365997f473b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
