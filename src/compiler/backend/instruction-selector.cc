@@ -2729,6 +2729,7 @@ void InstructionSelector::VisitProjection(Node* node) {
     case IrOpcode::kWord32PairSar:
     case IrOpcode::kInt32AbsWithOverflow:
     case IrOpcode::kInt64AbsWithOverflow:
+    case IrOpcode::kWord32AtomicPairLoad:
       if (ProjectionIndexOf(node->op()) == 0u) {
         Emit(kArchNop, g.DefineSameAsFirst(node), g.Use(value));
       } else {

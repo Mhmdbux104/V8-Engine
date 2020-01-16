@@ -4096,7 +4096,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ Pextrd(i.OutputRegister(1), tmp, 1);
       } else if (instr->OutputCount() == 1) {
         __ Pextrd(i.OutputRegister(0), tmp, 0);
-        __ Pextrd(i.TempRegister(1), tmp, 1);
       }
       break;
     }
