@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d13d474e_73bcc266",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T08:05:57Z",
+      "side": 1,
+      "message": "This check will already be done by the Script::cast below.",
+      "revId": "9705a26de7f32ee41a81b32ff14829ad10f6dc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
