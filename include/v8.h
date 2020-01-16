@@ -46,6 +46,7 @@ class BooleanObject;
 class Context;
 class Data;
 class Date;
+class EmbedderMemoryDelegate;
 class External;
 class Function;
 class FunctionTemplate;
@@ -8412,6 +8413,9 @@ class V8_EXPORT Isolate {
    */
   void ClearKeptObjects();
 
+  void AddEmbedderMemberDelegate(
+      std::unique_ptr<EmbedderMemoryDelegate> delegate);
+
   /**
    * Custom callback used by embedders to help V8 determine if it should abort
    * when it throws and no internal handler is predicted to catch the
@@ -9384,6 +9388,20 @@ class V8_EXPORT StartupData {
   int raw_size;
 };
 
+class V8_EXPORT EmbedderMemoryDelegate {
+ public:
+  virtual ~EmbedderMemoryDelegate() = default;
+
+  struct MemoryInfo {
+    const char* name = nullptr;
+    size_t committed_bytes = 0;
+    size_t used_bytes = 0;
+  };
+
+  using MemoryInfos = std::vector<MemoryInfo>;
+
+  virtual MemoryInfos GetEmbedderMemory();
+};
 
 /**
  * EntropySource is used as a callback function when v8 needs a source

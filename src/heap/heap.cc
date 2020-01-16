@@ -31,6 +31,7 @@
 #include "src/heap/code-stats.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/concurrent-marking.h"
+#include "src/heap/embedder-sampling.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/gc-idle-time-handler.h"
 #include "src/heap/gc-tracer.h"
@@ -5063,9 +5064,16 @@ void Heap::SetUp() {
     concurrent_marking_.reset(new ConcurrentMarking(this, nullptr, nullptr));
   }
 
+  embedder_sampler_.reset(new EmbedderSampler(isolate_, 1));
+
   for (int i = FIRST_SPACE; i <= LAST_SPACE; i++) {
     space_[i] = nullptr;
   }
+}
+
+void Heap::AddEmbedderMemberDelegate(
+    std::unique_ptr<v8::EmbedderMemoryDelegate> delegate) {
+  embedder_sampler()->AddEmbedderMemberDelegate(std::move(delegate));
 }
 
 void Heap::SetUpFromReadOnlyHeap(ReadOnlyHeap* ro_heap) {
@@ -5282,6 +5290,7 @@ void Heap::StartTearDown() {
     Verify();
   }
 #endif
+  embedder_sampler()->StopAfterNextInvocation();
 }
 
 void Heap::TearDown() {
@@ -5342,6 +5351,8 @@ void Heap::TearDown() {
   array_buffer_collector_.reset();
   incremental_marking_.reset();
   concurrent_marking_.reset();
+
+  embedder_sampler_.reset();
 
   gc_idle_time_handler_.reset();
 

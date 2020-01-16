@@ -8020,6 +8020,12 @@ void Isolate::CheckMemoryPressure() {
   heap->CheckMemoryPressure();
 }
 
+void Isolate::AddEmbedderMemberDelegate(
+    std::unique_ptr<EmbedderMemoryDelegate> delegate) {
+  i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
+  heap->AddEmbedderMemberDelegate(std::move(delegate));
+}
+
 HeapProfiler* Isolate::GetHeapProfiler() {
   i::HeapProfiler* heap_profiler =
       reinterpret_cast<i::Isolate*>(this)->heap_profiler();
