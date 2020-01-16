@@ -1215,6 +1215,74 @@ STREAM_TEST(TestCompileErrorFunctionName) {
   }
 }
 
+STREAM_TEST(TestNativeModuleCache) {
+  StreamTester tester1;
+  StreamTester tester2;
+  StreamTester tester3;
+  TestSignatures sigs;
+
+  const uint8_t header[] = {
+      WASM_MODULE_HEADER,                // module header
+      kTypeSectionCode,                  // section code
+      U32V_1(1 + SIZEOF_SIG_ENTRY_v_v),  // section size
+      U32V_1(1),                         // type count
+      SIG_ENTRY_v_v,                     // signature entry
+      kFunctionSectionCode,              // section code
+      U32V_1(2),                         // section size
+      U32V_1(1),                         // functions count
+      0,                                 // signature index
+      kCodeSectionCode,                  // section code
+      U32V_1(7),                         // section size
+      U32V_1(1),                         // functions count
+      5,                                 // body size
+  };
+  const uint8_t f1[] = {
+      U32V_1(0), kExprI32Const, U32V_1(0), kExprDrop, kExprEnd,
+  };
+  const uint8_t f2[] = {
+      U32V_1(0), kExprI32Const, U32V_1(1), kExprDrop, kExprEnd,
+  };
+
+  tester1.OnBytesReceived(header, arraysize(header));
+  tester1.RunCompilerTasks();
+
+  tester2.OnBytesReceived(header, arraysize(header));
+  tester2.RunCompilerTasks();
+
+  tester3.OnBytesReceived(header, arraysize(header));
+  tester3.OnBytesReceived(f1, arraysize(f1));
+  tester3.FinishStream();
+  tester3.RunCompilerTasks();
+
+  auto full = Vector<uint8_t>::New(arraysize(header) + arraysize(f1));
+  memcpy(full.begin(), header, arraysize(header));
+  memcpy(full.begin() + arraysize(header), f1, arraysize(f1));
+  ErrorThrower thrower(CcTest::i_isolate(), "Test");
+  auto enabled_features = WasmFeatures::FromIsolate(CcTest::i_isolate());
+  auto wire_bytes = ModuleWireBytes(full.begin(), full.end());
+  auto module = CcTest::i_isolate()
+                    ->wasm_engine()
+                    ->SyncCompile(CcTest::i_isolate(), enabled_features,
+                                  &thrower, wire_bytes)
+                    .ToHandleChecked();
+  auto native_module_sync = module->native_module();
+
+  tester1.OnBytesReceived(f1, arraysize(f1));
+  tester1.FinishStream();
+  tester1.RunCompilerTasks();
+
+  tester2.OnBytesReceived(f2, arraysize(f2));
+  tester2.FinishStream();
+  tester2.RunCompilerTasks();
+
+  std::shared_ptr<NativeModule> native_module_1 = tester1.native_module();
+  std::shared_ptr<NativeModule> native_module_2 = tester2.native_module();
+  std::shared_ptr<NativeModule> native_module_3 = tester3.native_module();
+  CHECK_NE(native_module_1, native_module_2);
+  CHECK_EQ(native_module_1, native_module_3);
+  CHECK_EQ(native_module_1.get(), native_module_sync);
+}
+
 #undef STREAM_TEST
 
 }  // namespace wasm
