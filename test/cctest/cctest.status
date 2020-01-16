@@ -475,7 +475,7 @@
   'test-wasm-codegen/*': [SKIP],
   'test-wasm-import-wrapper-cache/*': [SKIP],
   'test-wasm-interpreter-entry/*': [SKIP],
-  'test-wasm-serialization/*': [SKIP],
+  'test-wasm-module-transfer/*': [SKIP],
   'test-wasm-shared-engine/*': [SKIP],
   'test-wasm-stack/*': [SKIP],
   'test-wasm-trap-position/*': [SKIP],
