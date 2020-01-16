@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "672d739e_0d9a704b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-01-16T09:09:47Z",
+      "side": 1,
+      "message": "Sure. Then just leave it for now, but we should (ask Igor to) either remove or clarify it in a follow up.",
+      "parentUuid": "b9b48a3e_e91c91e1",
+      "range": {
+        "startLine": 2601,
+        "startChar": 2,
+        "endLine": 2603,
+        "endChar": 62
+      },
+      "revId": "fdc3850b4c586833d8a7451917efa7e2eab94fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "109c6807_47ec2ed2",
         "filename": "src/objects/fixed-array.tq",
         "patchSetId": 2
