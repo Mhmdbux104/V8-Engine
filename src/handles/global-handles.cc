@@ -625,6 +625,7 @@ class GlobalHandles::TracedNode final
   // instead of move ctor.)
   TracedNode(TracedNode&& other) V8_NOEXCEPT = default;
   TracedNode(const TracedNode& other) V8_NOEXCEPT = default;
+  TracedNode& operator=(const TracedNode& other) V8_NOEXCEPT = default;
 
   enum State { FREE = 0, NORMAL, NEAR_DEATH };
 
@@ -714,8 +715,6 @@ class GlobalHandles::TracedNode final
   WeakCallbackInfo<void>::Callback callback_;
 
   friend class NodeBase<GlobalHandles::TracedNode>;
-
-  DISALLOW_ASSIGN(TracedNode);
 };
 
 // Space to keep track of on-stack handles (e.g. TracedReference). Such
@@ -726,6 +725,11 @@ class GlobalHandles::TracedNode final
 // Design doc: http://bit.ly/on-stack-traced-reference
 class GlobalHandles::OnStackTracedNodeSpace final {
  public:
+  static GlobalHandles* GetGlobalHandles(const TracedNode* on_stack_node) {
+    DCHECK(on_stack_node->is_on_stack());
+    return reinterpret_cast<const NodeEntry*>(on_stack_node)->global_handles;
+  }
+
   explicit OnStackTracedNodeSpace(GlobalHandles* global_handles)
       : global_handles_(global_handles) {}
 
@@ -917,10 +921,7 @@ void GlobalHandles::CopyTracedGlobal(const Address* const* from, Address** to) {
   CHECK(!node->HasFinalizationCallback());
 
   GlobalHandles* global_handles =
-      (node->is_on_stack())
-          ? *reinterpret_cast<GlobalHandles**>(const_cast<TracedNode*>(node) +
-                                               1)
-          : NodeBlock<TracedNode>::From(node)->global_handles();
+      GlobalHandles::From(const_cast<TracedNode*>(node));
   Handle<Object> o = global_handles->CreateTraced(
       node->object(), reinterpret_cast<Address*>(to), node->has_destructor());
   *to = o.location();
@@ -946,16 +947,61 @@ void GlobalHandles::MoveGlobal(Address** from, Address** to) {
 }
 
 void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
-  DCHECK_NOT_NULL(*from);
-  DCHECK_NOT_NULL(*to);
-  DCHECK_EQ(*from, *to);
-  TracedNode* node = TracedNode::FromLocation(*from);
-  // Only set the backpointer for clearing a phantom handle when there is no
-  // finalization callback attached. As soon as a callback is attached to a node
-  // the embedder is on its own when resetting a handle.
-  if (!node->HasFinalizationCallback()) {
-    node->set_parameter(to);
+  // Fast path for moving from an empty reference.
+  if (!*from) {
+    DestroyTraced(*to);
+    *to = nullptr;
+    return;
   }
+
+  // Determining whether from or to are on stack.
+  TracedNode* from_node = TracedNode::FromLocation(*from);
+  TracedNode* to_node = TracedNode::FromLocation(*to);
+  GlobalHandles* global_handles = nullptr;
+  bool from_on_stack = from_node->is_on_stack();
+  bool to_on_stack = false;
+  if (!to_node) {
+    // Figure out whether stack or heap to allow fast path for heap->heap move.
+    global_handles = GlobalHandles::From(from_node);
+    to_on_stack = global_handles->on_stack_nodes_->IsOnStack(
+        reinterpret_cast<uintptr_t>(to));
+  }
+
+  // Moving.
+  if (from_on_stack || to_on_stack) {
+    // Move involving a stack slot.
+    DCHECK(!from_node->has_destructor());
+    DCHECK(!from_node->HasFinalizationCallback());
+    if (!to_node) {
+      DCHECK(global_handles);
+      Handle<Object> o = global_handles->CreateTraced(
+          from_node->object(), reinterpret_cast<Address*>(to), false);
+      *to = o.location();
+      DCHECK(TracedNode::FromLocation(*to)->markbit());
+    } else {
+      // To node already exists, just copy fields.
+      *TracedNode::FromLocation(*to) = *from_node;
+    }
+    DestroyTraced(*from);
+    *from = nullptr;
+  } else {
+    // Pure heap move.
+    *to = *from;
+    DCHECK_NOT_NULL(*from);
+    DCHECK_NOT_NULL(*to);
+    DCHECK_EQ(*from, *to);
+    if (!from_node->HasFinalizationCallback()) {
+      from_node->set_parameter(to);
+    }
+    *from = nullptr;
+  }
+}
+
+// static
+GlobalHandles* GlobalHandles::From(const TracedNode* node) {
+  return node->is_on_stack()
+             ? OnStackTracedNodeSpace::GetGlobalHandles(node)
+             : NodeBlock<TracedNode>::From(node)->global_handles();
 }
 
 void GlobalHandles::MarkTraced(Address* location) {

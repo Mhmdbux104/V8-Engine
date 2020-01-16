@@ -203,6 +203,8 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   class TracedNode;
   class OnStackTracedNodeSpace;
 
+  static GlobalHandles* From(const TracedNode*);
+
   bool InRecursiveGC(unsigned gc_processing_counter);
 
   void InvokeSecondPassPhantomCallbacksFromTask();
