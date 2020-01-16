@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68410d7a_329544f5",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-16T23:28:24Z",
+      "side": 1,
+      "message": "For my education: I don\u0027t really understand this function. But it looks like every opcode in int64-lowering that calls ReplaceNodeWithProjections (instead of ReplaceNode), has to be in here?",
+      "range": {
+        "startLine": 2732,
+        "startChar": 4,
+        "endLine": 2732,
+        "endChar": 41
+      },
+      "revId": "7eb3dd351e4110917b1f6717bf964f5d9f0141cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
