@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bf1ad0c_dff27fb9",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-16T12:58:03Z",
+      "side": 1,
+      "message": "To avoid the signed/unsigned conversions (which always scare me), could\nyou do the (new) max on uint32_t instead?\n\nint32_t signed_offset \u003d\n    std::max(signed_max_unoptimized_frame_height - optimized_frame_height, 0);\nreturn std::max(\n    static_cast\u003cuint32_t\u003e(signed_offset),\n    max_pushed_argument_count_ * kSystemPointerSize);",
+      "revId": "54d73edf9284adc230eafcb492be81bf6b823ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
