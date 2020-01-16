@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a4b8f15_84daa24f",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-16T14:31:01Z",
+      "side": 1,
+      "message": "barely, but nice :)",
+      "parentUuid": "d8262770_9d9ea2fb",
+      "revId": "a59639bf961b21ec0b43ed3544c3e509b6f77f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a679bff4_0aef5127",
         "filename": "src/ast/ast.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-16T14:21:01Z",
       "side": 1,
       "message": "Is this still necessary now that doubles are handled in 661? Is this needed for the heap verifier?",
+      "revId": "a59639bf961b21ec0b43ed3544c3e509b6f77f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82086c08_26f9c008",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-16T14:31:01Z",
+      "side": 1,
+      "message": "It\u0027s still necessary for SMI_ELEMENTS (I guess technically it\u0027s not _necessary_, since uninitialized is immortal/immovable, but nevertheless it\u0027s probably good practice)",
+      "parentUuid": "a679bff4_0aef5127",
       "revId": "a59639bf961b21ec0b43ed3544c3e509b6f77f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
