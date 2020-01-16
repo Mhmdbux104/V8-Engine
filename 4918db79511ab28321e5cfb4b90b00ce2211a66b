@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "854c7b6e_aa97fcbd",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T13:09:39Z",
+      "side": 1,
+      "message": "Why not just \u003d\u003d Literal::kHeapNumber. That saves you the negation and the DCHECK :)",
+      "revId": "4918db79511ab28321e5cfb4b90b00ce2211a66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89ddf4a_d5a525a1",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T13:09:39Z",
+      "side": 1,
+      "message": "You can really just store the elements kind FAST_HOLEY(?)_(|SMI|DOUBLE). That way you don\u0027t need to recompute that later in BuildBoilerplateDescription (GetMoreGeneralElementsKind(...)).",
+      "revId": "4918db79511ab28321e5cfb4b90b00ce2211a66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee6a0f6_eb886c2c",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T13:09:39Z",
+      "side": 1,
+      "message": "You need to update this. Use UseDoublesForBoierplateDescriptionField::kNext\u003cT, size\u003e instead of IsSimpleField:... (or whatever you\u0027ll use to store the elementskind)",
+      "revId": "4918db79511ab28321e5cfb4b90b00ce2211a66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
