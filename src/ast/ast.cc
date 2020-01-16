@@ -12,10 +12,13 @@
 #include "src/base/hashmap.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/builtins/builtins.h"
+#include "src/common/assert-scope.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/numbers/double.h"
 #include "src/objects/contexts.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/elements.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/literal-objects.h"
 #include "src/objects/map.h"
@@ -550,6 +553,9 @@ int ArrayLiteral::InitDepthAndFlags() {
 
   // Fill in the literals.
   bool is_simple = first_spread_index_ < 0;
+  bool is_all_number = true;
+  bool is_all_smi = true;
+  bool is_holey = false;
   int depth_acc = 1;
   int array_index = 0;
   for (; array_index < constants_length; array_index++) {
@@ -562,11 +568,44 @@ int ArrayLiteral::InitDepthAndFlags() {
 
     if (!element->IsCompileTimeValue()) {
       is_simple = false;
+      // Non-compile time values may or may not resolve to numbers, so we allow
+      // them to be considered as one.
+
+      // TODO(leszeks): It would be nice to DCHECK here that GetBoilerplateValue
+      // will return IsUninitialized, but that would require being on the main
+      // thread which we aren't.
+    } else {
+      Literal* literal = element->AsLiteral();
+
+      if (literal && literal->type() == Literal::kTheHole) {
+        is_holey = true;
+        // The hole is allowed in holey double arrays (and holey Smi arrays), so
+        // ignore it as far as is_all_number is concerned.
+      } else if (is_all_number) {
+        // A compile-time value that isn't a number will force use to use a
+        // non-double array.
+        DCHECK_IMPLIES(!literal,
+                       element->IsObjectLiteral() || element->IsArrayLiteral());
+        if (!literal || !literal->IsNumber()) {
+          DCHECK(element->IsCompileTimeValue());
+          DCHECK(!element->IsNumberLiteral());
+          is_all_number = false;
+        } else if (literal->type() != Literal::kSmi) {
+          DCHECK_EQ(literal->type(), Literal::kHeapNumber);
+          is_all_smi = false;
+        }
+      }
     }
   }
 
   set_depth(depth_acc);
   set_is_simple(is_simple);
+  set_is_holey(is_holey);
+
+  // We don't want to use double arrays for arrays of all Smis, so make sure
+  // there is at least one non-Smi seen.
+  set_use_doubles_for_boilerplate_descriptor(is_all_number && !is_all_smi);
+
   // Array literals always need an initial allocation site to properly track
   // elements transitions.
   set_needs_initial_allocation_site(true);
@@ -579,55 +618,74 @@ void ArrayLiteral::BuildBoilerplateDescription(Isolate* isolate) {
   int constants_length =
       first_spread_index_ >= 0 ? first_spread_index_ : values()->length();
   ElementsKind kind = FIRST_FAST_ELEMENTS_KIND;
-  Handle<FixedArray> fixed_array =
-      isolate->factory()->NewFixedArrayWithHoles(constants_length);
+  bool use_doubles = use_doubles_for_boilerplate_descriptor();
+
+  Handle<FixedArrayBase> elements;
+  if (use_doubles) {
+    elements = isolate->factory()->NewFixedDoubleArray(constants_length);
+    kind = ElementsKind::PACKED_DOUBLE_ELEMENTS;
+  } else {
+    elements = isolate->factory()->NewFixedArrayWithHoles(constants_length);
+  }
 
   // Fill in the literals.
-  bool is_holey = false;
   int array_index = 0;
   for (; array_index < constants_length; array_index++) {
     Expression* element = values()->at(array_index);
     DCHECK(!element->IsSpread());
-    MaterializedLiteral* m_literal = element->AsMaterializedLiteral();
-    if (m_literal != nullptr) {
-      m_literal->BuildConstants(isolate);
-    }
+    if (use_doubles) {
+      Literal* literal = element->AsLiteral();
 
-    // New handle scope here, needs to be after BuildContants().
-    HandleScope scope(isolate);
-    Handle<Object> boilerplate_value = GetBoilerplateValue(element, isolate);
-    if (boilerplate_value->IsTheHole(isolate)) {
-      is_holey = true;
-      continue;
-    }
+      if (literal && literal->type() == Literal::kTheHole) {
+        DCHECK(GetBoilerplateValue(element, isolate)->IsTheHole(isolate));
+        Handle<FixedDoubleArray>::cast(elements)->set_the_hole(array_index);
+        continue;
+      } else if (literal && literal->IsNumber()) {
+        Handle<FixedDoubleArray>::cast(elements)->set(array_index,
+                                                      literal->AsNumber());
+      } else {
+        DCHECK(GetBoilerplateValue(element, isolate)->IsUninitialized(isolate));
+        Handle<FixedDoubleArray>::cast(elements)->set(array_index, 0);
+      }
 
-    if (boilerplate_value->IsUninitialized(isolate)) {
-      boilerplate_value = handle(Smi::zero(), isolate);
-    }
+    } else {
+      MaterializedLiteral* m_literal = element->AsMaterializedLiteral();
+      if (m_literal != nullptr) {
+        m_literal->BuildConstants(isolate);
+      }
 
-    kind = GetMoreGeneralElementsKind(
-        kind, boilerplate_value->OptimalElementsKind(isolate));
-    fixed_array->set(array_index, *boilerplate_value);
+      // New handle scope here, needs to be after BuildContants().
+      HandleScope scope(isolate);
+      Handle<Object> boilerplate_value_handle =
+          GetBoilerplateValue(element, isolate);
+
+      // We shouldn't allocate after creating the boilerplate value.
+      DisallowHeapAllocation no_gc;
+      Object boilerplate_value = *boilerplate_value_handle;
+
+      if (boilerplate_value.IsTheHole(isolate)) continue;
+
+      if (boilerplate_value.IsUninitialized(isolate)) {
+        boilerplate_value = Smi::zero();
+      }
+
+      kind = GetMoreGeneralElementsKind(
+          kind, boilerplate_value.OptimalElementsKind(isolate));
+
+      Handle<FixedArray>::cast(elements)->set(array_index, boilerplate_value);
+    }
   }
 
-  if (is_holey) kind = GetHoleyElementsKind(kind);
+  if (is_holey()) kind = GetHoleyElementsKind(kind);
 
   // Simple and shallow arrays can be lazily copied, we transform the
   // elements array to a copy-on-write array.
   if (is_simple() && depth() == 1 && array_index > 0 &&
       IsSmiOrObjectElementsKind(kind)) {
-    fixed_array->set_map(ReadOnlyRoots(isolate).fixed_cow_array_map());
+    elements->set_map(ReadOnlyRoots(isolate).fixed_cow_array_map());
   }
 
-  Handle<FixedArrayBase> elements = fixed_array;
-  if (IsDoubleElementsKind(kind)) {
-    ElementsAccessor* accessor = ElementsAccessor::ForKind(kind);
-    elements = isolate->factory()->NewFixedDoubleArray(constants_length);
-    // We are copying from non-fast-double to fast-double.
-    ElementsKind from_kind = TERMINAL_FAST_ELEMENTS_KIND;
-    accessor->CopyElements(isolate, fixed_array, from_kind, elements,
-                           constants_length);
-  }
+  DCHECK_EQ(use_doubles, IsDoubleElementsKind(kind));
 
   boilerplate_description_ =
       isolate->factory()->NewArrayBoilerplateDescription(kind, elements);
