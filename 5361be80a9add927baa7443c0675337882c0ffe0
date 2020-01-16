@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23d1f041_9b7369e9",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T15:12:03Z",
+      "side": 1,
+      "message": "This is to make the output deterministic, even in the presence of duplicates. We don\u0027t check for them, which is fine (we also just skip non-utf8 names instead of stopping to process the section). But we need to ensure deterministic output to avoid flakes in tests or fuzzers.\nI added a comment to explain that.",
+      "parentUuid": "ae0c5a93_1e281bc7",
+      "revId": "5361be80a9add927baa7443c0675337882c0ffe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58a992c9_1baa78a9",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "15c47ab8_d2a8ca63",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T15:12:03Z",
+      "side": 1,
+      "message": "Ack, bounds have been checked during decoding, I forgot about this.",
+      "parentUuid": "58a992c9_1baa78a9",
+      "revId": "5361be80a9add927baa7443c0675337882c0ffe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61e72ce6_5d1a627c",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "5361be80a9add927baa7443c0675337882c0ffe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d44199e_171629b8",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T15:12:03Z",
+      "side": 1,
+      "message": "Ack, I did not see that there was only one use before anyway, and that also had a WireBytesRef already 😊\nI removed the old variant now.",
+      "parentUuid": "61e72ce6_5d1a627c",
+      "revId": "5361be80a9add927baa7443c0675337882c0ffe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
