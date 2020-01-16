@@ -330,7 +330,7 @@ class AstValueFactory {
                                                  const AstRawString* str2);
 
   template <typename Factory>
-  V8_EXPORT_PRIVATE void Internalize(Factory* factory);
+  void Internalize(Factory* factory);
 
 #define F(name, str)                           \
   const AstRawString* name##_string() const {  \
