@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d796ad52_3362262d",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T12:28:54Z",
+      "side": 1,
+      "message": "Oh right.",
+      "parentUuid": "1956229b_9f803969",
+      "revId": "4b488963f73125633518d99f163d62b3f9ab9a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15b28fbc_b30bb8b9",
         "filename": "src/ast/ast.cc",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I was thinking that, but then I wouldn\u0027t be able to early-exit on non-number literals since I\u0027d have to keep going until I find any remaining holes.",
       "parentUuid": "15b28fbc_b30bb8b9",
+      "revId": "4b488963f73125633518d99f163d62b3f9ab9a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9859c6f6_b817248b",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T12:28:54Z",
+      "side": 1,
+      "message": "I agree. That\u0027s why I ended up suggesting moving it to an earlier phase where we\u0027re anyway walking the thing (because we\u0027re building it).",
+      "parentUuid": "469e1960_44bdaeb6",
       "revId": "4b488963f73125633518d99f163d62b3f9ab9a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
