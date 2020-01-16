@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "10c3f813_ed55c1ff",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-16T15:18:25Z",
+      "side": 1,
+      "message": "Maybe you can set up a simple test for this in tools/unittests? Similar to how we test run_tests_test?\n\nAs simple as possible though, but you might need some fake test data in the testdata dir.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "40e18d11d5c0e682c98685e4db1f112a9353d206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35a3d981_3da9bf8f",
         "filename": "tools/compare_torque_ouput.py",
         "patchSetId": 11
