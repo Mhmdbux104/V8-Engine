@@ -302,6 +302,10 @@ struct V8_EXPORT_PRIVATE ModuleWireBytes {
     return offset <= size && length <= size - offset;
   }
 
+  bool BoundsCheck(WireBytesRef ref) const {
+    return BoundsCheck(ref.offset(), ref.length());
+  }
+
   Vector<const byte> GetFunctionBytes(const WasmFunction* function) const {
     return module_bytes_.SubVector(function->code.offset(),
                                    function->code.end_offset());
@@ -343,11 +347,6 @@ Handle<JSArray> GetExports(Isolate* isolate, Handle<WasmModuleObject> module);
 Handle<JSArray> GetCustomSections(Isolate* isolate,
                                   Handle<WasmModuleObject> module,
                                   Handle<String> name, ErrorThrower* thrower);
-
-// Decode local variable names from the names section. Return FixedArray of
-// FixedArray of <undefined|String>. The outer fixed array is indexed by the
-// function index, the inner one by the local index.
-Handle<FixedArray> DecodeLocalNames(Isolate*, Handle<WasmModuleObject>);
 
 // TruncatedUserString makes it easy to output names up to a certain length, and
 // output a truncation followed by '...' if they exceed a limit.
