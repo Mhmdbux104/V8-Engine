@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae0c5a93_1e281bc7",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-16T14:27:20Z",
+      "side": 1,
+      "message": "Why not {std::sort}, since there should not be any duplicate indices anyway according to the spec?",
+      "revId": "5361be80a9add927baa7443c0675337882c0ffe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a992c9_1baa78a9",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-16T14:27:20Z",
+      "side": 1,
+      "message": "Could this be a DCHECK(wire_bytes.BoundsCheck(name_ref))?",
+      "revId": "5361be80a9add927baa7443c0675337882c0ffe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e72ce6_5d1a627c",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-16T14:27:20Z",
+      "side": 1,
+      "message": "This feels redundant, can we get rid of one of the two {BoundsCheck}?",
+      "revId": "5361be80a9add927baa7443c0675337882c0ffe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
