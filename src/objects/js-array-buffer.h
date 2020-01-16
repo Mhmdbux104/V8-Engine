@@ -114,6 +114,8 @@ class JSArrayBuffer : public JSObject {
 
   // Marks ArrayBufferExtension
   void MarkExtension();
+  void MinorMarkExtension();
+  void MinorMarkExtensionPromoted();
 
   // Dispatched behavior.
   DECL_PRINTER(JSArrayBuffer)
@@ -155,21 +157,50 @@ class JSArrayBuffer : public JSObject {
 // and frees unmarked ones.
 // https://docs.google.com/document/d/1-ZrLdlFX1nXT3z-FAgLbKal1gI8Auiaya_My-a0UJ28/edit
 class ArrayBufferExtension : public Malloced {
-  std::atomic<bool> marked_;
+  std::atomic<uint8_t> gc_bits_;
   std::shared_ptr<BackingStore> backing_store_;
   ArrayBufferExtension* next_;
 
+  using MajorMarkBit = base::BitField<bool, 0, 1>;
+
+  enum class GcState : uint8_t { Dead = 0, Copied, Promoted };
+
+  using MinorGcState = base::BitField<GcState, 1, 2>;
+
+  uint8_t gc_bits() { return gc_bits_.load(std::memory_order_relaxed); }
+
+  void set_gc_bits(uint8_t value) {
+    gc_bits_.store(value, std::memory_order_relaxed);
+  }
+
  public:
   ArrayBufferExtension()
-      : marked_(false),
+      : gc_bits_(0),
         backing_store_(std::shared_ptr<BackingStore>()),
         next_(nullptr) {}
   explicit ArrayBufferExtension(std::shared_ptr<BackingStore> backing_store)
-      : marked_(false), backing_store_(backing_store), next_(nullptr) {}
+      : gc_bits_(0), backing_store_(backing_store), next_(nullptr) {}
 
-  void Mark() { marked_.store(true, std::memory_order_relaxed); }
-  void Unmark() { marked_.store(false, std::memory_order_relaxed); }
-  bool IsMarked() { return marked_.load(std::memory_order_relaxed); }
+  void Mark() { set_gc_bits(MajorMarkBit::update(gc_bits(), true)); }
+  void Unmark() { set_gc_bits(MajorMarkBit::update(gc_bits(), false)); }
+  bool IsMarked() { return MajorMarkBit::decode(gc_bits()); }
+
+  void MinorMark() {
+    set_gc_bits(MinorGcState::update(gc_bits(), GcState::Copied));
+  }
+  void MinorMarkPromoted() {
+    set_gc_bits(MinorGcState::update(gc_bits(), GcState::Promoted));
+  }
+  void MinorUnmark() {
+    set_gc_bits(MinorGcState::update(gc_bits(), GcState::Dead));
+  }
+  bool IsMinorMarked() {
+    return MinorGcState::decode(gc_bits()) != GcState::Dead;
+  }
+
+  bool WasPromoted() {
+    return MinorGcState::decode(gc_bits()) == GcState::Promoted;
+  }
 
   std::shared_ptr<BackingStore> backing_store() { return backing_store_; }
   BackingStore* backing_store_raw() { return backing_store_.get(); }
