@@ -410,13 +410,147 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
                                   Register offset_reg, uint32_t offset_imm,
                                   LoadType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicLoad");
+  if (type.value() != LoadType::kI64Load) {
+    Load(dst, src_addr, offset_reg, offset_imm, type, pinned, nullptr, true);
+    return;
+  }
+
+  DCHECK_EQ(type.value_type() == kWasmI64, dst.is_gp_pair());
+  // Wasm memory is limited to a size <2GB, so all offsets can be encoded as
+  // immediate value (in 31 bits, interpreted as signed value).
+  // If the offset is bigger, we always trap and this code is not reached.
+  // Note: We shouldn't have memories larger than 2GiB on 32-bit, but if we
+  // did, we encode {offset_im} as signed, and it will simply wrap around.
+  Operand src_op = offset_reg == no_reg
+                       ? Operand(src_addr, bit_cast<int32_t>(offset_imm))
+                       : Operand(src_addr, offset_reg, times_1, offset_imm);
+
+  movsd(liftoff::kScratchDoubleReg, src_op);
+  Pextrd(dst.low().gp(), liftoff::kScratchDoubleReg, 0);
+  Pextrd(dst.high().gp(), liftoff::kScratchDoubleReg, 1);
 }
 
 void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
                                    uint32_t offset_imm, LiftoffRegister src,
                                    StoreType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicStore");
+  DCHECK_NE(offset_reg, no_reg);
+  // Wasm memory is limited to a size <2GB, so all offsets can be encoded as
+  // immediate value (in 31 bits, interpreted as signed value).
+  // If the offset is bigger, we always trap and this code is not reached.
+  Operand dst_op = Operand(dst_addr, offset_reg, times_1, offset_imm);
+
+  LiftoffRegList internal_pinned =
+      pinned | LiftoffRegList::ForRegs(dst_addr, src);
+  internal_pinned.set(offset_reg);
+  Register src_reg = src.is_gp_pair() ? src.low().gp() : src.gp();
+  // If {src} is used after this operation, we are not allowed to overwrite it.
+  // {kI64Store} and {kI(32|64)Store8} need special treatment below, so we don't
+  // handle them here.
+  if (type.value() != StoreType::kI64Store &&
+      type.value() != StoreType::kI64Store8 &&
+      type.value() != StoreType::kI32Store8 && cache_state()->is_used(src)) {
+    Register old_src = src_reg;
+    src_reg = GetUnusedRegister(kGpReg, internal_pinned).gp();
+    mov(src_reg, old_src);
+  }
+
+  switch (type.value()) {
+    case StoreType::kI64Store8:
+      V8_FALLTHROUGH;
+    case StoreType::kI32Store8:
+      if (cache_state()->is_used(src)) {
+        // Only the lower 4 registers can be addressed as 8-bit registers.
+        if (cache_state()->has_unused_register(liftoff::kByteRegs,
+                                               internal_pinned)) {
+          Register byte_src =
+              GetUnusedRegister(liftoff::kByteRegs, internal_pinned).gp();
+          mov(byte_src, src_reg);
+          xchg_b(byte_src, dst_op);
+          return;
+        } else {  // (if !cache_state()->has_unused_register(...))
+          // No byte register is available, we have to spill {src}.
+          push(src_reg);
+          xchg_b(src_reg, dst_op);
+          pop(src_reg);
+          return;
+        }
+      } else {  // if (!cache_state()->is_used(src)) {
+        if (src_reg.is_byte_register()) {
+          xchg_b(src_reg, dst_op);
+          return;
+        } else {  // if (!src.gp().is_byte_register())
+          Register byte_src =
+              GetUnusedRegister(liftoff::kByteRegs, internal_pinned).gp();
+          mov(byte_src, src_reg);
+          xchg_b(byte_src, dst_op);
+          return;
+        }
+      }
+    case StoreType::kI64Store16:
+      V8_FALLTHROUGH;
+    case StoreType::kI32Store16:
+      xchg_w(src_reg, dst_op);
+      return;
+    case StoreType::kI64Store32:
+      V8_FALLTHROUGH;
+    case StoreType::kI32Store:
+      xchg(src_reg, dst_op);
+      return;
+    case StoreType::kI64Store: {
+      // We want to use the compare-exchange instruction here. It uses registers
+      // as follows: old-value = EDX:EAX; new-value = ECX:EBX.
+      Register old_hi = edx;
+      Register old_lo = eax;
+      Register new_hi = ecx;
+      Register new_lo = ebx;
+      // We have to treat new_lo specially below, as it is ebx, a.k.a. the root
+      // register. The advantage is that it is guaranteed that it is not used
+      // anywhere in Liftoff.
+      DCHECK_EQ(0, kLiftoffAssemblerGpCacheRegs & new_lo.bit());
+      // Base and offset need separate registers that do not alias with the
+      // ones above.
+      Register base = esi;
+      Register offset = edi;
+
+      // Swap base and offset register if necessary to avoid unnecessary
+      // moves.
+      if (dst_addr == offset || offset_reg == base) {
+        Register tmp = dst_addr;
+        dst_addr = offset_reg;
+        offset_reg = tmp;
+      }
+      // Spill all these registers if they are still holding other values.
+      liftoff::SpillRegisters(this, old_hi, old_lo, new_hi, base, offset);
+      // We have to spill new_lo separately because it is not included in
+      // kLiftoffAssemblerGpCacheRegs and can therefore not be used in
+      // SpillRegisters and ParallelRegisterMove.
+      push(new_lo);
+      // Move `new` and the memory address into the respective registers.
+      ParallelRegisterMoveTuple reg_moves[]{
+          {LiftoffRegister(new_hi), src.high(), kWasmI32},
+          {LiftoffRegister::ForPair(base, offset),
+           LiftoffRegister::ForPair(dst_addr, offset_reg), kWasmI64}};
+      ParallelRegisterMove(ArrayVector(reg_moves));
+      // We have to handle new_lo separately, as mentioned above.
+      mov(new_lo, src.low().gp());
+
+      Operand dst_op_lo = Operand(base, offset, times_1, offset_imm);
+      Operand dst_op_hi = Operand(base, offset, times_1, offset_imm + 4);
+
+      Label store;
+      bind(&store);
+      // Load the old value from memory.
+      mov(old_lo, dst_op_lo);
+      mov(old_hi, dst_op_hi);
+      lock();
+      cmpxchg8b(dst_op_lo);
+      j(not_equal, &store);
+      pop(new_lo);
+      return;
+    }
+    default:
+      UNREACHABLE();
+  }
 }
 
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
