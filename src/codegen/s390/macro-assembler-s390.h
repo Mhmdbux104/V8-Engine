@@ -1001,6 +1001,18 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // The return address on the stack is used by frame iteration.
   void StoreReturnAddressAndCall(Register target);
 
+  // ---------------------------------------------------------------------------
+  // Pointer compresstion Support
+
+  // TODO(vasili.skurydzin): remove |scratch_for_debug| once pointer
+  // compression works.
+  void DecompressTaggedSigned(Register destination, MemOperand field_operand,
+                              Register scratch_for_debug);
+  void DecompressTaggedPointer(Register destination, MemOperand field_operand,
+                               Register scratch_for_debug);
+  void DecompressAnyTagged(Register destination, MemOperand field_operand,
+                           Register scratch, Register scratch_for_debug);
+
  private:
   static const int kSmiShift = kSmiTagSize + kSmiShiftSize;
 

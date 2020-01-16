@@ -3332,6 +3332,28 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             kScratchDoubleReg, Condition(0), Condition(0), Condition(0));
       break;
     }
+    case kS390_LoadDecompressTaggedSigned: {
+      CHECK(instr->HasOutput());
+      __ DecompressTaggedSigned(i.OutputRegister(),
+                                i.MemoryOperand(),
+                                DEBUG_BOOL ? i.TempRegister(0) : no_reg);
+      break;
+    }
+    case kS390_LoadDecompressTaggedPointer: {
+      CHECK(instr->HasOutput());
+      __ DecompressTaggedPointer(i.OutputRegister(),
+                                 i.MemoryOperand(),
+                                 DEBUG_BOOL ? i.TempRegister(0) : no_reg);
+      break;
+    }
+    case kS390_LoadDecompressAnyTagged: {
+      CHECK(instr->HasOutput());
+      __ DecompressAnyTagged(i.OutputRegister(),
+                             i.MemoryOperand(),
+                             i.TempRegister(0),
+                             DEBUG_BOOL ? i.TempRegister(1) : no_reg);
+      break;
+    }
     default:
       UNREACHABLE();
   }

@@ -285,11 +285,6 @@ ArchOpcode SelectLoadOpcode(Node* node) {
     case MachineRepresentation::kWord16:
       opcode = load_rep.IsSigned() ? kS390_LoadWordS16 : kS390_LoadWordU16;
       break;
-#if !V8_TARGET_ARCH_S390X
-    case MachineRepresentation::kTaggedSigned:   // Fall through.
-    case MachineRepresentation::kTaggedPointer:  // Fall through.
-    case MachineRepresentation::kTagged:         // Fall through.
-#endif
     case MachineRepresentation::kWord32:
       opcode = kS390_LoadWordU32;
       break;
@@ -297,15 +292,34 @@ ArchOpcode SelectLoadOpcode(Node* node) {
       opcode = kS390_LoadSimd128;
       break;
 #if V8_TARGET_ARCH_S390X
+#if defined(V8_COMPRESS_POINTERS)
+    case MachineRepresentation::kTaggedSigned:
+      opcode = kS390_LoadDecompressTaggedSigned;
+      break;
+    case MachineRepresentation::kTaggedPointer:
+      opcode = kS390_LoadDecompressTaggedPointer;
+      break;
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LoadDecompressAnyTagged;
+      break;
+#else
     case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
-    case MachineRepresentation::kTagged:         // Fall through.
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LoadWord64;
+      break;
+#endif  // defined(V8_COMPRESS_POINTERS)
     case MachineRepresentation::kWord64:
       opcode = kS390_LoadWord64;
       break;
 #else
-    case MachineRepresentation::kWord64:  // Fall through.
-#endif
+    case MachineRepresentation::kTaggedSigned:   // Fall through.
+    case MachineRepresentation::kTaggedPointer:  // Fall through.
+    case MachineRepresentation::kTagged:
+      opcode = kS390_LoadWordU32;
+      break;
+    case MachineRepresentation::kWord64:
+#endif  // V8_TARGET_ARCH_S390X
     case MachineRepresentation::kCompressedPointer:  // Fall through.
     case MachineRepresentation::kCompressed:         // Fall through.
     case MachineRepresentation::kNone:
@@ -683,8 +697,22 @@ void InstructionSelector::VisitAbortCSAAssert(Node* node) {
 void InstructionSelector::VisitLoad(Node* node) {
   S390OperandGenerator g(this);
   InstructionCode opcode = SelectLoadOpcode(node);
-  InstructionOperand outputs[1];
-  outputs[0] = g.DefineAsRegister(node);
+  size_t temp_count = 0;
+  InstructionOperand temps[2];
+#ifdef V8_COMPRESS_POINTERS
+  if (opcode == kS390_LoadDecompressAnyTagged) {
+    temps[temp_count++] = g.TempRegister();
+  }
+#ifdef DEBUG
+  if (opcode == kS390_LoadDecompressTaggedSigned ||
+      opcode == kS390_LoadDecompressTaggedPointer ||
+      opcode == kS390_LoadDecompressAnyTagged) {
+    temps[temp_count++] = g.TempRegister();
+  }
+#endif  // DEBUG
+#endif  // V8_COMPRESS_POINTERS
+  CHECK_LE(temp_count, arraysize(temps));
+  InstructionOperand outputs[] = {g.DefineAsRegister(node)};
   InstructionOperand inputs[3];
   size_t input_count = 0;
   AddressingMode mode =
@@ -694,8 +722,7 @@ void InstructionSelector::VisitLoad(Node* node) {
     CHECK_NE(poisoning_level_, PoisoningMitigationLevel::kDontPoison);
     opcode |= MiscField::encode(kMemoryAccessPoisoned);
   }
-
-  Emit(opcode, 1, outputs, input_count, inputs);
+  Emit(opcode, 1, outputs, input_count, inputs, temp_count, temps);
 }
 
 void InstructionSelector::VisitPoisonedLoad(Node* node) { VisitLoad(node); }

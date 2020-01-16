@@ -426,6 +426,82 @@ void TurboAssembler::LoadRoot(Register destination, RootIndex index,
         MemOperand(kRootRegister, RootRegisterOffsetForRootIndex(index)), r0);
 }
 
+void TurboAssembler::DecompressTaggedSigned(Register destination,
+                                            MemOperand field_operand,
+                                            Register scratch_for_debug) {
+  RecordComment("[ DecompressTaggedSigned");
+  if (DEBUG_BOOL && scratch_for_debug.is_valid()) {
+    Register expected_value = scratch_for_debug;
+    lg(expected_value, field_operand);
+    lgfr(destination, expected_value);
+    Label check_passed;
+    CmpP(destination, expected_value);
+    beq(&check_passed);
+    RecordComment("DecompressTaggedSigned failed");
+    Abort(AbortReason::kNoReason);
+    bind(&check_passed);
+  } else {
+    lgf(destination, field_operand);
+  }
+  RecordComment("]");
+}
+
+void TurboAssembler::DecompressTaggedPointer(Register destination,
+                                             MemOperand field_operand,
+                                             Register scratch_for_debug) {
+  RecordComment("[ DecompressTaggedPointer");
+  if (DEBUG_BOOL && scratch_for_debug.is_valid()) {
+    Register expected_value = scratch_for_debug;
+    lg(expected_value, field_operand);
+    lgfr(destination, expected_value);
+    agr(destination, kRootRegister);
+    Label check_passed;
+    CmpP(destination, expected_value);
+    beq(&check_passed);
+    RecordComment("DecompressTaggedPointer failed");
+    Abort(AbortReason::kNoReason);
+    bind(&check_passed);
+  } else {
+    lgf(destination, field_operand);
+    agr(destination, kRootRegister);
+  }
+  RecordComment("]");
+}
+
+void TurboAssembler::DecompressAnyTagged(Register destination,
+                                         MemOperand field_operand,
+                                         Register scratch,
+                                         Register scratch_for_debug) {
+  RecordComment("[ DecompressAnyTagged");
+  Register expected_value = scratch_for_debug;
+  if (DEBUG_BOOL && expected_value.is_valid()) {
+    lg(expected_value, field_operand);
+    lgfr(destination, expected_value);
+  } else {
+    lgf(destination, field_operand);
+  }
+  // Branchlessly compute |masked_root|:
+  // masked_root = HAS_SMI_TAG(destination) ? 0 : kRootRegister;
+  STATIC_ASSERT((kSmiTagSize == 1) && (kSmiTag < 32));
+  Register masked_root = scratch;
+  lr(masked_root, destination);
+  nilf(masked_root, Operand(kSmiTagMask));
+  lcgr(masked_root, masked_root);
+  ngr(masked_root, kRootRegister);
+  // Now this add operation will either leave the value unchanged if it is a smi
+  // or add the isolate root if it is a heap object.
+  agr(destination, masked_root);
+  if (DEBUG_BOOL && expected_value.is_valid()) {
+    Label check_passed;
+    CmpP(destination, expected_value);
+    beq(&check_passed);
+    RecordComment("Decompression failed: Tagged");
+    Abort(AbortReason::kNoReason);
+    bind(&check_passed);
+  }
+  RecordComment("]");
+}
+
 void MacroAssembler::RecordWriteField(Register object, int offset,
                                       Register value, Register dst,
                                       LinkRegisterStatus lr_status,
