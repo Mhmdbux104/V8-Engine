@@ -191,6 +191,9 @@
   'd8/d8-worker-shutdown*': [SLOW],
   # Allocates a huge string and then flattens it.
   'regress/regress-752764': [SLOW],
+
+  # https://crbug.com/v8/10126
+  'regress/wasm/regress-789952': [SKIP]
 }],  # mode == debug
 
 ['novfp3', {
