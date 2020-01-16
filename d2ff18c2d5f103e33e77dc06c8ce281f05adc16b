@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "857c18eb_ea6c4db8",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "I see that this is copied from the {Load} method, but it makes me uncomfortable.\nWould it be valid if the offset wraps around? This could access up to 2GB before the memory, right? Is this safe because we also allocate guard regions *before* the actual memory?\n\nI wonder if we should really try to handle this here, or whether it would be better to have a DCHECK so fuzzers will catch this if we ever allow bigger memories.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf466bf_b6a4ff8a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "Existing code just modifies the parameter value (which is passed by value, so is a private copy anyway). Is there a reason to have a separate variable here?",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2240e4e4_0657a70b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "nit: this could just be included in the {ForRegs} list above.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d90b85b_8fff742f",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "just skip this line.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0744bdd_c96ffbd2",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "The style with if-else cascades and returns in-between is a bit confusing.\nThe style-guide generally recommends against else after return. But in this case, I think it\u0027s easier to just skip the returns in the individual arms, and but a break at the end of the case implementation.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02cb4d7b_29bb6d20",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "skip this line.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acc4a57_bc811748",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "skip this line.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db9ea3e_f134c94d",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "could this just be \"std::swap(dst_addr, offset_reg)\"?",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 25
+      },
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05bbb308_d5748a5b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "Clang seems to implement this without a loop, by going through xmm registers, similar to what we do in AtomicLoad. See https://godbolt.org/z/6fEf3L. It looks like that could be simpler here, too, because it does not have all these register contraints.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0bce6c_e0ca5460",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-16T14:55:11Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "d2ff18c2d5f103e33e77dc06c8ce281f05adc16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
