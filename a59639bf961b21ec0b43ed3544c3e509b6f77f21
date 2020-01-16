@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8262770_9d9ea2fb",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T14:21:01Z",
+      "side": 1,
+      "message": "To fit this on a single line you can FixedDoubleArray::cast(*elements)-\u003eset(...);",
+      "revId": "a59639bf961b21ec0b43ed3544c3e509b6f77f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a679bff4_0aef5127",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-16T14:21:01Z",
+      "side": 1,
+      "message": "Is this still necessary now that doubles are handled in 661? Is this needed for the heap verifier?",
+      "revId": "a59639bf961b21ec0b43ed3544c3e509b6f77f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
