@@ -16,6 +16,24 @@
       "revId": "54d73edf9284adc230eafcb492be81bf6b823ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef491e5_ef467a58",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-16T13:22:10Z",
+      "side": 1,
+      "message": "Done. Also tweaked the names and added a comment.",
+      "parentUuid": "1bf1ad0c_dff27fb9",
+      "revId": "54d73edf9284adc230eafcb492be81bf6b823ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
