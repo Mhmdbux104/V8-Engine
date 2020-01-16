@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0acf7add_97de5572",
+        "filename": "src/diagnostics/eh-frame.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-01-16T19:36:58Z",
+      "side": 0,
+      "message": "Hi Jakob,\n\nPPC DWARF \"link register\" number is 108 (It is currently set as 65 which we might change soon). This DCHECK will fail at either case as input has to be \u003c\u003d 63. I was wondering why this assertion was put in place and how would you recommend us changing it to match PPC specifications?\n\nlink to LR being set as 108 in linux kernel:\nhttps://github.com/torvalds/linux/blob/master/tools/perf/arch/powerpc/util/dwarf-regs.c",
+      "revId": "3ee5dbc0caf5b2e51dccffda32b59a90d494f0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
