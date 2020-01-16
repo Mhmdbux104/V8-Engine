@@ -1226,11 +1226,16 @@ class AggregateLiteral : public MaterializedLiteral {
   // constants and simple object and array literals.
   bool is_simple() const { return IsSimpleField::decode(bit_field_); }
 
+  bool use_doubles_for_boilerplate_descriptor() const {
+    return UseDoublesForBoilerplateDescriptorField::decode(bit_field_);
+  }
+
  private:
   int depth_ : 31;
   using NeedsInitialAllocationSiteField =
       MaterializedLiteral::NextBitField<bool, 1>;
   using IsSimpleField = NeedsInitialAllocationSiteField::Next<bool, 1>;
+  using UseDoublesForBoilerplateDescriptorField = IsSimpleField::Next<bool, 1>;
 
  protected:
   friend class AstNodeFactory;
@@ -1242,6 +1247,11 @@ class AggregateLiteral : public MaterializedLiteral {
 
   void set_is_simple(bool is_simple) {
     bit_field_ = IsSimpleField::update(bit_field_, is_simple);
+  }
+
+  void set_use_doubles_for_boilerplate_descriptor(bool use_doubles) {
+    bit_field_ = UseDoublesForBoilerplateDescriptorField::update(bit_field_,
+                                                                 use_doubles);
   }
 
   void set_depth(int depth) {
