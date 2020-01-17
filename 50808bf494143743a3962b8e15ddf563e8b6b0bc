@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c94dab7_cb0311d0",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-17T12:16:55Z",
+      "side": 1,
+      "message": "nit: slightly more idiomatic is:\n\n  static constexpr CFunctionType value \u003d CFunctionType::kApiPointer;",
+      "range": {
+        "startLine": 6305,
+        "startChar": 2,
+        "endLine": 6305,
+        "endChar": 77
+      },
+      "revId": "50808bf494143743a3962b8e15ddf563e8b6b0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad9cd1f2_238fb814",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6393,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-01-17T12:16:55Z",
+      "side": 1,
+      "message": "nit: you don\u0027t actually have to store these, you can just do:\n\n    CFunctionType ReturnType() const override { return R; }\n    CFunctionType ArgumentType(size_t index) const override {\n      constexpr CFunctionType arg_types[] \u003d {Args...};\n      return arg_types[index];\n    }",
+      "revId": "50808bf494143743a3962b8e15ddf563e8b6b0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
