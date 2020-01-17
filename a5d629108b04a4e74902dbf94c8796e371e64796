@@ -120,6 +120,24 @@
     },
     {
       "key": {
+        "uuid": "95559269_ba428a39",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-17T17:08:40Z",
+      "side": 1,
+      "message": "Yup, both top level code and eval function code gets cached in the isolate cache immediately, so they currently won\u0027t be collected by a young generation GC.",
+      "parentUuid": "007d04ab_44cdfcad",
+      "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aea17d1_65a3b088",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
