@@ -736,6 +736,19 @@ TEST(TestTestParentFrameArguments) {
   asm_tester.GenerateCode();
 }
 
+TEST(TestExportedClassWithSmiElements) {
+  CcTest::InitializeVM();
+  Isolate* isolate(CcTest::i_isolate());
+  i::HandleScope scope(isolate);
+  CodeAssemblerTester asm_tester(isolate, 1);
+  TestTorqueAssembler m(asm_tester.state());
+  {
+    m.TestExportedClassWithSmiElements();
+    m.Return(m.UndefinedConstant());
+  }
+  asm_tester.GenerateCode();
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
