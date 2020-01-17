@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "98f7a49d_d023c0ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T15:06:43Z",
+      "side": 1,
+      "message": "Nit: I think max line width should be 72 in commit messages",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 77
+      },
+      "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55ac8231_48873943",
         "filename": "src/heap/factory.cc",
         "patchSetId": 3
@@ -19,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "0386ef2d_736cc365",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T15:06:43Z",
+      "side": 1,
+      "message": "Fyi: coincidentally, Leszek and Toon were wondering why we pretenure bytecode and shared function infos. In future we might allocate them in the young generation.",
+      "parentUuid": "55ac8231_48873943",
+      "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aea17d1_65a3b088",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -30,6 +71,24 @@
       "writtenOn": "2020-01-17T14:53:00Z",
       "side": 1,
       "message": "I don\u0027t think this check is actually needed for correctness. This condition basically checks if we did indeed change a feedback cell from feedback vector to feedback cell. That is the only case we need to RecordSlot here. But I guess it is harmless to RecordSlot in other cases where we haven\u0027t updated the FeedbackCell as well.",
+      "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a80a7d_7b506507",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T15:06:43Z",
+      "side": 1,
+      "message": "To avoid code duplicatoin, we pass the slots recording code as a gc_notify_updated_slot lambda to the function the performs the write (ResetIfBytecodeFlushed).\n\nSee e.g. https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/9da1643929a4b315abe25472d6c7c6ff780b5943:src/objects/shared-function-info.h;l\u003d138;drc\u003d9e51f79e278bfc9fdb329569b9ab44262bca195a?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "5aea17d1_65a3b088",
       "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
