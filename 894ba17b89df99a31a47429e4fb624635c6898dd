@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf205a9b_d3ef6df9",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-17T01:29:47Z",
+      "side": 1,
+      "message": "Nit: Move variable assignment above the DCHECK so dst can be used the DCHECK as well.",
+      "revId": "894ba17b89df99a31a47429e4fb624635c6898dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
