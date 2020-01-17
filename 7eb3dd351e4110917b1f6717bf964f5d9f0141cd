@@ -22,6 +22,30 @@
       "revId": "7eb3dd351e4110917b1f6717bf964f5d9f0141cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9198ca81_0e5d0c75",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-17T01:08:27Z",
+      "side": 1,
+      "message": "I\u0027ll try to answer what I think you\u0027re asking - the reason we use ReplaceNodeWithProjections to begin with is that Turbofan by default assumes that there is one result node, but in the case of 64-bit platforms you need two 32-bit nodes to represent one 64-bit result node. But it is also very possible that that this result doesn\u0027t need two projections (example: A result of 64-bit operation that would fit in one node like truncate etc.) So this function in conjunction with the visitor in the instruction-selector handles both of these cases. Does that answer your question? Andreas, correct me if I\u0027ve gotten something wrong here.",
+      "parentUuid": "68410d7a_329544f5",
+      "range": {
+        "startLine": 2732,
+        "startChar": 4,
+        "endLine": 2732,
+        "endChar": 41
+      },
+      "revId": "7eb3dd351e4110917b1f6717bf964f5d9f0141cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
