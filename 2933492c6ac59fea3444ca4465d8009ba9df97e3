@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba747d66_dee0e6d1",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-17T08:04:42Z",
+      "side": 1,
+      "message": "Note: \"git cl upload\" complained that this file needs formatting, and this is what \"git cl format\" produced.",
+      "revId": "2933492c6ac59fea3444ca4465d8009ba9df97e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
