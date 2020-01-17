@@ -193,19 +193,10 @@ TEST(LoggingTest, CompareClassTypes) {
 }
 
 TEST(LoggingDeathTest, OutputEnumValues) {
+
   ASSERT_DEATH_IF_SUPPORTED(
       ([&] { CHECK_EQ(ONE, TWO); })(),
       FailureMessage("Check failed: ONE == TWO", "0", "1"));
-  ASSERT_DEATH_IF_SUPPORTED(
-      ([&] { CHECK_NE(BAR, 2 + 3); })(),
-      FailureMessage("Check failed: BAR != 2 + 3", "5", "5"));
-  ASSERT_DEATH_IF_SUPPORTED(
-      ([&] { CHECK_EQ(TestEnum3::A, TestEnum3::B); })(),
-      FailureMessage("Check failed: TestEnum3::A == TestEnum3::B", "0", "1"));
-  ASSERT_DEATH_IF_SUPPORTED(
-      ([&] { CHECK_GE(TestEnum4::FIRST, TestEnum4::SECOND); })(),
-      FailureMessage("Check failed: TestEnum4::FIRST >= TestEnum4::SECOND", "0",
-                     "1"));
 }
 
 enum TestEnum5 { TEST_A, TEST_B };
