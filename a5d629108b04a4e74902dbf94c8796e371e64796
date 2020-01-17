@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55ac8231_48873943",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-01-17T14:53:00Z",
+      "side": 1,
+      "message": "This was a mistake in the original cl that introduced closure feedback cell arrays. Only FeedbackCells or FeeddbackVector have a pointer to ClosureFeedbackCellArrays. Both FeedbackCells and FeedbackVectors are in Old space.",
+      "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aea17d1_65a3b088",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-01-17T14:53:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this check is actually needed for correctness. This condition basically checks if we did indeed change a feedback cell from feedback vector to feedback cell. That is the only case we need to RecordSlot here. But I guess it is harmless to RecordSlot in other cases where we haven\u0027t updated the FeedbackCell as well.",
+      "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
