@@ -506,7 +506,12 @@ void MarkCompactCollector::StartMarking() {
   }
   std::vector<Address> contexts;
   if (FLAG_stress_per_context_marking_worklist) {
-    contexts = heap()->FindNativeContexts();
+    CHECK(false);
+    contexts.clear();
+    HandleScope handle_scope(heap()->isolate());
+    for (auto context : heap()->FindAllNativeContexts()) {
+      contexts.push_back(context->ptr());
+    }
   }
   marking_worklists_holder()->CreateContextWorklists(contexts);
   marking_worklists_ = std::make_unique<MarkingWorklists>(
@@ -1806,10 +1811,11 @@ template <MarkCompactCollector::MarkingWorklistProcessingMode mode>
 size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
   HeapObject object;
   size_t bytes_processed = 0;
-  bool is_per_context_mode = marking_worklists()->IsPerContextMode();
+  MarkingWorklists* marking_worklists = this->marking_worklists();
+  bool is_per_context_mode = marking_worklists->IsPerContextMode();
   Isolate* isolate = heap()->isolate();
-  while (marking_worklists()->Pop(&object) ||
-         marking_worklists()->PopOnHold(&object)) {
+  while (marking_worklists->Pop(&object) ||
+         marking_worklists->PopOnHold(&object)) {
     // Left trimming may result in grey or black filler objects on the marking
     // worklist. Ignore these objects.
     if (object.IsFreeSpaceOrFiller()) {
@@ -1836,12 +1842,12 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
     if (is_per_context_mode) {
       Address context;
       if (native_context_inferrer_.Infer(isolate, map, object, &context)) {
-        marking_worklists()->SwitchToContext(context);
+        marking_worklists->SwitchToContext(context);
       }
     }
     size_t visited_size = marking_visitor_->Visit(map, object);
     if (is_per_context_mode) {
-      native_context_stats_.IncrementSize(marking_worklists()->Context(),
+      native_context_stats_.IncrementSize(marking_worklists->Context(),
                                           visited_size);
     }
     bytes_processed += visited_size;
