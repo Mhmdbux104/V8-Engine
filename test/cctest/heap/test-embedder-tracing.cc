@@ -967,8 +967,11 @@ void PerformOperation(Operation op, T* lhs, T* rhs) {
   }
 }
 
+enum class TargetHandling { kNonInitialized, kInitialized };
+
 template <typename T>
-V8_NOINLINE void StackToHeapTest(TestEmbedderHeapTracer* tracer, Operation op) {
+V8_NOINLINE void StackToHeapTest(TestEmbedderHeapTracer* tracer, Operation op,
+                                 TargetHandling target_handling) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::Global<v8::Object> observer;
   T stack_handle;
@@ -978,6 +981,9 @@ V8_NOINLINE void StackToHeapTest(TestEmbedderHeapTracer* tracer, Operation op) {
     v8::Local<v8::Object> object(ConstructTraceableJSApiObject(
         isolate->GetCurrentContext(), nullptr, nullptr));
     stack_handle.Reset(isolate, object);
+    if (target_handling == TargetHandling::kInitialized) {
+      heap_handle->Reset(isolate, object);
+    }
     observer.Reset(isolate, object);
     observer.SetWeak();
   }
@@ -994,7 +1000,8 @@ V8_NOINLINE void StackToHeapTest(TestEmbedderHeapTracer* tracer, Operation op) {
 }
 
 template <typename T>
-V8_NOINLINE void HeapToStackTest(TestEmbedderHeapTracer* tracer, Operation op) {
+V8_NOINLINE void HeapToStackTest(TestEmbedderHeapTracer* tracer, Operation op,
+                                 TargetHandling target_handling) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::Global<v8::Object> observer;
   T stack_handle;
@@ -1004,6 +1011,9 @@ V8_NOINLINE void HeapToStackTest(TestEmbedderHeapTracer* tracer, Operation op) {
     v8::Local<v8::Object> object(ConstructTraceableJSApiObject(
         isolate->GetCurrentContext(), nullptr, nullptr));
     heap_handle->Reset(isolate, object);
+    if (target_handling == TargetHandling::kInitialized) {
+      stack_handle.Reset(isolate, object);
+    }
     observer.Reset(isolate, object);
     observer.SetWeak();
   }
@@ -1021,8 +1031,8 @@ V8_NOINLINE void HeapToStackTest(TestEmbedderHeapTracer* tracer, Operation op) {
 }
 
 template <typename T>
-V8_NOINLINE void StackToStackTest(TestEmbedderHeapTracer* tracer,
-                                  Operation op) {
+V8_NOINLINE void StackToStackTest(TestEmbedderHeapTracer* tracer, Operation op,
+                                  TargetHandling target_handling) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::Global<v8::Object> observer;
   T stack_handle1;
@@ -1032,6 +1042,9 @@ V8_NOINLINE void StackToStackTest(TestEmbedderHeapTracer* tracer,
     v8::Local<v8::Object> object(ConstructTraceableJSApiObject(
         isolate->GetCurrentContext(), nullptr, nullptr));
     stack_handle1.Reset(isolate, object);
+    if (target_handling == TargetHandling::kInitialized) {
+      stack_handle2.Reset(isolate, object);
+    }
     observer.Reset(isolate, object);
     observer.SetWeak();
   }
@@ -1134,9 +1147,18 @@ TEST(TracedReferenceMove) {
   heap::TemporaryEmbedderHeapTracerScope tracer_scope(CcTest::isolate(),
                                                       &tracer);
   tracer.SetStackStart(&manual_gc);
-  StackToHeapTest<ReferenceType>(&tracer, Operation::kMove);
-  HeapToStackTest<ReferenceType>(&tracer, Operation::kMove);
-  StackToStackTest<ReferenceType>(&tracer, Operation::kMove);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kNonInitialized);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kNonInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                  TargetHandling::kNonInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                  TargetHandling::kInitialized);
 }
 
 TEST(TracedReferenceCopy) {
@@ -1147,12 +1169,21 @@ TEST(TracedReferenceCopy) {
   heap::TemporaryEmbedderHeapTracerScope tracer_scope(CcTest::isolate(),
                                                       &tracer);
   tracer.SetStackStart(&manual_gc);
-  StackToHeapTest<ReferenceType>(&tracer, Operation::kCopy);
-  HeapToStackTest<ReferenceType>(&tracer, Operation::kCopy);
-  StackToStackTest<ReferenceType>(&tracer, Operation::kCopy);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kNonInitialized);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kNonInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                  TargetHandling::kNonInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                  TargetHandling::kInitialized);
 }
 
-TEST(TraceGlobalMove) {
+TEST(TracedGlobalMove) {
   using ReferenceType = v8::TracedGlobal<v8::Value>;
   ManualGCScope manual_gc;
   CcTest::InitializeVM();
@@ -1160,9 +1191,18 @@ TEST(TraceGlobalMove) {
   heap::TemporaryEmbedderHeapTracerScope tracer_scope(CcTest::isolate(),
                                                       &tracer);
   tracer.SetStackStart(&manual_gc);
-  StackToHeapTest<ReferenceType>(&tracer, Operation::kMove);
-  HeapToStackTest<ReferenceType>(&tracer, Operation::kMove);
-  StackToStackTest<ReferenceType>(&tracer, Operation::kMove);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kNonInitialized);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kNonInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                 TargetHandling::kInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                  TargetHandling::kNonInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kMove,
+                                  TargetHandling::kInitialized);
 }
 
 TEST(TracedGlobalCopy) {
@@ -1173,9 +1213,18 @@ TEST(TracedGlobalCopy) {
   heap::TemporaryEmbedderHeapTracerScope tracer_scope(CcTest::isolate(),
                                                       &tracer);
   tracer.SetStackStart(&manual_gc);
-  StackToHeapTest<ReferenceType>(&tracer, Operation::kCopy);
-  HeapToStackTest<ReferenceType>(&tracer, Operation::kCopy);
-  StackToStackTest<ReferenceType>(&tracer, Operation::kCopy);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kNonInitialized);
+  StackToHeapTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kNonInitialized);
+  HeapToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                 TargetHandling::kInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                  TargetHandling::kNonInitialized);
+  StackToStackTest<ReferenceType>(&tracer, Operation::kCopy,
+                                  TargetHandling::kInitialized);
 }
 
 TEST(TracedGlobalDestructor) {
