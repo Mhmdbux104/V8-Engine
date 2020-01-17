@@ -60,12 +60,13 @@ void BuildTrivialModule(Zone* zone, ZoneBuffer* buffer) {
 bool TestModule(Isolate* isolate, v8::MemorySpan<const uint8_t> wire_bytes) {
   HandleScope scope(isolate);
 
-  v8::MemorySpan<const uint8_t> serialized_module;
-  MaybeLocal<v8::WasmModuleObject> module =
-      v8::WasmModuleObject::DeserializeOrCompile(
-          reinterpret_cast<v8::Isolate*>(isolate), serialized_module,
-          wire_bytes);
-  return !module.IsEmpty();
+  wasm::ErrorThrower thrower(isolate, "TestModule");
+  auto enabled_features = i::wasm::WasmFeatures::FromIsolate(isolate);
+  MaybeHandle<i::JSObject> compiled = isolate->wasm_engine()->SyncCompile(
+      isolate, enabled_features, &thrower,
+      wasm::ModuleWireBytes(VectorOf(wire_bytes)));
+  CHECK_EQ(thrower.error(), compiled.is_null());
+  return !compiled.is_null();
 }
 
 }  // namespace

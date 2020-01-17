@@ -15,6 +15,7 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-opcodes.h"
+#include "src/wasm/wasm-serialization.h"
 
 #include "test/cctest/cctest.h"
 #include "test/common/wasm/flag-utils.h"
@@ -35,12 +36,6 @@ void Cleanup(Isolate* isolate = CcTest::InitIsolateOnce()) {
   reinterpret_cast<v8::Isolate*>(isolate)->LowMemoryNotification();
 }
 
-#define EMIT_CODE_WITH_END(f, code)  \
-  do {                               \
-    f->EmitCode(code, sizeof(code)); \
-    f->Emit(kExprEnd);               \
-  } while (false)
-
 }  // namespace
 
 // Approximate gtest TEST_F style, in case we adopt gtest.
@@ -56,8 +51,8 @@ class WasmSerializationTest {
     TestSignatures sigs;
 
     WasmFunctionBuilder* f = builder->AddFunction(sigs.i_i());
-    byte code[] = {WASM_GET_LOCAL(0), kExprI32Const, 1, kExprI32Add};
-    EMIT_CODE_WITH_END(f, code);
+    byte code[] = {WASM_GET_LOCAL(0), kExprI32Const, 1, kExprI32Add, kExprEnd};
+    f->EmitCode(code, sizeof(code));
     builder->AddExport(CStrVector(kFunctionName), f);
 
     builder->WriteTo(buffer);
@@ -83,20 +78,15 @@ class WasmSerializationTest {
     *slot = 0u;
   }
 
-  v8::MaybeLocal<v8::WasmModuleObject> Deserialize() {
-    ErrorThrower thrower(current_isolate(), "");
-    v8::MaybeLocal<v8::WasmModuleObject> deserialized =
-        v8::WasmModuleObject::DeserializeOrCompile(
-            current_isolate_v8(), serialized_bytes_, wire_bytes_);
-    return deserialized;
+  MaybeHandle<WasmModuleObject> Deserialize() {
+    return DeserializeNativeModule(
+        current_isolate(), VectorOf(serialized_bytes_), VectorOf(wire_bytes_));
   }
 
   void DeserializeAndRun() {
     ErrorThrower thrower(current_isolate(), "");
-    v8::Local<v8::WasmModuleObject> deserialized_module;
-    CHECK(Deserialize().ToLocal(&deserialized_module));
-    Handle<WasmModuleObject> module_object = Handle<WasmModuleObject>::cast(
-        v8::Utils::OpenHandle(*deserialized_module));
+    Handle<WasmModuleObject> module_object;
+    CHECK(Deserialize().ToHandle(&module_object));
     {
       DisallowHeapAllocation assume_no_gc;
       Vector<const byte> deserialized_module_wire_bytes =
@@ -249,7 +239,7 @@ TEST(DeserializeWireBytesAndSerializedDataInvalid) {
     HandleScope scope(test.current_isolate());
     test.InvalidateVersion();
     test.InvalidateWireBytes();
-    test.Deserialize();
+    CHECK(test.Deserialize().is_null());
   }
   Cleanup(test.current_isolate());
   Cleanup();
@@ -264,8 +254,7 @@ TEST(BlockWasmCodeGenAtDeserialization) {
   {
     HandleScope scope(test.current_isolate());
     test.current_isolate_v8()->SetAllowWasmCodeGenerationCallback(False);
-    v8::MaybeLocal<v8::WasmModuleObject> nothing = test.Deserialize();
-    CHECK(nothing.IsEmpty());
+    CHECK(test.Deserialize().is_null());
   }
   Cleanup(test.current_isolate());
   Cleanup();
@@ -325,8 +314,6 @@ UNINITIALIZED_TEST(CompiledWasmModulesTransfer) {
   original_native_module.reset();
   from_isolate->Dispose();
 }
-
-#undef EMIT_CODE_WITH_END
 
 }  // namespace test_wasm_serialization
 }  // namespace wasm
