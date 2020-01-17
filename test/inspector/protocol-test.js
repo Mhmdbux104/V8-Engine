@@ -225,6 +225,8 @@ InspectorTest.Session = class {
     this.id = utils.connectSession(contextGroup.id, '', this._dispatchMessage.bind(this));
   }
 
+  static kMethodNotFound = -32601;
+
   disconnect() {
     InspectorTest._sessions.delete(this);
     utils.disconnectSession(this.id);
@@ -389,6 +391,12 @@ InspectorTest.Session = class {
     var messageObject = JSON.parse(messageString);
     if (InspectorTest._dumpInspectorProtocolMessages)
       utils.print("backend: " + JSON.stringify(messageObject));
+
+    if (messageObject.error && messageObject.error.code === kMethodNotFound) {
+      InspectorTest.log(`Error: Called non-existent method. ${
+          messageObject.error.message} code: ${messageObject.error.code}`);
+      InspectorTest.completeTest();
+    }
     try {
       var messageId = messageObject["id"];
       if (typeof messageId === "number") {
