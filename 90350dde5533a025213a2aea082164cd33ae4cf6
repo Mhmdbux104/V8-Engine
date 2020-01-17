@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6e7cc88_01456144",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9898,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-17T17:27:17Z",
+      "side": 1,
+      "message": "Was this moved up to hit the bailout faster?",
+      "range": {
+        "startLine": 9890,
+        "startChar": 1,
+        "endLine": 9898,
+        "endChar": 0
+      },
+      "revId": "90350dde5533a025213a2aea082164cd33ae4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

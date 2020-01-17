@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e620742_c0af761e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9912,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-17T17:27:17Z",
+      "side": 0,
+      "message": "Can remove parameter_mode from here (and related)?\n\"// TODO(ishell): introduce TryToIntPtrOrSmi() and use OptimalParameterMode().\" in line 9770 suggests that it is currently using INTPTR_PARAMETERS but it may use Smi in the future.",
+      "range": {
+        "startLine": 9912,
+        "startChar": 46,
+        "endLine": 9912,
+        "endChar": 60
+      },
+      "revId": "b7f4fb2391d106428186f3e152f14ba3d064c45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
