@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "dd8ab554_d08160f3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-17T16:53:01Z",
+      "side": 1,
+      "message": "I think allocating them in the young generation while we scavenge (and therefore have to copy to promote to old space) would be a big regression since almost all are guaranteed to survive multiple main-thread GC (since the SFI is attached to the script and in the isolate code-cache, and the bytecode won\u0027t get flushed until multiple old GCs). Even eval functions live in the isolate code-cache, so I\u0027m not sure how any would die within a young generation GC.",
+      "parentUuid": "0386ef2d_736cc365",
+      "revId": "a5d629108b04a4e74902dbf94c8796e371e64796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aea17d1_65a3b088",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
