@@ -119,13 +119,12 @@ class Reader {
   const byte* pos_;
 };
 
-constexpr size_t kVersionSize = 4 * sizeof(uint32_t);
-
 void WriteVersion(Writer* writer) {
   writer->Write(SerializedData::kMagicNumber);
   writer->Write(Version::Hash());
   writer->Write(static_cast<uint32_t>(CpuFeatures::SupportedFeatures()));
   writer->Write(FlagList::Hash());
+  DCHECK_EQ(WasmSerializer::kVersionSize, writer->bytes_written());
 }
 
 // On Intel, call sites are encoded as a displacement. For linking and for
@@ -593,11 +592,12 @@ bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
 }
 
 bool IsSupportedVersion(Vector<const byte> version) {
-  if (version.size() < kVersionSize) return false;
-  byte current_version[kVersionSize];
-  Writer writer({current_version, kVersionSize});
+  if (version.size() < WasmSerializer::kVersionSize) return false;
+  byte current_version[WasmSerializer::kVersionSize];
+  Writer writer({current_version, WasmSerializer::kVersionSize});
   WriteVersion(&writer);
-  return memcmp(version.begin(), current_version, kVersionSize) == 0;
+  return memcmp(version.begin(), current_version,
+                WasmSerializer::kVersionSize) == 0;
 }
 
 MaybeHandle<WasmModuleObject> DeserializeNativeModule(
@@ -635,7 +635,7 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
     NativeModuleDeserializer deserializer(shared_native_module.get());
     WasmCodeRefScope wasm_code_ref_scope;
 
-    Reader reader(data + kVersionSize);
+    Reader reader(data + WasmSerializer::kVersionSize);
     bool error = !deserializer.Read(&reader);
     wasm_engine->UpdateNativeModuleCache(shared_native_module, error);
     if (error) return {};

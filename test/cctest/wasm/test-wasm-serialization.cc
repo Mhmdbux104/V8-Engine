@@ -15,6 +15,7 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-opcodes.h"
+#include "src/wasm/wasm-serialization.h"
 
 #include "test/cctest/cctest.h"
 #include "test/common/wasm/flag-utils.h"
@@ -76,11 +77,12 @@ class WasmSerializationTest {
     memset(const_cast<uint8_t*>(wire_bytes_.data()), 0, wire_bytes_.size() / 2);
   }
 
-  void InvalidateLength() {
-    uint32_t* slot = reinterpret_cast<uint32_t*>(
-        const_cast<uint8_t*>(serialized_bytes_.data()) +
-        SerializedCodeData::kPayloadLengthOffset);
-    *slot = 0u;
+  void InvalidateNumFunctions() {
+    Address num_functions_slot =
+        reinterpret_cast<Address>(serialized_bytes_.data()) +
+        WasmSerializer::kVersionSize;
+    CHECK_EQ(1, base::ReadUnalignedValue<uint32_t>(num_functions_slot));
+    base::WriteUnalignedValue<uint32_t>(num_functions_slot, 0);
   }
 
   v8::MaybeLocal<v8::WasmModuleObject> Deserialize() {
@@ -232,11 +234,11 @@ TEST(DeserializeNoSerializedData) {
   Cleanup();
 }
 
-TEST(DeserializeInvalidLength) {
+TEST(DeserializeInvalidNumFunctions) {
   WasmSerializationTest test;
   {
     HandleScope scope(test.current_isolate());
-    test.InvalidateLength();
+    test.InvalidateNumFunctions();
     test.DeserializeAndRun();
   }
   Cleanup(test.current_isolate());
