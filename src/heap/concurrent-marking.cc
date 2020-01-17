@@ -420,6 +420,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
     }
     bool is_per_context_mode = marking_worklists.IsPerContextMode();
     bool done = false;
+    Address context;
     while (!done) {
       size_t current_marked_bytes = 0;
       int objects_processed = 0;
@@ -442,7 +443,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
         } else {
           Map map = object.synchronized_map(isolate);
           if (is_per_context_mode) {
-            Address context;
+            context = marking_worklists.Context();
             if (native_context_inferrer.Infer(isolate, map, object, &context)) {
               marking_worklists.SwitchToContext(context);
             }
