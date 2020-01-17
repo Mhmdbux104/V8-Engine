@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "047066e8_91e11b82",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T10:10:54Z",
+      "side": 1,
+      "message": "Let\u0027s use the version with a message to tell the embeder why this check fired and what they can do about it.",
+      "range": {
+        "startLine": 980,
+        "startChar": 2,
+        "endLine": 980,
+        "endChar": 7
+      },
+      "revId": "df22f1d5b1182de5cece080a2dc2784b10affb52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b6becb0_c8943780",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T10:10:54Z",
+      "side": 1,
+      "message": "Let\u0027s assert that either both have destructor or neither does. And maybe add a comment why.",
+      "range": {
+        "startLine": 989,
+        "startChar": 10,
+        "endLine": 989,
+        "endChar": 37
+      },
+      "revId": "df22f1d5b1182de5cece080a2dc2784b10affb52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a71903_dc66615c",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T10:10:54Z",
+      "side": 1,
+      "message": "As discussed offline let\u0027s guard this with has_destructor and assert the expected value in the other case.",
+      "range": {
+        "startLine": 996,
+        "startChar": 5,
+        "endLine": 996,
+        "endChar": 33
+      },
+      "revId": "df22f1d5b1182de5cece080a2dc2784b10affb52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c54be43_0ef00bea",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T10:10:54Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1008,
+        "startChar": 4,
+        "endLine": 1008,
+        "endChar": 31
+      },
+      "revId": "df22f1d5b1182de5cece080a2dc2784b10affb52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
