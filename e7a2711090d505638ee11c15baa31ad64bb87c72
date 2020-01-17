@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9338e4f5_caad7741",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-17T11:17:28Z",
+      "side": 1,
+      "message": "can we just drop this bit_cast?",
+      "range": {
+        "startLine": 265,
+        "startChar": 43,
+        "endLine": 265,
+        "endChar": 51
+      },
+      "revId": "e7a2711090d505638ee11c15baa31ad64bb87c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c007d80c_864a5027",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-17T11:17:28Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 342,
+        "startChar": 43,
+        "endLine": 342,
+        "endChar": 51
+      },
+      "revId": "e7a2711090d505638ee11c15baa31ad64bb87c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "188783bd_55f3d12a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-17T11:17:28Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 415,
+        "startChar": 43,
+        "endLine": 415,
+        "endChar": 51
+      },
+      "revId": "e7a2711090d505638ee11c15baa31ad64bb87c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
