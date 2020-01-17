@@ -46,6 +46,30 @@
       "revId": "7eb3dd351e4110917b1f6717bf964f5d9f0141cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f05efd56_4bd1b050",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-17T07:58:46Z",
+      "side": 1,
+      "message": "The instruction selector assigns registers to nodes. Nodes that are inputs of other nodes need to have an assigned register, or some other kind of output. For projection nodes it is not really possible to assign registers directly, as you don\u0027t know what they are actually doing. Instead we assign the register in VisitWord32AtomicPairLoad. However, in VisitWord32AtomicPairLoad we do not assign a register to Projection(0), only to Projection(1) and the kWord32AtomicPairLoad node itself. The change here simply says that if the input of a Projection node is a kWord32AtomicPairLoad node, then the Projection node just uses the same register as the kWord32AtomicPairLoad node.\n\nNow that I think about it with my morning brain, ideally if there is no Projection(0) node, and we therefore don\u0027t need the low word of the loaded I64, then we could just generate the code for loading only the high word, and ignore the low word completely. In other words, if Projection(0) exists for the kWord32AtomicPairLoad, then we assign a register to it and load the low word into it. If not, then we just load the high word and store it in the register assigned to Projection(1).\n\nA bit more information about projections: In TurboFan, if a node creates multiple results, then you need projection nodes to access these results. A kWord32AtomicPairLoad produces two results, so we call ReplaceNodeWithProjections in the int64-lowering to create the two projections.",
+      "parentUuid": "9198ca81_0e5d0c75",
+      "range": {
+        "startLine": 2732,
+        "startChar": 4,
+        "endLine": 2732,
+        "endChar": 41
+      },
+      "revId": "7eb3dd351e4110917b1f6717bf964f5d9f0141cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
