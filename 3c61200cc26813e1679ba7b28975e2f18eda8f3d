@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "685b13a7_4dc2303f",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-17T17:12:09Z",
+      "side": 1,
+      "message": "might not be worth keeping this. It only affects SetPendingMessage and RunMicrotasks among the builtins and I guess it\u0027s not likely to see much use in Turbofan. It seems like we don\u0027t have this optimisation on arm64, possibly for this reason.",
+      "range": {
+        "startLine": 657,
+        "startChar": 3,
+        "endLine": 673,
+        "endChar": 5
+      },
+      "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
