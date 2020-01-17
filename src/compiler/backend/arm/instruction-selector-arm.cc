@@ -2317,24 +2317,21 @@ void InstructionSelector::VisitWord32AtomicPairLoad(Node* node) {
       kArmWord32AtomicPairLoad | AddressingModeField::encode(addressing_mode);
   InstructionOperand inputs[] = {g.UseUniqueRegister(base),
                                  g.UseUniqueRegister(index)};
-  Node* projection0 = NodeProperties::FindProjection(node, 0);
   Node* projection1 = NodeProperties::FindProjection(node, 1);
+  InstructionOperand outputs[2];
+  size_t output_count = 0;
+  outputs[output_count++] = g.DefineAsFixed(node, r0);
+  InstructionOperand temps[2];
+  size_t temp_count = 0;
+  temps[temp_count++] = g.TempRegister();
   if (projection1) {
-    InstructionOperand outputs[] = {g.DefineAsFixed(projection0, r0),
-                                    g.DefineAsFixed(projection1, r1)};
-    InstructionOperand temps[] = {g.TempRegister()};
-    Emit(code, arraysize(outputs), outputs, arraysize(inputs), inputs,
-         arraysize(temps), temps);
-  } else if (projection0) {
-    InstructionOperand outputs[] = {g.DefineAsFixed(projection0, r0)};
-    InstructionOperand temps[] = {g.TempRegister(), g.TempRegister(r1)};
-    Emit(code, arraysize(outputs), outputs, arraysize(inputs), inputs,
-         arraysize(temps), temps);
+    outputs[output_count++] = g.DefineAsFixed(projection1, r1);
   } else {
-    InstructionOperand temps[] = {g.TempRegister(), g.TempRegister(r0),
-                                  g.TempRegister(r1)};
-    Emit(code, 0, nullptr, arraysize(inputs), inputs, arraysize(temps), temps);
+    // Reserve r1, as it will be written in the generated code.
+    temps[temp_count++] = g.TempRegister(r1);
   }
+  Emit(code, output_count, outputs, arraysize(inputs), inputs, temp_count,
+       temps);
 }
 
 void InstructionSelector::VisitWord32AtomicPairStore(Node* node) {
