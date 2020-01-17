@@ -22,6 +22,30 @@
       "revId": "90350dde5533a025213a2aea082164cd33ae4cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9662bf6c_e6f19f23",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9898,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-17T18:25:06Z",
+      "side": 1,
+      "message": "no it was smi_length which was moved down, since it\u0027s not needed until the code below, so this reduces register pressure for this code.",
+      "parentUuid": "a6e7cc88_01456144",
+      "range": {
+        "startLine": 9890,
+        "startChar": 1,
+        "endLine": 9898,
+        "endChar": 0
+      },
+      "revId": "90350dde5533a025213a2aea082164cd33ae4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
