@@ -16,6 +16,24 @@
       "revId": "29bc725c80ef9d2d9a8ff5a8cb0115842585ea62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48dc26f2_99fabcb4",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3751,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-01-17T12:40:26Z",
+      "side": 1,
+      "message": "Added a macro-assembler for Vbroadcastss.",
+      "parentUuid": "17ef42dc_ad4c5ba8",
+      "revId": "29bc725c80ef9d2d9a8ff5a8cb0115842585ea62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
