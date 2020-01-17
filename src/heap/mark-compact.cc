@@ -505,9 +505,6 @@ void MarkCompactCollector::StartMarking() {
     heap_->new_lo_space()->ResetPendingObject();
   }
   std::vector<Address> contexts;
-  if (FLAG_stress_per_context_marking_worklist) {
-    contexts = heap()->FindNativeContexts();
-  }
   marking_worklists_holder()->CreateContextWorklists(contexts);
   marking_worklists_ = std::make_unique<MarkingWorklists>(
       kMainThreadTask, marking_worklists_holder());
