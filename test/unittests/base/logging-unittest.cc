@@ -193,6 +193,7 @@ TEST(LoggingTest, CompareClassTypes) {
 }
 
 TEST(LoggingDeathTest, OutputEnumValues) {
+  
   ASSERT_DEATH_IF_SUPPORTED(
       ([&] { CHECK_EQ(ONE, TWO); })(),
       FailureMessage("Check failed: ONE == TWO", "0", "1"));
