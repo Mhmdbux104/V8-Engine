@@ -442,13 +442,15 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
         } else {
           Map map = object.synchronized_map(isolate);
           if (is_per_context_mode) {
-            Address context;
+            CHECK(false);
+            Address context = marking_worklists.Context();
             if (native_context_inferrer.Infer(isolate, map, object, &context)) {
               marking_worklists.SwitchToContext(context);
             }
           }
           size_t visited_size = visitor.Visit(map, object);
           if (is_per_context_mode) {
+            CHECK(false);
             native_context_stats.IncrementSize(marking_worklists.Context(),
                                                visited_size);
           }
