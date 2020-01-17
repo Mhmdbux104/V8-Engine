@@ -5300,9 +5300,10 @@ class V8_EXPORT TypedArray : public ArrayBufferView {
   /*
    * The largest typed array size that can be constructed using New.
    */
-  static constexpr size_t kMaxLength = internal::kApiSystemPointerSize == 4
-                                           ? internal::kSmiMaxValue
-                                           : 0x7FFFFFFF;  // kMaxInt32
+  static constexpr size_t kMaxLength =
+      internal::kApiSystemPointerSize == 4
+          ? internal::kSmiMaxValue
+          : size_t{4} * 1024 * 1024 * 1024;  // 4 GB for Uint8Array.
 
   /**
    * Number of elements in this typed array

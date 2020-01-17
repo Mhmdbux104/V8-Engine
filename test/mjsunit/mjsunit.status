@@ -419,6 +419,7 @@
 # 32-bit platforms
 ['arch in (ia32, arm, mips, mipsel)', {
   # Needs >2GB of available contiguous memory.
+  'huge-typedarray': [SKIP],
   'wasm/huge-memory': [SKIP],
 }],  # 'arch in (ia32, arm, mips, mipsel)'
 
