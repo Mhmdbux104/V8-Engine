@@ -46,6 +46,53 @@
       "revId": "7de75ee68a6debd23593ea3a912f8b34f63522a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed07d80_06ee0a5d",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T10:42:43Z",
+      "side": 1,
+      "message": "Yep. Maybe let\u0027s also rename \"minor\" to \"young\"? \nE.g. gc_bits / gc_state and young_gc_bits / young_gc_state",
+      "parentUuid": "670c726f_292cfd25",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "7de75ee68a6debd23593ea3a912f8b34f63522a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec57b1d2_2ed2a08f",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-17T10:42:43Z",
+      "side": 1,
+      "message": "Nit: maybe \"YoungMark\"?",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 16
+      },
+      "revId": "7de75ee68a6debd23593ea3a912f8b34f63522a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
