@@ -506,7 +506,12 @@ void MarkCompactCollector::StartMarking() {
   }
   std::vector<Address> contexts;
   if (FLAG_stress_per_context_marking_worklist) {
-    contexts = heap()->FindNativeContexts();
+    CHECK(false);
+    contexts.clear();
+    HandleScope handle_scope(heap()->isolate());
+    for (auto context : heap()->FindAllNativeContexts()) {
+      contexts.push_back(context->ptr());
+    }
   }
   marking_worklists_holder()->CreateContextWorklists(contexts);
   marking_worklists_ = std::make_unique<MarkingWorklists>(
