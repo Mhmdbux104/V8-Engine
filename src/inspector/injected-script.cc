@@ -44,6 +44,7 @@
 #include "src/inspector/v8-stack-trace-impl.h"
 #include "src/inspector/v8-value-utils.h"
 #include "src/inspector/value-mirror.h"
+#include "../../third_party/inspector_protocol/crdtp/json.h"
 
 #include "include/v8-inspector.h"
 
@@ -728,7 +729,13 @@ Response InjectedScript::resolveCallArgument(
   if (callArgument->hasValue() || callArgument->hasUnserializableValue()) {
     String16 value;
     if (callArgument->hasValue()) {
-      value = "(" + callArgument->getValue(nullptr)->toJSONString() + ")";
+      std::vector<uint8_t> cbor =
+          std::move(*callArgument->getValue(nullptr)).TakeSerialized();
+      std::vector<uint8_t> json;
+      v8_crdtp::json::ConvertCBORToJSON(v8_crdtp::SpanFrom(cbor), &json);
+      json.insert(json.begin(), '(');
+      json.push_back(')');
+      value = String16(reinterpret_cast<const char*>(json.data()), json.size());
     } else {
       String16 unserializableValue = callArgument->getUnserializableValue("");
       // Protect against potential identifier resolution for NaN and Infinity.
