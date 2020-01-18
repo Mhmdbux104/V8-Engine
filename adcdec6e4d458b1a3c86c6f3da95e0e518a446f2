@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36298419_4e81b4b7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5919,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-01-18T22:57:18Z",
+      "side": 1,
+      "message": "This seems to work, but is there a better builtin for calling an API function?",
+      "range": {
+        "startLine": 5908,
+        "startChar": 0,
+        "endLine": 5919,
+        "endChar": 0
+      },
+      "revId": "adcdec6e4d458b1a3c86c6f3da95e0e518a446f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
