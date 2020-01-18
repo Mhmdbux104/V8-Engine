@@ -5,6 +5,10 @@
 #ifndef V8_OBJECTS_OBJECT_LIST_MACROS_H_
 #define V8_OBJECTS_OBJECT_LIST_MACROS_H_
 
+#include "torque-generated/instance-types-tq.h"
+
+#define TORQUE_NON_EXTERN_CLASS_NAMES_ADAPTER(V, NAME, Name, name) V(Name)
+
 namespace v8 {
 namespace internal {
 
@@ -233,7 +237,9 @@ class ZoneForwardList;
   V(WasmTableObject)                           \
   V(WeakFixedArray)                            \
   V(WeakArrayList)                             \
-  V(WeakCell)
+  V(WeakCell)                                  \
+  TORQUE_NON_EXTERN_CLASS_LIST_GENERATOR(      \
+      TORQUE_NON_EXTERN_CLASS_NAMES_ADAPTER, V)
 
 #ifdef V8_INTL_SUPPORT
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST(V) \
