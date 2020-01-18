@@ -33,7 +33,7 @@ namespace wasm {
 class LiftoffAssembler : public TurboAssembler {
  public:
   // Each slot in our stack frame currently has exactly 8 bytes.
-  static constexpr int kStackSlotSize = 8;
+  static constexpr uint32_t kStackSlotSize = 8;
 
   static constexpr ValueType kWasmIntPtr =
       kSystemPointerSize == 8 ? kWasmI64 : kWasmI32;
@@ -42,13 +42,13 @@ class LiftoffAssembler : public TurboAssembler {
    public:
     enum Location : uint8_t { kStack, kRegister, kIntConst };
 
-    explicit VarState(ValueType type, int offset)
+    explicit VarState(ValueType type, uint32_t offset)
         : loc_(kStack), type_(type), spill_offset_(offset) {}
-    explicit VarState(ValueType type, LiftoffRegister r, int offset)
+    explicit VarState(ValueType type, LiftoffRegister r, uint32_t offset)
         : loc_(kRegister), type_(type), reg_(r), spill_offset_(offset) {
       DCHECK_EQ(r.reg_class(), reg_class_for(type));
     }
-    explicit VarState(ValueType type, int32_t i32_const, int offset)
+    explicit VarState(ValueType type, int32_t i32_const, uint32_t offset)
         : loc_(kIntConst),
           type_(type),
           i32_const_(i32_const),
@@ -91,7 +91,7 @@ class LiftoffAssembler : public TurboAssembler {
                                : WasmValue(int64_t{i32_const_});
     }
 
-    int offset() const { return spill_offset_; }
+    uint32_t offset() const { return spill_offset_; }
 
     Register gp_reg() const { return reg().gp(); }
     DoubleRegister fp_reg() const { return reg().fp(); }
@@ -125,7 +125,7 @@ class LiftoffAssembler : public TurboAssembler {
       LiftoffRegister reg_;  // used if loc_ == kRegister
       int32_t i32_const_;    // used if loc_ == kIntConst
     };
-    int spill_offset_;
+    uint32_t spill_offset_;
   };
 
   ASSERT_TRIVIALLY_COPYABLE(VarState);
@@ -282,18 +282,19 @@ class LiftoffAssembler : public TurboAssembler {
 
   LiftoffRegister PopToRegister(LiftoffRegList pinned = {});
 
-  int NextSpillOffset(ValueType type) {
-    int offset = TopSpillOffset() + SlotSizeForType(type);
+  uint32_t NextSpillOffset(ValueType type) {
+    uint32_t offset = TopSpillOffset() + SlotSizeForType(type);
     if (NeedsAlignment(type)) {
       offset = RoundUp(offset, SlotSizeForType(type));
     }
     return offset;
   }
 
-  int TopSpillOffset() const {
-    return cache_state_.stack_state.empty()
-               ? StaticStackFrameSize()
-               : cache_state_.stack_state.back().offset();
+  uint32_t TopSpillOffset() {
+    if (cache_state_.stack_state.empty()) {
+      return 0;
+    }
+    return cache_state_.stack_state.back().offset();
   }
 
   void PushRegister(ValueType type, LiftoffRegister reg) {
@@ -369,8 +370,8 @@ class LiftoffAssembler : public TurboAssembler {
 
   // Call this method whenever spilling something, such that the number of used
   // spill slot can be tracked and the stack frame will be allocated big enough.
-  void RecordUsedSpillOffset(int offset) {
-    if (offset >= max_used_spill_offset_) max_used_spill_offset_ = offset;
+  void RecordUsedSpillOffset(uint32_t offset) {
+    if (offset >= num_used_spill_bytes_) num_used_spill_bytes_ = offset;
   }
 
   // Load parameters into the right registers / stack slots for the call.
@@ -414,11 +415,10 @@ class LiftoffAssembler : public TurboAssembler {
   // which can later be patched (via {PatchPrepareStackFrame)} when the size of
   // the frame is known.
   inline int PrepareStackFrame();
-  inline void PatchPrepareStackFrame(int offset, int frame_size);
+  inline void PatchPrepareStackFrame(int offset, uint32_t spill_size);
   inline void FinishCode();
   inline void AbortCompilation();
-  inline static constexpr int StaticStackFrameSize();
-  inline static int SlotSizeForType(ValueType type);
+  inline static uint32_t SlotSizeForType(ValueType type);
   inline static bool NeedsAlignment(ValueType type);
 
   inline void LoadConstant(LiftoffRegister, WasmValue,
@@ -438,12 +438,6 @@ class LiftoffAssembler : public TurboAssembler {
                     LiftoffRegister src, StoreType type, LiftoffRegList pinned,
                     uint32_t* protected_store_pc = nullptr,
                     bool is_store_mem = false);
-  inline void AtomicLoad(LiftoffRegister dst, Register src_addr,
-                         Register offset_reg, uint32_t offset_imm,
-                         LoadType type, LiftoffRegList pinned);
-  inline void AtomicStore(Register dst_addr, Register offset_reg,
-                          uint32_t offset_imm, LiftoffRegister src,
-                          StoreType type, LiftoffRegList pinned);
   inline void LoadCallerFrameSlot(LiftoffRegister, uint32_t caller_slot_idx,
                                   ValueType);
   inline void MoveStackValue(uint32_t dst_offset, uint32_t src_offset,
@@ -452,13 +446,13 @@ class LiftoffAssembler : public TurboAssembler {
   inline void Move(Register dst, Register src, ValueType);
   inline void Move(DoubleRegister dst, DoubleRegister src, ValueType);
 
-  inline void Spill(int offset, LiftoffRegister, ValueType);
-  inline void Spill(int offset, WasmValue);
-  inline void Fill(LiftoffRegister, int offset, ValueType);
+  inline void Spill(uint32_t offset, LiftoffRegister, ValueType);
+  inline void Spill(uint32_t offset, WasmValue);
+  inline void Fill(LiftoffRegister, uint32_t offset, ValueType);
   // Only used on 32-bit systems: Fill a register from a "half stack slot", i.e.
   // 4 bytes on the stack holding half of a 64-bit value.
-  inline void FillI64Half(Register, int offset, RegPairHalf);
-  inline void FillStackSlotsWithZero(int start, int size);
+  inline void FillI64Half(Register, uint32_t offset, RegPairHalf);
+  inline void FillStackSlotsWithZero(uint32_t start, uint32_t size);
 
   // i32 binops.
   inline void emit_i32_add(Register dst, Register lhs, Register rhs);
@@ -689,7 +683,6 @@ class LiftoffAssembler : public TurboAssembler {
   inline void AllocateStackSlot(Register addr, uint32_t size);
   inline void DeallocateStackSlot(uint32_t size);
 
-  inline void DebugBreak();
   ////////////////////////////////////
   // End of platform-specific part. //
   ////////////////////////////////////
@@ -697,12 +690,12 @@ class LiftoffAssembler : public TurboAssembler {
   uint32_t num_locals() const { return num_locals_; }
   void set_num_locals(uint32_t num_locals);
 
-  int GetTotalFrameSlotCount() const {
+  uint32_t GetTotalFrameSlotCount() const {
     // TODO(zhin): Temporary for migration from index to offset.
-    return ((max_used_spill_offset_ + kStackSlotSize - 1) / kStackSlotSize);
+    return ((num_used_spill_bytes_ + kStackSlotSize - 1) / kStackSlotSize);
   }
 
-  int GetTotalFrameSize() const { return max_used_spill_offset_; }
+  uint32_t GetTotalFrameSlotSize() const { return num_used_spill_bytes_; }
 
   ValueType local_type(uint32_t index) {
     DCHECK_GT(num_locals_, index);
@@ -742,7 +735,7 @@ class LiftoffAssembler : public TurboAssembler {
   static_assert(sizeof(ValueType) == 1,
                 "Reconsider this inlining if ValueType gets bigger");
   CacheState cache_state_;
-  int max_used_spill_offset_ = StaticStackFrameSize();
+  uint32_t num_used_spill_bytes_ = 0;
   LiftoffBailoutReason bailout_reason_ = kSuccess;
   const char* bailout_detail_ = nullptr;
 

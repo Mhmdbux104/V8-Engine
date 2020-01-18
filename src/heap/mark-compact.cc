@@ -500,10 +500,6 @@ bool MarkCompactCollector::StartCompaction() {
 }
 
 void MarkCompactCollector::StartMarking() {
-  if (FLAG_concurrent_marking || FLAG_parallel_marking) {
-    heap_->new_space()->ResetOriginalTop();
-    heap_->new_lo_space()->ResetPendingObject();
-  }
   std::vector<Address> contexts;
   if (FLAG_stress_per_context_marking_worklist) {
     contexts = heap()->FindNativeContexts();
@@ -889,8 +885,6 @@ void MarkCompactCollector::VerifyMarking() {
 void MarkCompactCollector::Finish() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_FINISH);
 
-  SweepArrayBufferExtensions();
-
 #ifdef DEBUG
   heap()->VerifyCountersBeforeConcurrentSweeping();
 #endif
@@ -929,28 +923,6 @@ void MarkCompactCollector::Finish() {
     Deoptimizer::DeoptimizeMarkedCode(isolate());
     have_code_to_deoptimize_ = false;
   }
-}
-
-void MarkCompactCollector::SweepArrayBufferExtensions() {
-  if (!V8_ARRAY_BUFFER_EXTENSION_BOOL) return;
-  ArrayBufferExtension* current = heap_->array_buffer_extensions();
-  ArrayBufferExtension* last = nullptr;
-
-  while (current) {
-    ArrayBufferExtension* next = current->next();
-
-    if (!current->IsMarked()) {
-      delete current;
-    } else {
-      current->Unmark();
-      current->set_next(last);
-      last = current;
-    }
-
-    current = next;
-  }
-
-  heap_->set_array_buffer_extensions(last);
 }
 
 class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
@@ -1807,7 +1779,6 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
   HeapObject object;
   size_t bytes_processed = 0;
   bool is_per_context_mode = marking_worklists()->IsPerContextMode();
-  Isolate* isolate = heap()->isolate();
   while (marking_worklists()->Pop(&object) ||
          marking_worklists()->PopOnHold(&object)) {
     // Left trimming may result in grey or black filler objects on the marking
@@ -1832,10 +1803,10 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
                     kTrackNewlyDiscoveredObjects) {
       AddNewlyDiscovered(object);
     }
-    Map map = object.map(isolate);
+    Map map = object.map();
     if (is_per_context_mode) {
       Address context;
-      if (native_context_inferrer_.Infer(isolate, map, object, &context)) {
+      if (native_context_inferrer_.Infer(map, object, &context)) {
         marking_worklists()->SwitchToContext(context);
       }
     }

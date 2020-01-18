@@ -44,7 +44,7 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(Map map,
     return visitor->Visit##TypeName( \
         map, ConcreteVisitor::template Cast<TypeName>(object));
     TYPED_VISITOR_ID_LIST(CASE)
-    TORQUE_VISITOR_ID_LIST(CASE)
+    TQ_VISITOR_ID_LIST(CASE)
 #undef CASE
     case kVisitShortcutCandidate:
       return visitor->VisitShortcutCandidate(
@@ -118,7 +118,7 @@ TYPED_VISITOR_ID_LIST(VISIT)
     TypeName##BodyDescriptor::IterateBody(map, object, size, visitor);         \
     return static_cast<ResultType>(size);                                      \
   }
-TORQUE_VISITOR_ID_LIST(TQ_VISIT)
+TQ_VISITOR_ID_LIST(TQ_VISIT)
 #undef TQ_VISIT
 
 template <typename ResultType, typename ConcreteVisitor>

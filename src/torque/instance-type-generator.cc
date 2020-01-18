@@ -433,7 +433,7 @@ void ImplementationVisitor::GenerateInstanceTypes(
     header << only_declared_range_instance_types.str();
     header << "\n";
 
-    header << "// Instance types for non-extern Torque classes.\n";
+    header << "// Instance types for Torque-internal classes.\n";
     header << "#define TORQUE_INSTANCE_TYPES(V) \\\n";
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
@@ -444,8 +444,8 @@ void ImplementationVisitor::GenerateInstanceTypes(
     }
     header << "\n";
 
-    header << "// Map list macros for non-extern Torque classes.\n";
-    header << "#define TORQUE_NON_EXTERN_CLASS_LIST_GENERATOR(V, _) \\\n";
+    header << "// Map list macros for exported classes.\n";
+    header << "#define TORQUE_INTERNAL_CLASS_LIST_GENERATOR(V, _) \\\n";
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
       if (type->IsExtern()) continue;

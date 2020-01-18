@@ -17,7 +17,6 @@
 #include "src/builtins/accessors.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
-#include "src/common/globals.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/microtask-queue.h"
@@ -107,11 +106,6 @@ void Heap_MarkingBarrierSlow(HeapObject object, Address slot,
 
 void Heap_WriteBarrierForCodeSlow(Code host) {
   Heap::WriteBarrierForCodeSlow(host);
-}
-
-void Heap_MarkingBarrierForArrayBufferExtensionSlow(
-    HeapObject object, ArrayBufferExtension* extension) {
-  Heap::MarkingBarrierForArrayBufferExtensionSlow(object, extension);
 }
 
 void Heap_GenerationalBarrierForCodeSlow(Code host, RelocInfo* rinfo,
@@ -1520,11 +1514,6 @@ bool Heap::CollectGarbage(AllocationSpace space,
                               new_lo_space()->Size())) {
     InvokeNearHeapLimitCallback();
   }
-
-  // Filter on-stack reference below this method.
-  isolate()
-      ->global_handles()
-      ->CleanupOnStackReferencesBelowCurrentStackPosition();
 
   // Ensure that all pending phantom callbacks are invoked.
   isolate()->global_handles()->InvokeSecondPassPhantomCallbacks();
@@ -3790,18 +3779,6 @@ void Heap::RemoveNearHeapLimitCallback(v8::NearHeapLimitCallback callback,
   UNREACHABLE();
 }
 
-void Heap::ReleaseAllArrayBufferExtensions() {
-  ArrayBufferExtension* current = array_buffer_extensions_;
-
-  while (current) {
-    ArrayBufferExtension* next = current->next();
-    delete current;
-    current = next;
-  }
-
-  array_buffer_extensions_ = nullptr;
-}
-
 void Heap::AutomaticallyRestoreInitialHeapLimit(double threshold_percent) {
   initial_max_old_generation_size_threshold_ =
       initial_max_old_generation_size_ * threshold_percent;
@@ -4362,10 +4339,8 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
 
   isolate_->bootstrapper()->Iterate(v);
   v->Synchronize(VisitorSynchronization::kBootstrapper);
-  if (mode != VISIT_ONLY_STRONG_IGNORE_STACK) {
-    isolate_->Iterate(v);
-    v->Synchronize(VisitorSynchronization::kTop);
-  }
+  isolate_->Iterate(v);
+  v->Synchronize(VisitorSynchronization::kTop);
   Relocatable::Iterate(isolate_, v);
   v->Synchronize(VisitorSynchronization::kRelocatable);
   isolate_->debug()->Iterate(v);
@@ -4396,7 +4371,6 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
       // global handles need to be added manually.
       break;
     case VISIT_ONLY_STRONG:
-    case VISIT_ONLY_STRONG_IGNORE_STACK:
       isolate_->global_handles()->IterateStrongRoots(v);
       break;
     case VISIT_ALL_IN_SCAVENGE:
@@ -4503,10 +4477,6 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
       // This will cause more frequent GCs when stressing.
       max_semi_space_size_ = MB;
     }
-    // TODO(dinfuehr): Rounding to a power of 2 is not longer needed. Remove it.
-    max_semi_space_size_ =
-        static_cast<size_t>(base::bits::RoundUpToPowerOfTwo64(
-            static_cast<uint64_t>(max_semi_space_size_)));
     max_semi_space_size_ = Max(max_semi_space_size_, kMinSemiSpaceSize);
     max_semi_space_size_ = RoundDown<Page::kPageSize>(max_semi_space_size_);
   }
@@ -5225,20 +5195,6 @@ void Heap::NotifyOldGenerationExpansion() {
   }
 }
 
-void Heap::NotifyOffThreadSpaceMerged() {
-  // TODO(leszeks): Ideally we would do this check during off-thread page
-  // allocation too, to proactively do GC. We should also probably do this check
-  // before merging rather than after.
-  if (!CanExpandOldGeneration(0)) {
-    // TODO(leszeks): We should try to invoke the near-heap limit callback and
-    // do a last-resort GC first.
-    FatalProcessOutOfMemory("Failed to merge off-thread pages into heap.");
-  }
-  StartIncrementalMarkingIfAllocationLimitIsReached(
-      GCFlagsForIncrementalMarking(), kGCCallbackScheduleIdleGarbageCollection);
-  NotifyOldGenerationExpansion();
-}
-
 void Heap::SetEmbedderHeapTracer(EmbedderHeapTracer* tracer) {
   DCHECK_EQ(gc_state_, HeapState::NOT_IN_GC);
   local_embedder_heap_tracer()->SetRemoteTracer(tracer);
@@ -5289,8 +5245,6 @@ void Heap::TearDown() {
 
   // It's too late for Heap::Verify() here, as parts of the Isolate are
   // already gone by the time this is called.
-
-  ReleaseAllArrayBufferExtensions();
 
   UpdateMaximumCommitted();
 
@@ -6278,16 +6232,6 @@ void Heap::WriteBarrierForCodeSlow(Code code) {
     GenerationalBarrierForCode(code, it.rinfo(), it.rinfo()->target_object());
     MarkingBarrierForCode(code, it.rinfo(), it.rinfo()->target_object());
   }
-}
-
-void Heap::MarkingBarrierForArrayBufferExtensionSlow(
-    HeapObject object, ArrayBufferExtension* extension) {
-  if (V8_CONCURRENT_MARKING_BOOL || GetIsolateFromWritableObject(object)
-                                        ->heap()
-                                        ->incremental_marking()
-                                        ->marking_state()
-                                        ->IsBlack(object))
-    extension->Mark();
 }
 
 void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,

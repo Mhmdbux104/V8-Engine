@@ -905,7 +905,8 @@ namespace test {
     let it = slice.Iterator();
     let count: Smi = 0;
     while (true) {
-      const value = UnsafeCast<Smi>(it.Next() otherwise break);
+      let ref = it.Next() otherwise break;
+      const value = UnsafeCast<Smi>(* ref);
       check(value == count + 7);
       count++;
     }

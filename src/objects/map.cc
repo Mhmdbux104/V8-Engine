@@ -87,7 +87,7 @@ Map Map::GetStructMap(Isolate* isolate, InstanceType type) {
   case TYPE:                                   \
     map = ReadOnlyRoots(isolate).name##_map(); \
     break;
-    TORQUE_NON_EXTERN_CLASS_LIST_GENERATOR(MAKE_CASE, _)
+    TORQUE_INTERNAL_CLASS_LIST_GENERATOR(MAKE_CASE, _)
 #undef MAKE_CASE
     default:
       UNREACHABLE();
@@ -364,7 +364,7 @@ VisitorId Map::GetVisitorId(Map map) {
 #define MAKE_TQ_CASE(TYPE, Name) \
   case TYPE:                     \
     return kVisit##Name;
-      TORQUE_OBJECT_BODY_LIST(MAKE_TQ_CASE)
+      TQ_OBJECT_BODY_LIST(MAKE_TQ_CASE)
 #undef MAKE_TQ_CASE
 
     default:

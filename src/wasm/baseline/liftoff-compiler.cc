@@ -116,7 +116,7 @@ compiler::CallDescriptor* GetLoweredCallDescriptor(
 }
 
 constexpr ValueType kSupportedTypesArr[] = {kWasmI32, kWasmI64, kWasmF32,
-                                            kWasmF64, kWasmS128};
+                                            kWasmF64};
 constexpr Vector<const ValueType> kSupportedTypes =
     ArrayVector(kSupportedTypesArr);
 
@@ -159,16 +159,13 @@ class DebugSideTableBuilder {
    public:
     explicit EntryBuilder(
         int pc_offset, std::vector<ValueType> stack_types,
-        std::vector<int> stack_offsets,
         std::vector<DebugSideTable::Entry::Constant> constants)
         : pc_offset_(pc_offset),
           stack_types_(std::move(stack_types)),
-          stack_offsets_(std::move(stack_offsets)),
           constants_(std::move(constants)) {}
 
     DebugSideTable::Entry ToTableEntry() const {
       return DebugSideTable::Entry{pc_offset_, std::move(stack_types_),
-                                   std::move(stack_offsets_),
                                    std::move(constants_)};
     }
 
@@ -178,7 +175,6 @@ class DebugSideTableBuilder {
    private:
     int pc_offset_;
     std::vector<ValueType> stack_types_;
-    std::vector<int> stack_offsets_;
     std::vector<DebugSideTable::Entry::Constant> constants_;
   };
 
@@ -193,11 +189,6 @@ class DebugSideTableBuilder {
     for (int i = 0; i < stack_height_without_locals; ++i) {
       stack_types[i] = stack_state[num_locals + i].type();
     }
-    // Record stack offsets.
-    std::vector<int> stack_offsets(stack_height_without_locals);
-    for (int i = 0; i < stack_height_without_locals; ++i) {
-      stack_offsets[i] = stack_state[num_locals + i].offset();
-    }
     // Record all constants on the locals and stack.
     std::vector<DebugSideTable::Entry::Constant> constants;
     for (int idx = 0; idx < stack_height; ++idx) {
@@ -205,14 +196,11 @@ class DebugSideTableBuilder {
       if (slot.is_const()) constants.push_back({idx, slot.i32_const()});
     }
     entries_.emplace_back(pc_offset, std::move(stack_types),
-                          std::move(stack_offsets), std::move(constants));
+                          std::move(constants));
     return &entries_.back();
   }
 
-  void AddLocalType(ValueType type, int stack_offset) {
-    local_types_.push_back(type);
-    local_stack_offsets_.push_back(stack_offset);
-  }
+  void AddLocalType(ValueType type) { local_types_.push_back(type); }
 
   DebugSideTable GenerateDebugSideTable() {
     std::vector<DebugSideTable::Entry> table_entries;
@@ -222,14 +210,11 @@ class DebugSideTableBuilder {
               [](DebugSideTable::Entry& a, DebugSideTable::Entry& b) {
                 return a.pc_offset() < b.pc_offset();
               });
-    return DebugSideTable{std::move(local_types_),
-                          std::move(local_stack_offsets_),
-                          std::move(table_entries)};
+    return DebugSideTable{std::move(local_types_), std::move(table_entries)};
   }
 
  private:
   std::vector<ValueType> local_types_;
-  std::vector<int> local_stack_offsets_;
   std::list<EntryBuilder> entries_;
 };
 
@@ -394,6 +379,11 @@ class LiftoffCompiler {
       ValueType type = decoder->GetLocalType(i);
       __ set_local_type(i, type);
     }
+    if (V8_UNLIKELY(debug_sidetable_builder_)) {
+      for (int i = 0; i < num_locals; ++i) {
+        debug_sidetable_builder_->AddLocalType(__ local_type(i));
+      }
+    }
   }
 
   // Returns the number of inputs processed (1 or 2).
@@ -426,12 +416,7 @@ class LiftoffCompiler {
                                           : kLiftoffAssemblerFpCacheRegs;
         if (cache_regs & (1ULL << reg_code)) {
           // This is a cache register, just use it.
-          if (kNeedS128RegPair && rc == kFpRegPair) {
-            in_reg =
-                LiftoffRegister::ForFpPair(DoubleRegister::from_code(reg_code));
-          } else {
-            in_reg = LiftoffRegister::from_code(rc, reg_code);
-          }
+          in_reg = LiftoffRegister::from_code(rc, reg_code);
         } else {
           // Move to a cache register (spill one if necessary).
           // Note that we cannot create a {LiftoffRegister} for reg_code, since
@@ -439,11 +424,7 @@ class LiftoffCompiler {
           in_reg = __ GetUnusedRegister(rc, pinned);
           if (rc == kGpReg) {
             __ Move(in_reg.gp(), Register::from_code(reg_code), lowered_type);
-          } else if (kNeedS128RegPair && rc == kFpRegPair) {
-            __ Move(in_reg.low_fp(), DoubleRegister::from_code(reg_code),
-                    lowered_type);
           } else {
-            DCHECK_EQ(kFpReg, rc);
             __ Move(in_reg.fp(), DoubleRegister::from_code(reg_code),
                     lowered_type);
           }
@@ -530,7 +511,7 @@ class LiftoffCompiler {
     for (uint32_t param_idx = 0; param_idx < num_params; ++param_idx) {
       input_idx += ProcessParameter(__ local_type(param_idx), input_idx);
     }
-    int params_size = __ TopSpillOffset();
+    uint32_t params_size = __ TopSpillOffset();
     DCHECK_EQ(input_idx, descriptor_->InputCount());
 
     // Initialize locals beyond parameters.
@@ -540,7 +521,7 @@ class LiftoffCompiler {
         ValueType type = decoder->GetLocalType(param_idx);
         __ PushStack(type);
       }
-      int spill_size = __ TopSpillOffset() - params_size;
+      uint32_t spill_size = __ TopSpillOffset();
       __ FillStackSlotsWithZero(params_size, spill_size);
     } else {
       for (uint32_t param_idx = num_params; param_idx < __ num_locals();
@@ -550,18 +531,11 @@ class LiftoffCompiler {
       }
     }
 
-    DCHECK_EQ(__ num_locals(), __ cache_state()->stack_height());
-
-    // Register local types and stack offsets for the debug side table.
-    if (V8_UNLIKELY(debug_sidetable_builder_)) {
-      for (uint32_t i = 0; i < __ num_locals(); ++i) {
-        debug_sidetable_builder_->AddLocalType(
-            __ local_type(i), __ cache_state()->stack_state[i].offset());
-      }
-    }
     // The function-prologue stack check is associated with position 0, which
     // is never a position of any instruction in the function.
     StackCheck(0);
+
+    DCHECK_EQ(__ num_locals(), __ cache_state()->stack_height());
   }
 
   void GenerateOutOfLineCode(OutOfLineCode* ool) {
@@ -614,7 +588,7 @@ class LiftoffCompiler {
       GenerateOutOfLineCode(&ool);
     }
     __ PatchPrepareStackFrame(pc_offset_stack_frame_construction_,
-                              __ GetTotalFrameSize());
+                              __ GetTotalFrameSlotSize());
     __ FinishCode();
     safepoint_table_builder_.Emit(&asm_, __ GetTotalFrameSlotCount());
     __ MaybeEmitOutOfLineConstantPool();
@@ -1690,17 +1664,14 @@ class LiftoffCompiler {
     return out_of_line_code_.back().label.get();
   }
 
-  enum ForceCheck : bool { kDoForceCheck = true, kDontForceCheck = false };
-
   // Returns true if the memory access is statically known to be out of bounds
   // (a jump to the trap was generated then); return false otherwise.
   bool BoundsCheckMem(FullDecoder* decoder, uint32_t access_size,
-                      uint32_t offset, Register index, LiftoffRegList pinned,
-                      ForceCheck force_check) {
+                      uint32_t offset, Register index, LiftoffRegList pinned) {
     const bool statically_oob =
         !base::IsInBounds(offset, access_size, env_->max_memory_size);
 
-    if (!force_check && !statically_oob &&
+    if (!statically_oob &&
         (FLAG_wasm_no_bounds_checks || env_->use_trap_handler)) {
       return false;
     }
@@ -1720,6 +1691,9 @@ class LiftoffCompiler {
       }
       return true;
     }
+
+    DCHECK(!env_->use_trap_handler);
+    DCHECK(!FLAG_wasm_no_bounds_checks);
 
     uint64_t end_offset = uint64_t{offset} + access_size - 1u;
 
@@ -1754,31 +1728,6 @@ class LiftoffCompiler {
                       LiftoffAssembler::kWasmIntPtr, index,
                       effective_size_reg.gp());
     return false;
-  }
-
-  void AlignmentCheckMem(FullDecoder* decoder, uint32_t access_size,
-                         uint32_t offset, Register index,
-                         LiftoffRegList pinned) {
-    Label* trap_label = AddOutOfLineTrap(
-        decoder->position(), WasmCode::kThrowWasmTrapUnalignedAccess, 0);
-    Register address = __ GetUnusedRegister(kGpReg, pinned).gp();
-
-    const uint32_t align_mask = access_size - 1;
-    if ((offset & align_mask) == 0) {
-      // If {offset} is aligned, we can produce faster code.
-
-      // TODO(ahaas): On Intel, the "test" instruction implicitly computes the
-      // AND of two operands. We could introduce a new variant of
-      // {emit_cond_jump} to use the "test" instruction without the "and" here.
-      // Then we can also avoid using the temp register here.
-      __ emit_i32_and(address, index, align_mask);
-      __ emit_cond_jump(kUnequal, trap_label, kWasmI32, address);
-      return;
-    }
-    __ emit_i32_add(address, index, offset);
-    __ emit_i32_and(address, address, align_mask);
-
-    __ emit_cond_jump(kUnequal, trap_label, kWasmI32, address);
   }
 
   void TraceMemoryOperation(bool is_store, MachineRepresentation rep,
@@ -1854,8 +1803,7 @@ class LiftoffCompiler {
       return;
     LiftoffRegList pinned;
     Register index = pinned.set(__ PopToRegister()).gp();
-    if (BoundsCheckMem(decoder, type.size(), imm.offset, index, pinned,
-                       kDontForceCheck)) {
+    if (BoundsCheckMem(decoder, type.size(), imm.offset, index, pinned)) {
       return;
     }
     uint32_t offset = imm.offset;
@@ -1895,8 +1843,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister value = pinned.set(__ PopToRegister());
     Register index = pinned.set(__ PopToRegister(pinned)).gp();
-    if (BoundsCheckMem(decoder, type.size(), imm.offset, index, pinned,
-                       kDontForceCheck)) {
+    if (BoundsCheckMem(decoder, type.size(), imm.offset, index, pinned)) {
       return;
     }
     uint32_t offset = imm.offset;
@@ -2198,101 +2145,10 @@ class LiftoffCompiler {
                      uint32_t depth, Vector<Value> values) {
     unsupported(decoder, kExceptionHandling, "br_on_exn");
   }
-
-  void AtomicStoreMem(FullDecoder* decoder, StoreType type,
-                      const MemoryAccessImmediate<validate>& imm) {
-    LiftoffRegList pinned;
-    LiftoffRegister value = pinned.set(__ PopToRegister());
-    Register index = pinned.set(__ PopToRegister(pinned)).gp();
-    if (BoundsCheckMem(decoder, type.size(), imm.offset, index, pinned,
-                       kDoForceCheck)) {
-      return;
-    }
-    AlignmentCheckMem(decoder, type.size(), imm.offset, index, pinned);
-    uint32_t offset = imm.offset;
-    index = AddMemoryMasking(index, &offset, &pinned);
-    DEBUG_CODE_COMMENT("Atomic store to memory");
-    Register addr = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    LOAD_INSTANCE_FIELD(addr, MemoryStart, kSystemPointerSize);
-    LiftoffRegList outer_pinned;
-    if (FLAG_trace_wasm_memory) outer_pinned.set(index);
-    __ AtomicStore(addr, index, offset, value, type, outer_pinned);
-    if (FLAG_trace_wasm_memory) {
-      TraceMemoryOperation(true, type.mem_rep(), index, offset,
-                           decoder->position());
-    }
-  }
-
-  void AtomicLoadMem(FullDecoder* decoder, LoadType type,
-                     const MemoryAccessImmediate<validate>& imm) {
-    ValueType value_type = type.value_type();
-    LiftoffRegList pinned;
-    Register index = pinned.set(__ PopToRegister()).gp();
-    if (BoundsCheckMem(decoder, type.size(), imm.offset, index, pinned,
-                       kDoForceCheck)) {
-      return;
-    }
-    AlignmentCheckMem(decoder, type.size(), imm.offset, index, pinned);
-    uint32_t offset = imm.offset;
-    index = AddMemoryMasking(index, &offset, &pinned);
-    DEBUG_CODE_COMMENT("Atomic load from memory");
-    Register addr = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    LOAD_INSTANCE_FIELD(addr, MemoryStart, kSystemPointerSize);
-    RegClass rc = reg_class_for(value_type);
-    LiftoffRegister value = pinned.set(__ GetUnusedRegister(rc, pinned));
-    __ AtomicLoad(value, addr, index, offset, type, pinned);
-    __ PushRegister(value_type, value);
-
-    if (FLAG_trace_wasm_memory) {
-      TraceMemoryOperation(false, type.mem_type().representation(), index,
-                           offset, decoder->position());
-    }
-  }
-
-#define ATOMIC_STORE_LIST(V)        \
-  V(I32AtomicStore, kI32Store)      \
-  V(I64AtomicStore, kI64Store)      \
-  V(I32AtomicStore8U, kI32Store8)   \
-  V(I32AtomicStore16U, kI32Store16) \
-  V(I64AtomicStore8U, kI64Store8)   \
-  V(I64AtomicStore16U, kI64Store16) \
-  V(I64AtomicStore32U, kI64Store32)
-
-#define ATOMIC_LOAD_LIST(V)        \
-  V(I32AtomicLoad, kI32Load)       \
-  V(I64AtomicLoad, kI64Load)       \
-  V(I32AtomicLoad8U, kI32Load8U)   \
-  V(I32AtomicLoad16U, kI32Load16U) \
-  V(I64AtomicLoad8U, kI64Load8U)   \
-  V(I64AtomicLoad16U, kI64Load16U) \
-  V(I64AtomicLoad32U, kI64Load32U)
-
   void AtomicOp(FullDecoder* decoder, WasmOpcode opcode, Vector<Value> args,
                 const MemoryAccessImmediate<validate>& imm, Value* result) {
-    switch (opcode) {
-#define ATOMIC_STORE_OP(name, type)                \
-  case wasm::kExpr##name:                          \
-    AtomicStoreMem(decoder, StoreType::type, imm); \
-    break;
-
-      ATOMIC_STORE_LIST(ATOMIC_STORE_OP)
-#undef ATOMIC_STORE_OP
-
-#define ATOMIC_LOAD_OP(name, type)               \
-  case wasm::kExpr##name:                        \
-    AtomicLoadMem(decoder, LoadType::type, imm); \
-    break;
-
-      ATOMIC_LOAD_LIST(ATOMIC_LOAD_OP)
-#undef ATOMIC_LOAD_OP
-      default:
-        unsupported(decoder, kAtomics, "atomicop");
-    }
+    unsupported(decoder, kAtomics, "atomicop");
   }
-
-#undef ATOMIC_STORE_LIST
-#undef ATOMIC_LOAD_LIST
-
   void AtomicFence(FullDecoder* decoder) {
     unsupported(decoder, kAtomics, "atomic.fence");
   }

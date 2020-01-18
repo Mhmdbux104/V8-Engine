@@ -39,7 +39,11 @@ namespace liftoff {
 
 constexpr int32_t kInstanceOffset = 2 * kSystemPointerSize;
 
-inline MemOperand GetHalfStackSlot(int offset, RegPairHalf half) {
+inline int GetStackSlotOffset(uint32_t offset) {
+  return kInstanceOffset + offset;
+}
+
+inline MemOperand GetHalfStackSlot(uint32_t offset, RegPairHalf half) {
   int32_t half_offset =
       half == kLowWord ? 0 : LiftoffAssembler::kStackSlotSize / 2;
   return MemOperand(fp, -kInstanceOffset - offset + half_offset);
@@ -52,7 +56,7 @@ int LiftoffAssembler::PrepareStackFrame() {
   return 0;
 }
 
-void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
+void LiftoffAssembler::PatchPrepareStackFrame(int offset, uint32_t spill_size) {
   bailout(kUnsupportedArchitecture, "PatchPrepareStackFrame");
 }
 
@@ -60,28 +64,8 @@ void LiftoffAssembler::FinishCode() { EmitConstantPool(); }
 
 void LiftoffAssembler::AbortCompilation() { FinishCode(); }
 
-// static
-constexpr int LiftoffAssembler::StaticStackFrameSize() {
-  return liftoff::kInstanceOffset;
-}
-
-int LiftoffAssembler::SlotSizeForType(ValueType type) {
-  switch (type) {
-    case kWasmS128:
-      return ValueTypes::ElementSizeInBytes(type);
-    default:
-      return kStackSlotSize;
-  }
-}
-
-bool LiftoffAssembler::NeedsAlignment(ValueType type) {
-  switch (type) {
-    case kWasmS128:
-      return true;
-    default:
-      // No alignment because all other types are kStackSlotSize.
-      return false;
-  }
+uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
+  return kStackSlotSize;
 }
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
@@ -128,18 +112,6 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   bailout(kUnsupportedArchitecture, "Store");
 }
 
-void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
-                                  Register offset_reg, uint32_t offset_imm,
-                                  LoadType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicLoad");
-}
-
-void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
-                                   uint32_t offset_imm, LiftoffRegister src,
-                                   StoreType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicStore");
-}
-
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueType type) {
@@ -160,23 +132,25 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
   bailout(kUnsupportedArchitecture, "Move DoubleRegister");
 }
 
-void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueType type) {
+void LiftoffAssembler::Spill(uint32_t offset, LiftoffRegister reg,
+                             ValueType type) {
   bailout(kUnsupportedArchitecture, "Spill register");
 }
 
-void LiftoffAssembler::Spill(int offset, WasmValue value) {
+void LiftoffAssembler::Spill(uint32_t offset, WasmValue value) {
   bailout(kUnsupportedArchitecture, "Spill value");
 }
 
-void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueType type) {
+void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
+                            ValueType type) {
   bailout(kUnsupportedArchitecture, "Fill");
 }
 
-void LiftoffAssembler::FillI64Half(Register, int offset, RegPairHalf) {
+void LiftoffAssembler::FillI64Half(Register, uint32_t offset, RegPairHalf) {
   bailout(kUnsupportedArchitecture, "FillI64Half");
 }
 
-void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
+void LiftoffAssembler::FillStackSlotsWithZero(uint32_t start, uint32_t size) {
   DCHECK_LT(0, size);
   DCHECK_EQ(0, size % 4);
   RecordUsedSpillOffset(start + size);
@@ -189,7 +163,7 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
   if (size <= 36) {
     // Special straight-line code for up to nine words. Generates one
     // instruction per word.
-    for (int offset = 4; offset <= size; offset += 4) {
+    for (uint32_t offset = 4; offset <= size; offset += 4) {
       StoreP(r0, liftoff::GetHalfStackSlot(start + offset, kLowWord));
     }
   } else {
@@ -197,8 +171,8 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
     // Use r4 for start address (inclusive), r5 for end address (exclusive).
     push(r4);
     push(r5);
-    subi(r4, fp, Operand(start + size));
-    subi(r5, fp, Operand(start));
+    subi(r4, fp, Operand(liftoff::GetStackSlotOffset(start + size)));
+    subi(r5, fp, Operand(liftoff::GetStackSlotOffset(start)));
 
     Label loop;
     bind(&loop);
@@ -540,8 +514,6 @@ void LiftoffAssembler::AllocateStackSlot(Register addr, uint32_t size) {
 void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
   bailout(kUnsupportedArchitecture, "DeallocateStackSlot");
 }
-
-void LiftoffAssembler::DebugBreak() { stop(); }
 
 void LiftoffStackSlots::Construct() {
   asm_->bailout(kUnsupportedArchitecture, "LiftoffStackSlots::Construct");

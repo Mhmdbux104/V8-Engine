@@ -12,7 +12,6 @@
 #include "src/execution/messages.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
-#include "src/heap/factory-base.h"
 #include "src/heap/heap.h"
 #include "src/objects/code.h"
 #include "src/objects/dictionary.h"
@@ -106,25 +105,9 @@ enum FunctionMode {
       kWithReadonlyPrototypeBit | kWithNameBit,
 };
 
-class Factory;
-
-template <>
-struct FactoryTraits<Factory> {
-  template <typename T>
-  using HandleType = Handle<T>;
-  template <typename T>
-  using MaybeHandleType = v8::internal::MaybeHandle<T>;
-};
-
 // Interface for handle based allocation.
-class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
+class V8_EXPORT_PRIVATE Factory {
  public:
-  inline ReadOnlyRoots read_only_roots();
-  template <typename T>
-  Handle<T> MakeHandle(T obj) {
-    return handle(obj, isolate());
-  }
-
 #include "torque-generated/factory-tq.h"
 
   Handle<Oddball> NewOddball(Handle<Map> map, const char* to_string,
@@ -244,9 +227,6 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // Create a pre-tenured empty AccessorPair.
   Handle<AccessorPair> NewAccessorPair();
 
-  // Create a new PropertyDescriptorObject struct.
-  Handle<PropertyDescriptorObject> NewPropertyDescriptorObject();
-
   // Finds the internalized copy for string in the string table.
   // If not found, a new string is added to the table and returned.
   Handle<String> InternalizeUtf8String(const Vector<const char>& str);
@@ -330,6 +310,18 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<JSStringIterator> NewJSStringIterator(Handle<String> string);
 
+  Handle<String> NewOneByteInternalizedString(const Vector<const uint8_t>& str,
+                                              uint32_t hash_field);
+
+  Handle<SeqOneByteString> AllocateRawOneByteInternalizedString(
+      int length, uint32_t hash_field);
+
+  Handle<String> NewTwoByteInternalizedString(const Vector<const uc16>& str,
+                                              uint32_t hash_field);
+
+  Handle<SeqTwoByteString> AllocateRawTwoByteInternalizedString(
+      int length, uint32_t hash_field);
+
   Handle<String> NewInternalizedStringImpl(Handle<String> string, int chars,
                                            uint32_t hash_field);
 
@@ -343,9 +335,25 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   template <class StringClass>
   Handle<StringClass> InternalizeExternalString(Handle<String> string);
 
+  // Allocates and partially initializes an one-byte or two-byte String. The
+  // characters of the string are uninitialized. Currently used in regexp code
+  // only, where they are pretenured.
+  V8_WARN_UNUSED_RESULT MaybeHandle<SeqOneByteString> NewRawOneByteString(
+      int length, AllocationType allocation = AllocationType::kYoung);
+  V8_WARN_UNUSED_RESULT MaybeHandle<SeqTwoByteString> NewRawTwoByteString(
+      int length, AllocationType allocation = AllocationType::kYoung);
+
   // Creates a single character string where the character has given code.
   // A cache is used for Latin1 codes.
   Handle<String> LookupSingleCharacterStringFromCode(uint16_t code);
+
+  // Create a new cons string object which consists of a pair of strings.
+  V8_WARN_UNUSED_RESULT MaybeHandle<String> NewConsString(Handle<String> left,
+                                                          Handle<String> right);
+
+  V8_WARN_UNUSED_RESULT Handle<String> NewConsString(Handle<String> left,
+                                                     Handle<String> right,
+                                                     int length, bool one_byte);
 
   // Create or lookup a single characters tring made up of a utf16 surrogate
   // pair.
@@ -773,24 +781,24 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<BytecodeArray> CopyBytecodeArray(Handle<BytecodeArray>);
 
   // Interface for creating error objects.
-  Handle<JSObject> NewError(Handle<JSFunction> constructor,
-                            Handle<String> message);
+  Handle<Object> NewError(Handle<JSFunction> constructor,
+                          Handle<String> message);
 
   Handle<Object> NewInvalidStringLengthError();
 
   inline Handle<Object> NewURIError();
 
-  Handle<JSObject> NewError(Handle<JSFunction> constructor,
-                            MessageTemplate template_index,
-                            Handle<Object> arg0 = Handle<Object>(),
-                            Handle<Object> arg1 = Handle<Object>(),
-                            Handle<Object> arg2 = Handle<Object>());
+  Handle<Object> NewError(Handle<JSFunction> constructor,
+                          MessageTemplate template_index,
+                          Handle<Object> arg0 = Handle<Object>(),
+                          Handle<Object> arg1 = Handle<Object>(),
+                          Handle<Object> arg2 = Handle<Object>());
 
-#define DECLARE_ERROR(NAME)                                          \
-  Handle<JSObject> New##NAME(MessageTemplate template_index,         \
-                             Handle<Object> arg0 = Handle<Object>(), \
-                             Handle<Object> arg1 = Handle<Object>(), \
-                             Handle<Object> arg2 = Handle<Object>());
+#define DECLARE_ERROR(NAME)                                        \
+  Handle<Object> New##NAME(MessageTemplate template_index,         \
+                           Handle<Object> arg0 = Handle<Object>(), \
+                           Handle<Object> arg1 = Handle<Object>(), \
+                           Handle<Object> arg2 = Handle<Object>());
   DECLARE_ERROR(Error)
   DECLARE_ERROR(EvalError)
   DECLARE_ERROR(RangeError)
@@ -1000,19 +1008,6 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   };
 
  private:
-  friend class FactoryBase<Factory>;
-
-  // ------
-  // Customization points for FactoryBase
-  HeapObject AllocateRaw(int size, AllocationType allocation,
-                         AllocationAlignment alignment = kWordAligned);
-  template <typename T>
-  inline MaybeHandle<T> Throw(Handle<Object> exception);
-  [[noreturn]] void FatalProcessOutOfHeapMemory(const char* location);
-  bool CanAllocateInReadOnlySpace();
-  bool EmptyStringRootIsInitialized();
-  // ------
-
   Isolate* isolate() {
     // Downcast to the privately inherited sub-class using c-style casts to
     // avoid undefined behavior (as static_cast cannot cast across private
@@ -1021,6 +1016,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     return (Isolate*)this;  // NOLINT(readability/casting)
   }
 
+  HeapObject AllocateRawWithImmortalMap(
+      int size, AllocationType allocation, Map map,
+      AllocationAlignment alignment = kWordAligned);
   HeapObject AllocateRawWithAllocationSite(
       Handle<Map> map, AllocationType allocation,
       Handle<AllocationSite> allocation_site);
@@ -1067,8 +1065,6 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   MaybeHandle<String> NewStringFromTwoByte(const uc16* string, int length,
                                            AllocationType allocation);
-
-  Handle<String> MakeOrFindTwoCharacterString(uint16_t c1, uint16_t c2);
 
   // Attempt to find the number in a small cache.  If we finds it, return
   // the string representation of the number.  Otherwise return undefined.

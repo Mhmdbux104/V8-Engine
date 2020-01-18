@@ -39,11 +39,20 @@ namespace liftoff {
 //  -----+--------------------+  <-- stack ptr (sp)
 //
 
-constexpr int kInstanceOffset = 2 * kSystemPointerSize;
+constexpr int32_t kInstanceOffset = 2 * kSystemPointerSize;
+constexpr int32_t kConstantStackSpace = 0;
 
-inline MemOperand GetStackSlot(int offset) { return MemOperand(fp, -offset); }
+inline int GetStackSlotOffset(uint32_t offset) {
+  return kInstanceOffset + offset;
+}
 
-inline MemOperand GetInstanceOperand() { return GetStackSlot(kInstanceOffset); }
+inline MemOperand GetStackSlot(uint32_t offset) {
+  return MemOperand(fp, -GetStackSlotOffset(offset));
+}
+
+inline MemOperand GetInstanceOperand() {
+  return MemOperand(fp, -kInstanceOffset);
+}
 
 inline CPURegister GetRegFromType(const LiftoffRegister& reg, ValueType type) {
   switch (type) {
@@ -55,8 +64,6 @@ inline CPURegister GetRegFromType(const LiftoffRegister& reg, ValueType type) {
       return reg.fp().S();
     case kWasmF64:
       return reg.fp().D();
-    case kWasmS128:
-      return reg.fp().Q();
     default:
       UNREACHABLE();
   }
@@ -69,7 +76,7 @@ inline CPURegList PadRegList(RegList list) {
 
 inline CPURegList PadVRegList(RegList list) {
   if ((base::bits::CountPopulation(list) & 1) != 0) list |= fp_scratch.bit();
-  return CPURegList(CPURegister::kVRegister, kQRegSizeInBits, list);
+  return CPURegList(CPURegister::kVRegister, kDRegSizeInBits, list);
 }
 
 inline CPURegister AcquireByType(UseScratchRegisterScope* temps,
@@ -113,18 +120,19 @@ int LiftoffAssembler::PrepareStackFrame() {
   return offset;
 }
 
-void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
+void LiftoffAssembler::PatchPrepareStackFrame(int offset, uint32_t spill_size) {
   static_assert(kStackSlotSize == kXRegSize,
                 "kStackSlotSize must equal kXRegSize");
+  uint32_t bytes = liftoff::kConstantStackSpace + spill_size;
   // The stack pointer is required to be quadword aligned.
   // Misalignment will cause a stack alignment fault.
-  frame_size = RoundUp(frame_size, kQuadWordSizeInBytes);
-  if (!IsImmAddSub(frame_size)) {
+  bytes = RoundUp(bytes, kQuadWordSizeInBytes);
+  if (!IsImmAddSub(bytes)) {
     // Round the stack to a page to try to fit a add/sub immediate.
-    frame_size = RoundUp(frame_size, 0x1000);
-    if (!IsImmAddSub(frame_size)) {
+    bytes = RoundUp(bytes, 0x1000);
+    if (!IsImmAddSub(bytes)) {
       // Stack greater than 4M! Because this is a quite improbable case, we
-      // just fallback to TurboFan.
+      // just fallback to Turbofan.
       bailout(kOtherReason, "Stack too big");
       return;
     }
@@ -133,7 +141,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
   // When using the simulator, deal with Liftoff which allocates the stack
   // before checking it.
   // TODO(arm): Remove this when the stack check mechanism will be updated.
-  if (frame_size > KB / 2) {
+  if (bytes > KB / 2) {
     bailout(kOtherReason,
             "Stack limited to 512 bytes to avoid a bug in StackCheck");
     return;
@@ -142,7 +150,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
   PatchingAssembler patching_assembler(AssemblerOptions{},
                                        buffer_start_ + offset, 1);
 #if V8_OS_WIN
-  if (frame_size > kStackPageSize) {
+  if (bytes > kStackPageSize) {
     // Generate OOL code (at the end of the function, where the current
     // assembler is pointing) to do the explicit stack limit check (see
     // https://docs.microsoft.com/en-us/previous-versions/visualstudio/
@@ -153,7 +161,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
     patching_assembler.b(ool_offset >> kInstrSizeLog2);
 
     // Now generate the OOL code.
-    Claim(frame_size, 1);
+    Claim(bytes, 1);
     // Jump back to the start of the function (from {pc_offset()} to {offset +
     // kInstrSize}).
     int func_start_offset = offset + kInstrSize - pc_offset();
@@ -161,19 +169,14 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
     return;
   }
 #endif
-  patching_assembler.PatchSubSp(frame_size);
+  patching_assembler.PatchSubSp(bytes);
 }
 
 void LiftoffAssembler::FinishCode() { ForceConstantPoolEmissionWithoutJump(); }
 
 void LiftoffAssembler::AbortCompilation() { AbortedCodeGeneration(); }
 
-// static
-constexpr int LiftoffAssembler::StaticStackFrameSize() {
-  return liftoff::kInstanceOffset;
-}
-
-int LiftoffAssembler::SlotSizeForType(ValueType type) {
+uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
   // TODO(zhin): Unaligned access typically take additional cycles, we should do
   // some performance testing to see how big an effect it will take.
   switch (type) {
@@ -296,9 +299,6 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     case LoadType::kF64Load:
       Ldr(dst.fp().D(), src_op);
       break;
-    case LoadType::kS128Load:
-      Ldr(dst.fp().Q(), src_op);
-      break;
     default:
       UNREACHABLE();
   }
@@ -342,18 +342,6 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   }
 }
 
-void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
-                                  Register offset_reg, uint32_t offset_imm,
-                                  LoadType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicLoad");
-}
-
-void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
-                                   uint32_t offset_imm, LiftoffRegister src,
-                                   StoreType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicStore");
-}
-
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueType type) {
@@ -382,21 +370,20 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
                             ValueType type) {
   if (type == kWasmF32) {
     Fmov(dst.S(), src.S());
-  } else if (type == kWasmF64) {
-    Fmov(dst.D(), src.D());
   } else {
-    DCHECK_EQ(kWasmS128, type);
-    Fmov(dst.Q(), src.Q());
+    DCHECK_EQ(kWasmF64, type);
+    Fmov(dst.D(), src.D());
   }
 }
 
-void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueType type) {
+void LiftoffAssembler::Spill(uint32_t offset, LiftoffRegister reg,
+                             ValueType type) {
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   Str(liftoff::GetRegFromType(reg, type), dst);
 }
 
-void LiftoffAssembler::Spill(int offset, WasmValue value) {
+void LiftoffAssembler::Spill(uint32_t offset, WasmValue value) {
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   UseScratchRegisterScope temps(this);
@@ -425,21 +412,22 @@ void LiftoffAssembler::Spill(int offset, WasmValue value) {
   Str(src, dst);
 }
 
-void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueType type) {
+void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
+                            ValueType type) {
   MemOperand src = liftoff::GetStackSlot(offset);
   Ldr(liftoff::GetRegFromType(reg, type), src);
 }
 
-void LiftoffAssembler::FillI64Half(Register, int offset, RegPairHalf) {
+void LiftoffAssembler::FillI64Half(Register, uint32_t offset, RegPairHalf) {
   UNREACHABLE();
 }
 
-void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
+void LiftoffAssembler::FillStackSlotsWithZero(uint32_t start, uint32_t size) {
   DCHECK_LT(0, size);
   DCHECK_EQ(0, size % 4);
   RecordUsedSpillOffset(start + size);
 
-  int max_stp_offset = -start - size;
+  int max_stp_offset = -liftoff::GetStackSlotOffset(start + size);
   if (size <= 12 * kStackSlotSize &&
       IsImmLSPair(max_stp_offset, kXRegSizeLog2)) {
     // Special straight-line code for up to 12 slots. Generates one
@@ -472,7 +460,7 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
     UseScratchRegisterScope temps(this);
     Register address_reg = temps.AcquireX();
     // This {Sub} might use another temp register if the offset is too large.
-    Sub(address_reg, fp, start + size);
+    Sub(address_reg, fp, liftoff::GetStackSlotOffset(start + size));
     Register count_reg = temps.AcquireX();
     Mov(count_reg, size / 4);
 
@@ -1144,8 +1132,6 @@ void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
   size = RoundUp(size, kQuadWordSizeInBytes);
   Drop(size, 1);
 }
-
-void LiftoffAssembler::DebugBreak() { debug("DebugBreak", 0, BREAK); }
 
 void LiftoffStackSlots::Construct() {
   size_t slot_count = slots_.size();

@@ -609,6 +609,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   {
     NoRootArrayScope no_root_array(masm);
 
+    // Enable instruction instrumentation. This only works on the simulator, and
+    // will have no effect on the model or real hardware.
+    __ EnableInstrumentation();
+
 #if defined(V8_OS_WIN)
     // Windows ARM64 relies on a frame pointer (fp/x29 which are aliases to each
     // other) chain to do stack unwinding, but JSEntry breaks that by setting fp
@@ -2267,6 +2271,14 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
                            SharedFunctionInfo::IsNativeBit::kMask |
                                SharedFunctionInfo::IsStrictBit::kMask,
                            &done_convert);
+
+  // Check if the window is marked as detached.
+  Label detached_window, after_detached_window;
+  __ LoadNativeContextSlot(Context::DETACHED_WINDOW_REASON_INDEX, x3);
+  __ CmpTagged(x3, Immediate(Smi::zero()));
+  __ B(ne, &detached_window);
+  __ bind(&after_detached_window);
+
   {
     // ----------- S t a t e -------------
     //  -- x0 : the number of arguments (not including the receiver)
@@ -2337,6 +2349,15 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
     __ PushArgument(x1);
     __ CallRuntime(Runtime::kThrowConstructorNonCallableError);
   }
+
+  __ bind(&detached_window);
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ PushCallerSaved(kDontSaveFPRegs, x3);
+    __ CallRuntime(Runtime::kReportDetachedWindowAccess);
+    __ PopCallerSaved(kDontSaveFPRegs, x3);
+  }
+  __ jmp(&after_detached_window);
 }
 
 namespace {

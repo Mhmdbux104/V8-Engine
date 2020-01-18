@@ -74,7 +74,6 @@ void ImplementationVisitor::BeginCSAFiles() {
         UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_H_";
     header << "#ifndef " << headerDefine << "\n";
     header << "#define " << headerDefine << "\n\n";
-    header << "#include \"src/builtins/builtins-promise.h\"\n";
     header << "#include \"src/compiler/code-assembler.h\"\n";
     header << "#include \"src/codegen/code-stub-assembler.h\"\n";
     header << "#include \"src/utils/utils.h\"\n";
@@ -2172,27 +2171,10 @@ VisitResult ImplementationVisitor::GenerateFetchFromLocation(
   } else if (reference.IsVariableAccess()) {
     return GenerateCopy(reference.variable());
   } else if (reference.IsHeapReference()) {
-    const Type* referenced_type = reference.ReferencedType();
-    if (referenced_type == TypeOracle::GetFloat64OrHoleType()) {
-      return GenerateCall(QualifiedName({TORQUE_INTERNAL_NAMESPACE_STRING},
-                                        "LoadFloat64OrHole"),
-                          Arguments{{reference.heap_reference()}, {}});
-    } else if (auto* struct_type = StructType::DynamicCast(referenced_type)) {
-      StackRange result_range = assembler().TopRange(0);
-      for (const Field& field : struct_type->fields()) {
-        StackScope scope(this);
-        const std::string& fieldname = field.name_and_type.name;
-        VisitResult field_value = scope.Yield(GenerateFetchFromLocation(
-            GenerateFieldAccess(reference, fieldname)));
-        result_range.Extend(field_value.stack_range());
-      }
-      return VisitResult(referenced_type, result_range);
-    } else {
-      GenerateCopy(reference.heap_reference());
-      assembler().Emit(LoadReferenceInstruction{reference.ReferencedType()});
-      DCHECK_EQ(1, LoweredSlotCount(reference.ReferencedType()));
-      return VisitResult(reference.ReferencedType(), assembler().TopRange(1));
-    }
+    GenerateCopy(reference.heap_reference());
+    assembler().Emit(LoadReferenceInstruction{reference.ReferencedType()});
+    DCHECK_EQ(1, LoweredSlotCount(reference.ReferencedType()));
+    return VisitResult(reference.ReferencedType(), assembler().TopRange(1));
   } else if (reference.IsBitFieldAccess()) {
     // First fetch the bitfield struct, then get the bits out of it.
     VisitResult bit_field_struct =
@@ -2234,12 +2216,7 @@ void ImplementationVisitor::GenerateAssignToLocation(
     ReportError("assigning a value directly to an indexed field isn't allowed");
   } else if (reference.IsHeapReference()) {
     const Type* referenced_type = reference.ReferencedType();
-    if (referenced_type == TypeOracle::GetFloat64OrHoleType()) {
-      GenerateCall(
-          QualifiedName({TORQUE_INTERNAL_NAMESPACE_STRING},
-                        "StoreFloat64OrHole"),
-          Arguments{{reference.heap_reference(), assignment_value}, {}});
-    } else if (auto* struct_type = StructType::DynamicCast(referenced_type)) {
+    if (auto* struct_type = StructType::DynamicCast(referenced_type)) {
       if (assignment_value.type() != referenced_type) {
         ReportError("Cannot assign to ", *referenced_type,
                     " with value of type ", *assignment_value.type());
@@ -3232,7 +3209,7 @@ void ImplementationVisitor::GenerateClassFieldOffsets(
       }
     }
 
-    header << "#define TORQUE_OBJECT_BODY_LIST_GENERATOR(V, _)\\\n";
+    header << "#define TQ_OBJECT_BODY_LIST_GENERATOR(V, _)\\\n";
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
       if (type->ShouldGenerateBodyDescriptor()) {
@@ -3243,19 +3220,16 @@ void ImplementationVisitor::GenerateClassFieldOffsets(
     }
     header << "\n";
 
-    header << "#define TORQUE_OBJECT_BODY_TO_VISITOR_ID_LIST_ADAPTER(V, TYPE, "
+    header << "#define TQ_OBJECT_BODY_TO_VISITOR_ID_LIST_ADAPTER(V, TYPE, "
               "TypeName) V(TypeName)\n";
-    header
-        << "#define TORQUE_OBJECT_BODY_LIST_ADAPTER(V, TYPE, TypeName) V(TYPE, "
-           "TypeName)\n";
+    header << "#define TQ_OBJECT_BODY_LIST_ADAPTER(V, TYPE, TypeName) V(TYPE, "
+              "TypeName)\n";
 
-    header << "#define TORQUE_VISITOR_ID_LIST(V) "
-              "TORQUE_OBJECT_BODY_LIST_GENERATOR(TORQUE_OBJECT_BODY_TO_VISITOR_"
-              "ID_LIST_"
+    header << "#define TQ_VISITOR_ID_LIST(V) "
+              "TQ_OBJECT_BODY_LIST_GENERATOR(TQ_OBJECT_BODY_TO_VISITOR_ID_LIST_"
               "ADAPTER, V)\n";
-    header << "#define TORQUE_OBJECT_BODY_LIST(V) "
-              "TORQUE_OBJECT_BODY_LIST_GENERATOR(TORQUE_OBJECT_BODY_LIST_"
-              "ADAPTER, V)\n";
+    header << "#define TQ_OBJECT_BODY_LIST(V) "
+              "TQ_OBJECT_BODY_LIST_GENERATOR(TQ_OBJECT_BODY_LIST_ADAPTER, V)\n";
   }
   const std::string output_header_path = output_directory + "/" + file_name;
   WriteFile(output_header_path, header.str());
@@ -3365,7 +3339,7 @@ class CppClassGenerator {
   std::ostream& impl_;
 };
 
-base::Optional<std::vector<const Field*>> GetOrderedUniqueIndexFields(
+base::Optional<std::vector<const Field*>> GetIndexFields(
     const ClassType& type) {
   std::vector<const Field*> result;
   std::set<std::string> index_names;
@@ -3444,7 +3418,7 @@ void CppClassGenerator::GenerateClass() {
   g.Finish();
   hdr_ << "\n";
 
-  auto index_fields = GetOrderedUniqueIndexFields(*type_);
+  auto index_fields = GetIndexFields(*type_);
 
   if (index_fields.has_value()) {
     hdr_ << "  V8_INLINE static constexpr int32_t SizeFor(";
@@ -3860,8 +3834,6 @@ void ImplementationVisitor::GenerateClassDefinitions(
     implementation << "#include \"src/objects/microtask-inl.h\"\n";
     implementation << "#include \"src/objects/module-inl.h\"\n";
     implementation << "#include \"src/objects/promise-inl.h\"\n";
-    implementation
-        << "#include \"src/objects/property-descriptor-object-inl.h\"\n";
     implementation << "#include \"src/objects/stack-frame-info-inl.h\"\n";
     implementation << "#include \"src/objects/struct-inl.h\"\n";
     implementation << "#include \"src/objects/template-objects-inl.h\"\n\n";
@@ -3915,7 +3887,7 @@ void ImplementationVisitor::GenerateClassDefinitions(
         factory_impl << gen_name_T << "::SizeFor(";
 
         bool first = true;
-        auto index_fields = GetOrderedUniqueIndexFields(*type);
+        auto index_fields = GetIndexFields(*type);
         CHECK(index_fields.has_value());
         for (auto index_field : *index_fields) {
           if (!first) {
@@ -4244,7 +4216,6 @@ void GenerateClassFieldVerifier(const std::string& class_name,
   if (!field_type->IsSubtypeOf(TypeOracle::GetTaggedType()) &&
       !field_type->IsStructType())
     return;
-  if (field_type == TypeOracle::GetFloat64OrHoleType()) return;
   // Do not verify if the field may be uninitialized.
   if (TypeOracle::GetUninitializedType()->IsSubtypeOf(field_type)) return;
 

@@ -138,8 +138,6 @@ namespace internal {
   V(_, INTERPRETER_DATA_TYPE, InterpreterData, interpreter_data)              \
   V(_, PROMISE_CAPABILITY_TYPE, PromiseCapability, promise_capability)        \
   V(_, PROMISE_REACTION_TYPE, PromiseReaction, promise_reaction)              \
-  V(_, PROPERTY_DESCRIPTOR_OBJECT_TYPE, PropertyDescriptorObject,             \
-    property_descriptor_object)                                               \
   V(_, PROTOTYPE_INFO_TYPE, PrototypeInfo, prototype_info)                    \
   V(_, SCRIPT_TYPE, Script, script)                                           \
   V(_, SOURCE_TEXT_MODULE_INFO_ENTRY_TYPE, SourceTextModuleInfoEntry,         \
@@ -175,13 +173,13 @@ namespace internal {
 #define STRUCT_MAPS_LIST(V) STRUCT_LIST_GENERATOR(STRUCT_MAPS_LIST_ADAPTER, V)
 
 // Adapts one STRUCT_LIST_GENERATOR entry to the STRUCT_LIST entry
-#define TORQUE_NON_EXTERN_CLASS_LIST_MAPS_ADAPTER(V, NAME, Name, name) \
+#define TORQUE_INTERNAL_CLASS_LIST_MAPS_ADAPTER(V, NAME, Name, name) \
   V(Map, name##_map, Name##Map)
 
 // Produces (NAME, Name, name) entries.
-#define TORQUE_NON_EXTERN_CLASS_MAPS_LIST(V) \
-  TORQUE_NON_EXTERN_CLASS_LIST_GENERATOR(    \
-      TORQUE_NON_EXTERN_CLASS_LIST_MAPS_ADAPTER, V)
+#define TORQUE_INTERNAL_CLASS_MAPS_LIST(V) \
+  TORQUE_INTERNAL_CLASS_LIST_GENERATOR(    \
+      TORQUE_INTERNAL_CLASS_LIST_MAPS_ADAPTER, V)
 
 //
 // The following macros define list of allocation size objects and list of

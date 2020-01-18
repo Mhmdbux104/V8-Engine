@@ -1464,7 +1464,6 @@ class ThreadImpl {
 #undef CASE_TYPE
         case kWasmAnyRef:
         case kWasmFuncRef:
-        case kWasmNullRef:
         case kWasmExnRef: {
           val = WasmValue(isolate_->factory()->null_value());
           break;
@@ -1736,12 +1735,8 @@ class ThreadImpl {
     if (val) *val = static_cast<type>(Pop().to<op_type>());
     uint32_t index = Pop().to<uint32_t>();
     *address = BoundsCheckMem<type>(imm.offset, index);
-    if (!*address) {
+    if (!address) {
       DoTrap(kTrapMemOutOfBounds, pc);
-      return false;
-    }
-    if (!IsAligned(*address, sizeof(type))) {
-      DoTrap(kTrapUnalignedAccess, pc);
       return false;
     }
     *len = 2 + imm.length;
@@ -2317,7 +2312,6 @@ class ThreadImpl {
       BINOP_CASE(S128And, i32x4, int4, 4, a & b)
       BINOP_CASE(S128Or, i32x4, int4, 4, a | b)
       BINOP_CASE(S128Xor, i32x4, int4, 4, a ^ b)
-      BINOP_CASE(S128AndNot, i32x4, int4, 4, a & ~b)
       BINOP_CASE(I16x8Add, i16x8, int8, 8, base::AddWithWraparound(a, b))
       BINOP_CASE(I16x8Sub, i16x8, int8, 8, base::SubWithWraparound(a, b))
       BINOP_CASE(I16x8Mul, i16x8, int8, 8, base::MulWithWraparound(a, b))
@@ -2862,10 +2856,8 @@ class ThreadImpl {
         }
         case kWasmAnyRef:
         case kWasmFuncRef:
-        case kWasmNullRef:
         case kWasmExnRef: {
           Handle<Object> anyref = value.to_anyref();
-          DCHECK_IMPLIES(sig->GetParam(i) == kWasmNullRef, anyref->IsNull());
           encoded_values->set(encoded_index++, *anyref);
           break;
         }
@@ -2966,10 +2958,8 @@ class ThreadImpl {
         }
         case kWasmAnyRef:
         case kWasmFuncRef:
-        case kWasmNullRef:
         case kWasmExnRef: {
           Handle<Object> anyref(encoded_values->get(encoded_index++), isolate_);
-          DCHECK_IMPLIES(sig->GetParam(i) == kWasmNullRef, anyref->IsNull());
           value = WasmValue(anyref);
           break;
         }
@@ -3127,7 +3117,6 @@ class ThreadImpl {
           V8_FALLTHROUGH;
         }
         case kExprSelect: {
-          HandleScope scope(isolate_);  // Avoid leaking handles.
           WasmValue cond = Pop();
           WasmValue fval = Pop();
           WasmValue tval = Pop();
@@ -3425,7 +3414,6 @@ class ThreadImpl {
 #undef CASE_TYPE
             case kWasmAnyRef:
             case kWasmFuncRef:
-            case kWasmNullRef:
             case kWasmExnRef: {
               HandleScope handle_scope(isolate_);  // Avoid leaking handles.
               Handle<FixedArray> global_buffer;    // The buffer of the global.
@@ -3433,9 +3421,7 @@ class ThreadImpl {
               std::tie(global_buffer, global_index) =
                   WasmInstanceObject::GetGlobalBufferAndIndex(instance_object_,
                                                               global);
-              Handle<Object> ref = Pop().to_anyref();
-              DCHECK_IMPLIES(global.type == kWasmNullRef, ref->IsNull());
-              global_buffer->set(global_index, *ref);
+              global_buffer->set(global_index, *Pop().to_anyref());
               break;
             }
             default:
@@ -3891,10 +3877,7 @@ class ThreadImpl {
           break;
         case kWasmAnyRef:
         case kWasmFuncRef:
-        case kWasmNullRef:
         case kWasmExnRef:
-          DCHECK_IMPLIES(sig->GetParam(i) == kWasmNullRef,
-                         arg.to_anyref()->IsNull());
           packer.Push(arg.to_anyref()->ptr());
           break;
         default:
@@ -3933,10 +3916,8 @@ class ThreadImpl {
           break;
         case kWasmAnyRef:
         case kWasmFuncRef:
-        case kWasmNullRef:
         case kWasmExnRef: {
           Handle<Object> ref(Object(packer.Pop<Address>()), isolate);
-          DCHECK_IMPLIES(sig->GetReturn(i) == kWasmNullRef, ref->IsNull());
           Push(WasmValue(ref));
           break;
         }

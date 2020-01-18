@@ -99,7 +99,6 @@ let kWasmF64 = 0x7c;
 let kWasmS128 = 0x7b;
 let kWasmAnyRef = 0x6f;
 let kWasmAnyFunc = 0x70;
-let kWasmNullRef = 0x6e;
 let kWasmExnRef = 0x68;
 
 let kExternalFunction = 0;
@@ -209,7 +208,6 @@ let kExprReturnCall = 0x12;
 let kExprReturnCallIndirect = 0x13;
 let kExprDrop = 0x1a;
 let kExprSelect = 0x1b;
-let kExprSelectWithType = 0x1c;
 let kExprLocalGet = 0x20;
 let kExprLocalSet = 0x21;
 let kExprLocalTee = 0x22;
@@ -802,9 +800,9 @@ class WasmModuleBuilder {
   }
 
   addTable(type, initial_size, max_size = undefined) {
-    if (type != kWasmAnyRef && type != kWasmAnyFunc && type != kWasmNullRef && type != kWasmExnRef) {
+    if (type != kWasmAnyRef && type != kWasmAnyFunc && type != kWasmExnRef) {
       throw new Error(
-          'Tables must be of type kWasmAnyRef, kWasmAnyFunc, kWasmNullRef or kWasmExnRef');
+          'Tables must be of type kWasmAnyRef, kWasmAnyFunc, or kWasmExnRef');
     }
     let table = new WasmTableBuilder(this, type, initial_size, max_size);
     table.index = this.tables.length + this.num_imported_tables;
@@ -1088,7 +1086,6 @@ class WasmModuleBuilder {
               break;
             case kWasmAnyFunc:
             case kWasmAnyRef:
-            case kWasmNullRef:
               if (global.function_index !== undefined) {
                 section.emit_u8(kExprRefFunc);
                 section.emit_u32v(global.function_index);
@@ -1274,9 +1271,6 @@ class WasmModuleBuilder {
             }
             if (l.anyfunc_count > 0) {
               local_decls.push({count: l.anyfunc_count, type: kWasmAnyFunc});
-            }
-            if (l.nullref_count > 0) {
-              local_decls.push({count: l.nullref_count, type: kWasmNullRef});
             }
             if (l.except_count > 0) {
               local_decls.push({count: l.except_count, type: kWasmExnRef});

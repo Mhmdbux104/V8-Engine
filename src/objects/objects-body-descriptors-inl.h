@@ -18,7 +18,7 @@
 #include "src/objects/js-collection.h"
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/oddball.h"
-#include "src/objects/ordered-hash-table-inl.h"
+#include "src/objects/ordered-hash-table.h"
 #include "src/objects/source-text-module.h"
 #include "src/objects/synthetic-module.h"
 #include "src/objects/transitions.h"
@@ -1066,7 +1066,7 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
 #define MAKE_TQ_BODY_DESCRIPTOR_APPLY(TYPE, TypeName) \
   case TYPE:                                          \
     return Op::template apply<TypeName##BodyDescriptor>(p1, p2, p3, p4);
-      TORQUE_OBJECT_BODY_LIST(MAKE_TQ_BODY_DESCRIPTOR_APPLY)
+      TQ_OBJECT_BODY_LIST(MAKE_TQ_BODY_DESCRIPTOR_APPLY)
 #undef MAKE_TQ_BODY_DESCRIPTOR_APPLY
 
     default:

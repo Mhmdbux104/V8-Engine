@@ -727,44 +727,54 @@ class BytecodeGenerator::TestResultScope final : public ExpressionResultScope {
 // Used to build a list of global declaration initial value pairs.
 class BytecodeGenerator::GlobalDeclarationsBuilder final : public ZoneObject {
  public:
+  explicit GlobalDeclarationsBuilder(Zone* zone)
+      : declarations_(0, zone),
+        constant_pool_entry_(0),
+        has_constant_pool_entry_(false) {}
+
+  void AddFunctionDeclaration(const AstRawString* name, FeedbackSlot slot,
+                              int feedback_cell_index, FunctionLiteral* func) {
+    DCHECK(!slot.IsInvalid());
+    declarations_.push_back(Declaration(name, slot, feedback_cell_index, func));
+  }
+
+  void AddUndefinedDeclaration(const AstRawString* name, FeedbackSlot slot) {
+    DCHECK(!slot.IsInvalid());
+    declarations_.push_back(Declaration(name, slot));
+  }
+
   Handle<FixedArray> AllocateDeclarations(UnoptimizedCompilationInfo* info,
-                                          BytecodeGenerator* generator,
                                           Handle<Script> script,
                                           Isolate* isolate) {
-    int size = 0;
-    for (Declaration* decl : *info->scope()->declarations()) {
-      Variable* var = decl->var();
-      if (!var->is_used()) continue;
-      if (var->location() != VariableLocation::UNALLOCATED) continue;
-      DCHECK_IMPLIES(decl->node_type() != AstNode::kVariableDeclaration,
-                     decl->node_type() == AstNode::kFunctionDeclaration);
-      size += decl->node_type() == AstNode::kVariableDeclaration ? 1 : 2;
-    }
-
     DCHECK(has_constant_pool_entry_);
-
-    Handle<FixedArray> data =
-        isolate->factory()->NewFixedArray(size, AllocationType::kOld);
-
     int array_index = 0;
-    for (Declaration* decl : *info->scope()->declarations()) {
-      Variable* var = decl->var();
-      if (!var->is_used()) continue;
-      if (var->location() != VariableLocation::UNALLOCATED) continue;
-      if (decl->node_type() == AstNode::kVariableDeclaration) {
-        data->set(array_index++, *var->raw_name()->string().get<Factory>());
+    Handle<FixedArray> data = isolate->factory()->NewFixedArray(
+        static_cast<int>(declarations_.size() * 4), AllocationType::kOld);
+    for (const Declaration& declaration : declarations_) {
+      FunctionLiteral* func = declaration.func;
+      Handle<Object> initial_value;
+      if (func == nullptr) {
+        initial_value = isolate->factory()->undefined_value();
       } else {
-        FunctionLiteral* f = static_cast<FunctionDeclaration*>(decl)->fun();
-        Handle<Object> sfi(Compiler::GetSharedFunctionInfo(f, script, isolate));
-        // Return a null handle if any initial values can't be created. Caller
-        // will set stack overflow.
-        if (sfi.is_null()) return Handle<FixedArray>();
-        data->set(array_index++, *sfi);
-        int literal_index = generator->GetCachedCreateClosureSlot(f);
-        data->set(array_index++, Smi::FromInt(literal_index));
+        initial_value = Compiler::GetSharedFunctionInfo(func, script, isolate);
       }
-    }
 
+      // Return a null handle if any initial values can't be created. Caller
+      // will set stack overflow.
+      if (initial_value.is_null()) return Handle<FixedArray>();
+
+      data->set(array_index++, *declaration.name->string());
+      data->set(array_index++, Smi::FromInt(declaration.slot.ToInt()));
+      Object undefined_or_literal_slot;
+      if (declaration.feedback_cell_index_for_function == -1) {
+        undefined_or_literal_slot = ReadOnlyRoots(isolate).undefined_value();
+      } else {
+        undefined_or_literal_slot =
+            Smi::FromInt(declaration.feedback_cell_index_for_function);
+      }
+      data->set(array_index++, undefined_or_literal_slot);
+      data->set(array_index++, *initial_value);
+    }
     return data;
   }
 
@@ -774,22 +784,40 @@ class BytecodeGenerator::GlobalDeclarationsBuilder final : public ZoneObject {
   }
 
   void set_constant_pool_entry(size_t constant_pool_entry) {
-    DCHECK(has_global_declaration());
+    DCHECK(!empty());
     DCHECK(!has_constant_pool_entry_);
     constant_pool_entry_ = constant_pool_entry;
     has_constant_pool_entry_ = true;
   }
 
-  void record_global_declaration() { has_seen_global_declaration_ = true; }
-  bool has_global_declaration() { return has_seen_global_declaration_; }
-  bool processed() { return processed_; }
-  void mark_processed() { processed_ = true; }
+  bool empty() { return declarations_.empty(); }
 
  private:
-  size_t constant_pool_entry_ = 0;
-  bool has_constant_pool_entry_ = false;
-  bool has_seen_global_declaration_ = false;
-  bool processed_ = false;
+  struct Declaration {
+    Declaration() : slot(FeedbackSlot::Invalid()), func(nullptr) {}
+    Declaration(const AstRawString* name, FeedbackSlot slot,
+                int feedback_cell_index, FunctionLiteral* func)
+        : name(name),
+          slot(slot),
+          feedback_cell_index_for_function(feedback_cell_index),
+          func(func) {}
+    Declaration(const AstRawString* name, FeedbackSlot slot)
+        : name(name),
+          slot(slot),
+          feedback_cell_index_for_function(-1),
+          func(nullptr) {}
+
+    const AstRawString* name;
+    FeedbackSlot slot;
+    // Only valid for function declarations. Specifies the index into the
+    // closure_feedback_cell array used when creating closures of this
+    // function.
+    int feedback_cell_index_for_function;
+    FunctionLiteral* func;
+  };
+  ZoneVector<Declaration> declarations_;
+  size_t constant_pool_entry_;
+  bool has_constant_pool_entry_;
 };
 
 class BytecodeGenerator::CurrentScope final {
@@ -983,8 +1011,9 @@ BytecodeGenerator::BytecodeGenerator(
       current_scope_(info->scope()),
       eager_inner_literals_(eager_inner_literals),
       feedback_slot_cache_(new (zone()) FeedbackSlotCache(zone())),
-      globals_builder_(new (zone()) GlobalDeclarationsBuilder()),
+      globals_builder_(new (zone()) GlobalDeclarationsBuilder(zone())),
       block_coverage_builder_(nullptr),
+      global_declarations_(0, zone()),
       function_literals_(0, zone()),
       native_function_literals_(0, zone()),
       object_literals_(0, zone()),
@@ -1066,13 +1095,13 @@ int BytecodeGenerator::CheckBytecodeMatches(Handle<BytecodeArray> bytecode) {
 
 void BytecodeGenerator::AllocateDeferredConstants(Isolate* isolate,
                                                   Handle<Script> script) {
-  if (globals_builder()->has_global_declaration()) {
-    // Build global declaration pair array.
+  // Build global declaration pair arrays.
+  for (GlobalDeclarationsBuilder* globals_builder : global_declarations_) {
     Handle<FixedArray> declarations =
-        globals_builder()->AllocateDeclarations(info(), this, script, isolate);
+        globals_builder->AllocateDeclarations(info(), script, isolate);
     if (declarations.is_null()) return SetStackOverflow();
     builder()->SetDeferredConstantPoolEntry(
-        globals_builder()->constant_pool_entry(), declarations);
+        globals_builder->constant_pool_entry(), declarations);
   }
 
   // Find or build shared function infos.
@@ -1166,7 +1195,7 @@ void BytecodeGenerator::GenerateBytecode(uintptr_t stack_limit) {
     BuildGeneratorPrologue();
   }
 
-  if (closure_scope()->NeedsContext() && !closure_scope()->is_script_scope()) {
+  if (closure_scope()->NeedsContext()) {
     // Push a new inner context scope for the function.
     BuildNewLocalActivationContext();
     ContextScope local_function_context(this, closure_scope());
@@ -1221,11 +1250,7 @@ void BytecodeGenerator::GenerateBytecodeBody() {
   BuildIncrementBlockCoverageCounterIfEnabled(literal, SourceRangeKind::kBody);
 
   // Visit declarations within the function scope.
-  if (closure_scope()->is_script_scope()) {
-    VisitGlobalDeclarations(closure_scope()->declarations());
-  } else {
-    VisitDeclarations(closure_scope()->declarations());
-  }
+  VisitDeclarations(closure_scope()->declarations());
 
   // Emit initializing assignments for module namespace imports (if any).
   VisitModuleNamespaceImports();
@@ -1319,8 +1344,13 @@ void BytecodeGenerator::VisitVariableDeclaration(VariableDeclaration* decl) {
   if (!variable->is_used()) return;
 
   switch (variable->location()) {
-    case VariableLocation::UNALLOCATED:
-      UNREACHABLE();
+    case VariableLocation::UNALLOCATED: {
+      DCHECK(!variable->binding_needs_init());
+      FeedbackSlot slot =
+          GetCachedLoadGlobalICSlot(NOT_INSIDE_TYPEOF, variable);
+      globals_builder()->AddUndefinedDeclaration(variable->raw_name(), slot);
+      break;
+    }
     case VariableLocation::LOCAL:
       if (variable->binding_needs_init()) {
         Register destination(builder()->Local(variable->index()));
@@ -1374,8 +1404,15 @@ void BytecodeGenerator::VisitFunctionDeclaration(FunctionDeclaration* decl) {
   if (!variable->is_used()) return;
 
   switch (variable->location()) {
-    case VariableLocation::UNALLOCATED:
-      UNREACHABLE();
+    case VariableLocation::UNALLOCATED: {
+      FeedbackSlot slot =
+          GetCachedLoadGlobalICSlot(NOT_INSIDE_TYPEOF, variable);
+      int literal_index = GetCachedCreateClosureSlot(decl->fun());
+      globals_builder()->AddFunctionDeclaration(variable->raw_name(), slot,
+                                                literal_index, decl->fun());
+      AddToEagerLiteralsIfEager(decl->fun());
+      break;
+    }
     case VariableLocation::PARAMETER:
     case VariableLocation::LOCAL: {
       VisitFunctionLiteral(decl->fun());
@@ -1430,49 +1467,32 @@ void BytecodeGenerator::VisitModuleNamespaceImports() {
   }
 }
 
-void BytecodeGenerator::VisitGlobalDeclarations(Declaration::List* decls) {
-  RegisterAllocationScope register_scope(this);
-  bool has_global_declaration = false;
-  for (Declaration* decl : *decls) {
-    Variable* var = decl->var();
-    DCHECK(var->is_used());
-    if (var->location() == VariableLocation::UNALLOCATED) {
-      // var or function.
-      has_global_declaration = true;
-      if (decl->IsFunctionDeclaration()) {
-        FunctionDeclaration* f = static_cast<FunctionDeclaration*>(decl);
-        AddToEagerLiteralsIfEager(f->fun());
-      }
-    } else {
-      // let or const. Handled in NewScriptContext.
-      DCHECK(decl->IsVariableDeclaration());
-      DCHECK(IsLexicalVariableMode(var->mode()));
-    }
-  }
-
-  if (!has_global_declaration) return;
-  globals_builder()->record_global_declaration();
-  DCHECK(!globals_builder()->processed());
-
-  globals_builder()->set_constant_pool_entry(
-      builder()->AllocateDeferredConstantPoolEntry());
-
-  // Emit code to declare globals.
-  RegisterList args = register_allocator()->NewRegisterList(2);
-  builder()
-      ->LoadConstantPoolEntry(globals_builder()->constant_pool_entry())
-      .StoreAccumulatorInRegister(args[0])
-      .MoveRegister(Register::function_closure(), args[1])
-      .CallRuntime(Runtime::kDeclareGlobals, args);
-
-  globals_builder()->mark_processed();
-}
-
 void BytecodeGenerator::VisitDeclarations(Declaration::List* declarations) {
+  RegisterAllocationScope register_scope(this);
+  DCHECK(globals_builder()->empty());
   for (Declaration* decl : *declarations) {
     RegisterAllocationScope register_scope(this);
     Visit(decl);
   }
+  if (globals_builder()->empty()) return;
+
+  globals_builder()->set_constant_pool_entry(
+      builder()->AllocateDeferredConstantPoolEntry());
+  int encoded_flags = DeclareGlobalsEvalFlag::encode(info()->is_eval());
+
+  // Emit code to declare globals.
+  RegisterList args = register_allocator()->NewRegisterList(3);
+  builder()
+      ->LoadConstantPoolEntry(globals_builder()->constant_pool_entry())
+      .StoreAccumulatorInRegister(args[0])
+      .LoadLiteral(Smi::FromInt(encoded_flags))
+      .StoreAccumulatorInRegister(args[1])
+      .MoveRegister(Register::function_closure(), args[2])
+      .CallRuntime(Runtime::kDeclareGlobals, args);
+
+  // Push and reset globals builder.
+  global_declarations_.push_back(globals_builder());
+  globals_builder_ = new (zone()) GlobalDeclarationsBuilder(zone());
 }
 
 void BytecodeGenerator::VisitStatements(
@@ -5996,7 +6016,13 @@ void BytecodeGenerator::BuildNewLocalActivationContext() {
   DCHECK_EQ(current_scope(), closure_scope());
 
   // Create the appropriate context.
-  if (scope->is_module_scope()) {
+  if (scope->is_script_scope()) {
+    Register scope_reg = register_allocator()->NewRegister();
+    builder()
+        ->LoadLiteral(scope)
+        .StoreAccumulatorInRegister(scope_reg)
+        .CallRuntime(Runtime::kNewScriptContext, scope_reg);
+  } else if (scope->is_module_scope()) {
     // We don't need to do anything for the outer script scope.
     DCHECK(scope->outer_scope()->is_script_scope());
 

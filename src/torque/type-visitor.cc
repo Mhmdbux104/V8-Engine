@@ -404,8 +404,7 @@ void TypeVisitor::VisitClassFieldsAndMethods(
         ReportError("in-object properties cannot be weak");
       }
     }
-    const StructType* struct_type = StructType::DynamicCast(field_type);
-    if (struct_type && struct_type != TypeOracle::GetFloat64OrHoleType()) {
+    if (const StructType* struct_type = StructType::DynamicCast(field_type)) {
       for (const Field& struct_field : struct_type->fields()) {
         if (!struct_field.name_and_type.type->IsSubtypeOf(
                 TypeOracle::GetTaggedType())) {

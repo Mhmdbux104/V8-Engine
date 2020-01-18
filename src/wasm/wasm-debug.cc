@@ -72,17 +72,31 @@ Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
   }
 }
 
-MaybeHandle<String> GetLocalNameString(Isolate* isolate,
-                                       NativeModule* native_module,
-                                       int func_index, int local_index) {
-  WireBytesRef name_ref =
-      native_module->GetDebugInfo()->GetLocalName(func_index, local_index);
-  ModuleWireBytes wire_bytes{native_module->wire_bytes()};
-  // Bounds were checked during decoding.
-  DCHECK(wire_bytes.BoundsCheck(name_ref));
-  Vector<const char> name = wire_bytes.GetNameOrNull(name_ref);
-  if (name.begin() == nullptr) return {};
-  return isolate->factory()->NewStringFromUtf8(name);
+MaybeHandle<String> GetLocalName(Isolate* isolate,
+                                 Handle<WasmDebugInfo> debug_info,
+                                 int func_index, int local_index) {
+  DCHECK_LE(0, func_index);
+  DCHECK_LE(0, local_index);
+  if (!debug_info->has_locals_names()) {
+    Handle<WasmModuleObject> module_object(
+        debug_info->wasm_instance().module_object(), isolate);
+    Handle<FixedArray> locals_names = DecodeLocalNames(isolate, module_object);
+    debug_info->set_locals_names(*locals_names);
+  }
+
+  Handle<FixedArray> locals_names(debug_info->locals_names(), isolate);
+  if (func_index >= locals_names->length() ||
+      locals_names->get(func_index).IsUndefined(isolate)) {
+    return {};
+  }
+
+  Handle<FixedArray> func_locals_names(
+      FixedArray::cast(locals_names->get(func_index)), isolate);
+  if (local_index >= func_locals_names->length() ||
+      func_locals_names->get(local_index).IsUndefined(isolate)) {
+    return {};
+  }
+  return handle(String::cast(func_locals_names->get(local_index)), isolate);
 }
 
 class InterpreterHandle {
@@ -393,13 +407,10 @@ class InterpreterHandle {
           isolate_->factory()->InternalizeString(StaticCharVector("locals"));
       JSObject::AddProperty(isolate, local_scope_object, locals_name,
                             locals_obj, NONE);
-      NativeModule* native_module =
-          debug_info->wasm_instance().module_object().native_module();
       for (int i = 0; i < num_locals; ++i) {
-        Handle<Name> name;
-        if (!GetLocalNameString(isolate, native_module,
-                                frame->function()->func_index, i)
-                 .ToHandle(&name)) {
+        MaybeHandle<String> name =
+            GetLocalName(isolate, debug_info, frame->function()->func_index, i);
+        if (name.is_null()) {
           // Parameters should come before locals in alphabetical ordering, so
           // we name them "args" here.
           const char* label = i < num_params ? "arg#%d" : "local#%d";
@@ -407,15 +418,9 @@ class InterpreterHandle {
         }
         WasmValue value = frame->GetLocalValue(i);
         Handle<Object> value_obj = WasmValueToValueObject(isolate_, value);
-        // {name} can be a string representation of an element index.
-        LookupIterator::Key lookup_key{isolate, name};
-        LookupIterator it(isolate, locals_obj, lookup_key, locals_obj,
-                          LookupIterator::OWN_SKIP_INTERCEPTOR);
-        if (it.IsFound()) continue;
-        Object::AddDataProperty(&it, value_obj, NONE,
-                                Just(ShouldThrow::kThrowOnError),
-                                StoreOrigin::kNamed)
-            .Check();
+        JSObject::SetOwnPropertyIgnoreAttributes(
+            locals_obj, name.ToHandleChecked(), value_obj, NONE)
+            .Assert();
       }
     }
 
@@ -519,28 +524,17 @@ class DebugInfoImpl {
       JSObject::AddProperty(isolate, local_scope_object, locals_name,
                             locals_obj, NONE);
       for (int i = 0; i < num_locals; ++i) {
-        Handle<Name> name;
-        if (!GetLocalNameString(isolate, native_module_, function->func_index,
-                                i)
-                 .ToHandle(&name)) {
-          // Parameters should come before locals in alphabetical ordering, so
-          // we name them "args" here.
-          const char* label = i < num_params ? "arg#%d" : "local#%d";
-          name = PrintFToOneByteString<true>(isolate, label, i);
-        }
-        WasmValue value =
-            GetValue(debug_side_table_entry, debug_side_table->local_type(i), i,
-                     fp - debug_side_table->local_stack_offset(i));
+        // TODO(clemensb): Get the proper name of the local.
+        // Parameters should come before locals in alphabetical ordering, so
+        // we name them "args" here.
+        const char* label = i < num_params ? "arg#%d" : "local#%d";
+        Handle<String> name = PrintFToOneByteString<true>(isolate, label, i);
+        WasmValue value = GetValue(debug_side_table_entry,
+                                   debug_side_table->local_type(i), i, fp);
         Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
-        // {name} can be a string representation of an element index.
-        LookupIterator::Key lookup_key{isolate, name};
-        LookupIterator it(isolate, locals_obj, lookup_key, locals_obj,
-                          LookupIterator::OWN_SKIP_INTERCEPTOR);
-        if (it.IsFound()) continue;
-        Object::AddDataProperty(&it, value_obj, NONE,
-                                Just(ShouldThrow::kThrowOnError),
-                                StoreOrigin::kNamed)
-            .Check();
+        JSObject::SetOwnPropertyIgnoreAttributes(locals_obj, name, value_obj,
+                                                 NONE)
+            .Assert();
       }
     }
 
@@ -556,22 +550,13 @@ class DebugInfoImpl {
                           NONE);
     for (int i = 0; i < stack_count; ++i) {
       ValueType type = debug_side_table_entry->stack_type(i);
-      WasmValue value = GetValue(debug_side_table_entry, type, num_locals + i,
-                                 fp - debug_side_table_entry->stack_offset(i));
+      WasmValue value =
+          GetValue(debug_side_table_entry, type, num_locals + i, fp);
       Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
       JSObject::AddDataElement(stack_obj, static_cast<uint32_t>(i), value_obj,
                                NONE);
     }
     return local_scope_object;
-  }
-
-  WireBytesRef GetLocalName(int func_index, int local_index) {
-    base::MutexGuard guard(&mutex_);
-    if (!local_names_) {
-      local_names_ = std::make_unique<LocalNames>(
-          DecodeLocalNames(native_module_->wire_bytes()));
-    }
-    return local_names_->GetName(func_index, local_index);
   }
 
  private:
@@ -605,7 +590,7 @@ class DebugInfoImpl {
   // Get the value of a local (including parameters) or stack value. Stack
   // values follow the locals in the same index space.
   WasmValue GetValue(const DebugSideTable::Entry* debug_side_table_entry,
-                     ValueType type, int index, Address stack_address) {
+                     ValueType type, int index, Address fp) {
     if (debug_side_table_entry->IsConstant(index)) {
       DCHECK(type == kWasmI32 || type == kWasmI64);
       return type == kWasmI32
@@ -613,17 +598,18 @@ class DebugInfoImpl {
                  : WasmValue(
                        int64_t{debug_side_table_entry->GetConstant(index)});
     }
-
     // Otherwise load the value from the stack.
+    // TODO(clemensb): Implement this.
+    USE(fp);
     switch (type) {
       case kWasmI32:
-        return WasmValue(ReadUnalignedValue<int32_t>(stack_address));
+        return WasmValue(int32_t{0});
       case kWasmI64:
-        return WasmValue(ReadUnalignedValue<int64_t>(stack_address));
+        return WasmValue(int64_t{0});
       case kWasmF32:
-        return WasmValue(ReadUnalignedValue<float>(stack_address));
+        return WasmValue(float{0});
       case kWasmF64:
-        return WasmValue(ReadUnalignedValue<double>(stack_address));
+        return WasmValue(double{0});
       default:
         UNIMPLEMENTED();
     }
@@ -631,14 +617,11 @@ class DebugInfoImpl {
 
   NativeModule* const native_module_;
 
-  // {mutex_} protects {debug_side_tables_} and {local_names_}.
+  // {mutex_} protects {debug_side_tables_}.
   base::Mutex mutex_;
 
   // DebugSideTable per function, lazily initialized.
   std::vector<std::unique_ptr<DebugSideTable>> debug_side_tables_;
-
-  // Names of locals, lazily decoded from the wire bytes.
-  std::unique_ptr<LocalNames> local_names_;
 
   DISALLOW_COPY_AND_ASSIGN(DebugInfoImpl);
 };
@@ -651,10 +634,6 @@ DebugInfo::~DebugInfo() = default;
 Handle<JSObject> DebugInfo::GetLocalScopeObject(Isolate* isolate, Address pc,
                                                 Address fp) {
   return impl_->GetLocalScopeObject(isolate, pc, fp);
-}
-
-WireBytesRef DebugInfo::GetLocalName(int func_index, int local_index) {
-  return impl_->GetLocalName(func_index, local_index);
 }
 
 }  // namespace wasm
@@ -894,6 +873,8 @@ int FindNextBreakablePosition(wasm::NativeModule* native_module, int func_index,
 // static
 bool WasmScript::SetBreakPoint(Handle<Script> script, int* position,
                                Handle<BreakPoint> break_point) {
+  Isolate* isolate = script->GetIsolate();
+
   // Find the function for this breakpoint.
   const wasm::WasmModule* module = script->wasm_native_module()->module();
   int func_index = GetContainingWasmFunction(module, *position);
@@ -906,39 +887,8 @@ bool WasmScript::SetBreakPoint(Handle<Script> script, int* position,
   if (breakable_offset == 0) return false;
   *position = func.code.offset() + breakable_offset;
 
-  return WasmScript::SetBreakPointForFunction(script, func_index,
-                                              breakable_offset, break_point);
-}
-
-// static
-bool WasmScript::SetBreakPointOnFirstBreakableForFunction(
-    Handle<Script> script, int func_index, Handle<BreakPoint> break_point) {
-  if (func_index < 0) return false;
-  int offset_in_func = 0;
-
-  int breakable_offset = FindNextBreakablePosition(script->wasm_native_module(),
-                                                   func_index, offset_in_func);
-  if (breakable_offset == 0) return false;
-  return WasmScript::SetBreakPointForFunction(script, func_index,
-                                              breakable_offset, break_point);
-}
-
-// static
-bool WasmScript::SetBreakPointForFunction(Handle<Script> script, int func_index,
-                                          int breakable_offset,
-                                          Handle<BreakPoint> break_point) {
-  Isolate* isolate = script->GetIsolate();
-
-  DCHECK_LE(0, func_index);
-  DCHECK_NE(0, breakable_offset);
-
-  // Find the function for this breakpoint.
-  const wasm::WasmModule* module = script->wasm_native_module()->module();
-  const wasm::WasmFunction& func = module->functions[func_index];
-
   // Insert new break point into break_positions of module object.
-  WasmScript::AddBreakpointToInfo(script, func.code.offset() + breakable_offset,
-                                  break_point);
+  WasmScript::AddBreakpointToInfo(script, *position, break_point);
 
   // Iterate over all instances and tell them to set this new breakpoint.
   // We do this using the weak list of all instances from the script.

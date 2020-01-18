@@ -916,7 +916,6 @@ int DisassemblerX64::AVXInstruction(byte* data) {
 
         SSSE3_INSTRUCTION_LIST(DECLARE_SSE_AVX_DIS_CASE)
         SSE4_INSTRUCTION_LIST(DECLARE_SSE_AVX_DIS_CASE)
-        SSE4_2_INSTRUCTION_LIST(DECLARE_SSE_AVX_DIS_CASE)
 #undef DECLARE_SSE_AVX_DIS_CASE
 
 #define DECLARE_SSE_PMOV_AVX_DIS_CASE(instruction, notUsed1, notUsed2, \
@@ -989,22 +988,15 @@ int DisassemblerX64::AVXInstruction(byte* data) {
       case 0x21:
         AppendToBuffer("vinsertps %s,%s,", NameOfXMMRegister(regop),
                        NameOfXMMRegister(vvvv));
-        current += PrintRightXMMOperand(current);
+        current += PrintRightByteOperand(current);
         AppendToBuffer(",0x%x", *current++);
         break;
       case 0x22:
-        AppendToBuffer("vpinsr%c %s,%s,", rex_w() ? 'q' : 'd',
-                       NameOfXMMRegister(regop), NameOfXMMRegister(vvvv));
+        AppendToBuffer("vpinsrd %s,%s,", NameOfXMMRegister(regop),
+                       NameOfXMMRegister(vvvv));
         current += PrintRightOperand(current);
         AppendToBuffer(",0x%x", *current++);
         break;
-      case 0x4B: {
-        AppendToBuffer("vblendvpd %s,%s,", NameOfXMMRegister(regop),
-                       NameOfXMMRegister(vvvv));
-        current += PrintRightXMMOperand(current);
-        AppendToBuffer(",%s", NameOfXMMRegister((*current++) >> 4));
-        break;
-      }
       default:
         UnimplementedInstruction();
     }
@@ -1329,39 +1321,26 @@ int DisassemblerX64::AVXInstruction(byte* data) {
         break;
       case 0x51:
       case 0x52:
-      case 0x53: {
-        const char* const pseudo_op[] = {"vsqrtps", "vrsqrtps", "vrcpps"};
-
-        AppendToBuffer("%s %s,", pseudo_op[opcode - 0x51],
-                       NameOfXMMRegister(regop));
-        current += PrintRightXMMOperand(current);
-        break;
-      }
-      case 0x5A:
-      case 0x5B: {
-        const char* const pseudo_op[] = {"vcvtps2pd", "vcvtdq2ps"};
-
-        AppendToBuffer("%s %s,", pseudo_op[opcode - 0x5A],
-                       NameOfXMMRegister(regop));
-        current += PrintRightXMMOperand(current);
-        break;
-      }
+      case 0x53:
       case 0x54:
       case 0x55:
       case 0x56:
       case 0x57:
       case 0x58:
       case 0x59:
+      case 0x5A:
+      case 0x5B:
       case 0x5C:
       case 0x5D:
       case 0x5E:
       case 0x5F: {
         const char* const pseudo_op[] = {
-            "vandps", "vandnps", "vorps",  "vxorps", "vaddps", "vmulps",
-            "",       "",        "vsubps", "vminps", "vdivps", "vmaxps",
+            "vsqrtps",   "vrsqrtps", "vrcpps", "vandps", "vandnps",
+            "vorps",     "vxorps",   "vaddps", "vmulps", "vcvtps2pd",
+            "vcvtdq2ps", "vsubps",   "vminps", "vdivps", "vmaxps",
         };
 
-        AppendToBuffer("%s %s,%s,", pseudo_op[opcode - 0x54],
+        AppendToBuffer("%s %s,%s,", pseudo_op[opcode - 0x51],
                        NameOfXMMRegister(regop), NameOfXMMRegister(vvvv));
         current += PrintRightXMMOperand(current);
         break;
@@ -1791,12 +1770,6 @@ int DisassemblerX64::TwoByteOpcodeInstruction(byte* data) {
       current = data + 3;
       get_modrm(*current, &mod, &regop, &rm);
       switch (third_byte) {
-        case 0x15: {
-          AppendToBuffer("blendvpd %s,", NameOfXMMRegister(regop));
-          current += PrintRightXMMOperand(current);
-          AppendToBuffer(",<xmm0>");
-          break;
-        }
 #define SSE34_DIS_CASE(instruction, notUsed1, notUsed2, notUsed3, opcode) \
   case 0x##opcode: {                                                      \
     AppendToBuffer(#instruction " %s,", NameOfXMMRegister(regop));        \
@@ -2471,8 +2444,6 @@ const char* DisassemblerX64::TwoByteMnemonic(byte opcode) {
       return (group_1_prefix_ == 0xF2) ? "mulsd" : "mulss";
     case 0x5A:  // F2/F3 prefix.
       return (group_1_prefix_ == 0xF2) ? "cvtsd2ss" : "cvtss2sd";
-    case 0x5B:  // F2/F3 prefix.
-      return "cvttps2dq";
     case 0x5D:  // F2/F3 prefix.
       return (group_1_prefix_ == 0xF2) ? "minsd" : "minss";
     case 0x5C:  // F2/F3 prefix.

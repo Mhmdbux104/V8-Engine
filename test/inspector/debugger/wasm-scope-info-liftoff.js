@@ -84,8 +84,7 @@ async function instantiateWasm() {
 
   builder.addFunction('B (liftoff)', kSig_v_i)
       .addLocals(
-          {i32_count: 1, f32_count: 4},
-          ['i32_arg', 'i32_local', 'f32_local', '0', '0'])
+          {i32_count: 1, f32_count: 1}, ['i32_arg', 'i32_local', 'f32_local'])
       .addBody([
         // Load a parameter and a constant onto the operand stack.
         kExprLocalGet, 0, kExprI32Const, 3,

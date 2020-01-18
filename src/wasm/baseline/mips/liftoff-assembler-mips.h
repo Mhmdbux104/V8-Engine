@@ -43,18 +43,25 @@ constexpr int32_t kLowWordOffset = 0;
 constexpr int32_t kHighWordOffset = 4;
 #endif
 
-// fp-4 holds the stack marker, fp-8 is the instance parameter.
-constexpr int kInstanceOffset = 8;
+// fp-4 holds the stack marker, fp-8 is the instance parameter, first stack
+// slot is located at fp-8-offset.
+constexpr int32_t kConstantStackSpace = 8;
 
-inline MemOperand GetStackSlot(int offset) { return MemOperand(fp, -offset); }
-
-inline MemOperand GetHalfStackSlot(int offset, RegPairHalf half) {
-  int32_t half_offset =
-      half == kLowWord ? 0 : LiftoffAssembler::kStackSlotSize / 2;
-  return MemOperand(fp, -offset + half_offset);
+inline int GetStackSlotOffset(uint32_t offset) {
+  return kConstantStackSpace + offset;
 }
 
-inline MemOperand GetInstanceOperand() { return GetStackSlot(kInstanceOffset); }
+inline MemOperand GetStackSlot(uint32_t offset) {
+  return MemOperand(fp, -GetStackSlotOffset(offset));
+}
+
+inline MemOperand GetHalfStackSlot(uint32_t offset, RegPairHalf half) {
+  int32_t half_offset =
+      half == kLowWord ? 0 : LiftoffAssembler::kStackSlotSize / 2;
+  return MemOperand(fp, -kConstantStackSpace - offset + half_offset);
+}
+
+inline MemOperand GetInstanceOperand() { return MemOperand(fp, -8); }
 
 inline void Load(LiftoffAssembler* assm, LiftoffRegister dst, Register base,
                  int32_t offset, ValueType type) {
@@ -275,7 +282,9 @@ int LiftoffAssembler::PrepareStackFrame() {
   return offset;
 }
 
-void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
+void LiftoffAssembler::PatchPrepareStackFrame(int offset, uint32_t spill_size) {
+  uint32_t bytes = liftoff::kConstantStackSpace + spill_size;
+  DCHECK_LE(bytes, kMaxInt);
   // We can't run out of space, just pass anything big enough to not cause the
   // assembler to try to grow the buffer.
   constexpr int kAvailableSpace = 256;
@@ -285,35 +294,15 @@ void LiftoffAssembler::PatchPrepareStackFrame(int offset, int frame_size) {
   // If bytes can be represented as 16bit, addiu will be generated and two
   // nops will stay untouched. Otherwise, lui-ori sequence will load it to
   // register and, as third instruction, addu will be generated.
-  patching_assembler.Addu(sp, sp, Operand(-frame_size));
+  patching_assembler.Addu(sp, sp, Operand(-bytes));
 }
 
 void LiftoffAssembler::FinishCode() {}
 
 void LiftoffAssembler::AbortCompilation() {}
 
-// static
-constexpr int LiftoffAssembler::StaticStackFrameSize() {
-  return liftoff::kInstanceOffset;
-}
-
-int LiftoffAssembler::SlotSizeForType(ValueType type) {
-  switch (type) {
-    case kWasmS128:
-      return ValueTypes::ElementSizeInBytes(type);
-    default:
-      return kStackSlotSize;
-  }
-}
-
-bool LiftoffAssembler::NeedsAlignment(ValueType type) {
-  switch (type) {
-    case kWasmS128:
-      return true;
-    default:
-      // No alignment because all other types are kStackSlotSize.
-      return false;
-  }
+uint32_t LiftoffAssembler::SlotSizeForType(ValueType type) {
+  return kStackSlotSize;
 }
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
@@ -526,18 +515,6 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   }
 }
 
-void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
-                                  Register offset_reg, uint32_t offset_imm,
-                                  LoadType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicLoad");
-}
-
-void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
-                                   uint32_t offset_imm, LiftoffRegister src,
-                                   StoreType type, LiftoffRegList pinned) {
-  bailout(kAtomics, "AtomicStore");
-}
-
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueType type) {
@@ -564,7 +541,8 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
   TurboAssembler::Move(dst, src);
 }
 
-void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueType type) {
+void LiftoffAssembler::Spill(uint32_t offset, LiftoffRegister reg,
+                             ValueType type) {
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (type) {
@@ -586,7 +564,7 @@ void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueType type) {
   }
 }
 
-void LiftoffAssembler::Spill(int offset, WasmValue value) {
+void LiftoffAssembler::Spill(uint32_t offset, WasmValue value) {
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (value.type()) {
@@ -615,7 +593,8 @@ void LiftoffAssembler::Spill(int offset, WasmValue value) {
   }
 }
 
-void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueType type) {
+void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t offset,
+                            ValueType type) {
   MemOperand src = liftoff::GetStackSlot(offset);
   switch (type) {
     case kWasmI32:
@@ -636,11 +615,12 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueType type) {
   }
 }
 
-void LiftoffAssembler::FillI64Half(Register reg, int offset, RegPairHalf half) {
+void LiftoffAssembler::FillI64Half(Register reg, uint32_t offset,
+                                   RegPairHalf half) {
   lw(reg, liftoff::GetHalfStackSlot(offset, half));
 }
 
-void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
+void LiftoffAssembler::FillStackSlotsWithZero(uint32_t start, uint32_t size) {
   DCHECK_LT(0, size);
   DCHECK_EQ(0, size % 4);
   RecordUsedSpillOffset(start + size);
@@ -648,15 +628,15 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
   if (size <= 48) {
     // Special straight-line code for up to 12 words. Generates one
     // instruction per word (<=12 instructions total).
-    for (int offset = 4; offset <= size; offset += 4) {
+    for (uint32_t offset = 4; offset <= size; offset += 4) {
       Sw(zero_reg, liftoff::GetStackSlot(start + offset));
     }
   } else {
     // General case for bigger counts (12 instructions).
     // Use a0 for start address (inclusive), a1 for end address (exclusive).
     Push(a1, a0);
-    Addu(a0, fp, Operand(-start - size));
-    Addu(a1, fp, Operand(-start));
+    Addu(a0, fp, Operand(-liftoff::GetStackSlotOffset(start + size)));
+    Addu(a1, fp, Operand(-liftoff::GetStackSlotOffset(start)));
 
     Label loop;
     bind(&loop);
@@ -1629,8 +1609,6 @@ void LiftoffAssembler::AllocateStackSlot(Register addr, uint32_t size) {
 void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
   addiu(sp, sp, size);
 }
-
-void LiftoffAssembler::DebugBreak() { stop(); }
 
 void LiftoffStackSlots::Construct() {
   for (auto& slot : slots_) {

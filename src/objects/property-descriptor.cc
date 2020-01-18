@@ -341,8 +341,8 @@ void PropertyDescriptor::CompletePropertyDescriptor(Isolate* isolate,
 
 Handle<PropertyDescriptorObject> PropertyDescriptor::ToPropertyDescriptorObject(
     Isolate* isolate) {
-  Handle<PropertyDescriptorObject> obj =
-      isolate->factory()->NewPropertyDescriptorObject();
+  Handle<PropertyDescriptorObject> obj = Handle<PropertyDescriptorObject>::cast(
+      isolate->factory()->NewFixedArray(PropertyDescriptorObject::kLength));
 
   int flags =
       PropertyDescriptorObject::IsEnumerableBit::encode(enumerable_) |
@@ -355,11 +355,14 @@ Handle<PropertyDescriptorObject> PropertyDescriptor::ToPropertyDescriptorObject(
       PropertyDescriptorObject::HasGetBit::encode(has_get()) |
       PropertyDescriptorObject::HasSetBit::encode(has_set());
 
-  obj->set_flags(Smi::FromInt(flags));
+  obj->set(PropertyDescriptorObject::kFlagsIndex, Smi::FromInt(flags));
 
-  if (has_value()) obj->set_value(*value_);
-  if (has_get()) obj->set_get(*get_);
-  if (has_set()) obj->set_set(*set_);
+  obj->set(PropertyDescriptorObject::kValueIndex,
+           has_value() ? *value_ : ReadOnlyRoots(isolate).the_hole_value());
+  obj->set(PropertyDescriptorObject::kGetIndex,
+           has_get() ? *get_ : ReadOnlyRoots(isolate).the_hole_value());
+  obj->set(PropertyDescriptorObject::kSetIndex,
+           has_set() ? *set_ : ReadOnlyRoots(isolate).the_hole_value());
 
   return obj;
 }

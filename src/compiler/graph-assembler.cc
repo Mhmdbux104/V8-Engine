@@ -404,11 +404,6 @@ Node* GraphAssembler::LoadFramePointer() {
   return AddNode(graph()->NewNode(machine()->LoadFramePointer()));
 }
 
-Node* GraphAssembler::LoadHeapNumberValue(Node* heap_number) {
-  return Load(MachineType::Float64(), heap_number,
-              IntPtrConstant(HeapNumber::kValueOffset - kHeapObjectTag));
-}
-
 #define SINGLETON_CONST_DEF(Name, Type)              \
   TNode<Type> JSGraphAssembler::Name##Constant() {   \
     return TNode<Type>::UncheckedCast(               \
@@ -661,8 +656,9 @@ Node* GraphAssembler::Store(StoreRepresentation rep, Node* object, Node* offset,
 }
 
 Node* GraphAssembler::Load(MachineType type, Node* object, Node* offset) {
-  return AddNode(graph()->NewNode(machine()->Load(type), object, offset,
-                                  effect(), control()));
+  Node* value = AddNode(graph()->NewNode(machine()->Load(type), object, offset,
+                                         effect(), control()));
+  return value;
 }
 
 Node* GraphAssembler::StoreUnaligned(MachineRepresentation rep, Node* object,
@@ -695,8 +691,8 @@ Node* GraphAssembler::UnsafePointerAdd(Node* base, Node* external) {
                                   effect(), control()));
 }
 
-TNode<Number> JSGraphAssembler::PlainPrimitiveToNumber(TNode<Object> value) {
-  return AddNode<Number>(graph()->NewNode(PlainPrimitiveToNumberOperator(),
+TNode<Number> JSGraphAssembler::ToNumber(TNode<Object> value) {
+  return AddNode<Number>(graph()->NewNode(ToNumberOperator(),
                                           ToNumberBuiltinConstant(), value,
                                           NoContextConstant(), effect()));
 }
@@ -874,7 +870,7 @@ void GraphAssembler::InitializeEffectControl(Node* effect, Node* control) {
   control_ = control;
 }
 
-Operator const* JSGraphAssembler::PlainPrimitiveToNumberOperator() {
+Operator const* JSGraphAssembler::ToNumberOperator() {
   if (!to_number_operator_.is_set()) {
     Callable callable = Builtins::CallableFor(isolate(), Builtins::kToNumber);
     CallDescriptor::Flags flags = CallDescriptor::kNoFlags;

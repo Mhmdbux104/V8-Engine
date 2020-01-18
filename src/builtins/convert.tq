@@ -206,12 +206,6 @@ Convert<uintptr, Number>(n: Number): uintptr {
 Convert<float64, float32>(f: float32): float64 {
   return ChangeFloat32ToFloat64(f);
 }
-Convert<float64_or_hole, float64>(f: float64): float64_or_hole {
-  return float64_or_hole{is_hole: false, value: f};
-}
-Convert<float64_or_hole, Number>(n: Number): float64_or_hole {
-  return Convert<float64_or_hole>(Convert<float64>(n));
-}
 Convert<float32, float64>(f: float64): float32 {
   return TruncateFloat64ToFloat32(f);
 }
@@ -227,9 +221,6 @@ Convert<float64, uintptr>(ui: uintptr): float64 {
 Convert<Number, uintptr>(ui: uintptr): Number {
   return ChangeUintPtrToTagged(ui);
 }
-Convert<Number, intptr>(i: intptr): Number {
-  return ChangeUintPtrToTagged(Unsigned(i));
-}
 Convert<uintptr, float64>(d: float64): uintptr {
   return ChangeFloat64ToUintPtr(d);
 }
@@ -241,9 +232,6 @@ Convert<uintptr, RawPtr>(r: RawPtr): uintptr {
 }
 Convert<intptr, RawPtr>(r: RawPtr): intptr {
   return Signed(r);
-}
-Convert<intptr, Number>(n: Number): intptr {
-  return ChangeFloat64ToIntPtr(ChangeNumberToFloat64(n));
 }
 Convert<bint, int32>(v: int32): bint {
   return IntPtrToBInt(Convert<intptr>(v));

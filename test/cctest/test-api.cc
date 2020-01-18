@@ -9651,6 +9651,38 @@ TEST(DetachedAccesses) {
 }
 
 
+TEST(DetachedWindow) {
+  LocalContext env1;
+  v8::HandleScope scope(env1->GetIsolate());
+
+  // Create second environment.
+  Local<ObjectTemplate> inner_global_template =
+      FunctionTemplate::New(env1->GetIsolate())->InstanceTemplate();
+  v8::Local<Context> env2 =
+      Context::New(env1->GetIsolate(), nullptr, inner_global_template);
+
+  Local<Value> foo = v8_str("foo");
+
+  // Set same security token for env1 and env2.
+  env1->SetSecurityToken(foo);
+  env2->SetSecurityToken(foo);
+
+  {
+    v8::Context::Scope scope(env2);
+    CompileRun("function fun() { }");
+    CHECK(env1->Global()
+              ->Set(env1.local(), v8_str("fun"), CompileRun("fun"))
+              .FromJust());
+  }
+
+  env2->SetDetachedWindowReason(v8::Context::kDetachedWindowByNavigation);
+
+  CompileRun("fun()");
+  // This merely tests for not crashing, because currently
+  // Runtime_ReportDetachedWindowAccess does nothing.
+}
+
+
 static bool allowed_access = false;
 static bool AccessBlocker(Local<v8::Context> accessing_context,
                           Local<v8::Object> accessed_object,
@@ -19277,21 +19309,19 @@ void CheckCodeGenerationDisallowed() {
 
 char first_fourty_bytes[41];
 
-v8::ModifyCodeGenerationFromStringsResult CodeGenerationAllowed(
-    Local<Context> context, Local<Value> source) {
+bool CodeGenerationAllowed(Local<Context> context, Local<String> source) {
   String::Utf8Value str(CcTest::isolate(), source);
   size_t len = std::min(sizeof(first_fourty_bytes) - 1,
                         static_cast<size_t>(str.length()));
   strncpy(first_fourty_bytes, *str, len);
   first_fourty_bytes[len] = 0;
   ApiTestFuzzer::Fuzz();
-  return {true, {}};
+  return true;
 }
 
-v8::ModifyCodeGenerationFromStringsResult CodeGenerationDisallowed(
-    Local<Context> context, Local<Value> source) {
+bool CodeGenerationDisallowed(Local<Context> context, Local<String> source) {
   ApiTestFuzzer::Fuzz();
-  return {false, {}};
+  return false;
 }
 
 v8::ModifyCodeGenerationFromStringsResult ModifyCodeGeneration(
@@ -19343,13 +19373,13 @@ THREADED_TEST(AllowCodeGenFromStrings) {
 
   // Disallow but setting a global callback that will allow the calls.
   context->AllowCodeGenerationFromStrings(false);
-  context->GetIsolate()->SetModifyCodeGenerationFromStringsCallback(
+  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
       &CodeGenerationAllowed);
   CHECK(!context->IsCodeGenerationFromStringsAllowed());
   CheckCodeGenerationAllowed();
 
   // Set a callback that disallows the code generation.
-  context->GetIsolate()->SetModifyCodeGenerationFromStringsCallback(
+  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
       &CodeGenerationDisallowed);
   CHECK(!context->IsCodeGenerationFromStringsAllowed());
   CheckCodeGenerationDisallowed();
@@ -19399,7 +19429,7 @@ TEST(SetErrorMessageForCodeGenFromStrings) {
 
   Local<String> message = v8_str("Message");
   Local<String> expected_message = v8_str("Uncaught EvalError: Message");
-  context->GetIsolate()->SetModifyCodeGenerationFromStringsCallback(
+  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
       &CodeGenerationDisallowed);
   context->AllowCodeGenerationFromStrings(false);
   context->SetErrorMessageForCodeGenerationFromStrings(message);
@@ -19415,7 +19445,7 @@ TEST(CaptureSourceForCodeGenFromStrings) {
   v8::HandleScope scope(context->GetIsolate());
   TryCatch try_catch(context->GetIsolate());
 
-  context->GetIsolate()->SetModifyCodeGenerationFromStringsCallback(
+  context->GetIsolate()->SetAllowCodeGenerationFromStringsCallback(
       &CodeGenerationAllowed);
   context->AllowCodeGenerationFromStrings(false);
   CompileRun("eval('42')");
@@ -23981,34 +24011,6 @@ TEST(CreateSyntheticModuleGC) {
         UnexpectedSyntheticModuleEvaluationStepsCallback);
     USE(module);
   }
-}
-
-TEST(CreateSyntheticModuleGCName) {
-  LocalContext env;
-  v8::Isolate* isolate = env->GetIsolate();
-  v8::Isolate::Scope iscope(isolate);
-  v8::HandleScope scope(isolate);
-  v8::Local<v8::Context> context = v8::Context::New(isolate);
-  v8::Context::Scope cscope(context);
-
-  Local<Module> module;
-
-  {
-    v8::EscapableHandleScope inner_scope(isolate);
-    std::vector<v8::Local<v8::String>> export_names{v8_str("default")};
-    v8::Local<v8::String> module_name =
-        v8_str("CreateSyntheticModuleGCName-TestSyntheticModule");
-    module = inner_scope.Escape(v8::Module::CreateSyntheticModule(
-        isolate, module_name, export_names,
-        UnexpectedSyntheticModuleEvaluationStepsCallback));
-  }
-
-  CcTest::CollectAllGarbage();
-#ifdef VERIFY_HEAP
-  i::Handle<i::HeapObject> i_module =
-      i::Handle<i::HeapObject>::cast(v8::Utils::OpenHandle(*module));
-  i_module->HeapObjectVerify(reinterpret_cast<i::Isolate*>(isolate));
-#endif
 }
 
 TEST(SyntheticModuleSetExports) {

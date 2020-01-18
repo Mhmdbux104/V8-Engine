@@ -389,12 +389,6 @@ class PipelineData {
   size_t max_unoptimized_frame_height() const {
     return max_unoptimized_frame_height_;
   }
-  size_t* address_of_max_pushed_argument_count() {
-    return &max_pushed_argument_count_;
-  }
-  size_t max_pushed_argument_count() const {
-    return max_pushed_argument_count_;
-  }
 
   CodeTracer* GetCodeTracer() const {
     return wasm_engine_ == nullptr ? isolate_->GetCodeTracer()
@@ -511,7 +505,7 @@ class PipelineData {
         osr_helper_, start_source_position_, jump_optimization_info_,
         info()->GetPoisoningMitigationLevel(), assembler_options_,
         info_->builtin_index(), max_unoptimized_frame_height(),
-        max_pushed_argument_count(), std::move(buffer));
+        std::move(buffer));
   }
 
   void BeginPhaseKind(const char* phase_kind_name) {
@@ -610,11 +604,9 @@ class PipelineData {
   Maybe<OuterContext> specialization_context_ = Nothing<OuterContext>();
 
   // The maximal combined height of all inlined frames in their unoptimized
-  // state, and the maximal number of arguments pushed during function calls.
-  // Calculated during instruction selection, applied during code generation.
+  // state. Calculated during instruction selection, applied during code
+  // generation.
   size_t max_unoptimized_frame_height_ = 0;
-  size_t max_pushed_argument_count_ = 0;
-
   RuntimeCallStats* runtime_call_stats_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(PipelineData);
@@ -1024,30 +1016,8 @@ PipelineCompilationJob::PipelineCompilationJob(
 PipelineCompilationJob::~PipelineCompilationJob() {
 }
 
-namespace {
-// Ensure that the RuntimeStats table is set on the PipelineData for duration of
-// the job phase and unset immediately afterwards. Each job needs to set the
-// correct RuntimeCallStats table depending on whether it is running on a
-// background or foreground thread.
-class PipelineJobScope {
- public:
-  PipelineJobScope(PipelineData* data, RuntimeCallStats* stats) : data_(data) {
-    data_->set_runtime_call_stats(stats);
-  }
-
-  ~PipelineJobScope() { data_->set_runtime_call_stats(nullptr); }
-
- private:
-  PipelineData* data_;
-};
-}  // namespace
-
 PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
     Isolate* isolate) {
-  // Ensure that the RuntimeCallStats table of main thread is available for
-  // phases happening during PrepareJob.
-  PipelineJobScope scope(&data_, isolate->counters()->runtime_call_stats());
-
   if (compilation_info()->bytecode_array()->length() >
       FLAG_max_optimized_bytecode_size) {
     return AbortOptimization(BailoutReason::kFunctionTooBig);
@@ -1123,11 +1093,28 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   return SUCCEEDED;
 }
 
+namespace {
+// Ensure that the RuntimeStats table is set on the PipelineData for duration of
+// the Execute phase and unset immediately afterwards.
+class PipelineExecuteJobScope {
+ public:
+  PipelineExecuteJobScope(PipelineData* data, RuntimeCallStats* stats)
+      : data_(data) {
+    data_->set_runtime_call_stats(stats);
+  }
+
+  ~PipelineExecuteJobScope() { data_->set_runtime_call_stats(nullptr); }
+
+ private:
+  PipelineData* data_;
+};
+}  // namespace
+
 PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
     RuntimeCallStats* stats) {
   // Ensure that the RuntimeCallStats table is only available during execution
   // and not during finalization as that might be on a different thread.
-  PipelineJobScope scope(&data_, stats);
+  PipelineExecuteJobScope scope(&data_, stats);
   if (compilation_info()->is_concurrent_inlining()) {
     if (!pipeline_.CreateGraph()) {
       return AbortOptimization(BailoutReason::kGraphBuildingFailed);
@@ -1149,9 +1136,6 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
 
 PipelineCompilationJob::Status PipelineCompilationJob::FinalizeJobImpl(
     Isolate* isolate) {
-  // Ensure that the RuntimeCallStats table of main thread is available for
-  // phases happening during PrepareJob.
-  PipelineJobScope scope(&data_, isolate->counters()->runtime_call_stats());
   RuntimeCallTimerScope runtimeTimer(
       isolate, RuntimeCallCounterId::kOptimizeFinalizePipelineJob);
   MaybeHandle<Code> maybe_code = pipeline_.FinalizeCode();
@@ -2057,7 +2041,6 @@ struct InstructionSelectionPhase {
             : InstructionSelector::kDisableSwitchJumpTable,
         &data->info()->tick_counter(),
         data->address_of_max_unoptimized_frame_height(),
-        data->address_of_max_pushed_argument_count(),
         data->info()->is_source_positions_enabled()
             ? InstructionSelector::kAllSourcePositions
             : InstructionSelector::kCallSourcePositions,

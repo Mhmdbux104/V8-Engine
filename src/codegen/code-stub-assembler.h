@@ -52,7 +52,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(TypedArraySpeciesProtector, typed_array_species_protector,                \
     TypedArraySpeciesProtector)
 
-#define TORQUE_NON_EXTERN_CLASS_LIST_CSA_ADAPTER(V, NAME, Name, name) \
+#define TORQUE_INTERNAL_CLASS_LIST_CSA_ADAPTER(V, NAME, Name, name) \
   V(Name##Map, name##_map, Name##Map)
 
 #define HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(V)                                \
@@ -139,8 +139,6 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(resolve_string, resolve_string, ResolveString)                             \
   V(return_string, return_string, ReturnString)                                \
   V(SharedFunctionInfoMap, shared_function_info_map, SharedFunctionInfoMap)    \
-  V(SloppyArgumentsElementsMap, sloppy_arguments_elements_map,                 \
-    SloppyArgumentsElementsMap)                                                \
   V(SmallOrderedHashSetMap, small_ordered_hash_set_map,                        \
     SmallOrderedHashSetMap)                                                    \
   V(SmallOrderedHashMapMap, small_ordered_hash_map_map,                        \
@@ -174,8 +172,8 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(uninitialized_symbol, uninitialized_symbol, UninitializedSymbol)           \
   V(WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArrayMap)                \
   V(zero_string, zero_string, ZeroString)                                      \
-  TORQUE_NON_EXTERN_CLASS_LIST_GENERATOR(                                      \
-      TORQUE_NON_EXTERN_CLASS_LIST_CSA_ADAPTER, V)
+  TORQUE_INTERNAL_CLASS_LIST_GENERATOR(TORQUE_INTERNAL_CLASS_LIST_CSA_ADAPTER, \
+                                       V)
 
 #define HEAP_IMMOVABLE_OBJECT_LIST(V)   \
   HEAP_MUTABLE_IMMOVABLE_OBJECT_LIST(V) \
@@ -1469,7 +1467,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return LoadDoubleWithHoleCheck(array, Signed(index), if_hole);
   }
 
-  TNode<BoolT> IsDoubleHole(TNode<Object> base, TNode<IntPtrT> offset);
   // Load Float64 value by |base| + |offset| address. If the value is a double
   // hole then jump to |if_hole|. If |machine_type| is None then only the hole
   // check is generated.
@@ -1552,34 +1549,29 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Store a field to an object on the heap.
   void StoreObjectField(TNode<HeapObject> object, int offset,
                         TNode<Object> value);
-  void StoreObjectField(TNode<HeapObject> object, TNode<IntPtrT> offset,
+  void StoreObjectField(TNode<HeapObject> object, Node* offset,
                         TNode<Object> value);
-  template <class T>
-  void StoreObjectFieldNoWriteBarrier(TNode<HeapObject> object,
-                                      SloppyTNode<IntPtrT> offset,
-                                      TNode<T> value) {
-    int const_offset;
-    if (ToInt32Constant(offset, &const_offset)) {
-      return StoreObjectFieldNoWriteBarrier<T>(object, const_offset, value);
-    }
-    StoreNoWriteBarrier(MachineRepresentationOf<T>::value, object,
-                        IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)),
-                        value);
-  }
-  template <class T>
-  void StoreObjectFieldNoWriteBarrier(TNode<HeapObject> object, int offset,
-                                      TNode<T> value) {
-    if (CanBeTaggedPointer(MachineRepresentationOf<T>::value)) {
-      OptimizedStoreFieldAssertNoWriteBarrier(MachineRepresentationOf<T>::value,
-                                              object, offset, value);
-    } else {
-      OptimizedStoreFieldUnsafeNoWriteBarrier(MachineRepresentationOf<T>::value,
-                                              object, offset, value);
-    }
-  }
-
+  void StoreObjectFieldNoWriteBarrier(
+      Node* object, int offset, Node* value,
+      MachineRepresentation rep = MachineRepresentation::kTagged);
   void UnsafeStoreObjectFieldNoWriteBarrier(TNode<HeapObject> object,
                                             int offset, TNode<Object> value);
+  void StoreObjectFieldNoWriteBarrier(
+      Node* object, SloppyTNode<IntPtrT> offset, Node* value,
+      MachineRepresentation rep = MachineRepresentation::kTagged);
+
+  template <class T = Object>
+  void StoreObjectFieldNoWriteBarrier(Node* object, SloppyTNode<IntPtrT> offset,
+                                      TNode<T> value) {
+    StoreObjectFieldNoWriteBarrier(object, offset, value,
+                                   MachineRepresentationOf<T>::value);
+  }
+  template <class T = Object>
+  void StoreObjectFieldNoWriteBarrier(Node* object, int offset,
+                                      TNode<T> value) {
+    StoreObjectFieldNoWriteBarrier(object, offset, value,
+                                   MachineRepresentationOf<T>::value);
+  }
 
   // Store the Map of an HeapObject.
   void StoreMap(TNode<HeapObject> object, TNode<Map> map);
@@ -1721,7 +1713,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     StoreFixedDoubleArrayElement(object, index, value, SMI_PARAMETERS);
   }
 
-  void StoreDoubleHole(TNode<HeapObject> object, TNode<IntPtrT> offset);
   void StoreFixedDoubleArrayHole(TNode<FixedDoubleArray> array, Node* index,
                                  ParameterMode mode = INTPTR_PARAMETERS);
   void StoreFixedDoubleArrayHoleSmi(TNode<FixedDoubleArray> array,
@@ -2069,9 +2060,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // zero to |to_array| of |capacity| size respecting both array's elements
   // kinds.
   void CopyFixedArrayElements(
-      ElementsKind from_kind, TNode<Object> from_array, ElementsKind to_kind,
-      TNode<Object> to_array, TNode<IntPtrT> element_count,
-      TNode<IntPtrT> capacity,
+      ElementsKind from_kind, Node* from_array, ElementsKind to_kind,
+      Node* to_array, Node* element_count, Node* capacity,
       WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER,
       ParameterMode mode = INTPTR_PARAMETERS) {
     CopyFixedArrayElements(from_kind, from_array, to_kind, to_array,
@@ -2351,9 +2341,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                     Label* bailout);
 
   // Allocation site manipulation
-  void InitializeAllocationMemento(TNode<HeapObject> base,
-                                   TNode<IntPtrT> base_allocation_size,
-                                   TNode<AllocationSite> allocation_site);
+  void InitializeAllocationMemento(Node* base_allocation,
+                                   Node* base_allocation_size,
+                                   Node* allocation_site);
 
   TNode<Float64T> TryTaggedToFloat64(TNode<Object> value,
                                      Label* if_valueisnotnumber);
@@ -2364,12 +2354,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void TaggedToWord32OrBigInt(TNode<Context> context, TNode<Object> value,
                               Label* if_number, TVariable<Word32T>* var_word32,
                               Label* if_bigint,
-                              TVariable<BigInt>* var_maybe_bigint);
+                              TVariable<Object>* var_maybe_bigint);
   void TaggedToWord32OrBigIntWithFeedback(TNode<Context> context,
                                           TNode<Object> value, Label* if_number,
                                           TVariable<Word32T>* var_word32,
                                           Label* if_bigint,
-                                          TVariable<BigInt>* var_maybe_bigint,
+                                          TVariable<Object>* var_maybe_bigint,
                                           TVariable<Smi>* var_feedback);
 
   // Truncate the floating point value of a HeapNumber to an Int32.
@@ -2387,11 +2377,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Uint32T> ChangeNumberToUint32(TNode<Number> value);
   TNode<Float64T> ChangeNumberToFloat64(TNode<Number> value);
 
-  void TaggedToNumeric(TNode<Context> context, TNode<Object> value,
-                       TVariable<Numeric>* var_numeric);
+  void TaggedToNumeric(TNode<Context> context, TNode<Object> value, Label* done,
+                       Variable* var_numeric);
   void TaggedToNumericWithFeedback(TNode<Context> context, TNode<Object> value,
-                                   TVariable<Numeric>* var_numeric,
-                                   TVariable<Smi>* var_feedback);
+                                   Label* done, Variable* var_numeric,
+                                   Variable* var_feedback);
 
   TNode<WordT> TimesSystemPointerSize(SloppyTNode<WordT> value);
   TNode<IntPtrT> TimesSystemPointerSize(TNode<IntPtrT> value) {
@@ -2446,16 +2436,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void ThrowIfNotCallable(TNode<Context> context, TNode<Object> value,
                           const char* method_name);
 
-  void ThrowRangeError(TNode<Context> context, MessageTemplate message,
-                       base::Optional<TNode<Object>> arg0 = base::nullopt,
-                       base::Optional<TNode<Object>> arg1 = base::nullopt,
-                       base::Optional<TNode<Object>> arg2 = base::nullopt);
-  void ThrowTypeError(TNode<Context> context, MessageTemplate message,
+  void ThrowRangeError(Node* context, MessageTemplate message,
+                       Node* arg0 = nullptr, Node* arg1 = nullptr,
+                       Node* arg2 = nullptr);
+  void ThrowTypeError(Node* context, MessageTemplate message,
                       char const* arg0 = nullptr, char const* arg1 = nullptr);
-  void ThrowTypeError(TNode<Context> context, MessageTemplate message,
-                      base::Optional<TNode<Object>> arg0,
-                      base::Optional<TNode<Object>> arg1 = base::nullopt,
-                      base::Optional<TNode<Object>> arg2 = base::nullopt);
+  void ThrowTypeError(Node* context, MessageTemplate message, Node* arg0,
+                      Node* arg1 = nullptr, Node* arg2 = nullptr);
 
   // Type checks.
   // Check whether the map is for an object with special properties, such as a
@@ -2940,37 +2927,36 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Calculates array index for given dictionary entry and entry field.
   // See Dictionary::EntryToIndex().
   template <typename Dictionary>
-  TNode<IntPtrT> EntryToIndex(TNode<IntPtrT> entry, int field_index);
+  V8_EXPORT_PRIVATE TNode<IntPtrT> EntryToIndex(TNode<IntPtrT> entry,
+                                                int field_index);
   template <typename Dictionary>
-  TNode<IntPtrT> EntryToIndex(TNode<IntPtrT> entry) {
+  V8_EXPORT_PRIVATE TNode<IntPtrT> EntryToIndex(TNode<IntPtrT> entry) {
     return EntryToIndex<Dictionary>(entry, Dictionary::kEntryKeyIndex);
   }
 
   // Loads the details for the entry with the given key_index.
   // Returns an untagged int32.
   template <class ContainerType>
-  TNode<Uint32T> LoadDetailsByKeyIndex(TNode<ContainerType> container,
-                                       TNode<IntPtrT> key_index) {
+  TNode<Uint32T> LoadDetailsByKeyIndex(Node* container, Node* key_index) {
     static_assert(!std::is_same<ContainerType, DescriptorArray>::value,
                   "Use the non-templatized version for DescriptorArray");
     const int kKeyToDetailsOffset =
         (ContainerType::kEntryDetailsIndex - ContainerType::kEntryKeyIndex) *
         kTaggedSize;
-    return Unsigned(LoadAndUntagToWord32FixedArrayElement(container, key_index,
-                                                          kKeyToDetailsOffset));
+    return Unsigned(LoadAndUntagToWord32FixedArrayElement(
+        CAST(container), key_index, kKeyToDetailsOffset));
   }
 
   // Loads the value for the entry with the given key_index.
   // Returns a tagged value.
   template <class ContainerType>
-  TNode<Object> LoadValueByKeyIndex(TNode<ContainerType> container,
-                                    TNode<IntPtrT> key_index) {
+  TNode<Object> LoadValueByKeyIndex(Node* container, Node* key_index) {
     static_assert(!std::is_same<ContainerType, DescriptorArray>::value,
                   "Use the non-templatized version for DescriptorArray");
     const int kKeyToValueOffset =
         (ContainerType::kEntryValueIndex - ContainerType::kEntryKeyIndex) *
         kTaggedSize;
-    return LoadFixedArrayElement(container, key_index, kKeyToValueOffset);
+    return LoadFixedArrayElement(CAST(container), key_index, kKeyToValueOffset);
   }
 
   // Stores the details for the entry with the given key_index.
@@ -3172,15 +3158,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                   TNode<IntPtrT> name_index, TNode<Uint32T>,
                                   TVariable<Object>* var_value);
 
-  void LoadPropertyFromNameDictionary(TNode<NameDictionary> dictionary,
-                                      TNode<IntPtrT> name_index,
-                                      TVariable<Uint32T>* var_details,
-                                      TVariable<Object>* var_value);
-  void LoadPropertyFromGlobalDictionary(TNode<GlobalDictionary> dictionary,
-                                        TNode<IntPtrT> name_index,
-                                        TVariable<Uint32T>* var_details,
-                                        TVariable<Object>* var_value,
-                                        Label* if_deleted);
+  void LoadPropertyFromNameDictionary(Node* dictionary, Node* entry,
+                                      Variable* var_details,
+                                      Variable* var_value);
+  void LoadPropertyFromGlobalDictionary(Node* dictionary, Node* entry,
+                                        Variable* var_details,
+                                        Variable* var_value, Label* if_deleted);
 
   // Generic property lookup generator. If the {object} is fast and
   // {unique_name} property is found then the control goes to {if_found_fast}
@@ -3299,12 +3282,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Combine the new feedback with the existing_feedback. Do nothing if
   // existing_feedback is nullptr.
-  void CombineFeedback(TVariable<Smi>* existing_feedback, int feedback);
-  void CombineFeedback(TVariable<Smi>* existing_feedback, TNode<Smi> feedback);
+  void CombineFeedback(Variable* existing_feedback, int feedback);
+  void CombineFeedback(Variable* existing_feedback, Node* feedback);
 
   // Overwrite the existing feedback with new_feedback. Do nothing if
   // existing_feedback is nullptr.
-  void OverwriteFeedback(TVariable<Smi>* existing_feedback, int new_feedback);
+  void OverwriteFeedback(Variable* existing_feedback, int new_feedback);
 
   // Check if a property name might require protector invalidation when it is
   // used for a property store or deletion.
@@ -3625,19 +3608,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Support for printf-style debugging
   void Print(const char* s);
-  void Print(const char* prefix, SloppyTNode<MaybeObject> tagged_value);
+  void Print(const char* prefix, Node* tagged_value);
   void Print(SloppyTNode<MaybeObject> tagged_value) {
     return Print(nullptr, tagged_value);
   }
 
   template <class... TArgs>
-  TNode<HeapObject> MakeTypeError(MessageTemplate message,
-                                  TNode<Context> context, TArgs... args) {
+  Node* MakeTypeError(MessageTemplate message, Node* context, TArgs... args) {
     STATIC_ASSERT(sizeof...(TArgs) <= 3);
     const TNode<Object> make_type_error = LoadContextElement(
         LoadNativeContext(context), Context::MAKE_TYPE_ERROR_INDEX);
-    return CAST(CallJS(CodeFactory::Call(isolate()), context, make_type_error,
-                       UndefinedConstant(), SmiConstant(message), args...));
+    return CallJS(CodeFactory::Call(isolate()), context, make_type_error,
+                  UndefinedConstant(), SmiConstant(message), args...);
   }
 
   void Abort(AbortReason reason) {
@@ -3854,7 +3836,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> CollectFeedbackForString(SloppyTNode<Int32T> instance_type);
   void GenerateEqual_Same(SloppyTNode<Object> value, Label* if_equal,
                           Label* if_notequal,
-                          TVariable<Smi>* var_type_feedback = nullptr);
+                          Variable* var_type_feedback = nullptr);
 
   static const int kElementLoopUnrollThreshold = 8;
 
@@ -3863,16 +3845,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<Context> context, TNode<HeapObject> input, Object::Conversion mode,
       BigIntHandling bigint_handling = BigIntHandling::kThrow);
 
-  void TaggedToNumeric(TNode<Context> context, TNode<Object> value,
-                       TVariable<Numeric>* var_numeric,
-                       TVariable<Smi>* var_feedback);
+  void TaggedToNumeric(TNode<Context> context, TNode<Object> value, Label* done,
+                       Variable* var_numeric, Variable* var_feedback);
 
   template <Object::Conversion conversion>
   void TaggedToWord32OrBigIntImpl(TNode<Context> context, TNode<Object> value,
                                   Label* if_number,
                                   TVariable<Word32T>* var_word32,
                                   Label* if_bigint = nullptr,
-                                  TVariable<BigInt>* var_maybe_bigint = nullptr,
+                                  TVariable<Object>* var_maybe_bigint = nullptr,
                                   TVariable<Smi>* var_feedback = nullptr);
 
   Node* LoadObjectField(SloppyTNode<HeapObject> object, int offset,

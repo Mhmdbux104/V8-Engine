@@ -369,7 +369,6 @@ class WasmGlobalObject : public JSObject {
   inline void SetF32(float value);
   inline void SetF64(double value);
   inline void SetAnyRef(Handle<Object> value);
-  inline bool SetNullRef(Handle<Object> value);
   inline bool SetFuncRef(Isolate* isolate, Handle<Object> value);
 
  private:
@@ -813,6 +812,7 @@ class WasmDebugInfo : public Struct {
   DECL_ACCESSORS(wasm_instance, WasmInstanceObject)
   DECL_ACCESSORS(interpreter_handle, Object)  // Foreign or undefined
   DECL_ACCESSORS(interpreter_reference_stack, Cell)
+  DECL_OPTIONAL_ACCESSORS(locals_names, FixedArray)
   DECL_OPTIONAL_ACCESSORS(c_wasm_entries, FixedArray)
   DECL_OPTIONAL_ACCESSORS(c_wasm_entry_map, Managed<wasm::SignatureMap>)
 
@@ -904,19 +904,6 @@ class WasmScript : public AllStatic {
   // this function returns false and does not set any breakpoint.
   V8_EXPORT_PRIVATE static bool SetBreakPoint(Handle<Script>, int* position,
                                               Handle<BreakPoint> break_point);
-
-  // Set a breakpoint on first breakable position of the given function index
-  // inside the given module. This will affect all live and future instances of
-  // the module.
-  V8_EXPORT_PRIVATE static bool SetBreakPointOnFirstBreakableForFunction(
-      Handle<Script>, int function_index, Handle<BreakPoint> break_point);
-
-  // Set a breakpoint at the breakable offset of the given function index
-  // inside the given module. This will affect all live and future instances of
-  // the module.
-  V8_EXPORT_PRIVATE static bool SetBreakPointForFunction(
-      Handle<Script>, int function_index, int breakable_offset,
-      Handle<BreakPoint> break_point);
 
   // Remove a previously set breakpoint at the given byte position inside the
   // given module. If this breakpoint is not found this function returns false.

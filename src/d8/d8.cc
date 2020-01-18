@@ -233,19 +233,11 @@ class MultiMappedAllocator : public ArrayBufferAllocatorBase {
     size_t rounded_length = RoundUp(length, kChunkSize);
     int prot = PROT_READ | PROT_WRITE;
     // We have to specify MAP_SHARED to make {mremap} below do what we want.
-    int flags = MAP_SHARED | MAP_ANONYMOUS;
+    // We specify MAP_HUGETLB to reduce TLB load (fewer, bigger mappings).
+    int flags = MAP_SHARED | MAP_ANONYMOUS | MAP_HUGETLB;
     void* real_alloc = mmap(nullptr, kChunkSize, prot, flags, -1, 0);
-    if (reinterpret_cast<intptr_t>(real_alloc) == -1) {
-      FATAL("mmap (real) failed with error %d: %s", errno, strerror(errno));
-    }
     void* virtual_alloc =
         mmap(nullptr, rounded_length, prot, flags | MAP_NORESERVE, -1, 0);
-    if (reinterpret_cast<intptr_t>(virtual_alloc) == -1) {
-      // Virtual memory allocation failed, probably because the requested
-      // size was too big. Callers can handle this.
-      munmap(real_alloc, kChunkSize);
-      return nullptr;
-    }
     i::Address virtual_base = reinterpret_cast<i::Address>(virtual_alloc);
     i::Address virtual_end = virtual_base + rounded_length;
     for (i::Address to_map = virtual_base; to_map < virtual_end;
@@ -256,11 +248,9 @@ class MultiMappedAllocator : public ArrayBufferAllocatorBase {
       void* result =
           mremap(real_alloc, 0, kChunkSize, MREMAP_MAYMOVE | MREMAP_FIXED,
                  reinterpret_cast<void*>(to_map));
-      if (reinterpret_cast<intptr_t>(result) == -1) {
-        FATAL("mremap failed with error %d: %s", errno, strerror(errno));
-      }
+      DCHECK_NE(-1, reinterpret_cast<intptr_t>(result));
+      USE(result);
     }
-    base::MutexGuard lock_guard(&regions_mutex_);
     regions_[virtual_alloc] = real_alloc;
     return virtual_alloc;
   }
@@ -269,7 +259,6 @@ class MultiMappedAllocator : public ArrayBufferAllocatorBase {
     if (length < kChunkSize) {
       return ArrayBufferAllocatorBase::Free(data, length);
     }
-    base::MutexGuard lock_guard(&regions_mutex_);
     void* real_alloc = regions_[data];
     munmap(real_alloc, kChunkSize);
     size_t rounded_length = RoundUp(length, kChunkSize);
@@ -282,7 +271,6 @@ class MultiMappedAllocator : public ArrayBufferAllocatorBase {
   static constexpr size_t kChunkSize = 2 * 1024 * 1024;
 
   std::unordered_map<void*, void*> regions_;
-  base::Mutex regions_mutex_;
 };
 
 #endif  // V8_OS_LINUX
@@ -545,7 +533,7 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
 
   HandleScope handle_scope(isolate);
   TryCatch try_catch(isolate);
-  try_catch.SetVerbose(report_exceptions == kReportExceptions);
+  try_catch.SetVerbose(true);
 
   MaybeLocal<Value> maybe_result;
   bool success = true;
@@ -596,6 +584,8 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
 
     Local<Script> script;
     if (!maybe_script.ToLocal(&script)) {
+      // Print errors that happened during compilation.
+      if (report_exceptions) ReportException(isolate, &try_catch);
       return false;
     }
 
@@ -622,10 +612,11 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
     DCHECK(try_catch.HasCaught());
+    // Print errors that happened during execution.
+    if (report_exceptions) ReportException(isolate, &try_catch);
     return false;
   }
-  // It's possible that a FinalizationGroup cleanup task threw an error.
-  if (try_catch.HasCaught()) success = false;
+  DCHECK(!try_catch.HasCaught());
   if (print_result) {
     if (options.test_shell) {
       if (!result->IsUndefined()) {
@@ -1017,11 +1008,8 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
 
   std::string absolute_path = NormalizePath(file_name, GetWorkingDirectory());
 
-  // Use a non-verbose TryCatch and report exceptions manually using
-  // Shell::ReportException, because some errors (such as file errors) are
-  // thrown without entering JS and thus do not trigger
-  // isolate->ReportPendingMessages().
   TryCatch try_catch(isolate);
+  try_catch.SetVerbose(true);
 
   Local<Module> root_module;
 
@@ -1041,6 +1029,7 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
     DCHECK(try_catch.HasCaught());
+    // Print errors that happened during execution.
     ReportException(isolate, &try_catch);
     return false;
   }
@@ -1736,8 +1725,7 @@ void Shell::Version(const v8::FunctionCallbackInfo<v8::Value>& args) {
                                 .ToLocalChecked());
 }
 
-void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
-                            Local<v8::Value> exception_obj) {
+void Shell::ReportException(Isolate* isolate, v8::TryCatch* try_catch) {
   HandleScope handle_scope(isolate);
   Local<Context> context = isolate->GetCurrentContext();
   bool enter_context = context.IsEmpty();
@@ -1750,8 +1738,9 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
     return *value ? *value : "<string conversion failed>";
   };
 
-  v8::String::Utf8Value exception(isolate, exception_obj);
+  v8::String::Utf8Value exception(isolate, try_catch->Exception());
   const char* exception_string = ToCString(exception);
+  Local<Message> message = try_catch->Message();
   if (message.IsEmpty()) {
     // V8 didn't provide any extra information about this error; just
     // print the exception.
@@ -1788,8 +1777,7 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
     }
   }
   Local<Value> stack_trace_string;
-  if (v8::TryCatch::StackTrace(context, exception_obj)
-          .ToLocal(&stack_trace_string) &&
+  if (try_catch->StackTrace(context).ToLocal(&stack_trace_string) &&
       stack_trace_string->IsString()) {
     v8::String::Utf8Value stack_trace(isolate,
                                       Local<String>::Cast(stack_trace_string));
@@ -1797,10 +1785,6 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
   }
   printf("\n");
   if (enter_context) context->Exit();
-}
-
-void Shell::ReportException(v8::Isolate* isolate, v8::TryCatch* try_catch) {
-  ReportException(isolate, try_catch->Message(), try_catch->Exception());
 }
 
 int32_t* Counter::Bind(const char* name, bool is_histogram) {
@@ -2104,7 +2088,12 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
   return global_template;
 }
 
-static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
+static void PrintNonErrorsMessageCallback(Local<Message> message,
+                                          Local<Value> error) {
+  // Nothing to do here for errors, exceptions thrown up to the shell will be
+  // reported
+  // separately by {Shell::ReportException} after they are caught.
+  // Do print other kinds of messages.
   switch (message->ErrorLevel()) {
     case v8::Isolate::kMessageWarning:
     case v8::Isolate::kMessageLog:
@@ -2114,7 +2103,7 @@ static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
     }
 
     case v8::Isolate::kMessageError: {
-      Shell::ReportException(message->GetIsolate(), message, error);
+      // Ignore errors, printed elsewhere.
       return;
     }
 
@@ -2145,7 +2134,7 @@ void Shell::Initialize(Isolate* isolate) {
   }
   // Disable default message reporting.
   isolate->AddMessageListenerWithErrorLevel(
-      PrintMessageCallback,
+      PrintNonErrorsMessageCallback,
       v8::Isolate::kMessageError | v8::Isolate::kMessageWarning |
           v8::Isolate::kMessageInfo | v8::Isolate::kMessageDebug |
           v8::Isolate::kMessageLog);
@@ -2576,13 +2565,13 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
     if (!callback->IsFunction()) return;
 
     v8::TryCatch try_catch(isolate_);
-    try_catch.SetVerbose(true);
     is_paused = true;
 
     while (is_paused) {
       USE(Local<Function>::Cast(callback)->Call(context, Undefined(isolate_), 0,
                                                 {}));
       if (try_catch.HasCaught()) {
+        Shell::ReportException(isolate_, &try_catch);
         is_paused = false;
       }
     }
@@ -2933,7 +2922,6 @@ void Worker::ExecuteInThread() {
                 break;
               }
               v8::TryCatch try_catch(isolate);
-              try_catch.SetVerbose(true);
               HandleScope scope(isolate);
               Local<Value> value;
               if (Shell::DeserializeValue(isolate, std::move(data))
@@ -2942,6 +2930,9 @@ void Worker::ExecuteInThread() {
                 MaybeLocal<Value> result =
                     onmessage_fun->Call(context, global, 1, argv);
                 USE(result);
+              }
+              if (try_catch.HasCaught()) {
+                Shell::ReportException(isolate, &try_catch);
               }
             }
           }
@@ -3239,6 +3230,7 @@ bool RunSetTimeoutCallback(Isolate* isolate, bool* did_run) {
   try_catch.SetVerbose(true);
   Context::Scope context_scope(context);
   if (callback->Call(context, Undefined(isolate), 0, nullptr).IsEmpty()) {
+    Shell::ReportException(isolate, &try_catch);
     return false;
   }
   *did_run = true;
@@ -3255,6 +3247,7 @@ bool RunCleanupFinalizationGroupCallback(Isolate* isolate, bool* did_run) {
     TryCatch try_catch(isolate);
     try_catch.SetVerbose(true);
     if (FinalizationGroup::Cleanup(fg).IsNothing()) {
+      Shell::ReportException(isolate, &try_catch);
       return false;
     }
   }

@@ -44,23 +44,17 @@ void JSArrayBuffer::set_backing_store(void* value) {
   WriteField<Address>(kBackingStoreOffset, reinterpret_cast<Address>(value));
 }
 
-ArrayBufferExtension* JSArrayBuffer::extension() const {
+void* JSArrayBuffer::extension() const {
   if (V8_ARRAY_BUFFER_EXTENSION_BOOL) {
-    return base::AsAtomicPointer::Acquire_Load(extension_location());
+    return reinterpret_cast<void*>(ReadField<Address>(kExtensionOffset));
   } else {
     return nullptr;
   }
 }
 
-ArrayBufferExtension** JSArrayBuffer::extension_location() const {
-  Address location = field_address(kExtensionOffset);
-  return reinterpret_cast<ArrayBufferExtension**>(location);
-}
-
-void JSArrayBuffer::set_extension(ArrayBufferExtension* value) {
+void JSArrayBuffer::set_extension(void* value) {
   if (V8_ARRAY_BUFFER_EXTENSION_BOOL) {
-    base::AsAtomicPointer::Release_Store(extension_location(), value);
-    MarkingBarrierForArrayBufferExtension(*this, value);
+    WriteField<Address>(kExtensionOffset, reinterpret_cast<Address>(value));
   } else {
     CHECK_EQ(value, nullptr);
   }

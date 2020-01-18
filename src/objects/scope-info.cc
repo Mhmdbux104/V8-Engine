@@ -581,10 +581,6 @@ ScopeType ScopeInfo::scope_type() const {
   return ScopeTypeBits::decode(Flags());
 }
 
-bool ScopeInfo::is_script_scope() const {
-  return length() > 0 && scope_type() == SCRIPT_SCOPE;
-}
-
 bool ScopeInfo::SloppyEvalCanExtendVars() const {
   bool sloppy_eval_can_extend_vars =
       length() > 0 && SloppyEvalCanExtendVarsBit::decode(Flags());
@@ -1057,8 +1053,7 @@ Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
   Handle<FixedArray> module_request_positions =
       isolate->factory()->NewFixedArray(size);
   for (const auto& elem : descr->module_requests()) {
-    module_requests->set(elem.second.index,
-                         *elem.first->string().get<Factory>());
+    module_requests->set(elem.second.index, *elem.first->string());
     module_request_positions->set(elem.second.index,
                                   Smi::FromInt(elem.second.position));
   }

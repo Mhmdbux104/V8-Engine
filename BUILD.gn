@@ -20,7 +20,7 @@ import("gni/v8.gni")
 # Specifies if the target build is a simulator build. Comparing target cpu
 # with v8 target cpu to not affect simulator builds for making cross-compile
 # snapshots.
-target_is_simulator = (target_cpu != v8_target_cpu && !v8_multi_arch_build) ||
+is_target_simulator = (target_cpu != v8_target_cpu && !v8_multi_arch_build) ||
                       (current_cpu != v8_current_cpu && v8_multi_arch_build)
 
 # For faster Windows builds. See https://crbug.com/v8/8475.
@@ -128,7 +128,7 @@ declare_args() {
   v8_enable_concurrent_marking = true
 
   # Sets -dV8_ARRAY_BUFFER_EXTENSION
-  v8_enable_array_buffer_extension = false
+  v8_enable_array_buffer_extension = true
 
   # Enables various testing features.
   v8_enable_test_features = ""
@@ -170,7 +170,7 @@ declare_args() {
   # site-isolation in Chrome and on simulator builds which test code generation
   # on these platforms.
   v8_untrusted_code_mitigations =
-      v8_current_cpu != "x86" && (is_android || target_is_simulator)
+      v8_current_cpu != "x86" && (is_android || is_target_simulator)
 
   # Enable minor mark compact.
   v8_enable_minor_mc = true
@@ -542,7 +542,7 @@ config("toolchain") {
   }
 
   # Mips64el/mipsel simulators.
-  if (target_is_simulator &&
+  if (is_target_simulator &&
       (v8_current_cpu == "mipsel" || v8_current_cpu == "mips64el")) {
     defines += [ "_MIPS_TARGET_SIMULATOR" ]
   }
@@ -760,10 +760,6 @@ config("toolchain") {
     ]
   }
 
-  if (!is_clang && is_win) {
-    cflags += [ "/wd4506" ]  # Benign "no definition for inline function"
-  }
-
   if (!is_clang && !is_win) {
     cflags += [
       # Disable gcc warnings for optimizations based on the assumption that
@@ -979,7 +975,6 @@ torque_files = [
   "src/builtins/object-fromentries.tq",
   "src/builtins/object.tq",
   "src/builtins/promise-abstract-operations.tq",
-  "src/builtins/promise-all-element-closure.tq",
   "src/builtins/promise-constructor.tq",
   "src/builtins/promise-finally.tq",
   "src/builtins/promise-race.tq",
@@ -1078,7 +1073,6 @@ torque_files = [
   "src/objects/promise.tq",
   "src/objects/property-array.tq",
   "src/objects/property-cell.tq",
-  "src/objects/property-descriptor-object.tq",
   "src/objects/prototype-info.tq",
   "src/objects/regexp-match-info.tq",
   "src/objects/scope-info.tq",
@@ -1274,13 +1268,6 @@ template("run_mksnapshot") {
       "--embedded_src",
       rebase_path("$target_gen_dir/embedded${suffix}.S", root_build_dir),
     ]
-
-    # This is needed to distinguish between generating code for the simulator
-    # and cross-compiling. The latter may need to run code on the host with the
-    # simulator but cannot use simulator-specific instructions.
-    if (target_is_simulator) {
-      args += [ "--target_is_simulator" ]
-    }
 
     args += invoker.args
 
@@ -2234,8 +2221,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/heap/concurrent-marking.h",
     "src/heap/embedder-tracing.cc",
     "src/heap/embedder-tracing.h",
-    "src/heap/factory-base.cc",
-    "src/heap/factory-base.h",
     "src/heap/factory-inl.h",
     "src/heap/factory.cc",
     "src/heap/factory.h",
@@ -2281,8 +2266,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/heap/objects-visiting-inl.h",
     "src/heap/objects-visiting.cc",
     "src/heap/objects-visiting.h",
-    "src/heap/off-thread-factory.cc",
-    "src/heap/off-thread-factory.h",
     "src/heap/read-only-heap-inl.h",
     "src/heap/read-only-heap.cc",
     "src/heap/read-only-heap.h",
@@ -2936,6 +2919,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/wasm/wasm-result.h",
     "src/wasm/wasm-serialization.cc",
     "src/wasm/wasm-serialization.h",
+    "src/wasm/wasm-text.cc",
+    "src/wasm/wasm-text.h",
     "src/wasm/wasm-tier.h",
     "src/wasm/wasm-value.h",
     "src/zone/accounting-allocator.cc",
@@ -3079,6 +3064,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/codegen/arm64/instructions-arm64-constants.cc",
       "src/codegen/arm64/instructions-arm64.cc",
       "src/codegen/arm64/instructions-arm64.h",
+      "src/codegen/arm64/instrument-arm64.cc",
+      "src/codegen/arm64/instrument-arm64.h",
       "src/codegen/arm64/interface-descriptors-arm64.cc",
       "src/codegen/arm64/macro-assembler-arm64-inl.h",
       "src/codegen/arm64/macro-assembler-arm64.cc",

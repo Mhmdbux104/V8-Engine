@@ -848,9 +848,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ CallCFunction(func, num_parameters);
       }
       __ bind(&return_location);
-      if (linkage()->GetIncomingDescriptor()->IsWasmCapiFunction()) {
-        RecordSafepoint(instr->reference_map(), Safepoint::kNoLazyDeopt);
-      }
+      RecordSafepoint(instr->reference_map(), Safepoint::kNoLazyDeopt);
       frame_access_state()->SetFrameAccessToDefault();
       // Ideally, we should decrement SP delta to match the change of stack
       // pointer in CallCFunction. However, for certain architectures (e.g.
@@ -3734,22 +3732,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ por(dst, kScratchDoubleReg);
       }
       __ mov(esp, tmp);
-      break;
-    }
-    case kIA32I16x8Load8x8S: {
-      __ Pmovsxbw(i.OutputSimd128Register(), i.MemoryOperand());
-      break;
-    }
-    case kIA32I16x8Load8x8U: {
-      __ Pmovzxbw(i.OutputSimd128Register(), i.MemoryOperand());
-      break;
-    }
-    case kIA32I32x4Load16x4S: {
-      __ Pmovsxwd(i.OutputSimd128Register(), i.MemoryOperand());
-      break;
-    }
-    case kIA32I32x4Load16x4U: {
-      __ Pmovzxwd(i.OutputSimd128Register(), i.MemoryOperand());
       break;
     }
     case kIA32S32x4Swizzle: {

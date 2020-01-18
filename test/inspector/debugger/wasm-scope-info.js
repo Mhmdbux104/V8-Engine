@@ -10,68 +10,35 @@ let {session, contextGroup, Protocol} = InspectorTest.start(
     'Test retrieving scope information when pausing in wasm functions');
 session.setupScriptMap();
 Protocol.Debugger.enable();
-Protocol.Debugger.onPaused(printPauseLocationsAndContinue);
 
 let evaluate = code => Protocol.Runtime.evaluate({expression: code});
 
-let breakpointLocation = undefined;  // Will be set by {instantiateWasm}.
+let breakpointLocation = -1;
 
 (async function test() {
-  // Instantiate wasm and wait for three wasm scripts for the three functions.
-  instantiateWasm();
-  let scriptIds = await waitForWasmScripts();
-
-  // Set a breakpoint.
-  InspectorTest.log(
-      'Setting breakpoint on first instruction of second function');
-  let breakpoint = await Protocol.Debugger.setBreakpoint({
-    'location' : {
-      'scriptId' : scriptIds[0],
-      'lineNumber' : 0,
-      'columnNumber' : breakpointLocation
-    }
-  });
-  printIfFailure(breakpoint);
-  InspectorTest.logMessage(breakpoint.result.actualLocation);
-
-  // Now run the wasm code.
+  let scriptIds = await instantiateWasm();
+  await setBreakpoint(scriptIds);
+  printPauseLocationsAndContinue();
   await evaluate('instance.exports.main(4)');
   InspectorTest.log('exports.main returned. Test finished.');
   InspectorTest.completeTest();
 })();
 
-async function printPauseLocationsAndContinue(msg) {
-  let loc = msg.params.callFrames[0].location;
-  InspectorTest.log('Paused:');
-  await session.logSourceLocation(loc);
-  InspectorTest.log('Scope:');
-  for (var frame of msg.params.callFrames) {
-    var isWasmFrame = /^wasm/.test(frame.url);
-    var functionName = frame.functionName || '(anonymous)';
-    var lineNumber = frame.location.lineNumber;
-    var columnNumber = frame.location.columnNumber;
-    InspectorTest.log(`at ${functionName} (${lineNumber}:${columnNumber}):`);
-    for (var scope of frame.scopeChain) {
-      InspectorTest.logObject(' - scope (' + scope.type + '):');
-      if (!isWasmFrame && scope.type == 'global') {
-        // Skip global scope for non wasm-functions.
-        InspectorTest.logObject('   -- skipped globals');
-        continue;
-      }
-      var properties = await Protocol.Runtime.getProperties(
-          {'objectId': scope.object.objectId});
-      await dumpScopeProperties(properties);
-    }
+async function printPauseLocationsAndContinue() {
+  while (true) {
+    let msg = await Protocol.Debugger.oncePaused();
+    let loc = msg.params.callFrames[0].location;
+    InspectorTest.log('Paused:');
+    await session.logSourceLocation(loc);
+    await dumpScopeChainsOnPause(msg);
+    Protocol.Debugger.stepOver();
   }
-  InspectorTest.log();
-  Protocol.Debugger.stepOver();
 }
 
 async function instantiateWasm() {
   utils.load('test/mjsunit/wasm/wasm-module-builder.js');
 
   var builder = new WasmModuleBuilder();
-  // Also add a global, so we have some global scope.
   builder.addGlobal(kWasmI32, true);
 
   // Add a function without breakpoint, to check that locals are shown
@@ -86,8 +53,8 @@ async function instantiateWasm() {
   // A second function which will be stepped through.
   let func = builder.addFunction('func', kSig_v_i)
       .addLocals(
-          {i32_count: 1, i64_count: 1, f64_count: 3},
-          ['i32Arg', undefined, 'i64_local', 'unicode☼f64', '0', '0'])
+          {i32_count: 1, i64_count: 1, f64_count: 1},
+          ['i32Arg', undefined, 'i64_local', 'unicode☼f64'])
       .addBody([
         // Set param 0 to 11.
         kExprI32Const, 11, kExprLocalSet, 0,
@@ -107,7 +74,7 @@ async function instantiateWasm() {
         kExprI32Const, 15, kExprGlobalSet, 0,
       ]);
 
-  let moduleBytes = builder.toArray();
+  var module_bytes = builder.toArray();
   breakpointLocation = func.body_offset;
 
   function instantiate(bytes) {
@@ -118,14 +85,27 @@ async function instantiateWasm() {
     }
 
     var module = new WebAssembly.Module(buffer);
-    return new WebAssembly.Instance(module);
+    // Set global variable.
+    instance = new WebAssembly.Instance(module);
   }
 
+  InspectorTest.log('Installing code and global variable.');
+  await evaluate('var instance;\n' + instantiate.toString());
   InspectorTest.log('Calling instantiate function.');
-  evaluate(`var instance = (${instantiate})(${JSON.stringify(moduleBytes)})`);
+  evaluate('instantiate(' + JSON.stringify(module_bytes) + ')');
+  return waitForWasmScripts();
 }
 
-function printIfFailure(message) {
+async function setBreakpoint(scriptIds) {
+  InspectorTest.log(
+      'Setting breakpoint on first instruction of second function');
+  let breakpoint = await Protocol.Debugger.setBreakpoint(
+      {'location': {'scriptId': scriptIds[0], 'lineNumber': 0, 'columnNumber': breakpointLocation}});
+  printFailure(breakpoint);
+  InspectorTest.logMessage(breakpoint.result.actualLocation);
+}
+
+function printFailure(message) {
   if (!message.result) {
     InspectorTest.logMessage(message);
   }
@@ -154,16 +134,39 @@ async function getScopeValues(value) {
   }
 
   let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
-  printIfFailure(msg);
+  printFailure(msg);
   let printProperty = elem => '"' + elem.name + '"' +
       ': ' + elem.value.value + ' (' + elem.value.type + ')';
   return msg.result.result.map(printProperty).join(', ');
 }
 
 async function dumpScopeProperties(message) {
-  printIfFailure(message);
+  printFailure(message);
   for (var value of message.result.result) {
     var value_str = await getScopeValues(value.value);
     InspectorTest.log('   ' + value.name + ': ' + value_str);
   }
+}
+
+async function dumpScopeChainsOnPause(message) {
+  InspectorTest.log(`Scope:`);
+  for (var frame of message.params.callFrames) {
+    var isWasmFrame = /^wasm/.test(frame.url);
+    var functionName = frame.functionName || '(anonymous)';
+    var lineNumber = frame.location ? frame.location.lineNumber : frame.lineNumber;
+    var columnNumber = frame.location ? frame.location.columnNumber : frame.columnNumber;
+    InspectorTest.log(`at ${functionName} (${lineNumber}:${columnNumber}):`);
+    for (var scope of frame.scopeChain) {
+      InspectorTest.logObject(' - scope (' + scope.type + '):');
+      if (!isWasmFrame && scope.type == 'global') {
+        // Skip global scope for non wasm-functions.
+        InspectorTest.logObject('   -- skipped globals');
+        continue;
+      }
+      var properties = await Protocol.Runtime.getProperties(
+          {'objectId': scope.object.objectId});
+      await dumpScopeProperties(properties);
+    }
+  }
+  InspectorTest.log();
 }

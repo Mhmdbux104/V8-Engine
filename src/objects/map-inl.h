@@ -221,8 +221,6 @@ FixedArrayBase Map::GetInitialElements() const {
   if (has_fast_elements() || has_fast_string_wrapper_elements() ||
       has_any_nonextensible_elements()) {
     result = GetReadOnlyRoots().empty_fixed_array();
-  } else if (has_fast_sloppy_arguments_elements()) {
-    result = GetReadOnlyRoots().empty_sloppy_arguments_elements();
   } else if (has_typed_array_elements()) {
     result = GetReadOnlyRoots().empty_byte_array();
   } else if (has_dictionary_elements()) {
@@ -759,17 +757,6 @@ DEF_GETTER(Map, GetConstructor, Object) {
   Object maybe_constructor = constructor_or_backpointer(isolate);
   // Follow any back pointers.
   while (maybe_constructor.IsMap(isolate)) {
-    maybe_constructor =
-        Map::cast(maybe_constructor).constructor_or_backpointer(isolate);
-  }
-  return maybe_constructor;
-}
-
-Object Map::TryGetConstructor(Isolate* isolate, int max_steps) {
-  Object maybe_constructor = constructor_or_backpointer(isolate);
-  // Follow any back pointers.
-  while (maybe_constructor.IsMap(isolate)) {
-    if (max_steps-- == 0) return Smi::FromInt(0);
     maybe_constructor =
         Map::cast(maybe_constructor).constructor_or_backpointer(isolate);
   }
