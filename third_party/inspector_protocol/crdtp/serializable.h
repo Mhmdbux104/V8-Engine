@@ -23,6 +23,11 @@ class Serializable {
 
   virtual void AppendSerialized(std::vector<uint8_t>* out) const = 0;
 
+  // Converts the serialized output to JSON. This is intentionally not a virtual
+  // method, because it's implemented in the Serializable class itself, to avoid
+  // burdening all implementations of this interface with serialization support.
+  std::vector<uint8_t> ToJSON() const;
+
   virtual ~Serializable() = default;
 };
 }  // namespace v8_crdtp
