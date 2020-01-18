@@ -728,7 +728,10 @@ Response InjectedScript::resolveCallArgument(
   if (callArgument->hasValue() || callArgument->hasUnserializableValue()) {
     String16 value;
     if (callArgument->hasValue()) {
-      value = "(" + callArgument->getValue(nullptr)->toJSONString() + ")";
+      std::vector<uint8_t> json = callArgument->getValue(nullptr)->ToJSON();
+      json.insert(json.begin(), '(');
+      json.push_back(')');
+      value = String16(reinterpret_cast<const char*>(json.data()), json.size());
     } else {
       String16 unserializableValue = callArgument->getUnserializableValue("");
       // Protect against potential identifier resolution for NaN and Infinity.
