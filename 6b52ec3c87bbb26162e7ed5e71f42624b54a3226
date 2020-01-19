@@ -22,6 +22,30 @@
       "revId": "6b52ec3c87bbb26162e7ed5e71f42624b54a3226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a6095c_4e783a37",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-01-19T20:39:10Z",
+      "side": 1,
+      "message": "- Added the young gen check for on-heap nodes to Verify()\n- Fixed in MoveTraced\n- Added tests",
+      "parentUuid": "b383c7be_8263326b",
+      "range": {
+        "startLine": 861,
+        "startChar": 2,
+        "endLine": 861,
+        "endChar": 11
+      },
+      "revId": "6b52ec3c87bbb26162e7ed5e71f42624b54a3226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
