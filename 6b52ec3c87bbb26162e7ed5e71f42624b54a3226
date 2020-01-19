@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b383c7be_8263326b",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-19T08:48:50Z",
+      "side": 1,
+      "message": "Good catch!\n\nCopyObjectReference should also maintain this invariant?\nE.g. when on-stack |from| refers to a young object, and on-heap |to| refers to an old object.\nThe move should insert |to| into |traced_young_nodes|",
+      "range": {
+        "startLine": 861,
+        "startChar": 2,
+        "endLine": 861,
+        "endChar": 11
+      },
+      "revId": "6b52ec3c87bbb26162e7ed5e71f42624b54a3226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
