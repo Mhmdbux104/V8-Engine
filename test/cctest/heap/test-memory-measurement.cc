@@ -57,8 +57,10 @@ TEST(NativeContextInferrerJSObject) {
   Handle<HeapObject> function = Handle<HeapObject>::cast(object);
   NativeContextInferrer inferrer;
   Address inferred_context = 0;
-  CHECK(inferrer.Infer(isolate, function->map(), *function, &inferred_context));
-  CHECK_EQ(native_context->ptr(), inferred_context);
+  // TODO(ulan): Enable this test once we have more precise native
+  // context inference.
+  CHECK(
+      !inferrer.Infer(isolate, function->map(), *function, &inferred_context));
 }
 
 TEST(NativeContextStatsMerge) {
