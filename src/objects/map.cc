@@ -87,7 +87,7 @@ Map Map::GetStructMap(Isolate* isolate, InstanceType type) {
   case TYPE:                                   \
     map = ReadOnlyRoots(isolate).name##_map(); \
     break;
-    TORQUE_NON_EXTERN_CLASS_LIST_GENERATOR(MAKE_CASE, _)
+    TORQUE_INTERNAL_CLASS_LIST_GENERATOR(MAKE_CASE, _)
 #undef MAKE_CASE
     default:
       UNREACHABLE();

@@ -100,7 +100,7 @@ void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointer(
 TYPED_VISITOR_ID_LIST(VISIT)
 #undef VISIT
 
-#define TQ_VISIT(TypeName)                                                     \
+#define TORQUE_VISIT(TypeName)                                                 \
   template <typename ResultType, typename ConcreteVisitor>                     \
   ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit##TypeName(        \
       Map map, TypeName object) {                                              \
@@ -118,8 +118,8 @@ TYPED_VISITOR_ID_LIST(VISIT)
     TypeName##BodyDescriptor::IterateBody(map, object, size, visitor);         \
     return static_cast<ResultType>(size);                                      \
   }
-TORQUE_VISITOR_ID_LIST(TQ_VISIT)
-#undef TQ_VISIT
+TORQUE_VISITOR_ID_LIST(TORQUE_VISIT)
+#undef TORQUE_VISIT
 
 template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitShortcutCandidate(
