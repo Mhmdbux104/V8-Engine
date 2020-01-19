@@ -28,8 +28,10 @@ TEST(NativeContextInferrerGlobalObject) {
   Handle<JSGlobalObject> global =
       handle(native_context->global_object(), isolate);
   NativeContextInferrer inferrer;
-  Address inferred_context = 0;
-  CHECK(inferrer.Infer(isolate, global->map(), *global, &inferred_context));
+  Address inferred_context;
+  auto precision = NativeContextInferrer::Precision::kLow;
+  CHECK(inferrer.Infer(isolate, global->map(), *global, precision,
+                       &inferred_context));
   CHECK_EQ(native_context->ptr(), inferred_context);
 }
 
@@ -42,8 +44,10 @@ TEST(NativeContextInferrerJSFunction) {
   Handle<Object> object = Utils::OpenHandle(*result);
   Handle<HeapObject> function = Handle<HeapObject>::cast(object);
   NativeContextInferrer inferrer;
-  Address inferred_context = 0;
-  CHECK(inferrer.Infer(isolate, function->map(), *function, &inferred_context));
+  Address inferred_context;
+  auto precision = NativeContextInferrer::Precision::kLow;
+  CHECK(inferrer.Infer(isolate, function->map(), *function, precision,
+                       &inferred_context));
   CHECK_EQ(native_context->ptr(), inferred_context);
 }
 
@@ -56,8 +60,10 @@ TEST(NativeContextInferrerJSObject) {
   Handle<Object> object = Utils::OpenHandle(*result);
   Handle<HeapObject> function = Handle<HeapObject>::cast(object);
   NativeContextInferrer inferrer;
-  Address inferred_context = 0;
-  CHECK(inferrer.Infer(isolate, function->map(), *function, &inferred_context));
+  Address inferred_context;
+  auto precision = NativeContextInferrer::Precision::kHigh;
+  CHECK(inferrer.Infer(isolate, function->map(), *function, precision,
+                       &inferred_context));
   CHECK_EQ(native_context->ptr(), inferred_context);
 }
 

@@ -3825,7 +3825,7 @@ bool Heap::InvokeNearHeapLimitCallback() {
 
 Handle<JSPromise> Heap::MeasureMemory(Handle<NativeContext> context,
                                       v8::MeasureMemoryMode mode) {
-  return memory_measurement_->EnqueueRequest(context, mode);
+  return Handle<JSPromise>();
 }
 
 void Heap::CollectCodeStatistics() {

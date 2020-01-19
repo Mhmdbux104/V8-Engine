@@ -15,6 +15,7 @@ namespace v8 {
 namespace internal {
 
 bool NativeContextInferrer::Infer(Isolate* isolate, Map map, HeapObject object,
+                                  Precision precision,
                                   Address* native_context) {
   switch (map.visitor_id()) {
     case kVisitContext:
@@ -31,7 +32,7 @@ bool NativeContextInferrer::Infer(Isolate* isolate, Map map, HeapObject object,
     case kVisitJSObjectFast:
     case kVisitJSTypedArray:
     case kVisitJSWeakCollection:
-      return InferForJSObject(isolate, map, JSObject::cast(object),
+      return InferForJSObject(isolate, map, JSObject::cast(object), precision,
                               native_context);
     default:
       return false;

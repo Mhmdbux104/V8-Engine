@@ -443,7 +443,12 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
           Map map = object.synchronized_map(isolate);
           if (is_per_context_mode) {
             Address context;
-            if (native_context_inferrer.Infer(isolate, map, object, &context)) {
+            auto precision =
+                marking_worklists.Context() == MarkingWorklists::kSharedContext
+                    ? NativeContextInferrer::Precision::kHigh
+                    : NativeContextInferrer::Precision::kLow;
+            if (native_context_inferrer.Infer(isolate, map, object, precision,
+                                              &context)) {
               marking_worklists.SwitchToContext(context);
             }
           }
