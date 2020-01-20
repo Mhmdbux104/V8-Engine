@@ -600,7 +600,7 @@ bool IsSupportedVersion(Vector<const byte> version) {
   return memcmp(version.begin(), current_version, kVersionSize) == 0;
 }
 
-MaybeHandle<WasmModuleObject> DeserializeNativeModule(
+V8_EXPORT_PRIVATE MaybeHandle<WasmModuleObject> DeserializeNativeModule(
     Isolate* isolate, Vector<const byte> data,
     Vector<const byte> wire_bytes_vec, Vector<const char> source_url) {
   if (!IsWasmCodegenAllowed(isolate, isolate->native_context())) return {};
