@@ -2388,7 +2388,8 @@ TEST(InterpreterCallRuntime) {
   Zone* zone = handles.main_zone();
 
   BytecodeArrayBuilder builder(zone, 1, 2);
-  RegisterList args = builder.register_allocator()->NewRegisterList(2);
+  RuntimeRegisterList args =
+      builder.register_allocator()->NewRuntimeRegisterList(2);
 
   builder.LoadLiteral(Smi::FromInt(15))
       .StoreAccumulatorInRegister(args[0])

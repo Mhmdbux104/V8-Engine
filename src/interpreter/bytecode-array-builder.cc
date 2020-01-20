@@ -1451,7 +1451,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ConstructWithSpread(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CallRuntime(
-    Runtime::FunctionId function_id, RegisterList args) {
+    Runtime::FunctionId function_id, RuntimeRegisterList args) {
   DCHECK_EQ(1, Runtime::FunctionForId(function_id)->result_size);
   DCHECK_LE(Bytecodes::SizeForUnsignedOperand(function_id),
             OperandSize::kShort);
@@ -1469,12 +1469,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CallRuntime(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CallRuntime(
     Runtime::FunctionId function_id, Register arg) {
-  return CallRuntime(function_id, RegisterList(arg));
+  return CallRuntime(function_id, RuntimeRegisterList(arg));
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CallRuntime(
     Runtime::FunctionId function_id) {
-  return CallRuntime(function_id, RegisterList());
+  return CallRuntime(function_id, RuntimeRegisterList());
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CallRuntimeForPair(
@@ -1608,7 +1608,7 @@ uint32_t BytecodeArrayBuilder::GetInputRegisterListOperand(
   DCHECK(RegisterListIsValid(reg_list));
   if (register_optimizer_)
     reg_list = register_optimizer_->GetInputRegisterList(reg_list);
-  return static_cast<uint32_t>(reg_list.first_register().ToOperand());
+  return static_cast<uint32_t>(reg_list.last_register().ToOperand());
 }
 
 uint32_t BytecodeArrayBuilder::GetOutputRegisterListOperand(
@@ -1616,7 +1616,7 @@ uint32_t BytecodeArrayBuilder::GetOutputRegisterListOperand(
   DCHECK(RegisterListIsValid(reg_list));
   if (register_optimizer_)
     register_optimizer_->PrepareOutputRegisterList(reg_list);
-  return static_cast<uint32_t>(reg_list.first_register().ToOperand());
+  return static_cast<uint32_t>(reg_list.last_register().ToOperand());
 }
 
 std::ostream& operator<<(std::ostream& os,

@@ -52,6 +52,16 @@ class BytecodeRegisterAllocator final {
     return reg_list;
   }
 
+  RuntimeRegisterList NewRuntimeRegisterList(int count) {
+    RuntimeRegisterList reg_list(next_register_index_, count);
+    next_register_index_ += count;
+    max_register_count_ = std::max(next_register_index_, max_register_count_);
+    if (observer_) {
+      observer_->RegisterListAllocateEvent(reg_list);
+    }
+    return reg_list;
+  }
+
   // Returns a growable register list.
   RegisterList NewGrowableRegisterList() {
     RegisterList reg_list(next_register_index_, 0);

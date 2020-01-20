@@ -1802,7 +1802,6 @@ TF_BUILTIN(ArrayConstructorImpl, ArrayBuiltinsAssembler) {
   // "Enter" the context of the Array function.
   TNode<Context> context =
       CAST(LoadObjectField(target, JSFunction::kContextOffset));
-
   Label runtime(this, Label::kDeferred);
   GotoIf(TaggedNotEqual(target, new_target), &runtime);
 

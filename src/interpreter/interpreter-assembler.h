@@ -69,6 +69,9 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   TNode<Object> GetAccumulator();
   void SetAccumulator(TNode<Object> value);
 
+  // Argument count.
+  TNode<BInt> GetArgCount();
+
   // Context.
   TNode<Context> GetContext();
   void SetContext(TNode<Context> value);

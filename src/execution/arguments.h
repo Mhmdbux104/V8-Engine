@@ -37,7 +37,7 @@ class Arguments {
     DCHECK_GE(length_, 0);
   }
 
-  Object operator[](int index) const {
+  virtual Object operator[](int index) const {
     return Object(*address_of_arg_at(index));
   }
 
@@ -58,16 +58,15 @@ class Arguments {
 
   inline Address* address_of_arg_at(int index) const {
     DCHECK_LT(static_cast<uint32_t>(index), static_cast<uint32_t>(length_));
-    return reinterpret_cast<Address*>(reinterpret_cast<Address>(arguments_) -
-                                      index * kSystemPointerSize);
+    return reinterpret_cast<Address*>(reinterpret_cast<Address>(arguments_) +
+                                      (index * kSystemPointerSize));
   }
 
   // Get the total number of arguments including the receiver.
-  int length() const { return static_cast<int>(length_); }
+  virtual int length() const { return static_cast<int>(length_); }
 
-  // Arguments on the stack are in reverse order (compared to an array).
-  FullObjectSlot first_slot() const { return slot_at(length() - 1); }
-  FullObjectSlot last_slot() const { return slot_at(0); }
+  FullObjectSlot first_slot() const { return slot_at(0); }
+  FullObjectSlot last_slot() const { return slot_at(length() - 1); }
 
  private:
   intptr_t length_;

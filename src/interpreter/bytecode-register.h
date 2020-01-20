@@ -32,6 +32,10 @@ class V8_EXPORT_PRIVATE Register final {
   // Returns an invalid register.
   static Register invalid_value() { return Register(); }
 
+  // Returns the register for the arguments count.
+  static Register arg_count();
+  bool is_arg_count() const;
+
   // Returns the register for the function's closure object.
   static Register function_closure();
   bool is_function_closure() const;
@@ -105,13 +109,13 @@ class RegisterList {
 
   // Returns a new RegisterList which is a truncated version of this list, with
   // |count| registers.
-  const RegisterList Truncate(int new_count) {
+  virtual const RegisterList Truncate(int new_count) {
     DCHECK_GE(new_count, 0);
     DCHECK_LT(new_count, register_count_);
     return RegisterList(first_reg_index_, new_count);
   }
 
-  const Register operator[](size_t i) const {
+  virtual const Register operator[](size_t i) const {
     DCHECK_LT(static_cast<int>(i), register_count_);
     return Register(first_reg_index_ + static_cast<int>(i));
   }
@@ -126,7 +130,7 @@ class RegisterList {
 
   int register_count() const { return register_count_; }
 
- private:
+ protected:
   friend class BytecodeRegisterAllocator;
   friend class BytecodeDecoder;
   friend class InterpreterTester;
@@ -136,10 +140,40 @@ class RegisterList {
       : first_reg_index_(first_reg_index), register_count_(register_count) {}
 
   // Increases the size of the register list by one.
-  void IncrementRegisterCount() { register_count_++; }
+  virtual void IncrementRegisterCount() { register_count_++; }
 
   int first_reg_index_;
   int register_count_;
+};
+
+// The list is in reversed order
+class RuntimeRegisterList : public RegisterList {
+ public:
+  RuntimeRegisterList() : RegisterList() {}
+  RuntimeRegisterList(int first_reg_index, int register_count)
+      : RegisterList(first_reg_index, register_count) {}
+  explicit RuntimeRegisterList(Register r) : RegisterList(r) {}
+
+  const Register operator[](size_t i) const {
+    DCHECK_LT(static_cast<int>(i), register_count_);
+    return Register(first_reg_index_ + register_count_ - static_cast<int>(i) -
+                    1);
+  }
+
+  // Returns a new RegisterList which is a truncated version of this list, with
+  // |count| registers.
+  // It truncates from the highest register, that is, it skips register_count -
+  // new_count - 1.
+  const RuntimeRegisterList RuntimeTruncate(int new_count) {
+    DCHECK_GE(new_count, 0);
+    DCHECK_LT(new_count, register_count_);
+    return RuntimeRegisterList(
+        first_reg_index_ + register_count_ - new_count - 1, new_count);
+  }
+
+  const RegisterList Truncate(int new_count) { UNREACHABLE(); }
+
+  void IncrementRegisterCount() { UNREACHABLE(); }
 };
 
 }  // namespace interpreter

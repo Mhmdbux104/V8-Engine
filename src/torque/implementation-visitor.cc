@@ -429,7 +429,6 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
         Error("Cannot mix explicit parameters with varargs.")
             .Position(signature.parameter_names[signature.implicit_count]->pos);
       }
-
       source_out()
           << "  Node* argc = Parameter(Descriptor::kJSActualArgumentsCount);\n";
       source_out()

@@ -11051,13 +11051,16 @@ FunctionCallbackInfo<T>::FunctionCallbackInfo(internal::Address* implicit_args,
 template<typename T>
 Local<Value> FunctionCallbackInfo<T>::operator[](int i) const {
   if (i < 0 || length_ <= i) return Local<Value>(*Undefined(GetIsolate()));
-  return Local<Value>(reinterpret_cast<Value*>(values_ - i));
+  // printf("functioncallinfo[%d] (values = %p)\n", i, values_);
+  // return Local<Value>(reinterpret_cast<Value*>(values_ - length_ + i + 2));
+  return Local<Value>(reinterpret_cast<Value*>(values_ + i));
 }
 
 
 template<typename T>
 Local<Object> FunctionCallbackInfo<T>::This() const {
-  return Local<Object>(reinterpret_cast<Object*>(values_ + 1));
+  // return Local<Object>(reinterpret_cast<Object*>(values_ - length_ + 1));
+  return Local<Object>(reinterpret_cast<Object*>(values_));
 }
 
 

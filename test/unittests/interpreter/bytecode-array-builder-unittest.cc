@@ -49,6 +49,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   RegisterList reg_list = BytecodeUtils::NewRegisterList(0, 10);
+  RuntimeRegisterList runtime_reg_list =
+      BytecodeUtils::NewRuntimeRegisterList(0, 10);
 
   // Emit argument creation operations.
   builder.CreateArguments(CreateArgumentsType::kMappedArguments)
@@ -418,7 +420,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   builder.SwitchOnGeneratorState(reg, gen_jump_table).Bind(gen_jump_table, 0);
 
   // Intrinsics handled by the interpreter.
-  builder.CallRuntime(Runtime::kInlineIsArray, reg_list);
+  builder.CallRuntime(Runtime::kInlineIsArray, runtime_reg_list);
 
   // Emit debugger bytecode.
   builder.Debugger();

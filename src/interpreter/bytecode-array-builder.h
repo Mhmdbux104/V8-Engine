@@ -331,7 +331,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
   // Call the runtime function with |function_id| and arguments |args|.
   BytecodeArrayBuilder& CallRuntime(Runtime::FunctionId function_id,
-                                    RegisterList args);
+                                    RuntimeRegisterList args);
   // Call the runtime function with |function_id| with single argument |arg|.
   BytecodeArrayBuilder& CallRuntime(Runtime::FunctionId function_id,
                                     Register arg);

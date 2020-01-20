@@ -89,6 +89,11 @@ class InterpreterTester {
     return RegisterList(first_reg_index, register_count);
   }
 
+  static RuntimeRegisterList NewRuntimeRegisterList(int first_reg_index,
+                                                    int register_count) {
+    return RuntimeRegisterList(first_reg_index, register_count);
+  }
+
   inline bool HasFeedbackMetadata() { return !feedback_metadata_.is_null(); }
 
  private:

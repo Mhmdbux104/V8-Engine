@@ -501,6 +501,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   }
   // TODO(v8:9708): Define BInt operations once all uses are ported.
   PARAMETER_BINOP(IntPtrOrSmiMin, IntPtrMin, SmiMin)
+  PARAMETER_BINOP(IntPtrOrSmiMax, IntPtrMax, SmiMax)
   PARAMETER_BINOP(IntPtrOrSmiAdd, IntPtrAdd, SmiAdd)
   PARAMETER_BINOP(IntPtrOrSmiSub, IntPtrSub, SmiSub)
 #undef PARAMETER_BINOP
@@ -3933,7 +3934,12 @@ class V8_EXPORT_PRIVATE CodeStubArguments {
         receiver_mode_(ReceiverMode::kHasReceiver),
         argc_(torque_arguments.length),
         base_(torque_arguments.base),
-        fp_(torque_arguments.frame) {}
+        fp_(torque_arguments.frame) {
+    //        TNode<IntPtrT> base2 =
+    //        assembler_->ReinterpretCast<IntPtrT>(base_);
+    // assembler_->Print("Base", assembler_->SmiFromIntPtr(base2));
+    // assembler_->DebugBreak();
+  }
 
   TNode<Object> GetReceiver() const;
   // Replaces receiver argument on the expression stack. Should be used only

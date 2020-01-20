@@ -46,9 +46,9 @@ macro LoadObjectFromFrame(f: Frame, o: constexpr int32): Object {
 macro LoadPointerFromFrame(f: Frame, o: constexpr int32): RawPtr {
   return LoadBufferPointer(f, o);
 }
-macro LoadSmiFromFrame(f: Frame, o: constexpr int32): Smi {
-  return LoadBufferSmi(f, o);
-}
+// macro LoadSmiFromFrame(f: Frame, o: constexpr int32): Smi {
+//  return LoadBufferSmi(f, o);
+//}
 
 const kStandardFrameFunctionOffset: constexpr int31
     generates 'StandardFrameConstants::kFunctionOffset';
@@ -58,6 +58,13 @@ operator '.function' macro LoadFunctionFromFrame(f: Frame): JSFunction {
   // LoadTargetFromFrame
   const result: Object = LoadObjectFromFrame(f, kStandardFrameFunctionOffset);
   return %RawDownCast<JSFunction>(result);
+}
+
+const kStandardFrameArgumentCountOffset: constexpr int31
+    generates 'StandardFrameConstants::kArgCOffset';
+operator '.argument_count' macro LoadArgumentCountFromFrame(f: Frame): bint {
+  return Convert<bint>(Convert<intptr>(
+      LoadPointerFromFrame(f, kStandardFrameArgumentCountOffset)));
 }
 
 const kStandardFrameCallerFPOffset: constexpr int31
@@ -95,11 +102,11 @@ macro LoadContextOrFrameTypeFromFrame(implicit context: Context)(f: Frame):
 
 const kArgumentsAdaptorFrameLengthOffset: constexpr int31
     generates 'ArgumentsAdaptorFrameConstants::kLengthOffset';
-operator '.length'
-macro LoadLengthFromAdapterFrame(implicit context: Context)(
-    f: ArgumentsAdaptorFrame): Smi {
-  return LoadSmiFromFrame(f, kArgumentsAdaptorFrameLengthOffset);
-}
+// operator '.length'
+// macro LoadLengthFromAdapterFrame(implicit context: Context)(
+//    f: ArgumentsAdaptorFrame): Smi {
+//  return LoadSmiFromFrame(f, kArgumentsAdaptorFrameLengthOffset);
+//}
 
 operator '==' macro FrameTypeEquals(f1: FrameType, f2: FrameType): bool {
   return TaggedEqual(f1, f2);

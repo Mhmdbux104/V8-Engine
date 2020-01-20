@@ -167,6 +167,12 @@ TNode<Context> InterpreterAssembler::GetContext() {
   return CAST(LoadRegister(Register::current_context()));
 }
 
+TNode<BInt> InterpreterAssembler::GetArgCount() {
+  return IntPtrToBInt(Load<IntPtrT>(
+      LoadParentFramePointer(),
+      IntPtrConstant(Register::arg_count().ToOperand() * kSystemPointerSize)));
+}
+
 void InterpreterAssembler::SetContext(TNode<Context> value) {
   StoreRegister(value, Register::current_context());
 }
@@ -302,6 +308,7 @@ InterpreterAssembler::GetRegisterListAtOperandIndex(int operand_index) {
   return RegListNodePair(base_reg, reg_count);
 }
 
+// TODO(victor): this seems to be only used in the intrinsics generator
 TNode<Object> InterpreterAssembler::LoadRegisterFromRegisterList(
     const RegListNodePair& reg_list, int index) {
   TNode<IntPtrT> location = RegisterLocationInRegisterList(reg_list, index);
@@ -309,14 +316,16 @@ TNode<Object> InterpreterAssembler::LoadRegisterFromRegisterList(
   return LoadFullTagged(location);
 }
 
+// TODO(victor): I don't know which one should use this!!
 TNode<IntPtrT> InterpreterAssembler::RegisterLocationInRegisterList(
     const RegListNodePair& reg_list, int index) {
   CSA_ASSERT(this,
              Uint32GreaterThan(reg_list.reg_count(), Int32Constant(index)));
   TNode<IntPtrT> offset = RegisterFrameOffset(IntPtrConstant(index));
+  // NOTE(victor): this an old comment:
   // Register indexes are negative, so subtract index from base location to get
-  // location.
-  return Signed(IntPtrSub(reg_list.base_reg_location(), offset));
+  // location. NOTE(victor): check if this makes sense
+  return Signed(IntPtrAdd(reg_list.base_reg_location(), offset));
 }
 
 void InterpreterAssembler::StoreRegister(TNode<Object> value, Register reg) {
@@ -767,8 +776,8 @@ void InterpreterAssembler::CallJSAndDispatch(TNode<Object> function,
   if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
     // The first argument parameter (the receiver) is implied to be undefined.
     TailCallStubThenBytecodeDispatch(callable.descriptor(), code_target,
-                                     context, function, arg_count,
-                                     UndefinedConstant(), args...);
+                                     context, function, arg_count, args...,
+                                     UndefinedConstant());
   } else {
     TailCallStubThenBytecodeDispatch(callable.descriptor(), code_target,
                                      context, function, arg_count, args...);

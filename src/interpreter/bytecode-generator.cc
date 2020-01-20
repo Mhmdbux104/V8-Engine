@@ -1394,7 +1394,8 @@ void BytecodeGenerator::VisitFunctionDeclaration(FunctionDeclaration* decl) {
       break;
     }
     case VariableLocation::LOOKUP: {
-      RegisterList args = register_allocator()->NewRegisterList(2);
+      RuntimeRegisterList args =
+          register_allocator()->NewRuntimeRegisterList(2);
       builder()
           ->LoadLiteral(variable->raw_name())
           .StoreAccumulatorInRegister(args[0]);
@@ -1444,7 +1445,7 @@ void BytecodeGenerator::VisitGlobalDeclarations(Declaration::List* decls) {
       builder()->AllocateDeferredConstantPoolEntry());
 
   // Emit code to declare globals.
-  RegisterList args = register_allocator()->NewRegisterList(2);
+  RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(2);
   builder()
       ->LoadConstantPoolEntry(globals_builder()->constant_pool_entry())
       .StoreAccumulatorInRegister(args[0])
@@ -2079,14 +2080,16 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
 
   {
     RegisterAllocationScope register_scope(this);
-    RegisterList args = register_allocator()->NewGrowableRegisterList();
+    int argc = expr->public_members()->length() +
+               ClassBoilerplate::kFirstDynamicArgumentIndex;
+    RuntimeRegisterList args =
+        register_allocator()->NewRuntimeRegisterList(argc);
 
-    Register class_boilerplate = register_allocator()->GrowRegisterList(&args);
-    Register class_constructor_in_args =
-        register_allocator()->GrowRegisterList(&args);
-    Register super_class = register_allocator()->GrowRegisterList(&args);
-    DCHECK_EQ(ClassBoilerplate::kFirstDynamicArgumentIndex,
-              args.register_count());
+    Register class_boilerplate = args[0];
+    Register class_constructor_in_args = args[1];
+    Register super_class = args[2];
+
+    DCHECK_EQ(ClassBoilerplate::kFirstDynamicArgumentIndex, 3);
 
     VisitForAccumulatorValueOrTheHole(expr->extends());
     builder()->StoreAccumulatorInRegister(super_class);
@@ -2099,10 +2102,12 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         .StoreAccumulatorInRegister(class_boilerplate);
 
     // Create computed names and method values nodes to store into the literal.
+    int arg_index = ClassBoilerplate::kFirstDynamicArgumentIndex;
     for (int i = 0; i < expr->public_members()->length(); i++) {
       ClassLiteral::Property* property = expr->public_members()->at(i);
       if (property->is_computed_name()) {
-        Register key = register_allocator()->GrowRegisterList(&args);
+        DCHECK_LT(arg_index, argc);
+        Register key = args[arg_index++];
 
         builder()->SetExpressionAsStatementPosition(property->key());
         BuildLoadPropertyKey(property, key);
@@ -2141,7 +2146,8 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         continue;
       }
 
-      Register value = register_allocator()->GrowRegisterList(&args);
+      DCHECK_LT(arg_index, argc);
+      Register value = args[arg_index++];
       VisitForRegisterValue(property->value(), value);
     }
 
@@ -2187,7 +2193,8 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
   // component is declared. Store the home objects if necessary.
   for (auto accessors : private_accessors.ordered_accessors()) {
     RegisterAllocationScope inner_register_scope(this);
-    RegisterList accessors_reg = register_allocator()->NewRegisterList(2);
+    RuntimeRegisterList accessors_reg =
+        register_allocator()->NewRuntimeRegisterList(2);
     ClassLiteral::Property* getter = accessors.second->getter;
     ClassLiteral::Property* setter = accessors.second->setter;
     bool is_static =
@@ -2277,7 +2284,7 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr, Register name) {
 
 void BytecodeGenerator::VisitInitializeClassMembersStatement(
     InitializeClassMembersStatement* stmt) {
-  RegisterList args = register_allocator()->NewRegisterList(3);
+  RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(3);
   Register constructor = args[0], key = args[1], value = args[2];
   builder()->MoveRegister(builder()->Receiver(), constructor);
 
@@ -2323,7 +2330,7 @@ void BytecodeGenerator::BuildInvalidPropertyAccess(MessageTemplate tmpl,
                                                    Property* property) {
   RegisterAllocationScope register_scope(this);
   const AstRawString* name = property->key()->AsVariableProxy()->raw_name();
-  RegisterList args = register_allocator()->NewRegisterList(2);
+  RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(2);
   builder()
       ->LoadLiteral(Smi::FromEnum(tmpl))
       .StoreAccumulatorInRegister(args[0])
@@ -2334,7 +2341,8 @@ void BytecodeGenerator::BuildInvalidPropertyAccess(MessageTemplate tmpl,
 }
 
 void BytecodeGenerator::BuildPrivateBrandInitialization(Register receiver) {
-  RegisterList brand_args = register_allocator()->NewRegisterList(3);
+  RuntimeRegisterList brand_args =
+      register_allocator()->NewRuntimeRegisterList(2);
   Variable* brand = info()->scope()->outer_scope()->AsClassScope()->brand();
   int depth = execution_context()->ContextChainDepth(brand->scope());
   ContextScope* class_context = execution_context()->Previous(depth);
@@ -2452,7 +2460,7 @@ void BytecodeGenerator::VisitRegExpLiteral(RegExpLiteral* expr) {
 void BytecodeGenerator::BuildCreateObjectLiteral(Register literal,
                                                  uint8_t flags, size_t entry) {
   if (ShouldOptimizeAsOneShot()) {
-    RegisterList args = register_allocator()->NewRegisterList(2);
+    RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(2);
     builder()
         ->LoadConstantPoolEntry(entry)
         .StoreAccumulatorInRegister(args[0])
@@ -2559,7 +2567,8 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
             VisitForEffect(property->value());
           }
         } else {
-          RegisterList args = register_allocator()->NewRegisterList(3);
+          RuntimeRegisterList args =
+              register_allocator()->NewRuntimeRegisterList(3);
 
           builder()->MoveRegister(literal, args[0]);
           builder()->SetExpressionPosition(property->key());
@@ -2579,7 +2588,8 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
         if (property->IsNullPrototype()) break;
         DCHECK(property->emit_store());
         DCHECK(!property->NeedsSetFunctionName());
-        RegisterList args = register_allocator()->NewRegisterList(2);
+        RuntimeRegisterList args =
+            register_allocator()->NewRuntimeRegisterList(2);
         builder()->MoveRegister(literal, args[0]);
         builder()->SetExpressionPosition(property->value());
         VisitForRegisterValue(property->value(), args[1]);
@@ -2603,7 +2613,7 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
   // corresponding getters and setters.
   for (auto accessors : accessor_table.ordered_accessors()) {
     RegisterAllocationScope inner_register_scope(this);
-    RegisterList args = register_allocator()->NewRegisterList(5);
+    RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(5);
     builder()->MoveRegister(literal, args[0]);
     VisitForRegisterValue(accessors.first, args[1]);
     VisitLiteralAccessor(literal, accessors.second->getter, args[2]);
@@ -2632,7 +2642,8 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
       if (property->IsNullPrototype()) continue;
       DCHECK(property->emit_store());
       DCHECK(!property->NeedsSetFunctionName());
-      RegisterList args = register_allocator()->NewRegisterList(2);
+      RuntimeRegisterList args =
+          register_allocator()->NewRuntimeRegisterList(2);
       builder()->MoveRegister(literal, args[0]);
       builder()->SetExpressionPosition(property->value());
       VisitForRegisterValue(property->value(), args[1]);
@@ -2679,7 +2690,8 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
       }
       case ObjectLiteral::Property::GETTER:
       case ObjectLiteral::Property::SETTER: {
-        RegisterList args = register_allocator()->NewRegisterList(4);
+        RuntimeRegisterList args =
+            register_allocator()->NewRuntimeRegisterList(4);
         builder()->MoveRegister(literal, args[0]);
         BuildLoadPropertyKey(property, args[1]);
         builder()->SetExpressionPosition(property->value());
@@ -2696,7 +2708,8 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
         break;
       }
       case ObjectLiteral::Property::SPREAD: {
-        RegisterList args = register_allocator()->NewRegisterList(2);
+        RuntimeRegisterList args =
+            register_allocator()->NewRuntimeRegisterList(2);
         builder()->MoveRegister(literal, args[0]);
         builder()->SetExpressionPosition(property->value());
         VisitForRegisterValue(property->value(), args[1]);
@@ -2806,7 +2819,8 @@ void BytecodeGenerator::BuildCreateArrayLiteral(
     }
 
     if (optimize_as_one_shot) {
-      RegisterList args = register_allocator()->NewRegisterList(2);
+      RuntimeRegisterList args =
+          register_allocator()->NewRuntimeRegisterList(2);
       builder()
           ->LoadConstantPoolEntry(entry)
           .StoreAccumulatorInRegister(args[0])
@@ -3074,7 +3088,7 @@ void BytecodeGenerator::BuildAsyncReturn(int source_position) {
   RegisterAllocationScope register_scope(this);
 
   if (IsAsyncGeneratorFunction(info()->literal()->kind())) {
-    RegisterList args = register_allocator()->NewRegisterList(3);
+    RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(3);
     builder()
         ->MoveRegister(generator_object(), args[0])  // generator
         .StoreAccumulatorInRegister(args[1])         // value
@@ -3084,7 +3098,7 @@ void BytecodeGenerator::BuildAsyncReturn(int source_position) {
   } else {
     DCHECK(IsAsyncFunction(info()->literal()->kind()) ||
            IsAsyncModule(info()->literal()->kind()));
-    RegisterList args = register_allocator()->NewRegisterList(3);
+    RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(3);
     builder()
         ->MoveRegister(generator_object(), args[0])  // generator
         .StoreAccumulatorInRegister(args[1])         // value
@@ -3241,7 +3255,8 @@ void BytecodeGenerator::BuildVariableAssignment(
       // first ScriptContext that has a slot for name 'x'.
       DCHECK(variable->IsReplGlobalLet());
       if (op == Token::INIT) {
-        RegisterList store_args = register_allocator()->NewRegisterList(2);
+        RuntimeRegisterList store_args =
+            register_allocator()->NewRuntimeRegisterList(2);
         builder()
             ->StoreAccumulatorInRegister(store_args[1])
             .LoadLiteral(variable->raw_name())
@@ -3294,28 +3309,28 @@ void BytecodeGenerator::BuildStoreNamedProperty(const Expression* object_expr,
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::NonProperty(Expression* expr) {
-  return AssignmentLhsData(NON_PROPERTY, expr, RegisterList(), Register(),
-                           Register(), nullptr, nullptr);
+  return AssignmentLhsData(NON_PROPERTY, expr, RuntimeRegisterList(),
+                           Register(), Register(), nullptr, nullptr);
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::NamedProperty(Expression* object_expr,
                                                     Register object,
                                                     const AstRawString* name) {
-  return AssignmentLhsData(NAMED_PROPERTY, nullptr, RegisterList(), object,
-                           Register(), object_expr, name);
+  return AssignmentLhsData(NAMED_PROPERTY, nullptr, RuntimeRegisterList(),
+                           object, Register(), object_expr, name);
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::KeyedProperty(Register object,
                                                     Register key) {
-  return AssignmentLhsData(KEYED_PROPERTY, nullptr, RegisterList(), object, key,
-                           nullptr, nullptr);
+  return AssignmentLhsData(KEYED_PROPERTY, nullptr, RuntimeRegisterList(),
+                           object, key, nullptr, nullptr);
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::NamedSuperProperty(
-    RegisterList super_property_args) {
+    RuntimeRegisterList super_property_args) {
   return AssignmentLhsData(NAMED_SUPER_PROPERTY, nullptr, super_property_args,
                            Register(), Register(), nullptr, nullptr);
 }
@@ -3323,13 +3338,13 @@ BytecodeGenerator::AssignmentLhsData::NamedSuperProperty(
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::PrivateMethodOrAccessor(
     AssignType type, Property* property) {
-  return AssignmentLhsData(type, property, RegisterList(), Register(),
+  return AssignmentLhsData(type, property, RuntimeRegisterList(), Register(),
                            Register(), nullptr, nullptr);
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::KeyedSuperProperty(
-    RegisterList super_property_args) {
+    RuntimeRegisterList super_property_args) {
   return AssignmentLhsData(KEYED_SUPER_PROPERTY, nullptr, super_property_args,
                            Register(), Register(), nullptr, nullptr);
 }
@@ -3366,8 +3381,8 @@ BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
     }
     case NAMED_SUPER_PROPERTY: {
       AccumulatorPreservingScope scope(this, accumulator_preserving_mode);
-      RegisterList super_property_args =
-          register_allocator()->NewRegisterList(4);
+      RuntimeRegisterList super_property_args =
+          register_allocator()->NewRuntimeRegisterList(4);
       SuperPropertyReference* super_property =
           property->obj()->AsSuperPropertyReference();
       BuildThisVariableLoad();
@@ -3381,8 +3396,8 @@ BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
     }
     case KEYED_SUPER_PROPERTY: {
       AccumulatorPreservingScope scope(this, accumulator_preserving_mode);
-      RegisterList super_property_args =
-          register_allocator()->NewRegisterList(4);
+      RuntimeRegisterList super_property_args =
+          register_allocator()->NewRuntimeRegisterList(4);
       SuperPropertyReference* super_property =
           property->obj()->AsSuperPropertyReference();
       BuildThisVariableLoad();
@@ -3454,8 +3469,8 @@ void BytecodeGenerator::BuildFinalizeIteration(
           {
             // throw %NewTypeError(kReturnMethodNotCallable)
             RegisterAllocationScope register_scope(this);
-            RegisterList new_type_error_args =
-                register_allocator()->NewRegisterList(2);
+            RuntimeRegisterList new_type_error_args =
+                register_allocator()->NewRuntimeRegisterList(2);
             builder()
                 ->LoadLiteral(
                     Smi::FromEnum(MessageTemplate::kReturnMethodNotCallable))
@@ -3746,10 +3761,10 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
 
   // Store the assignment value in a register.
   Register value;
-  RegisterList rest_runtime_callargs;
+  RuntimeRegisterList rest_runtime_callargs;
   if (pattern->has_rest_property()) {
-    rest_runtime_callargs =
-        register_allocator()->NewRegisterList(pattern->properties()->length());
+    rest_runtime_callargs = register_allocator()->NewRuntimeRegisterList(
+        pattern->properties()->length());
     value = rest_runtime_callargs[0];
   } else {
     value = register_allocator()->NewRegister();
@@ -3990,12 +4005,12 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
     }
     case NAMED_SUPER_PROPERTY: {
       builder()->CallRuntime(Runtime::kLoadFromSuper,
-                             lhs_data.super_property_args().Truncate(3));
+                             lhs_data.super_property_args().RuntimeTruncate(3));
       break;
     }
     case KEYED_SUPER_PROPERTY: {
       builder()->CallRuntime(Runtime::kLoadKeyedFromSuper,
-                             lhs_data.super_property_args().Truncate(3));
+                             lhs_data.super_property_args().RuntimeTruncate(3));
       break;
     }
     case PRIVATE_METHOD:
@@ -4063,7 +4078,8 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
       // delegate work to the AsyncGeneratorYield stub, which Awaits the operand
       // and on success, wraps the value in an IteratorResult.
       RegisterAllocationScope register_scope(this);
-      RegisterList args = register_allocator()->NewRegisterList(3);
+      RuntimeRegisterList args =
+          register_allocator()->NewRuntimeRegisterList(3);
       builder()
           ->MoveRegister(generator_object(), args[0])  // generator
           .StoreAccumulatorInRegister(args[1])         // value
@@ -4074,7 +4090,8 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
       // Generator yields (with the exception of the initial yield) wrap the
       // value into IteratorResult.
       RegisterAllocationScope register_scope(this);
-      RegisterList args = register_allocator()->NewRegisterList(2);
+      RuntimeRegisterList args =
+          register_allocator()->NewRuntimeRegisterList(2);
       builder()
           ->StoreAccumulatorInRegister(args[0])  // value
           .LoadFalse()
@@ -4330,7 +4347,8 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
             output, ast_string_constants()->value_string(),
             feedback_index(feedback_spec()->AddLoadICSlot()));
 
-        RegisterList args = register_allocator()->NewRegisterList(3);
+        RuntimeRegisterList args =
+            register_allocator()->NewRuntimeRegisterList(3);
         builder()
             ->MoveRegister(generator_object(), args[0])  // generator
             .StoreAccumulatorInRegister(args[1])         // value
@@ -4399,7 +4417,7 @@ void BytecodeGenerator::BuildAwait(int position) {
                                ? Runtime::kInlineAsyncFunctionAwaitUncaught
                                : Runtime::kInlineAsyncFunctionAwaitCaught;
     }
-    RegisterList args = register_allocator()->NewRegisterList(2);
+    RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(2);
     builder()
         ->MoveRegister(generator_object(), args[0])
         .StoreAccumulatorInRegister(args[1])
@@ -4571,7 +4589,7 @@ void BytecodeGenerator::VisitNamedSuperPropertyLoad(Property* property,
   RegisterAllocationScope register_scope(this);
   SuperPropertyReference* super_property =
       property->obj()->AsSuperPropertyReference();
-  RegisterList args = register_allocator()->NewRegisterList(3);
+  RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(3);
   BuildThisVariableLoad();
   builder()->StoreAccumulatorInRegister(args[0]);
   VisitForRegisterValue(super_property->home_object(), args[1]);
@@ -4592,7 +4610,7 @@ void BytecodeGenerator::VisitKeyedSuperPropertyLoad(Property* property,
   RegisterAllocationScope register_scope(this);
   SuperPropertyReference* super_property =
       property->obj()->AsSuperPropertyReference();
-  RegisterList args = register_allocator()->NewRegisterList(3);
+  RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(3);
   BuildThisVariableLoad();
   builder()->StoreAccumulatorInRegister(args[0]);
   VisitForRegisterValue(super_property->home_object(), args[1]);
@@ -4637,6 +4655,15 @@ void BytecodeGenerator::VisitArguments(const ZonePtrList<Expression>* args,
   // Visit arguments.
   for (int i = 0; i < static_cast<int>(args->length()); i++) {
     VisitAndPushIntoRegisterList(args->at(i), arg_regs);
+  }
+}
+
+void BytecodeGenerator::VisitArguments(const ZonePtrList<Expression>* args,
+                                       RuntimeRegisterList* arg_regs) {
+  DCHECK_EQ(args->length(), arg_regs->register_count());
+  // Visit arguments.
+  for (int i = 0; i < static_cast<int>(args->length()); i++) {
+    VisitAndPushIntoRegisterList(args->at(i), (*arg_regs)[i]);
   }
 }
 
@@ -4773,7 +4800,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     // strings and function closure, and loading language and
     // position.
     Register first_arg = args[receiver_arg_count];
-    RegisterList runtime_call_args = register_allocator()->NewRegisterList(6);
+    RuntimeRegisterList runtime_call_args =
+        register_allocator()->NewRuntimeRegisterList(6);
     builder()
         ->MoveRegister(callee, runtime_call_args[0])
         .MoveRegister(first_arg, runtime_call_args[1])
@@ -4927,6 +4955,28 @@ void BytecodeGenerator::VisitCallNew(CallNew* expr) {
   }
 }
 
+/*
+void BytecodeGenerator::VisitCallRuntime(CallRuntime* expr) {
+  int argc = static_cast<int>(expr->arguments()->length());
+  int init_register_index = register_allocator()->next_register_index();
+  RegisterList reg_list = register_allocator()->NewRegisterList(argc);
+  for (int i = 0; i < argc; i++) {
+    {
+      ValueResultScope register_scope(this);
+      Visit(expr->arguments()->at(i));
+    }
+    Register destination(init_register_index + argc - 1 - i);
+    builder()->StoreAccumulatorInRegister(destination);
+  }
+  if (expr->is_jsruntime()) {
+    builder()->CallJSRuntime(expr->context_index(), reg_list);
+  } else {;
+    Runtime::FunctionId function_id = expr->function()->function_id;
+    builder()->CallRuntime(function_id, reg_list);
+  }
+}
+*/
+
 void BytecodeGenerator::VisitCallRuntime(CallRuntime* expr) {
   if (expr->is_jsruntime()) {
     RegisterList args = register_allocator()->NewGrowableRegisterList();
@@ -4934,7 +4984,9 @@ void BytecodeGenerator::VisitCallRuntime(CallRuntime* expr) {
     builder()->CallJSRuntime(expr->context_index(), args);
   } else {
     // Evaluate all arguments to the runtime call.
-    RegisterList args = register_allocator()->NewGrowableRegisterList();
+    // RegisterList args = register_allocator()->NewGrowableRegisterList();
+    RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(
+        expr->arguments()->length());
     VisitArguments(expr->arguments(), &args);
     Runtime::FunctionId function_id = expr->function()->function_id;
     builder()->CallRuntime(function_id, args);
@@ -5092,7 +5144,7 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
 
   // Evaluate LHS expression and get old value.
   Register object, key, old_value;
-  RegisterList super_property_args;
+  RuntimeRegisterList super_property_args;
   const AstRawString* name;
   switch (assign_type) {
     case NON_PROPERTY: {
@@ -5120,8 +5172,9 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
       break;
     }
     case NAMED_SUPER_PROPERTY: {
-      super_property_args = register_allocator()->NewRegisterList(4);
-      RegisterList load_super_args = super_property_args.Truncate(3);
+      super_property_args = register_allocator()->NewRuntimeRegisterList(4);
+      RuntimeRegisterList load_super_args =
+          super_property_args.RuntimeTruncate(3);
       SuperPropertyReference* super_property =
           property->obj()->AsSuperPropertyReference();
       BuildThisVariableLoad();
@@ -5134,8 +5187,9 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
       break;
     }
     case KEYED_SUPER_PROPERTY: {
-      super_property_args = register_allocator()->NewRegisterList(4);
-      RegisterList load_super_args = super_property_args.Truncate(3);
+      super_property_args = register_allocator()->NewRuntimeRegisterList(4);
+      RuntimeRegisterList load_super_args =
+          super_property_args.RuntimeTruncate(3);
       SuperPropertyReference* super_property =
           property->obj()->AsSuperPropertyReference();
       BuildThisVariableLoad();
@@ -5424,7 +5478,7 @@ void BytecodeGenerator::VisitEmptyParentheses(EmptyParentheses* expr) {
 }
 
 void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
-  RegisterList args = register_allocator()->NewRegisterList(2);
+  RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(2);
   VisitForRegisterValue(expr->argument(), args[1]);
   builder()
       ->MoveRegister(Register::function_closure(), args[0])
@@ -5994,7 +6048,7 @@ void BytecodeGenerator::BuildNewLocalActivationContext() {
 
     // A JSFunction representing a module is called with the module object as
     // its sole argument.
-    RegisterList args = register_allocator()->NewRegisterList(2);
+    RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(2);
     builder()
         ->MoveRegister(builder()->Parameter(0), args[0])
         .LoadLiteral(scope)
@@ -6150,7 +6204,7 @@ void BytecodeGenerator::BuildGeneratorObjectVariableInitialization() {
 
   Variable* generator_object_var = closure_scope()->generator_object_var();
   RegisterAllocationScope register_scope(this);
-  RegisterList args = register_allocator()->NewRegisterList(2);
+  RuntimeRegisterList args = register_allocator()->NewRuntimeRegisterList(2);
   Runtime::FunctionId function_id =
       ((IsAsyncFunction(info()->literal()->kind()) &&
         !IsAsyncGeneratorFunction(info()->literal()->kind())) ||
@@ -6273,6 +6327,23 @@ void BytecodeGenerator::VisitAndPushIntoRegisterList(Expression* expr,
   // leaks for deep expressions due to dead objects being kept alive by pointers
   // in registers.
   Register destination = register_allocator()->GrowRegisterList(reg_list);
+  builder()->StoreAccumulatorInRegister(destination);
+}
+
+// Visits the expression |expr| and pushes the result into a new register
+// added to the end of |reg_list|.
+void BytecodeGenerator::VisitAndPushIntoRegisterList(Expression* expr,
+                                                     Register destination) {
+  // RegisterList* reg_list) {
+  {
+    ValueResultScope register_scope(this);
+    Visit(expr);
+  }
+  // Grow the register list after visiting the expression to avoid reserving
+  // the register across the expression evaluation, which could cause memory
+  // leaks for deep expressions due to dead objects being kept alive by pointers
+  // in registers.
+  // Register destination = register_allocator()->GrowRegisterList(reg_list);
   builder()->StoreAccumulatorInRegister(destination);
 }
 

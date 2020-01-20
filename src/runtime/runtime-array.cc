@@ -44,13 +44,14 @@ RUNTIME_FUNCTION(Runtime_TransitionElementsKindWithKind) {
 
 RUNTIME_FUNCTION(Runtime_NewArray) {
   HandleScope scope(isolate);
-  DCHECK_LE(3, args.length());
+  DCHECK_LE(4, args.length());
+  // base::OS::DebugBreak();
   int const argc = args.length() - 3;
   // TODO(bmeurer): Remove this Arguments nonsense.
-  Arguments argv(argc, args.address_of_arg_at(1));
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, constructor, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, new_target, argc + 1);
-  CONVERT_ARG_HANDLE_CHECKED(HeapObject, type_info, argc + 2);
+  Arguments argv(argc, args.address_of_arg_at(3));
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, constructor, 2);
+  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, new_target, 0);
+  CONVERT_ARG_HANDLE_CHECKED(HeapObject, type_info, 1);
   // TODO(bmeurer): Use MaybeHandle to pass around the AllocationSite.
   Handle<AllocationSite> site = type_info->IsAllocationSite()
                                     ? Handle<AllocationSite>::cast(type_info)

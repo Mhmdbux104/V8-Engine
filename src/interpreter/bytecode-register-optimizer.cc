@@ -234,7 +234,8 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
   // There is at least one parameter, which is the JS receiver.
   DCHECK_NE(parameter_count, 0);
   register_info_table_offset_ =
-      -Register::FromParameterIndex(0, parameter_count).index();
+      -Register::FromParameterIndex(parameter_count - 1, parameter_count)
+           .index();
 
   // Initialize register map for parameters, locals, and the
   // accumulator.

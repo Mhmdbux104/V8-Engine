@@ -25,13 +25,18 @@ class BuiltinArguments : public Arguments {
 
   Object operator[](int index) const {
     DCHECK_LT(index, length());
-    return Arguments::operator[](index);
+    return Arguments::operator[](index + kNumExtraArgs);
   }
 
   template <class S = Object>
   Handle<S> at(int index) const {
     DCHECK_LT(index, length());
-    return Arguments::at<S>(index);
+    return Arguments::at<S>(index + kNumExtraArgs);
+  }
+
+  inline void set_at(int index, Object value) {
+    DCHECK_LT(index, length());
+    Arguments::set_at(index + kNumExtraArgs, value);
   }
 
   static constexpr int kNewTargetOffset = 0;

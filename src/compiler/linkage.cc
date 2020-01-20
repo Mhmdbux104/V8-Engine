@@ -135,9 +135,7 @@ bool CallDescriptor::CanTailCall(const CallDescriptor* callee) const {
 int CallDescriptor::CalculateFixedFrameSize(Code::Kind code_kind) const {
   switch (kind_) {
     case kCallJSFunction:
-      return PushArgumentCount()
-                 ? OptimizedBuiltinFrameConstants::kFixedSlotCount
-                 : StandardFrameConstants::kFixedSlotCount;
+      return StandardFrameConstants::kFixedSlotCount;
     case kCallAddress:
       if (code_kind == Code::C_WASM_ENTRY) {
         return CWasmEntryFrameConstants::kFixedSlotCount;
@@ -321,7 +319,8 @@ CallDescriptor* Linkage::GetJSCallDescriptor(Zone* zone, bool is_osr,
 
   // All parameters to JS calls go on the stack.
   for (int i = 0; i < js_parameter_count; i++) {
-    int spill_slot_index = i - js_parameter_count;
+    int spill_slot_index = -i - 1;  // - js_parameter_count;
+    // int spill_slot_index = - i - 1;// - js_parameter_count;
     locations.AddParam(LinkageLocation::ForCallerFrameSlot(
         spill_slot_index, MachineType::AnyTagged()));
   }

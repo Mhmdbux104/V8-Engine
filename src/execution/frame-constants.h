@@ -23,11 +23,11 @@ namespace internal {
 //
 //  slot      JS frame
 //       +-----------------+--------------------------------
-//  -n-1 |   parameter 0   |                            ^
+//  -n-1 |   parameter n   |                            ^
 //       |- - - - - - - - -|                            |
 //  -n   |                 |                          Caller
 //  ...  |       ...       |                       frame slots
-//  -2   |  parameter n-1  |                       (slot < 0)
+//  -2   |   parameter 1   |                       (slot < 0)
 //       |- - - - - - - - -|                            |
 //  -1   |   parameter n   |                            v
 //  -----+-----------------+--------------------------------
@@ -93,54 +93,6 @@ class CommonFrameConstants : public AllStatic {
 //       |- - - - - - - - -|   |                        |
 // 2+cp  |     Context     |   |   if a constant pool   |
 //       |- - - - - - - - -|   |    is used, cp = 1,    |
-// 3+cp  |    JSFunction   |   v   otherwise, cp = 0    |
-//       +-----------------+----                        |
-// 4+cp  |                 |   ^                      Callee
-//       |- - - - - - - - -|   |                   frame slots
-//  ...  |                 | Frame slots           (slot >= 0)
-//       |- - - - - - - - -|   |                        |
-//       |                 |   v                        |
-//  -----+-----------------+----- <-- stack ptr -------------
-//
-class StandardFrameConstants : public CommonFrameConstants {
- public:
-  static constexpr int kFixedFrameSizeFromFp =
-      2 * kSystemPointerSize + kCPSlotSize;
-  static constexpr int kFixedFrameSize =
-      kFixedFrameSizeAboveFp + kFixedFrameSizeFromFp;
-  static constexpr int kFixedSlotCountFromFp =
-      kFixedFrameSizeFromFp / kSystemPointerSize;
-  static constexpr int kFixedSlotCount = kFixedFrameSize / kSystemPointerSize;
-  static constexpr int kContextOffset = kContextOrFrameTypeOffset;
-  static constexpr int kFunctionOffset = -2 * kSystemPointerSize - kCPSlotSize;
-  static constexpr int kExpressionsOffset =
-      -3 * kSystemPointerSize - kCPSlotSize;
-  static constexpr int kLastObjectOffset = kContextOffset;
-};
-
-// OptimizedBuiltinFrameConstants are used for TF-generated builtins. They
-// always have a context below the saved fp/constant pool and below that the
-// JSFunction of the executing function and below that an integer (not a Smi)
-// containing the number of arguments passed to the builtin.
-//
-//  slot      JS frame
-//       +-----------------+--------------------------------
-//  -n-1 |   parameter 0   |                            ^
-//       |- - - - - - - - -|                            |
-//  -n   |                 |                          Caller
-//  ...  |       ...       |                       frame slots
-//  -2   |  parameter n-1  |                       (slot < 0)
-//       |- - - - - - - - -|                            |
-//  -1   |   parameter n   |                            v
-//  -----+-----------------+--------------------------------
-//   0   |   return addr   |   ^                        ^
-//       |- - - - - - - - -|   |                        |
-//   1   | saved frame ptr | Fixed                      |
-//       |- - - - - - - - -| Header <-- frame ptr       |
-//   2   | [Constant Pool] |   |                        |
-//       |- - - - - - - - -|   |                        |
-// 2+cp  |     Context     |   |   if a constant pool   |
-//       |- - - - - - - - -|   |    is used, cp = 1,    |
 // 3+cp  |    JSFunction   |   |   otherwise, cp = 0    |
 //       |- - - - - - - - -|   |                        |
 // 4+cp  |      argc       |   v                        |
@@ -150,14 +102,24 @@ class StandardFrameConstants : public CommonFrameConstants {
 //  ...  |                 | Frame slots           (slot >= 0)
 //       |- - - - - - - - -|   |                        |
 //       |                 |   v                        |
-//  -----+-----------------+----- <-- stack ptr -------------
+//  -----+-----------------+----- <-- stack ptr ------------
 //
-class OptimizedBuiltinFrameConstants : public StandardFrameConstants {
+class StandardFrameConstants : public CommonFrameConstants {
  public:
   static constexpr int kArgCSize = kSystemPointerSize;
-  static constexpr int kArgCOffset = -3 * kSystemPointerSize - kCPSlotSize;
-  static constexpr int kFixedFrameSize = kFixedFrameSizeAboveFp - kArgCOffset;
+  static constexpr int kFixedFrameSizeFromFp =
+      2 * kSystemPointerSize + kCPSlotSize + kArgCSize;
+  static constexpr int kFixedFrameSize =
+      kFixedFrameSizeAboveFp + kFixedFrameSizeFromFp;
+  static constexpr int kFixedSlotCountFromFp =
+      kFixedFrameSizeFromFp / kSystemPointerSize;
   static constexpr int kFixedSlotCount = kFixedFrameSize / kSystemPointerSize;
+  static constexpr int kContextOffset = kContextOrFrameTypeOffset;
+  static constexpr int kFunctionOffset = -2 * kSystemPointerSize - kCPSlotSize;
+  static constexpr int kArgCOffset = -3 * kSystemPointerSize - kCPSlotSize;
+  static constexpr int kExpressionsOffset =
+      -4 * kSystemPointerSize - kCPSlotSize;
+  static constexpr int kLastObjectOffset = kContextOffset;
 };
 
 // TypedFrames have a SMI type maker value below the saved FP/constant pool to
@@ -292,6 +254,7 @@ class BuiltinContinuationFrameConstants : public TypedFrameConstants {
   static int PaddingSlotCount(int register_count);
 };
 
+// TODO(victor): i'm pushing the argc in this frame now!!
 class ExitFrameConstants : public TypedFrameConstants {
  public:
   static constexpr int kSPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
@@ -326,7 +289,7 @@ class InterpreterFrameConstants : public AllStatic {
       StandardFrameConstants::kFixedFrameSizeFromFp + 2 * kSystemPointerSize;
 
   // FP-relative.
-  static constexpr int kLastParamFromFp =
+  static constexpr int kFirstParamFromFp =
       StandardFrameConstants::kCallerSPOffset;
   static constexpr int kCallerPCOffsetFromFp =
       StandardFrameConstants::kCallerPCOffset;

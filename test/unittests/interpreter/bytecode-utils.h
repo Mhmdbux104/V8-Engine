@@ -45,6 +45,11 @@ class BytecodeUtils {
     return RegisterList(first_reg_index, register_count);
   }
 
+  static RuntimeRegisterList NewRuntimeRegisterList(int first_reg_index,
+                                                    int register_count) {
+    return RuntimeRegisterList(first_reg_index, register_count);
+  }
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(BytecodeUtils);
 };

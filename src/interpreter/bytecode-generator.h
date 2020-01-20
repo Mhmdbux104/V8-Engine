@@ -95,9 +95,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     static AssignmentLhsData PrivateMethodOrAccessor(AssignType type,
                                                      Property* property);
     static AssignmentLhsData NamedSuperProperty(
-        RegisterList super_property_args);
+        RuntimeRegisterList super_property_args);
     static AssignmentLhsData KeyedSuperProperty(
-        RegisterList super_property_args);
+        RuntimeRegisterList super_property_args);
 
     AssignType assign_type() const { return assign_type_; }
     Expression* expr() const {
@@ -123,7 +123,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       DCHECK(assign_type_ == NAMED_PROPERTY);
       return name_;
     }
-    RegisterList super_property_args() const {
+    RuntimeRegisterList super_property_args() const {
       DCHECK(assign_type_ == NAMED_SUPER_PROPERTY ||
              assign_type_ == KEYED_SUPER_PROPERTY);
       return super_property_args_;
@@ -131,7 +131,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
    private:
     AssignmentLhsData(AssignType assign_type, Expression* expr,
-                      RegisterList super_property_args, Register object,
+                      RuntimeRegisterList super_property_args, Register object,
                       Register key, Expression* object_expr,
                       const AstRawString* name)
         : assign_type_(assign_type),
@@ -152,7 +152,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     // NAMED_SUPER_PROPERTY: super_property_args
     // KEYED_SUPER_PROPERT:  super_property_args
     Expression* expr_;
-    RegisterList super_property_args_;
+    RuntimeRegisterList super_property_args_;
     Register object_;
     Register key_;
     Expression* object_expr_;
@@ -194,6 +194,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // growing |args_regs| for each argument visited.
   void VisitArguments(const ZonePtrList<Expression>* args,
                       RegisterList* arg_regs);
+  void VisitArguments(const ZonePtrList<Expression>* args,
+                      RuntimeRegisterList* arg_regs);
 
   // Visit a keyed super property load. The optional
   // |opt_receiver_out| register will have the receiver stored to it
@@ -391,6 +393,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   V8_WARN_UNUSED_RESULT Register VisitForRegisterValue(Expression* expr);
   V8_INLINE void VisitForRegisterValue(Expression* expr, Register destination);
   void VisitAndPushIntoRegisterList(Expression* expr, RegisterList* reg_list);
+  void VisitAndPushIntoRegisterList(Expression* expr, Register destination);
   void VisitForEffect(Expression* expr);
   void VisitForTest(Expression* expr, BytecodeLabels* then_labels,
                     BytecodeLabels* else_labels, TestFallthrough fallthrough);

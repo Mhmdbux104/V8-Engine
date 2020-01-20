@@ -12484,29 +12484,42 @@ CodeStubArguments::CodeStubArguments(CodeStubAssembler* assembler,
       base_(),
       fp_(fp != nullptr ? fp : assembler_->LoadFramePointer()) {
   TNode<IntPtrT> offset = assembler_->ElementOffsetFromIndex(
-      argc_, SYSTEM_POINTER_ELEMENTS,
-      (StandardFrameConstants::kFixedSlotCountAboveFp - 1) *
-          kSystemPointerSize);
+      ///*argc_*/ assembler_->IntPtrConstant(2 /* arg_count + receiver */),
+      assembler_->IntPtrConstant(1), SYSTEM_POINTER_ELEMENTS,
+      //(StandardFrameConstants::kFixedSlotCountAboveFp - 1) *
+      kSystemPointerSize);
   base_ = assembler_->RawPtrAdd(fp_, offset);
+  // TNode<IntPtrT> base2 = assembler_->ReinterpretCast<IntPtrT>(base_);
+  // assembler_->Print("Offset:", assembler_->SmiFromIntPtr(offset));
+  // assembler_->Print("Base", assembler_->SmiFromIntPtr(base2));
+  // assembler_->Print(assembler_->SmiFromIntPtr(argc));
+  // assembler_->DebugBreak();
 }
 
 TNode<Object> CodeStubArguments::GetReceiver() const {
   DCHECK_EQ(receiver_mode_, ReceiverMode::kHasReceiver);
   return assembler_->UncheckedCast<Object>(assembler_->LoadFullTagged(
-      base_, assembler_->IntPtrConstant(kSystemPointerSize)));
+      base_));  //, assembler_->IntPtrConstant(kSystemPointerSize)));
 }
 
 void CodeStubArguments::SetReceiver(TNode<Object> object) const {
   DCHECK_EQ(receiver_mode_, ReceiverMode::kHasReceiver);
-  assembler_->StoreFullTaggedNoWriteBarrier(
-      base_, assembler_->IntPtrConstant(kSystemPointerSize), object);
+  // TNode<IntPtrT> base2 = assembler_->ReinterpretCast<IntPtrT>(base_);
+  /// assembler_->Print(assembler_->SmiFromIntPtr(base2));
+  // assembler_->DebugBreak();
+  assembler_->StoreFullTaggedNoWriteBarrier(base_, object);
+  // base_, assembler_->IntPtrConstant(kSystemPointerSize), object);
 }
 
 TNode<RawPtrT> CodeStubArguments::AtIndexPtr(TNode<IntPtrT> index) const {
-  TNode<IntPtrT> negated_index =
-      assembler_->IntPtrOrSmiSub(assembler_->IntPtrConstant(0), index);
+  TNode<IntPtrT> skip_receiver =
+      assembler_->IntPtrOrSmiAdd(assembler_->IntPtrConstant(1), index);
   TNode<IntPtrT> offset = assembler_->ElementOffsetFromIndex(
-      negated_index, SYSTEM_POINTER_ELEMENTS, 0);
+      skip_receiver, SYSTEM_POINTER_ELEMENTS, 0);
+  //    TNode<IntPtrT> base2 = assembler_->ReinterpretCast<IntPtrT>(base_);
+  // assembler_->Print("Offset:", assembler_->SmiFromIntPtr(offset));
+  // assembler_->Print("Base", assembler_->SmiFromIntPtr(base2));
+  // assembler_->DebugBreak();
   return assembler_->RawPtrAdd(base_, offset);
 }
 
@@ -12570,18 +12583,15 @@ void CodeStubArguments::ForEach(
   if (last == nullptr) {
     last = argc_;
   }
-  TNode<RawPtrT> start = assembler_->RawPtrSub(
-      base_,
-      assembler_->ElementOffsetFromIndex(first, SYSTEM_POINTER_ELEMENTS));
-  TNode<RawPtrT> end = assembler_->RawPtrSub(
-      base_, assembler_->ElementOffsetFromIndex(last, SYSTEM_POINTER_ELEMENTS));
+  TNode<RawPtrT> start = AtIndexPtr(first);
+  TNode<RawPtrT> end = AtIndexPtr(last);
   assembler_->BuildFastLoop<RawPtrT>(
       vars, start, end,
       [&](TNode<RawPtrT> current) {
         TNode<Object> arg = assembler_->Load<Object>(current);
         body(arg);
       },
-      -kSystemPointerSize, CodeStubAssembler::IndexAdvanceMode::kPost);
+      kSystemPointerSize, CodeStubAssembler::IndexAdvanceMode::kPost);
 }
 
 void CodeStubArguments::PopAndReturn(TNode<Object> value) {

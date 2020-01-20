@@ -105,9 +105,12 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
     CallHandlerInfo call_data = CallHandlerInfo::cast(raw_call_data);
     Object data_obj = call_data.data();
 
-    FunctionCallbackArguments custom(isolate, data_obj, *function, raw_holder,
-                                     *new_target, args.address_of_arg_at(1),
-                                     args.length() - 1);
+    int argc = args.length() - 1;
+    FunctionCallbackArguments custom(
+        isolate, data_obj, *function, raw_holder, *new_target,
+        argc > 0 ? args.address_of_arg_at(BuiltinArguments::kNumExtraArgs + 1)
+                 : nullptr,
+        argc);
     Handle<Object> result = custom.Call(call_data);
 
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
@@ -207,10 +210,11 @@ MaybeHandle<Object> Builtins::InvokeApiFunction(Isolate* isolate,
     argv = new Address[frame_argc];
   }
   int cursor = frame_argc - 1;
-  argv[cursor--] = receiver->ptr();
+  // TODO(victor): not sure if this loop should be reversed
   for (int i = 0; i < argc; ++i) {
     argv[cursor--] = args[i]->ptr();
   }
+  argv[cursor--] = receiver->ptr();
   DCHECK_EQ(cursor, BuiltinArguments::kPaddingOffset);
   argv[BuiltinArguments::kPaddingOffset] =
       ReadOnlyRoots(isolate).the_hole_value().ptr();
@@ -219,7 +223,7 @@ MaybeHandle<Object> Builtins::InvokeApiFunction(Isolate* isolate,
   argv[BuiltinArguments::kNewTargetOffset] = new_target->ptr();
   MaybeHandle<Object> result;
   {
-    RelocatableArguments arguments(isolate, frame_argc, &argv[frame_argc - 1]);
+    RelocatableArguments arguments(isolate, frame_argc, argv);
     if (is_construct) {
       result = HandleApiCallHelper<true>(isolate, function, new_target,
                                          fun_data, receiver, arguments);
