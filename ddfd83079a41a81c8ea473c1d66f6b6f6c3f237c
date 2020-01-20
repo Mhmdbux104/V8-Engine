@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaa2fff7_d4dcc2f0",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-20T19:13:30Z",
+      "side": 1,
+      "message": "Since this information is constant, maybe print only once in the beginning as a header?",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "ddfd83079a41a81c8ea473c1d66f6b6f6c3f237c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccb9567_dcd29482",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-20T19:13:30Z",
+      "side": 1,
+      "message": "nit: space too much.",
+      "range": {
+        "startLine": 47,
+        "startChar": 45,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "ddfd83079a41a81c8ea473c1d66f6b6f6c3f237c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f5a46e_c4b6e7d9",
+        "filename": "tools/compare_torque_ouput.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-20T19:13:30Z",
+      "side": 1,
+      "message": "For readability: I\u0027d move this code above the method definitions. Then you can just hard-code results_file in write.\n\nMaybe let write() open the file and let write() take a list of lines, which you can build in the calling code?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "ddfd83079a41a81c8ea473c1d66f6b6f6c3f237c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668033eb_77f36f9d",
+        "filename": "tools/unittests/compare_torque_ouput_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-20T19:13:30Z",
+      "side": 1,
+      "message": "nit: empty line",
+      "revId": "ddfd83079a41a81c8ea473c1d66f6b6f6c3f237c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e375d1ea_7e03dbe9",
+        "filename": "tools/unittests/compare_torque_ouput_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-20T19:13:30Z",
+      "side": 1,
+      "message": "missing t",
+      "range": {
+        "startLine": 12,
+        "startChar": 42,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "ddfd83079a41a81c8ea473c1d66f6b6f6c3f237c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ee515a_830f17e5",
+        "filename": "tools/unittests/compare_torque_ouput_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-20T19:13:30Z",
+      "side": 1,
+      "message": "nit: single quotes. Also 80 chars.",
+      "range": {
+        "startLine": 24,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "ddfd83079a41a81c8ea473c1d66f6b6f6c3f237c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b625446d_763b7643",
+        "filename": "tools/unittests/compare_torque_ouput_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-20T19:13:30Z",
+      "side": 1,
+      "message": "How about using re.match? Then just omit a few things with .*\n\nIn particular in the content diff I\u0027d like to have a test fixture here with more detail.",
+      "range": {
+        "startLine": 41,
+        "startChar": 27,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "ddfd83079a41a81c8ea473c1d66f6b6f6c3f237c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
