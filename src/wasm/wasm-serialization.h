@@ -25,6 +25,8 @@ class V8_EXPORT_PRIVATE WasmSerializer {
   // success and false if the given buffer it too small for serialization.
   bool SerializeNativeModule(Vector<byte> buffer) const;
 
+  static constexpr size_t kVersionSize = 4 * kUInt32Size;
+
  private:
   NativeModule* native_module_;
   std::vector<WasmCode*> code_table_;
