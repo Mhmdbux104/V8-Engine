@@ -868,6 +868,7 @@ class ModuleDecoderImpl : public Decoder {
       if (failed()) break;
       DecodeFunctionBody(i, size, offset, verify_functions);
     }
+    set_code_section(pos, pc_offset() - pos);
   }
 
   bool CheckFunctionsCount(uint32_t functions_count, uint32_t offset) {
@@ -1123,6 +1124,10 @@ class ModuleDecoderImpl : public Decoder {
       return ModuleResult{std::move(intermediate_error_)};
     }
     return result;
+  }
+
+  void set_code_section(uint32_t offset, int length) {
+    module_->code = {offset, length};
   }
 
   // Decodes an entire module.
@@ -1955,6 +1960,10 @@ bool ModuleDecoder::CheckFunctionsCount(uint32_t functions_count,
 
 ModuleResult ModuleDecoder::FinishDecoding(bool verify_functions) {
   return impl_->FinishDecoding(verify_functions);
+}
+
+void ModuleDecoder::set_code_section(uint32_t offset, int length) {
+  return impl_->set_code_section(offset, length);
 }
 
 SectionCode ModuleDecoder::IdentifyUnknownSection(Decoder* decoder,
