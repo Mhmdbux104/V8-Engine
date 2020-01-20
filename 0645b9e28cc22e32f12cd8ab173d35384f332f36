@@ -16,6 +16,24 @@
       "revId": "0645b9e28cc22e32f12cd8ab173d35384f332f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d85a01_64780d40",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-01-20T13:56:13Z",
+      "side": 0,
+      "message": "Yes, \u0027V8_TARGET_ARCH_PPC64 is set\u0027 implies \u0027V8_TARGET_ARCH_PPC is set\u0027. The rest of these code changes can be some example of that. Eg. src/codegen/assembler-arch.h: when we need the header in both ppc and ppc64, we only check V8_TARGET_ARCH_PPC.",
+      "parentUuid": "48255151_902df87d",
+      "revId": "0645b9e28cc22e32f12cd8ab173d35384f332f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
