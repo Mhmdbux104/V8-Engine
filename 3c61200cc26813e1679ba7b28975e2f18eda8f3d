@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "58dfc59f_8544d3d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-20T07:23:13Z",
+      "side": 1,
+      "message": "Do you have an example of changed code e.g. for the stack check? Any performance impact?",
+      "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99630bbe_1dfbd5b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-20T07:23:13Z",
+      "side": 1,
+      "message": "Please tie this to https://crbug.com/v8/7844, comment #19 there is related.",
+      "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "685b13a7_4dc2303f",
         "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
         "patchSetId": 1
