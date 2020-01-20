@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ace94d2f_8529cb1b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-20T16:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6d48b0_0b3d302c",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c2fdaf4_701d0cb5",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f09cde3_167ec739",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-20T16:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2fdaf4_701d0cb5",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9ddfa26e_0ad00860",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-20T16:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7380e065_26c49d16",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b8b9b8a_9c66c17c",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca05167_7a335205",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-20T16:46:31Z",
+      "side": 1,
+      "message": "This one should be called first and the one in {FinishCompile} is guarded already, so this should work as is. Adding the DCHECK just to be safe.",
+      "parentUuid": "4b8b9b8a_9c66c17c",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
