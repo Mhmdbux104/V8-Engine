@@ -34,6 +34,24 @@
       "revId": "3ee5dbc0caf5b2e51dccffda32b59a90d494f0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04726bf_57216c98",
+        "filename": "src/diagnostics/eh-frame.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1145529
+      },
+      "writtenOn": "2020-01-20T12:19:20Z",
+      "side": 0,
+      "message": "This method emits a DW_CFA_restore DWARF opcode, whose encoding limits the register code to 6 bits (0..63). You need to add support for emitting DW_CFA_restore_extended, which encodes the register code as a LEB128. Feel free to send the CL to me.",
+      "parentUuid": "18fbb610_b3a8b129",
+      "revId": "3ee5dbc0caf5b2e51dccffda32b59a90d494f0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
