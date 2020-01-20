@@ -46,6 +46,30 @@
       "revId": "adcdec6e4d458b1a3c86c6f3da95e0e518a446f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab10991c_2637d4e1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5919,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-01-20T15:43:38Z",
+      "side": 1,
+      "message": "This is for calling Blink bindings, e.g.\nvoid V8CanvasRenderingContext2D::FillRectMethodCallback(const v8::FunctionCallbackInfo\u003cv8::Value\u003e\u0026 info)",
+      "parentUuid": "4007c2b1_5f339431",
+      "range": {
+        "startLine": 5908,
+        "startChar": 0,
+        "endLine": 5919,
+        "endChar": 0
+      },
+      "revId": "adcdec6e4d458b1a3c86c6f3da95e0e518a446f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
