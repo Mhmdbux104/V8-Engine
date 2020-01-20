@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242ffa1_267f7764",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-20T10:50:28Z",
+      "side": 1,
+      "message": "I think this will make us not clear the callbacks in the case where top tier compilation finishes while recompilation is still running, and then recompilation finishes later. This could keep data alive much longer than needed, and I think such cases have also lead to deadlocks before.\n\nI would propose to move this to a separate block, checking that all outstanding counters dropped to zero:\nif (outstanding_base_units_ \u003d\u003d 0 \u0026\u0026 outstanding_top_tier_units \u003d\u003d 0 \u0026\u0026 outstanding_recompilation_functions_ \u003d\u003d 0) {\n  // Clear ...\n  callbacks_.clear();\n}",
+      "revId": "e6e1933c64cc04ec022f8c992113a56ca7f01ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
