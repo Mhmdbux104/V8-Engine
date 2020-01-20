@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2e3f0f8_5790c4f1",
+        "filename": "test/inspector/debugger/wasm-scripts.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-20T17:10:15Z",
+      "side": 1,
+      "message": "nit: 80col please (also in surrounding code)",
+      "range": {
+        "startLine": 88,
+        "startChar": 71,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "revId": "d15f05666d202900e91494af8447c60532441ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
