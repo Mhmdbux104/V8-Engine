@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c6d48b0_0b3d302c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-20T11:20:49Z",
+      "side": 1,
+      "message": "I assume this is temporary until the streaming case is implemented? Can you please leave a TODO then?",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2fdaf4_701d0cb5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-20T11:20:49Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7380e065_26c49d16",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-20T11:20:49Z",
+      "side": 1,
+      "message": "Ah, here it is. Would still be worth repeating this in the callback IMO.",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8b9b8a_9c66c17c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-20T11:20:49Z",
+      "side": 1,
+      "message": "It looks like this is already done in {FinishCompile}. So we would create two WasmModuleObjects, and only use the last one later. That could lead to problems.\nCould you please add a DCHECK in {PrepareRuntimeObjects} that checks that {module_object_} is not set yet?",
+      "revId": "0b27df856641b589ed539759474fd2fc15dc65c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
