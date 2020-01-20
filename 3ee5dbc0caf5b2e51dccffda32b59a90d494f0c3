@@ -16,6 +16,24 @@
       "revId": "3ee5dbc0caf5b2e51dccffda32b59a90d494f0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18fbb610_b3a8b129",
+        "filename": "src/diagnostics/eh-frame.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-20T06:17:19Z",
+      "side": 0,
+      "message": "I have no background on this at all.. Stefano do you know more?",
+      "parentUuid": "0acf7add_97de5572",
+      "revId": "3ee5dbc0caf5b2e51dccffda32b59a90d494f0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
