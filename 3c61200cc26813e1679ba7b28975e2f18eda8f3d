@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7092a647_01250e25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-20T15:32:51Z",
+      "side": 1,
+      "message": "Here\u0027s the code without my change\n\nmovw r1, #2317\nadd r1, r10, r1\nldr r3, [r1, #+0]\n\nOn non-android arm, e.g. without ARMv7, you get 3 instructions + a constant:\n\nldr r1, [pc, #+36] (addr 0x5a5ea84c)\nadd r1, r10, r1\nldr r3, [r1, #+0]\n\nWith my change this becomes:\n\nldr r1, [r10, #+2317]\n\nThe first code could also use movz and movt to generate the constant if",
+      "parentUuid": "58dfc59f_8544d3d1",
+      "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99630bbe_1dfbd5b9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cecb992_bff325eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-20T15:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99630bbe_1dfbd5b9",
+      "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -80,6 +116,30 @@
       "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23da3cb9_c1325f64",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-20T15:32:51Z",
+      "side": 1,
+      "message": "arm64 done",
+      "parentUuid": "96c34775_66d4addc",
+      "range": {
+        "startLine": 657,
+        "startChar": 3,
+        "endLine": 673,
+        "endChar": 5
+      },
+      "revId": "3c61200cc26813e1679ba7b28975e2f18eda8f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
