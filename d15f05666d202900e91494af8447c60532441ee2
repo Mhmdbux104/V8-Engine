@@ -22,6 +22,30 @@
       "revId": "d15f05666d202900e91494af8447c60532441ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e12aa5_daa7db42",
+        "filename": "test/inspector/debugger/wasm-scripts.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-01-20T18:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2e3f0f8_5790c4f1",
+      "range": {
+        "startLine": 88,
+        "startChar": 71,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "revId": "d15f05666d202900e91494af8447c60532441ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
