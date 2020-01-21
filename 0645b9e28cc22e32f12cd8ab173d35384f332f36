@@ -34,6 +34,24 @@
       "revId": "0645b9e28cc22e32f12cd8ab173d35384f332f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b007d4_0ca3d4e1",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1390565
+      },
+      "writtenOn": "2020-01-21T09:57:32Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "c0d85a01_64780d40",
+      "revId": "0645b9e28cc22e32f12cd8ab173d35384f332f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

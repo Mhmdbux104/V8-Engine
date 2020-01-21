@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68ae98d9_312228b9",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1390565
+      },
+      "writtenOn": "2020-01-21T09:57:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "501c048e_6a1d291e",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e688f772_2f4071e9",
         "filename": "src/base/build_config.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c01b4563_ccff6433",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1390565
+      },
+      "writtenOn": "2020-01-21T09:57:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e688f772_2f4071e9",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0576faf5_0f18267b",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-01-21T02:43:20Z",
       "side": 1,
       "message": "V8_HOST_ARCH_PPC64 is never defined",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71cca0b8_dc847208",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1390565
+      },
+      "writtenOn": "2020-01-21T09:57:32Z",
+      "side": 1,
+      "message": "That is a bug! I will modify build_config.h to set either V8_HOST_ARCH_PPC or V8_HOST_ARCH_PPC64 and modify the depending code.",
+      "parentUuid": "0576faf5_0f18267b",
       "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "8f4cb6d7_53d2ebc6",
+        "filename": "src/codegen/ppc/assembler-ppc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1390565
+      },
+      "writtenOn": "2020-01-21T09:57:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "daf22997_aff59693",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a29ff26_2fd32e35",
         "filename": "src/common/globals.h",
         "patchSetId": 1
@@ -99,6 +171,24 @@
       "writtenOn": "2020-01-21T02:43:20Z",
       "side": 1,
       "message": "V8_HOST_ARCH_PPC64 is never defined which is causing native tests to run on simulator and crash on AIX",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab965951_50eafdb7",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1390565
+      },
+      "writtenOn": "2020-01-21T09:57:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a29ff26_2fd32e35",
       "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -119,6 +209,24 @@
       "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32546181_f88070dc",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2593,
+      "author": {
+        "id": 1390565
+      },
+      "writtenOn": "2020-01-21T09:57:32Z",
+      "side": 1,
+      "message": "These are 64bit specific functions. The if statement here should match all non-64bit systems and should therefore be PPC64 and not PPC. This is an example of a line that assumes V8_TARGET_ARCH_PPC is set when V8_TARGET_ARCH_PPC64 is set.",
+      "parentUuid": "c2792037_f3015a54",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
