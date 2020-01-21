@@ -548,7 +548,6 @@ TEST(Torque, SpecializationRequesters) {
           SubstrTester("Note: in specialization C<Smi> requested here", 11,
                        5)});
 }
-#endif
 
 TEST(Torque, Enums) {
   ExpectSuccessfulCompilation(R"(
@@ -566,6 +565,7 @@ TEST(Torque, Enums) {
   )",
                            HasSubstr("unexpected token \"}\""));
 }
+#endif
 
 TEST(Torque, EnumInTypeswitch) {
   ExpectSuccessfulCompilation(R"(
