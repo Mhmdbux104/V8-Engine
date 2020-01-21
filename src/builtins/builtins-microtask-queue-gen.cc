@@ -219,6 +219,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     const TNode<HeapObject> promise_or_capability = CAST(LoadObjectField(
         microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
 
+    TNode<Object> incumbent_context = LoadObjectField(
+        microtask, PromiseReactionJobTask::kIncumbentContextOffset);
+    StoreContextElement(native_context, Context::INCUMBENT_CONTEXT_INDEX,
+                        incumbent_context);
+
     // Run the promise before/debug hook if enabled.
     RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
                    promise_or_capability);
@@ -226,6 +231,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     const TNode<Object> result =
         CallBuiltin(Builtins::kPromiseFulfillReactionJob, microtask_context,
                     argument, handler, promise_or_capability);
+
     GotoIfException(result, &if_exception, &var_exception);
 
     // Run the promise after/debug hook if enabled.
@@ -252,6 +258,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     const TNode<HeapObject> promise_or_capability = CAST(LoadObjectField(
         microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
 
+    TNode<Object> incumbent_context = LoadObjectField(
+        microtask, PromiseReactionJobTask::kIncumbentContextOffset);
+    StoreContextElement(native_context, Context::INCUMBENT_CONTEXT_INDEX,
+                        incumbent_context);
+
     // Run the promise before/debug hook if enabled.
     RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
                    promise_or_capability);
@@ -259,6 +270,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     const TNode<Object> result =
         CallBuiltin(Builtins::kPromiseRejectReactionJob, microtask_context,
                     argument, handler, promise_or_capability);
+
     GotoIfException(result, &if_exception, &var_exception);
 
     // Run the promise after/debug hook if enabled.

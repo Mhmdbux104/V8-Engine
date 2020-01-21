@@ -411,7 +411,7 @@ namespace promise {
 
   extern macro
   PromiseBuiltinsAssembler::AllocatePromiseReaction(
-      Object, HeapObject, HeapObject, HeapObject): PromiseReaction;
+      Context, Object, HeapObject, HeapObject, HeapObject): PromiseReaction;
 
   extern macro
   PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
@@ -427,9 +427,12 @@ namespace promise {
       // PromiseReaction holding both the onFulfilled and onRejected callbacks.
       // Once the {promise} is resolved we decide on the concrete handler to
       // push onto the microtask queue.
+      let handlerContext: Context;
+      handlerContext = ExtractHandlerContext(onFulfilled, onRejected);
       const promiseReactions = promise.reactions_or_result;
       const reaction = AllocatePromiseReaction(
-          promiseReactions, resultPromiseOrCapability, onFulfilled, onRejected);
+          handlerContext, promiseReactions, resultPromiseOrCapability,
+          onFulfilled, onRejected);
       promise.reactions_or_result = reaction;
     } else {
       let map: Map;
