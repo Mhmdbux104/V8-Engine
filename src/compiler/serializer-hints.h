@@ -57,8 +57,8 @@ class FunctionalSet {
   }
   bool operator==(const FunctionalSet<T, EqualTo, Hasher>& other) const {
     return this->data_.TriviallyEquals(other.data_) ||
-           (this->data_.Size() == other.data_.Size() &&
-            this->Hash() == other.Hash() && this->Includes(other) &&
+           (this->Hash() == other.Hash() &&
+            this->data_.Size() == other.data_.Size() && this->Includes(other) &&
             other.Includes(*this));
   }
   bool operator!=(const FunctionalSet<T, EqualTo, Hasher>& other) const {
@@ -97,16 +97,11 @@ struct VirtualContext {
   bool operator==(const VirtualContext& other) const {
     return context.equals(other.context) && distance == other.distance;
   }
-  struct Hash {
-    size_t operator()(VirtualContext const& c) const {
-      return base::hash_combine(static_cast<size_t>(c.distance),
-                                Handle<Context>::hash()(c.context));
-    }
-  };
 };
 
 class VirtualClosure;
 struct VirtualClosureHash;
+struct VirtualContextHash;
 struct VirtualBoundFunction;
 struct VirtualBoundFunctionHash;
 
@@ -114,7 +109,7 @@ using ConstantsSet = FunctionalSet<Handle<Object>, Handle<Object>::equal_to,
                                    Handle<Object>::hash>;
 using VirtualContextsSet =
     FunctionalSet<VirtualContext, std::equal_to<VirtualContext>,
-                  VirtualContext::Hash>;
+                  VirtualContextHash>;
 using MapsSet =
     FunctionalSet<Handle<Map>, Handle<Map>::equal_to, Handle<Map>::hash>;
 using VirtualClosuresSet =
