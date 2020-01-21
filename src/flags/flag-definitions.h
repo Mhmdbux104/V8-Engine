@@ -699,14 +699,18 @@ DEFINE_BOOL(liftoff, false,
             "enable Liftoff, the baseline compiler for WebAssembly")
 DEFINE_IMPLICATION(future, liftoff)
 #endif
-DEFINE_BOOL(trace_liftoff, false,
-            "trace Liftoff, the baseline compiler for WebAssembly")
+DEFINE_DEBUG_BOOL(trace_liftoff, false,
+                  "trace Liftoff, the baseline compiler for WebAssembly")
 DEFINE_BOOL(trace_wasm_memory, false,
             "print all memory updates performed in wasm code")
 // Fuzzers use {wasm_tier_mask_for_testing} together with {liftoff} and
 // {no_wasm_tier_up} to force some functions to be compiled with Turbofan.
 DEFINE_INT(wasm_tier_mask_for_testing, 0,
            "bitmask of functions to compile with TurboFan instead of Liftoff")
+
+DEFINE_BOOL(debug_in_liftoff, false,
+            "use Liftoff instead of the C++ interpreter for debugging "
+            "WebAssembly (experimental)")
 
 DEFINE_BOOL(validate_asm, true, "validate asm.js modules before compiling")
 DEFINE_BOOL(suppress_asm_messages, false,
