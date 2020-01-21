@@ -299,20 +299,17 @@ class VirtualClosure {
   Hints const context_hints_;
 };
 
-struct HintsHash {
-  size_t operator()(Hints const& hints) const {
-    return base::hash_combine(hints.constants().Hash(), hints.maps().Hash(),
-                              hints.virtual_closures().Hash(),
-                              hints.virtual_contexts().Hash(),
-                              hints.virtual_bound_functions().Hash());
-  }
-};
-
-size_t hash_value(Hints const& hints) { return HintsHash()(hints); }
+// Overload for base::hash.
+size_t hash_value(Hints const& hints) {
+  return base::hash_combine(hints.constants().Hash(), hints.maps().Hash(),
+                            hints.virtual_closures().Hash(),
+                            hints.virtual_contexts().Hash(),
+                            hints.virtual_bound_functions().Hash());
+}
 
 struct VirtualBoundFunctionHash {
   size_t operator()(VirtualBoundFunction const& vbf) const {
-    return base::hash_combine(HintsHash()(vbf.bound_target),
+    return base::hash_combine(hash_value(vbf.bound_target),
                               base::hash_range(vbf.bound_arguments.begin(),
                                                vbf.bound_arguments.end()));
   }
@@ -323,7 +320,14 @@ struct VirtualClosureHash {
     return base::hash_combine(
         Handle<SharedFunctionInfo>::hash()(c.shared()),
         Handle<FeedbackVector>::hash()(c.feedback_vector()),
-        HintsHash()(c.context_hints()));
+        hash_value(c.context_hints()));
+  }
+};
+
+struct VirtualContextHash {
+  size_t operator()(VirtualContext const& c) const {
+    return base::hash_combine(static_cast<size_t>(c.distance),
+                              Handle<Context>::hash()(c.context));
   }
 };
 
