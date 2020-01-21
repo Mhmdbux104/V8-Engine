@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "375ccda1_2d638f18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-01-21T17:11:09Z",
+      "side": 1,
+      "message": "This seems to be the wrong bug number - the bug this issue relates to is chromium:1028617",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "4dc39539eecd64ab270d2ee349203a18251abf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "995cda54_56495bd7",
         "filename": "test/unittests/torque/torque-unittest.cc",
         "patchSetId": 1
