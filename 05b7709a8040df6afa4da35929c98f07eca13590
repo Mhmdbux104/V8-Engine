@@ -22,6 +22,30 @@
       "revId": "05b7709a8040df6afa4da35929c98f07eca13590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daba2000_c91b97eb",
+        "filename": "tools/unittests/compare_torque_output_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-01-21T13:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f4d705_390236e7",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "05b7709a8040df6afa4da35929c98f07eca13590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
