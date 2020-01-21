@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20f4d705_390236e7",
+        "filename": "tools/unittests/compare_torque_output_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-21T09:28:07Z",
+      "side": 1,
+      "message": "These statements don\u0027t assert the order. Could you make one test fixture text with start end tags, e.g.:\n\n^Found content differences.*-line 2\\+line 2 with diff.*\\+line 3$\n\nIf the line gets too long you can just break it as several concatenated strings. or make a string with linebreaks:\n\"\"\"\ntext\ntext\n\"\"\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "05b7709a8040df6afa4da35929c98f07eca13590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
