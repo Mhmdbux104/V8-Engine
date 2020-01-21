@@ -6,16 +6,14 @@
 
 namespace promise {
 
-  extern macro
-  PromiseBuiltinsAssembler::BranchIfPromiseSpeciesLookupChainIntact(
-      NativeContext, Map): never labels IsIntact,
-      IsNotIntact;
-
   macro
   IsPromiseSpeciesLookupChainIntact(
       nativeContext: NativeContext, promiseMap: Map): bool {
-    BranchIfPromiseSpeciesLookupChainIntact(nativeContext, promiseMap)
-        otherwise return true, return false;
+    const promisePrototype =
+        nativeContext[NativeContextSlot::PROMISE_PROTOTYPE_INDEX];
+    if (IsForceSlowPath()) return false;
+    if (promiseMap.prototype != promisePrototype) return false;
+    return !IsPromiseSpeciesProtectorCellInvalid();
   }
 
   extern macro

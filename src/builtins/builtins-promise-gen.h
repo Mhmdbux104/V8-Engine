@@ -53,14 +53,6 @@ class V8_EXPORT_PRIVATE PromiseBuiltinsAssembler : public CodeStubAssembler {
                                  TNode<Object> executor, Label* if_noaccess);
   void PromiseInit(TNode<JSPromise> promise);
 
-  // We can shortcut the SpeciesConstructor on {promise_map} if it's
-  // [[Prototype]] is the (initial)  Promise.prototype and the @@species
-  // protector is intact, as that guards the lookup path for the "constructor"
-  // property on JSPromise instances which have the %PromisePrototype%.
-  void BranchIfPromiseSpeciesLookupChainIntact(
-      TNode<NativeContext> native_context, TNode<Map> promise_map,
-      Label* if_fast, Label* if_slow);
-
   template <typename... TArgs>
   TNode<Object> InvokeThen(TNode<NativeContext> native_context,
                            TNode<Object> receiver, TArgs... args) {

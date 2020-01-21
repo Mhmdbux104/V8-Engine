@@ -160,37 +160,6 @@ PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobTask(
   return CAST(microtask);
 }
 
-void PromiseBuiltinsAssembler::BranchIfPromiseResolveLookupChainIntact(
-    Node* native_context, SloppyTNode<Object> constructor, Label* if_fast,
-    Label* if_slow) {
-  CSA_ASSERT(this, IsNativeContext(native_context));
-
-  GotoIfForceSlowPath(if_slow);
-  TNode<Object> promise_fun =
-      LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
-  GotoIfNot(TaggedEqual(promise_fun, constructor), if_slow);
-  Branch(IsPromiseResolveProtectorCellInvalid(), if_slow, if_fast);
-}
-
-void PromiseBuiltinsAssembler::GotoIfNotPromiseResolveLookupChainIntact(
-    Node* native_context, SloppyTNode<Object> constructor, Label* if_slow) {
-  Label if_fast(this);
-  BranchIfPromiseResolveLookupChainIntact(native_context, constructor, &if_fast,
-                                          if_slow);
-  BIND(&if_fast);
-}
-
-void PromiseBuiltinsAssembler::BranchIfPromiseSpeciesLookupChainIntact(
-    TNode<NativeContext> native_context, TNode<Map> promise_map, Label* if_fast,
-    Label* if_slow) {
-  TNode<Object> promise_prototype =
-      LoadContextElement(native_context, Context::PROMISE_PROTOTYPE_INDEX);
-  GotoIfForceSlowPath(if_slow);
-  GotoIfNot(TaggedEqual(LoadMapPrototype(promise_map), promise_prototype),
-            if_slow);
-  Branch(IsPromiseSpeciesProtectorCellInvalid(), if_slow, if_fast);
-}
-
 void PromiseBuiltinsAssembler::BranchIfPromiseThenLookupChainIntact(
     Node* native_context, Node* receiver_map, Label* if_fast, Label* if_slow) {
   CSA_ASSERT(this, IsMap(receiver_map));
