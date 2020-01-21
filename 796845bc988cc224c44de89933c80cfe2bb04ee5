@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "e688f772_2f4071e9",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-01-21T02:43:20Z",
+      "side": 1,
+      "message": "\"ifdef PPC64\" needs to go before PPC (similar to other architectures) as a PPC64 is also a PPC",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0576faf5_0f18267b",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-01-21T02:43:20Z",
+      "side": 1,
+      "message": "V8_HOST_ARCH_PPC64 is never defined",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba062be1_178765db",
         "filename": "src/codegen/ppc/assembler-ppc.h",
         "patchSetId": 1
@@ -48,6 +82,23 @@
       "side": 1,
       "message": "no, at least not yet.",
       "parentUuid": "ba062be1_178765db",
+      "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a29ff26_2fd32e35",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-01-21T02:43:20Z",
+      "side": 1,
+      "message": "V8_HOST_ARCH_PPC64 is never defined which is causing native tests to run on simulator and crash on AIX",
       "revId": "796845bc988cc224c44de89933c80cfe2bb04ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
