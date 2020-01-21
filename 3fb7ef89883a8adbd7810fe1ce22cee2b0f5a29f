@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bddae0c_20caa48b",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "CHECK_IMPLIES\n\n(You could move it into the #ifdef.)",
+      "range": {
+        "startLine": 1073,
+        "startChar": 2,
+        "endLine": 1073,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edfe5bc2_a2565295",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "CHECK_IMPLIES",
+      "range": {
+        "startLine": 1092,
+        "startChar": 2,
+        "endLine": 1092,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aae954d_f0fa3b86",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "CHECK_IMPLIES",
+      "range": {
+        "startLine": 1125,
+        "startChar": 2,
+        "endLine": 1125,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef2ea56d_c7d142ea",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "CHECK_IMPLIES",
+      "range": {
+        "startLine": 1138,
+        "startChar": 2,
+        "endLine": 1138,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bcf878_06ae33d0",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "CHECK_IMPLIES",
+      "range": {
+        "startLine": 1167,
+        "startChar": 2,
+        "endLine": 1167,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56812490_7526dd58",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "CHECK_IMPLIES",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1177,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acfe191d_b0ed1e45",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "CHECK_IMPLIES",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa4e93c_472e10aa",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2681,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-21T10:56:38Z",
+      "side": 1,
+      "message": "Let\u0027s make these ones CHECKs instead of DCHECKs.",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
