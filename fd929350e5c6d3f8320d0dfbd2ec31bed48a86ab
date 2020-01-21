@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98301b2c_e2c9ad91",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-01-21T19:21:43Z",
+      "side": 1,
+      "message": "nit: order, V8_HOST_ARCH_PPC64 goes before V8_HOST_ARCH_64_BIT",
+      "revId": "fd929350e5c6d3f8320d0dfbd2ec31bed48a86ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
