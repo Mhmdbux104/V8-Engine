@@ -59,6 +59,7 @@ class NativeModuleCache {
       ModuleOrigin origin, Vector<const uint8_t> wire_bytes);
   void Update(std::shared_ptr<NativeModule> native_module, bool error);
   void Erase(NativeModule* native_module);
+  void ForceErase(NativeModule* native_module);
 
  private:
   // Each key points to the corresponding native module's wire bytes, so they
@@ -147,6 +148,10 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // This is mostly used for testing to force a function into a specific tier.
   void CompileFunction(Isolate* isolate, NativeModule* native_module,
                        uint32_t function_index, ExecutionTier tier);
+
+  // Recompiles all functions at a specific compilation tier.
+  void RecompileAllFunctions(Isolate* isolate, NativeModule* native_module,
+                             ExecutionTier tier);
 
   // Exports the sharable parts of the given module object so that they can be
   // transferred to a different Context/Isolate using the same engine.

@@ -183,6 +183,16 @@ void NativeModuleCache::Erase(NativeModule* native_module) {
   }
 }
 
+void NativeModuleCache::ForceErase(NativeModule* native_module) {
+  base::MutexGuard lock(&mutex_);
+  auto cache_it = map_.find(native_module->wire_bytes());
+  // Delete existing entries.
+  if (cache_it != map_.end() && cache_it->second.has_value()) {
+    map_.erase(cache_it);
+    cache_cv_.NotifyAll();
+  }
+}
+
 size_t NativeModuleCache::WireBytesHasher::operator()(
     const Vector<const uint8_t>& bytes) const {
   return StringHasher::HashSequentialString(
@@ -486,6 +496,13 @@ void WasmEngine::CompileFunction(Isolate* isolate, NativeModule* native_module,
   WasmCompilationUnit::CompileWasmFunction(
       isolate, native_module, &detected,
       &native_module->module()->functions[function_index], tier);
+}
+
+void WasmEngine::RecompileAllFunctions(Isolate* isolate,
+                                       NativeModule* native_module,
+                                       ExecutionTier tier) {
+  native_module_cache_.ForceErase(native_module);
+  RecompileNativeModule(isolate, native_module, tier);
 }
 
 std::shared_ptr<NativeModule> WasmEngine::ExportNativeModule(
