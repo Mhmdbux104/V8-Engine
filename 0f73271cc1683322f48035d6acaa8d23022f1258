@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abe83f6a_e8ecabf0",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-21T13:59:12Z",
+      "side": 1,
+      "message": "To avoid other issues with mixing the two serialization formats, WDYT about also adding this constant in {WasmSerializer} and use it instead of {SerializedCodeData}?",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "0f73271cc1683322f48035d6acaa8d23022f1258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
