@@ -13,4 +13,7 @@ specific_include_rules = {
   "c-api\.h": [
     "+third_party/wasm-api/wasm.hh",
   ],
+  "precompile\.cc": [
+    "+third_party/wasm-api/wasm.hh",
+  ],
 }
