@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a493799c_7fb80610",
+        "filename": "src/compiler/backend/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-01-21T01:36:54Z",
+      "side": 1,
+      "message": "call EmitLoad instead？",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "00c4c9ad78cce9b86167750104fc1b2b77168bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
