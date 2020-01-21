@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e909713b_308247d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-01-21T17:03:36Z",
+      "side": 1,
+      "message": "This CL as-is is actually removing the test entirely, from even being compiled, rather than \"skipping\" it.\n\nAlso, suggest using a tag at the beginning of the CL title, e.g:\n\n  [tests][fuchsia] Disable Torque.Enums test on Fuchsia.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "4dc39539eecd64ab270d2ee349203a18251abf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fdab1e5_42096976",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-01-21T17:03:36Z",
+      "side": 1,
+      "message": "This is not true - you can run the entire Torque.* test suite without any crashes - there is something about some preceding test that is leaving things in a broken state.",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "4dc39539eecd64ab270d2ee349203a18251abf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "995cda54_56495bd7",
+        "filename": "test/unittests/torque/torque-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-01-21T17:03:36Z",
+      "side": 1,
+      "message": "We generally prefer to disable tests, i.e. compile them but don\u0027t run them, rather than entirely omitting them from the build - that means that the code is kept up-to-date with the compile, and the tests can be run using the GTest option to run disabled tests.\n\ne.g:\n\n  #if defined(V8_TARGET_OS_FUCHSIA)\n  #define MAYBE_GenericAbstractType DISABLED_GenericAbstractType\n  #else\n  #define MAYBE_GenericAbstractType GenericAbstractType\n  #endif\n  TEST(..., MAYBE_GenericAbstractType) {\n    ...\n  }",
+      "range": {
+        "startLine": 437,
+        "startChar": 4,
+        "endLine": 437,
+        "endChar": 34
+      },
+      "revId": "4dc39539eecd64ab270d2ee349203a18251abf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8003c785_9a2ce93d",
+        "filename": "test/unittests/torque/torque-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-01-21T17:03:36Z",
+      "side": 1,
+      "message": "Ah, you didn\u0027t mention that you had already disabled a load of tests for the same reason.",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 34
+      },
+      "revId": "4dc39539eecd64ab270d2ee349203a18251abf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa79d58_b739891f",
+        "filename": "test/unittests/torque/torque-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-01-21T17:03:36Z",
+      "side": 1,
+      "message": "Please add the comment to indicate what #if this ends, as per style-guide, here and for the other #endifs.",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 6
+      },
+      "revId": "4dc39539eecd64ab270d2ee349203a18251abf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
