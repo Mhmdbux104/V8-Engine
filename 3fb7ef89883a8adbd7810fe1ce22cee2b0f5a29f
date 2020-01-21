@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "fef47013_1f844646",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "Let\u0027s just move this to a non-arch specific define (e.g., on line 506) - you already have an assert that v8_control_flow_integrity is only enabled on Arm64.",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d917d6_768f307c",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "Let\u0027s make this V8_ENABLE_CONTROL_FLOW_INTEGRITY",
+      "range": {
+        "startLine": 550,
+        "startChar": 20,
+        "endLine": 550,
+        "endChar": 49
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bddae0c_20caa48b",
         "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
         "patchSetId": 8
@@ -140,6 +180,30 @@
     },
     {
       "key": {
+        "uuid": "33187a45_a49277f5",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "Any reason to make these all CHECKS? This would slow down codgen.",
+      "parentUuid": "56812490_7526dd58",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1177,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acfe191d_b0ed1e45",
         "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
         "patchSetId": 8
@@ -168,6 +232,178 @@
       "writtenOn": "2020-01-21T10:56:38Z",
       "side": 1,
       "message": "Let\u0027s make these ones CHECKs instead of DCHECKs.",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ac3965a_0ab41e7e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3197,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "I think it would be clearer just to completely separate the control flow and non-control flow integrity cases here, i.e.: \n#ifdef ENABLE_CONTROL_FLOW_INTEGRITY\n  ...\n  Ldr(x17, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));\n  Add(x16, fp, StandardFrameConstants::kCallerSPOffset);\n  Autia1716();\n  Mov(lr, x17);\n# else\n  Ldr(lr, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));\n# endif\n  \n  Ldr(fp, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a1017b_d21c9c16",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "Did you mean to rename these? I think they should stay as lr_status",
+      "range": {
+        "startLine": 1969,
+        "startChar": 69,
+        "endLine": 1969,
+        "endChar": 77
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3294d89_583bea63",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1978,
+        "startChar": 25,
+        "endLine": 1978,
+        "endChar": 32
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaaede78_43536e26",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "Could this be moved to a macro assembler function?",
+      "range": {
+        "startLine": 778,
+        "startChar": 8,
+        "endLine": 786,
+        "endChar": 10
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e213fbb_2c93afc5",
+        "filename": "src/execution/pointer-authentication.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "Do these have to be macros? Could we just make them standard functions and move the implementation into a .cc file which is linked in for Arm64, and a dummy .cc file which is linked in for other architectures?",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca18f12_95a6b84a",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "How about just making PointerAuthentication a class and having these be static methods on it, that\u0027s more typical of our code style than using namespaces like this.",
+      "range": {
+        "startLine": 153,
+        "startChar": 19,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aceb923_643d3b88",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "TODO(v8:10026)",
+      "range": {
+        "startLine": 595,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 12
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15870b9a_b247169e",
+        "filename": "test/cctest/test-unwinder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-21T12:00:53Z",
+      "side": 1,
+      "message": "TODO(v8:10026)",
+      "range": {
+        "startLine": 560,
+        "startChar": 1,
+        "endLine": 560,
+        "endChar": 12
+      },
       "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
