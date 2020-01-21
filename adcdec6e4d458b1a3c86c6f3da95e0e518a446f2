@@ -70,6 +70,30 @@
       "revId": "adcdec6e4d458b1a3c86c6f3da95e0e518a446f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eeb4a38_cad145ef",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5919,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-21T12:32:43Z",
+      "side": 1,
+      "message": "The Call builtin should work: it\u0027s the most generic. If you can guarantee that the receiver is not null or undefined, then you can go straight to Call_ReceiverIsNotNullOrUndefined, which skips that check.\n\nThe Call_* builtins (see builtins-call-gen.cc) perform various checks and case distinctions and parameter preparations, and then finally call the CallApiCallback builtin for the actual call (that one is handwritten assembly in builtins-x64.cc).\nIf you\u0027re sure that you don\u0027t need the extra checks, and can prepare all the inputs in the required format, then you could call that directly.\n\nEventually, to maximally minimize any overhead, you could investigate what it would take to call the Blink function directly. For the call itself, WasmGraphBuilder::BuildCCall would be the key bit (and modelling in wasm-compiler.cc whatever CallApiCallback does in assembly); additionally you\u0027ll have to think about stack walking for exceptions and GC, which will probably require additional infrastructure (the conceptual equivalent to c-api.cc\u0027s FuncData::v8_callback). Either way, exploring this sounds like a longer-term thing.",
+      "parentUuid": "ab10991c_2637d4e1",
+      "range": {
+        "startLine": 5908,
+        "startChar": 0,
+        "endLine": 5919,
+        "endChar": 0
+      },
+      "revId": "adcdec6e4d458b1a3c86c6f3da95e0e518a446f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
