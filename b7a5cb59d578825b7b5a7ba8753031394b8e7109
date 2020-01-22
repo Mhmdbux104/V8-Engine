@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55b7f23d_63988d23",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-01-22T08:03:30Z",
+      "side": 1,
+      "message": "is this the narrowing conversion (int -\u003e uint32_t) the compiler is complaining about?",
+      "range": {
+        "startLine": 1130,
+        "startChar": 4,
+        "endLine": 1130,
+        "endChar": 37
+      },
+      "revId": "b7a5cb59d578825b7b5a7ba8753031394b8e7109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
