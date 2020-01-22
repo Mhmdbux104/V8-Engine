@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ada53f9d_ca935379",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-22T22:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0af680_c67f2f63",
+      "revId": "ee350c658f392ebabcbfede05a56fce88b8f7e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a6c31cf_cb764f9d",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d696fd85_56cb392e",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-22T22:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6c31cf_cb764f9d",
+      "range": {
+        "startLine": 1940,
+        "startChar": 6,
+        "endLine": 1940,
+        "endChar": 41
+      },
+      "revId": "ee350c658f392ebabcbfede05a56fce88b8f7e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da15c81e_fafd954b",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 5
@@ -62,6 +104,30 @@
       "revId": "ee350c658f392ebabcbfede05a56fce88b8f7e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0682e3e_14ecf7c2",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-22T22:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da15c81e_fafd954b",
+      "range": {
+        "startLine": 1963,
+        "startChar": 6,
+        "endLine": 1963,
+        "endChar": 41
+      },
+      "revId": "ee350c658f392ebabcbfede05a56fce88b8f7e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
