@@ -16,6 +16,24 @@
       "revId": "13b148a31f6ac150e37bad43f370ac02b2d54268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a757c6d_115f39d9",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-01-22T13:12:38Z",
+      "side": 1,
+      "message": "I think it would depend on what we do after the value goes through that 32-bit binary operations. If said operation doesn\u0027t zero-extend the result, we could be changing the upper bits value. I don\u0027t think that should matter if:\n * all 32-bit operations only look at the lower bits\n * when moving from 32-bit to 64-bit we always clear the top bits\nI don\u0027t know if those two are valid throughout the pipeline.\n\nFor sure we can apply this to all the methods here (https://cs.chromium.org/chromium/src/v8/src/compiler/backend/x64/instruction-selector-x64.cc?type\u003dcs\u0026q\u003dZeroExtendsWord32ToWord64\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1287) since they zero-extend the resulting value.",
+      "parentUuid": "4947d561_3e69d900",
+      "revId": "13b148a31f6ac150e37bad43f370ac02b2d54268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
