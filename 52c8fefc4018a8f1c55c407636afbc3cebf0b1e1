@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b74c812_77568768",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5743,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-22T15:28:37Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "86fc753b_6791b15d",
+      "range": {
+        "startLine": 5743,
+        "startChar": 16,
+        "endLine": 5743,
+        "endChar": 25
+      },
+      "revId": "52c8fefc4018a8f1c55c407636afbc3cebf0b1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03ca7800_3091094b",
         "filename": "include/v8.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "52c8fefc4018a8f1c55c407636afbc3cebf0b1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b3f19c_ba36e846",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5858,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-22T15:28:37Z",
+      "side": 1,
+      "message": "AFAIK double-precision floats are not so popular in the GPU APIs, but added it for completeness.",
+      "parentUuid": "03ca7800_3091094b",
+      "range": {
+        "startLine": 5858,
+        "startChar": 49,
+        "endLine": 5858,
+        "endChar": 57
+      },
+      "revId": "52c8fefc4018a8f1c55c407636afbc3cebf0b1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
