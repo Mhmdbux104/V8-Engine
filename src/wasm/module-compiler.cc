@@ -1345,9 +1345,10 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
     std::shared_ptr<const WasmModule> module, const ModuleWireBytes& wire_bytes,
     Handle<FixedArray>* export_wrappers_out) {
   const WasmModule* wasm_module = module.get();
+  size_t prefix_hash = NativeModuleCache::PrefixHash(wire_bytes.module_bytes());
   std::shared_ptr<NativeModule> native_module =
-      isolate->wasm_engine()->MaybeGetNativeModule(wasm_module->origin,
-                                                   wire_bytes.module_bytes());
+      isolate->wasm_engine()->MaybeGetNativeModule(
+          wasm_module->origin, wire_bytes.module_bytes(), prefix_hash);
   if (native_module) {
     // TODO(thibaudm): Look into sharing export wrappers.
     CompileJsToWasmWrappers(isolate, wasm_module, export_wrappers_out);
@@ -1372,9 +1373,10 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
   native_module = isolate->wasm_engine()->NewNativeModule(
       isolate, enabled, std::move(module), code_size_estimate);
   native_module->SetWireBytes(std::move(wire_bytes_copy));
+  native_module->set_prefix_hash(prefix_hash);
 
   CompileNativeModule(isolate, thrower, wasm_module, native_module.get());
-  isolate->wasm_engine()->UpdateNativeModuleCache(native_module,
+  isolate->wasm_engine()->UpdateNativeModuleCache(&native_module,
                                                   thrower->error());
   if (thrower->error()) return {};
 
@@ -1460,6 +1462,7 @@ class AsyncStreamingProcessor final : public StreamingProcessor {
   WasmEngine* wasm_engine_;
   std::unique_ptr<CompilationUnitBuilder> compilation_unit_builder_;
   int num_functions_ = 0;
+  bool wait_stream_finished_ = false;
 };
 
 std::shared_ptr<StreamingDecoder> AsyncCompileJob::CreateStreamingDecoder() {
@@ -1490,7 +1493,8 @@ AsyncCompileJob::~AsyncCompileJob() {
 }
 
 void AsyncCompileJob::CreateNativeModule(
-    std::shared_ptr<const WasmModule> module, size_t code_size_estimate) {
+    std::shared_ptr<const WasmModule> module, size_t code_size_estimate,
+    size_t prefix_hash) {
   // Embedder usage count for declared shared memories.
   if (module->has_shared_memory) {
     isolate_->CountUsage(v8::Isolate::UseCounterFeature::kWasmSharedMemory);
@@ -1509,6 +1513,7 @@ void AsyncCompileJob::CreateNativeModule(
   native_module_ = isolate_->wasm_engine()->NewNativeModule(
       isolate_, enabled_features_, std::move(module), code_size_estimate);
   native_module_->SetWireBytes({std::move(bytes_copy_), wire_bytes_.length()});
+  native_module_->set_prefix_hash(prefix_hash);
 
   if (stream_) stream_->NotifyNativeModuleCreated(native_module_);
 }
@@ -1617,11 +1622,10 @@ class AsyncCompileJob::CompilationStateCallback {
       case CompilationEvent::kFinishedBaselineCompilation:
         DCHECK(!last_event_.has_value());
         if (job_->DecrementAndCheckFinisherCount()) {
-          // TODO(v8:6847): Also share streaming compilation result.
-          if (job_->stream_ == nullptr) {
-            job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
-                job_->native_module_, false);
-          }
+          job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
+              &job_->native_module_, false);
+          job_->wire_bytes_ =
+              ModuleWireBytes(job_->native_module_->wire_bytes());
           job_->DoSync<CompileFinished>();
         }
         break;
@@ -1633,11 +1637,8 @@ class AsyncCompileJob::CompilationStateCallback {
       case CompilationEvent::kFailedCompilation: {
         DCHECK(!last_event_.has_value());
         if (job_->DecrementAndCheckFinisherCount()) {
-          // TODO(v8:6847): Also share streaming compilation result.
-          if (job_->stream_ == nullptr) {
-            job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
-                job_->native_module_, true);
-          }
+          job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
+              &job_->native_module_, true);
           job_->DoSync<CompileFailed>();
         }
         break;
@@ -1845,6 +1846,8 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
       size_t code_size_estimate =
           wasm::WasmCodeManager::EstimateNativeModuleCodeSize(module.get(),
                                                               kUsesLiftoff);
+      job->prefix_hash_ =
+          NativeModuleCache::PrefixHash(job->wire_bytes_.module_bytes());
       job->DoSync<PrepareAndStartCompile>(std::move(module), true,
                                           code_size_estimate);
     }
@@ -1890,11 +1893,11 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
   void RunInForeground(AsyncCompileJob* job) override {
     TRACE_COMPILE("(2) Prepare and start compile...\n");
 
-    // TODO(v8:6847): Also share streaming compilation result.
     if (job->stream_ == nullptr) {
       auto cached_native_module =
           job->isolate_->wasm_engine()->MaybeGetNativeModule(
-              module_->origin, job->wire_bytes_.module_bytes());
+              module_->origin, job->wire_bytes_.module_bytes(),
+              job->prefix_hash_);
       if (cached_native_module != nullptr) {
         job->native_module_ = std::move(cached_native_module);
         job->PrepareRuntimeObjects();
@@ -1911,7 +1914,7 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     // is done.
     job->background_task_manager_.CancelAndWait();
 
-    job->CreateNativeModule(module_, code_size_estimate_);
+    job->CreateNativeModule(module_, code_size_estimate_, job->prefix_hash_);
 
     CompilationStateImpl* compilation_state =
         Impl(job->native_module_->compilation_state());
@@ -2010,6 +2013,10 @@ void AsyncStreamingProcessor::FinishAsyncCompileJobWithError(
   // Make sure all background tasks stopped executing before we change the state
   // of the AsyncCompileJob to DecodeFail.
   job_->background_task_manager_.CancelAndWait();
+  if (!wait_stream_finished_ && job_->native_module_) {
+    job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
+        &job_->native_module_, true);
+  }
 
   // Check if there is already a CompiledModule, in which case we have to clean
   // up the CompilationStateImpl as well.
@@ -2039,6 +2046,7 @@ bool AsyncStreamingProcessor::ProcessModuleHeader(Vector<const uint8_t> bytes,
     FinishAsyncCompileJobWithError(decoder_.FinishDecoding(false).error());
     return false;
   }
+  job_->prefix_hash_ = NativeModuleCache::WireBytesHash(bytes);
   return true;
 }
 
@@ -2052,6 +2060,10 @@ bool AsyncStreamingProcessor::ProcessSection(SectionCode section_code,
     // compilation_unit_builder_ anymore.
     CommitCompilationUnits();
     compilation_unit_builder_.reset();
+  } else {
+    // Combine section hashes until code section.
+    job_->prefix_hash_ = base::hash_combine(
+        job_->prefix_hash_, NativeModuleCache::WireBytesHash(bytes));
   }
   if (section_code == SectionCode::kUnknownSectionCode) {
     Decoder decoder(bytes, offset);
@@ -2086,6 +2098,15 @@ bool AsyncStreamingProcessor::ProcessCodeSectionHeader(
     FinishAsyncCompileJobWithError(decoder_.FinishDecoding(false).error());
     return false;
   }
+
+  job_->prefix_hash_ = base::hash_combine(
+      job_->prefix_hash_, static_cast<uint32_t>(code_section_length));
+  if (!wasm_engine_->SetPrefixStreaming(job_->prefix_hash_)) {
+    // Known prefix, wait until the end of the stream and check the cache.
+    wait_stream_finished_ = true;
+    return true;
+  }
+
   // Execute the PrepareAndStartCompile step immediately and not in a separate
   // task.
   int num_imported_functions =
@@ -2128,6 +2149,11 @@ bool AsyncStreamingProcessor::ProcessFunctionBody(Vector<const uint8_t> bytes,
 
   decoder_.DecodeFunctionBody(
       num_functions_, static_cast<uint32_t>(bytes.length()), offset, false);
+
+  if (wait_stream_finished_) {
+    num_functions_++;
+    return true;
+  }
 
   NativeModule* native_module = job_->native_module_.get();
   const WasmModule* module = native_module->module();
@@ -2186,11 +2212,27 @@ void AsyncStreamingProcessor::OnFinishedChunk() {
 // Finish the processing of the stream.
 void AsyncStreamingProcessor::OnFinishedStream(OwnedVector<uint8_t> bytes) {
   TRACE_STREAMING("Finish stream...\n");
+
   ModuleResult result = decoder_.FinishDecoding(false);
   if (result.failed()) {
     FinishAsyncCompileJobWithError(result.error());
     return;
   }
+
+  job_->wire_bytes_ = ModuleWireBytes(bytes.as_vector());
+  if (wait_stream_finished_) {
+    // Restart as an asynchronous, non-streaming compilation. Most likely
+    // {PrepareAndStartCompile} will get the native module from the cache.
+    job_->bytes_copy_ = bytes.ReleaseData();
+    job_->stream_ = nullptr;
+    size_t code_size_estimate =
+        wasm::WasmCodeManager::EstimateNativeModuleCodeSize(
+            result.value().get(), FLAG_liftoff);
+    job_->DoSync<AsyncCompileJob::PrepareAndStartCompile>(
+        std::move(result).value(), true, code_size_estimate);
+    return;
+  }
+
   // We have to open a HandleScope and prepare the Context for
   // CreateNativeModule, PrepareRuntimeObjects and FinishCompile as this is a
   // callback from the embedder.
@@ -2202,18 +2244,35 @@ void AsyncStreamingProcessor::OnFinishedStream(OwnedVector<uint8_t> bytes) {
   auto* histogram = job_->isolate_->counters()->wasm_wasm_module_size_bytes();
   histogram->AddSample(static_cast<int>(bytes.size()));
 
-  bool needs_finish = job_->DecrementAndCheckFinisherCount();
-  if (job_->native_module_ == nullptr) {
+  const bool has_code_section = job_->native_module_ != nullptr;
+  if (!has_code_section) {
     // We are processing a WebAssembly module without code section. Create the
     // runtime objects now (would otherwise happen in {PrepareAndStartCompile}).
     constexpr size_t kCodeSizeEstimate = 0;
-    job_->CreateNativeModule(std::move(result).value(), kCodeSizeEstimate);
-    DCHECK(needs_finish);
+    job_->bytes_copy_ = bytes.ReleaseData();
+    auto native_module = job_->isolate_->wasm_engine()->MaybeGetNativeModule(
+        result.value()->origin, job_->wire_bytes_.module_bytes(),
+        job_->prefix_hash_);
+    if (native_module == nullptr) {
+      job_->CreateNativeModule(std::move(result).value(), kCodeSizeEstimate,
+                               job_->prefix_hash_);
+      job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
+          &job_->native_module_, false);
+    } else {
+      job_->native_module_ = std::move(native_module);
+    }
+  } else {
+    job_->native_module_->SetWireBytes(std::move(bytes));
   }
-  job_->wire_bytes_ = ModuleWireBytes(bytes.as_vector());
-  job_->native_module_->SetWireBytes(std::move(bytes));
+  const bool needs_finish = job_->DecrementAndCheckFinisherCount();
+  DCHECK_IMPLIES(!has_code_section, needs_finish);
   if (needs_finish) {
-    if (job_->native_module_->compilation_state()->failed()) {
+    const bool failed = job_->native_module_->compilation_state()->failed();
+    if (has_code_section) {
+      job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
+          &job_->native_module_, failed);
+    }
+    if (failed) {
       job_->AsyncCompileFailed();
     } else {
       job_->FinishCompile();

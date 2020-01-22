@@ -570,6 +570,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Get or create the debug info for this NativeModule.
   DebugInfo* GetDebugInfo();
 
+  size_t prefix_hash() const { return prefix_hash_; }
+  void set_prefix_hash(size_t hash) { prefix_hash_ = hash; }
+
  private:
   friend class WasmCode;
   friend class WasmCodeAllocator;
@@ -709,6 +712,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   int modification_scope_depth_ = 0;
   UseTrapHandler use_trap_handler_ = kNoTrapHandler;
   bool lazy_compile_frozen_ = false;
+  size_t prefix_hash_;
 
   DISALLOW_COPY_AND_ASSIGN(NativeModule);
 };
