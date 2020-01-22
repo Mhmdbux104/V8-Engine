@@ -1,0 +1,602 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22a0543_27c8e7ac",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "nit: we use UpperCamelCase for C++ functions (except trivial accessors, which use snake_style).",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b22192_db3018e4",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "pos \u003e\u003d end",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae1d5f2_65199562",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "~uint32_t{0}",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69c21c2_85ccfab8",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "given the length limit of `bytes[5]`, this should be uint32_t",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317daf3c_490e0da8",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "value \u003c\u003d 0x7F",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23dce83_290944d5",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "This can\u0027t ever happen, given the \"pos \u003c end\" check in the line before.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cbcd131_d74cd171",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "byte_t",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51341207_c274e202",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26dd532_8ac2b162",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "byte_t*",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4834dd56_d8f5ae31",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 16
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85cc989_5f8e533f",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "since you\u0027re reusing the sentinel from above here, please pull it out into a constant, e.g. \"kInvalidLength\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 30,
+        "endLine": 105,
+        "endChar": 55
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a409849d_efa880f8",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "pointer arithmetic is defined behavior in C++ only if it doesn\u0027t leave one array (including the exclusive `end`), so precisely in the case where the result would be \"\u003e end\", it\u0027s undefined behavior -- which in particular means the compiler is allowed to assume that this can never happen, and drop the computation and check.\n\nThe solution is to compute (or track) the remaining available bytes and compare to those, e.g.:\n\n  if (section_name_len \u003e end - pos) { ... }\n\nSame for several more pointer computations below.",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb235ba_dc815a23",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "`pos` has not been updated since line 103, so it still points at the beginning of the \"name length\" encoding. You probably meant to add `pos +\u003d section_name_len` between lines 110 and 111.",
+      "range": {
+        "startLine": 112,
+        "startChar": 19,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac8c87c7_099a3c76",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "byte_t*",
+      "range": {
+        "startLine": 137,
+        "startChar": 10,
+        "endLine": 137,
+        "endChar": 14
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1badba_c34bcbe1",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "can\u0027t happen",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 24
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a086786_75f02783",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "byte_t",
+      "range": {
+        "startLine": 142,
+        "startChar": 10,
+        "endLine": 142,
+        "endChar": 14
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e58ef6_0a9d9b67",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 143,
+        "startChar": 10,
+        "endLine": 143,
+        "endChar": 14
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d8337a_56077445",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "kInvalidLength",
+      "range": {
+        "startLine": 144,
+        "startChar": 23,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe69601d_672dcc14",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "section_len \u003e end - pos",
+      "range": {
+        "startLine": 144,
+        "startChar": 52,
+        "endLine": 144,
+        "endChar": 75
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a36729_52522d0f",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "To clarify: you probably mean for backgrounded top-tier (\u003doptimized) compilation? \n\nI guess the best approach would be to start using the `Config` infrastructure in wasm.hh to make it possible to disable tiering up (and instead have V8 do synchronous optimized compilation right away). I\u0027m not entirely sure what that should look like though.",
+      "range": {
+        "startLine": 178,
+        "startChar": 47,
+        "endLine": 178,
+        "endChar": 70
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21543ae4_ed1e39e7",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 192,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 12
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d31283a_239a178a",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 12
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49acc9e5_f465e6e7",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "type please (size_t?)",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 12
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ef112c_c752d5ba",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "#else\n#error Unsupported platform.\n#endif\n\nThen you don\u0027t need the #ifndef below (line 221), and the #undef in line 260 can then also be unconditional.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 6
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45675eba_6320afed",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "types please, here and below",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 12
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3049d6_d6d3af0e",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-22T14:08:21Z",
+      "side": 1,
+      "message": "What is the rationale behind stripping *all* custom sections? (I\u0027d understand cleaning out old versions of precompiled module contents.)",
+      "range": {
+        "startLine": 240,
+        "startChar": 31,
+        "endLine": 240,
+        "endChar": 46
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
