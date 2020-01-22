@@ -26,13 +26,15 @@ class FuzzerSupport {
 
   v8::Local<v8::Context> GetContext();
 
-  bool PumpMessageLoop(v8::platform::MessageLoopBehavior =
-                           v8::platform::MessageLoopBehavior::kDoNotWait);
+  bool PumpMessageLoop(
+      v8::platform::JSStackState = v8::platform::JSStackState::kEmpty,
+      v8::platform::MessageLoopBehavior =
+          v8::platform::MessageLoopBehavior::kDoNotWait);
 
  private:
   // Prevent copying. Not implemented.
-  FuzzerSupport(const FuzzerSupport&);
-  FuzzerSupport& operator=(const FuzzerSupport&);
+  FuzzerSupport(const FuzzerSupport&) = delete;
+  FuzzerSupport& operator=(const FuzzerSupport&) = delete;
 
   static std::unique_ptr<FuzzerSupport> fuzzer_support_;
   std::unique_ptr<v8::Platform> platform_;

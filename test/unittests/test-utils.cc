@@ -35,7 +35,9 @@ IsolateWrapper::IsolateWrapper(CounterLookupCallback counter_lookup_callback,
 IsolateWrapper::~IsolateWrapper() {
   v8::Platform* platform = internal::V8::GetCurrentPlatform();
   CHECK_NOT_NULL(platform);
-  while (platform::PumpMessageLoop(platform, isolate_)) continue;
+  while (platform::PumpMessageLoop(platform, isolate_,
+                                   platform::JSStackState::kEmpty))
+    continue;
   isolate_->Dispose();
   delete array_buffer_allocator_;
 }

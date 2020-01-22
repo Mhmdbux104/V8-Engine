@@ -66,7 +66,8 @@ TEST_F(IsolateTest, MemoryPressureNotificationBackground) {
   semaphore.Wait();
 
   ASSERT_TRUE(i_isolate->stack_guard()->CheckGC());
-  v8::platform::PumpMessageLoop(internal::V8::GetCurrentPlatform(), isolate());
+  v8::platform::PumpMessageLoop(internal::V8::GetCurrentPlatform(), isolate(),
+                                v8::platform::JSStackState::kEmpty);
 }
 
 using IncumbentContextTest = TestWithIsolate;

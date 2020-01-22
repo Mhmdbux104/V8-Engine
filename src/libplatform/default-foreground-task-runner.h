@@ -26,7 +26,8 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
 
   void Terminate();
 
-  std::unique_ptr<Task> PopTaskFromQueue(MessageLoopBehavior wait_for_work);
+  std::unique_ptr<Task> PopTaskFromQueue(JSStackState stack_state,
+                                         MessageLoopBehavior wait_for_work);
 
   std::unique_ptr<IdleTask> PopTaskFromIdleQueue();
 
@@ -48,16 +49,32 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
  private:
   // The same as PostTask, but the lock is already held by the caller. The
   // {guard} parameter should make sure that the caller is holding the lock.
-  void PostTaskLocked(std::unique_ptr<Task> task, const base::MutexGuard&);
+  void PostTaskLocked(std::unique_ptr<Task> task, bool is_nestable,
+                      const base::MutexGuard&);
 
   // A caller of this function has to hold {lock_}. The {guard} parameter should
   // make sure that the caller is holding the lock.
   std::unique_ptr<Task> PopTaskFromDelayedQueueLocked(const base::MutexGuard&);
 
+  // If there is a poppable task given the stack state. When {stack_state} is
+  // JSStackState::kUnknown, only nestable tasks may be popped.
+  bool HasPoppableTaskInQueue(JSStackState stack_state) const;
+
   bool terminated_ = false;
   base::Mutex lock_;
   base::ConditionVariable event_loop_control_;
-  std::queue<std::unique_ptr<Task>> task_queue_;
+
+  // A task along with its nestability.
+  struct TaskQueueEntry {
+    bool is_nestable;
+    std::unique_ptr<Task> task;
+    TaskQueueEntry(bool is_nestable, std::unique_ptr<Task> task);
+    TaskQueueEntry& operator=(TaskQueueEntry&&) V8_NOEXCEPT;
+    TaskQueueEntry(const TaskQueueEntry&) = delete;
+    TaskQueueEntry& operator=(const TaskQueueEntry&) = delete;
+  };
+  std::deque<TaskQueueEntry> task_queue_;
+
   IdleTaskSupport idle_task_support_;
   std::queue<std::unique_ptr<IdleTask>> idle_task_queue_;
 

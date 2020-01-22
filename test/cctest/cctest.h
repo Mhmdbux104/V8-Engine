@@ -592,7 +592,8 @@ static inline void DisableDebugger(v8::Isolate* isolate) {
 
 static inline void EmptyMessageQueues(v8::Isolate* isolate) {
   while (v8::platform::PumpMessageLoop(v8::internal::V8::GetCurrentPlatform(),
-                                       isolate)) {
+                                       isolate,
+                                       v8::platform::JSStackState::kEmpty)) {
   }
 }
 

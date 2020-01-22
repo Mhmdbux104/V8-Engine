@@ -179,6 +179,7 @@ class MockCompilationResolver : public CompilationResultResolver {
 void PumpMessageLoop(SharedEngineIsolate* isolate) {
   v8::platform::PumpMessageLoop(i::V8::GetCurrentPlatform(),
                                 isolate->v8_isolate(),
+                                platform::JSStackState::kEmpty,
                                 platform::MessageLoopBehavior::kWaitForWork);
   isolate->isolate()->default_microtask_queue()->RunMicrotasks(
       isolate->isolate());

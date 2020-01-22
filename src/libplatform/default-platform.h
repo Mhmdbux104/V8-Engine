@@ -42,7 +42,7 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   void EnsureBackgroundTaskRunnerInitialized();
 
   bool PumpMessageLoop(
-      v8::Isolate* isolate,
+      v8::Isolate* isolate, JSStackState stack_state,
       MessageLoopBehavior behavior = MessageLoopBehavior::kDoNotWait);
 
   void RunIdleTasks(v8::Isolate* isolate, double idle_time_in_seconds);

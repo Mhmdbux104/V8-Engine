@@ -10,6 +10,18 @@
 namespace v8 {
 namespace platform {
 
+DefaultForegroundTaskRunner::TaskQueueEntry::TaskQueueEntry(
+    bool is_nestable, std::unique_ptr<Task> task)
+    : is_nestable(is_nestable), task(std::move(task)) {}
+
+DefaultForegroundTaskRunner::TaskQueueEntry&
+DefaultForegroundTaskRunner::TaskQueueEntry::operator=(
+    DefaultForegroundTaskRunner::TaskQueueEntry&& entry) V8_NOEXCEPT {
+  is_nestable = entry.is_nestable;
+  task = std::move(entry.task);
+  return *this;
+}
+
 DefaultForegroundTaskRunner::DefaultForegroundTaskRunner(
     IdleTaskSupport idle_task_support, TimeFunction time_function)
     : idle_task_support_(idle_task_support), time_function_(time_function) {}
@@ -19,21 +31,22 @@ void DefaultForegroundTaskRunner::Terminate() {
   terminated_ = true;
 
   // Drain the task queues.
-  while (!task_queue_.empty()) task_queue_.pop();
+  while (!task_queue_.empty()) task_queue_.pop_front();
   while (!delayed_task_queue_.empty()) delayed_task_queue_.pop();
   while (!idle_task_queue_.empty()) idle_task_queue_.pop();
 }
 
 void DefaultForegroundTaskRunner::PostTaskLocked(std::unique_ptr<Task> task,
+                                                 bool is_nestable,
                                                  const base::MutexGuard&) {
   if (terminated_) return;
-  task_queue_.push(std::move(task));
+  task_queue_.emplace_back(is_nestable, std::move(task));
   event_loop_control_.NotifyOne();
 }
 
 void DefaultForegroundTaskRunner::PostTask(std::unique_ptr<Task> task) {
   base::MutexGuard guard(&lock_);
-  PostTaskLocked(std::move(task), guard);
+  PostTaskLocked(std::move(task), /* is_nestable */ true, guard);
 }
 
 double DefaultForegroundTaskRunner::MonotonicallyIncreasingTime() {
@@ -62,31 +75,51 @@ bool DefaultForegroundTaskRunner::IdleTasksEnabled() {
 
 void DefaultForegroundTaskRunner::PostNonNestableTask(
     std::unique_ptr<Task> task) {
-  // Default platform does not nest tasks.
-  PostTask(std::move(task));
+  base::MutexGuard guard(&lock_);
+  PostTaskLocked(std::move(task), /* is_nestable */ false, guard);
 }
 
 bool DefaultForegroundTaskRunner::NonNestableTasksEnabled() const {
   return true;
 }
 
+bool DefaultForegroundTaskRunner::HasPoppableTaskInQueue(
+    JSStackState stack_state) const {
+  if (stack_state == JSStackState::kEmpty) {
+    return !task_queue_.empty();
+  }
+
+  DCHECK(stack_state == JSStackState::kUnknown);
+  for (auto it = task_queue_.cbegin(); it != task_queue_.cend(); it++) {
+    if (it->is_nestable) return true;
+  }
+  return false;
+}
+
 std::unique_ptr<Task> DefaultForegroundTaskRunner::PopTaskFromQueue(
-    MessageLoopBehavior wait_for_work) {
+    JSStackState stack_state, MessageLoopBehavior wait_for_work) {
   base::MutexGuard guard(&lock_);
   // Move delayed tasks that hit their deadline to the main queue.
   std::unique_ptr<Task> task = PopTaskFromDelayedQueueLocked(guard);
   while (task) {
-    PostTaskLocked(std::move(task), guard);
+    PostTaskLocked(std::move(task), /* is_nestable */ true, guard);
     task = PopTaskFromDelayedQueueLocked(guard);
   }
 
-  while (task_queue_.empty()) {
+  while (!HasPoppableTaskInQueue(stack_state)) {
     if (wait_for_work == MessageLoopBehavior::kDoNotWait) return {};
     WaitForTaskLocked(guard);
   }
 
-  task = std::move(task_queue_.front());
-  task_queue_.pop();
+  auto it = task_queue_.begin();
+  for (; it != task_queue_.end(); it++) {
+    // When there is JS on the stack, only nestable tasks may run. Otherwise,
+    // any task may run.
+    if (stack_state == JSStackState::kEmpty || it->is_nestable) break;
+  }
+  DCHECK(it != task_queue_.end());
+  task = std::move(it->task);
+  task_queue_.erase(it);
 
   return task;
 }

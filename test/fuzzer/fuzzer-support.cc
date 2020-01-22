@@ -81,8 +81,10 @@ v8::Local<v8::Context> FuzzerSupport::GetContext() {
 }
 
 bool FuzzerSupport::PumpMessageLoop(
+    v8::platform::JSStackState stack_state,
     v8::platform::MessageLoopBehavior behavior) {
-  return v8::platform::PumpMessageLoop(platform_.get(), isolate_, behavior);
+  return v8::platform::PumpMessageLoop(platform_.get(), isolate_, stack_state,
+                                       behavior);
 }
 
 }  // namespace v8_fuzzer
