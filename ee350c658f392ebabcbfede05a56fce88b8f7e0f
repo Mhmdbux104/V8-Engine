@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a0af680_c67f2f63",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T07:49:58Z",
+      "side": 1,
+      "message": "nit: braces are not needed any more.",
+      "revId": "ee350c658f392ebabcbfede05a56fce88b8f7e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a6c31cf_cb764f9d",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T07:49:58Z",
+      "side": 1,
+      "message": "this part should be removed. The flag default was false, so this part was not evaluated before.",
+      "range": {
+        "startLine": 1940,
+        "startChar": 6,
+        "endLine": 1940,
+        "endChar": 41
+      },
+      "revId": "ee350c658f392ebabcbfede05a56fce88b8f7e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da15c81e_fafd954b",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T07:49:58Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1963,
+        "startChar": 6,
+        "endLine": 1963,
+        "endChar": 41
+      },
+      "revId": "ee350c658f392ebabcbfede05a56fce88b8f7e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
