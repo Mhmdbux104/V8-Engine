@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a95496d1_93cb9fc2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8278,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-22T20:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b670ec_b5c240a1",
+      "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dba3263_5dd8f55d",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-22T10:42:00Z",
       "side": 1,
       "message": "How about moving this to v8::V8::InitializePlatform ?",
+      "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc74c7ad_2892a2b1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8284,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-22T20:02:28Z",
+      "side": 1,
+      "message": "Unfortunately that doesn\u0027t work because GetForegroundTaskRunner takes isolates. Actual implementations map isolates to task runners.",
+      "parentUuid": "5dba3263_5dd8f55d",
       "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
