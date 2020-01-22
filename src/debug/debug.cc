@@ -1944,6 +1944,10 @@ void Debug::ProcessCompileEvent(bool has_compile_error, Handle<Script> script) {
     return;
   }
   if (!debug_delegate_) return;
+  if (script->type() == i::Script::TYPE_WASM) {
+    i::WasmScript::TierDown(script, isolate_);
+  }
+
   SuppressDebug while_processing(this);
   DebugScope debug_scope(this);
   HandleScope scope(isolate_);
