@@ -34,6 +34,24 @@
       "revId": "5aa5b5413ec0166c13219029ac358798554dd15a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664fb39d_a14e95e1",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-22T20:03:57Z",
+      "side": 1,
+      "message": "Why yes that is a much simpler implementation strategy. Will change.",
+      "parentUuid": "84cef4fe_418c24bc",
+      "revId": "5aa5b5413ec0166c13219029ac358798554dd15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
