@@ -47,8 +47,14 @@ std::unique_ptr<v8::Platform> NewDefaultPlatform(
 
 bool PumpMessageLoop(v8::Platform* platform, v8::Isolate* isolate,
                      MessageLoopBehavior behavior) {
-  return static_cast<DefaultPlatform*>(platform)->PumpMessageLoop(isolate,
-                                                                  behavior);
+  return static_cast<DefaultPlatform*>(platform)->PumpMessageLoop(
+      isolate, JSStackState::kEmpty, behavior);
+}
+
+bool PumpMessageLoop(v8::Platform* platform, v8::Isolate* isolate,
+                     JSStackState stack_state, MessageLoopBehavior behavior) {
+  return static_cast<DefaultPlatform*>(platform)->PumpMessageLoop(
+      isolate, stack_state, behavior);
 }
 
 void RunIdleTasks(v8::Platform* platform, v8::Isolate* isolate,
@@ -128,6 +134,7 @@ void DefaultPlatform::SetTimeFunctionForTesting(
 }
 
 bool DefaultPlatform::PumpMessageLoop(v8::Isolate* isolate,
+                                      JSStackState stack_state,
                                       MessageLoopBehavior wait_for_work) {
   bool failed_result = wait_for_work == MessageLoopBehavior::kWaitForWork;
   std::shared_ptr<DefaultForegroundTaskRunner> task_runner;
@@ -138,7 +145,8 @@ bool DefaultPlatform::PumpMessageLoop(v8::Isolate* isolate,
     task_runner = it->second;
   }
 
-  std::unique_ptr<Task> task = task_runner->PopTaskFromQueue(wait_for_work);
+  std::unique_ptr<Task> task =
+      task_runner->PopTaskFromQueue(stack_state, wait_for_work);
   if (!task) return failed_result;
 
   task->Run();

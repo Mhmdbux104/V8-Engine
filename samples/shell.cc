@@ -285,7 +285,9 @@ int RunMain(v8::Isolate* isolate, v8::Platform* platform, int argc,
         return 1;
       }
       bool success = ExecuteString(isolate, source, file_name, false, true);
-      while (v8::platform::PumpMessageLoop(platform, isolate)) continue;
+      while (v8::platform::PumpMessageLoop(platform, isolate,
+                                           v8::platform::JSStackState::kEmpty))
+        continue;
       if (!success) return 1;
     } else {
       // Use all other arguments as names of files to load and run.
@@ -298,7 +300,9 @@ int RunMain(v8::Isolate* isolate, v8::Platform* platform, int argc,
         continue;
       }
       bool success = ExecuteString(isolate, source, file_name, false, true);
-      while (v8::platform::PumpMessageLoop(platform, isolate)) continue;
+      while (v8::platform::PumpMessageLoop(platform, isolate,
+                                           v8::platform::JSStackState::kEmpty))
+        continue;
       if (!success) return 1;
     }
   }
@@ -326,7 +330,8 @@ void RunShell(v8::Local<v8::Context> context, v8::Platform* platform) {
         v8::String::NewFromUtf8(context->GetIsolate(), str,
                                 v8::NewStringType::kNormal).ToLocalChecked(),
         name, true, true);
-    while (v8::platform::PumpMessageLoop(platform, context->GetIsolate()))
+    while (v8::platform::PumpMessageLoop(platform, context->GetIsolate(),
+                                         v8::platform::JSStackState::kEmpty))
       continue;
   }
   fprintf(stderr, "\n");

@@ -17,6 +17,7 @@ namespace platform {
 
 enum class IdleTaskSupport { kDisabled, kEnabled };
 enum class InProcessStackDumping { kDisabled, kEnabled };
+enum class JSStackState { kUnknown, kEmpty };
 
 enum class MessageLoopBehavior : bool {
   kDoNotWait = false,
@@ -47,12 +48,28 @@ V8_PLATFORM_EXPORT std::unique_ptr<v8::Platform> NewDefaultPlatform(
  * Pumps the message loop for the given isolate.
  *
  * The caller has to make sure that this is called from the right thread.
- * Returns true if a task was executed, and false otherwise. Unless requested
- * through the |behavior| parameter, this call does not block if no task is
- * pending. The |platform| has to be created using |NewDefaultPlatform|.
+ * Returns true if a task was executed, and false otherwise. The JS stack is
+ * assumed to be empty. Unless requested through the |behavior| parameter, this
+ * call does not block if no task is pending. The |platform| has to be created
+ * using |NewDefaultPlatform|.
  */
+V8_DEPRECATED("Pass a JSStackState value directly to PumpMessageLoop")
 V8_PLATFORM_EXPORT bool PumpMessageLoop(
     v8::Platform* platform, v8::Isolate* isolate,
+    MessageLoopBehavior behavior = MessageLoopBehavior::kDoNotWait);
+/**
+ * Pumps the message loop for the given isolate.
+ *
+ * The caller has to make sure that this is called from the right thread.
+ * Returns true if a task was executed, and false otherwise. If the JS stack
+ * state passed through the |stack_state| parameter is kUnknown, then a nestable
+ * task, if pending, is run; if it is kEmpty, then the next pending task, either
+ * nestable or non-nestable, is run. Unless requested through the |behavior|
+ * parameter, this call does not block if no task is pending. The |platform| has
+ * to be created using |NewDefaultPlatform|.
+ */
+V8_PLATFORM_EXPORT bool PumpMessageLoop(
+    v8::Platform* platform, v8::Isolate* isolate, JSStackState stack_state,
     MessageLoopBehavior behavior = MessageLoopBehavior::kDoNotWait);
 
 /**

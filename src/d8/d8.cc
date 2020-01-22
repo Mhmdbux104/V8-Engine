@@ -3282,6 +3282,7 @@ bool ProcessMessages(
     i::SaveAndSwitchContext saved_context(i_isolate, i::Context());
     SealHandleScope shs(isolate);
     while (v8::platform::PumpMessageLoop(g_default_platform, isolate,
+                                         v8::platform::JSStackState::kEmpty,
                                          behavior())) {
       MicrotasksScope::PerformCheckpoint(isolate);
       isolate->ClearKeptObjects();

@@ -77,7 +77,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
 
   // Wait for the promise to resolve.
   while (!done) {
-    support->PumpMessageLoop(platform::MessageLoopBehavior::kWaitForWork);
+    support->PumpMessageLoop(platform::JSStackState::kEmpty,
+                             platform::MessageLoopBehavior::kWaitForWork);
     isolate->RunMicrotasks();
   }
   return 0;

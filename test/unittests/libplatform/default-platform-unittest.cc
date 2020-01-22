@@ -65,6 +65,9 @@ class PlatformTest : public ::testing::Test {
   void CallOnForegroundThread(Task* task) {
     task_runner()->PostTask(std::unique_ptr<Task>(task));
   }
+  void CallNonNestableOnForegroundThread(Task* task) {
+    task_runner()->PostNonNestableTask(std::unique_ptr<Task>(task));
+  }
   void CallDelayedOnForegroundThread(Task* task, double delay_in_seconds) {
     task_runner()->PostDelayedTask(std::unique_ptr<Task>(task),
                                    delay_in_seconds);
@@ -73,7 +76,9 @@ class PlatformTest : public ::testing::Test {
     task_runner()->PostIdleTask(std::unique_ptr<IdleTask>(task));
   }
 
-  bool PumpMessageLoop() { return platform_.PumpMessageLoop(isolate()); }
+  bool PumpMessageLoop(v8::platform::JSStackState stack_state) {
+    return platform_.PumpMessageLoop(isolate(), stack_state);
+  }
 
  private:
   Platform platform_;
@@ -89,55 +94,131 @@ class DefaultPlatformTestWithMockTime
 
 }  // namespace
 
-TEST_F(DefaultPlatformTest, PumpMessageLoop) {
-  EXPECT_FALSE(platform()->PumpMessageLoop(isolate()));
+TEST_F(DefaultPlatformTest, PumpMessageLoopEmptyStack) {
+  const v8::platform::JSStackState empty_stack =
+      v8::platform::JSStackState::kEmpty;
+  EXPECT_FALSE(platform()->PumpMessageLoop(isolate(), empty_stack));
 
   StrictMock<MockTask>* task = new StrictMock<MockTask>;
   CallOnForegroundThread(task);
   EXPECT_CALL(*task, Run());
   EXPECT_CALL(*task, Die());
-  EXPECT_TRUE(PumpMessageLoop());
-  EXPECT_FALSE(PumpMessageLoop());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
 }
 
-TEST_F(DefaultPlatformTest, PumpMessageLoopWithTaskRunner) {
+TEST_F(DefaultPlatformTest, PumpMessageLoopUnknownStack) {
+  const v8::platform::JSStackState empty_stack =
+      v8::platform::JSStackState::kEmpty;
+  const v8::platform::JSStackState unknown_stack =
+      v8::platform::JSStackState::kUnknown;
+  EXPECT_FALSE(platform()->PumpMessageLoop(isolate(), unknown_stack));
+
+  StrictMock<MockTask>* task = new StrictMock<MockTask>;
+  CallNonNestableOnForegroundThread(task);
+  EXPECT_FALSE(PumpMessageLoop(unknown_stack));
+  EXPECT_CALL(*task, Run());
+  EXPECT_CALL(*task, Die());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
+}
+
+TEST_F(DefaultPlatformTest, PumpMessageLoopWithTaskRunnerEmptyStack) {
+  const v8::platform::JSStackState empty_stack =
+      v8::platform::JSStackState::kEmpty;
   std::shared_ptr<TaskRunner> taskrunner =
       platform()->GetForegroundTaskRunner(isolate());
-  EXPECT_FALSE(PumpMessageLoop());
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
 
   StrictMock<MockTask>* task = new StrictMock<MockTask>;
   taskrunner->PostTask(std::unique_ptr<Task>(task));
   EXPECT_CALL(*task, Run());
   EXPECT_CALL(*task, Die());
-  EXPECT_TRUE(PumpMessageLoop());
-  EXPECT_FALSE(PumpMessageLoop());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
 }
 
-TEST_F(DefaultPlatformTestWithMockTime, PumpMessageLoopDelayed) {
-  EXPECT_FALSE(PumpMessageLoop());
+TEST_F(DefaultPlatformTest, PumpMessageLoopWithTaskRunnerUnknownStack) {
+  const v8::platform::JSStackState empty_stack =
+      v8::platform::JSStackState::kEmpty;
+  const v8::platform::JSStackState unknown_stack =
+      v8::platform::JSStackState::kUnknown;
+  std::shared_ptr<TaskRunner> taskrunner =
+      platform()->GetForegroundTaskRunner(isolate());
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
+
+  StrictMock<MockTask>* task = new StrictMock<MockTask>;
+  taskrunner->PostNonNestableTask(std::unique_ptr<Task>(task));
+  EXPECT_FALSE(PumpMessageLoop(unknown_stack));
+  EXPECT_CALL(*task, Run());
+  EXPECT_CALL(*task, Die());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
+}
+
+TEST_F(DefaultPlatformTest, PumpMessageLoopMixedStack) {
+  const v8::platform::JSStackState empty_stack =
+      v8::platform::JSStackState::kEmpty;
+  const v8::platform::JSStackState unknown_stack =
+      v8::platform::JSStackState::kUnknown;
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
+
+  StrictMock<MockTask>* nestable_task1 = new StrictMock<MockTask>;
+  StrictMock<MockTask>* non_nestable_task2 = new StrictMock<MockTask>;
+  StrictMock<MockTask>* nestable_task3 = new StrictMock<MockTask>;
+  StrictMock<MockTask>* non_nestable_task4 = new StrictMock<MockTask>;
+  CallOnForegroundThread(nestable_task1);
+  CallNonNestableOnForegroundThread(non_nestable_task2);
+  CallOnForegroundThread(nestable_task3);
+  CallNonNestableOnForegroundThread(non_nestable_task4);
+
+  // Nestable tasks are FIFO; non-nestable tasks are FIFO. A task being
+  // non-nestable may cause it to be executed later, but not earlier.
+  EXPECT_CALL(*nestable_task1, Run());
+  EXPECT_CALL(*nestable_task1, Die());
+  EXPECT_TRUE(PumpMessageLoop(unknown_stack));
+  EXPECT_CALL(*nestable_task3, Run());
+  EXPECT_CALL(*nestable_task3, Die());
+  EXPECT_TRUE(PumpMessageLoop(unknown_stack));
+  EXPECT_CALL(*non_nestable_task2, Run());
+  EXPECT_CALL(*non_nestable_task2, Die());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
+  EXPECT_CALL(*non_nestable_task4, Run());
+  EXPECT_CALL(*non_nestable_task4, Die());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
+
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
+}
+
+TEST_F(DefaultPlatformTestWithMockTime, PumpMessageLoopDelayedEmptyStack) {
+  const v8::platform::JSStackState empty_stack =
+      v8::platform::JSStackState::kEmpty;
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
 
   StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
   StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
   CallDelayedOnForegroundThread(task2, 100);
   CallDelayedOnForegroundThread(task1, 10);
 
-  EXPECT_FALSE(PumpMessageLoop());
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
 
   platform()->IncreaseTime(11);
   EXPECT_CALL(*task1, Run());
   EXPECT_CALL(*task1, Die());
-  EXPECT_TRUE(PumpMessageLoop());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
 
-  EXPECT_FALSE(PumpMessageLoop());
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
 
   platform()->IncreaseTime(90);
   EXPECT_CALL(*task2, Run());
   EXPECT_CALL(*task2, Die());
-  EXPECT_TRUE(PumpMessageLoop());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
 }
 
-TEST_F(DefaultPlatformTestWithMockTime, PumpMessageLoopNoStarvation) {
-  EXPECT_FALSE(PumpMessageLoop());
+TEST_F(DefaultPlatformTestWithMockTime, PumpMessageLoopNoStarvationEmptyStack) {
+  const v8::platform::JSStackState empty_stack =
+      v8::platform::JSStackState::kEmpty;
+  EXPECT_FALSE(PumpMessageLoop(empty_stack));
 
   StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
   StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
@@ -148,16 +229,16 @@ TEST_F(DefaultPlatformTestWithMockTime, PumpMessageLoopNoStarvation) {
 
   EXPECT_CALL(*task1, Run());
   EXPECT_CALL(*task1, Die());
-  EXPECT_TRUE(PumpMessageLoop());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
 
   CallOnForegroundThread(task3);
 
   EXPECT_CALL(*task2, Run());
   EXPECT_CALL(*task2, Die());
-  EXPECT_TRUE(PumpMessageLoop());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
   EXPECT_CALL(*task3, Run());
   EXPECT_CALL(*task3, Die());
-  EXPECT_TRUE(PumpMessageLoop());
+  EXPECT_TRUE(PumpMessageLoop(empty_stack));
 }
 
 TEST_F(DefaultPlatformTestWithMockTime,

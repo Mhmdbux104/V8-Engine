@@ -681,7 +681,9 @@ bool ProcessEntries(v8::Isolate* isolate, v8::Platform* platform,
                     StringHttpRequest* reqs) {
   for (int i = 0; i < count; i++) {
     bool result = processor->Process(&reqs[i]);
-    while (v8::platform::PumpMessageLoop(platform, isolate)) continue;
+    while (v8::platform::PumpMessageLoop(platform, isolate,
+                                         v8::platform::JSStackState::kEmpty))
+      continue;
     if (!result) return false;
   }
   return true;
