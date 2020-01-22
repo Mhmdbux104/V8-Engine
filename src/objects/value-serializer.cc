@@ -567,13 +567,7 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
     case JS_ERROR_TYPE:
       return WriteJSError(Handle<JSObject>::cast(receiver));
     case WASM_MODULE_OBJECT_TYPE: {
-      auto enabled_features = wasm::WasmFeatures::FromIsolate(isolate_);
-      if (!FLAG_wasm_disable_structured_cloning ||
-          enabled_features.has_threads()) {
-        // Only write WebAssembly modules if not disabled by a flag.
-        return WriteWasmModule(Handle<WasmModuleObject>::cast(receiver));
-      }
-      break;
+      return WriteWasmModule(Handle<WasmModuleObject>::cast(receiver));
     }
     case WASM_MEMORY_OBJECT_TYPE: {
       auto enabled_features = wasm::WasmFeatures::FromIsolate(isolate_);
@@ -1943,9 +1937,7 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
 
 MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
   auto enabled_features = wasm::WasmFeatures::FromIsolate(isolate_);
-  if ((FLAG_wasm_disable_structured_cloning &&
-       !enabled_features.has_threads()) ||
-      expect_inline_wasm()) {
+  if (!enabled_features.has_threads() || expect_inline_wasm()) {
     return MaybeHandle<JSObject>();
   }
 
@@ -1968,9 +1960,7 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
 
 MaybeHandle<JSObject> ValueDeserializer::ReadWasmModule() {
   auto enabled_features = wasm::WasmFeatures::FromIsolate(isolate_);
-  if ((FLAG_wasm_disable_structured_cloning &&
-       !enabled_features.has_threads()) ||
-      !expect_inline_wasm()) {
+  if (!enabled_features.has_threads() || !expect_inline_wasm()) {
     return MaybeHandle<JSObject>();
   }
 
