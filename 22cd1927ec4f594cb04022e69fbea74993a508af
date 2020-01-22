@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b670ec_b5c240a1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8278,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-22T10:42:00Z",
+      "side": 1,
+      "message": "I think we can just always check this, not require the FLAG_harmony_weak_refs.",
+      "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dba3263_5dd8f55d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8284,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-22T10:42:00Z",
+      "side": 1,
+      "message": "How about moving this to v8::V8::InitializePlatform ?",
+      "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
