@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4947d561_3e69d900",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-22T13:06:13Z",
+      "side": 1,
+      "message": "Isn\u0027t this the case for all 32-bit binary operations?",
+      "revId": "13b148a31f6ac150e37bad43f370ac02b2d54268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
