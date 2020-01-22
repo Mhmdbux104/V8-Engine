@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25013256_65c07133",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2020-01-22T04:15:47Z",
+      "side": 1,
+      "message": "Not sure why this one is binary. It is used as a text value exposed through v8 api.",
+      "revId": "9731e2d9e31d505d037894a178c4557cbeca2e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
