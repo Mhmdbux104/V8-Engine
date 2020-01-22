@@ -16,6 +16,24 @@
       "revId": "9731e2d9e31d505d037894a178c4557cbeca2e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33345b93_9dbe252e",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2020-01-22T08:03:10Z",
+      "side": 1,
+      "message": "I added a comment for now. Will make an attempt at renaming these two implementation classes (BinaryStringBuffer and StringBufferImpl) so that it becomes more obvious. BinaryStringBuffer is a way to make an 8 bit string view that holds onto the bytes, basically, so it\u0027s not necessarily binary.",
+      "parentUuid": "25013256_65c07133",
+      "revId": "9731e2d9e31d505d037894a178c4557cbeca2e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
