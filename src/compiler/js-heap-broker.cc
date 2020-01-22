@@ -235,12 +235,16 @@ class CallHandlerInfoData : public HeapObjectData {
                       Handle<CallHandlerInfo> object);
 
   Address callback() const { return callback_; }
+  Address c_function() const { return c_function_; }
+  const v8::CFunction::TypeInfo* c_signature() const { return c_signature_; }
 
   void Serialize(JSHeapBroker* broker);
   ObjectData* data() const { return data_; }
 
  private:
   Address const callback_;
+  Address const c_function_;
+  const v8::CFunction::TypeInfo* c_signature_;
 
   ObjectData* data_ = nullptr;
 };
@@ -263,7 +267,10 @@ CallHandlerInfoData::CallHandlerInfoData(JSHeapBroker* broker,
                                          ObjectData** storage,
                                          Handle<CallHandlerInfo> object)
     : HeapObjectData(broker, storage, object),
-      callback_(v8::ToCData<Address>(object->callback())) {}
+      callback_(v8::ToCData<Address>(object->callback())),
+      c_function_(v8::ToCData<Address>(object->c_function())),
+      c_signature_(reinterpret_cast<v8::CFunction::TypeInfo*>(
+          v8::ToCData<Address>(object->c_signature()))) {}
 
 void JSHeapBroker::IncrementTracingIndentation() { ++trace_indentation_; }
 
@@ -3683,6 +3690,20 @@ Address CallHandlerInfoRef::callback() const {
     return v8::ToCData<Address>(object()->callback());
   }
   return HeapObjectRef::data()->AsCallHandlerInfo()->callback();
+}
+
+Address CallHandlerInfoRef::c_function() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    return v8::ToCData<Address>(object()->c_function());
+  }
+  return HeapObjectRef::data()->AsCallHandlerInfo()->c_function();
+}
+
+const CFunction::TypeInfo* CallHandlerInfoRef::c_signature() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    return v8::ToCData<CFunction::TypeInfo*>(object()->c_signature());
+  }
+  return HeapObjectRef::data()->AsCallHandlerInfo()->c_signature();
 }
 
 bool StringRef::IsSeqString() const {

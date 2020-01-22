@@ -4250,6 +4250,8 @@ Handle<CallHandlerInfo> Factory::NewCallHandlerInfo(bool has_no_side_effect) {
   info->set_callback(undefined_value);
   info->set_js_callback(undefined_value);
   info->set_data(undefined_value);
+  info->set_c_function(Smi(0));
+  info->set_c_signature(Smi(0));
   return info;
 }
 

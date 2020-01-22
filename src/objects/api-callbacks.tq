@@ -7,6 +7,8 @@ extern class CallHandlerInfo extends Struct {
   callback: NonNullForeign|Undefined|Zero;
   js_callback: NonNullForeign|Undefined|Zero;
   data: Object;
+  c_function: Foreign|Smi;
+  c_signature: Foreign|Smi;
 }
 
 @generateCppClass

@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_HEAP_REFS_H_
 #define V8_COMPILER_HEAP_REFS_H_
 
+#include "include/v8-fast-c-calls.h"
 #include "src/base/optional.h"
 #include "src/ic/call-optimization.h"
 #include "src/objects/elements-kind.h"
@@ -513,6 +514,8 @@ class CallHandlerInfoRef : public HeapObjectRef {
   Handle<CallHandlerInfo> object() const;
 
   Address callback() const;
+  Address c_function() const;
+  const CFunction::TypeInfo* c_signature() const;
 
   void Serialize();
   ObjectRef data() const;
