@@ -95,6 +95,14 @@ TEST(LanguageServerJson, TestJsonObjects) {
   EXPECT_EQ(object.ToObject().at("name").ToString(), "torque");
 }
 
+#if defined(V8_OS_WIN) || defined(V8_TARGET_OS_FUCHSIA)
+#define ParserError DISABLED_ParserError
+#define LexerError DISABLED_LexerError
+#else
+#define ParserError ParserError
+#define LexerError LexerError
+#endif // defined(V8_OS_WIN) || defined(V8_TARGET_OS_FUCHSIA)
+
 // These tests currently fail on Windows as there seems to be a linking
 // issue with exceptions enabled for Torque.
 // TODO(szuend): Remove the OS check when errors are reported differently,
@@ -102,7 +110,6 @@ TEST(LanguageServerJson, TestJsonObjects) {
 // TODO(almuthanna): These tests were skipped because they cause a crash when
 // they are ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_OS_WIN) && !defined(V8_TARGET_OS_FUCHSIA)
 using ::testing::HasSubstr;
 TEST(LanguageServerJson, ParserError) {
   JsonParserResult result = ParseJson("{]");
@@ -116,9 +123,11 @@ TEST(LanguageServerJson, LexerError) {
   ASSERT_TRUE(result.error.has_value());
   EXPECT_THAT(result.error->message, HasSubstr("Lexer Error: unknown token"));
 }
-#endif
 
 }  // namespace ls
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
+
+#undef LexerError
+#undef ParserError

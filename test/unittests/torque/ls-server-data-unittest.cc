@@ -30,6 +30,14 @@ struct TestCompiler {
 
 }  // namespace
 
+#if defined(V8_TARGET_OS_FUCHSIA)
+#define GotoLabelDefinitionInSignature DISABLED_GotoLabelDefinitionInSignature
+#define GotoDefinitionClassSuperType DISABLED_GotoDefinitionClassSuperType
+#else
+#define GotoLabelDefinitionInSignature GotoLabelDefinitionInSignature
+#define GotoDefinitionClassSuperType GotoDefinitionClassSuperType
+#endif // defined(V8_TARGET_OS_FUCHSIA)
+
 TEST(LanguageServer, GotoTypeDefinition) {
   const std::string source =
       "type void;\n"
@@ -82,7 +90,6 @@ TEST(LanguageServer, GotoTypeDefinitionNoDataForFile) {
 // TODO(almuthanna): This test was skipped because it causes a crash when it is
 // ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_TARGET_OS_FUCHSIA)
 TEST(LanguageServer, GotoLabelDefinitionInSignature) {
   const std::string source =
       "type void;\n"
@@ -103,7 +110,6 @@ TEST(LanguageServer, GotoLabelDefinitionInSignature) {
   ASSERT_TRUE(maybe_position.has_value());
   EXPECT_EQ(*maybe_position, (SourcePosition{id, {5, 19}, {5, 26}}));
 }
-#endif
 
 TEST(LanguageServer, GotoLabelDefinitionInTryBlock) {
   const std::string source =
@@ -130,7 +136,6 @@ TEST(LanguageServer, GotoLabelDefinitionInTryBlock) {
 // TODO(almuthanna): This test was skipped because it causes a crash when it is
 // ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_TARGET_OS_FUCHSIA)
 TEST(LanguageServer, GotoDefinitionClassSuperType) {
   const std::string source =
       "type void;\n"
@@ -147,7 +152,6 @@ TEST(LanguageServer, GotoDefinitionClassSuperType) {
   ASSERT_TRUE(maybe_position.has_value());
   EXPECT_EQ(*maybe_position, (SourcePosition{id, {2, 5}, {2, 11}}));
 }
-#endif
 
 TEST(LanguageServer, GotoLabelDefinitionInSignatureGotoStmt) {
   const std::string source =
@@ -232,3 +236,6 @@ TEST(LanguageServer, SymbolsArePopulated) {
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
+
+#undef GotoLabelDefinitionInSignature
+#undef GotoDefinitionClassSuperType

@@ -260,10 +260,25 @@ class TrapHandlerTest : public TestWithIsolate,
   std::unique_ptr<TestingAssemblerBuffer> recovery_buffer_;
 };
 
+#if defined(V8_TARGET_OS_FUCHSIA)
+#define TestTrapHandlerRecovery DISABLED_TestTrapHandlerRecovery
+#define TestReleaseHandlerData DISABLED_TestReleaseHandlerData
+#define TestNoThreadInWasmFlag DISABLED_TestNoThreadInWasmFlag
+#define TestCrashInWasmNoProtectedInstruction DISABLED_TestCrashInWasmNoProtectedInstruction
+#define TestCrashInWasmWrongCrashType DISABLED_TestCrashInWasmWrongCrashType
+#define TestCrashInOtherThread DISABLED_TestCrashInOtherThread
+#else
+#define TestTrapHandlerRecovery TestTrapHandlerRecovery
+#define TestReleaseHandlerData TestReleaseHandlerData
+#define TestNoThreadInWasmFlag TestNoThreadInWasmFlag
+#define TestCrashInWasmNoProtectedInstruction TestCrashInWasmNoProtectedInstruction
+#define TestCrashInWasmWrongCrashType TestCrashInWasmWrongCrashType
+#define TestCrashInOtherThread TestCrashInOtherThread
+#endif // defined(V8_TARGET_OS_FUCHSIA)
+
 // TODO(almuthanna): These tests were skipped because they cause a crash when
 // they are ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_TARGET_OS_FUCHSIA)
 TEST_P(TrapHandlerTest, TestTrapHandlerRecovery) {
   // Test that the wasm trap handler can recover a memory access violation in
   // wasm code (we fake the wasm code and the access violation).
@@ -421,7 +436,6 @@ TEST_P(TrapHandlerTest, TestCrashInWasmWrongCrashType) {
     *trap_handler::GetThreadInWasmThreadLocalAddress() = 0;
   }
 }
-#endif
 
 class CodeRunner : public v8::base::Thread {
  public:
@@ -438,7 +452,6 @@ class CodeRunner : public v8::base::Thread {
 // TODO(almuthanna): This test was skipped because it causes a crash when it is
 // ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_TARGET_OS_FUCHSIA)
 TEST_P(TrapHandlerTest, TestCrashInOtherThread) {
   // Test setup:
   // The current thread enters wasm land (sets the thread_in_wasm flag)
@@ -473,7 +486,6 @@ TEST_P(TrapHandlerTest, TestCrashInOtherThread) {
   // Reset the thread-in-wasm flag.
   *trap_handler::GetThreadInWasmThreadLocalAddress() = 0;
 }
-#endif
 
 INSTANTIATE_TEST_SUITE_P(Traps, TrapHandlerTest,
                          ::testing::Values(kDefault, kCallback),
@@ -483,3 +495,10 @@ INSTANTIATE_TEST_SUITE_P(Traps, TrapHandlerTest,
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
+
+#undef TestTrapHandlerRecovery
+#undef TestReleaseHandlerData
+#undef TestNoThreadInWasmFlag
+#undef TestCrashInWasmNoProtectedInstruction
+#undef TestCrashInWasmWrongCrashType
+#undef TestCrashInOtherThread
