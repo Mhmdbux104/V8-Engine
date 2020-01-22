@@ -1,0 +1,334 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54ae8430_a7bf6a9b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "It\u0027s unexpected that we have to do this here. Shouldn\u0027t this be done where we set {job-\u003enative_module_}?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb826db8_35e49add",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "We have the \"prefix_hash_\" field, why do we need to pass it here again?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e7f90d_e9bac472",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "Please also say that this will be used in the native module cache.",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13836007_977512c3",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "Please add a comment explaining what this does. Also, I think we should give this a more specific name, e.g. \"module_cache_prefix_hash\".",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30939b07_3cfde8e4",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "Would it be valid at this point to call {PrefixHash(wire_bytes)}? If so, we should add a SLOW_DCHECK that the prefix hash matches that value. I am wondering if it might generally be better/easier to just compute the prefix hash here instead of storing and passing it in different places. WDYT?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db161b35_5e0862fc",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "The style guide recommends against else after return. Just skip the else.",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "792adf3d_1861d3d7",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "The style guide recommends to merge these two lines, and it looks really nice:\nif (auto shared_native_module \u003d ...) {\n  return shared_native_module;\n}",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 33
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0efef5_8203fc27",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "Why does the interface change here (passing by value and returning a value instead of an output parameter)?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59d6adf_5f7c10e5",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "Not that this class gets bigger and bigger, we should try pulling it over to wasm-engine.cc, to hide it from users of this header. This would require a forward declaration, and storing it in a unique_ptr instead.\nCan you do that in a follow-up CL?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9822ce0_ec830b7c",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "nit: the body needs braces.",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a98b03f_727bee81",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "This is an implementation detail, it does not help to understand the API.",
+      "range": {
+        "startLine": 263,
+        "startChar": 37,
+        "endLine": 263,
+        "endChar": 53
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c57317_c0c1ed03",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "According to the style guide, output arguments must come last.",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa9c79c_903e111f",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "I think we should find a better name here. What about \"StartStreamingCompilation\"?",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 25
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becc9063_7fc82dab",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "It looks like we always have this pattern of \"NewNativeModule\" followed by \"SetWireBytes\" followed by \"set_prefix_hash\".\nCan you check whether we can just pass the wire bytes and the prefix hash to the constructor?\nCould be done as a separate CL.",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc23006_8e060194",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "Since we are using the internal API for the rest of this class, we should just use \"i_isolate-\u003enative_context()\" here.",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d903c38_3892d312",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "nit: On this specific \"auto\", it would help to have the type IMO.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ff75b6_b9c5ec0e",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "nit: since this is capitalized, it should also have proper punctuation (i.e. a dot at the end).",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9cc306_6a41ecb6",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-22T16:08:35Z",
+      "side": 1,
+      "message": "nit: Can we make this constexpr, and use \"kPrefix\"? Similarly for the names below.\nThis is just to follow the style guide.",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
