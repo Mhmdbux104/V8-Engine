@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "793569a0_ee386c6c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9773,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-22T12:57:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be the best place to put this. It also won\u0027t affect scripts added after the Debugger.enable call.",
+      "revId": "a9c67bec3a10acfce1ffc347316831241d996e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6c4ade_54884d94",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-22T12:57:02Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t make sense?",
+      "revId": "a9c67bec3a10acfce1ffc347316831241d996e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174c1199_0e841a23",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-22T12:57:02Z",
+      "side": 1,
+      "message": "This needs a better explanation.",
+      "revId": "a9c67bec3a10acfce1ffc347316831241d996e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "555373bd_875670e7",
         "filename": "test/debugger/debug/wasm/debug-enabled-wasm.js",
         "patchSetId": 1
