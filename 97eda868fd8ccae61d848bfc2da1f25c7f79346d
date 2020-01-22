@@ -16,6 +16,24 @@
       "revId": "97eda868fd8ccae61d848bfc2da1f25c7f79346d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d8a0b0_5716f54c",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-22T11:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448f540c_4284362c",
+      "revId": "97eda868fd8ccae61d848bfc2da1f25c7f79346d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
