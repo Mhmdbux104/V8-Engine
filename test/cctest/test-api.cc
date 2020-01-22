@@ -37,6 +37,7 @@
 #include <unistd.h>  // NOLINT
 #endif
 
+#include "include/v8-fast-c-calls.h"
 #include "include/v8-util.h"
 #include "src/api/api-inl.h"
 #include "src/base/overflowing-math.h"
@@ -27007,3 +27008,93 @@ UNINITIALIZED_TEST(NestedIsolates) {
 }
 
 #undef THREADED_PROFILED_TEST
+
+namespace {
+// The following should correspond to Chromium's kV8DOMWrapperObjectIndex.
+static const int kV8WrapperObjectIndex = 1;
+
+template <typename T>
+struct ApiNumberChecker {
+  explicit ApiNumberChecker(T value) : initial_value(value) {}
+
+  static void CheckArgValue(void* receiver, T argument) {
+    v8::Isolate* isolate = CcTest::isolate();
+    v8::HandleScope scope(isolate);
+
+    ApiNumberChecker<T>* checker = static_cast<ApiNumberChecker<T>*>(receiver);
+    CHECK_NE(checker, nullptr);
+    CHECK_EQ(argument, checker->initial_value);
+    checker->executed = true;
+  }
+
+  static void CheckArgValueCallback(
+      const v8::FunctionCallbackInfo<v8::Value>& info) {
+    CHECK_EQ(info.Length(), 1);
+
+    v8::Object* receiver = v8::Object::Cast(*info.Holder());
+    ApiNumberChecker<T>* checker = static_cast<ApiNumberChecker<T>*>(
+        receiver->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+
+    T argument = v8::Number::Cast(*info[0])->Value();
+    CHECK_EQ(argument, checker->initial_value);
+  }
+
+  T initial_value;
+  bool executed = false;
+};
+
+template <typename T>
+void CallAndCheck(T value) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  LocalContext env;
+
+  ApiNumberChecker<T> checker(value);
+
+  v8::CFunction c_func =
+      v8::CFunction::Make<void(void*, T)>(ApiNumberChecker<T>::CheckArgValue);
+
+  Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
+      isolate, ApiNumberChecker<T>::CheckArgValueCallback,
+      v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
+      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
+      &c_func);
+
+  v8::Local<v8::ObjectTemplate> object_template =
+      v8::ObjectTemplate::New(isolate);
+  object_template->SetInternalFieldCount(kV8WrapperObjectIndex + 1);
+  object_template->Set(v8_str("api_func"), checker_templ);
+
+  v8::Local<v8::Object> object =
+      object_template->NewInstance(env.local()).ToLocalChecked();
+  object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex, &checker);
+
+  CHECK(env->Global()->Set(env.local(), v8_str("receiver"), object).FromJust());
+  CHECK(env->Global()
+            ->Set(env.local(), v8_str("value"), v8_num(value))
+            .FromJust());
+  CompileRun(
+      "function func() { receiver.api_func(value); }"
+      "%PrepareFunctionForOptimization(func);"
+      "func();"
+      "%OptimizeFunctionOnNextCall(func);"
+      "func();");
+
+  CHECK_EQ(checker.executed, true);
+}
+
+}  // namespace
+
+TEST(FastCCalls) {
+#ifndef V8_LITE_MODE
+  i::FLAG_opt = true;
+  i::FLAG_allow_natives_syntax = true;
+
+  CallAndCheck<int32_t>(-42);
+  CallAndCheck<uint32_t>(i::Smi::kMaxValue);
+  CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1);
+  CallAndCheck<uint64_t>(static_cast<uint64_t>(i::Smi::kMaxValue) << 32);
+
+  // TODO(mslekova): Add support for bool, float and double.
+#endif  // V8_LITE_MODE
+}

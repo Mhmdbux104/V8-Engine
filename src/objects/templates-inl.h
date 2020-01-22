@@ -73,6 +73,8 @@ RARE_ACCESSORS(indexed_property_handler, IndexedPropertyHandler, Object)
 RARE_ACCESSORS(instance_template, InstanceTemplate, Object)
 RARE_ACCESSORS(instance_call_handler, InstanceCallHandler, Object)
 RARE_ACCESSORS(access_check_info, AccessCheckInfo, Object)
+RARE_ACCESSORS(c_function, CFunction, Object)
+RARE_ACCESSORS(c_signature, CSignature, Object)
 #undef RARE_ACCESSORS
 
 bool FunctionTemplateInfo::instantiated() {
