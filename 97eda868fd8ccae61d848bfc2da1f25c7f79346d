@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "448f540c_4284362c",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-22T05:58:26Z",
+      "side": 1,
+      "message": "Do you mean just the low word?",
+      "revId": "97eda868fd8ccae61d848bfc2da1f25c7f79346d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
