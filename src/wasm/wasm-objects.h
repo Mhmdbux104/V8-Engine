@@ -889,6 +889,9 @@ class WasmDebugInfo : public Struct {
 
 class WasmScript : public AllStatic {
  public:
+  // Prepare Debugger enabled
+  V8_EXPORT_PRIVATE static void PrepareDebuggerEnabled(Handle<Script>,
+                                                       Isolate* isolate);
   // Set a breakpoint on the given byte position inside the given module.
   // This will affect all live and future instances of the module.
   // The passed position might be modified to point to the next breakable

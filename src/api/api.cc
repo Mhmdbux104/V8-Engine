@@ -9769,6 +9769,10 @@ void debug::GetLoadedScripts(v8::Isolate* v8_isolate,
           i::Handle<i::Script> script_handle(script, isolate);
           scripts.Append(ToApiHandle<Script>(script_handle));
         }
+        if (script.type() == i::Script::TYPE_WASM) {
+          i::Handle<i::Script> script_handle(script, isolate);
+          i::WasmScript::PrepareDebuggerEnabled(script_handle, isolate);
+        }
       }
     }
   }
