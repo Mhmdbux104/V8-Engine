@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "609a9513_9ea3d429",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef47013_1f844646",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81c34934_a0a91847",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d917d6_768f307c",
+      "range": {
+        "startLine": 550,
+        "startChar": 20,
+        "endLine": 550,
+        "endChar": 49
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bddae0c_20caa48b",
         "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
         "patchSetId": 8
@@ -228,6 +270,30 @@
     },
     {
       "key": {
+        "uuid": "43370e9d_84f595c0",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Whilst it\u0027s true that accidentally passing lr in mode kDontStoreLR undermines the security mechanism, I\u0027m also unsure about making these CHECKs, in particul changing only some of them. \n\nDisclaimer: These DCHECKs aren\u0027t really ensuring that we never push the LR on the stack without signing it. It\u0027s still possible to use Str(lr, ..) and store the LR without signing it, or move the LR into another register and then call Push(), and so on. Similarly for Pop(). In fact, there are a couple of places where accesses like that happen, e.g. in RestoreFPAndLR() or StoreReturnAddressInWasmExitFrame().\n\nThe arguments to these methods are usually fixed registers or hardcoded register lists (and even if the arguments were to depend on regalloc, LR is not allocatable), so these DCHECKs were  originally intended to make sure we are using the right interface at each callsite. I thought this would be useful to keep on non-CFI builds, to make sure we keep doing the right thing for CFI until it\u0027s enabled.\n\nSo would it make sense to introduce a different macro in this file that switches between DCHECK and CHECK based on whether we have CFI? WDYT?",
+      "parentUuid": "67c60a42_c9fc5fce",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1177,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acfe191d_b0ed1e45",
         "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
         "patchSetId": 8
@@ -279,6 +345,24 @@
     },
     {
       "key": {
+        "uuid": "66a86ec3_aacab34d",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3197,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac3965a_0ab41e7e",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46a1017b_d21c9c16",
         "filename": "src/codegen/arm64/macro-assembler-arm64.h",
         "patchSetId": 8
@@ -299,6 +383,30 @@
       "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62635d3d_ff98a798",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a1017b_d21c9c16",
+      "range": {
+        "startLine": 1969,
+        "startChar": 69,
+        "endLine": 1969,
+        "endChar": 77
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -325,6 +433,30 @@
     },
     {
       "key": {
+        "uuid": "8c09328a_3e56c807",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3294d89_583bea63",
+      "range": {
+        "startLine": 1978,
+        "startChar": 25,
+        "endLine": 1978,
+        "endChar": 32
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaaede78_43536e26",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 8
@@ -348,6 +480,30 @@
     },
     {
       "key": {
+        "uuid": "23aa9afe_6d11f8a6",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaaede78_43536e26",
+      "range": {
+        "startLine": 778,
+        "startChar": 8,
+        "endLine": 786,
+        "endChar": 10
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e213fbb_2c93afc5",
         "filename": "src/execution/pointer-authentication.h",
         "patchSetId": 8
@@ -359,6 +515,24 @@
       "writtenOn": "2020-01-21T12:00:53Z",
       "side": 1,
       "message": "Do these have to be macros? Could we just make them standard functions and move the implementation into a .cc file which is linked in for Arm64, and a dummy .cc file which is linked in for other architectures?",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6159adc7_682145b7",
+        "filename": "src/execution/pointer-authentication.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "They shouldn\u0027t be standard functions to be linked in, as that would mean that even with BTI we can\u0027t stop them from being trivially called.\n\nWe previously discussed whether they could be inline functions (https://chromium-review.googlesource.com/c/v8/v8/+/1373782/4/src/execution/arm64/pointer-auth-utils-arm64.h#25) but I am not confident that we can be sure they will always be inlined (Clang/LLVM will still do some checks for inlining \"always_inline\" functions and the attribute might be ignored silently) and we won\u0027t have leftover non-inlined versions of them. It would make this code a lot nicer (especially in combination with the class), so if you think we can rely on the compiler to inline them I can make the change!\n\nThe ultimate goal is to remove these (or limit them by having a whitelist of builtins for the deoptimizer), in any case.",
+      "parentUuid": "8e213fbb_2c93afc5",
       "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -388,6 +562,30 @@
     },
     {
       "key": {
+        "uuid": "d3a45a5b_7c0e39b3",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca18f12_95a6b84a",
+      "range": {
+        "startLine": 153,
+        "startChar": 19,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8aceb923_643d3b88",
         "filename": "test/cctest/test-unwinder-code-pages.cc",
         "patchSetId": 8
@@ -411,6 +609,30 @@
     },
     {
       "key": {
+        "uuid": "2f78344d_32204782",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aceb923_643d3b88",
+      "range": {
+        "startLine": 595,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 12
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15870b9a_b247169e",
         "filename": "test/cctest/test-unwinder.cc",
         "patchSetId": 8
@@ -431,6 +653,30 @@
       "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604716cd_31d78a27",
+        "filename": "test/cctest/test-unwinder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-23T15:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15870b9a_b247169e",
+      "range": {
+        "startLine": 560,
+        "startChar": 1,
+        "endLine": 560,
+        "endChar": 12
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
