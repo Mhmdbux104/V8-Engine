@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "64b038ae_6bd4e148",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8278,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-23T10:05:01Z",
+      "side": 1,
+      "message": "Did you forget to upload a new patchset?",
+      "parentUuid": "a95496d1_93cb9fc2",
+      "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dba3263_5dd8f55d",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Unfortunately that doesn\u0027t work because GetForegroundTaskRunner takes isolates. Actual implementations map isolates to task runners.",
       "parentUuid": "5dba3263_5dd8f55d",
+      "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26ebae7_a321aaf4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8284,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-23T10:05:01Z",
+      "side": 1,
+      "message": "Ahh right enough, in that case this LGTM",
+      "parentUuid": "cc74c7ad_2892a2b1",
       "revId": "22cd1927ec4f594cb04022e69fbea74993a508af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
