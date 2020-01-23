@@ -323,6 +323,7 @@ class SerializedData {
   }
 
   virtual ~SerializedData() {
+    if (owns_data_) PrintF("deleting  %d\n", size_);  // TODO: delete this!
     if (owns_data_) DeleteArray<byte>(data_);
   }
 
