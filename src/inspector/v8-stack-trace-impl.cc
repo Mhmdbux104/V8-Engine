@@ -15,11 +15,6 @@ namespace v8_inspector {
 int V8StackTraceImpl::maxCallStackSizeToCapture = 200;
 
 namespace {
-
-static const char kId[] = "id";
-static const char kDebuggerId[] = "debuggerId";
-static const char kShouldPause[] = "shouldPause";
-
 static const v8::StackTrace::StackTraceOptions stackTraceOptions =
     static_cast<v8::StackTrace::StackTraceOptions>(
         v8::StackTrace::kDetailed |
@@ -124,39 +119,7 @@ V8StackTraceId::V8StackTraceId(uintptr_t id,
                                bool should_pause)
     : id(id), debugger_id(debugger_id), should_pause(should_pause) {}
 
-V8StackTraceId::V8StackTraceId(const StringView& json)
-    : id(0), debugger_id(V8DebuggerId().pair()) {
-  auto dict =
-      protocol::DictionaryValue::cast(protocol::StringUtil::parseJSON(json));
-  if (!dict) return;
-  String16 s;
-  if (!dict->getString(kId, &s)) return;
-  bool isOk = false;
-  int64_t parsedId = s.toInteger64(&isOk);
-  if (!isOk || !parsedId) return;
-  if (!dict->getString(kDebuggerId, &s)) return;
-  V8DebuggerId debuggerId(s);
-  if (!debuggerId.isValid()) return;
-  if (!dict->getBoolean(kShouldPause, &should_pause)) return;
-  id = parsedId;
-  debugger_id = debuggerId.pair();
-}
-
 bool V8StackTraceId::IsInvalid() const { return !id; }
-
-std::unique_ptr<StringBuffer> V8StackTraceId::ToString() {
-  if (IsInvalid()) return nullptr;
-  auto dict = protocol::DictionaryValue::create();
-  dict->setString(kId, String16::fromInteger64(id));
-  dict->setString(kDebuggerId, V8DebuggerId(debugger_id).toString());
-  dict->setBoolean(kShouldPause, should_pause);
-  std::vector<uint8_t> json;
-  std::vector<uint8_t> cbor = std::move(*dict).TakeSerialized();
-  v8_crdtp::json::ConvertCBORToJSON(v8_crdtp::SpanFrom(cbor), &json);
-  // |json| is 7 bit ASCII (with \uXXXX JSON escapes).
-  // BinaryStringBuffer keeps the JSON and exposes an 8 bit StringView.
-  return std::make_unique<BinaryStringBuffer>(std::move(json));
-}
 
 StackFrame::StackFrame(v8::Isolate* isolate, v8::Local<v8::StackFrame> v8Frame)
     : m_functionName(toProtocolString(isolate, v8Frame->GetFunctionName())),
