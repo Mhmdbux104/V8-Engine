@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13f8fa78_de8fade8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "It is already set as soon as we receive the full bytes in {OnFinishedStream}. The reason it is also needed here is that {job_-\u003enative_module_} can be modified by {UpdateNativeModuleCache}, so the wire bytes need to be updated in this case. Left a comment to clarify.",
+      "parentUuid": "54ae8430_a7bf6a9b",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb826db8_35e49add",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-22T16:08:35Z",
       "side": 1,
       "message": "We have the \"prefix_hash_\" field, why do we need to pass it here again?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f2c140_3ac96227",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "We have the {AsyncCompileJob::prefix_hash_} field but we still need to set {NativeModule::prefix_hash_}. The former is used to compute the running hash before the native module is created, and the latter is used by {NativeModuleCache::Update} and {NativeModuleCache::Erase} to construct the cache key.",
+      "parentUuid": "fb826db8_35e49add",
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1fa2ad89_d03503cb",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e7f90d_e9bac472",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13836007_977512c3",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d52a94_f88f303c",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13836007_977512c3",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "189945c9_20b13996",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Added the SLOW_DCHECK.\nIn case of a cache miss, the caller has to compute the prefix hash anyway to set the {NativeModule::prefix_hash_} field, so we might as well compute it before and pass it to the cache.\nOtherwise we could also make the cache responsible for creating the native module, so that it can set the field itself. This would increase the complexity of this class, but would avoid exposing the prefix hash to the pipeline for non-streaming compilation.",
+      "parentUuid": "30939b07_3cfde8e4",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db161b35_5e0862fc",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca51708c_e1c9c6d5",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db161b35_5e0862fc",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "3d0975a1_0a9ceb1d",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "792adf3d_1861d3d7",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 33
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c0efef5_8203fc27",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 7
@@ -138,6 +270,24 @@
       "writtenOn": "2020-01-22T16:08:35Z",
       "side": 1,
       "message": "Why does the interface change here (passing by value and returning a value instead of an output parameter)?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23eba3a_80a33bf3",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "I initially had pass by pointer for both and hit the following issue: if this shared pointer is the only reference to the native module, it might die inside {Update}. This is bad because this will indirectly call {Erase} from inside {Update} and will try to lock the mutex a second time!\nWith pass by value, the module is kept alive until after the call. Left a comment to explain that.",
+      "parentUuid": "2c0efef5_8203fc27",
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "4a4ff28e_487caede",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a59d6adf_5f7c10e5",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9822ce0_ec830b7c",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 7
@@ -175,6 +343,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355483d3_d8537da5",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9822ce0_ec830b7c",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +387,30 @@
     },
     {
       "key": {
+        "uuid": "0a8b20a9_b47da5e8",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a98b03f_727bee81",
+      "range": {
+        "startLine": 263,
+        "startChar": 37,
+        "endLine": 263,
+        "endChar": 53
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95c57317_c0c1ed03",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 7
@@ -218,6 +428,24 @@
     },
     {
       "key": {
+        "uuid": "b2974a1e_105b363b",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c57317_c0c1ed03",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fa9c79c_903e111f",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 7
@@ -229,6 +457,30 @@
       "writtenOn": "2020-01-22T16:08:35Z",
       "side": 1,
       "message": "I think we should find a better name here. What about \"StartStreamingCompilation\"?",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 25
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d923a0_0c2bfdb9",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done. But maybe something like \"GetStreamingCompilationOwnership\" is more explicit about what the return value means?",
+      "parentUuid": "5fa9c79c_903e111f",
       "range": {
         "startLine": 280,
         "startChar": 7,
@@ -258,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "b77ee6a9_c5027a72",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "becc9063_7fc82dab",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cc23006_8e060194",
         "filename": "test/cctest/wasm/test-compilation-cache.cc",
         "patchSetId": 7
@@ -272,6 +542,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c559208_b036fcce",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cc23006_8e060194",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -298,6 +586,30 @@
     },
     {
       "key": {
+        "uuid": "faf68bbc_c12c9ce6",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d903c38_3892d312",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2ff75b6_b9c5ec0e",
         "filename": "test/cctest/wasm/test-compilation-cache.cc",
         "patchSetId": 7
@@ -315,6 +627,24 @@
     },
     {
       "key": {
+        "uuid": "eb7c6cf3_915bba96",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ff75b6_b9c5ec0e",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee9cc306_6a41ecb6",
         "filename": "test/cctest/wasm/test-compilation-cache.cc",
         "patchSetId": 7
@@ -329,6 +659,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488632a4_09787ca9",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T13:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9cc306_6a41ecb6",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
