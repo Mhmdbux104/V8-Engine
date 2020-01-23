@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5714ac36_0175cf2a",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "Do we have new formatting rules?",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2989cd9b_de1aa424",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "Maybe just call this file promise.tq?",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eff80d8_0ebbf818",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "Is this needed anywhere? If it\u0027s just for tests IMO we could remove it.",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bdcb52_65f6f1d1",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "Let\u0027s please hide this in an `internal` or `unsafe` namespace or so to avoid accidental use. Same with ZeroOutEmbedderOffsets, and AllocatePromiseReactionJobTask.",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a55c89a_5141a365",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "q: Is there a system behind all these different naming variants for constructor functions (New/Allocate/Init/Set)? I could imagine e.g. Allocate functions just returning the raw allocation and New functions additionally initializing the object, but I\u0027m not sure if that\u0027s the case?",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9200e061_ea10a247",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "nit: The microtask/jobTask naming is a bit weird, imo taskHeapObject as above would be better.",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eecf4305_b33c11c6",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "This is probably not transitioning, is it?",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e078bd_42cd0caf",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6016,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "The generated code may be slightly better if this were refactored to \n\n UnsignedLessThanOrEqual(\n  instance_type - FIRST_TYPE,\n  LAST_TYPE - FIRST_TYPE)\n\nIt won\u0027t matter much for this infrequently-used helper though, up to you.",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "613fde3f_15156aac",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-23T14:33:50Z",
+      "side": 1,
+      "message": "Nit: TNode instead of SloppyTNode please.",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
