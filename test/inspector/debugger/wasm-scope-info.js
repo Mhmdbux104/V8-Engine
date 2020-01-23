@@ -4,7 +4,7 @@
 
 // Disable Liftoff to get deterministic (non-existing) scope information for
 // compiled frames.
-// Flags: --no-liftoff
+// Flags: --no-liftoff --no-future
 
 let {session, contextGroup, Protocol} = InspectorTest.start(
     'Test retrieving scope information when pausing in wasm functions');

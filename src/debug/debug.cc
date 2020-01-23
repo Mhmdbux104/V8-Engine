@@ -776,6 +776,13 @@ void Debug::RemoveBreakpointForWasmScript(Handle<Script> script, int id) {
   }
 }
 
+void Debug::TierDownWasmModule(Handle<Script> script) {
+  if (script->type() == Script::TYPE_WASM && FLAG_liftoff &&
+      FLAG_wasm_tier_up) {
+    WasmScript::TierDown(script, isolate_);
+  }
+}
+
 // Clear out all the debug break code.
 void Debug::ClearAllBreakPoints() {
   ClearAllDebugInfos([=](Handle<DebugInfo> info) {
@@ -1944,6 +1951,7 @@ void Debug::ProcessCompileEvent(bool has_compile_error, Handle<Script> script) {
     return;
   }
   if (!debug_delegate_) return;
+
   SuppressDebug while_processing(this);
   DebugScope debug_scope(this);
   HandleScope scope(isolate_);

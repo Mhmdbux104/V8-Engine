@@ -9639,6 +9639,12 @@ void debug::Script::RemoveWasmBreakpoint(debug::BreakpointId id) {
   isolate->debug()->RemoveBreakpointForWasmScript(script, id);
 }
 
+void debug::Script::TierDownWasmModule() {
+  i::Handle<i::Script> script = Utils::OpenHandle(this);
+  i::Isolate* isolate = script->GetIsolate();
+  isolate->debug()->TierDownWasmModule(script);
+}
+
 void debug::RemoveBreakpoint(Isolate* v8_isolate, BreakpointId id) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::HandleScope handle_scope(isolate);
