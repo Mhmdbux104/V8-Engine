@@ -9813,6 +9813,7 @@ void debug::SetDebugDelegate(Isolate* v8_isolate,
                              debug::DebugDelegate* delegate) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->debug()->SetDebugDelegate(delegate);
+  isolate->wasm_engine()->TierDownAllModulesPerIsolate(isolate);
 }
 
 void debug::SetAsyncEventDelegate(Isolate* v8_isolate,
