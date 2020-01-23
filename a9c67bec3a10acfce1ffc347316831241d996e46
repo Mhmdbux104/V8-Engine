@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1f84339_560e001d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9773,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-23T04:44:37Z",
+      "side": 1,
+      "message": "I think there are 2 cases when Debugger is enabled:\n- Compilation is not done yet so wasm scripts are not yet available.\n- Compilation is completed and wasm scripts are available.\n\nIf I put \u0027tier down to Liftoff\u0027 in DidSourceParse then it would cover both cases.",
+      "parentUuid": "793569a0_ee386c6c",
+      "revId": "a9c67bec3a10acfce1ffc347316831241d996e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6c4ade_54884d94",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "96fedaa9_a88c279c",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-23T04:44:37Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "cb6c4ade_54884d94",
+      "revId": "a9c67bec3a10acfce1ffc347316831241d996e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "174c1199_0e841a23",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "a9c67bec3a10acfce1ffc347316831241d996e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ccb6a4_31db67a5",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-23T04:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174c1199_0e841a23",
+      "revId": "a9c67bec3a10acfce1ffc347316831241d996e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

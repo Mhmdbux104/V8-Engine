@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63666b07_afbc6206",
+        "filename": "test/inspector/debugger/wasm-anyref-global.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-23T04:44:37Z",
+      "side": 1,
+      "message": "with this change, this test is hanging without \u0027no-liftoff\u0027. I need to investigate more.",
+      "revId": "ee8f3920774e5bf8faf36a80ed96298f7dbe99d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
