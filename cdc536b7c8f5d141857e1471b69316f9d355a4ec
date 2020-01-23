@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c3635cb_c6e40cd4",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T08:05:25Z",
+      "side": 1,
+      "message": "I would have thought that we want to do this independent of the flags. Liftoff will soon be enabled on all platforms anyway, and even if it is not we would want to force Liftoff for debugging.",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81fbb4c9_a31a79b0",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T08:05:25Z",
+      "side": 1,
+      "message": "I wonder if this is the right place to put this. If the debugger is enabled while new modules are being compiled, we would baseline-compile them, start tiering up, then the debugger comes along and tells us to tier down again. The tier-up jobs would already be running, and we don\u0027t currently stop them, we just ignore their results.\n\nWhat if we put the \"tier down all modules per isolate\" logic in the WasmEngine? It already knows the set of NativeModules per isolate, and can just tier down all of them when the debugger gets enabled. Additionally, it would store a flag per isolate whether new modules should be kept in tiered-down state from the beginning.\n\nWDYT?",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce3cabe_21893fe0",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T08:05:25Z",
+      "side": 1,
+      "message": "This comment is only partially true. We might either be in the process of tiering down, or we already tiered down completely.\nI would propose to just drop it.",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd26da6_1f98a6a9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T08:05:25Z",
+      "side": 1,
+      "message": "nit: no braces, this can go in one line.",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "733fcc23_3d2d98a1",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 5
@@ -13,6 +81,24 @@
       "writtenOn": "2020-01-23T07:00:07Z",
       "side": 1,
       "message": "with this change and future variants on arm, it seems to turn on liftoff?",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef61488_db171c6e",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T08:05:25Z",
+      "side": 1,
+      "message": "Yes, --future implies --liftoff on platforms where liftoff is not enabled by default yet.\n\nWhy do we need to disable liftoff here? Liftoff inspection support is complete, so with this CL we should be able to drop all the --no-liftoff and --liftoff flags for the wasm debugging tests, and still get fully inspectable stack traces.\nIf this still causes problems I am fine though to remove the flags in a later CL and fix remaining issues.",
+      "parentUuid": "733fcc23_3d2d98a1",
       "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
