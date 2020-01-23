@@ -2370,6 +2370,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "race",
                                  Builtins::kPromiseRace, 1, true);
 
+    InstallFunctionWithBuiltinId(isolate_, promise_fun, "any",
+                                 Builtins::kPromiseAny, 1, true);
+
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "resolve",
                                  Builtins::kPromiseResolveTrampoline, 1, true);
 
@@ -2468,6 +2471,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           isolate_, Builtins::kPromiseAllResolveElementClosure,
           factory->empty_string(), 1);
       native_context()->set_promise_all_resolve_element_shared_fun(*info);
+    }
+
+    {
+      Handle<SharedFunctionInfo> info = SimpleCreateSharedFunctionInfo(
+          isolate_, Builtins::kPromiseAnyRejectElementClosure,
+          factory->empty_string(), 1);
+      native_context()->set_promise_any_reject_element_shared_fun(*info);
     }
 
     // Force the Promise constructor to fast properties, so that we can use the
@@ -2748,6 +2758,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                  Context::URI_ERROR_FUNCTION_INDEX);
     InstallMakeError(isolate_, Builtins::kMakeURIError,
                      Context::MAKE_URI_ERROR_INDEX);
+  }
+
+  {  // -- A g g r e g a t e E r r o r
+    InstallError(isolate_, global, factory->AggregateError_string(),
+                 Context::AGGREGATE_ERROR_FUNCTION_INDEX);
+    InstallMakeError(isolate_, Builtins::kMakeAggregateError,
+                     Context::MAKE_AGGREGATE_ERROR_INDEX);
   }
 
   {  // -- C o m p i l e E r r o r
