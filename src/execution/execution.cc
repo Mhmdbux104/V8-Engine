@@ -287,6 +287,12 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
 
     // Set up a ScriptContext when running scripts that need it.
     if (function->shared().needs_script_context()) {
+      // Creating a script context is a side effect, so abort if that's not
+      // allowed.
+      if (isolate->debug_execution_mode() == DebugInfo::kSideEffects) {
+        isolate->TerminateExecution();
+        return MaybeHandle<Object>();
+      }
       Handle<Context> context;
       if (!NewScriptContext(isolate, function).ToHandle(&context)) {
         if (params.message_handling == Execution::MessageHandling::kReport) {
