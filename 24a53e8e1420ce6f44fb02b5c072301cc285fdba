@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d732784a_70d1e8b6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T15:09:27Z",
+      "side": 1,
+      "message": "I can look into it, it definitely looks like they are not used much, or could be replaced with uses of the native module\u0027s bytes instead.",
+      "parentUuid": "801c6f9b_248c605a",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b593305c_1613834c",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "writtenOn": "2020-01-23T14:03:39Z",
       "side": 1,
       "message": "Oh, I thought I had commented on this block of code already. Looks like I did not send this. This looks overly complex, and it\u0027s hard to see why exactly we have to do all these steps in this order.\nWould it make sense to move parts of this out to a helper function? Can we reuse the \"look up cache, otherwise create native module\" logic in other parts?\n\nPlease look at this code again and try to simplify it. We shouldn\u0027t need two calls to UpdateNativeModuleCache. Maybe we can handle the \"no code section\" first, and then just fall through to the common logic?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f37ca37_711bad0c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T15:09:27Z",
+      "side": 1,
+      "message": "Ack, I will take a look.",
+      "parentUuid": "b593305c_1613834c",
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +158,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408e8829_75ff0a1b",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T15:09:27Z",
+      "side": 1,
+      "message": "Oh I see, I misunderstood. Done.",
+      "parentUuid": "556471f5_1bc168b9",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -242,6 +296,24 @@
       "side": 1,
       "message": "I was basically thinking about not storing it in so many different places, maybe not even in the NativeModule. Instead, we could compute it whenever we need it. Only the cache key would still store it.\nDo you think that would cause performance problems?",
       "parentUuid": "189945c9_20b13996",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bd58e9_49535da3",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T15:09:27Z",
+      "side": 1,
+      "message": "At least hashing the full bytes seems expensive, but I don\u0027t know how large the \"prefix\" can typically get in comparison. If it is not even stored in the NativeModule we would have to compute it at least three times for each module (get, update, erase).\nI don\u0027t mind landing the simpler version first though, and I can investigate performance later.",
+      "parentUuid": "88856360_5856f878",
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -776,6 +848,24 @@
     },
     {
       "key": {
+        "uuid": "64c21084_71b7a3e9",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T15:09:27Z",
+      "side": 1,
+      "message": "Yes, search and replace mistake... reverted.",
+      "parentUuid": "3f49078a_a7b1e0e6",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee9cc306_6a41ecb6",
         "filename": "test/cctest/wasm/test-compilation-cache.cc",
         "patchSetId": 7
@@ -826,6 +916,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a5fefc_14a1bba0",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-23T15:09:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4d8509_7e1d6e14",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
