@@ -37,6 +37,41 @@
     },
     {
       "key": {
+        "uuid": "801c6f9b_248c605a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "Ah, that makes sense. The comment definitely helps.\nI am still wondering who actually uses these wire bytes. Do you think this is something we can clean up in a follow-up CL?",
+      "parentUuid": "13f8fa78_de8fade8",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b593305c_1613834c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "Oh, I thought I had commented on this block of code already. Looks like I did not send this. This looks overly complex, and it\u0027s hard to see why exactly we have to do all these steps in this order.\nWould it make sense to move parts of this out to a helper function? Can we reuse the \"look up cache, otherwise create native module\" logic in other parts?\n\nPlease look at this code again and try to simplify it. We shouldn\u0027t need two calls to UpdateNativeModuleCache. Maybe we can handle the \"no code section\" first, and then just fall through to the common logic?",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb826db8_35e49add",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 7
@@ -66,6 +101,24 @@
       "side": 1,
       "message": "We have the {AsyncCompileJob::prefix_hash_} field but we still need to set {NativeModule::prefix_hash_}. The former is used to compute the running hash before the native module is created, and the latter is used by {NativeModuleCache::Update} and {NativeModuleCache::Erase} to construct the cache key.",
       "parentUuid": "fb826db8_35e49add",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "556471f5_1bc168b9",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "In both cases I find below, we pass \"job_-\u003eprefix_hash_\" to this method. In that case, the method could just read the field itself. If we ever want to pass something else, we could just set the field before calling \"CreateNativeModule\", no?",
+      "parentUuid": "10f2c140_3ac96227",
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -171,6 +224,24 @@
       "side": 1,
       "message": "Added the SLOW_DCHECK.\nIn case of a cache miss, the caller has to compute the prefix hash anyway to set the {NativeModule::prefix_hash_} field, so we might as well compute it before and pass it to the cache.\nOtherwise we could also make the cache responsible for creating the native module, so that it can set the field itself. This would increase the complexity of this class, but would avoid exposing the prefix hash to the pipeline for non-streaming compilation.",
       "parentUuid": "30939b07_3cfde8e4",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88856360_5856f878",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "I was basically thinking about not storing it in so many different places, maybe not even in the NativeModule. Instead, we could compute it whenever we need it. Only the cache key would still store it.\nDo you think that would cause performance problems?",
+      "parentUuid": "189945c9_20b13996",
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -291,6 +362,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cabf4a7a_0b4f5688",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "f23eba3a_80a33bf3",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -493,6 +582,30 @@
     },
     {
       "key": {
+        "uuid": "96387f4c_7f1271de",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "46d923a0_0c2bfdb9",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 25
+      },
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "becc9063_7fc82dab",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 7
@@ -645,6 +758,24 @@
     },
     {
       "key": {
+        "uuid": "3f49078a_a7b1e0e6",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "I think replacing the word \"prefix\" by \"kPrefix\" in this comment was a mistake?",
+      "parentUuid": "eb7c6cf3_915bba96",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee9cc306_6a41ecb6",
         "filename": "test/cctest/wasm/test-compilation-cache.cc",
         "patchSetId": 7
@@ -677,6 +808,24 @@
       "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4d8509_7e1d6e14",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-23T14:03:39Z",
+      "side": 1,
+      "message": "You should still make it constexpr (also the other constants).",
+      "parentUuid": "488632a4_09787ca9",
+      "revId": "24a53e8e1420ce6f44fb02b5c072301cc285fdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
