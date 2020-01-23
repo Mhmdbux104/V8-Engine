@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb9fce58_32fccc91",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-23T17:11:10Z",
+      "side": 1,
+      "message": "To remove elements other than the front one, task_queue_ was changed to use std::deque directly instead of the std::queue adapter. std::deque doesn\u0027t have a pop, only pop_front and pop_back. 😊\n\n(The std::queue adapter is very limited. It doesn\u0027t really support anything other than push/pop/front AFAICT.)",
+      "parentUuid": "8d624c50_9d1b8655",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "7e0ac988593e115291eb103a7810539accdd388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7316f0b2_cd49bc6c",
         "filename": "src/libplatform/default-foreground-task-runner.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "66f2af38_48290df2",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-23T17:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7316f0b2_cd49bc6c",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 36
+      },
+      "revId": "7e0ac988593e115291eb103a7810539accdd388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8543135d_382dbe4a",
         "filename": "src/libplatform/default-foreground-task-runner.h",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-23T13:36:18Z",
       "side": 1,
       "message": "Can you use DISALLOW_COPY_AND_ASSIGN(Scope)?  We usually do it in the private part.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "7e0ac988593e115291eb103a7810539accdd388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d474b464_7f1b2289",
+        "filename": "src/libplatform/default-foreground-task-runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-23T17:11:10Z",
+      "side": 1,
+      "message": "Will move to private.\n\nI\u0027m using \u003d delete because of the guidance that DISALLOW_COPY_AND_ASSIGN is deprecated: https://chromium.googlesource.com/chromium/src/+/e8b56394f11b65a23eb36bbc164b8a09052ae983",
+      "parentUuid": "8543135d_382dbe4a",
       "range": {
         "startLine": 27,
         "startChar": 4,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fa5a1905_923a65c8",
+        "filename": "src/libplatform/default-foreground-task-runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-23T17:11:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aab5cd49_32b072c9",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "7e0ac988593e115291eb103a7810539accdd388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56950bd7_442f98ca",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "7e0ac988593e115291eb103a7810539accdd388a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0583f92_f11c5581",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-23T17:11:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56950bd7_442f98ca",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 34
+      },
+      "revId": "7e0ac988593e115291eb103a7810539accdd388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0d2059d7_21801681",
+        "filename": "test/unittests/libplatform/default-platform-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-23T17:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b1436b_a7f1bcd5",
+      "range": {
+        "startLine": 119,
+        "startChar": 48,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "revId": "7e0ac988593e115291eb103a7810539accdd388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81b2bb01_59f0de5f",
         "filename": "test/unittests/libplatform/default-platform-unittest.cc",
         "patchSetId": 4
@@ -151,6 +295,24 @@
       "writtenOn": "2020-01-23T13:36:18Z",
       "side": 1,
       "message": "Could you also add a test which actually nests the message loop and ensure that the non-nestable tasks don\u0027t run while it\u0027s nested?  I guess something like a test which itself pumps the message loop would provide nesting of the task runner.",
+      "revId": "7e0ac988593e115291eb103a7810539accdd388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf8a049_1fa19342",
+        "filename": "test/unittests/libplatform/default-platform-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-23T17:11:10Z",
+      "side": 1,
+      "message": "Yep, that is this test. Line 134 is the nested call to PumpMessageLoop. Line 139 is the first pump, which runs task1. Then task1\u0027s mock Run() method, via the closure passed to WillOnce, calls PumpMessageLoop in a nested fashion. That\u0027s why the test runs task1, task3, task2, task4, even though the queuing order is task1, task2, task3, task4.",
+      "parentUuid": "81b2bb01_59f0de5f",
       "revId": "7e0ac988593e115291eb103a7810539accdd388a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
