@@ -494,6 +494,18 @@ void WasmEngine::RecompileAllFunctions(Isolate* isolate,
   RecompileNativeModule(isolate, native_module, tier);
 }
 
+void WasmEngine::TierDownAllModulesPerIsolate(Isolate* isolate) {
+  std::set<NativeModule*> native_modules = GetNativeModules(isolate);
+  for (auto* native_module : native_modules) {
+    native_module->TierDown(isolate);
+  }
+}
+
+std::set<NativeModule*> WasmEngine::GetNativeModules(Isolate* isolate) {
+  base::MutexGuard lock(&mutex_);
+  return isolates_[isolate]->native_modules;
+}
+
 std::shared_ptr<NativeModule> WasmEngine::ExportNativeModule(
     Handle<WasmModuleObject> module_object) {
   return module_object->shared_native_module();

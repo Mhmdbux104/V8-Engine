@@ -1707,7 +1707,7 @@ class AsyncCompileJob::CompilationStateCallback {
         }
         break;
       case CompilationEvent::kFinishedRecompilation:
-        break;
+        return;
       default:
         UNREACHABLE();
     }
