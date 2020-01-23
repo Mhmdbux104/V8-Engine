@@ -620,8 +620,9 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
       CreateWasmScript(isolate, wire_bytes, VectorOf(module->source_map_url),
                        module->name, source_url);
 
-  auto shared_native_module =
-      wasm_engine->MaybeGetNativeModule(module->origin, wire_bytes_vec);
+  size_t prefix_hash = NativeModuleCache::PrefixHash(wire_bytes_vec);
+  auto shared_native_module = wasm_engine->MaybeGetNativeModule(
+      module->origin, wire_bytes_vec, prefix_hash);
   if (shared_native_module == nullptr) {
     const bool kIncludeLiftoff = false;
     size_t code_size_estimate =
@@ -631,13 +632,14 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
         isolate, enabled_features, std::move(module), code_size_estimate);
     shared_native_module->SetWireBytes(
         OwnedVector<uint8_t>::Of(wire_bytes_vec));
+    shared_native_module->set_module_cache_prefix_hash(prefix_hash);
 
     NativeModuleDeserializer deserializer(shared_native_module.get());
     WasmCodeRefScope wasm_code_ref_scope;
 
     Reader reader(data + WasmSerializer::kHeaderSize);
     bool error = !deserializer.Read(&reader);
-    wasm_engine->UpdateNativeModuleCache(shared_native_module, error);
+    wasm_engine->UpdateNativeModuleCache(error, &shared_native_module);
     if (error) return {};
   }
 
