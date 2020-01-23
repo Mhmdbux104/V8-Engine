@@ -145,7 +145,7 @@ class AsyncCompileJob {
   }
 
   void CreateNativeModule(std::shared_ptr<const WasmModule> module,
-                          size_t code_size_estimate);
+                          size_t code_size_estimate, size_t prefix_hash);
   void PrepareRuntimeObjects();
 
   void FinishCompile();
@@ -224,6 +224,11 @@ class AsyncCompileJob {
   // compilation. The AsyncCompileJob does not actively use the
   // StreamingDecoder.
   std::shared_ptr<StreamingDecoder> stream_;
+
+  // Hash of the wire bytes up to code section size, but excluding the code
+  // section itself. Used by the {NativeModuleCache} to detect potential
+  // duplicate modules.
+  size_t prefix_hash_;
 };
 
 }  // namespace wasm

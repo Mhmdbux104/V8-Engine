@@ -570,6 +570,15 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Get or create the debug info for this NativeModule.
   DebugInfo* GetDebugInfo();
 
+  // Hash of the module bytes up to code section length. Used by streaming
+  // compilation and {NativeModuleCache} to detect known prefixes, and delay
+  // compilation until all the bytes are available. Most likely, the full bytes
+  // are identical and we can just get a native module from the cache.
+  size_t module_cache_prefix_hash() const { return module_cache_prefix_hash_; }
+  void set_module_cache_prefix_hash(size_t hash) {
+    module_cache_prefix_hash_ = hash;
+  }
+
  private:
   friend class WasmCode;
   friend class WasmCodeAllocator;
@@ -709,6 +718,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   int modification_scope_depth_ = 0;
   UseTrapHandler use_trap_handler_ = kNoTrapHandler;
   bool lazy_compile_frozen_ = false;
+  size_t module_cache_prefix_hash_;
 
   DISALLOW_COPY_AND_ASSIGN(NativeModule);
 };
