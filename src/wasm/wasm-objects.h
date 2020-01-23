@@ -889,6 +889,8 @@ class WasmDebugInfo : public Struct {
 
 class WasmScript : public AllStatic {
  public:
+  // Tier down wasm module in this script.
+  V8_EXPORT_PRIVATE static void TierDown(Handle<Script>, Isolate* isolate);
   // Set a breakpoint on the given byte position inside the given module.
   // This will affect all live and future instances of the module.
   // The passed position might be modified to point to the next breakable

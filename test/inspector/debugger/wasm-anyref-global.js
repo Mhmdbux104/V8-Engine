@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-anyref
+// Flags: --experimental-wasm-anyref --no-future --no-liftoff
 
 let {session, contextGroup, Protocol} =
     InspectorTest.start('Test wasm scope information with anyref globals');

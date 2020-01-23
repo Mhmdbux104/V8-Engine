@@ -351,4 +351,9 @@ void V8DebuggerScript::removeWasmBreakpoint(int id) {
   script()->RemoveWasmBreakpoint(id);
 }
 
+void V8DebuggerScript::tierDownWasmModule() {
+  v8::HandleScope scope(m_isolate);
+  script()->TierDownWasmModule();
+}
+
 }  // namespace v8_inspector

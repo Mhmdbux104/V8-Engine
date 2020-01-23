@@ -936,6 +936,11 @@ int FindNextBreakablePosition(wasm::NativeModule* native_module, int func_index,
 }  // namespace
 
 // static
+void WasmScript::TierDown(Handle<Script> script, Isolate* isolate) {
+  script->wasm_native_module()->TierDown(isolate);
+}
+
+// static
 bool WasmScript::SetBreakPoint(Handle<Script> script, int* position,
                                Handle<BreakPoint> break_point) {
   // Find the function for this breakpoint.
