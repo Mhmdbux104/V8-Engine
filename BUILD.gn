@@ -4091,6 +4091,7 @@ group("gn_all") {
     ":v8_fuzzers",
     ":v8_hello_world",
     ":v8_sample_process",
+    ":v8_wasm_precompile",
     "test:gn_all",
     "tools:gn_all",
   ]
@@ -4344,6 +4345,19 @@ if (want_v8_shell) {
       "//build/win:default_exe_manifest",
     ]
   }
+}
+
+v8_executable("v8_wasm_precompile") {
+  sources = [ "src/wasm/precompile.cc" ]
+
+  configs = [
+    # Note: don't use :internal_config here because this target will get
+    # the :external_config applied to it by virtue of depending on :v8, and
+    # you can't have both applied to the same target.
+    ":internal_config_base",
+  ]
+
+  deps = [ ":wee8" ]
 }
 
 template("v8_fuzzer") {
