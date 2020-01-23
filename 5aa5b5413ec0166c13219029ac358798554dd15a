@@ -52,6 +52,24 @@
       "revId": "5aa5b5413ec0166c13219029ac358798554dd15a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ce57d4_c8335040",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-23T13:01:33Z",
+      "side": 1,
+      "message": "Great suggestion!",
+      "parentUuid": "664fb39d_a14e95e1",
+      "revId": "5aa5b5413ec0166c13219029ac358798554dd15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
