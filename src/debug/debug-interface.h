@@ -158,6 +158,7 @@ class V8_EXPORT_PRIVATE Script {
   bool SetBreakpoint(v8::Local<v8::String> condition, debug::Location* location,
                      BreakpointId* id) const;
   void RemoveWasmBreakpoint(BreakpointId id);
+  void TierDownWasmModule();
   bool SetBreakpointOnScriptEntry(BreakpointId* id) const;
 };
 
