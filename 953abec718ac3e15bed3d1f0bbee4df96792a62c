@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "18f7cfe1_402cb9e6",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "I guess? I think its possible \u0027git cl format\u0027 accidentally introduced the more verbose style in an earlier cl, and this \u0027fixes\u0027 it.",
+      "parentUuid": "5714ac36_0175cf2a",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2989cd9b_de1aa424",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-23T14:33:50Z",
       "side": 1,
       "message": "Maybe just call this file promise.tq?",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de161112_a8802ce0",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "I can\u0027t, promise.tq already exists in src/objects. promise-util(s)?",
+      "parentUuid": "2989cd9b_de1aa424",
       "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4d9e65e0_4aee3f46",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "Do you mind if we leave it for now? I admit its not adding much test coverage, but perhaps lets not rock any boats?\n\nIts your call, if you have strong feelings I can remove it.",
+      "parentUuid": "0eff80d8_0ebbf818",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61bdcb52_65f6f1d1",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becff4f5_144ee8f0",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bdcb52_65f6f1d1",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5bccd889_16029529",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "No, there isn\u0027t. I agree we should standardize these names. I think you are right that \u0027allocate\u0027 should refer to the raw allocation, and New should initialize, ala a constructor.\n\nI will make sure that understanding is reflected in the code.",
+      "parentUuid": "1a55c89a_5141a365",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9200e061_ea10a247",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 9
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "156a9fa4_d8f58a71",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9200e061_ea10a247",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eecf4305_b33c11c6",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 9
@@ -115,6 +223,24 @@
       "writtenOn": "2020-01-23T14:33:50Z",
       "side": 1,
       "message": "This is probably not transitioning, is it?",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8251b31_7fa8a1ec",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "It can call into the runtime though unfortunately. I\u0027m not positive that AllowDynamicFunction can re-enter JS, but maybe its just safer to leave this as transitioning unless we are sure? Thoughts?",
+      "parentUuid": "eecf4305_b33c11c6",
       "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "6762a3ba_b89fe5fb",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6016,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e078bd_42cd0caf",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "613fde3f_15156aac",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 9
@@ -152,6 +296,24 @@
       "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7cab89_fd927530",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1358537
+      },
+      "writtenOn": "2020-01-23T16:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613fde3f_15156aac",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
