@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "733fcc23_3d2d98a1",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-23T07:00:07Z",
+      "side": 1,
+      "message": "with this change and future variants on arm, it seems to turn on liftoff?",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
