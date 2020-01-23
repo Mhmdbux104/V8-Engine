@@ -6010,6 +6010,16 @@ TNode<BoolT> CodeStubAssembler::IsPromiseReaction(
   return HasInstanceType(object, PROMISE_REACTION_TYPE);
 }
 
+TNode<BoolT> CodeStubAssembler::IsPromiseReactionJobTask(
+    SloppyTNode<HeapObject> object) {
+  TNode<Uint16T> instance_type = LoadInstanceType(object);
+  return UncheckedCast<BoolT>(Word32And(
+      Int32GreaterThanOrEqual(
+          instance_type, Int32Constant(FIRST_PROMISE_REACTION_JOB_TASK_TYPE)),
+      Int32LessThanOrEqual(
+          instance_type, Int32Constant(LAST_PROMISE_REACTION_JOB_TASK_TYPE))));
+}
+
 TNode<BoolT> CodeStubAssembler::IsPromiseRejectReactionJobTask(
     SloppyTNode<HeapObject> object) {
   return HasInstanceType(object, PROMISE_REJECT_REACTION_JOB_TASK_TYPE);
