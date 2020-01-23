@@ -1402,6 +1402,12 @@ bool V8DebuggerAgentImpl::isPaused() const {
 void V8DebuggerAgentImpl::didParseSource(
     std::unique_ptr<V8DebuggerScript> script, bool success) {
   v8::HandleScope handles(m_isolate);
+
+  // Tier down wasm script.
+  if (success) {
+    script->tierDownWasmModule();
+  }
+
   if (!success) {
     DCHECK(!script->isSourceLoadedLazily());
     String16 scriptSource = script->source(0);
