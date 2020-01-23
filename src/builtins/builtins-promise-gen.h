@@ -35,7 +35,8 @@ class V8_EXPORT_PRIVATE PromiseBuiltinsAssembler : public CodeStubAssembler {
                                            TNode<Object> result);
 
   TNode<PromiseReaction> AllocatePromiseReaction(
-      TNode<Object> next, TNode<HeapObject> promise_or_capability,
+      TNode<Context> context, TNode<Object> next,
+      TNode<HeapObject> promise_or_capability,
       TNode<HeapObject> fulfill_handler, TNode<HeapObject> reject_handler);
 
   TNode<PromiseReactionJobTask> AllocatePromiseReactionJobTask(
