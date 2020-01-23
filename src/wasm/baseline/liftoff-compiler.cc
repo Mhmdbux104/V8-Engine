@@ -2177,10 +2177,23 @@ class LiftoffCompiler {
                           const Value args[]) {
     unsupported(decoder, kTailCall, "return_call_indirect");
   }
+
   void SimdOp(FullDecoder* decoder, WasmOpcode opcode, Vector<Value> args,
               Value* result) {
-    unsupported(decoder, kSimd, "simd");
+    // TODO(zhin): We only support f32x4.splat for now
+    if (opcode != WasmOpcode::kExprF32x4Splat) {
+      unsupported(decoder, kSimd, "simd");
+    }
+    static constexpr RegClass src_rc = reg_class_for(kWasmF32);
+    static constexpr RegClass result_rc = reg_class_for(kWasmS128);
+    LiftoffRegister src = __ PopToRegister();
+    LiftoffRegister dst = src_rc == result_rc
+                              ? __ GetUnusedRegister(result_rc, {src})
+                              : __ GetUnusedRegister(result_rc);
+    __ emit_f32x4_splat(dst, src);
+    __ PushRegister(kWasmS128, dst);
   }
+
   void SimdLaneOp(FullDecoder* decoder, WasmOpcode opcode,
                   const SimdLaneImmediate<validate>& imm,
                   const Vector<Value> inputs, Value* result) {
