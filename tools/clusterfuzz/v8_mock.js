@@ -139,3 +139,29 @@ Object.defineProperty(
     }
   };
 })();
+
+// Mock Function and replace some natives used to inquire internal state.
+(function () {
+  let blacklistedNatives = new RegExp(
+      "%Get\\w+|%Is\\w+|%Has\\w+|%Have\\w+", "g");
+  let nopFunctionText = "(function(...args) { return 0; })";
+  let origFunction = Function;
+  let constructFunction = function(...args) {
+    if (args.length > 0) {
+      let funBody = args[args.length - 1];
+      if (typeof funBody === 'string' || funBody instanceof String) {
+        funBody = funBody.replace(blacklistedNatives, nopFunctionText);
+      }
+      args[args.length - 1] = funBody;
+    }
+    return new origFunction(...args);
+  }
+
+  var handler = {
+    construct: function (target, args, newTarget) {
+      return constructFunction(...args);
+    },
+  }
+
+  Function = new Proxy(Function, handler);
+})();
