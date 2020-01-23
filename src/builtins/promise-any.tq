@@ -1,0 +1,370 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/builtins/builtins-promise-gen.h'
+
+namespace promise {
+  extern enum PromiseAnyRejectElementContextSlots extends int31
+  constexpr 'PromiseBuiltins::PromiseAnyRejectElementContextSlots' {
+    kPromiseAnyRejectElementRemainingSlot,
+    kPromiseAnyRejectElementCapabilitySlot,
+    kPromiseAnyRejectElementErrorsArraySlot,
+    kPromiseAnyRejectElementLength
+  }
+  extern operator '[]=' macro StoreContextElement(
+      Context, constexpr PromiseAnyRejectElementContextSlots, Object): void;
+  extern operator '[]' macro LoadContextElement(
+      Context, constexpr PromiseAnyRejectElementContextSlots): Object;
+
+  extern transitioning macro MakeAggregateError(implicit context:
+                                                    Context)(JSArray): JSObject;
+
+  transitioning macro CreateAggregateError(implicit context: Context)(
+      _nativeContext: NativeContext, errorsArray: JSArray): JSObject {
+    return MakeAggregateError(errorsArray);
+  }
+
+  transitioning macro SetInJSArray(implicit context: Context)(
+      valuesArray: JSArray, index: intptr, value: Object): void {
+    // Check if we need to grow the [[ValuesArray]] to store {value} at {index}.
+    const elements = UnsafeCast<FixedArray>(valuesArray.elements);
+    const errorsLength = Convert<intptr>(valuesArray.length);
+    if (index < errorsLength) {
+      // The {index} is in bounds of the {values_array},
+      // just store the {value} and continue.
+      elements.objects[index] = value;
+    } else {
+      // Check if we need to grow the backing store.
+      const newLength = index + 1;
+      const elementsLength = elements.length_intptr;
+      if (index < elementsLength) {
+        // The {index} is within bounds of the {elements} backing store, so
+        // just store the {value} and update the "length" of the {values_array}.
+        valuesArray.length = Convert<Smi>(newLength);
+        elements.objects[index] = value;
+      } else
+        deferred {
+          // We need to grow the backing store to fit the {index} as well.
+          const newElementsLength = IntPtrMin(
+              CalculateNewElementsCapacity(newLength),
+              kPropertyArrayHashFieldMax + 1);
+          assert(index < newElementsLength);
+          assert(elementsLength < newElementsLength);
+          const newElements =
+              ExtractFixedArray(elements, 0, elementsLength, newElementsLength);
+          newElements.objects[index] = value;
+
+          // Update backing store and "length" on {values_array}.
+          valuesArray.elements = newElements;
+          valuesArray.length = Convert<Smi>(newLength);
+        }
+    }
+  }
+
+  // Creates the context used by all Promise.any reject element closures,
+  // together with the errors array. Since all closures for a single Promise.any
+  // call use the same context, we need to store the indices for the individual
+  // closures somewhere else (we put them into the identity hash field of the
+  // closures), and we also need to have a separate marker for when the closure
+  // was called already (we slap the native context onto the closure in that
+  // case to mark it's done).
+  transitioning macro CreatePromiseAnyRejectElementContext(implicit context:
+                                                               Context)(
+      capability: PromiseCapability, errorsArray: JSArray,
+      nativeContext: NativeContext): Context {
+    // TODO(bmeurer): Manually fold this into a single allocation.
+    const rejectContext = AllocateSyntheticFunctionContext(
+        nativeContext,
+        PromiseAnyRejectElementContextSlots::kPromiseAnyRejectElementLength);
+    rejectContext[PromiseAnyRejectElementContextSlots::
+                      kPromiseAnyRejectElementRemainingSlot] = SmiConstant(1);
+    rejectContext[PromiseAnyRejectElementContextSlots::
+                      kPromiseAnyRejectElementCapabilitySlot] = capability;
+    rejectContext[PromiseAnyRejectElementContextSlots::
+                      kPromiseAnyRejectElementErrorsArraySlot] = errorsArray;
+    return rejectContext;
+  }
+
+  macro CreatePromiseAnyRejectElementFunction(implicit context: Context)(
+      rejectElementContext: Context, index: Smi,
+      nativeContext: NativeContext): JSFunction {
+    assert(index > 0);
+    assert(index < kPropertyArrayHashFieldMax);
+
+    const map = UnsafeCast<Map>(
+        nativeContext
+            [NativeContextSlot::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX]);
+    const rejectInfo = UnsafeCast<SharedFunctionInfo>(
+        nativeContext
+            [NativeContextSlot::PROMISE_ANY_REJECT_ELEMENT_SHARED_FUN]);
+    const reject = AllocateFunctionWithMapAndContext(
+        map, rejectInfo, rejectElementContext);
+
+    assert(kPropertyArrayNoHashSentinel == 0);
+    reject.properties_or_hash = index;
+    return reject;
+  }
+
+  // https://tc39.es/proposal-promise-any/#sec-promise.any-reject-element-functions
+  transitioning javascript builtin
+  PromiseAnyRejectElementClosure(
+      js-implicit context: Context, receiver: JSAny,
+      target: JSFunction)(value: JSAny): JSAny {
+    // 1. Let F be the active function object.
+    // 2. Let alreadyCalled be F.[[AlreadyCalled]].
+    // 3. If alreadyCalled.[[Value]] is true, return undefined.
+    // We use the {function}s context as the marker to remember whether this
+    // resolve element closure was already called. It points to the resolve
+    // element context (which is a FunctionContext) until it was called the
+    // first time, in which case we make it point to the native context here
+    // to mark this resolve element closure as done.
+    if (IsNativeContext(context)) deferred {
+        return Undefined;
+      }
+
+    assert(
+        context.length ==
+        PromiseAnyRejectElementContextSlots::kPromiseAnyRejectElementLength);
+
+    // 4. Set alreadyCalled.[[Value]] to true.
+    const nativeContext = LoadNativeContext(context);
+    target.context = nativeContext;
+
+    // 5. Let index be F.[[Index]].
+    assert(kPropertyArrayNoHashSentinel == 0);
+    const identityHash =
+        LoadJSReceiverIdentityHash(target) otherwise unreachable;
+    assert(identityHash > 0);
+    const index = identityHash - 1;
+
+    // 6. Let errors be F.[[Errors]].
+    const errorsArray = UnsafeCast<JSArray>(
+        context[PromiseAnyRejectElementContextSlots::
+                    kPromiseAnyRejectElementErrorsArraySlot]);
+
+    // 7. Let promiseCapability be F.[[Capability]].
+    // 8. Let remainingElementsCount be F.[[RemainingElements]].
+    let remainingElementsCount =
+        UnsafeCast<Smi>(context[PromiseAnyRejectElementContextSlots::
+                                    kPromiseAnyRejectElementRemainingSlot]);
+
+    // 9. Set errors[index] to x.
+    SetInJSArray(errorsArray, index, value);
+
+    // 10. Set remainingElementsCount.[[Value]] to
+    // remainingElementsCount.[[Value]] - 1.
+    remainingElementsCount = remainingElementsCount - 1;
+    context[PromiseAnyRejectElementContextSlots::
+                kPromiseAnyRejectElementRemainingSlot] = remainingElementsCount;
+
+    // 11. If remainingElementsCount.[[Value]] is 0, then
+    if (remainingElementsCount == 0) {
+      //   a. Let error be a newly created AggregateError object.
+      //   b. Set error.[[AggregateErrors]] to errors.
+      const error = CreateAggregateError(nativeContext, errorsArray);
+
+      //   c. Return ? Call(promiseCapability.[[Reject]], undefined, « error »).
+      // Call(context, promise.reject, Undefined, error);
+      const capability = UnsafeCast<PromiseCapability>(
+          context[PromiseAnyRejectElementContextSlots::
+                      kPromiseAnyRejectElementCapabilitySlot]);
+      Call(context, UnsafeCast<Callable>(capability.reject), Undefined, error);
+    }
+
+    // 12. Return undefined.
+    return Undefined;
+  }
+
+  transitioning macro PerformPromiseAny(implicit context: Context)(
+      iteratorRecord: iterator::IteratorRecord, constructor: JSReceiver,
+      resultCapability: PromiseCapability): JSAny labels Reject(Object) {
+    // 1. Assert: ! IsConstructor(constructor) is true.
+    // 2. Assert: resultCapability is a PromiseCapability Record.
+    // assert(!Is<Constructor>(constructor));
+
+    // 3. Let errors be a new empty List.
+    const nativeContext = LoadNativeContext(context);
+    const arrayMap = UnsafeCast<Map>(
+        nativeContext[NativeContextSlot::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX]);
+    const errorsArray = AllocateJSArray(
+        ElementsKind::PACKED_ELEMENTS, arrayMap, IntPtrConstant(0),
+        SmiConstant(0));
+
+    // 4. Let remainingElementsCount be a new Record { [[Value]]: 1 }.
+    const rejectElementContext = CreatePromiseAnyRejectElementContext(
+        resultCapability, errorsArray, nativeContext);
+
+    // 5. Let index be 0.
+    //    (We subtract 1 in the PromiseAnyRejectElementClosure).
+    let index: Smi = 1;
+
+    // We can skip the "resolve" lookup on {constructor} if it's the
+    // Promise constructor and the Promise.resolve protector is intact,
+    // as that guards the lookup path for the "resolve" property on the
+    // Promise constructor.
+    let promiseResolveFunction: JSAny = Undefined;
+    if (!IsPromiseResolveLookupChainIntact(nativeContext, constructor))
+      deferred {
+        // 6. Let promiseResolve be ? Get(constructor, `"resolve"`).
+        const resolve = GetProperty(constructor, kResolveString);
+
+        // 7. If IsCallable(promiseResolve) is false, throw a
+        // TypeError exception.
+        promiseResolveFunction = Cast<Callable>(resolve)
+            otherwise ThrowTypeError(
+            MessageTemplate::kCalledNonCallable, 'resolve');
+      }
+
+    const fastIteratorResultMap = UnsafeCast<Map>(
+        nativeContext[NativeContextSlot::ITERATOR_RESULT_MAP_INDEX]);
+
+    // 8. Repeat,
+    try {
+      while (true) {
+        let nextValue: JSAny;
+        try {
+          // a. Let next be IteratorStep(iteratorRecord).
+          // b. If next is an abrupt completion, set iteratorRecord.[[Done]] to
+          // true. c. ReturnIfAbrupt(next). d. if next is false, then
+          const next: JSReceiver = iterator::IteratorStep(
+              iteratorRecord, fastIteratorResultMap) otherwise goto Done;
+
+          // e. Let nextValue be IteratorValue(next).
+          // f. If nextValue is an abrupt completion, set
+          // iteratorRecord.[[Done]] to true. g. ReturnIfAbrupt(nextValue).
+          nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+        } catch (e) {
+          goto Reject(e);
+        }
+
+        // h. Append undefined to errors.
+        SetInJSArray(errorsArray, SmiUntag(index - 1), Undefined);
+
+        // i. Let nextPromise be ? Call(constructor, promiseResolve, «
+        //    nextValue »).
+        const nextPromise = CallResolve(
+            UnsafeCast<Constructor>(constructor), promiseResolveFunction,
+            nextValue);
+
+        // j. Let steps be the algorithm steps defined in Promise.any Reject
+        // Element Functions. k. Let rejectElement be !
+        // CreateBuiltinFunction(steps, « [[AlreadyCalled]], [[Index]],
+        // [[Errors]], [[Capability]], [[RemainingElements]] »). l. Set
+        // rejectElement.[[AlreadyCalled]] to a new Record { [[Value]]: false }.
+        // m. Set rejectElement.[[Index]] to index.
+        // n. Set rejectElement.[[Errors]] to errors.
+        // o. Set rejectElement.[[Capability]] to resultCapability.
+        // p. Set rejectElement.[[RemainingElements]] to remainingElementsCount.
+        const rejectElement = CreatePromiseAnyRejectElementFunction(
+            rejectElementContext, index, nativeContext);
+
+        // q. Set remainingElementsCount.[[Value]] to
+        // remainingElementsCount.[[Value]] + 1.
+        const remainingElementsCount = UnsafeCast<Smi>(
+            rejectElementContext[PromiseAnyRejectElementContextSlots::
+                                     kPromiseAnyRejectElementRemainingSlot]);
+        rejectElementContext[PromiseAnyRejectElementContextSlots::
+                                 kPromiseAnyRejectElementRemainingSlot] =
+            remainingElementsCount + 1;
+
+        // r. Perform ? Invoke(nextPromise, "then", «
+        // resultCapability.[[Resolve]], rejectElement »).
+        const then = GetProperty(nextPromise, kThenString);
+        const thenResult = Call(
+            context, then, nextPromise,
+            UnsafeCast<JSAny>(resultCapability.resolve), rejectElement);
+
+        // s. Increase index by 1.
+        index += 1;
+
+        // For catch prediction, mark that rejections here are semantically
+        // handled by the combined Promise.
+        if (IsDebugActive() && !Is<JSPromise>(thenResult)) deferred {
+            SetPropertyStrict(
+                context, thenResult, kPromiseHandledBySymbol,
+                resultCapability.promise);
+          }
+      }
+    }
+    label Done {}
+
+    // (8.d)
+    //   i. Set iteratorRecord.[[Done]] to true.
+    //  ii. Set remainingElementsCount.[[Value]] to
+    //  remainingElementsCount.[[Value]] - 1.
+    let remainingElementsCount = UnsafeCast<Smi>(
+        rejectElementContext[PromiseAnyRejectElementContextSlots::
+                                 kPromiseAnyRejectElementRemainingSlot]);
+    remainingElementsCount -= 1;
+    rejectElementContext[PromiseAnyRejectElementContextSlots::
+                             kPromiseAnyRejectElementRemainingSlot] =
+        remainingElementsCount;
+
+    // iii. If remainingElementsCount.[[Value]] is 0, then
+    if (remainingElementsCount == 0) deferred {
+        // 1. Let error be a newly created AggregateError object.
+        // 2. Set error.[[AggregateErrors]] to errors.
+        const error = CreateAggregateError(nativeContext, errorsArray);
+
+        // error.aggregate_errors = errors;
+
+        // 3. Return ThrowCompletion(error).
+        goto Reject(error);
+      }
+    else {
+      // iv. Return resultCapability.[[Promise]].
+      return resultCapability.promise;
+    }
+  }
+
+  // https://tc39.es/proposal-promise-any/#sec-promise.any
+  transitioning javascript builtin
+  PromiseAny(js-implicit context: Context, receiver: JSAny)(iterable: JSAny):
+      JSAny {
+    // 1. Let C be the this value.
+    const receiver = Cast<JSReceiver>(receiver)
+        otherwise ThrowTypeError(
+        MessageTemplate::kCalledOnNonObject, 'Promise.any');
+
+    // 2. Let promiseCapability be ? NewPromiseCapability(C)
+    // Don't fire debugEvent so that forwarding the rejection through all does
+    // not trigger redundant ExceptionEvents
+    const capability = NewPromiseCapability(receiver, False);
+
+    // For catch prediction, don't treat the .then calls as handling it;
+    // instead, recurse outwards.
+    if (IsDebugActive()) deferred {
+        SetPropertyStrict(
+            context, capability.reject, kPromiseForwardingHandlerSymbol, True);
+      }
+
+    try {
+      let i: iterator::IteratorRecord;
+      try {
+        // 3. Let iteratorRecord be GetIterator(iterable).
+        // 4. IfAbruptRejectPromise(iteratorRecord, promiseCapability).
+        i = iterator::GetIterator(iterable);
+
+        // 5. Let result be PerformPromiseAny(iteratorRecord, C,
+        // promiseCapability).
+        // 6. If result is an abrupt completion, then
+        //   a. If iteratorRecord.[[Done]] is false, set result to
+        //   IteratorClose(iteratorRecord, result). b.
+        //   IfAbruptRejectPromise(result, promiseCapability).
+        // 7. Return Completion(result).
+        return PerformPromiseAny(i, receiver, capability) otherwise Reject;
+      } catch (e) deferred {
+        goto Reject(e);
+      }
+    }
+    label Reject(e: Object) deferred {
+      // Exception must be bound to a JS value.
+      assert(e != TheHole);
+      Call(
+          context, UnsafeCast<Callable>(capability.reject), Undefined,
+          UnsafeCast<JSAny>(e));
+      return capability.promise;
+    }
+  }
+}
