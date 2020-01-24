@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c8fd74a_d5ad1fcc",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-01-24T02:11:21Z",
+      "side": 1,
+      "message": "Hello, as we don\u0027t have liftoff enabled yet, this test case is failing even after adding a bailout under \"emit_f32x4_splat\", as checking for \"kLiftoff\" is enforced and we still fallback to TF.\n\nWhat would you suggest as a workaround in the meantime? will there be a lowering phase or we will need to add lowered instructions per opcode (similar to ia32)? or does the test need to be skipped?\n\nI was also wondering if all the rest of SIMD op codes are going to be ported here?",
+      "revId": "b110d4808b0dc037a3ab2307bf41bbfdee455d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
