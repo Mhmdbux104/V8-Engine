@@ -22,6 +22,30 @@
       "revId": "61178d9413316c3f88e48964c43d4a4c6f20c30e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff8deac_5d513149",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T12:04:12Z",
+      "side": 1,
+      "message": "Ack, removed.",
+      "parentUuid": "ff57a573_85ecd212",
+      "range": {
+        "startLine": 786,
+        "startChar": 2,
+        "endLine": 786,
+        "endChar": 36
+      },
+      "revId": "61178d9413316c3f88e48964c43d4a4c6f20c30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
