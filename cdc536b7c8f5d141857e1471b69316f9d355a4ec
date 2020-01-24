@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "054cc39e_95c0deb1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-24T00:06:41Z",
+      "side": 1,
+      "message": "yes, make sense",
+      "parentUuid": "3c3635cb_c6e40cd4",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81fbb4c9_a31a79b0",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0f1cd4_e66bc9a2",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-24T00:06:41Z",
+      "side": 1,
+      "message": "Great! I think your suggestions look much clearer.  I would defer \u0027store a flag per isolate\u0027 in this next CL if possible.",
+      "parentUuid": "81fbb4c9_a31a79b0",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5e97a992_0a00e40c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-24T00:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce3cabe_21893fe0",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd26da6_1f98a6a9",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1aa4b4d_a7d95f9d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-24T00:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd26da6_1f98a6a9",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -102,6 +174,24 @@
       "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a32a93_b909f076",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-01-24T00:06:41Z",
+      "side": 1,
+      "message": "Thanks. Will keep that in mind.",
+      "parentUuid": "2ef61488_db171c6e",
+      "revId": "cdc536b7c8f5d141857e1471b69316f9d355a4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
