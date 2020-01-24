@@ -539,6 +539,24 @@
     },
     {
       "key": {
+        "uuid": "611b007f_a47d5753",
+        "filename": "src/execution/pointer-authentication.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-24T11:11:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure on the benefit of making these inlined when the functions that call them aren\u0027t. For example, POINTER_AUTH_SIGN_PC_WITH_SP is the first line of FrameDescription::SetPc - it would be just as easy for an attacker to call FrameDescription::SetPc with crafted arguments as it would be to call a POINTER_AUTH_SIGN_PC_WITH_SP function with the right arguments. I think making these macros is just providing a false sense of security, the only real security would be to remove these entirely or embed the whitelist directly into these functions them self.\n\nGeorg, WDYT?",
+      "parentUuid": "6159adc7_682145b7",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aca18f12_95a6b84a",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 8
