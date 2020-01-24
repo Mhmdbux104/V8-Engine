@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff57a573_85ecd212",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-24T11:10:52Z",
+      "side": 1,
+      "message": "nit: this comment doesn\u0027t really add any information. Keep it if you like it, but I also wouldn\u0027t mind dropping it :-)",
+      "range": {
+        "startLine": 786,
+        "startChar": 2,
+        "endLine": 786,
+        "endChar": 36
+      },
+      "revId": "61178d9413316c3f88e48964c43d4a4c6f20c30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
