@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfd60f2d_5dfd2028",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T08:29:15Z",
+      "side": 1,
+      "message": "Thanks for this fix. This will probably fix the flake we are sometimes seeing on the tree.",
+      "revId": "9b74ff050701fcba49e0b0f193de936a94a47ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af77acfd_6c60c6ac",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T08:29:15Z",
+      "side": 1,
+      "message": "Is there any user of this API (the \"GetNativeModules\")? Otherwise please don\u0027t expose it publicly.\nJust create the copy inside of the tier down method, and ideally make the copy a std::vector instead of std::set.\nI assume the copy is needed in order to give up the lock while tiering down modules?",
+      "revId": "9b74ff050701fcba49e0b0f193de936a94a47ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
