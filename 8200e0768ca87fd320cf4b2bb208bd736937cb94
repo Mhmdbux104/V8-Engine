@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cb982fc_89126120",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-24T11:25:24Z",
+      "side": 1,
+      "message": "just btype() since it\u0027s an accessor ?",
+      "range": {
+        "startLine": 818,
+        "startChar": 8,
+        "endLine": 818,
+        "endChar": 17
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3c21fc_f19e5726",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-24T11:25:24Z",
+      "side": 1,
+      "message": "set_btype()",
+      "range": {
+        "startLine": 820,
+        "startChar": 7,
+        "endLine": 820,
+        "endChar": 15
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43deffd4_8176f375",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-24T11:25:24Z",
+      "side": 1,
+      "message": "instr",
+      "range": {
+        "startLine": 830,
+        "startChar": 10,
+        "endLine": 830,
+        "endChar": 11
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc6b73a_ae17028c",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-24T11:25:24Z",
+      "side": 1,
+      "message": "Is this the error, or is it an unknown PAuth type?",
+      "range": {
+        "startLine": 832,
+        "startChar": 13,
+        "endLine": 832,
+        "endChar": 60
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41686cb_2725d3de",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-24T11:25:24Z",
+      "side": 1,
+      "message": "This is just reiterating the if/else. How about removing the if/else and just doing CHECK_EQ(i, PACIASP); ?",
+      "range": {
+        "startLine": 834,
+        "startChar": 6,
+        "endLine": 834,
+        "endChar": 28
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
