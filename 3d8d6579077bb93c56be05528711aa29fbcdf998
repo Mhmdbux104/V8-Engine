@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "476fdaf4_0ba8aef9",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-01-24T11:19:09Z",
+      "side": 1,
+      "message": "How about moving this check into the NewScriptContext function invoked below? Then the checking is directly tied to the code that is guarded by the check?",
+      "revId": "3d8d6579077bb93c56be05528711aa29fbcdf998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
