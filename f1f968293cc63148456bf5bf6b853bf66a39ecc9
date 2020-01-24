@@ -22,6 +22,30 @@
       "revId": "f1f968293cc63148456bf5bf6b853bf66a39ecc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c26b2767_9b61f79d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T13:56:34Z",
+      "side": 1,
+      "message": "Oh, true. Fixed.",
+      "parentUuid": "c88e070a_6270461c",
+      "range": {
+        "startLine": 2625,
+        "startChar": 26,
+        "endLine": 2625,
+        "endChar": 33
+      },
+      "revId": "f1f968293cc63148456bf5bf6b853bf66a39ecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
