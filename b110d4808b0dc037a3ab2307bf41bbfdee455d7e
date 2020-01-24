@@ -52,6 +52,24 @@
       "revId": "b110d4808b0dc037a3ab2307bf41bbfdee455d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de59cd6e_3781678c",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T13:23:28Z",
+      "side": 1,
+      "message": "I think any solution that works for you is good enough for now. Either just skip the test via status file, or special case the BUILD_AND_CHECK_TIER macro for platforms that don\u0027t support Liftoff. We could also solve this programmatically and define a \"kPlatformSupportsLiftoff\" constant (in liftoff-assembler-defs.h?), and use that constant to allow bailout for these tests. Maybe that\u0027s the cleanest solution.",
+      "parentUuid": "94f10cb1_29bff637",
+      "revId": "b110d4808b0dc037a3ab2307bf41bbfdee455d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
