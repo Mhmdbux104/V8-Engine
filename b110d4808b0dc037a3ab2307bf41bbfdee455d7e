@@ -34,6 +34,24 @@
       "revId": "b110d4808b0dc037a3ab2307bf41bbfdee455d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f10cb1_29bff637",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-01-24T02:37:22Z",
+      "side": 1,
+      "message": "It is still bailing out to TF however the line above is specifically checking for a compilation with \"kLiftoff\" even if it\u0027s not enabled.",
+      "parentUuid": "cf193e36_bbf243bf",
+      "revId": "b110d4808b0dc037a3ab2307bf41bbfdee455d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
