@@ -2,6 +2,86 @@
   "comments": [
     {
       "key": {
+        "uuid": "51fc8a76_3837abad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "Can we rename this field? What it means is \"we have a potential match in the cache, we need to check back when all bytes are there\", right?\nWhat about just \"potential_cache_hit_\"? Or \"prefix_cache_hit_\"?",
+      "range": {
+        "startLine": 1463,
+        "startChar": 7,
+        "endLine": 1463,
+        "endChar": 28
+      },
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274a12eb_6f6f4e33",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "nit: We can std::move here.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 23,
+        "endLine": 1527,
+        "endChar": 29
+      },
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0603622f_4c35da3e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "This is special, because the stream already checked the cache, right?\nCan we add a comment, and maybe reverse the condition to move the code that is special for streams closer to the condition?\n\nSomething like:\nif (job-\u003estream_) {\n  // Streaming compilation already checked for cache hits.\n  job-\u003eCreateNativeModule(...);\n} else if (job-\u003eGetOrCreate...) {\n  ...\n  return;\n}",
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adbf78d7_d0057c55",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "Also here, a single-line comment would help. \"// Don\u0027t compile yet if we might have a cache hit.\" or something like this.",
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dedc86bc_71c3517a",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 12
@@ -13,6 +93,75 @@
       "writtenOn": "2020-01-24T11:13:44Z",
       "side": 1,
       "message": "This is more verbose now, but I think it makes more sense to set {wire_bytes_} and {bytes_copy_} at the same time. I plan to change {bytes_copy_} to an {OwnedVector} anyway, since this will avoid having to rely on the {wire_bytes_} after decoding.",
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23031d21_a69b6f70",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dedc86bc_71c3517a",
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94063c6e_2f707b49",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "Please add a short comment saying what the return value means.",
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d364e2_8df9a0ac",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "Did you check whether you can reuse the SectionIterator here?\nJust a suggestion, if this does not work, then the current code is also fine.",
+      "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff935b8_445f6e6e",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:56:09Z",
+      "side": 1,
+      "message": "Why this change? I don\u0027t see where we create a TestResolver with a nullptr.",
       "revId": "54ec5effeb6cf2c4e1969c4e57bc8202a83e4b01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
