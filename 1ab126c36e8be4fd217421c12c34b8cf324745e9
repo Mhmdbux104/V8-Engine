@@ -22,6 +22,30 @@
       "revId": "1ab126c36e8be4fd217421c12c34b8cf324745e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d68ffff2_7af923fb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-24T11:18:10Z",
+      "side": 1,
+      "message": "Ack, since there is some space left in both lines, I don\u0027t mind naming it \"smi_to_wasm_result\" :)",
+      "parentUuid": "b88fddeb_6ba7fd55",
+      "range": {
+        "startLine": 5567,
+        "startChar": 10,
+        "endLine": 5567,
+        "endChar": 20
+      },
+      "revId": "1ab126c36e8be4fd217421c12c34b8cf324745e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
