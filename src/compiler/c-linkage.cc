@@ -140,9 +140,9 @@ namespace {
 
 
 // General code uses the above configuration data.
-CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
-                                                  const MachineSignature* msig,
-                                                  CallDescriptor::Flags flags) {
+CallDescriptor* Linkage::GetSimplifiedCDescriptor(
+    Zone* zone, const MachineSignature* msig, CallDescriptor::Flags flags,
+    const TypeCheckKind* type_check_kinds) {
   DCHECK_LE(msig->parameter_count(), static_cast<size_t>(kMaxCParameters));
 
   LocationSignature::Builder locations(zone, msig->return_count(),
@@ -197,8 +197,9 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
   // Add register and/or stack parameter(s).
   for (int i = 0; i < parameter_count; i++) {
     if (i < kParamRegisterCount) {
-      locations.AddParam(LinkageLocation::ForRegister(kParamRegisters[i].code(),
-                                                      msig->GetParam(i)));
+      locations.AddParam(LinkageLocation::ForRegister(
+          kParamRegisters[i].code(), msig->GetParam(i),
+          (type_check_kinds ? type_check_kinds[i] : TypeCheckKind::kNone)));
     } else {
       locations.AddParam(LinkageLocation::ForCallerFrameSlot(
           -1 - stack_offset, msig->GetParam(i)));
