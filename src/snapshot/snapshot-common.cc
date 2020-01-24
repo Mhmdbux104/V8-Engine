@@ -14,6 +14,10 @@
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
 
+#ifdef V8_SNAPSHOT_COMPRESSION
+#include "src/snapshot/snapshot-compression.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -42,10 +46,19 @@ bool Snapshot::Initialize(Isolate* isolate) {
   const v8::StartupData* blob = isolate->snapshot_blob();
   CheckVersion(blob);
   CHECK(VerifyChecksum(blob));
+
   Vector<const byte> startup_data = ExtractStartupData(blob);
-  SnapshotData startup_snapshot_data(startup_data);
   Vector<const byte> read_only_data = ExtractReadOnlyData(blob);
+#ifdef V8_SNAPSHOT_COMPRESSION
+  SnapshotData startup_snapshot_data(
+      SnapshotCompression::Decompress(startup_data));
+  SnapshotData read_only_snapshot_data(
+      SnapshotCompression::Decompress(read_only_data));
+#else
+  SnapshotData startup_snapshot_data(startup_data);
   SnapshotData read_only_snapshot_data(read_only_data);
+#endif
+
   StartupDeserializer startup_deserializer(&startup_snapshot_data);
   ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot_data);
   startup_deserializer.SetRehashability(ExtractRehashability(blob));
@@ -73,7 +86,11 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
   bool can_rehash = ExtractRehashability(blob);
   Vector<const byte> context_data =
       ExtractContextData(blob, static_cast<uint32_t>(context_index));
+#ifdef V8_SNAPSHOT_COMPRESSION
+  SnapshotData snapshot_data(SnapshotCompression::Decompress(context_data));
+#else
   SnapshotData snapshot_data(context_data);
+#endif
 
   MaybeHandle<Context> maybe_result = PartialDeserializer::DeserializeContext(
       isolate, &snapshot_data, can_rehash, global_proxy,
@@ -95,45 +112,63 @@ void ProfileDeserialization(
     const SnapshotData* read_only_snapshot,
     const SnapshotData* startup_snapshot,
     const std::vector<SnapshotData*>& context_snapshots) {
-  if (FLAG_profile_deserialization) {
-    int startup_total = 0;
-    PrintF("Deserialization will reserve:\n");
-    for (const auto& reservation : read_only_snapshot->Reservations()) {
-      startup_total += reservation.chunk_size();
+  int startup_total = 0;
+  PrintF("Deserialization will reserve:\n");
+  for (const auto& reservation : read_only_snapshot->Reservations()) {
+    startup_total += reservation.chunk_size();
+  }
+  for (const auto& reservation : startup_snapshot->Reservations()) {
+    startup_total += reservation.chunk_size();
+  }
+  PrintF("%10d bytes per isolate\n", startup_total);
+  for (size_t i = 0; i < context_snapshots.size(); i++) {
+    int context_total = 0;
+    for (const auto& reservation : context_snapshots[i]->Reservations()) {
+      context_total += reservation.chunk_size();
     }
-    for (const auto& reservation : startup_snapshot->Reservations()) {
-      startup_total += reservation.chunk_size();
-    }
-    PrintF("%10d bytes per isolate\n", startup_total);
-    for (size_t i = 0; i < context_snapshots.size(); i++) {
-      int context_total = 0;
-      for (const auto& reservation : context_snapshots[i]->Reservations()) {
-        context_total += reservation.chunk_size();
-      }
-      PrintF("%10d bytes per context #%zu\n", context_total, i);
-    }
+    PrintF("%10d bytes per context #%zu\n", context_total, i);
   }
 }
 
 v8::StartupData Snapshot::CreateSnapshotBlob(
     const SnapshotData* startup_snapshot,
     const SnapshotData* read_only_snapshot,
-    const std::vector<SnapshotData*>& context_snapshots, bool can_be_rehashed) {
+    std::vector<SnapshotData*> context_snapshots, bool can_be_rehashed) {
+  // Doing all work with reservations first, since compression will jumble them.
+  std::vector<uint32_t> context_snapshot_reservation_sizes;
+  uint32_t startup_snapshot_reservation_size;
+  if (FLAG_profile_deserialization) {
+    ProfileDeserialization(read_only_snapshot, startup_snapshot,
+                           context_snapshots);
+    startup_snapshot_reservation_size =
+        static_cast<uint32_t>(startup_snapshot->Reservations().size());
+    for (SnapshotData* context_snapshot : context_snapshots) {
+      context_snapshot_reservation_sizes.push_back(
+          static_cast<uint32_t>(context_snapshot->Reservations().size()));
+    }
+  }
+
+#ifdef V8_SNAPSHOT_COMPRESSION
+  SnapshotData startup_compressed(
+      SnapshotCompression::Compress(startup_snapshot));
+  SnapshotData read_only_compressed(
+      SnapshotCompression::Compress(read_only_snapshot));
+  startup_snapshot = &startup_compressed;
+  read_only_snapshot = &read_only_compressed;
+  for (unsigned int i = 0; i < context_snapshots.size(); ++i) {
+    context_snapshots[i] =
+        new SnapshotData(SnapshotCompression::Compress(context_snapshots[i]));
+  }
+#endif
+
   uint32_t num_contexts = static_cast<uint32_t>(context_snapshots.size());
   uint32_t startup_snapshot_offset = StartupSnapshotOffset(num_contexts);
   uint32_t total_length = startup_snapshot_offset;
-  DCHECK(IsAligned(total_length, kPointerAlignment));
   total_length += static_cast<uint32_t>(startup_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
   total_length += static_cast<uint32_t>(read_only_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
   for (const auto context_snapshot : context_snapshots) {
     total_length += static_cast<uint32_t>(context_snapshot->RawData().length());
-    DCHECK(IsAligned(total_length, kPointerAlignment));
   }
-
-  ProfileDeserialization(read_only_snapshot, startup_snapshot,
-                         context_snapshots);
 
   char* data = new char[total_length];
   // Zero out pre-payload data. Part of that is only used for padding.
@@ -156,8 +191,7 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
             payload_length);
   if (FLAG_profile_deserialization) {
     PrintF("Snapshot blob consists of:\n%10d bytes in %d chunks for startup\n",
-           payload_length,
-           static_cast<uint32_t>(startup_snapshot->Reservations().size()));
+           payload_length, startup_snapshot_reservation_size);
   }
   payload_offset += payload_length;
 
@@ -184,7 +218,7 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
         payload_length);
     if (FLAG_profile_deserialization) {
       PrintF("%10d bytes in %d chunks for context #%d\n", payload_length,
-             static_cast<uint32_t>(context_snapshot->Reservations().size()), i);
+             static_cast<uint32_t>(context_snapshot_reservation_sizes[i]), i);
     }
     payload_offset += payload_length;
   }
@@ -194,6 +228,11 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
 
   SetHeaderValue(data, kChecksumOffset, Checksum(ChecksummedContent(&result)));
 
+#ifdef V8_SNAPSHOT_COMPRESSION
+  for (SnapshotData* data : context_snapshots) {
+    delete data;
+  }
+#endif
   return result;
 }
 
@@ -310,7 +349,6 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
   uint32_t padded_payload_offset = POINTER_SIZE_ALIGN(payload_offset);
   uint32_t size =
       padded_payload_offset + static_cast<uint32_t>(payload->size());
-  DCHECK(IsAligned(size, kPointerAlignment));
 
   // Allocate backing store and create result data.
   AllocateData(size);
