@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b2ebeeab_8fdb6bb4",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-24T13:47:27Z",
+      "side": 1,
+      "message": "I think I did not understand your initial question correctly: Yes, we can avoid exposing this mechanism on the protocol (i.e. it suffices to expose it on the V8InspectorSession only). Would you prefer that? The code gets a little bit more ugly and I don\u0027t see a reason why we would not want to expose it in the protocol?",
+      "parentUuid": "bfb187fb_01aa2253",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32d2066b_7e7fe35e",
         "filename": "src/debug/debug.cc",
         "patchSetId": 10
