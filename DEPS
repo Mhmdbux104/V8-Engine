@@ -35,7 +35,7 @@ vars = {
   'check_v8_header_includes': False,
 
   # GN CIPD package version.
-  'gn_version': 'git_revision:0c5557d173ce217cea095086a9c9610068123503',
+  'gn_version': 'git_revision:83dad00afb232d7235dd70dff1ee90292d72a01e',
 
   # luci-go CIPD package version.
   'luci_go': 'git_revision:37a855b64d59b7f079c9a0e5368f2757099d14d3',
@@ -80,15 +80,15 @@ vars = {
 
 deps = {
   'v8/build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'fd025409e29f096971306fda049161a6dc7422ac',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '08c5083ab80606ca8a560dabc02fd4441e785d15',
   'v8/third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '05b001c28df8e2811c24656e7ad260d7232afb9d',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '9403c3fc39e8b9054a9d5e1481c9d318bd8dc02c',
   'v8/third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + 'dbd3825b31041d782c5b504c59dcfb5ac7dda08c',
   'v8/third_party/instrumented_libraries':
     Var('chromium_url') + '/chromium/src/third_party/instrumented_libraries.git' + '@' + 'bb3f1802c237dd19105dd0f7919f99e536a39d10',
   'v8/buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '73414d522630b27aa3b8d8b63e61d0a5c912a35a',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '48cce924d685e103eb320a560b5cb6d7883dc670',
   'v8/buildtools/clang_format/script':
     Var('chromium_url') + '/chromium/llvm-project/cfe/tools/clang-format.git' + '@' + '96636aa0e9f047f17447f2d45a094d0b59ed7917',
   'v8/buildtools/linux64': {
@@ -176,7 +176,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'v8/third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '251c7653021328d5d27e26e18a05b7cae9205b8e',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'ef832e92773a897f360ec2f80d38dff4e37d576c',
     'condition': 'checkout_android',
   },
   'v8/third_party/colorama/src': {
