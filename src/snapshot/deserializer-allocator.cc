@@ -57,22 +57,29 @@ Address DeserializerAllocator::Allocate(SnapshotSpace space, int size) {
   Address address;
   HeapObject obj;
 
-  if (next_alignment_ != kWordAligned) {
-    const int reserved = size + Heap::GetMaximumFillToAlign(next_alignment_);
-    address = AllocateRaw(space, reserved);
-    obj = HeapObject::FromAddress(address);
-    // If one of the following assertions fails, then we are deserializing an
-    // aligned object when the filler maps have not been deserialized yet.
-    // We require filler maps as padding to align the object.
-    DCHECK(ReadOnlyRoots(heap_).free_space_map().IsMap());
-    DCHECK(ReadOnlyRoots(heap_).one_pointer_filler_map().IsMap());
-    DCHECK(ReadOnlyRoots(heap_).two_pointer_filler_map().IsMap());
-    obj = heap_->AlignWithFiller(obj, size, reserved, next_alignment_);
-    address = obj.address();
-    next_alignment_ = kWordAligned;
-    return address;
+  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
+    AllocationType type = (space == SnapshotSpace::kCode)
+                              ? AllocationType::kCode
+                              : AllocationType::kYoung;
+    return heap_->DeserializerAllocate(type, size);
   } else {
-    return AllocateRaw(space, size);
+    if (next_alignment_ != kWordAligned) {
+      const int reserved = size + Heap::GetMaximumFillToAlign(next_alignment_);
+      address = AllocateRaw(space, reserved);
+      obj = HeapObject::FromAddress(address);
+      // If one of the following assertions fails, then we are deserializing an
+      // aligned object when the filler maps have not been deserialized yet.
+      // We require filler maps as padding to align the object.
+      DCHECK(ReadOnlyRoots(heap_).free_space_map().IsMap());
+      DCHECK(ReadOnlyRoots(heap_).one_pointer_filler_map().IsMap());
+      DCHECK(ReadOnlyRoots(heap_).two_pointer_filler_map().IsMap());
+      obj = heap_->AlignWithFiller(obj, size, reserved, next_alignment_);
+      address = obj.address();
+      next_alignment_ = kWordAligned;
+      return address;
+    } else {
+      return AllocateRaw(space, size);
+    }
   }
 }
 
