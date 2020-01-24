@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b88fddeb_6ba7fd55",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5567,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-24T11:10:52Z",
+      "side": 1,
+      "message": "This name still confused me. Could we call it \"smi_to_wasm_result\"? smi_result sounds like a result of type smi. If that\u0027s too long, you can also just call it \"result\", or \"wasm_result\", or \"wasm_value\".",
+      "range": {
+        "startLine": 5567,
+        "startChar": 10,
+        "endLine": 5567,
+        "endChar": 20
+      },
+      "revId": "1ab126c36e8be4fd217421c12c34b8cf324745e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
