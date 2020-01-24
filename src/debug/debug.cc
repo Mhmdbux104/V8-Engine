@@ -442,6 +442,9 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
     OnDebugBreak(!break_points_hit.is_null()
                      ? break_points_hit.ToHandleChecked()
                      : isolate_->factory()->empty_fixed_array());
+    if (debug_scope.get_and_clear_terminate_on_resume()) {
+      isolate_->stack_guard()->RequestTerminateExecution();
+    }
     return;
   }
 
@@ -508,12 +511,14 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
   if (step_break) {
     // Notify the debug event listeners.
     OnDebugBreak(isolate_->factory()->empty_fixed_array());
+    if (debug_scope.get_and_clear_terminate_on_resume()) {
+      isolate_->stack_guard()->RequestTerminateExecution();
+    }
   } else {
     // Re-prepare to continue.
     PrepareStep(step_action);
   }
 }
-
 
 // Find break point objects for this location, if any, and evaluate them.
 // Return an array of break point objects that evaluated true, or an empty
@@ -1824,6 +1829,9 @@ void Debug::OnException(Handle<Object> exception, Handle<Object> promise,
   debug_delegate_->ExceptionThrown(
       v8::Utils::ToLocal(native_context), v8::Utils::ToLocal(exception),
       v8::Utils::ToLocal(promise), uncaught, exception_type);
+  if (debug_scope.get_and_clear_terminate_on_resume()) {
+    isolate_->stack_guard()->RequestTerminateExecution();
+  }
 }
 
 void Debug::OnDebugBreak(Handle<FixedArray> break_points_hit) {
@@ -2041,6 +2049,10 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
   DebugScope debug_scope(this);
 
   OnDebugBreak(isolate_->factory()->empty_fixed_array());
+
+  if (debug_scope.get_and_clear_terminate_on_resume()) {
+    isolate_->stack_guard()->RequestTerminateExecution();
+  }
 }
 
 #ifdef DEBUG
@@ -2089,12 +2101,12 @@ DebugScope::DebugScope(Debug* debug)
       prev_(reinterpret_cast<DebugScope*>(
           base::Relaxed_Load(&debug->thread_local_.current_debug_scope_))),
       no_interrupts_(debug_->isolate_) {
-  // Link recursive debugger entry.
-  base::Relaxed_Store(&debug_->thread_local_.current_debug_scope_,
-                      reinterpret_cast<base::AtomicWord>(this));
-
   // Store the previous frame id and return value.
   break_frame_id_ = debug_->break_frame_id();
+
+  // Link recursive debugger entry and publish.
+  base::Release_Store(&debug_->thread_local_.current_debug_scope_,
+                      reinterpret_cast<base::AtomicWord>(this));
 
   // Create the new break info. If there is no proper frames there is no break
   // frame id.
@@ -2106,8 +2118,20 @@ DebugScope::DebugScope(Debug* debug)
   debug_->UpdateState();
 }
 
+bool DebugScope::get_and_clear_terminate_on_resume() {
+  bool result = terminate_on_resume_;
+  terminate_on_resume_ = false;
+  return result;
+}
+void DebugScope::set_terminate_on_resume() {
+  terminate_on_resume_ = true;
+  if (prev_) prev_->set_terminate_on_resume();
+}
 
 DebugScope::~DebugScope() {
+  // Terminate on resume must have been handled by retrieving it, if this is
+  // the outer scope.
+  CHECK(!terminate_on_resume_ || prev_);
   // Leaving this debugger entry.
   base::Relaxed_Store(&debug_->thread_local_.current_debug_scope_,
                       reinterpret_cast<base::AtomicWord>(prev_));
@@ -2145,6 +2169,13 @@ void Debug::UpdateDebugInfosForExecutionMode() {
     }
     current = current->next();
   }
+}
+
+void Debug::SetTerminateOnResume() {
+  DebugScope* scope = reinterpret_cast<DebugScope*>(
+      base::Acquire_Load(&thread_local_.current_debug_scope_));
+  CHECK_NOT_NULL(scope);
+  scope->set_terminate_on_resume();
 }
 
 void Debug::StartSideEffectCheckMode() {
