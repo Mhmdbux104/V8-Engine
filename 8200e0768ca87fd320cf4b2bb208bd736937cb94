@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1316bd1b_3681ab7b",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-24T16:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb982fc_89126120",
+      "range": {
+        "startLine": 818,
+        "startChar": 8,
+        "endLine": 818,
+        "endChar": 17
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db3c21fc_f19e5726",
         "filename": "src/execution/arm64/simulator-arm64.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2be86c_49601a52",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-24T16:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db3c21fc_f19e5726",
+      "range": {
+        "startLine": 820,
+        "startChar": 7,
+        "endLine": 820,
+        "endChar": 15
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a3f49804_6694f3d4",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-24T16:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43deffd4_8176f375",
+      "range": {
+        "startLine": 830,
+        "startChar": 10,
+        "endLine": 830,
+        "endChar": 11
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdc6b73a_ae17028c",
         "filename": "src/execution/arm64/simulator-arm64.h",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2020-01-24T11:25:24Z",
       "side": 1,
       "message": "Is this the error, or is it an unknown PAuth type?",
+      "range": {
+        "startLine": 832,
+        "startChar": 13,
+        "endLine": 832,
+        "endChar": 60
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332c1bec_d39b8519",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-24T16:08:43Z",
+      "side": 1,
+      "message": "Either was possible, actually, so the message was slightly incorrect.\n\nPACIBSP would also be allowed here, if we supported it in the simulator. All other PAC instructions are not allowed when btype() !\u003d DefaultBType.\n\nI\u0027ve changed this to a CHECK, as you suggested, and added a comment to explain that PACIBSP would also be acceptable, for future reference.",
+      "parentUuid": "fdc6b73a_ae17028c",
       "range": {
         "startLine": 832,
         "startChar": 13,
@@ -114,6 +210,30 @@
       "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb4a7c4c_5883cf00",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-01-24T16:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41686cb_2725d3de",
+      "range": {
+        "startLine": 834,
+        "startChar": 6,
+        "endLine": 834,
+        "endChar": 28
+      },
+      "revId": "8200e0768ca87fd320cf4b2bb208bd736937cb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
