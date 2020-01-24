@@ -20,6 +20,7 @@
 #include "src/common/globals.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
+#include "src/execution/frames.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/v8threads.h"
@@ -1090,6 +1091,83 @@ void Heap::DeoptMarkedAllocationSites() {
   Deoptimizer::DeoptimizeMarkedCode(isolate_);
 }
 
+class FinalizationGroupCleanupTask : public Task {
+ public:
+  explicit FinalizationGroupCleanupTask(Heap* heap) : heap_(heap) {}
+  ~FinalizationGroupCleanupTask() override = default;
+
+ private:
+  FinalizationGroupCleanupTask(const FinalizationGroupCleanupTask&) = delete;
+  void operator=(const FinalizationGroupCleanupTask&) = delete;
+
+  void SlowAssertNoActiveJavaScript();
+  void Run() override;
+
+  Heap* heap_;
+};
+
+void FinalizationGroupCleanupTask::SlowAssertNoActiveJavaScript() {
+#ifdef ENABLE_SLOW_DCHECKS
+  class NoActiveJavaScript : public ThreadVisitor {
+   public:
+    void VisitThread(Isolate* isolate, ThreadLocalTop* top) override {
+      for (StackFrameIterator it(isolate, top); !it.done(); it.Advance()) {
+        DCHECK(!it.frame()->is_java_script());
+      }
+    }
+  };
+  NoActiveJavaScript no_active_js_visitor;
+  Isolate* isolate = heap_->isolate();
+  no_active_js_visitor.VisitThread(isolate, isolate->thread_local_top());
+  isolate->thread_manager()->IterateArchivedThreads(&no_active_js_visitor);
+#endif  // ENABLE_SLOW_DCHECKS
+}
+
+void FinalizationGroupCleanupTask::Run() {
+  Isolate* isolate = heap_->isolate();
+  DCHECK(!isolate->host_cleanup_finalization_group_callback());
+  SlowAssertNoActiveJavaScript();
+
+  // Like running microtasks, FinalizationGroup cleanup callbacks are scheduled
+  // within V8 and do not go through API, so manually check execution
+  // termination.
+  if (reinterpret_cast<v8::Isolate*>(isolate)->IsExecutionTerminating()) return;
+
+  HandleScope handle_scope(isolate);
+  Handle<JSFinalizationGroup> finalization_group =
+      heap_->TakeOneDirtyJSFinalizationGroup().ToHandleChecked();
+  Handle<Context> context(Context::cast(finalization_group->native_context()),
+                          isolate);
+  Handle<Object> callback(finalization_group->cleanup(), isolate);
+  v8::Context::Scope context_scope(v8::Utils::ToLocal(context));
+
+  finalization_group->set_scheduled_for_cleanup(false);
+
+  // Since automatically scheduled FinalizationGroup cleanup callbacks are
+  // invoked from an empty JS stack, exceptions are reported via the
+  // message handler. This is ensured by the verbose TryCatch.
+  bool is_termination = false;
+  {
+    v8::TryCatch catcher(reinterpret_cast<v8::Isolate*>(isolate));
+    catcher.SetVerbose(true);
+
+    if (JSFinalizationGroup::Cleanup(isolate, finalization_group, callback)
+            .IsNothing()) {
+      DCHECK(isolate->has_pending_exception());
+      if (isolate->pending_exception() ==
+          ReadOnlyRoots(isolate).termination_exception()) {
+        is_termination = true;
+      } else {
+        isolate->OptionalRescheduleException(true);
+      }
+    }
+  }
+
+  if (is_termination) {
+    // Execution is terminating; propagate to outer TryCatch scope.
+    isolate->OptionalRescheduleException(false);
+  }
+}
 
 void Heap::GarbageCollectionEpilogue() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE);
@@ -1186,17 +1264,10 @@ void Heap::GarbageCollectionEpilogue() {
     ReduceNewSpaceSize();
   }
 
-  if (FLAG_harmony_weak_refs) {
-    HandleScope handle_scope(isolate());
-    while (!isolate()->heap()->dirty_js_finalization_groups().IsUndefined(
-        isolate())) {
-      Handle<JSFinalizationGroup> finalization_group(
-          JSFinalizationGroup::cast(
-              isolate()->heap()->dirty_js_finalization_groups()),
-          isolate());
-      isolate()->heap()->set_dirty_js_finalization_groups(
-          finalization_group->next());
-      finalization_group->set_next(ReadOnlyRoots(isolate()).undefined_value());
+  if (FLAG_harmony_weak_refs &&
+      isolate()->host_cleanup_finalization_group_callback()) {
+    Handle<JSFinalizationGroup> finalization_group;
+    while (TakeOneDirtyJSFinalizationGroup().ToHandle(&finalization_group)) {
       isolate()->RunHostCleanupFinalizationGroupCallback(finalization_group);
     }
   }
@@ -6028,6 +6099,24 @@ void Heap::AddDirtyJSFinalizationGroup(
   set_dirty_js_finalization_groups(finalization_group);
   // Roots are rescanned after objects are moved, so no need to record a slot
   // for the root pointing to the first JSFinalizationGroup.
+
+  if (!isolate()->host_cleanup_finalization_group_callback()) {
+    auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+        reinterpret_cast<v8::Isolate*>(isolate()));
+    taskrunner->PostNonNestableTask(
+        std::make_unique<FinalizationGroupCleanupTask>(this));
+  }
+}
+
+MaybeHandle<JSFinalizationGroup> Heap::TakeOneDirtyJSFinalizationGroup() {
+  if (!dirty_js_finalization_groups().IsUndefined(isolate())) {
+    Handle<JSFinalizationGroup> finalization_group(
+        JSFinalizationGroup::cast(dirty_js_finalization_groups()), isolate());
+    set_dirty_js_finalization_groups(finalization_group->next());
+    finalization_group->set_next(ReadOnlyRoots(isolate()).undefined_value());
+    return finalization_group;
+  }
+  return MaybeHandle<JSFinalizationGroup>();
 }
 
 void Heap::KeepDuringJob(Handle<JSReceiver> target) {
