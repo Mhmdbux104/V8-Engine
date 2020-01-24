@@ -16,6 +16,24 @@
       "revId": "b110d4808b0dc037a3ab2307bf41bbfdee455d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf193e36_bbf243bf",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-24T02:20:32Z",
+      "side": 1,
+      "message": "Most SIMD code bailed out to TF by default before this - it\u0027s possible the only thing needed to fix that is to make it conditional based on architecture, i.e. only use liftoff on supported architectures and otherwise bail out to TF.",
+      "parentUuid": "0c8fd74a_d5ad1fcc",
+      "revId": "b110d4808b0dc037a3ab2307bf41bbfdee455d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
