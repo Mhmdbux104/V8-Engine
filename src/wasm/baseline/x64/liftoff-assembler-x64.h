@@ -410,6 +410,113 @@ void LiftoffAssembler::AtomicAdd(Register dst_addr, Register offset_reg,
   }
 }
 
+void LiftoffAssembler::AtomicSub(Register dst_addr, Register offset_reg,
+                                 uint32_t offset_imm, LiftoffRegister value,
+                                 StoreType type) {
+  bailout(kAtomics, "AtomicSub");
+}
+
+#define ATOMIC_BINOP_WITH_CMPXCHG_LIST(V) \
+  V(And, and)                             \
+  V(Or, or)                               \
+  V(Xor, xor)
+
+#define ATOMIC_BINOP_WITH_CMPXCHG_FUNC(name, instr)                            \
+  void LiftoffAssembler::Atomic##name(Register dst_addr, Register offset_reg,  \
+                                      uint32_t offset_imm,                     \
+                                      LiftoffRegister value, StoreType type) { \
+    /* We have to free the rax register.*/                                     \
+    liftoff::SpillRegisters(this, rax);                                        \
+    Register value_reg = value.gp();                                           \
+    LiftoffRegList pinned =                                                    \
+        LiftoffRegList::ForRegs(dst_addr, offset_reg, value_reg);              \
+    if (pinned.has(rax)) {                                                     \
+      Register replacement =                                                   \
+          pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();                  \
+      if (dst_addr == rax) {                                                   \
+        movq(replacement, dst_addr);                                           \
+        dst_addr = replacement;                                                \
+      }                                                                        \
+      if (offset_reg == rax) {                                                 \
+        movq(replacement, offset_reg);                                         \
+        offset_reg = replacement;                                              \
+      }                                                                        \
+      if (value_reg == rax) {                                                  \
+        movq(replacement, value_reg);                                          \
+        value_reg = replacement;                                               \
+      }                                                                        \
+    }                                                                          \
+                                                                               \
+    if (emit_debug_code() && offset_reg != no_reg) {                           \
+      AssertZeroExtended(offset_reg);                                          \
+    }                                                                          \
+    Operand dst_op =                                                           \
+        liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm);             \
+                                                                               \
+    switch (type.value()) {                                                    \
+      case StoreType::kI32Store8:                                              \
+      case StoreType::kI64Store8: {                                            \
+        Label binop;                                                           \
+        xorq(rax, rax);                                                        \
+        movb(rax, dst_op);                                                     \
+        bind(&binop);                                                          \
+        movl(kScratchRegister, rax);                                           \
+        instr##l(kScratchRegister, value_reg);                                 \
+        lock();                                                                \
+        cmpxchgb(dst_op, kScratchRegister);                                    \
+        j(not_equal, &binop);                                                  \
+        break;                                                                 \
+      }                                                                        \
+      case StoreType::kI32Store16:                                             \
+      case StoreType::kI64Store16: {                                           \
+        Label binop;                                                           \
+        xorq(rax, rax);                                                        \
+        movw(rax, dst_op);                                                     \
+        bind(&binop);                                                          \
+        movl(kScratchRegister, rax);                                           \
+        instr##l(kScratchRegister, value_reg);                                 \
+        lock();                                                                \
+        cmpxchgw(dst_op, kScratchRegister);                                    \
+        j(not_equal, &binop);                                                  \
+        break;                                                                 \
+      }                                                                        \
+      case StoreType::kI32Store:                                               \
+      case StoreType::kI64Store32: {                                           \
+        Label binop;                                                           \
+        movl(rax, dst_op);                                                     \
+        bind(&binop);                                                          \
+        movl(kScratchRegister, rax);                                           \
+        instr##l(kScratchRegister, value_reg);                                 \
+        lock();                                                                \
+        cmpxchgl(dst_op, kScratchRegister);                                    \
+        j(not_equal, &binop);                                                  \
+        break;                                                                 \
+      }                                                                        \
+      case StoreType::kI64Store: {                                             \
+        Label binop;                                                           \
+        movq(rax, dst_op);                                                     \
+        bind(&binop);                                                          \
+        movq(kScratchRegister, rax);                                           \
+        instr##q(kScratchRegister, value_reg);                                 \
+        lock();                                                                \
+        cmpxchgq(dst_op, kScratchRegister);                                    \
+        j(not_equal, &binop);                                                  \
+        break;                                                                 \
+      }                                                                        \
+      default:                                                                 \
+        UNREACHABLE();                                                         \
+    }                                                                          \
+                                                                               \
+    if (value.gp() != rax) {                                                   \
+      movq(value.gp(), rax);                                                   \
+    }                                                                          \
+  }
+
+ATOMIC_BINOP_WITH_CMPXCHG_LIST(ATOMIC_BINOP_WITH_CMPXCHG_FUNC)
+
+#undef ATOMIC_BINOP_WITH_CMPXCHG_FUNC
+#undef ATOMIC_BINOP_WITH_CMPXCHG_LIST
+
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueType type) {
