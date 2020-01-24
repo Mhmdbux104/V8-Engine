@@ -1130,6 +1130,30 @@
     },
     {
       "key": {
+        "uuid": "0dc70961_240f0403",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-24T13:48:59Z",
+      "side": 1,
+      "message": "Yes, failing as early as possible was the idea; it\u0027s true that we then (at least) have to make compilation platform-specific (or even off by default).",
+      "parentUuid": "e747b8ef_64f3327e",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 6
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45675eba_6320afed",
         "filename": "src/wasm/precompile.cc",
         "patchSetId": 3
@@ -1221,6 +1245,30 @@
       "revId": "055deb2f8a092387288dd580d062fc55ed987313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3625588_b24c8d82",
+        "filename": "src/wasm/precompile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-24T13:48:59Z",
+      "side": 1,
+      "message": "\u003e Note that the final output contains all the original Custom Sections plus the precompiled Wasm module.\n\nOh, I had missed that. OK then.",
+      "parentUuid": "2dcf6d0e_3f3fa652",
+      "range": {
+        "startLine": 240,
+        "startChar": 31,
+        "endLine": 240,
+        "endChar": 46
+      },
+      "revId": "055deb2f8a092387288dd580d062fc55ed987313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
