@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "75614084_af0fd1d3",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2020-01-24T23:43:05Z",
+      "side": 1,
+      "message": "Since I still don\u0027t understand how this is different from Runtime.terminateExecution() followed by Debugger.resume(), I am not sure it makes sense in the protocol. Could you clarify the difference? If there is none, I suggest to expose two primitive operations (terminateExecution and resume) instead of a combined one, both in protocol and C++ api.",
+      "parentUuid": "b2ebeeab_8fdb6bb4",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32d2066b_7e7fe35e",
         "filename": "src/debug/debug.cc",
         "patchSetId": 10
