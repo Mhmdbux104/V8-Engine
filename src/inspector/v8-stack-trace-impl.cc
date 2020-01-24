@@ -15,7 +15,6 @@ namespace v8_inspector {
 int V8StackTraceImpl::maxCallStackSizeToCapture = 200;
 
 namespace {
-
 static const char kId[] = "id";
 static const char kDebuggerId[] = "debuggerId";
 static const char kShouldPause[] = "shouldPause";
@@ -124,36 +123,35 @@ V8StackTraceId::V8StackTraceId(uintptr_t id,
                                bool should_pause)
     : id(id), debugger_id(debugger_id), should_pause(should_pause) {}
 
-V8StackTraceId::V8StackTraceId(const StringView& json)
-    : id(0), debugger_id(V8DebuggerId().pair()) {
-  auto dict =
-      protocol::DictionaryValue::cast(protocol::StringUtil::parseJSON(json));
-  if (!dict) return;
-  String16 s;
-  if (!dict->getString(kId, &s)) return;
-  bool isOk = false;
-  int64_t parsedId = s.toInteger64(&isOk);
-  if (!isOk || !parsedId) return;
-  if (!dict->getString(kDebuggerId, &s)) return;
-  V8DebuggerId debuggerId(s);
-  if (!debuggerId.isValid()) return;
-  if (!dict->getBoolean(kShouldPause, &should_pause)) return;
-  id = parsedId;
-  debugger_id = debuggerId.pair();
-}
-
 bool V8StackTraceId::IsInvalid() const { return !id; }
 
-std::unique_ptr<StringBuffer> V8StackTraceId::ToString() {
-  if (IsInvalid()) return nullptr;
+void V8StackTraceId::AppendSerialized(std::vector<uint8_t>* out) const {
+  if (IsInvalid()) return;
   auto dict = protocol::DictionaryValue::create();
   dict->setString(kId, String16::fromInteger64(id));
   dict->setString(kDebuggerId, V8DebuggerId(debugger_id).toString());
   dict->setBoolean(kShouldPause, should_pause);
-  std::vector<uint8_t> json;
-  std::vector<uint8_t> cbor = std::move(*dict).TakeSerialized();
-  v8_crdtp::json::ConvertCBORToJSON(v8_crdtp::SpanFrom(cbor), &json);
-  return StringBufferFrom(std::move(json));
+  dict->AppendSerialized(out);
+}
+
+/*static*/
+V8StackTraceId V8StackTraceId::Parse(const uint8_t* data, size_t size) {
+  auto dict =
+      protocol::DictionaryValue::cast(protocol::Value::parseBinary(data, size));
+  if (!dict) return V8StackTraceId();
+  V8StackTraceId parsed;
+  String16 s;
+  if (!dict->getString(kId, &s)) return V8StackTraceId();
+  bool isOk = false;
+  parsed.id = s.toInteger64(&isOk);
+  if (!isOk || !parsed.id) return V8StackTraceId();
+  if (!dict->getString(kDebuggerId, &s)) return V8StackTraceId();
+  V8DebuggerId debuggerId(s);
+  if (!debuggerId.isValid()) return V8StackTraceId();
+  parsed.debugger_id = debuggerId.pair();
+  if (!dict->getBoolean(kShouldPause, &parsed.should_pause))
+    return V8StackTraceId();
+  return parsed;
 }
 
 StackFrame::StackFrame(v8::Isolate* isolate, v8::Local<v8::StackFrame> v8Frame)

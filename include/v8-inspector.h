@@ -231,7 +231,7 @@ class V8_EXPORT V8InspectorClient {
 // resolved later. This allows to track cross-debugger calls and step between
 // them if a single client connects to multiple debuggers.
 struct V8_EXPORT V8StackTraceId {
-  uintptr_t id;
+  uintptr_t id = 0;
   std::pair<int64_t, int64_t> debugger_id;
   bool should_pause = false;
 
@@ -240,13 +240,15 @@ struct V8_EXPORT V8StackTraceId {
   V8StackTraceId(uintptr_t id, const std::pair<int64_t, int64_t> debugger_id);
   V8StackTraceId(uintptr_t id, const std::pair<int64_t, int64_t> debugger_id,
                  bool should_pause);
-  explicit V8StackTraceId(const StringView&);
   V8StackTraceId& operator=(const V8StackTraceId&) = default;
   V8StackTraceId& operator=(V8StackTraceId&&) noexcept = default;
   ~V8StackTraceId() = default;
 
   bool IsInvalid() const;
-  std::unique_ptr<StringBuffer> ToString();
+
+  void AppendSerialized(std::vector<uint8_t>* out) const;
+
+  static V8StackTraceId Parse(const uint8_t* data, size_t size);
 };
 
 class V8_EXPORT V8Inspector {
