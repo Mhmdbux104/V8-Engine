@@ -294,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "744cfc40_3bb187d5",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-24T14:28:30Z",
+      "side": 1,
+      "message": "Thanks for the explanation about the nature of these arguments. That makes these CHECKs less important, so feel free to keep as is or to introduce the suggested macro (I\u0027m perfectly fine with that).",
+      "parentUuid": "43370e9d_84f595c0",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1177,
+        "endChar": 16
+      },
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acfe191d_b0ed1e45",
         "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
         "patchSetId": 8
@@ -551,6 +575,24 @@
       "side": 1,
       "message": "I\u0027m not sure on the benefit of making these inlined when the functions that call them aren\u0027t. For example, POINTER_AUTH_SIGN_PC_WITH_SP is the first line of FrameDescription::SetPc - it would be just as easy for an attacker to call FrameDescription::SetPc with crafted arguments as it would be to call a POINTER_AUTH_SIGN_PC_WITH_SP function with the right arguments. I think making these macros is just providing a false sense of security, the only real security would be to remove these entirely or embed the whitelist directly into these functions them self.\n\nGeorg, WDYT?",
       "parentUuid": "6159adc7_682145b7",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc0130a_e2500a33",
+        "filename": "src/execution/pointer-authentication.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-24T14:28:30Z",
+      "side": 1,
+      "message": "I agree with your points.",
+      "parentUuid": "611b007f_a47d5753",
       "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
