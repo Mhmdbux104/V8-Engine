@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7ad4077_234c5d72",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-01-24T14:08:56Z",
+      "side": 1,
+      "message": "nit: I think you can get away without the return statement after UNREACHABLE() now, the compiler knows about that and takes it into account when figuring out whether all paths have a return.",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 294,
+        "endChar": 24
+      },
+      "revId": "ded91458a4cb4326a72bc8123c936fac832ad985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e64e15_8e050b64",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-01-24T14:08:56Z",
+      "side": 1,
+      "message": "nit: You can drop the else as we have a return above and it reduces the indentation below",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "ded91458a4cb4326a72bc8123c936fac832ad985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
