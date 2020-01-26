@@ -22,6 +22,30 @@
       "revId": "13189051ae7631a8ba123baf8cc8f51e6ec89ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1ff635_80631d2f",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-26T13:05:19Z",
+      "side": 1,
+      "message": "This is still there.",
+      "parentUuid": "f0cf422d_e07a9633",
+      "range": {
+        "startLine": 2068,
+        "startChar": 0,
+        "endLine": 2074,
+        "endChar": 0
+      },
+      "revId": "13189051ae7631a8ba123baf8cc8f51e6ec89ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
