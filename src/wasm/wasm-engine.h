@@ -6,6 +6,7 @@
 #define V8_WASM_WASM_ENGINE_H_
 
 #include <memory>
+#include <set>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -151,6 +152,9 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // Recompiles all functions at a specific compilation tier.
   void RecompileAllFunctions(Isolate* isolate, NativeModule* native_module,
                              ExecutionTier tier);
+
+  void TierDownAllModulesPerIsolate(Isolate* isolate);
+  std::set<NativeModule*> GetNativeModules(Isolate* isolate);
 
   // Exports the sharable parts of the given module object so that they can be
   // transferred to a different Context/Isolate using the same engine.
