@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce51091a_32b8600c",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-27T08:31:15Z",
+      "side": 1,
+      "message": "I was wondering again why it\u0027s OK to just modify {value} here, until I looked up how this is called.\nShould we add a DCHECK somewhere above, like:\n\n// {value} is both the value to subtract, and the result of the operation.\nDCHECK(!cache_state()-\u003eis_used(value));\n\n(the same might be useful in AtomicAdd above)",
+      "revId": "6c0f7ed1962c37cdd1be18ef48cf5c36734bae33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
