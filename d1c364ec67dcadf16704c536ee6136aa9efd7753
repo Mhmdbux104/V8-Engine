@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "d5b788e0_2073c34e",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-27T14:57:02Z",
+      "side": 1,
+      "message": "Maybe to add to this: Even if we request termination in MainThreadDebugger::quitMessageLoopOnPause, it is too early, because the after QuitNow triggered through quitMessageLoopOnPause the current action (which is NavigationClient::CommitNavigation in this case, and which called resume), will re-enter V8 *after* quitMessageLoopOnPause exists but before the paused code is resumed.",
+      "parentUuid": "bdeb4a52_ab6998f5",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32d2066b_7e7fe35e",
         "filename": "src/debug/debug.cc",
         "patchSetId": 10
