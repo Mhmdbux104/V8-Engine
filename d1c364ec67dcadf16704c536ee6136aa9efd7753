@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "bdeb4a52_ab6998f5",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-27T11:58:44Z",
+      "side": 1,
+      "message": "Resume terminates the nested message loop that is used while the debugger is paused. But if we reload while paused on a breakpoint, before we actually resume from the breakpoint (that means before returning into the V8 JavaScript frames that are paused on the stack below the C++ frames that belong to the nested message loop), we re-enter V8 to do tear-down actions of the old frame. If we hence would do Runtime.terminateExecution() and then Debugger.resume(), those teardown actions would trigger the termination exception and crash the browser (because the teardown is supposed to work). Hence we need another flag on V8 that says: It is OK if someone re-enters V8 to do some execution, but upon resuming from the breakpoint (i.e. returning to the paused frames that are on the stack below), generate a termination exception.",
+      "parentUuid": "75614084_af0fd1d3",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32d2066b_7e7fe35e",
         "filename": "src/debug/debug.cc",
         "patchSetId": 10
