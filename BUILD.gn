@@ -295,6 +295,15 @@ config("internal_config") {
   }
 }
 
+config("perfetto_config") {
+  include_dirs = [
+    # TODO: Why isn't this propagated properly?
+    "third_party/perfetto/include",
+    "$target_gen_dir/third_party/perfetto",
+    "$target_gen_dir/third_party/perfetto/build_config",
+  ]
+}
+
 # This config should be applied to code using the libplatform.
 config("libplatform_config") {
   include_dirs = [ "include" ]
@@ -712,6 +721,7 @@ config("toolchain") {
 
   if (is_clang) {
     cflags += [ "-Wmissing-field-initializers" ]
+    cflags += [ "-Wno-unused" ]
 
     if (v8_current_cpu != "mips" && v8_current_cpu != "mipsel") {
       # We exclude MIPS because the IsMipsArchVariant macro causes trouble.
@@ -1587,6 +1597,11 @@ v8_source_set("v8_initializers") {
   }
 
   configs = [ ":internal_config" ]
+
+  if (v8_use_perfetto) {
+    public_configs = [ ":perfetto_config" ]
+    deps += [ "//third_party/perfetto/include/perfetto/tracing" ]
+  }
 }
 
 v8_source_set("v8_init") {
@@ -1918,6 +1933,12 @@ v8_source_set("v8_compiler_opt") {
     # So we include it, even if this config is not used outside of debug builds.
     configs = [ ":internal_config" ]
   }
+
+  # TODO(skyostil): Explicitly depend on a top level tracing target.
+  if (v8_use_perfetto) {
+    public_configs = [ ":perfetto_config" ]
+    deps = [ "//third_party/perfetto/include/perfetto/tracing" ]
+  }
 }
 
 # The src/compiler files with default optimization behavior.
@@ -1933,6 +1954,11 @@ v8_source_set("v8_compiler") {
   ]
 
   configs = [ ":internal_config" ]
+
+  if (v8_use_perfetto) {
+    public_configs = [ ":perfetto_config" ]
+    deps = [ "//third_party/perfetto/include/perfetto/tracing" ]
+  }
 }
 
 group("v8_compiler_for_mksnapshot") {
@@ -3544,6 +3570,21 @@ v8_component("v8_libbase") {
 
   public_deps = []
 
+  if (v8_use_perfetto) {
+    public_deps += [ "//third_party/perfetto/include/perfetto/tracing" ]
+    public_configs += [ ":perfetto_config" ]
+    deps += [
+      "//third_party/perfetto/src/tracing:client_api",
+
+      # TODO(skyostil): Make this customizable in libplatform.
+      "//third_party/perfetto/src/tracing:platform_posix",
+    ]
+    sources += [
+      "src/base/trace-categories.cc",
+      "src/base/trace-categories.h",
+    ]
+  }
+
   data = []
 
   data_deps = []
@@ -3706,10 +3747,15 @@ v8_component("v8_libplatform") {
       "src/libplatform/tracing/trace-event-listener.cc",
       "src/libplatform/tracing/trace-event-listener.h",
     ]
+    public_deps = [ "//third_party/perfetto/include/perfetto/tracing" ]
+    public_configs += [ ":perfetto_config" ]
     deps += [
+      "//third_party/perfetto/include/perfetto/tracing",
       "//third_party/perfetto/protos/perfetto/trace:lite",
       "//third_party/perfetto/protos/perfetto/trace/chrome:minimal_complete_lite",
       "//third_party/perfetto/protos/perfetto/trace/chrome:zero",
+      "//third_party/perfetto/src/trace_processor:export_json",
+      "//third_party/perfetto/src/trace_processor:storage_minimal",
       "//third_party/perfetto/src/tracing:client_api",
       "//third_party/perfetto/src/tracing:platform_posix",
     ]
@@ -3857,6 +3903,9 @@ if (current_toolchain == v8_snapshot_toolchain) {
       ":v8_libplatform",
       ":v8_maybe_icu",
       "//build/win:default_exe_manifest",
+
+      # FIXME: This doesn't really belong here.
+      "//third_party/perfetto/src/tracing:client_api",
     ]
   }
 }
@@ -4082,6 +4131,9 @@ if (is_component_build) {
     public_deps = [
       ":v8_base",
       ":v8_snapshot",
+
+      # FIXME: This doesn't really belong here.
+      "//third_party/perfetto/src/tracing:client_api",
     ]
 
     configs = [ ":internal_config" ]
@@ -4103,6 +4155,9 @@ if (is_component_build) {
       ":v8_headers",
       ":v8_initializers",
       ":v8_snapshot",
+
+      # FIXME: This doesn't really belong here.
+      "//third_party/perfetto/src/tracing:client_api",
     ]
 
     configs = [ ":internal_config" ]
@@ -4178,6 +4233,7 @@ v8_executable("d8") {
   }
 
   if (v8_use_perfetto) {
+    public_configs = [ ":perfetto_config" ]
     deps += [ "//third_party/perfetto/include/perfetto/tracing" ]
   }
 }

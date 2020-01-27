@@ -13,6 +13,9 @@ v8_executable("wasm_api_tests") {
     "//build/win:default_exe_manifest",
     "//testing/gmock",
     "//testing/gtest",
+
+    # FIXME: This doesn't really belong here.
+    "//third_party/perfetto/src/tracing:client_api",
   ]
 
   data_deps = [

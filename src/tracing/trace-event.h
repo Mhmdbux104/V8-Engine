@@ -8,7 +8,183 @@
 #include <stddef.h>
 #include <memory>
 
+#include "src/base/trace-categories.h"
+
+#ifdef V8_USE_PERFETTO
+#define V8_USE_PERFETTO_LEGACY_MACROS
+
+#if !defined(V8_USE_PERFETTO_LEGACY_MACROS)
+
+namespace v8 {
+namespace tracing {
+class TracedValue;
+}  // namespace tracing
+}  // namespace v8
+
+#define TRACE_EVENT_NOOP(cat, name, ...) \
+  do {                                   \
+    (void)(cat);                         \
+    (void)(name);                        \
+  } while (false)
+
+namespace {
+template <typename T, typename U = T>
+U ArgAdaptor(T t) {
+  return t;
+}
+
+const v8::tracing::TracedValue& ArgAdaptor(
+    std::unique_ptr<v8::tracing::TracedValue>&& t) {
+  return *t;
+}
+}  // namespace
+
+#define TRACE_EVENT0(...) TRACE_EVENT(__VA_ARGS__)
+#define TRACE_EVENT1(cat, name, arg1_name, arg1_val) \
+  TRACE_EVENT(cat, name, arg1_name, ArgAdaptor(arg1_val))
+#define TRACE_EVENT2(cat, name, arg1_name, arg1_val, arg2_name, arg2_val) \
+  TRACE_EVENT(cat, name, arg1_name, ArgAdaptor(arg1_val), arg2_name,      \
+              ArgAdaptor(arg2_val))
+
+#define TRACE_EVENT_BEGIN0(...) TRACE_EVENT_BEGIN(__VA_ARGS__)
+#define TRACE_EVENT_END0(cat, name) TRACE_EVENT_END(cat)
+#define TRACE_EVENT_END1(cat, name, arg1_name, arg1_val) \
+  TRACE_EVENT_END(cat, arg1_name, ArgAdaptor(arg1_val))
+
+// TODO: Handle scopes
+#define TRACE_EVENT_INSTANT0(cat, name, scope) TRACE_EVENT_INSTANT(cat, name)
+#define TRACE_EVENT_INSTANT1(cat, name, scope, arg1_name, arg1_val) \
+  TRACE_EVENT_INSTANT(cat, name, arg1_name, ArgAdaptor(arg1_val))
+#define TRACE_EVENT_INSTANT2(cat, name, scope, arg1_name, arg1_val, arg2_name, \
+                             arg2_val)                                         \
+  TRACE_EVENT_INSTANT(cat, name, arg1_name, ArgAdaptor(arg1_val), arg2_name,   \
+                      ArgAdaptor(arg2_val))
+
+#define TRACE_EVENT_COPY_INSTANT0(cat, name, scope)                   \
+  TRACE_EVENT_INSTANT(cat, nullptr, [&](perfetto::EventContext ctx) { \
+    ctx.event()->set_name(name);                                      \
+  })
+
+#define TRACE_EVENT_COPY_INSTANT2(cat, name, scope, arg1_name, arg1_val, \
+                                  arg2_name, arg2_val)                   \
+  TRACE_EVENT_INSTANT(cat, nullptr, [&](perfetto::EventContext ctx) {    \
+    ctx.event()->set_name(name);                                         \
+    perfetto::internal::TrackEventInternal::AddDebugAnnotation(          \
+        &ctx, arg1_name, ArgAdaptor(arg1_val));                          \
+    perfetto::internal::TrackEventInternal::AddDebugAnnotation(          \
+        &ctx, arg2_name, ArgAdaptor(arg2_val));                          \
+  })
+
+#define TRACE_EVENT_SAMPLE_WITH_ID1(...)
+
+#define TRACE_DISABLED_BY_DEFAULT(name) "disabled-by-default-" name
+#define TRACE_EVENT_CATEGORY_GROUP_ENABLED(X, s) *(s) = false
+
+// Test only
+#define TRACE_EVENT_BEGIN1(cat, name, arg1_name, arg1_val) \
+  TRACE_EVENT_BEGIN(cat, name, arg1_name, ArgAdaptor(arg1_val))
+
+#define TRACE_EVENT_BEGIN2(cat, name, arg1_name, arg1_val, arg2_name,      \
+                           arg2_val)                                       \
+  TRACE_EVENT_BEGIN(cat, name, arg1_name, ArgAdaptor(arg1_val), arg2_name, \
+                    ArgAdaptor(arg2_val))
+
+#define TRACE_EVENT_END2(cat, name, arg1_name, arg1_val, arg2_name, arg2_val) \
+  TRACE_EVENT_END(cat, arg1_name, ArgAdaptor(arg1_val), arg2_name,            \
+                  ArgAdaptor(arg2_val))
+
+static constexpr int TRACE_EVENT_FLAG_FLOW_IN = 1 << 0;
+static constexpr int TRACE_EVENT_FLAG_FLOW_OUT = 1 << 1;
+
+#define TRACE_EVENT_WITH_FLOW0(cat, name, bind_id, flow_flags)              \
+  TRACE_EVENT(cat, name, [&](perfetto::EventContext ctx) {                  \
+    auto legacy = ctx.event()->set_legacy_event();                          \
+    legacy->set_bind_id(bind_id);                                           \
+    if ((flow_flags) &                                                      \
+        (TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT)) {           \
+      legacy->set_bind_id(                                                  \
+          ::perfetto::protos::pbzero::TrackEvent::LegacyEvent::FLOW_INOUT); \
+    } else if ((flow_flags)&TRACE_EVENT_FLAG_FLOW_IN) {                     \
+      legacy->set_bind_id(                                                  \
+          ::perfetto::protos::pbzero::TrackEvent::LegacyEvent::FLOW_IN);    \
+    } else if ((flow_flags)&TRACE_EVENT_FLAG_FLOW_OUT) {                    \
+      legacy->set_bind_id(                                                  \
+          ::perfetto::protos::pbzero::TrackEvent::LegacyEvent::FLOW_OUT);   \
+    }                                                                       \
+  })
+
+#define TRACE_EVENT_ASYNC_BEGIN0(cat, name, id)                            \
+  PERFETTO_INTERNAL_TRACK_EVENT(                                           \
+      cat, name, ::perfetto::protos::pbzero::TrackEvent::TYPE_UNSPECIFIED, \
+      [&](perfetto::EventContext ctx) {                                    \
+        auto legacy = ctx.event()->set_legacy_event();                     \
+        legacy->set_phase('S');                                            \
+        legacy->set_unscoped_id(reinterpret_cast<uint64_t>(id));           \
+      });
+
+#define TRACE_EVENT_ASYNC_END0(cat, name, id)                                 \
+  PERFETTO_INTERNAL_TRACK_EVENT(                                              \
+      cat, nullptr, ::perfetto::protos::pbzero::TrackEvent::TYPE_UNSPECIFIED, \
+      [&](perfetto::EventContext ctx) {                                       \
+        auto legacy = ctx.event()->set_legacy_event();                        \
+        legacy->set_phase('F');                                               \
+        legacy->set_unscoped_id(reinterpret_cast<uint64_t>(id));              \
+      });
+
+constexpr int TRACE_EVENT_SCOPE_THREAD = 1 << 0;
+constexpr int TRACE_EVENT_SCOPE_PROCESS = 1 << 1;
+constexpr int TRACE_EVENT_SCOPE_GLOBAL = 1 << 2;
+
+#define TRACE_EVENT_INSTANT_WITH_TIMESTAMP0(cat, name, scope, timestamp)       \
+  TRACE_EVENT_INSTANT(cat, name, [&](perfetto::EventContext ctx) {             \
+    /* TODO(skyostil): Avoid writing two timestamps */                         \
+    ctx.event()->set_timestamp_absolute_us(timestamp);                         \
+    auto legacy = ctx.event()->set_legacy_event();                             \
+    if ((scope) == TRACE_EVENT_SCOPE_GLOBAL) {                                 \
+      legacy->set_instant_event_scope(                                         \
+          ::perfetto::protos::pbzero::TrackEvent::LegacyEvent::SCOPE_GLOBAL);  \
+    } else if ((scope) == TRACE_EVENT_SCOPE_PROCESS) {                         \
+      legacy->set_instant_event_scope(                                         \
+          ::perfetto::protos::pbzero::TrackEvent::LegacyEvent::SCOPE_PROCESS); \
+    } else if ((scope) == TRACE_EVENT_SCOPE_THREAD) {                          \
+      legacy->set_instant_event_scope(                                         \
+          ::perfetto::protos::pbzero::TrackEvent::LegacyEvent::SCOPE_THREAD);  \
+    }                                                                          \
+  });
+
+#define TRACE_EVENT_INSTANT_WITH_TIMESTAMP1(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_MARK_WITH_TIMESTAMP2(...) TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_COPY_NESTABLE_ASYNC_BEGIN_WITH_TIMESTAMP0(...) \
+  TRACE_EVENT_NOOP(__VA_ARGS__)
+#define TRACE_EVENT_COPY_NESTABLE_ASYNC_END_WITH_TIMESTAMP0(...) \
+  TRACE_EVENT_NOOP(__VA_ARGS__)
+
+// Probably unneeded.
+#define TRACE_EVENT_PHASE_END 0
+#define TRACE_EVENT_PHASE_BEGIN 0
+#define TRACE_EVENT_PHASE_COMPLETE 0
+#define TRACE_EVENT_PHASE_ASYNC_BEGIN 0
+#define TRACE_EVENT_PHASE_ASYNC_END 0
+
+#define TRACE_VALUE_TYPE_BOOL 0
+#define TRACE_VALUE_TYPE_INT 1
+#define TRACE_VALUE_TYPE_UINT 2
+#define TRACE_VALUE_TYPE_DOUBLE 3
+#define TRACE_VALUE_TYPE_POINTER 4
+#define TRACE_VALUE_TYPE_STRING 5
+#define TRACE_VALUE_TYPE_COPY_STRING 6
+#define TRACE_VALUE_TYPE_CONVERTABLE 7
+
+#define TRACE_EVENT_FLAG_NONE 0
+#define TRACE_EVENT_FLAG_MANGLE_ID 0
+#define TRACE_EVENT_FLAG_COPY 0
+#define TRACE_EVENT_FLAG_HAS_ID 0
+
+#endif  // !defined(V8_USE_PERFETTO_LEGACY_MACROS)
+#else   // V8_USE_PERFETTO
 #include "base/trace_event/common/trace_event_common.h"
+#endif  // V8_USE_PERFETTO
+
 #include "include/v8-platform.h"
 #include "src/base/atomicops.h"
 #include "src/base/macros.h"
@@ -36,7 +212,13 @@ enum CategoryGroupEnabledFlags {
 // copies const char* arguments by default.
 // By default, const char* argument values are assumed to have long-lived scope
 // and will not be copied. Use this macro to force a const char* to be copied.
+#ifdef V8_USE_PERFETTO
+#if !defined(V8_USE_PERFETTO_LEGACY_MACROS)
+#define TRACE_STR_COPY(str) str
+#endif
+#else
 #define TRACE_STR_COPY(str) v8::internal::tracing::TraceStringWithCopy(str)
+#endif
 
 // By default, uint64 ID argument values are not mangled with the Process ID in
 // TRACE_EVENT_ASYNC macros. Use this macro to force Process ID mangling.
@@ -74,9 +256,11 @@ enum CategoryGroupEnabledFlags {
 // for best performance when tracing is disabled.
 // const uint8_t*
 //     TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(const char* category_group)
+#if !defined(V8_USE_PERFETTO_LEGACY_MACROS)
 #define TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED                \
   v8::internal::tracing::TraceEventHelper::GetTracingController() \
       ->GetCategoryGroupEnabled
+#endif
 
 // Get the number of times traces have been recorded. This is used to implement
 // the TRACE_EVENT_IS_NEW_TRACE facility.
@@ -135,6 +319,7 @@ enum CategoryGroupEnabledFlags {
 
 ////////////////////////////////////////////////////////////////////////////////
 
+#if !defined(V8_USE_PERFETTO_LEGACY_MACROS)
 // Implementation detail: trace event macros create temporary variables
 // to keep instrumentation overhead low. These macros give each temporary
 // variable a unique name based on the line number to prevent name collisions.
@@ -271,7 +456,12 @@ enum CategoryGroupEnabledFlags {
     phase, category_group, name, id, thread_id, timestamp, flags, ...) \
   INTERNAL_TRACE_EVENT_ADD_WITH_ID_AND_TIMESTAMP(                      \
       phase, category_group, name, id, timestamp, flags, ##__VA_ARGS__)
+#endif  // !defined(V8_USE_PERFETTO_LEGACY_MACROS)
 
+#if defined(V8_USE_PERFETTO_LEGACY_MACROS)
+// TODO(skyostil): Implement
+#define TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name)
+#else
 #define TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name) \
   INTERNAL_TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name)
 
@@ -284,6 +474,7 @@ enum CategoryGroupEnabledFlags {
         .Initialize(isolate, INTERNAL_TRACE_EVENT_UID(category_group_enabled), \
                     name);                                                     \
   }
+#endif  // !defined(V8_USE_PERFETTO_LEGACY_MACROS)
 
 namespace v8 {
 namespace internal {
@@ -515,6 +706,7 @@ SetTraceValue(std::unique_ptr<T> ptr, unsigned char* type, uint64_t* value) {
 // pointers to the internal c_str and pass through to the tracing API,
 // the arg_values must live throughout these procedures.
 
+#if 0
 static V8_INLINE uint64_t AddTraceEvent(char phase,
                                         const uint8_t* category_group_enabled,
                                         const char* name, const char* scope,
@@ -661,6 +853,7 @@ class CallStatsScopedTracer {
   Data* p_data_;
   Data data_;
 };
+#endif
 
 }  // namespace tracing
 }  // namespace internal
