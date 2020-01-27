@@ -192,6 +192,20 @@ bool Runtime::MayAllocate(FunctionId id) {
   }
 }
 
+bool Runtime::IsWhitelistedForFuzzing(FunctionId id) {
+  switch (id) {
+    case Runtime::kDeoptimizeFunction:
+    case Runtime::kDeoptimizeNow:
+    case Runtime::kEnableCodeLoggingForTesting:
+    case Runtime::kHeapObjectVerify:
+    case Runtime::kOptimizeFunctionOnNextCall:
+    case Runtime::kPrepareFunctionForOptimization:
+      return true;
+    default:
+      return false;
+  }
+}
+
 const Runtime::Function* Runtime::FunctionForName(const unsigned char* name,
                                                   int length) {
   base::CallOnce(&initialize_function_name_map_once,

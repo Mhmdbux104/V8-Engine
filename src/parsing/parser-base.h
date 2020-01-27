@@ -4756,7 +4756,6 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseV8Intrinsic() {
                     MessageTemplate::kIntrinsicWithSpread);
     return impl()->FailureExpression();
   }
-
   return impl()->NewV8Intrinsic(name, args, pos);
 }
 

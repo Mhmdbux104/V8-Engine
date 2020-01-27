@@ -1210,6 +1210,9 @@ DEFINE_IMPLICATION(trace_maps, log_code)
 
 // parser.cc
 DEFINE_BOOL(allow_natives_syntax, false, "allow natives syntax")
+DEFINE_BOOL(allow_whitelisted_natives, false,
+            "allow only explicitly whitelisted natives")
+DEFINE_IMPLICATION(allow_whitelisted_natives, allow_natives_syntax)
 DEFINE_BOOL(parse_only, false, "only parse the sources")
 
 // simulator-arm.cc, simulator-arm64.cc and simulator-mips.cc
