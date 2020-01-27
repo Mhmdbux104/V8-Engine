@@ -60,9 +60,8 @@ class iterator_range {
 };
 
 template <typename ForwardIterator>
-auto make_iterator_range(ForwardIterator&& begin, ForwardIterator&& end) {
-  return iterator_range<ForwardIterator>{std::forward<ForwardIterator>(begin),
-                                         std::forward<ForwardIterator>(end)};
+auto make_iterator_range(ForwardIterator begin, ForwardIterator end) {
+  return iterator_range<ForwardIterator>{begin, end};
 }
 
 // {Reversed} returns a container adapter usable in a range-based "for"
