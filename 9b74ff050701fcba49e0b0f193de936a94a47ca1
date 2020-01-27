@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "da248cb8_674a5928",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-27T14:49:56Z",
+      "side": 1,
+      "message": "FYI: I pulled out this fix into a separate CL (https://crrev.com/c/2020779) to get this landed before fixing the remaining issues on this CL.",
+      "parentUuid": "dba8310c_bc90796a",
+      "revId": "9b74ff050701fcba49e0b0f193de936a94a47ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af77acfd_6c60c6ac",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 10
