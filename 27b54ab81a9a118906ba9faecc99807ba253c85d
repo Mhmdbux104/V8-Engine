@@ -22,6 +22,30 @@
       "revId": "27b54ab81a9a118906ba9faecc99807ba253c85d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05076d5c_820cf327",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-27T16:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41754d6b_a661fcf2",
+      "range": {
+        "startLine": 747,
+        "startChar": 27,
+        "endLine": 747,
+        "endChar": 41
+      },
+      "revId": "27b54ab81a9a118906ba9faecc99807ba253c85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
