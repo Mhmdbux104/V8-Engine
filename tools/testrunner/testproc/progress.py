@@ -407,3 +407,24 @@ class JsonTestProgressIndicator(ProgressIndicator):
 
     with open(self.json_test_results, "w") as f:
       f.write(json.dumps(complete_results))
+
+
+class JsonWithBQUploadProgressIndicator(JsonTestProgressIndicator):
+  def __init__(self, framework_name, json_test_results, arch, mode):
+    super(JsonWithBQUploadProgressIndicator, self).__init__(framework_name, json_test_results, arch, mode)
+
+  def finished(self):
+    super(JsonTestProgressIndicator, self).finished()
+    tests_times = [
+      {
+        "name": str(test),
+        "flags": cmd.args,
+        "command": cmd.to_string(relative=True),
+        "duration": duration,
+        "marked_slow": test.is_slow,
+      } for (test, duration, cmd) in self.tests
+    ]
+    with open('teststimes', "w") as f:
+      f.write(json.dumps(tests_times))
+      for (test, duration, cmd)  in self.tests:
+        f.write("%s\t%s\t%s\n" % (str(test), duration, cmd))

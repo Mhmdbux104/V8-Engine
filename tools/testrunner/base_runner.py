@@ -790,7 +790,7 @@ class BaseTestRunner(object):
   def _create_progress_indicators(self, test_count, options):
     procs = [PROGRESS_INDICATORS[options.progress]()]
     if options.json_test_results:
-      procs.append(progress.JsonTestProgressIndicator(
+      procs.append(progress.JsonWithBQUploadProgressIndicator(
         self.framework_name,
         options.json_test_results,
         self.build_config.arch,
