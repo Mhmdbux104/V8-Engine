@@ -7,6 +7,7 @@
 #include <functional>
 
 #include "src/api/api-inl.h"
+#include "src/base/small-vector.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/builtins-utils.h"
 #include "src/codegen/code-factory.h"
@@ -861,6 +862,132 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
           reject, UndefinedConstant(), exception, ContextInput(), frame_state,
           effect(), control()));
     });
+  }
+};
+
+class FastApiCallReducerAssembler : public JSCallReducerAssembler {
+ public:
+  FastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node)
+      : JSCallReducerAssembler(jsgraph, zone, node) {
+    DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  }
+
+  TNode<Object> ReduceFastApiCall(Address c_function,
+                                  const v8::CFunction::TypeInfo* c_signature) {
+    int c_arg_count = c_signature->ArgumentCount();
+
+    base::SmallVector<MachineType, 10> arg_types(c_arg_count);
+    TypeCheckKind arg_type_check_kinds[10];
+    for (int i = 0; i < c_arg_count; ++i) {
+      arg_types[i] = MachineTypeFor(c_signature->ArgumentType(i));
+      arg_type_check_kinds[i] = TypeCheckKindFor(c_signature->ArgumentType(i));
+    }
+
+    MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count);
+    builder.AddReturn(MachineTypeFor(c_signature->ReturnType()));
+    for (int i = 0; i < c_arg_count; ++i) {
+      builder.AddParam(arg_types[i]);
+    }
+
+    CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
+        graph()->zone(), builder.Build(), CallDescriptor::kNoFlags,
+        arg_type_check_kinds);
+
+    call_descriptor->set_type_info(c_signature);
+
+    ExternalReference function_reference =
+        ExternalReference::Create(c_function);
+    Node* function_node = ExternalConstant(function_reference);
+
+    base::SmallVector<Node*, 10> nodes(c_arg_count + 1 +
+                                       2);  // function, c args, effect, control
+    nodes[0] = function_node;
+    for (int i = 1; i < c_arg_count + 1; ++i) {
+      if (i < NodeProperties::PastValueIndex(node_ptr())) {
+        nodes[i] =
+            ConvertArgument(c_signature->ArgumentType(i - 1),
+                            NodeProperties::GetValueInput(node_ptr(), i));
+      } else {
+        nodes[i] = UndefinedConstant();
+      }
+    }
+    nodes[c_arg_count + 1] = effect();
+    nodes[c_arg_count + 2] = control();
+
+    TNode<Object> c_call = AddNode<Object>(
+        graph()->NewNode(common()->Call(call_descriptor),
+                         static_cast<int>(nodes.size()), nodes.begin()));
+    return c_call;
+  }
+
+ private:
+  static MachineType MachineTypeFor(CFunctionType type) {
+    switch (type) {
+      case CFunctionType::kVoid:
+        return MachineType::Int32();
+      case CFunctionType::kBool:
+        return MachineType::Bool();
+      case CFunctionType::kInt32:
+        return MachineType::Int32();
+      case CFunctionType::kUint32:
+        return MachineType::Uint32();
+      case CFunctionType::kInt64:
+        return MachineType::Int64();
+      case CFunctionType::kUint64:
+        return MachineType::Uint64();
+      case CFunctionType::kFloat32:
+        return MachineType::Float32();
+      case CFunctionType::kFloat64:
+        return MachineType::Float64();
+      case CFunctionType::kApiPointer:
+        return MachineType::Pointer();
+      default:
+        return MachineType::None();
+    }
+  }
+
+  static TypeCheckKind TypeCheckKindFor(CFunctionType type) {
+    switch (type) {
+      case CFunctionType::kInt32:
+        return TypeCheckKind::kSigned32;
+      case CFunctionType::kInt64:
+        return TypeCheckKind::kSigned64;
+      case CFunctionType::kUint32:
+      case CFunctionType::kFloat32:
+        return TypeCheckKind::kNumber;
+      case CFunctionType::kBool:
+      case CFunctionType::kApiPointer:
+      case CFunctionType::kVoid:
+      case CFunctionType::kUint64:
+      case CFunctionType::kFloat64:
+      default:
+        return TypeCheckKind::kNone;
+    }
+  }
+
+  TNode<Object> LoadApiObjectPointer(TNode<Object> node) {
+    // The following should correspond to Chromium's kV8DOMWrapperObjectIndex.
+    static const int kV8WrapperObjectIndex = 1;
+    constexpr intptr_t offset =
+        Internals::kJSObjectHeaderSize +
+        (Internals::kEmbedderDataSlotSize * kV8WrapperObjectIndex) -
+        kHeapObjectTag;
+
+    ObjectAccess access = {MachineType::Pointer(),
+                           WriteBarrierKind::kNoWriteBarrier};
+    TNode<Object> load = AddNode<Object>(
+        graph()->NewNode(simplified()->LoadFromObject(access), node,
+                         jsgraph()->Constant(offset), effect(), control()));
+    return load;
+  }
+
+  TNode<Object> ConvertArgument(CFunctionType type, SloppyTNode<Object> n) {
+    switch (type) {
+      case CFunctionType::kApiPointer:
+        return LoadApiObjectPointer(n);
+      default:
+        return n;
+    }
   }
 };
 
@@ -3367,8 +3494,9 @@ Reduction JSCallReducer::ReduceCallApiFunction(
       // See if we can constant-fold the compatible receiver checks.
       HolderLookupResult api_holder =
           function_template_info.LookupHolderOfExpectedType(first_receiver_map);
-      if (api_holder.lookup == CallOptimization::kHolderNotFound)
+      if (api_holder.lookup == CallOptimization::kHolderNotFound) {
         return inference.NoChange();
+      }
 
       // Check that all {receiver_maps} are actually JSReceiver maps and
       // that the {function_template_info} accepts them without access
@@ -3470,6 +3598,19 @@ Reduction JSCallReducer::ReduceCallApiFunction(
                                        << function_template_info);
     return NoChange();
   }
+
+  Address c_function = function_template_info.c_function();
+  const v8::CFunction::TypeInfo* c_signature =
+      function_template_info.c_signature();
+
+  if (FLAG_turbo_fast_c_calls && c_function != kNullAddress &&
+      c_signature != nullptr) {
+    FastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node);
+    Node* c_call = effect = a.ReduceFastApiCall(c_function, c_signature);
+    ReplaceWithValue(node, c_call, effect, control);
+    return Replace(c_call);
+  }
+
   CallHandlerInfoRef call_handler_info = *function_template_info.call_code();
   Callable call_api_callback = CodeFactory::CallApiCallback(isolate());
   CallInterfaceDescriptor cid = call_api_callback.descriptor();
