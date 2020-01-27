@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "71bc33eb_a756aae1",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T09:39:50Z",
+      "side": 1,
+      "message": "And torque cannot handle files with the same name in different directories? :[ (IMHO we should\u0027ve gone with the usual builtins-*, runtime-* etc prefixes for torque files from the beginning.)",
+      "parentUuid": "de161112_a8802ce0",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eff80d8_0ebbf818",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 9
@@ -104,6 +122,24 @@
       "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae03163c_bb9be8ad",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T09:39:50Z",
+      "side": 1,
+      "message": "No strong feelings but it seems wasteful to have this just for the PromiseHasHandler cctest. Fine to leave it in for now.",
+      "parentUuid": "4d9e65e0_4aee3f46",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -244,6 +280,24 @@
       "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9587f4a_f98fa972",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T09:39:50Z",
+      "side": 1,
+      "message": "Ack. I\u0027m not certain either.",
+      "parentUuid": "c8251b31_7fa8a1ec",
+      "revId": "953abec718ac3e15bed3d1f0bbee4df96792a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
