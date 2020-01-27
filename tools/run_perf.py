@@ -1010,6 +1010,9 @@ def Main(argv):
     args.json_test_results_secondary = os.path.abspath(
         args.json_test_results_secondary)
 
+  if args.json_test_times:
+    args.json_test_times = os.path.abspath(args.json_test_times)
+
   # Ensure all arguments have absolute path before we start changing current
   # directory.
   args.suite = map(os.path.abspath, args.suite)
