@@ -57,5 +57,15 @@ TEST(IteratorTest, IteratorRangeDeque) {
   EXPECT_EQ(2, std::count(r.begin(), r.end(), 2));
 }
 
+TEST(IteratorTest, IteratorTypeDeduction) {
+  base::iterator_range<char*> r;
+  auto r2 = make_iterator_range(r.begin(), r.end());
+  EXPECT_EQ(r2.begin(), r.begin());
+  EXPECT_EQ(r2.end(), r2.end());
+  auto I = r.begin(), E = r.end();
+  auto r3 = make_iterator_range(I, E);
+  EXPECT_EQ(r3.begin(), r.begin());
+  EXPECT_EQ(r3.end(), r2.end());
+}
 }  // namespace base
 }  // namespace v8
