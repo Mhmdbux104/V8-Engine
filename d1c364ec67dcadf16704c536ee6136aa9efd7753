@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e50e55a5_b642aa4f",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2020-01-27T17:01:06Z",
+      "side": 1,
+      "message": "Please add something like this to the description on line 277. Otherwise, most readers will assume this is equivalent to Runtime.terminateExecution.",
+      "parentUuid": "fe2b70b5_f79bad3a",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef9065ee_2f3e658f",
         "filename": "include/v8-inspector.h",
         "patchSetId": 10
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Maybe to add to this: Even if we request termination in MainThreadDebugger::quitMessageLoopOnPause, it is too early, because the after QuitNow triggered through quitMessageLoopOnPause the current action (which is NavigationClient::CommitNavigation in this case, and which called resume), will re-enter V8 *after* quitMessageLoopOnPause exists but before the paused code is resumed.",
       "parentUuid": "bdeb4a52_ab6998f5",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99834133_d07b408f",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2020-01-27T17:01:06Z",
+      "side": 1,
+      "message": "Thank you for the explanation, I had no idea there is this subtle difference. Can we put this nice explanation somewhere, e.g. in a comment or a patch description at least?",
+      "parentUuid": "d5b788e0_2073c34e",
       "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
