@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eee47c2a_b71cdecc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-27T17:35:31Z",
+      "side": 1,
+      "message": "Should we handle the case of realloc returning nullptr here?",
+      "range": {
+        "startLine": 552,
+        "startChar": 21,
+        "endLine": 552,
+        "endChar": 28
+      },
+      "revId": "f3307c33c90f2a57f95bdb5cef64b74efd590f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
