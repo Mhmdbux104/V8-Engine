@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83e88af2_4d233851",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T08:48:39Z",
+      "side": 1,
+      "message": "This is already guaranteed by ToObjectChecked.",
+      "revId": "29e18db4d1697efa100e44682a73c1e5c70dc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661888ee_83b9294c",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T08:48:39Z",
+      "side": 1,
+      "message": "Could be CHECK(V8_ENABLE_THIRD_PARTY_HEAP_BOOL) instead of the if-else.",
+      "revId": "29e18db4d1697efa100e44682a73c1e5c70dc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa61efa5_f1160114",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T08:48:39Z",
+      "side": 1,
+      "message": "If possible, please DCHECK word-alignment in the implementation.",
+      "revId": "29e18db4d1697efa100e44682a73c1e5c70dc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c75cee_88ca8421",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T08:48:39Z",
+      "side": 1,
+      "message": "Will you migrate non-TPH allocations to this interface as well? If not, let\u0027s make this clear in the function name.",
+      "revId": "29e18db4d1697efa100e44682a73c1e5c70dc4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ecad99f4_fb44f1bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-27T08:48:39Z",
+      "side": 1,
+      "message": "nit: line-breaks, \u0027Deserialization\u0027.",
+      "revId": "ded91458a4cb4326a72bc8123c936fac832ad985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7ad4077_234c5d72",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 2
