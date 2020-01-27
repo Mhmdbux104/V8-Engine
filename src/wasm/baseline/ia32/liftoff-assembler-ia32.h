@@ -427,7 +427,7 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   DCHECK_LE(offset_imm, std::numeric_limits<int32_t>::max());
   Operand dst_op = Operand(dst_addr, offset_reg, times_1, offset_imm);
 
-  pinned = pinned | LiftoffRegList::ForRegs(dst_addr, src, offset_reg);
+  pinned = pinned | LiftoffRegList::ForRegs(dst_addr, offset_reg);
   Register src_reg = src.is_gp_pair() ? src.low().gp() : src.gp();
   // If {src} is used after this operation, we are not allowed to overwrite it.
   // {kI64Store} and {kI(32|64)Store8} need special treatment below, so we don't
@@ -435,6 +435,7 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   if (type.value() != StoreType::kI64Store &&
       type.value() != StoreType::kI64Store8 &&
       type.value() != StoreType::kI32Store8 && cache_state()->is_used(src)) {
+    pinned.set(src);
     Register old_src = src_reg;
     src_reg = GetUnusedRegister(kGpReg, pinned).gp();
     mov(src_reg, old_src);
@@ -444,6 +445,8 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
     case StoreType::kI64Store8:
     case StoreType::kI32Store8:
       if (cache_state()->is_used(src)) {
+        // We have to preserve {src}, as it is still in use.
+        pinned.set(src);
         // Only the lower 4 registers can be addressed as 8-bit registers.
         if (cache_state()->has_unused_register(liftoff::kByteRegs, pinned)) {
           Register byte_src =
@@ -451,10 +454,18 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
           mov(byte_src, src_reg);
           xchg_b(byte_src, dst_op);
         } else {  // (if !cache_state()->has_unused_register(...))
-          // No byte register is available, we have to spill {src}.
-          push(src_reg);
+          // No byte register is available, so src has to be (at least partly) a
+          // byte register. {dst_addr} and {offset_reg} can only block two of
+          // the three available registers. We have to spill {src} so we can use
+          // {src} here.
+          liftoff::SpillRegisters(this, src);
+          // One of the src registers is a byte register.
+          src_reg = src.is_gp_pair()
+                        ? (src.low().gp().is_byte_register() ? src.low().gp()
+                                                             : src.high().gp())
+                        : src.gp();
+          DCHECK(src_reg.is_byte_register());
           xchg_b(src_reg, dst_op);
-          pop(src_reg);
         }
       } else {  // if (!cache_state()->is_used(src)) {
         if (src_reg.is_byte_register()) {
