@@ -895,6 +895,8 @@ def Main(argv):
   parser.add_argument('--json-test-results-secondary',
                       help='Path to a file for storing json results from run '
                       'without patch or for reference build run.')
+  parser.add_option('--json-test-times',
+                      help='Path to a file for storing json test times.')
   parser.add_argument('--outdir', help='Base directory with compile output',
                       default='out')
   parser.add_argument('--outdir-secondary',
@@ -1009,6 +1011,9 @@ def Main(argv):
   if args.json_test_results_secondary:
     args.json_test_results_secondary = os.path.abspath(
         args.json_test_results_secondary)
+
+  if args.json_test_times:
+    args.json_test_times = os.path.abspath(args.json_test_times)
 
   # Ensure all arguments have absolute path before we start changing current
   # directory.
