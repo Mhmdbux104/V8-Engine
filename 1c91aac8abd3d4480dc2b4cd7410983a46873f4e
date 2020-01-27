@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4c1665b_83e83847",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-27T09:49:09Z",
+      "side": 1,
+      "message": "Please add a TODO here to replace the implementation of this function with a call to heap_-\u003eDeserializerAllocate() as we discussed offline.",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "1c91aac8abd3d4480dc2b4cd7410983a46873f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
