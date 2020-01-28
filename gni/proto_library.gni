@@ -124,9 +124,13 @@ template("proto_library") {
       rebase_path(proto_in_dir, root_build_dir),
     ]
     if (generate_cc) {
+      cc_generator_options_ = ""
+      if (defined(invoker.cc_generator_options)) {
+        cc_generator_options_ = invoker.cc_generator_options
+      }
       args += [
         "--cpp_out",
-        rel_cc_out_dir,
+        cc_generator_options_ + rel_cc_out_dir,
       ]
     }
     if (generate_descriptor != "") {
@@ -201,10 +205,16 @@ template("proto_library") {
       public_configs = []
     }
 
-    public_configs += [
-      "//:protobuf_gen_config",
-      ":$config_name",
-    ]
+    public_configs += [ "//:protobuf_gen_config" ]
+
+    propagate_imports_configs = !defined(invoker.propagate_imports_configs) ||
+                                invoker.propagate_imports_configs
+    if (propagate_imports_configs) {
+      public_configs += [ ":$config_name" ]
+    } else {
+      # Embedder handles include directory propagation to dependents.
+      configs += [ ":$config_name" ]
+    }
 
     # Use protobuf_full only for tests.
     if (defined(invoker.use_protobuf_full) &&
