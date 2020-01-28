@@ -281,7 +281,10 @@ class SparseInputMask final {
     }
 
     // True if the current sparse input is a real input node.
-    bool IsReal() const;
+    bool IsReal() const {
+      return bit_mask_ == SparseInputMask::kDenseBitMask ||
+             (bit_mask_ & kEntryMask);
+    }
 
     // True if the current sparse input is an empty value.
     bool IsEmpty() const { return !IsReal(); }
