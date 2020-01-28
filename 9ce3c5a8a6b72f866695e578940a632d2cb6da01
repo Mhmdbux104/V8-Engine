@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11718645_fcf4c42b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-01-28T11:28:00Z",
+      "side": 1,
+      "message": "FYI: BuildAppendJSArray already checks if value matches the elements kind.",
+      "revId": "9ce3c5a8a6b72f866695e578940a632d2cb6da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
