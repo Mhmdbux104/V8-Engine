@@ -1017,6 +1017,8 @@ Type Typer::Visitor::TypeTypedObjectState(Node* node) {
 
 Type Typer::Visitor::TypeCall(Node* node) { return Type::Any(); }
 
+Type Typer::Visitor::TypeFastCCall(Node* node) { return Type::Any(); }
+
 Type Typer::Visitor::TypeProjection(Node* node) {
   Type const type = Operand(node, 0);
   if (type.Is(Type::None())) return Type::None();
@@ -2219,7 +2221,14 @@ Type Typer::Visitor::TypeLoadStackArgument(Node* node) {
   return Type::NonInternal();
 }
 
-Type Typer::Visitor::TypeLoadFromObject(Node* node) { UNREACHABLE(); }
+Type Typer::Visitor::TypeLoadFromObject(Node* node) {
+  if (ObjectAccessOf(node->op()).machine_type == MachineType::Pointer() ||
+      ObjectAccessOf(node->op()).machine_type ==
+          MachineType::CompressedPointer()) {
+    return Type::ExternalPointer();
+  }
+  UNREACHABLE();
+}
 
 Type Typer::Visitor::TypeLoadTypedElement(Node* node) {
   switch (ExternalArrayTypeOf(node->op())) {
