@@ -10,6 +10,8 @@
 
 #include "src/tracing/trace-event.h"
 
+#if !defined(V8_USE_PERFETTO)
+
 namespace {
 
 struct MockTraceObject {
@@ -64,7 +66,7 @@ class MockTracingController : public v8::TracingController {
                                 const char* name, uint64_t handle) override {}
 
   const uint8_t* GetCategoryGroupEnabled(const char* name) override {
-    if (strncmp(name, "v8-cat", 6)) {
+    if (strncmp(name, "v8.cat", 6)) {
       static uint8_t no = 0;
       return &no;
     } else {
@@ -123,8 +125,8 @@ TEST(TraceEventNoArgs) {
   MockTracingPlatform platform;
 
   // Enabled category will add 2 events.
-  TRACE_EVENT_BEGIN0("v8-cat", "e1");
-  TRACE_EVENT_END0("v8-cat", "e1");
+  TRACE_EVENT_BEGIN0("v8.cat", "e1");
+  TRACE_EVENT_END0("v8.cat", "e1");
 
   CHECK_EQ(2, platform.NumberOfTraceObjects());
   CHECK_EQ('B', platform.GetTraceObject(0)->phase);
@@ -139,10 +141,10 @@ TEST(TraceEventNoArgs) {
 TEST(TraceEventWithOneArg) {
   MockTracingPlatform platform;
 
-  TRACE_EVENT_BEGIN1("v8-cat", "e1", "arg1", 42);
-  TRACE_EVENT_END1("v8-cat", "e1", "arg1", 42);
-  TRACE_EVENT_BEGIN1("v8-cat", "e2", "arg1", "abc");
-  TRACE_EVENT_END1("v8-cat", "e2", "arg1", "abc");
+  TRACE_EVENT_BEGIN1("v8.cat", "e1", "arg1", 42);
+  TRACE_EVENT_END1("v8.cat", "e1", "arg1", 42);
+  TRACE_EVENT_BEGIN1("v8.cat", "e2", "arg1", "abc");
+  TRACE_EVENT_END1("v8.cat", "e2", "arg1", "abc");
 
   CHECK_EQ(4, platform.NumberOfTraceObjects());
 
@@ -155,10 +157,10 @@ TEST(TraceEventWithOneArg) {
 TEST(TraceEventWithTwoArgs) {
   MockTracingPlatform platform;
 
-  TRACE_EVENT_BEGIN2("v8-cat", "e1", "arg1", 42, "arg2", "abc");
-  TRACE_EVENT_END2("v8-cat", "e1", "arg1", 42, "arg2", "abc");
-  TRACE_EVENT_BEGIN2("v8-cat", "e2", "arg1", "abc", "arg2", 43);
-  TRACE_EVENT_END2("v8-cat", "e2", "arg1", "abc", "arg2", 43);
+  TRACE_EVENT_BEGIN2("v8.cat", "e1", "arg1", 42, "arg2", "abc");
+  TRACE_EVENT_END2("v8.cat", "e1", "arg1", 42, "arg2", "abc");
+  TRACE_EVENT_BEGIN2("v8.cat", "e2", "arg1", "abc", "arg2", 43);
+  TRACE_EVENT_END2("v8.cat", "e2", "arg1", "abc", "arg2", 43);
 
   CHECK_EQ(4, platform.NumberOfTraceObjects());
 
@@ -171,17 +173,17 @@ TEST(TraceEventWithTwoArgs) {
 TEST(ScopedTraceEvent) {
   MockTracingPlatform platform;
 
-  { TRACE_EVENT0("v8-cat", "e"); }
+  { TRACE_EVENT0("v8.cat", "e"); }
 
   CHECK_EQ(1, platform.NumberOfTraceObjects());
   CHECK_EQ(0, platform.GetTraceObject(0)->num_args);
 
-  { TRACE_EVENT1("v8-cat", "e1", "arg1", "abc"); }
+  { TRACE_EVENT1("v8.cat", "e1", "arg1", "abc"); }
 
   CHECK_EQ(2, platform.NumberOfTraceObjects());
   CHECK_EQ(1, platform.GetTraceObject(1)->num_args);
 
-  { TRACE_EVENT2("v8-cat", "e1", "arg1", "abc", "arg2", 42); }
+  { TRACE_EVENT2("v8.cat", "e1", "arg1", "abc", "arg2", 42); }
 
   CHECK_EQ(3, platform.NumberOfTraceObjects());
   CHECK_EQ(2, platform.GetTraceObject(2)->num_args);
@@ -192,14 +194,14 @@ TEST(TestEventWithFlow) {
 
   static uint64_t bind_id = 21;
   {
-    TRACE_EVENT_WITH_FLOW0("v8-cat", "f1", bind_id, TRACE_EVENT_FLAG_FLOW_OUT);
+    TRACE_EVENT_WITH_FLOW0("v8.cat", "f1", bind_id, TRACE_EVENT_FLAG_FLOW_OUT);
   }
   {
     TRACE_EVENT_WITH_FLOW0(
-        "v8-cat", "f2", bind_id,
+        "v8.cat", "f2", bind_id,
         TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
   }
-  { TRACE_EVENT_WITH_FLOW0("v8-cat", "f3", bind_id, TRACE_EVENT_FLAG_FLOW_IN); }
+  { TRACE_EVENT_WITH_FLOW0("v8.cat", "f3", bind_id, TRACE_EVENT_FLAG_FLOW_IN); }
 
   CHECK_EQ(3, platform.NumberOfTraceObjects());
   CHECK_EQ(bind_id, platform.GetTraceObject(0)->bind_id);
@@ -215,8 +217,8 @@ TEST(TestEventWithId) {
   MockTracingPlatform platform;
 
   static uint64_t event_id = 21;
-  TRACE_EVENT_ASYNC_BEGIN0("v8-cat", "a1", event_id);
-  TRACE_EVENT_ASYNC_END0("v8-cat", "a1", event_id);
+  TRACE_EVENT_ASYNC_BEGIN0("v8.cat", "a1", event_id);
+  TRACE_EVENT_ASYNC_END0("v8.cat", "a1", event_id);
 
   CHECK_EQ(2, platform.NumberOfTraceObjects());
   CHECK_EQ(TRACE_EVENT_PHASE_ASYNC_BEGIN, platform.GetTraceObject(0)->phase);
@@ -228,15 +230,15 @@ TEST(TestEventWithId) {
 TEST(TestEventWithTimestamp) {
   MockTracingPlatform platform;
 
-  TRACE_EVENT_INSTANT_WITH_TIMESTAMP0("v8-cat", "0arg",
+  TRACE_EVENT_INSTANT_WITH_TIMESTAMP0("v8.cat", "0arg",
                                       TRACE_EVENT_SCOPE_GLOBAL, 1729);
-  TRACE_EVENT_INSTANT_WITH_TIMESTAMP1("v8-cat", "1arg",
+  TRACE_EVENT_INSTANT_WITH_TIMESTAMP1("v8.cat", "1arg",
                                       TRACE_EVENT_SCOPE_GLOBAL, 4104, "val", 1);
-  TRACE_EVENT_MARK_WITH_TIMESTAMP2("v8-cat", "mark", 13832, "a", 1, "b", 2);
+  TRACE_EVENT_MARK_WITH_TIMESTAMP2("v8.cat", "mark", 13832, "a", 1, "b", 2);
 
-  TRACE_EVENT_COPY_NESTABLE_ASYNC_BEGIN_WITH_TIMESTAMP0("v8-cat", "begin", 5,
+  TRACE_EVENT_COPY_NESTABLE_ASYNC_BEGIN_WITH_TIMESTAMP0("v8.cat", "begin", 5,
                                                         20683);
-  TRACE_EVENT_COPY_NESTABLE_ASYNC_END_WITH_TIMESTAMP0("v8-cat", "end", 5,
+  TRACE_EVENT_COPY_NESTABLE_ASYNC_END_WITH_TIMESTAMP0("v8.cat", "end", 5,
                                                       32832);
 
   CHECK_EQ(5, platform.NumberOfTraceObjects());
@@ -273,7 +275,7 @@ TEST(BuiltinsIsTraceCategoryEnabled) {
 
   {
     // Test with an enabled category
-    v8::Local<v8::Value> argv[] = {v8_str("v8-cat")};
+    v8::Local<v8::Value> argv[] = {v8_str("v8.cat")};
     auto result = isTraceCategoryEnabled->Call(env.local(), undefined, 1, argv)
                       .ToLocalChecked()
                       .As<v8::Boolean>();
@@ -293,7 +295,7 @@ TEST(BuiltinsIsTraceCategoryEnabled) {
 
   {
     // Test with an enabled utf8 category
-    v8::Local<v8::Value> argv[] = {v8_str("v8-cat\u20ac")};
+    v8::Local<v8::Value> argv[] = {v8_str("v8.cat\u20ac")};
     auto result = isTraceCategoryEnabled->Call(env.local(), undefined, 1, argv)
                       .ToLocalChecked()
                       .As<v8::Boolean>();
@@ -338,7 +340,7 @@ TEST(BuiltinsTrace) {
 
   // Test with enabled category
   {
-    v8::Local<v8::String> category = v8_str("v8-cat");
+    v8::Local<v8::String> category = v8_str("v8.cat");
     v8::Local<v8::String> name = v8_str("name");
     v8::Local<v8::Object> data = v8::Object::New(isolate);
     data->Set(context, v8_str("foo"), v8_str("bar")).FromJust();
@@ -362,7 +364,7 @@ TEST(BuiltinsTrace) {
 
   // Test with enabled utf8 category
   {
-    v8::Local<v8::String> category = v8_str("v8-cat\u20ac");
+    v8::Local<v8::String> category = v8_str("v8.cat\u20ac");
     v8::Local<v8::String> name = v8_str("name\u20ac");
     v8::Local<v8::Object> data = v8::Object::New(isolate);
     data->Set(context, v8_str("foo"), v8_str("bar")).FromJust();
@@ -384,3 +386,5 @@ TEST(BuiltinsTrace) {
     CHECK_EQ(1, platform.GetTraceObject(1)->num_args);
   }
 }
+
+#endif  // !defined(V8_USE_PERFETTO)

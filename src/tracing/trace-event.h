@@ -8,7 +8,12 @@
 #include <stddef.h>
 #include <memory>
 
+#include "src/base/trace-categories.h"
+
+#if !defined(V8_USE_PERFETTO)
 #include "base/trace_event/common/trace_event_common.h"
+#endif  // !defined(V8_USE_PERFETTO)
+
 #include "include/v8-platform.h"
 #include "src/base/atomicops.h"
 #include "src/base/macros.h"
@@ -32,6 +37,8 @@ enum CategoryGroupEnabledFlags {
   kEnabledForETWExport_CategoryGroupEnabledFlags = 1 << 3,
 };
 
+#ifndef V8_USE_PERFETTO
+
 // TODO(petermarshall): Remove with the old tracing implementation - Perfetto
 // copies const char* arguments by default.
 // By default, const char* argument values are assumed to have long-lived scope
@@ -45,6 +52,8 @@ enum CategoryGroupEnabledFlags {
 // By default, pointers are mangled with the Process ID in TRACE_EVENT_ASYNC
 // macros. Use this macro to prevent Process ID mangling.
 #define TRACE_ID_DONT_MANGLE(id) v8::internal::tracing::TraceID::DontMangle(id)
+
+#endif  // !V8_USE_PERFETTO
 
 // By default, trace IDs are eventually converted to a single 64-bit number. Use
 // this macro to add a scope string.
@@ -74,9 +83,11 @@ enum CategoryGroupEnabledFlags {
 // for best performance when tracing is disabled.
 // const uint8_t*
 //     TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(const char* category_group)
+#if !defined(V8_USE_PERFETTO)
 #define TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED                \
   v8::internal::tracing::TraceEventHelper::GetTracingController() \
       ->GetCategoryGroupEnabled
+#endif  // !defined(V8_USE_PERFETTO)
 
 // Get the number of times traces have been recorded. This is used to implement
 // the TRACE_EVENT_IS_NEW_TRACE facility.
@@ -134,6 +145,8 @@ enum CategoryGroupEnabledFlags {
       INTERNAL_TRACE_EVENT_UID(category_group_enabled)))
 
 ////////////////////////////////////////////////////////////////////////////////
+
+#if !defined(V8_USE_PERFETTO)
 
 // Implementation detail: trace event macros create temporary variables
 // to keep instrumentation overhead low. These macros give each temporary
@@ -271,7 +284,12 @@ enum CategoryGroupEnabledFlags {
     phase, category_group, name, id, thread_id, timestamp, flags, ...) \
   INTERNAL_TRACE_EVENT_ADD_WITH_ID_AND_TIMESTAMP(                      \
       phase, category_group, name, id, timestamp, flags, ##__VA_ARGS__)
+#endif  // !defined(V8_USE_PERFETTO)
 
+#if defined(V8_USE_PERFETTO)
+// TODO(skyostil): Implement
+#define TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name)
+#else
 #define TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name) \
   INTERNAL_TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name)
 
@@ -284,6 +302,7 @@ enum CategoryGroupEnabledFlags {
         .Initialize(isolate, INTERNAL_TRACE_EVENT_UID(category_group_enabled), \
                     name);                                                     \
   }
+#endif  // !defined(V8_USE_PERFETTO)
 
 namespace v8 {
 namespace internal {
@@ -439,9 +458,14 @@ static V8_INLINE uint64_t AddTraceEventImpl(
   DCHECK_LE(num_args, 2);
   v8::TracingController* controller =
       v8::internal::tracing::TraceEventHelper::GetTracingController();
+#if defined(V8_USE_PERFETTO)
+  // TODO(skyostil)
+  return 0;
+#else
   return controller->AddTraceEvent(phase, category_group_enabled, name, scope,
                                    id, bind_id, num_args, arg_names, arg_types,
                                    arg_values, arg_convertables, flags);
+#endif  // !defined(V8_USE_PERFETTO)
 }
 
 static V8_INLINE uint64_t AddTraceEventWithTimestampImpl(
@@ -461,9 +485,14 @@ static V8_INLINE uint64_t AddTraceEventWithTimestampImpl(
   DCHECK_LE(num_args, 2);
   v8::TracingController* controller =
       v8::internal::tracing::TraceEventHelper::GetTracingController();
+#if defined(V8_USE_PERFETTO)
+  // TODO(skyostil)
+  return 0;
+#else
   return controller->AddTraceEventWithTimestamp(
       phase, category_group_enabled, name, scope, id, bind_id, num_args,
       arg_names, arg_types, arg_values, arg_convertables, flags, timestamp);
+#endif  // !defined(V8_USE_PERFETTO)
 }
 
 // Define SetTraceValue for each allowed type. It stores the type and
@@ -514,6 +543,9 @@ SetTraceValue(std::unique_ptr<T> ptr, unsigned char* type, uint64_t* value) {
 // could be temporary objects, such as std::string. In order to store
 // pointers to the internal c_str and pass through to the tracing API,
 // the arg_values must live throughout these procedures.
+
+#if 0
+// TODO(skyostil)
 
 static V8_INLINE uint64_t AddTraceEvent(char phase,
                                         const uint8_t* category_group_enabled,
@@ -661,6 +693,7 @@ class CallStatsScopedTracer {
   Data* p_data_;
   Data data_;
 };
+#endif
 
 }  // namespace tracing
 }  // namespace internal
