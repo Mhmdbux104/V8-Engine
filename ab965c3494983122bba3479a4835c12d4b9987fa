@@ -16,6 +16,24 @@
       "revId": "ab965c3494983122bba3479a4835c12d4b9987fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0176d5e7_612dd50e",
+        "filename": "test/unittests/base/iterator-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-01-28T11:41:43Z",
+      "side": 1,
+      "message": "It wasn\u0027t what I wanted to check specifically, but it seems worth adding the check, not least to document what\u0027s happening. Without changing make_iterator_range, the testcase doesn\u0027t even compile. But that\u0027s not clear from reading it, so being more explicit here is good!",
+      "parentUuid": "7f7c36ef_f7251f7b",
+      "revId": "ab965c3494983122bba3479a4835c12d4b9987fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
