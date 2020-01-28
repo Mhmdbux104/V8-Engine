@@ -175,6 +175,10 @@ deps = {
       'condition': 'checkout_android',
       'dep_type': 'cipd',
   },
+  'v8/third_party/android_platform': {
+    'url': Var('chromium_url') + '/chromium/src/third_party/android_platform.git' + '@' + '2244b5ea295f8fda3179bef160c84ef8fa0ec9fc',
+    'condition': 'checkout_android',
+  },
   'v8/third_party/catapult': {
     'url': Var('chromium_url') + '/catapult.git' + '@' + '251c7653021328d5d27e26e18a05b7cae9205b8e',
     'condition': 'checkout_android',
