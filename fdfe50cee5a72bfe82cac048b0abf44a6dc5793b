@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7759629_b06ca5f5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-28T09:04:56Z",
+      "side": 1,
+      "message": "A general comment, this Reduce function still seems to contain quite a lot of very low-level details,such as the construction of this call descriptor. It\u0027d be great to hide this kind of work in well-named helper functions s.t. the Reduce method itself is clean immediately understandable.",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5022352_215cd255",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-28T09:04:56Z",
+      "side": 1,
+      "message": "nit: I know this is still WIP code, but in the final version please add named constants for 10, 1, 2 (then you can also remove the comment in this line).",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "517dd246_c3c00eca",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-28T09:04:56Z",
+      "side": 1,
+      "message": "So far I\u0027ve usually wrapped these NodeProperties calls in helpers, see e.g. ValueInputCount. TBH I think it may be easier to understand to iterate based on the c_arg index, i.e. start at 0 and end at `i \u003c c_arg_count`.",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ae2d98_41d15e69",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-28T09:04:56Z",
+      "side": 1,
+      "message": "ValueInput(i)",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e894940e_911ac435",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-28T09:04:56Z",
+      "side": 1,
+      "message": "Please add a helper for this, I\u0027d prefer not doing the raw node construction in Reduce* methods.",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b58889b_3cd5cd53",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-28T09:04:56Z",
+      "side": 1,
+      "message": "q: Should this list be exhaustive? If so we should remove the default case. Same below.",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e7742b_6852d325",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-28T09:04:56Z",
+      "side": 1,
+      "message": "Please make this a TNode and use TNode\u003cObject\u003e::UncheckedCast at the callsite. SloppyTNodes should not be used in graph assembler (unlike CSA, we have don\u0027t have a ton of legacy code to deal with).",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
