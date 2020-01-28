@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b25f674f_252c1819",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-28T10:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78580f39_a229529f",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe6f9736_0b04c510",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb9ef68_99ac80b5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-28T10:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe6f9736_0b04c510",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "af83649b_658fb0ad",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-28T10:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aec28ad_ca093415",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4d35a5_b150e8da",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a43fdf9_9198f98f",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-28T10:05:47Z",
+      "side": 1,
+      "message": "Unfortunately we need {pinned} to allocate an unused replacement register. I switched to the loop though.",
+      "parentUuid": "ed4d35a5_b150e8da",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
