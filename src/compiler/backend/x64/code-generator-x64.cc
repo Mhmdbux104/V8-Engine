@@ -601,6 +601,25 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
     __ cmovq(zero, dst, tmp1);                   \
   } while (false)
 
+// This macro will directly emit the opcode if the shift is an immediate - the
+// shift should already be taken modulo the correct value. Otherwise, it will
+// emit code to perform the modulus operation by masking with modulus_mask.
+#define ASSEMBLE_SIMD_SHIFT(opcode, modulus_mask)        \
+  do {                                                   \
+    XMMRegister dst = i.OutputSimd128Register();         \
+    XMMRegister src = i.InputSimd128Register(0);         \
+    DCHECK_EQ(dst, src);                                 \
+    if (HasImmediateInput(instr, 1)) {                   \
+      __ opcode(dst, static_cast<byte>(i.InputInt8(1))); \
+    } else {                                             \
+      XMMRegister tmp = i.TempSimd128Register(0);        \
+      Register shift = i.InputRegister(1);               \
+      __ andq(shift, Immediate(modulus_mask));           \
+      __ Movq(tmp, shift);                               \
+      __ opcode(dst, tmp);                               \
+    }                                                    \
+  } while (false)
+
 void CodeGenerator::AssembleDeconstructFrame() {
   unwinding_info_writer_.MarkFrameDeconstructed(__ pc_offset());
   __ movq(rsp, rbp);
@@ -2668,12 +2687,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64I64x2Shl: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 8.
-      __ andq(shift, Immediate(63));
-      __ movq(tmp, shift);
-      __ psllq(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(psllq, 63);
       break;
     }
     case kX64I64x2ShrS: {
@@ -2822,12 +2836,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64I64x2ShrU: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 64.
-      __ andq(shift, Immediate(63));
-      __ movq(tmp, shift);
-      __ psrlq(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(psrlq, 63);
       break;
     }
     case kX64I64x2MinU: {
@@ -2977,21 +2986,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64I32x4Shl: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 32.
-      __ andq(shift, Immediate(31));
-      __ Movq(tmp, shift);
-      __ Pslld(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(Pslld, 31);
       break;
     }
     case kX64I32x4ShrS: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 32.
-      __ andq(shift, Immediate(31));
-      __ Movq(tmp, shift);
-      __ Psrad(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(Psrad, 31);
       break;
     }
     case kX64I32x4Add: {
@@ -3085,12 +3084,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64I32x4ShrU: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 32.
-      __ andq(shift, Immediate(31));
-      __ Movq(tmp, shift);
-      __ Psrld(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(Psrld, 31);
       break;
     }
     case kX64I32x4MinU: {
@@ -3185,21 +3179,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64I16x8Shl: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 16.
-      __ andq(shift, Immediate(15));
-      __ movq(tmp, shift);
-      __ psllw(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(psllw, 15);
       break;
     }
     case kX64I16x8ShrS: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 16.
-      __ andq(shift, Immediate(15));
-      __ movq(tmp, shift);
-      __ psraw(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(psraw, 15);
       break;
     }
     case kX64I16x8SConvertI32x4: {
@@ -3278,12 +3262,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64I16x8ShrU: {
-      XMMRegister tmp = i.TempSimd128Register(0);
-      Register shift = i.InputRegister(1);
-      // Take shift value modulo 16.
-      __ andq(shift, Immediate(15));
-      __ movq(tmp, shift);
-      __ psrlw(i.OutputSimd128Register(), tmp);
+      ASSEMBLE_SIMD_SHIFT(psrlw, 15);
       break;
     }
     case kX64I16x8UConvertI32x4: {
