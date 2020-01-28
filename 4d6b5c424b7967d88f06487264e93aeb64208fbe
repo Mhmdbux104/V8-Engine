@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78580f39_a229529f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-28T09:28:04Z",
+      "side": 1,
+      "message": "By convention, we currently always have the decoder as first argument. I would propose to put the emit function last.",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe6f9736_0b04c510",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-28T09:28:04Z",
+      "side": 1,
+      "message": "This can be a standard C++ comment again now.",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aec28ad_ca093415",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-28T09:28:04Z",
+      "side": 1,
+      "message": "Please use C++ comments, and say why we need to free rax.",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4d35a5_b150e8da",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-28T09:28:04Z",
+      "side": 1,
+      "message": "This repetition should not be needed. You can use a loop like this:\nfor (Register* r : {\u0026dst_addr, \u0026offset_reg, \u0026value_reg}) {\n  if (*r \u003d\u003d rax) ...\n\nMaybe this should also replace the whole definition of {pinned} above. Just having the loop with \u003c\u003d 3 iterations, and at most one iteration that finds a conflict, should be faster anyway.",
+      "revId": "4d6b5c424b7967d88f06487264e93aeb64208fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
