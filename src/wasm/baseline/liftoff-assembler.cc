@@ -902,7 +902,12 @@ void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
     slot->MakeStack();
     if (--remaining_uses == 0) break;
   }
-  cache_state_.clear_used(reg);
+  if (reg.is_pair()) {
+    cache_state_.clear_used(reg.low());
+    cache_state_.clear_used(reg.high());
+  } else {
+    cache_state_.clear_used(reg);
+  }
 }
 
 void LiftoffAssembler::set_num_locals(uint32_t num_locals) {
