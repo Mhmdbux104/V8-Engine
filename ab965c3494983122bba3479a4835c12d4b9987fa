@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f7c36ef_f7251f7b",
+        "filename": "test/unittests/base/iterator-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-28T11:31:21Z",
+      "side": 1,
+      "message": "I would propose to also check that the decltype of r, r2 and r3 is the same. Isn\u0027t this what you actually want to check in this test?",
+      "revId": "ab965c3494983122bba3479a4835c12d4b9987fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
