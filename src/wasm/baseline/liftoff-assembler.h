@@ -231,7 +231,12 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     void clear_used(LiftoffRegister reg) {
-      register_use_count[reg.liftoff_code()] = 0;
+      if (reg.is_pair()) {
+        register_use_count[reg.low().liftoff_code()] = 0;
+        register_use_count[reg.high().liftoff_code()] = 0;
+      } else {
+        register_use_count[reg.liftoff_code()] = 0;
+      }
       used_registers.clear(reg);
     }
 

@@ -892,12 +892,6 @@ void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
     DCHECK_GT(cache_state_.stack_height(), idx);
     auto* slot = &cache_state_.stack_state[idx];
     if (!slot->is_reg() || !slot->reg().overlaps(reg)) continue;
-    if (slot->reg().is_pair()) {
-      // Make sure to decrement *both* registers in a pair, because the
-      // {clear_used} call below only clears one of them.
-      cache_state_.dec_used(slot->reg().low());
-      cache_state_.dec_used(slot->reg().high());
-    }
     Spill(slot->offset(), slot->reg(), slot->type());
     slot->MakeStack();
     if (--remaining_uses == 0) break;
