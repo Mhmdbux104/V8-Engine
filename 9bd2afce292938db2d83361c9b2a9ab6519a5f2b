@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab0786a6_5f3235cb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-28T13:44:59Z",
+      "side": 1,
+      "message": "Please extend the comment to say what the return value means.",
+      "revId": "9bd2afce292938db2d83361c9b2a9ab6519a5f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
