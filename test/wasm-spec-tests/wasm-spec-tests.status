@@ -27,10 +27,10 @@
 
   # TODO(v8:10156): Spec tests are failing after rebasing the reference-types
   # proposal on the bulk-operations proposal.
-  'proposals/reference-types/elem': [FAIL],
-  'proposals/reference-types/ref_func': [FAIL],
-  'proposals/reference-types/table_fill': [FAIL],
-  'proposals/reference-types/table_grow': [FAIL],
+  #'proposals/reference-types/elem': [FAIL],
+  #'proposals/reference-types/ref_func': [FAIL],
+  #'proposals/reference-types/table_fill': [FAIL],
+  #'proposals/reference-types/table_grow': [FAIL],
   'proposals/reference-types/select': [FAIL],
   'proposals/reference-types/br_table': [FAIL],
 }],  # ALWAYS

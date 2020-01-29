@@ -225,8 +225,10 @@ class TestModuleBuilder {
                              0,        // func_index
                              0,        // sig_index
                              {0, 0},   // code
+                             0,        // ref_offset
                              false,    // import
-                             false});  // export
+                             false,    // export
+                             false});  // declared
     CHECK_LE(mod.functions.size(), kMaxByteSizedLeb128);
     return static_cast<byte>(mod.functions.size() - 1);
   }
@@ -262,7 +264,7 @@ class TestModuleBuilder {
   void InitializeTable() { mod.tables.emplace_back(); }
 
   byte AddPassiveElementSegment() {
-    mod.elem_segments.emplace_back();
+    mod.elem_segments.emplace_back(false);
     auto& init = mod.elem_segments.back();
     // Add 5 empty elements.
     for (uint32_t j = 0; j < 5; j++) {
