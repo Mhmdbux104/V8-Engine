@@ -7,7 +7,9 @@
 #include <limits>
 
 #include "src/base/bits.h"
+#include "src/base/small-vector.h"
 #include "src/codegen/code-factory.h"
+#include "src/codegen/machine-type.h"
 #include "src/codegen/tick-counter.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/common-operator.h"
@@ -125,25 +127,27 @@ UseInfo CheckedUseInfoAsFloat64FromHint(
   UNREACHABLE();
 }
 
-UseInfo TruncatingUseInfoFromRepresentation(MachineRepresentation rep) {
+UseInfo TruncatingUseInfoFromRepresentation(
+    MachineRepresentation rep,
+    TypeCheckKind type_check_kind = TypeCheckKind::kNone) {
   switch (rep) {
     case MachineRepresentation::kTaggedSigned:
-      return UseInfo::TaggedSigned();
+      return UseInfo::TaggedSigned(type_check_kind);
     case MachineRepresentation::kTaggedPointer:
     case MachineRepresentation::kTagged:
-      return UseInfo::AnyTagged();
+      return UseInfo::AnyTagged(type_check_kind);
     case MachineRepresentation::kFloat64:
-      return UseInfo::TruncatingFloat64();
+      return UseInfo::TruncatingFloat64(kDistinguishZeros, type_check_kind);
     case MachineRepresentation::kFloat32:
-      return UseInfo::Float32();
+      return UseInfo::Float32(type_check_kind);
     case MachineRepresentation::kWord8:
     case MachineRepresentation::kWord16:
     case MachineRepresentation::kWord32:
-      return UseInfo::TruncatingWord32();
+      return UseInfo::TruncatingWord32(type_check_kind);
     case MachineRepresentation::kWord64:
-      return UseInfo::Word64();
+      return UseInfo::Word64(type_check_kind);
     case MachineRepresentation::kBit:
-      return UseInfo::Bool();
+      return UseInfo::Bool(type_check_kind);
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kCompressed:
     case MachineRepresentation::kSimd128:
@@ -1695,6 +1699,105 @@ class RepresentationSelector {
     }
   }
 
+  static MachineType MachineTypeFor(CFunctionType type) {
+    switch (type) {
+      case CFunctionType::kVoid:
+        return MachineType::Int32();
+      case CFunctionType::kBool:
+        return MachineType::Bool();
+      case CFunctionType::kInt32:
+        return MachineType::Int32();
+      case CFunctionType::kUint32:
+        return MachineType::Uint32();
+      case CFunctionType::kInt64:
+        return MachineType::Int64();
+      case CFunctionType::kUint64:
+        return MachineType::Uint64();
+      case CFunctionType::kFloat32:
+        return MachineType::Float32();
+      case CFunctionType::kFloat64:
+        return MachineType::Float64();
+      case CFunctionType::kApiPointer:
+        return MachineType::Pointer();
+    }
+  }
+
+  static TypeCheckKind TypeCheckKindFor(CFunctionType type) {
+    switch (type) {
+      case CFunctionType::kInt32:
+        return TypeCheckKind::kSigned32;
+      case CFunctionType::kInt64:
+        return TypeCheckKind::kSigned64;
+      case CFunctionType::kUint32:
+      case CFunctionType::kFloat32:
+        return TypeCheckKind::kNumber;
+      case CFunctionType::kBool:
+      case CFunctionType::kApiPointer:
+      case CFunctionType::kVoid:
+      case CFunctionType::kUint64:
+      case CFunctionType::kFloat64:
+        return TypeCheckKind::kNone;
+    }
+  }
+
+  void VisitFastCCall(Node* node) {
+    const v8::CFunction::TypeInfo* c_signature = SignatureOf(node->op());
+    int c_arg_count = c_signature->ArgumentCount();
+
+    constexpr int kMaxArgumentsCount = 10;
+    base::SmallVector<MachineType, kMaxArgumentsCount> arg_types(c_arg_count);
+    for (int i = 0; i < c_arg_count; ++i) {
+      arg_types[i] = MachineTypeFor(c_signature->ArgumentType(i));
+    }
+
+    MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count);
+    MachineType return_type = MachineTypeFor(c_signature->ReturnType());
+    builder.AddReturn(return_type);
+    for (int i = 0; i < c_arg_count; ++i) {
+      builder.AddParam(arg_types[i]);
+    }
+
+    CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
+        graph()->zone(), builder.Build(), CallDescriptor::kNoFlags);
+
+    call_descriptor->set_type_info(c_signature);
+
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  }
+
+  void TypeFastCCall(Node* node) {
+    const v8::CFunction::TypeInfo* c_signature = SignatureOf(node->op());
+
+    int params = static_cast<int>(c_signature->ArgumentCount());
+    int value_input_count = node->op()->ValueInputCount();
+
+    TypeCheckKind arg_type_check_kinds[10];
+    for (int i = 0; i < params; ++i) {
+      arg_type_check_kinds[i] = TypeCheckKindFor(c_signature->ArgumentType(i));
+    }
+
+    // Propagate representation information from TypeInfo.
+    for (int i = 0; i < value_input_count; i++) {
+      if (i == 0) {
+        // The target of the call.
+        ProcessInput(node, i, UseInfo::Any());
+      } else if ((i - 1) < params) {
+        TypeCheckKind type_check_kind = arg_type_check_kinds[i - 1];
+        MachineType machine_type =
+            MachineTypeFor(c_signature->ArgumentType(i - 1));
+        ProcessInput(node, i,
+                     TruncatingUseInfoFromRepresentation(
+                         machine_type.representation(), type_check_kind));
+      } else {
+        ProcessInput(node, i, UseInfo::AnyTagged());
+      }
+    }
+    ProcessRemainingInputs(node, value_input_count);
+
+    MachineType return_type = MachineTypeFor(c_signature->ReturnType());
+    SetOutput(node, return_type.representation());
+  }
+
   // Dispatching routine for visiting the node {node} with the usage {use}.
   // Depending on the operator, propagate new usage info to the inputs.
   void VisitNode(Node* node, Truncation truncation,
@@ -2954,6 +3057,16 @@ class RepresentationSelector {
         VisitUnop(node, UseInfoForBasePointer(access), representation);
         return;
       }
+      case IrOpcode::kLoadFromObject: {
+        if (truncation.IsUnused()) {
+          return VisitUnused(node);
+        }
+        ObjectAccess access = ObjectAccessOf(node->op());
+        MachineRepresentation const representation =
+            access.machine_type.representation();
+        VisitBinop(node, UseInfo::AnyTagged(), UseInfo::Word(), representation);
+        return;
+      }
       case IrOpcode::kStoreField: {
         FieldAccess access = FieldAccessOf(node->op());
         Node* value_node = node->InputAt(1);
@@ -3553,6 +3666,16 @@ class RepresentationSelector {
         } else {
           VisitBinop(node, UseInfo::AnyTagged(),
                      MachineRepresentation::kTaggedSigned);
+        }
+        return;
+      }
+
+      case IrOpcode::kFastCCall: {
+        if (lower()) {
+          VisitFastCCall(node);
+          VisitCall(node, lowering);
+        } else {
+          TypeFastCCall(node);
         }
         return;
       }
