@@ -59,7 +59,8 @@
           "V8 Linux GN": {},
           "V8 Android GN (dbg)": {},
           "Linux ASAN Builder": {},
-          "Android Builder": {}
+          "Android Builder": {},
+          "V8 Fuchsia": {}
         }
       }
     ]
