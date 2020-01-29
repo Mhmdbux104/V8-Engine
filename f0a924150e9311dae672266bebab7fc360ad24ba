@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "627dfd05_04fa8d0a",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-29T08:26:24Z",
+      "side": 1,
+      "message": "WDYT about removing the _WITH_LIFTOFF macro, and always executing simd tests also in Liftoff? They would be allowed to bailout, but this might reveal bugs earlier, and should not cause too much additional test execution time.",
+      "revId": "f0a924150e9311dae672266bebab7fc360ad24ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
