@@ -34,6 +34,24 @@
       "revId": "f0a924150e9311dae672266bebab7fc360ad24ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4cdc86_0d64f872",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-29T20:21:54Z",
+      "side": 1,
+      "message": "Ack, sounds good.",
+      "parentUuid": "bdbc9cb3_576d8bae",
+      "revId": "f0a924150e9311dae672266bebab7fc360ad24ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
