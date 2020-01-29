@@ -34,6 +34,24 @@
       "revId": "4fba13271821ab421151925d83a7b71182c98f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae199608_086d8439",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-29T16:21:10Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "parentUuid": "7dfb155e_fa0bf12d",
+      "revId": "4fba13271821ab421151925d83a7b71182c98f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
