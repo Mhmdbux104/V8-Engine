@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e6f904a_fa675d41",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-29T16:02:50Z",
+      "side": 1,
+      "message": "Is there a reason to keep these lists separate? Otherwise I would propose:\n[\u0027arch in (ppc, ppc64, s390, s390x), {\n  ...\n}],",
+      "revId": "4fba13271821ab421151925d83a7b71182c98f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
