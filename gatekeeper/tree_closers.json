@@ -92,6 +92,7 @@
           "Linux ASAN Builder",
           "Linux V8 FYI Release - pointer compression (NVIDIA)",
           "V8 Android GN (dbg)",
+          "V8 Fuchsia",
           "V8 Linux GN"
         ],
         "builders": {
