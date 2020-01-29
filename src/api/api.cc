@@ -8335,7 +8335,7 @@ Maybe<bool> FinalizationGroup::Cleanup(
   ENTER_V8(isolate, context, FinalizationGroup, Cleanup, Nothing<bool>(),
            i::HandleScope);
   i::Handle<i::Object> callback(fg->cleanup(), isolate);
-  fg->set_scheduled_for_cleanup(false);
+  fg->SetCleanupTaskId(i::CancelableTaskManager::kInvalidTaskId);
   has_pending_exception =
       i::JSFinalizationGroup::Cleanup(isolate, fg, callback).IsNothing();
   RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);

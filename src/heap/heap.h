@@ -793,6 +793,14 @@ class Heap {
       std::function<void(HeapObject object, ObjectSlot slot, Object target)>
           gc_notify_updated_slot);
 
+  MaybeHandle<JSFinalizationGroup> TakeOneDirtyJSFinalizationGroup();
+
+  // Called from both Bootstrapper::DetachGlobal and
+  // Heap::NotifyContextDisposed, to cancel all scheduled FinalizationGroup
+  // cleanup tasks associated with context when it e.g. navigates away or is
+  // detached.
+  void CancelFinalizationGroupCleanupTasksOnContext(NativeContext context);
+
   V8_EXPORT_PRIVATE void KeepDuringJob(Handle<JSReceiver> target);
   void ClearKeptObjects();
 

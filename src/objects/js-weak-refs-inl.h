@@ -28,7 +28,6 @@ ACCESSORS(JSFinalizationGroup, cleanup, Object, kCleanupOffset)
 ACCESSORS(JSFinalizationGroup, active_cells, HeapObject, kActiveCellsOffset)
 ACCESSORS(JSFinalizationGroup, cleared_cells, HeapObject, kClearedCellsOffset)
 ACCESSORS(JSFinalizationGroup, key_map, Object, kKeyMapOffset)
-SMI_ACCESSORS(JSFinalizationGroup, flags, kFlagsOffset)
 ACCESSORS(JSFinalizationGroup, next, Object, kNextOffset)
 CAST_ACCESSOR(JSFinalizationGroup)
 
@@ -173,13 +172,23 @@ bool JSFinalizationGroup::NeedsCleanup() const {
   return cleared_cells().IsWeakCell();
 }
 
-bool JSFinalizationGroup::scheduled_for_cleanup() const {
-  return ScheduledForCleanupField::decode(flags());
+CancelableTaskManager::Id JSFinalizationGroup::CleanupTaskId() const {
+  uint64_t raw_id_low = ReadField<uint32_t>(kRawCleanupTaskIdLowOffset);
+  uint64_t raw_id_high = ReadField<uint32_t>(kRawCleanupTaskIdHighOffset);
+  return static_cast<CancelableTaskManager::Id>(raw_id_low |
+                                                (raw_id_high << 32));
 }
 
-void JSFinalizationGroup::set_scheduled_for_cleanup(
-    bool scheduled_for_cleanup) {
-  set_flags(ScheduledForCleanupField::update(flags(), scheduled_for_cleanup));
+void JSFinalizationGroup::SetCleanupTaskId(CancelableTaskManager::Id id) {
+  uint64_t raw_id = static_cast<uint64_t>(id);
+  WriteField<uint32_t>(kRawCleanupTaskIdLowOffset,
+                       static_cast<uint32_t>(raw_id & 0xFFFFFFFFu));
+  WriteField<uint32_t>(kRawCleanupTaskIdHighOffset,
+                       static_cast<uint32_t>(raw_id >> 32));
+}
+
+bool JSFinalizationGroup::ScheduledForCleanup() const {
+  return CleanupTaskId() != CancelableTaskManager::kInvalidTaskId;
 }
 
 Object JSFinalizationGroup::PopClearedCellHoldings(

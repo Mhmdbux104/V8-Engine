@@ -2494,7 +2494,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
       // The value of the WeakCell is dead.
       JSFinalizationGroup finalization_group =
           JSFinalizationGroup::cast(weak_cell.finalization_group());
-      if (!finalization_group.scheduled_for_cleanup()) {
+      if (!finalization_group.ScheduledForCleanup()) {
         heap()->AddDirtyJSFinalizationGroup(finalization_group,
                                             gc_notify_updated_slot);
       }
@@ -2503,7 +2503,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
       // barrier is not enough, since it's disabled before GC.
       weak_cell.Nullify(isolate(), gc_notify_updated_slot);
       DCHECK(finalization_group.NeedsCleanup());
-      DCHECK(finalization_group.scheduled_for_cleanup());
+      DCHECK(finalization_group.ScheduledForCleanup());
     } else {
       // The value of the WeakCell is alive.
       ObjectSlot slot = weak_cell.RawField(WeakCell::kTargetOffset);

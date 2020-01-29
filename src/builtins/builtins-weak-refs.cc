@@ -35,8 +35,7 @@ BUILTIN(FinalizationGroupConstructor) {
       Handle<JSFinalizationGroup>::cast(result);
   finalization_group->set_native_context(*isolate->native_context());
   finalization_group->set_cleanup(*cleanup);
-  finalization_group->set_flags(
-      JSFinalizationGroup::ScheduledForCleanupField::encode(false));
+  finalization_group->SetCleanupTaskId(CancelableTaskManager::kInvalidTaskId);
 
   DCHECK(finalization_group->active_cells().IsUndefined(isolate));
   DCHECK(finalization_group->cleared_cells().IsUndefined(isolate));
@@ -148,9 +147,8 @@ BUILTIN(FinalizationGroupCleanupSome) {
     callback = callback_obj;
   }
 
-  // Don't do set_scheduled_for_cleanup(false); we still have the microtask
-  // scheduled and don't want to schedule another one in case the user never
-  // executes microtasks.
+  // Don't invalidate the cleanup task id; we still have the task scheduled and
+  // don't want to schedule another one.
   if (JSFinalizationGroup::Cleanup(isolate, finalization_group, callback)
           .IsNothing()) {
     DCHECK(isolate->has_pending_exception());

@@ -359,6 +359,8 @@ void Bootstrapper::DetachGlobal(Handle<Context> env) {
   if (FLAG_track_detached_contexts) {
     isolate_->AddDetachedContext(env);
   }
+  isolate_->heap()->CancelFinalizationGroupCleanupTasksOnContext(
+      env->native_context());
 
   env->native_context().set_microtask_queue(nullptr);
 }

@@ -6,7 +6,7 @@
 #define V8_OBJECTS_JS_WEAK_REFS_H_
 
 #include "src/objects/js-objects.h"
-#include "src/objects/microtask.h"
+#include "src/tasks/cancelable-task.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -35,7 +35,7 @@ class JSFinalizationGroup : public JSObject {
   // For storing a list of JSFinalizationGroup objects in NativeContext.
   DECL_ACCESSORS(next, Object)
 
-  DECL_INT_ACCESSORS(flags)
+  class BodyDescriptor;
 
   inline static void Register(Handle<JSFinalizationGroup> finalization_group,
                               Handle<JSReceiver> target,
@@ -58,8 +58,13 @@ class JSFinalizationGroup : public JSObject {
   // Returns true if the cleared_cells list is non-empty.
   inline bool NeedsCleanup() const;
 
-  inline bool scheduled_for_cleanup() const;
-  inline void set_scheduled_for_cleanup(bool scheduled_for_cleanup);
+  // The cleanup tasks' id if a cleanup task has been
+  // scheduled. CancelableTaskManager::kInvalidTaskId otherwise.
+  inline CancelableTaskManager::Id CleanupTaskId() const;
+  inline void SetCleanupTaskId(CancelableTaskManager::Id id);
+
+  // Returns true if the cleanup task id is valid.
+  inline bool ScheduledForCleanup() const;
 
   // Remove the first cleared WeakCell from the cleared_cells
   // list (assumes there is one) and return its holdings.
@@ -77,9 +82,6 @@ class JSFinalizationGroup : public JSObject {
   // Layout description.
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
                                 TORQUE_GENERATED_JS_FINALIZATION_GROUP_FIELDS)
-
-  // Bitfields in flags.
-  using ScheduledForCleanupField = base::BitField<bool, 0, 1>;
 
   OBJECT_CONSTRUCTORS(JSFinalizationGroup, JSObject);
 };

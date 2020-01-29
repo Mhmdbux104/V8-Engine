@@ -9,7 +9,10 @@ extern class JSFinalizationGroup extends JSObject {
   cleared_cells: Undefined|WeakCell;
   key_map: Object;
   next: Undefined|JSFinalizationGroup;
-  flags: Smi;
+  // Work around Torque's lack of support for uint64.
+  // TODO(syg): support (u)int64 in Torque.
+  raw_cleanup_task_id_low: uint32;
+  raw_cleanup_task_id_high: uint32;
 }
 
 @generateCppClass
