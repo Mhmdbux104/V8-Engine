@@ -16,6 +16,24 @@
       "revId": "405b182788b99497936bdca232266f8204298251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35fe1445_1be24859",
+        "filename": "src/objects/tagged-index.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-01-29T16:53:09Z",
+      "side": 1,
+      "message": "It\u0027s incompatible with some Smi representations (namely 32-bit Smis) and I don\u0027t see what could be reused from the Smi implementation besides constructor.\nI think having a separate class in the hierarchy is 1) just cleaner (the interface of TaggedIndex will not be polluted with methods from Smi) and 2) avoid potential misuse of TaggedIndex value as Smi.",
+      "parentUuid": "93196e93_ce9ed3f5",
+      "revId": "405b182788b99497936bdca232266f8204298251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
