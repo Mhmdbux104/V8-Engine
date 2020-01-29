@@ -2096,6 +2096,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           CHECK_PROTOTYPE_OPCODE(anyref);
           FunctionIndexImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(this->pc_, imm)) break;
+          if (!this->module_->functions[imm.index].declared) {
+            this->errorf(this->pc_, "undeclared reference to function #%u",
+                         imm.index);
+            break;
+          }
           auto* value = Push(kWasmFuncRef);
           CALL_INTERFACE_IF_REACHABLE(RefFunc, imm.index, value);
           len = 1 + imm.length;
