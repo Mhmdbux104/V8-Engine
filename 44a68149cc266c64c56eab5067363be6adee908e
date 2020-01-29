@@ -22,6 +22,30 @@
       "revId": "44a68149cc266c64c56eab5067363be6adee908e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c30c4a1f_c082793d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-01-29T15:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53ed9ba_5bcf1a64",
+      "range": {
+        "startLine": 2688,
+        "startChar": 8,
+        "endLine": 2688,
+        "endChar": 56
+      },
+      "revId": "44a68149cc266c64c56eab5067363be6adee908e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
