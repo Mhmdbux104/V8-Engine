@@ -16,6 +16,24 @@
       "revId": "410ca4c50eab93607074adb2ab59155d5004e433",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bb622b_3673197a",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-29T14:54:24Z",
+      "side": 1,
+      "message": "We are talking about not-officially-supported architectures, right?\n\nI think you would have to skip all debugger tests on these platforms, since all of them will require Liftoff support in the near future.\nI heard somewhere that you are working (or will start soon?) to implement Liftoff, is there a tracking bug, a document, or an ETA for this effort?",
+      "parentUuid": "ec8afd29_cd883731",
+      "revId": "410ca4c50eab93607074adb2ab59155d5004e433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
