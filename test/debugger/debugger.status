@@ -144,6 +144,9 @@
   'regress/regress-crbug-1032042': [SKIP],
   'debug/wasm/debug-step-into-wasm': [SKIP],
   'debug/wasm/debug-enabled-tier-down-wasm': [SKIP],
+  'debug/wasm/asm-debug': [SKIP],
+  'debug/wasm/frame-inspection': [SKIP],
+  'regress/regress-crbug-840288': [SKIP],
 }],
 
 ]
