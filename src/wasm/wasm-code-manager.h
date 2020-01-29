@@ -554,7 +554,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // Sets the flag, triggers recompilation of all methods to tier down or up,
   // waits for that to complete.
-  void TierDown(Isolate* isolate);
+  void TierDown(Isolate* isolate, bool do_recompilation = true);
   void TierUp(Isolate* isolate);
 
   // Free a set of functions of this module. Uncommits whole pages if possible.

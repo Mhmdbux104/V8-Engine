@@ -84,5 +84,11 @@
 }],  # 'arch == s390 or arch == s390x'
 
 ##############################################################################
+['variant == future and (arch == arm or arch == arm64)', {
+  # TODO(duong): Re-enable once fix.
+  'debugger/wasm-scope-info': [SKIP],
+}],  # variant == future and (arch == arm or arch == arm64)
+
+##############################################################################
 
 ]
