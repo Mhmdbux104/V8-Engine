@@ -113,7 +113,7 @@ namespace promise {
   }
 
   macro NewPromiseReaction(implicit context: Context)(
-      next: Zero|PromiseReaction,
+      handlerContext: Context, next: Zero|PromiseReaction,
       promiseOrCapability: JSPromise|PromiseCapability|Undefined,
       fulfillHandler: Callable|Undefined,
       rejectHandler: Callable|Undefined): PromiseReaction {
@@ -122,7 +122,8 @@ namespace promise {
       next: next,
       reject_handler: rejectHandler,
       fulfill_handler: fulfillHandler,
-      promise_or_capability: promiseOrCapability
+      promise_or_capability: promiseOrCapability,
+      incumbent_context: LoadNativeContext(handlerContext)
     };
   }
 
