@@ -22,6 +22,47 @@
       "revId": "cb051cbf76b0391f012a7fc76e5fb6bc04e15777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b87928c_9375f0b0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-29T18:27:48Z",
+      "side": 1,
+      "message": "I agree having to introduce more macros is unfortunate, but in this case I think it\u0027s justified for all the reasons you mentioned, and it\u0027s also why a lot of the codegen is done through macros. \nA note about debugging - it definitely makes stepping harder in gdb, but IIRC there was a debug setting that made the macros appear in the stack trace so that alleviates the stack trace part somewhat. Not completely still, but it still helps. If you haven\u0027t already seen it I\u0027ll look to see if I can find what I\u0027m thinking about.",
+      "parentUuid": "5348450e_284adbbd",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 27
+      },
+      "revId": "cb051cbf76b0391f012a7fc76e5fb6bc04e15777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ec284c_8cb8aad2",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-29T18:27:48Z",
+      "side": 1,
+      "message": "It\u0027s usually best practice to leave a small comment about hard coded numbers in code, so it\u0027s easier for people looking through code to know why they are there.",
+      "revId": "cb051cbf76b0391f012a7fc76e5fb6bc04e15777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
