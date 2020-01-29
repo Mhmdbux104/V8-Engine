@@ -2735,6 +2735,32 @@ void InstructionSelector::VisitI8x16SubSaturateU(Node* node) {
 
 void InstructionSelector::VisitS128AndNot(Node* node) { UNIMPLEMENTED(); }
 
+void InstructionSelector::VisitI32x4SConvertF32x4(Node* node) {
+  S390OperandGenerator g(this);
+  InstructionOperand temps[] = {g.TempDoubleRegister()};
+  Emit(kS390_I32x4SConvertF32x4, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)), arraysize(temps), temps);
+}
+
+void InstructionSelector::VisitI32x4UConvertF32x4(Node* node) {
+  S390OperandGenerator g(this);
+  InstructionOperand temps[] = {g.TempSimd128Register()};
+  Emit(kS390_I32x4UConvertF32x4, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)), arraysize(temps), temps);
+}
+
+void InstructionSelector::VisitF32x4SConvertI32x4(Node* node) {
+  S390OperandGenerator g(this);
+  Emit(kS390_F32x4SConvertI32x4, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitF32x4UConvertI32x4(Node* node) {
+  S390OperandGenerator g(this);
+  Emit(kS390_F32x4UConvertI32x4, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)));
+}
+
 void InstructionSelector::EmitPrepareResults(
     ZoneVector<PushParameter>* results, const CallDescriptor* call_descriptor,
     Node* node) {
@@ -2765,22 +2791,6 @@ void InstructionSelector::VisitF32x4Div(Node* node) { UNIMPLEMENTED(); }
 void InstructionSelector::VisitF32x4Min(Node* node) { UNIMPLEMENTED(); }
 
 void InstructionSelector::VisitF32x4Max(Node* node) { UNIMPLEMENTED(); }
-
-void InstructionSelector::VisitF32x4SConvertI32x4(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitF32x4UConvertI32x4(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI32x4SConvertF32x4(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI32x4UConvertF32x4(Node* node) {
-  UNIMPLEMENTED();
-}
 
 void InstructionSelector::VisitI32x4SConvertI16x8Low(Node* node) {
   UNIMPLEMENTED();
