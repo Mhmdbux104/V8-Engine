@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee8b6a7_f15485b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Augment?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce319aa_983d4d2d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary to distinguish between these two lists, since they\u0027re used in exactly the same places. I think the merged list should be called TORQUE_INSTANCE_CHECKERS_NON_ABSTRACT_FULLY_DEFINED.",
+      "range": {
+        "startLine": 244,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 71
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad3e821_568af69e",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "This should be named factory-tq.inc similar to interface-descriptors-tq.inc since it\u0027s not a proper header.",
+      "range": {
+        "startLine": 128,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f49af31_0dabae6a",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Why can\u0027t we use TypeName::BodyDescriptor like before?",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5764a5b2_4b17b86b",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "This should be renamed if it\u0027s no longer just used for Struct.",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc97072_d1b0a1c4",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "The name of this macro is a bit hard to understand, how about TORQUE_BODY_DESCRIPTOR_LIST?",
+      "range": {
+        "startLine": 367,
+        "startChar": 6,
+        "endLine": 367,
+        "endChar": 29
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a710ebe_d41a2b23",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Relying on C++-defined accessors is a bit fragile, how about just accessing the field directly?\nIf we keep this, then I think it should be called CppFieldAccessorType().",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 38
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e42d13_d50b21ae",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "There are some other places where we map Torque types to C++ runtime types, like GenerateFieldValueVerifier. We should unify these eventually, perhaps add a TODO to do so?\nAlso, I think this belongs into types.cc and should have a signature like this (without the special handling for FixedArrayBase::length, which I think belongs at the use-site).\n\nstd::string HandlifiedCppTypeName(const Type* t);",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 47
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6fb30a1_b7b611c2",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Instead of generating adapter macros, can we either define the adapters in C++ or just generate the adapted lists directly?",
+      "range": {
+        "startLine": 3245,
+        "startChar": 0,
+        "endLine": 3258,
+        "endChar": 30
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e657c9_1bbdc37b",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "I think there are commas missing here.",
+      "range": {
+        "startLine": 3452,
+        "startChar": 5,
+        "endLine": 3452,
+        "endChar": 78
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c039a9_d1dd345c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Why not kHeaderSize? It should always be before the indexed fields.",
+      "range": {
+        "startLine": 3455,
+        "startChar": 32,
+        "endLine": 3455,
+        "endChar": 54
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abad23f7_11a52f8f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Can we DCHECK that the field really has kTaggedSize here?",
+      "range": {
+        "startLine": 3710,
+        "startChar": 53,
+        "endLine": 3710,
+        "endChar": 64
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223017a4_bd69d2d6",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "This could use a general function to generate handlified type names for C++.",
+      "range": {
+        "startLine": 3888,
+        "startChar": 27,
+        "endLine": 3888,
+        "endChar": 57
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9832a2_bd64ba06",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "We can currently have MaybeObject inside of the so-called strong field offsets... Instead we should rather check the field type to distinguish between MaybeObject and StrongTagged.",
+      "range": {
+        "startLine": 4099,
+        "startChar": 23,
+        "endLine": 4099,
+        "endChar": 49
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c83e6c0_13b2debc",
+        "filename": "src/torque/types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "This seems unnecessary, the expression already contained a case for !IsExtern()",
+      "range": {
+        "startLine": 603,
+        "startChar": 11,
+        "endLine": 603,
+        "endChar": 25
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc676c6f_1e123992",
+        "filename": "src/torque/types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Here too.",
+      "range": {
+        "startLine": 608,
+        "startChar": 11,
+        "endLine": 608,
+        "endChar": 25
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89ba7ae_2e75c393",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-01-29T16:09:27Z",
+      "side": 1,
+      "message": "Isn\u0027t this misaligned for non-pointer-compressed 64bit builds?",
+      "range": {
+        "startLine": 1143,
+        "startChar": 4,
+        "endLine": 1143,
+        "endChar": 15
+      },
+      "revId": "959196f64ec21f2dbb271786fd33de534ea6872b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
