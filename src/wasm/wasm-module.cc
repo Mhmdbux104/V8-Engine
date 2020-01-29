@@ -60,9 +60,9 @@ int GetExportWrapperIndex(const WasmModule* module, const FunctionSig* sig,
 }
 
 // static
-int GetWasmFunctionOffset(const WasmModule* module, uint32_t func_index) {
+int GetWasmFunctionOffset(const WasmModule* module, int func_index) {
   const std::vector<WasmFunction>& functions = module->functions;
-  if (static_cast<uint32_t>(func_index) >= functions.size()) return -1;
+  if (size_t{func_index} >= functions.size()) return -1;
   DCHECK_GE(kMaxInt, functions[func_index].code.offset());
   return static_cast<int>(functions[func_index].code.offset());
 }
@@ -607,7 +607,7 @@ Handle<JSArray> GetCustomSections(Isolate* isolate,
 
 // Get the source position from a given function index and byte offset,
 // for either asm.js or pure Wasm modules.
-int GetSourcePosition(const WasmModule* module, uint32_t func_index,
+int GetSourcePosition(const WasmModule* module, int func_index,
                       uint32_t byte_offset, bool is_at_number_conversion) {
   DCHECK_EQ(is_asmjs_module(module),
             module->asm_js_offset_information != nullptr);

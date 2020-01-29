@@ -271,7 +271,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
  private:
   struct WasmFunctionImport {
     Vector<const char> name;
-    uint32_t sig_index;
+    int sig_index;
   };
 
   struct WasmGlobalImport {
