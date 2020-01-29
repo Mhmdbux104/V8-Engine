@@ -1053,7 +1053,7 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
     uint32_t slot_idx = declared_function_index(module(), code->index());
     WasmCode* prior_code = code_table_[slot_idx];
     bool update_code_table =
-        tier_down_ ? !prior_code || code->tier() == ExecutionTier::kLiftoff
+        tier_down_ ? code->tier() == ExecutionTier::kLiftoff
                    : !prior_code || prior_code->tier() < code->tier();
     if (update_code_table) {
       code_table_[slot_idx] = code.get();
@@ -1806,13 +1806,14 @@ bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
   return has_interpreter_redirection(func_index);
 }
 
-void NativeModule::TierDown(Isolate* isolate) {
+void NativeModule::TierDown(Isolate* isolate, bool do_recompilation) {
   // Set the flag.
   {
     base::MutexGuard lock(&allocation_mutex_);
     if (tier_down_) return;
     tier_down_ = true;
   }
+  if (!do_recompilation) return;
   // Tier down all functions.
   isolate->wasm_engine()->RecompileAllFunctions(isolate, this,
                                                 ExecutionTier::kLiftoff);
