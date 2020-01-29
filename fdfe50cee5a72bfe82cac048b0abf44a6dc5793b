@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "746bacac_3cafcaad",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-29T15:44:47Z",
+      "side": 1,
+      "message": "Thanks for the comment! This code is already moved to SimplifiedLowering.",
+      "parentUuid": "e7759629_b06ca5f5",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5022352_215cd255",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0aa6be_c210a709",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-29T15:44:47Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "a5022352_215cd255",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7b171614_7070658a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-29T15:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517dd246_c3c00eca",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70ae2d98_41d15e69",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 16
@@ -67,6 +121,24 @@
       "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "206f3eaa_168ad05e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-29T15:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ae2d98_41d15e69",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e11bc790_c2043a5f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-29T15:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e894940e_911ac435",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b58889b_3cd5cd53",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 16
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "8547e5b2_c49d72cc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-29T15:44:47Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "2b58889b_3cd5cd53",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3e7742b_6852d325",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 16
@@ -118,6 +226,24 @@
       "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e49c30_d2370bfa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-01-29T15:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e7742b_6852d325",
+      "revId": "fdfe50cee5a72bfe82cac048b0abf44a6dc5793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
