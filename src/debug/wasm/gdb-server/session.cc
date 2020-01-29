@@ -36,7 +36,7 @@ bool Session::GetChar(char* ch) {
   return true;
 }
 
-bool Session::SendPacket(Packet* pkt) {
+bool Session::SendPacket(Packet* pkt, bool expect_ack) {
   char ch;
   do {
     std::string data = pkt->GetPacketData();
@@ -47,7 +47,7 @@ bool Session::SendPacket(Packet* pkt) {
     }
 
     // If ACKs are off, we are done.
-    if (!ack_enabled_) {
+    if (!expect_ack || !ack_enabled_) {
       break;
     }
 
