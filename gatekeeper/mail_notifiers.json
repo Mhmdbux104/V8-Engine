@@ -56,7 +56,7 @@
           "V8 Blink Linux Debug": {},
           "V8 Blink Linux Future": {},
           "Linux Debug Builder": {},
-          "V8 Linux GN": {},
+          "V8 Fuchsia": {},
           "V8 Android GN (dbg)": {},
           "Linux ASAN Builder": {},
           "Android Builder": {}
