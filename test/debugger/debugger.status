@@ -138,4 +138,20 @@
   'debug/debug-optimize': [SKIP],
 }],  # variant == turboprop
 
+##############################################################################
+['arch == ppc or arch == ppc64', {
+  # Liftoff needs to be enabled before running these tests.
+  'regress/regress-crbug-1032042': [SKIP],
+  'debug/wasm/debug-step-into-wasm': [SKIP],
+  'debug/wasm/debug-enabled-tier-down-wasm': [SKIP],
+}],  # 'arch == ppc or arch == ppc64'
+
+##############################################################################
+['arch == s390 or arch == s390x', {
+  # Liftoff needs to be enabled before running these tests.
+  'regress/regress-crbug-1032042': [SKIP],
+  'debug/wasm/debug-step-into-wasm': [SKIP],
+  'debug/wasm/debug-enabled-tier-down-wasm': [SKIP],
+}],  # 'arch == s390 or arch == s390x'
+
 ]
