@@ -85,6 +85,9 @@ performance.measureMemory = function () { return []; }
 // Mock readline so that test cases don't hang.
 readline = function () { return "foo"; }
 
+// Mock console.trace.
+console.trace = function() { return undefined; };
+
 // Mock stack traces.
 Error.prepareStackTrace = function (error, structuredStackTrace) {
   return "";
