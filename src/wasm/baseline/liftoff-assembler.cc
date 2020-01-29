@@ -888,21 +888,22 @@ LiftoffRegister LiftoffAssembler::SpillAdjacentFpRegisters(
 void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
   int remaining_uses = cache_state_.get_use_count(reg);
   DCHECK_LT(0, remaining_uses);
+  LiftoffRegister spilled_reg = reg;
   for (uint32_t idx = cache_state_.stack_height() - 1;; --idx) {
     DCHECK_GT(cache_state_.stack_height(), idx);
     auto* slot = &cache_state_.stack_state[idx];
     if (!slot->is_reg() || !slot->reg().overlaps(reg)) continue;
-    if (slot->reg().is_pair()) {
-      // Make sure to decrement *both* registers in a pair, because the
-      // {clear_used} call below only clears one of them.
-      cache_state_.dec_used(slot->reg().low());
-      cache_state_.dec_used(slot->reg().high());
-    }
+    // The register we are supposed to spill may not be the only register we
+    // spill. If {reg} is part of a register pair, then we also have to spill
+    // the other part. We store the actually spilled registers in {spilled_reg}
+    // so that we can adjust the {used}-count after the loop for all spilled
+    // registers.
+    spilled_reg = slot->reg();
     Spill(slot->offset(), slot->reg(), slot->type());
     slot->MakeStack();
     if (--remaining_uses == 0) break;
   }
-  cache_state_.clear_used(reg);
+  cache_state_.clear_used(spilled_reg);
 }
 
 void LiftoffAssembler::set_num_locals(uint32_t num_locals) {
