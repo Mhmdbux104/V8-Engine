@@ -6,6 +6,7 @@
 
 try {
   %Call(1, 0);
+  assertUnreachable();
 } catch (e) {
   assertTrue(e instanceof TypeError);
 }
