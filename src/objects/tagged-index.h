@@ -71,7 +71,6 @@ class TaggedIndex : public Object {
   DECL_CAST(TaggedIndex)
 
   // Dispatched behavior.
-  V8_EXPORT_PRIVATE void TaggedIndexPrint(std::ostream& os) const;  // NOLINT
   DECL_VERIFIER(TaggedIndex)
 
   STATIC_ASSERT(kSmiTagSize == 1);
