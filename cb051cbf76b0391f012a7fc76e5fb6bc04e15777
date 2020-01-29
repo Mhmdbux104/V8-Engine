@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5348450e_284adbbd",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-01-29T00:08:46Z",
+      "side": 1,
+      "message": "Would like some c++ guidance here. I would like to try and avoid introducing more Macros, since they are generally hard to debug (not much of a stack trace, harder to debug in gdb). But in this case a macro definition looks cleaner than other solutions I can think of, e.g. a function or template.\nI was thinking of defining this as a function, but it would need to take all sorts of input, like a function pointer to i.InputIntX to call for the appropriate size, and a function pointer to the right opcode to call.\nPerhaps it doesn\u0027t matter in this case, but would like to hear what you think. Thanks!",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 27
+      },
+      "revId": "cb051cbf76b0391f012a7fc76e5fb6bc04e15777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
