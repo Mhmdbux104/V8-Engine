@@ -10,7 +10,9 @@
 #include <fstream>  // NOLINT(readability/streams)
 #include <memory>
 #include <sstream>
+#include <string>
 #include <unordered_map>
+#include <utility>
 
 #include "src/api/api-inl.h"
 #include "src/ast/ast-value-factory.h"
@@ -3784,6 +3786,19 @@ void Isolate::UpdateNoElementsProtectorOnSetElement(Handle<JSObject> object) {
   if (!object->map().is_prototype_map()) return;
   if (!Protectors::IsNoElementsIntact(this)) return;
   if (!IsArrayOrObjectOrStringPrototype(*object)) return;
+  Object context = heap()->native_contexts_list();
+  while (!context.IsUndefined(this)) {
+    Context current_context = Context::cast(context);
+    if (current_context.initial_object_prototype() == *object) {
+      this->CountUsage(v8::Isolate::kObjectPrototypeHasElements);
+      break;
+    }
+    if (current_context.initial_array_prototype() == *object) {
+      this->CountUsage(v8::Isolate::kArrayPrototypeHasElements);
+      break;
+    }
+    context = current_context.next_context_link();
+  }
   Protectors::InvalidateNoElements(this);
 }
 
