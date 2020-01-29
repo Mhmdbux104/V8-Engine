@@ -76,10 +76,12 @@ void ArmDebugger::Stop(Instruction* instr) {
   uint32_t code = instr->SvcValue() & kStopCodeMask;
   // Print the stop message and code if it is not the default code.
   if (code != kMaxStopCode) {
-    PrintF("Simulator hit stop %u\n", code);
+    PrintF("Simulator hit stop %u, ", code);
   } else {
-    PrintF("Simulator hit\n");
+    PrintF("Simulator hit stop, ");
   }
+  PrintF("breaking at the next instruction:\n");
+  sim_->set_pc(sim_->get_pc() + kInstrSize);
   Debug();
 }
 
