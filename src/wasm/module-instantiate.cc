@@ -1609,9 +1609,9 @@ void InstanceBuilder::InitializeIndirectFunctionTables(
 }
 
 bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
-                         Handle<WasmTableObject> table_object,
-                         uint32_t table_index, uint32_t segment_index,
-                         uint32_t dst, uint32_t src, size_t count) {
+                         Handle<WasmTableObject> table_object, int table_index,
+                         int segment_index, uint32_t dst, uint32_t src,
+                         size_t count) {
   DCHECK_LT(segment_index, instance->module()->elem_segments.size());
   auto& elem_segment = instance->module()->elem_segments[segment_index];
   // TODO(wasm): Move this functionality into wasm-objects, since it is used
@@ -1643,7 +1643,7 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
 
     // Update the local dispatch table first if necessary.
     if (table_object->type() == kWasmFuncRef) {
-      uint32_t sig_id = module->signature_ids[function->sig_index];
+      int sig_id = module->signature_ids[function->sig_index];
       IndirectFunctionTableEntry(instance, table_index, entry_index)
           .Set(sig_id, instance, func_index);
     }
@@ -1740,7 +1740,7 @@ void InstanceBuilder::InitializeExceptions(
 }
 
 bool LoadElemSegment(Isolate* isolate, Handle<WasmInstanceObject> instance,
-                     uint32_t table_index, uint32_t segment_index, uint32_t dst,
+                     int table_index, int segment_index, uint32_t dst,
                      uint32_t src, uint32_t count) {
   return LoadElemSegmentImpl(
       isolate, instance,

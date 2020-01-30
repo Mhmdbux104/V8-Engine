@@ -1264,8 +1264,8 @@ void WasmInstanceObject::InitDataSegmentArrays(
   // declared data segments when validating the memory.init and memory.drop
   // instructions).
   DCHECK(num_data_segments == 0 ||
-         num_data_segments == module->data_segments.size());
-  for (size_t i = 0; i < num_data_segments; ++i) {
+         num_data_segments == static_cast<int>(module->data_segments.size()));
+  for (int i = 0; i < num_data_segments; ++i) {
     const wasm::WasmDataSegment& segment = module->data_segments[i];
     // Initialize the pointer and size of passive segments.
     auto source_bytes = wire_bytes.SubVector(segment.source.offset(),
@@ -1290,7 +1290,7 @@ void WasmInstanceObject::InitElemSegmentArrays(
   }
 }
 
-Address WasmInstanceObject::GetCallTarget(uint32_t func_index) {
+Address WasmInstanceObject::GetCallTarget(int func_index) {
   wasm::NativeModule* native_module = module_object().native_module();
   if (func_index < native_module->num_imported_functions()) {
     return imported_function_targets()[func_index];
@@ -1299,8 +1299,7 @@ Address WasmInstanceObject::GetCallTarget(uint32_t func_index) {
 }
 
 int WasmInstanceObject::IndirectFunctionTableSize(
-    Isolate* isolate, Handle<WasmInstanceObject> instance,
-    uint32_t table_index) {
+    Isolate* isolate, Handle<WasmInstanceObject> instance, int table_index) {
   if (table_index == 0) {
     return instance->indirect_function_table_size();
   }
@@ -1314,10 +1313,9 @@ int WasmInstanceObject::IndirectFunctionTableSize(
 // static
 bool WasmInstanceObject::CopyTableEntries(Isolate* isolate,
                                           Handle<WasmInstanceObject> instance,
-                                          uint32_t table_dst_index,
-                                          uint32_t table_src_index,
-                                          uint32_t dst, uint32_t src,
-                                          uint32_t count) {
+                                          int table_dst_index,
+                                          int table_src_index, uint32_t dst,
+                                          uint32_t src, uint32_t count) {
   CHECK_LT(table_dst_index, instance->tables().length());
   CHECK_LT(table_src_index, instance->tables().length());
   auto table_dst = handle(
@@ -1349,9 +1347,9 @@ bool WasmInstanceObject::CopyTableEntries(Isolate* isolate,
 // static
 bool WasmInstanceObject::InitTableEntries(Isolate* isolate,
                                           Handle<WasmInstanceObject> instance,
-                                          uint32_t table_index,
-                                          uint32_t segment_index, uint32_t dst,
-                                          uint32_t src, uint32_t count) {
+                                          int table_index, int segment_index,
+                                          uint32_t dst, uint32_t src,
+                                          uint32_t count) {
   // Note that this implementation just calls through to module instantiation.
   // This is intentional, so that the runtime only depends on the object
   // methods, and not the module instantiation logic.

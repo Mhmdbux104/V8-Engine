@@ -65,7 +65,7 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   }
 
   // Translate a jump table index to an offset into the continuous jump table.
-  static uint32_t JumpSlotIndexToOffset(uint32_t slot_index) {
+  static uint32_t JumpSlotIndexToOffset(int slot_index) {
     uint32_t line_index = slot_index / kJumpTableSlotsPerLine;
     uint32_t line_offset =
         (slot_index % kJumpTableSlotsPerLine) * kJumpTableSlotSize;
@@ -73,48 +73,48 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   }
 
   // Determine the size of a jump table containing the given number of slots.
-  static constexpr uint32_t SizeForNumberOfSlots(uint32_t slot_count) {
+  static constexpr int SizeForNumberOfSlots(int slot_count) {
     return ((slot_count + kJumpTableSlotsPerLine - 1) /
             kJumpTableSlotsPerLine) *
            kJumpTableLineSize;
   }
 
   // Translate a far jump table index to an offset into the table.
-  static uint32_t FarJumpSlotIndexToOffset(uint32_t slot_index) {
+  static uint32_t FarJumpSlotIndexToOffset(int slot_index) {
     return slot_index * kFarJumpTableSlotSize;
   }
 
   // Translate a far jump table offset to the index into the table.
-  static uint32_t FarJumpSlotOffsetToIndex(uint32_t offset) {
+  static int FarJumpSlotOffsetToIndex(uint32_t offset) {
     DCHECK_EQ(0, offset % kFarJumpTableSlotSize);
     return offset / kFarJumpTableSlotSize;
   }
 
   // Determine the size of a far jump table containing the given number of
   // slots.
-  static constexpr uint32_t SizeForNumberOfFarJumpSlots(
-      int num_runtime_slots, int num_function_slots) {
+  static constexpr int SizeForNumberOfFarJumpSlots(int num_runtime_slots,
+                                                   int num_function_slots) {
     int num_entries = num_runtime_slots + num_function_slots;
     return num_entries * kFarJumpTableSlotSize;
   }
 
   // Translate a slot index to an offset into the lazy compile table.
-  static uint32_t LazyCompileSlotIndexToOffset(uint32_t slot_index) {
+  static uint32_t LazyCompileSlotIndexToOffset(int slot_index) {
     return slot_index * kLazyCompileTableSlotSize;
   }
 
   // Determine the size of a lazy compile table.
-  static constexpr uint32_t SizeForNumberOfLazyFunctions(uint32_t slot_count) {
+  static constexpr int SizeForNumberOfLazyFunctions(int slot_count) {
     return slot_count * kLazyCompileTableSlotSize;
   }
 
-  static void GenerateLazyCompileTable(Address base, uint32_t num_slots,
-                                       uint32_t num_imported_functions,
+  static void GenerateLazyCompileTable(Address base, int num_slots,
+                                       int num_imported_functions,
                                        Address wasm_compile_lazy_target) {
     uint32_t lazy_compile_table_size = num_slots * kLazyCompileTableSlotSize;
     // Assume enough space, so the Assembler does not try to grow the buffer.
     JumpTableAssembler jtasm(base, lazy_compile_table_size + 256);
-    for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
+    for (int slot_index = 0; slot_index < num_slots; ++slot_index) {
       DCHECK_EQ(slot_index * kLazyCompileTableSlotSize, jtasm.pc_offset());
       jtasm.EmitLazyCompileJumpSlot(slot_index + num_imported_functions,
                                     wasm_compile_lazy_target);
