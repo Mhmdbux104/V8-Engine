@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb137fc2_5093ab2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-01-30T10:05:19Z",
+      "side": 1,
+      "message": "Alternatively, on Arm64 the simulator debugger keeps track of its own breakpoints separately, so you don\u0027t have to alter the code stream. It does mean we have to perform an extra check when executing instructions [0] so that\u0027s not as efficient.\n\n[0]: https://source.chromium.org/chromium/v8/v8.git/+/f22c213304ec3542df87019aed0909b7dafeaa93:src/execution/arm64/simulator-arm64.h;l\u003d779",
+      "parentUuid": "9353b31d_81110532",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "529e113cf296335b11048346344fd9b9f0fba408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2d56758_20a71f15",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 8
