@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "491acabf_0aae6e56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-30T10:07:50Z",
+      "side": 1,
+      "message": "Yes, CodeSpaceMemoryModificationScope could be extended accordingly.",
+      "parentUuid": "9353b31d_81110532",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "529e113cf296335b11048346344fd9b9f0fba408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2d56758_20a71f15",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 8
