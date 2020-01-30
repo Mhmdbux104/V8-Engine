@@ -22,6 +22,30 @@
       "revId": "49ce3b272b025a3e7452f63d5312de628f0237a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd935f08_243e2e8a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-30T17:37:07Z",
+      "side": 1,
+      "message": "After recent updates to our heuristics for code size, the number of code spaces reduced significantly. Most modules should only need one code space, and if not then a second one should suffice. Thus I just reduced this a bit.\nMaybe I shouldn\u0027t have done this in this CL, but I thought it\u0027s small enough to just include it here. It will only have a very minor performance impact anyway.\nIf you prefer to revert this value to 4, I will happily do that :)",
+      "parentUuid": "211c6155_580d30d8",
+      "range": {
+        "startLine": 447,
+        "startChar": 28,
+        "endLine": 447,
+        "endChar": 29
+      },
+      "revId": "49ce3b272b025a3e7452f63d5312de628f0237a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
