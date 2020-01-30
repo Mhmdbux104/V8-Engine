@@ -7,6 +7,7 @@
 #include <functional>
 
 #include "src/api/api-inl.h"
+#include "src/base/small-vector.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/builtins-utils.h"
 #include "src/codegen/code-factory.h"
@@ -596,6 +597,10 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
   int ValueInputCount() const { return node_ptr()->op()->ValueInputCount(); }
 
+  int PastValueIndex() const {
+    return NodeProperties::PastValueIndex(node_ptr());
+  }
+
   TNode<Object> ValueInput(int index) const {
     return TNode<Object>::UncheckedCast(
         NodeProperties::GetValueInput(node_, index));
@@ -861,6 +866,79 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
           reject, UndefinedConstant(), exception, ContextInput(), frame_state,
           effect(), control()));
     });
+  }
+};
+
+class FastApiCallReducerAssembler : public JSCallReducerAssembler {
+ public:
+  FastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node)
+      : JSCallReducerAssembler(jsgraph, zone, node) {
+    DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  }
+
+  TNode<Object> ReduceFastApiCall(Address c_function,
+                                  const v8::CFunction::TypeInfo* c_signature) {
+    int c_arg_count = c_signature->ArgumentCount();
+
+    ExternalReference function_reference =
+        ExternalReference::Create(c_function);
+    Node* function_node = ExternalConstant(function_reference);
+
+    constexpr int kFunctionArgCount = 1;
+    constexpr int kEffectControlCount = 2;
+    base::SmallVector<Node*, kMaxArgumentsCount> nodes(
+        kFunctionArgCount + c_arg_count + kEffectControlCount);
+
+    nodes[0] = function_node;
+    for (int i = 0; i < c_arg_count; ++i) {
+      if (i + kFunctionArgCount < PastValueIndex()) {
+        nodes[i + kFunctionArgCount] = TNode<Object>::UncheckedCast(
+            ConvertArgument(c_signature->ArgumentType(i),
+                            ValueInput(i + kFunctionArgCount)));
+      } else {
+        nodes[i + kFunctionArgCount] = UndefinedConstant();
+      }
+    }
+    nodes[c_arg_count + kEffectControlCount - 1] = effect();
+    nodes[c_arg_count + kEffectControlCount] = control();
+
+    return FastApiCall(c_signature, nodes);
+  }
+
+  static constexpr int kMaxArgumentsCount = 10;
+
+ private:
+  TNode<Object> FastApiCall(
+      const v8::CFunction::TypeInfo* c_signature,
+      base::SmallVector<Node*, kMaxArgumentsCount> const& nodes) {
+    return AddNode<Object>(
+        graph()->NewNode(simplified()->FastApiCall(c_signature),
+                         static_cast<int>(nodes.size()), nodes.begin()));
+  }
+
+  TNode<Object> LoadApiObjectPointer(TNode<Object> node) {
+    // The following should correspond to Chromium's kV8DOMWrapperObjectIndex.
+    static const int kV8WrapperObjectIndex = 1;
+    constexpr intptr_t offset =
+        Internals::kJSObjectHeaderSize +
+        (Internals::kEmbedderDataSlotSize * kV8WrapperObjectIndex) -
+        kHeapObjectTag;
+
+    ObjectAccess access = {MachineType::Pointer(),
+                           WriteBarrierKind::kNoWriteBarrier};
+    TNode<Object> load = AddNode<Object>(
+        graph()->NewNode(simplified()->LoadFromObject(access), node,
+                         jsgraph()->Constant(offset), effect(), control()));
+    return load;
+  }
+
+  TNode<Object> ConvertArgument(CFunctionType type, TNode<Object> n) {
+    switch (type) {
+      case CFunctionType::kApiPointer:
+        return LoadApiObjectPointer(n);
+      default:
+        return n;
+    }
   }
 };
 
@@ -3367,8 +3445,9 @@ Reduction JSCallReducer::ReduceCallApiFunction(
       // See if we can constant-fold the compatible receiver checks.
       HolderLookupResult api_holder =
           function_template_info.LookupHolderOfExpectedType(first_receiver_map);
-      if (api_holder.lookup == CallOptimization::kHolderNotFound)
+      if (api_holder.lookup == CallOptimization::kHolderNotFound) {
         return inference.NoChange();
+      }
 
       // Check that all {receiver_maps} are actually JSReceiver maps and
       // that the {function_template_info} accepts them without access
@@ -3470,6 +3549,19 @@ Reduction JSCallReducer::ReduceCallApiFunction(
                                        << function_template_info);
     return NoChange();
   }
+
+  Address c_function = function_template_info.c_function();
+  const v8::CFunction::TypeInfo* c_signature =
+      function_template_info.c_signature();
+
+  if (FLAG_turbo_fast_api_calls && c_function != kNullAddress &&
+      c_signature != nullptr) {
+    FastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node);
+    Node* c_call = effect = a.ReduceFastApiCall(c_function, c_signature);
+    ReplaceWithValue(node, c_call, effect, control);
+    return Replace(c_call);
+  }
+
   CallHandlerInfoRef call_handler_info = *function_template_info.call_code();
   Callable call_api_callback = CodeFactory::CallApiCallback(isolate());
   CallInterfaceDescriptor cid = call_api_callback.descriptor();
