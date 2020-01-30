@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "bc76c31a_536410ca",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-30T12:37:28Z",
+      "side": 1,
+      "message": "We only checked the prefix here, so this might still be a cache miss. We would need to handle the callback in {FinishCompile} to handle the multiple places where we can hit the cache. Adding a TODO there.",
+      "parentUuid": "485343bf_30c406bc",
+      "revId": "3be10b8245d8b3840c859399ddbee56403197164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d29b5de_f6164659",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -53,6 +71,30 @@
       "writtenOn": "2020-01-30T12:07:21Z",
       "side": 1,
       "message": "This assignment does not seem to be used afterwards.",
+      "range": {
+        "startLine": 2354,
+        "startChar": 6,
+        "endLine": 2354,
+        "endChar": 15
+      },
+      "revId": "3be10b8245d8b3840c859399ddbee56403197164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66af8b1d_ff6f349b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-30T12:37:28Z",
+      "side": 1,
+      "message": "It is? (line 2360).",
+      "parentUuid": "1d29b5de_f6164659",
       "range": {
         "startLine": 2354,
         "startChar": 6,
