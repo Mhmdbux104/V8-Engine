@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44d9cc86_139bd1bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "Ideally you make Cls as small as possible, which typically means the smallest testable change. In this case, the table.fill issue is an independent issue, so it would be good if you do it in a separate CL. You don\u0027t have to change this CL, but please keep it in mind in the future.\nBenefits of smaller CLs are:\n* smaller CLs are easier to review, and reviews have higher quality.\n* smaller CLs take less iterations.\n* smaller Cls are easier to revert.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 62
+      },
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e2e24c_d40a961c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "Can you do this validation in the Validate call 1 line above?",
+      "range": {
+        "startLine": 2099,
+        "startChar": 10,
+        "endLine": 2103,
+        "endChar": 11
+      },
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89429cb5_8933c325",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "Can you add a TODO with a reference to the Github issue (maybe with an indirection over a V8 issue), so that we can find and fix this code easily once the Github issue is resolved?",
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd661b9_06633311",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "same here, add a TODO please.",
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed20efe9_e73a4023",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "would this be the same as func.declared \u003d true?",
+      "range": {
+        "startLine": 1898,
+        "startChar": 4,
+        "endLine": 1898,
+        "endChar": 29
+      },
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0004cc53_2e8d339b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "Don\u0027t you do this assignment already in consume_element_func_index?",
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36898285_f7ccc573",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4326,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "Nit: as a clean-up, could you also add comments to the parameters here, as it is done in the module-decoder.cc?",
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c279e4d3_4c49c95b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "Please add a comment here about the meaning of ref_offset, and that we want to remove this field again eventually once the github issue is resolved.",
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7fe39b9_57c5dac8",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T18:55:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 3?",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "4bd02a4905c250dd6883f636f434cd9d2af255ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
