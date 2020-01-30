@@ -194,7 +194,7 @@ class V8_EXPORT_PRIVATE WasmFunctionBuilder : public ZoneObject {
   void WriteAsmWasmOffsetTable(ZoneBuffer* buffer) const;
 
   WasmModuleBuilder* builder() const { return builder_; }
-  uint32_t func_index() { return func_index_; }
+  int func_index() { return func_index_; }
   FunctionSig* signature();
 
  private:
@@ -208,8 +208,8 @@ class V8_EXPORT_PRIVATE WasmFunctionBuilder : public ZoneObject {
 
   WasmModuleBuilder* builder_;
   LocalDeclEncoder locals_;
-  uint32_t signature_index_;
-  uint32_t func_index_;
+  int signature_index_;
+  int func_index_;
   ZoneBuffer body_;
   Vector<const char> name_;
   ZoneVector<uint32_t> i32_temps_;
@@ -238,7 +238,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
   uint32_t AddGlobalImport(Vector<const char> name, ValueType type,
                            bool mutability);
   void AddDataSegment(const byte* data, uint32_t size, uint32_t dest);
-  uint32_t AddSignature(FunctionSig* sig);
+  int AddSignature(FunctionSig* sig);
   // In the current implementation, it's supported to have uninitialized slots
   // at the beginning and/or end of the indirect function table, as long as
   // the filled slots form a contiguous block in the middle.
@@ -271,7 +271,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
  private:
   struct WasmFunctionImport {
     Vector<const char> name;
-    uint32_t sig_index;
+    int sig_index;
   };
 
   struct WasmGlobalImport {

@@ -927,7 +927,7 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCode(
-    uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
+    int index, const CodeDesc& desc, uint32_t stack_slots,
     uint32_t tagged_parameter_slots,
     OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions,
     OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
@@ -943,7 +943,7 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
-    uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
+    int index, const CodeDesc& desc, uint32_t stack_slots,
     uint32_t tagged_parameter_slots,
     OwnedVector<ProtectedInstructionData> protected_instructions,
     OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
@@ -1169,7 +1169,7 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
   return PublishCode(std::move(code));
 }
 
-void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
+void NativeModule::PatchJumpTablesLocked(int slot_index, Address target) {
   // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
   DCHECK(!allocation_mutex_.TryLock());
 
@@ -1181,7 +1181,7 @@ void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
 }
 
 void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
-                                        uint32_t slot_index, Address target) {
+                                        int slot_index, Address target) {
   // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
   DCHECK(!allocation_mutex_.TryLock());
 
@@ -1237,7 +1237,7 @@ void NativeModule::AddCodeSpace(
   WasmCodeRefScope code_ref_scope;
   WasmCode* jump_table = nullptr;
   WasmCode* far_jump_table = nullptr;
-  const uint32_t num_wasm_functions = module_->num_declared_functions;
+  const int num_wasm_functions = module_->num_declared_functions;
   const bool has_functions = num_wasm_functions > 0;
   const bool is_first_code_space = code_space_data_.empty();
   // TODO(clemensb): Avoid additional jump table if the code space is close
@@ -1286,8 +1286,7 @@ void NativeModule::AddCodeSpace(
     // Patch the new jump table(s) with existing functions. If this is the first
     // code space, there cannot be any functions that have been compiled yet.
     const CodeSpaceData& new_code_space_data = code_space_data_.back();
-    for (uint32_t slot_index = 0; slot_index < num_wasm_functions;
-         ++slot_index) {
+    for (int slot_index = 0; slot_index < num_wasm_functions; ++slot_index) {
       if (code_table_[slot_index]) {
         PatchJumpTableLocked(new_code_space_data, slot_index,
                              code_table_[slot_index]->instruction_start());
@@ -1644,7 +1643,7 @@ size_t WasmCodeManager::EstimateNativeModuleMetaDataSize(
     const WasmModule* module) {
   size_t wasm_module_estimate = EstimateStoredSize(module);
 
-  uint32_t num_wasm_functions = module->num_declared_functions;
+  int num_wasm_functions = module->num_declared_functions;
 
   // TODO(wasm): Include wire bytes size.
   size_t native_module_estimate =
@@ -1801,7 +1800,7 @@ std::vector<WasmCode*> NativeModule::AddCompiledCode(
   return code_vector;
 }
 
-bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
+bool NativeModule::IsRedirectedToInterpreter(int func_index) {
   base::MutexGuard lock(&allocation_mutex_);
   return has_interpreter_redirection(func_index);
 }
@@ -1827,8 +1826,8 @@ void NativeModule::TierUp(Isolate* isolate) {
 
   // Tier up all functions.
   // TODO(duongn): parallelize this eventually.
-  for (uint32_t index = module_->num_imported_functions;
-       index < num_functions(); index++) {
+  for (int index = module_->num_imported_functions; index < num_functions();
+       index++) {
     isolate->wasm_engine()->CompileFunction(isolate, this, index,
                                             ExecutionTier::kTurbofan);
     DCHECK(!compilation_state()->failed());
