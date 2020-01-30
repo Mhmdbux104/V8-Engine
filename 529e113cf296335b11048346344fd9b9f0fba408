@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9353b31d_81110532",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-01-30T09:42:57Z",
+      "side": 1,
+      "message": "we\u0027d have to talk to Jakob about it, but perhaps in a simulator build we could make it so that we call mprotect on the embedded builtins to make them writable?",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "529e113cf296335b11048346344fd9b9f0fba408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2d56758_20a71f15",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 8
