@@ -501,24 +501,43 @@ void ClassType::GenerateAccessors() {
   // For each field, construct AST snippets that implement a CSA accessor
   // function. The implementation iterator will turn the snippets into code.
   for (auto& field : fields_) {
-    if (field.index || field.name_and_type.type == TypeOracle::GetVoidType()) {
+    if (field.name_and_type.type == TypeOracle::GetVoidType()) {
       continue;
     }
     CurrentSourcePosition::Scope position_activator(field.pos);
+
     IdentifierExpression* parameter =
         MakeNode<IdentifierExpression>(MakeNode<Identifier>(std::string{"o"}));
+    IdentifierExpression* index =
+        MakeNode<IdentifierExpression>(MakeNode<Identifier>(std::string{"i"}));
 
     // Load accessor
     std::string camel_field_name = CamelifyString(field.name_and_type.name);
     std::string load_macro_name = "Load" + this->name() + camel_field_name;
+
+    // For now, only generate indexed accessors for simple types
+    if (field.index.has_value() && field.name_and_type.type->IsStructType()) {
+      continue;
+    }
+
     Signature load_signature;
     load_signature.parameter_names.push_back(MakeNode<Identifier>("o"));
     load_signature.parameter_types.types.push_back(this);
+    if (field.index) {
+      load_signature.parameter_names.push_back(MakeNode<Identifier>("i"));
+      load_signature.parameter_types.types.push_back(
+          TypeOracle::GetIntPtrType());
+    }
     load_signature.parameter_types.var_args = false;
     load_signature.return_type = field.name_and_type.type;
-    Statement* load_body =
-        MakeNode<ReturnStatement>(MakeNode<FieldAccessExpression>(
-            parameter, MakeNode<Identifier>(field.name_and_type.name)));
+
+    Expression* load_expression = MakeNode<FieldAccessExpression>(
+        parameter, MakeNode<Identifier>(field.name_and_type.name));
+    if (field.index) {
+      load_expression =
+          MakeNode<ElementAccessExpression>(load_expression, index);
+    }
+    Statement* load_body = MakeNode<ReturnStatement>(load_expression);
     Declarations::DeclareMacro(load_macro_name, true, base::nullopt,
                                load_signature, load_body, base::nullopt);
 
@@ -528,17 +547,25 @@ void ClassType::GenerateAccessors() {
     std::string store_macro_name = "Store" + this->name() + camel_field_name;
     Signature store_signature;
     store_signature.parameter_names.push_back(MakeNode<Identifier>("o"));
-    store_signature.parameter_names.push_back(MakeNode<Identifier>("v"));
     store_signature.parameter_types.types.push_back(this);
+    if (field.index) {
+      store_signature.parameter_names.push_back(MakeNode<Identifier>("i"));
+      store_signature.parameter_types.types.push_back(
+          TypeOracle::GetIntPtrType());
+    }
+    store_signature.parameter_names.push_back(MakeNode<Identifier>("v"));
     store_signature.parameter_types.types.push_back(field.name_and_type.type);
     store_signature.parameter_types.var_args = false;
     // TODO(danno): Store macros probably should return their value argument
     store_signature.return_type = TypeOracle::GetVoidType();
-    Statement* store_body =
-        MakeNode<ExpressionStatement>(MakeNode<AssignmentExpression>(
-            MakeNode<FieldAccessExpression>(
-                parameter, MakeNode<Identifier>(field.name_and_type.name)),
-            value));
+    Expression* store_expression = MakeNode<FieldAccessExpression>(
+        parameter, MakeNode<Identifier>(field.name_and_type.name));
+    if (field.index) {
+      store_expression =
+          MakeNode<ElementAccessExpression>(store_expression, index);
+    }
+    Statement* store_body = MakeNode<ExpressionStatement>(
+        MakeNode<AssignmentExpression>(store_expression, value));
     Declarations::DeclareMacro(store_macro_name, true, base::nullopt,
                                store_signature, store_body, base::nullopt,
                                false);
