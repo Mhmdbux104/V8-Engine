@@ -1313,10 +1313,6 @@ bool Isolate::MayAccess(Handle<Context> accessing_context,
 }
 
 Object Isolate::StackOverflow() {
-  if (FLAG_correctness_fuzzer_suppressions) {
-    FATAL("Aborting on stack overflow");
-  }
-
   DisallowJavascriptExecution no_js(this);
   HandleScope scope(this);
 

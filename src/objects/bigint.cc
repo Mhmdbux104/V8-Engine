@@ -238,15 +238,6 @@ NEVER_READ_ONLY_SPACE_IMPL(MutableBigInt)
 
 template <typename T>
 MaybeHandle<T> ThrowBigIntTooBig(Isolate* isolate) {
-  // If the result of a BigInt computation is truncated to 64 bit, Turbofan
-  // can sometimes truncate intermediate results already, which can prevent
-  // those from exceeding the maximum length, effectively preventing a
-  // RangeError from being thrown. As this is a performance optimization, this
-  // behavior is accepted. To prevent the correctness fuzzer from detecting this
-  // difference, we crash the program.
-  if (FLAG_correctness_fuzzer_suppressions) {
-    FATAL("Aborting on invalid BigInt length");
-  }
   THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kBigIntTooBig), T);
 }
 

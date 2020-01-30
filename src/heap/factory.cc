@@ -2112,9 +2112,6 @@ Handle<JSObject> Factory::NewError(Handle<JSFunction> constructor,
 }
 
 Handle<Object> Factory::NewInvalidStringLengthError() {
-  if (FLAG_correctness_fuzzer_suppressions) {
-    FATAL("Aborting on invalid string length");
-  }
   // Invalidate the "string length" protector.
   if (Protectors::IsStringLengthOverflowLookupChainIntact(isolate())) {
     Protectors::InvalidateStringLengthOverflowLookupChain(isolate());
