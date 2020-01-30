@@ -16,6 +16,24 @@
       "revId": "529e113cf296335b11048346344fd9b9f0fba408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50fddea1_b7c6d88d",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-30T09:16:41Z",
+      "side": 1,
+      "message": "Ah, I had forgotten about that flag.",
+      "parentUuid": "d2d56758_20a71f15",
+      "revId": "529e113cf296335b11048346344fd9b9f0fba408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
