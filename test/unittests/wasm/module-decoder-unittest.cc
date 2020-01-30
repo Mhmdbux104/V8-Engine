@@ -252,6 +252,7 @@ TEST_F(WasmModuleVerifyTest, OneGlobal) {
 
 TEST_F(WasmModuleVerifyTest, AnyRefGlobal) {
   WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(bulk_memory);
   static const byte data[] = {
       // sig#0 ---------------------------------------------------------------
       SIGNATURES_SECTION_VOID_VOID,
@@ -265,6 +266,9 @@ TEST_F(WasmModuleVerifyTest, AnyRefGlobal) {
               kLocalAnyRef,                 // local type
               0,                            // immutable
               WASM_INIT_EXPR_REF_FUNC(1)),  // init
+      SECTION(Element, ENTRY_COUNT(2), DECLARATIVE, kExternalFunction,
+              ENTRY_COUNT(1), FUNC_INDEX(0), DECLARATIVE_WITH_ELEMENTS,
+              kLocalFuncRef, ENTRY_COUNT(1), REF_FUNC_ELEMENT(1)),
       TWO_EMPTY_BODIES};
 
   {
@@ -290,6 +294,7 @@ TEST_F(WasmModuleVerifyTest, AnyRefGlobal) {
 
 TEST_F(WasmModuleVerifyTest, FuncRefGlobal) {
   WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(bulk_memory);
   static const byte data[] = {
       // sig#0 ---------------------------------------------------------------
       SIGNATURES_SECTION_VOID_VOID,
@@ -303,6 +308,9 @@ TEST_F(WasmModuleVerifyTest, FuncRefGlobal) {
               kLocalFuncRef,                // local type
               0,                            // immutable
               WASM_INIT_EXPR_REF_FUNC(1)),  // init
+      SECTION(Element, ENTRY_COUNT(2), DECLARATIVE, kExternalFunction,
+              ENTRY_COUNT(1), FUNC_INDEX(0), DECLARATIVE_WITH_ELEMENTS,
+              kLocalFuncRef, ENTRY_COUNT(1), REF_FUNC_ELEMENT(1)),
       TWO_EMPTY_BODIES};
   {
     // Should decode to two globals.
