@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b005cec_c76bde8b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-30T11:32:42Z",
+      "side": 1,
+      "message": "I\u0027ll update the wording. My new understanding: natives \u003d %(runtime functions + intrinsics).\n\nBut e.g. the test I called call-intrinsic-fuzzing based on this existing test https://cs.chromium.org/chromium/src/v8/test/mjsunit/call-intrinsic-type-error.js which uses %Call. But maybe that is an intrinsic and not a runtime function? Should I rather also rename the tests? Is there a better name pattern where the tests would fit in?",
+      "parentUuid": "dca60b25_82f46587",
+      "revId": "057ac8aeba245c5c255c1e6053e162e0d8f257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68dc0752_b413a81d",
         "filename": "src/runtime/runtime.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-30T09:01:04Z",
       "side": 1,
       "message": "I\u0027m very confused why this case isn\u0027t simply part of the switch above.",
+      "revId": "057ac8aeba245c5c255c1e6053e162e0d8f257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fb6729_c6109646",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-01-30T11:32:42Z",
+      "side": 1,
+      "message": "Good point! Updated. I first had a condition with FLAG_allow_natives_for_differential_fuzzing around that code. Now that the flag is the return value the code can be pulled up.",
+      "parentUuid": "68dc0752_b413a81d",
       "revId": "057ac8aeba245c5c255c1e6053e162e0d8f257de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
