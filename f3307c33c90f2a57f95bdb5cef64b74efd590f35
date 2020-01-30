@@ -22,6 +22,30 @@
       "revId": "f3307c33c90f2a57f95bdb5cef64b74efd590f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb5f138_ae7af1a0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T11:57:12Z",
+      "side": 1,
+      "message": "Did you miss my comment, or is it not relevant?",
+      "parentUuid": "eee47c2a_b71cdecc",
+      "range": {
+        "startLine": 552,
+        "startChar": 21,
+        "endLine": 552,
+        "endChar": 28
+      },
+      "revId": "f3307c33c90f2a57f95bdb5cef64b74efd590f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
