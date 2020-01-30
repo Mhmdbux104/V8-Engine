@@ -39,7 +39,9 @@ WireBytesRef DecodedFunctionNames::Lookup(const ModuleWireBytes& wire_bytes,
                         function_names_.get());
   }
   auto it = function_names_->find(function_index);
-  if (it == function_names_->end()) return WireBytesRef();
+  if (it == function_names_->end()) {
+    return WireBytesRef();
+  }
   return it->second;
 }
 
