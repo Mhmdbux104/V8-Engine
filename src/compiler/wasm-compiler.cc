@@ -279,7 +279,7 @@ Node* WasmGraphBuilder::RefNull() {
       isolate_root, IsolateData::root_slot_offset(RootIndex::kNullValue));
 }
 
-Node* WasmGraphBuilder::RefFunc(uint32_t function_index) {
+Node* WasmGraphBuilder::RefFunc(int function_index) {
   Node* args[] = {
       graph()->NewNode(mcgraph()->common()->NumberConstant(function_index))};
   Node* result =
@@ -2046,7 +2046,7 @@ Node* WasmGraphBuilder::MemoryGrow(Node* input) {
                        input, effect(), control()));
 }
 
-Node* WasmGraphBuilder::Throw(uint32_t exception_index,
+Node* WasmGraphBuilder::Throw(int exception_index,
                               const wasm::WasmException* exception,
                               const Vector<Node*> values,
                               wasm::WasmCodePosition position) {
@@ -2061,7 +2061,7 @@ Node* WasmGraphBuilder::Throw(uint32_t exception_index,
   SetSourcePosition(except_obj, position);
   Node* values_array =
       BuildCallToRuntime(Runtime::kWasmExceptionGetValues, &except_obj, 1);
-  uint32_t index = 0;
+  int index = 0;
   const wasm::WasmExceptionSig* sig = exception->sig;
   MachineOperatorBuilder* m = mcgraph()->machine();
   for (size_t i = 0; i < sig->parameter_count(); ++i) {
@@ -2126,8 +2126,7 @@ Node* WasmGraphBuilder::Throw(uint32_t exception_index,
 }
 
 void WasmGraphBuilder::BuildEncodeException32BitValue(Node* values_array,
-                                                      uint32_t* index,
-                                                      Node* value) {
+                                                      int* index, Node* value) {
   MachineOperatorBuilder* machine = mcgraph()->machine();
   Node* upper_halfword_as_smi = BuildChangeUint31ToSmi(
       graph()->NewNode(machine->Word32Shr(), value, Int32Constant(16)));
@@ -2140,7 +2139,7 @@ void WasmGraphBuilder::BuildEncodeException32BitValue(Node* values_array,
 }
 
 Node* WasmGraphBuilder::BuildDecodeException32BitValue(Node* values_array,
-                                                       uint32_t* index) {
+                                                       int* index) {
   MachineOperatorBuilder* machine = mcgraph()->machine();
   Node* upper =
       BuildChangeSmiToInt32(LOAD_FIXED_ARRAY_SLOT_SMI(values_array, *index));
@@ -2154,7 +2153,7 @@ Node* WasmGraphBuilder::BuildDecodeException32BitValue(Node* values_array,
 }
 
 Node* WasmGraphBuilder::BuildDecodeException64BitValue(Node* values_array,
-                                                       uint32_t* index) {
+                                                       int* index) {
   Node* upper = Binop(wasm::kExprI64Shl,
                       Unop(wasm::kExprI64UConvertI32,
                            BuildDecodeException32BitValue(values_array, index)),
@@ -2187,7 +2186,7 @@ Node* WasmGraphBuilder::ExceptionTagEqual(Node* caught_tag,
   return graph()->NewNode(machine->WordEqual(), caught_tag, expected_tag);
 }
 
-Node* WasmGraphBuilder::LoadExceptionTagFromTable(uint32_t exception_index) {
+Node* WasmGraphBuilder::LoadExceptionTagFromTable(int exception_index) {
   Node* exceptions_table =
       LOAD_INSTANCE_FIELD(ExceptionsTable, MachineType::TaggedPointer());
   Node* tag = LOAD_FIXED_ARRAY_SLOT_PTR(exceptions_table, exception_index);
@@ -2204,7 +2203,7 @@ Node* WasmGraphBuilder::GetExceptionValues(Node* except_obj,
                                            Vector<Node*> values) {
   Node* values_array =
       BuildCallToRuntime(Runtime::kWasmExceptionGetValues, &except_obj, 1);
-  uint32_t index = 0;
+  int index = 0;
   const wasm::WasmExceptionSig* sig = exception->sig;
   DCHECK_EQ(sig->parameter_count(), values.size());
   for (size_t i = 0; i < sig->parameter_count(); ++i) {
@@ -2746,7 +2745,7 @@ Node* WasmGraphBuilder::BuildImportCall(wasm::FunctionSig* sig,
   }
 }
 
-Node* WasmGraphBuilder::CallDirect(uint32_t index, Vector<Node*> args,
+Node* WasmGraphBuilder::CallDirect(int index, Vector<Node*> args,
                                    Vector<Node*> rets,
                                    wasm::WasmCodePosition position) {
   DCHECK_NULL(args[0]);
@@ -2765,14 +2764,14 @@ Node* WasmGraphBuilder::CallDirect(uint32_t index, Vector<Node*> args,
   return BuildWasmCall(sig, args, rets, position, nullptr, kNoRetpoline);
 }
 
-Node* WasmGraphBuilder::CallIndirect(uint32_t table_index, uint32_t sig_index,
+Node* WasmGraphBuilder::CallIndirect(int table_index, int sig_index,
                                      Vector<Node*> args, Vector<Node*> rets,
                                      wasm::WasmCodePosition position) {
   return BuildIndirectCall(table_index, sig_index, args, rets, position,
                            kCallContinues);
 }
 
-void WasmGraphBuilder::LoadIndirectFunctionTable(uint32_t table_index,
+void WasmGraphBuilder::LoadIndirectFunctionTable(int table_index,
                                                  Node** ift_size,
                                                  Node** ift_sig_ids,
                                                  Node** ift_targets,
@@ -2814,8 +2813,7 @@ void WasmGraphBuilder::LoadIndirectFunctionTable(uint32_t table_index,
       MachineType::TaggedPointer());
 }
 
-Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
-                                          uint32_t sig_index,
+Node* WasmGraphBuilder::BuildIndirectCall(int table_index, int sig_index,
                                           Vector<Node*> args,
                                           Vector<Node*> rets,
                                           wasm::WasmCodePosition position,
@@ -2907,7 +2905,7 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
   }
 }
 
-Node* WasmGraphBuilder::ReturnCall(uint32_t index, Vector<Node*> args,
+Node* WasmGraphBuilder::ReturnCall(int index, Vector<Node*> args,
                                    wasm::WasmCodePosition position) {
   DCHECK_NULL(args[0]);
   wasm::FunctionSig* sig = env_->module->functions[index].sig;
@@ -2926,8 +2924,7 @@ Node* WasmGraphBuilder::ReturnCall(uint32_t index, Vector<Node*> args,
   return BuildWasmReturnCall(sig, args, position, nullptr, kNoRetpoline);
 }
 
-Node* WasmGraphBuilder::ReturnCallIndirect(uint32_t table_index,
-                                           uint32_t sig_index,
+Node* WasmGraphBuilder::ReturnCallIndirect(int table_index, int sig_index,
                                            Vector<Node*> args,
                                            wasm::WasmCodePosition position) {
   return BuildIndirectCall(table_index, sig_index, args, {}, position,
@@ -3332,7 +3329,7 @@ Node* WasmGraphBuilder::BuildCallToRuntime(Runtime::FunctionId f,
                                        parameter_count);
 }
 
-Node* WasmGraphBuilder::GlobalGet(uint32_t index) {
+Node* WasmGraphBuilder::GlobalGet(int index) {
   const wasm::WasmGlobal& global = env_->module->globals[index];
   if (wasm::ValueTypes::IsReferenceType(global.type)) {
     if (global.mutability && global.imported) {
@@ -3364,7 +3361,7 @@ Node* WasmGraphBuilder::GlobalGet(uint32_t index) {
   return result;
 }
 
-Node* WasmGraphBuilder::GlobalSet(uint32_t index, Node* val) {
+Node* WasmGraphBuilder::GlobalSet(int index, Node* val) {
   const wasm::WasmGlobal& global = env_->module->globals[index];
   if (wasm::ValueTypes::IsReferenceType(global.type)) {
     if (global.mutability && global.imported) {
@@ -3400,7 +3397,7 @@ Node* WasmGraphBuilder::GlobalSet(uint32_t index, Node* val) {
       graph()->NewNode(op, base, offset, val, effect(), control()));
 }
 
-void WasmGraphBuilder::BoundsCheckTable(uint32_t table_index, Node* entry_index,
+void WasmGraphBuilder::BoundsCheckTable(int table_index, Node* entry_index,
                                         wasm::WasmCodePosition position,
                                         wasm::TrapReason trap_reason,
                                         Node** base_node) {
@@ -3429,8 +3426,7 @@ void WasmGraphBuilder::BoundsCheckTable(uint32_t table_index, Node* entry_index,
   }
 }
 
-void WasmGraphBuilder::GetTableBaseAndOffset(uint32_t table_index,
-                                             Node* entry_index,
+void WasmGraphBuilder::GetTableBaseAndOffset(int table_index, Node* entry_index,
                                              wasm::WasmCodePosition position,
                                              Node** base_node,
                                              Node** offset_node) {
@@ -3449,7 +3445,7 @@ void WasmGraphBuilder::GetTableBaseAndOffset(uint32_t table_index,
           wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(0)));
 }
 
-Node* WasmGraphBuilder::TableGet(uint32_t table_index, Node* index,
+Node* WasmGraphBuilder::TableGet(int table_index, Node* index,
                                  wasm::WasmCodePosition position) {
   if (env_->module->tables[table_index].type == wasm::kWasmAnyRef ||
       env_->module->tables[table_index].type == wasm::kWasmNullRef ||
@@ -3479,7 +3475,7 @@ Node* WasmGraphBuilder::TableGet(uint32_t table_index, Node* index,
       effect(), control()));
 }
 
-Node* WasmGraphBuilder::TableSet(uint32_t table_index, Node* index, Node* val,
+Node* WasmGraphBuilder::TableSet(int table_index, Node* index, Node* val,
                                  wasm::WasmCodePosition position) {
   if (env_->module->tables[table_index].type == wasm::kWasmAnyRef ||
       env_->module->tables[table_index].type == wasm::kWasmNullRef ||
@@ -4841,11 +4837,12 @@ Node* WasmGraphBuilder::AtomicFence() {
 #undef ATOMIC_LOAD_LIST
 #undef ATOMIC_STORE_LIST
 
-Node* WasmGraphBuilder::MemoryInit(uint32_t data_segment_index, Node* dst,
-                                   Node* src, Node* size,
+Node* WasmGraphBuilder::MemoryInit(int data_segment_index, Node* dst, Node* src,
+                                   Node* size,
                                    wasm::WasmCodePosition position) {
   // The data segment index must be in bounds since it is required by
   // validation.
+  DCHECK_LE(0, data_segment_index);
   DCHECK_LT(data_segment_index, env_->module->num_declared_data_segments);
 
   Node* dst_fail = BoundsCheckMemRange(&dst, &size, position);
@@ -4894,8 +4891,9 @@ Node* WasmGraphBuilder::MemoryInit(uint32_t data_segment_index, Node* dst,
   return SetEffect(BuildCCall(&sig, function, dst, src, size));
 }
 
-Node* WasmGraphBuilder::DataDrop(uint32_t data_segment_index,
+Node* WasmGraphBuilder::DataDrop(int data_segment_index,
                                  wasm::WasmCodePosition position) {
+  DCHECK_LE(0, data_segment_index);
   DCHECK_LT(data_segment_index, env_->module->num_declared_data_segments);
 
   Node* seg_size_array =
@@ -4937,9 +4935,8 @@ Node* WasmGraphBuilder::MemoryFill(Node* dst, Node* value, Node* size,
   return SetEffect(BuildCCall(&sig, function, dst, value, size));
 }
 
-Node* WasmGraphBuilder::TableInit(uint32_t table_index,
-                                  uint32_t elem_segment_index, Node* dst,
-                                  Node* src, Node* size,
+Node* WasmGraphBuilder::TableInit(int table_index, int elem_segment_index,
+                                  Node* dst, Node* src, Node* size,
                                   wasm::WasmCodePosition position) {
   DCHECK_LT(table_index, env_->module->tables.size());
   // The elem segment index must be in bounds since it is required by
@@ -4956,7 +4953,7 @@ Node* WasmGraphBuilder::TableInit(uint32_t table_index,
       BuildCallToRuntime(Runtime::kWasmTableInit, args, arraysize(args)));
 }
 
-Node* WasmGraphBuilder::ElemDrop(uint32_t elem_segment_index,
+Node* WasmGraphBuilder::ElemDrop(int elem_segment_index,
                                  wasm::WasmCodePosition position) {
   // The elem segment index must be in bounds since it is required by
   // validation.
@@ -4972,9 +4969,8 @@ Node* WasmGraphBuilder::ElemDrop(uint32_t elem_segment_index,
                        mcgraph()->Int32Constant(1), effect(), control()));
 }
 
-Node* WasmGraphBuilder::TableCopy(uint32_t table_dst_index,
-                                  uint32_t table_src_index, Node* dst,
-                                  Node* src, Node* size,
+Node* WasmGraphBuilder::TableCopy(int table_dst_index, int table_src_index,
+                                  Node* dst, Node* src, Node* size,
                                   wasm::WasmCodePosition position) {
   Node* args[] = {
       graph()->NewNode(mcgraph()->common()->NumberConstant(table_dst_index)),
@@ -4988,8 +4984,7 @@ Node* WasmGraphBuilder::TableCopy(uint32_t table_dst_index,
   return result;
 }
 
-Node* WasmGraphBuilder::TableGrow(uint32_t table_index, Node* value,
-                                  Node* delta) {
+Node* WasmGraphBuilder::TableGrow(int table_index, Node* value, Node* delta) {
   Node* args[] = {
       graph()->NewNode(mcgraph()->common()->NumberConstant(table_index)), value,
       BuildConvertUint32ToSmiWithSaturation(delta, FLAG_wasm_max_table_size)};
@@ -4998,7 +4993,7 @@ Node* WasmGraphBuilder::TableGrow(uint32_t table_index, Node* value,
   return BuildChangeSmiToInt32(result);
 }
 
-Node* WasmGraphBuilder::TableSize(uint32_t table_index) {
+Node* WasmGraphBuilder::TableSize(int table_index) {
   Node* tables = LOAD_INSTANCE_FIELD(Tables, MachineType::TaggedPointer());
   Node* table = LOAD_FIXED_ARRAY_SLOT_ANY(tables, table_index);
 
@@ -5012,8 +5007,8 @@ Node* WasmGraphBuilder::TableSize(uint32_t table_index) {
   return BuildChangeSmiToInt32(length_smi);
 }
 
-Node* WasmGraphBuilder::TableFill(uint32_t table_index, Node* start,
-                                  Node* value, Node* count) {
+Node* WasmGraphBuilder::TableFill(int table_index, Node* start, Node* value,
+                                  Node* count) {
   Node* args[] = {
       graph()->NewNode(mcgraph()->common()->NumberConstant(table_index)),
       BuildConvertUint32ToSmiWithSaturation(start, FLAG_wasm_max_table_size),
@@ -6385,7 +6380,7 @@ std::pair<WasmImportCallKind, Handle<JSReceiver>> ResolveWasmImportCall(
     if (*imported_sig != *expected_sig) {
       return std::make_pair(WasmImportCallKind::kLinkError, callable);
     }
-    if (static_cast<uint32_t>(func_index) >= module->num_imported_functions) {
+    if (func_index >= module->num_imported_functions) {
       return std::make_pair(WasmImportCallKind::kWasmToWasm, callable);
     }
     Isolate* isolate = callable->GetIsolate();
@@ -6690,7 +6685,7 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine* wasm_engine,
 
 wasm::WasmCompilationResult CompileWasmInterpreterEntry(
     wasm::WasmEngine* wasm_engine, const wasm::WasmFeatures& enabled_features,
-    uint32_t func_index, wasm::FunctionSig* sig) {
+    int func_index, wasm::FunctionSig* sig) {
   //----------------------------------------------------------------------------
   // Create the Graph
   //----------------------------------------------------------------------------

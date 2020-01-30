@@ -129,8 +129,8 @@ class V8_EXPORT_PRIVATE WasmCode final {
     return source_position_table_.as_vector();
   }
 
-  uint32_t index() const {
-    DCHECK(!IsAnonymous());
+  int index() const {
+    DCHECK_LE(0, index_);
     return index_;
   }
   // Anonymous functions are functions that don't carry an index.
@@ -206,16 +206,14 @@ class V8_EXPORT_PRIVATE WasmCode final {
 
   enum FlushICache : bool { kFlushICache = true, kNoFlushICache = false };
 
-  STATIC_ASSERT(kAnonymousFuncIndex > kV8MaxWasmFunctions);
-
  private:
   friend class NativeModule;
 
-  WasmCode(NativeModule* native_module, uint32_t index,
-           Vector<byte> instructions, uint32_t stack_slots,
-           uint32_t tagged_parameter_slots, size_t safepoint_table_offset,
-           size_t handler_table_offset, size_t constant_pool_offset,
-           size_t code_comments_offset, size_t unpadded_binary_size,
+  WasmCode(NativeModule* native_module, int index, Vector<byte> instructions,
+           uint32_t stack_slots, uint32_t tagged_parameter_slots,
+           size_t safepoint_table_offset, size_t handler_table_offset,
+           size_t constant_pool_offset, size_t code_comments_offset,
+           size_t unpadded_binary_size,
            OwnedVector<trap_handler::ProtectedInstructionData>
                protected_instructions,
            OwnedVector<const byte> reloc_info,
@@ -266,7 +264,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
   OwnedVector<const byte> reloc_info_;
   OwnedVector<const byte> source_position_table_;
   NativeModule* native_module_ = nullptr;
-  uint32_t index_;
+  int index_;
   Kind kind_;
   size_t constant_pool_offset_ = 0;
   uint32_t stack_slots_ = 0;
@@ -410,7 +408,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // code below, i.e. it can be called concurrently from background threads.
   // The returned code still needs to be published via {PublishCode}.
   std::unique_ptr<WasmCode> AddCode(
-      uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
+      int index, const CodeDesc& desc, uint32_t stack_slots,
       uint32_t tagged_parameter_slots,
       OwnedVector<trap_handler::ProtectedInstructionData>
           protected_instructions,
@@ -506,12 +504,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // being used.
   CompilationEnv CreateCompilationEnv() const;
 
-  uint32_t num_functions() const {
+  int num_functions() const {
     return module_->num_declared_functions + module_->num_imported_functions;
   }
-  uint32_t num_imported_functions() const {
-    return module_->num_imported_functions;
-  }
+  int num_imported_functions() const { return module_->num_imported_functions; }
   UseTrapHandler use_trap_handler() const { return use_trap_handler_; }
   void set_lazy_compile_frozen(bool frozen) { lazy_compile_frozen_ = frozen; }
   bool lazy_compile_frozen() const { return lazy_compile_frozen_; }
@@ -550,7 +546,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // Allows to check whether a function has been redirected to the interpreter
   // by publishing an entry stub with the {Kind::kInterpreterEntry} code kind.
-  bool IsRedirectedToInterpreter(uint32_t func_index);
+  bool IsRedirectedToInterpreter(int func_index);
 
   // Sets the flag, triggers recompilation of all methods to tier down or up,
   // waits for that to complete.
@@ -590,7 +586,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
                std::shared_ptr<NativeModule>* shared_this);
 
   std::unique_ptr<WasmCode> AddCodeWithCodeSpace(
-      uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
+      int index, const CodeDesc& desc, uint32_t stack_slots,
       uint32_t tagged_parameter_slots,
       OwnedVector<trap_handler::ProtectedInstructionData>
           protected_instructions,
@@ -605,8 +601,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Hold the {allocation_mutex_} when calling one of these methods.
   // {slot_index} is the index in the declared functions, i.e. function index
   // minus the number of imported functions.
-  void PatchJumpTablesLocked(uint32_t slot_index, Address target);
-  void PatchJumpTableLocked(const CodeSpaceData&, uint32_t slot_index,
+  void PatchJumpTablesLocked(int slot_index, Address target);
+  void PatchJumpTableLocked(const CodeSpaceData&, int slot_index,
                             Address target);
 
   // Called by the {WasmCodeAllocator} to register a new code space.
@@ -614,7 +610,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
                     const WasmCodeAllocator::OptionalLock&);
 
   // Hold the {allocation_mutex_} when calling this method.
-  bool has_interpreter_redirection(uint32_t func_index) {
+  bool has_interpreter_redirection(int func_index) {
     DCHECK_LT(func_index, num_functions());
     DCHECK_LE(module_->num_imported_functions, func_index);
     if (!interpreter_redirections_) return false;
@@ -624,7 +620,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   }
 
   // Hold the {allocation_mutex_} when calling this method.
-  void SetInterpreterRedirection(uint32_t func_index) {
+  void SetInterpreterRedirection(int func_index) {
     DCHECK_LT(func_index, num_functions());
     DCHECK_LE(module_->num_imported_functions, func_index);
     if (!interpreter_redirections_) {

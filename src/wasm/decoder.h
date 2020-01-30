@@ -102,6 +102,19 @@ class Decoder {
                                                                 name);
   }
 
+  // Reads a variable-length unsigned integer (little endian) which must be
+  // within signed integer range.
+  template <ValidateFlag validate>
+  int32_t read_u32v_i(const byte* pc, uint32_t* length,
+                      const char* name = "LEB32") {
+    uint32_t u32v = read_u32v<validate>(pc, length, name);
+    if (validate && u32v > kMaxInt) {
+      error(pc, "u32v value out of signed integer range");
+      return 0;
+    }
+    return u32v;
+  }
+
   // Reads a variable-length signed integer (little endian).
   template <ValidateFlag validate>
   int32_t read_i32v(const byte* pc, uint32_t* length,

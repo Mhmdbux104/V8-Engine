@@ -320,7 +320,7 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
     }
     return descriptor_;
   }
-  uint32_t function_index() { return function_->func_index; }
+  int function_index() { return function_->func_index; }
 
   void Build(const byte* start, const byte* end);
 
