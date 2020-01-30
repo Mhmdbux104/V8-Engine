@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c586246_4e26d12e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-30T10:53:05Z",
+      "side": 1,
+      "message": "This moved after lazy function validation so that we still report errors even if we have a potential cache hit.",
+      "range": {
+        "startLine": 2269,
+        "startChar": 0,
+        "endLine": 2275,
+        "endChar": 59
+      },
+      "revId": "3be10b8245d8b3840c859399ddbee56403197164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9d9922_a8497273",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-01-30T10:53:05Z",
+      "side": 1,
+      "message": "Relying on wire bytes in the async compile job was fragile, and more issues were found after landing, so I refactored this already.",
+      "revId": "3be10b8245d8b3840c859399ddbee56403197164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
