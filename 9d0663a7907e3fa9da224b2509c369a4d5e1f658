@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "142ead6a_590cb859",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-30T08:55:17Z",
+      "side": 1,
+      "message": "IsArrayOrStringPrototype already does this loop; and all this adds is telling us it was not the string prototype. Perhaps you could just update the return value of IsArrayOrObjectOrStringPrototype to be an\n\nenum class KnownPrototype { kNone, kObject, kArray, kString }\n\nso you don\u0027t need to find the object again?",
+      "revId": "9d0663a7907e3fa9da224b2509c369a4d5e1f658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
