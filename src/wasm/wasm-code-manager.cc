@@ -1806,13 +1806,14 @@ bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
   return has_interpreter_redirection(func_index);
 }
 
-void NativeModule::TierDown(Isolate* isolate) {
+void NativeModule::TierDown(Isolate* isolate, bool do_recompilation) {
   // Set the flag.
   {
     base::MutexGuard lock(&allocation_mutex_);
     if (tier_down_) return;
     tier_down_ = true;
   }
+  if (!do_recompilation) return;
   // Tier down all functions.
   isolate->wasm_engine()->RecompileAllFunctions(isolate, this,
                                                 ExecutionTier::kLiftoff);
