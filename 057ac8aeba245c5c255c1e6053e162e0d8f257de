@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1b7df9dd_37d250a0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-30T11:46:20Z",
+      "side": 1,
+      "message": "Yeah we\u0027re not really consistent about these names AFAIK. IMO it\u0027s fine to just fix the comment here since at least in this function there\u0027s a clear distinction between runtime/intrinsic.",
+      "parentUuid": "6b005cec_c76bde8b",
+      "revId": "057ac8aeba245c5c255c1e6053e162e0d8f257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68dc0752_b413a81d",
         "filename": "src/runtime/runtime.cc",
         "patchSetId": 5
