@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3770426c_201bc321",
+        "filename": "test/mjsunit/regress/wasm/regress-1046472.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-30T11:56:42Z",
+      "side": 1,
+      "message": "For documentation purposes, can we add the expected error message (optionally as regexp) as a third argument here?",
+      "revId": "859b57b1ade9c0744d0a1fb931a81f911a0fbd86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
