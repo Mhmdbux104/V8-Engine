@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45bbc820_2d59e065",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-30T11:57:58Z",
+      "side": 1,
+      "message": "This is redundant.",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 893,
+        "endChar": 54
+      },
+      "revId": "ab00a717321a3e65b2c6351b1b14aed90ad73fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e8a344_34e64338",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-30T11:57:58Z",
+      "side": 1,
+      "message": "Let\u0027s call it step_expected_duration because \"deadline\" is used elsewhere as timepoint, not time duration.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 15,
+        "endLine": 1078,
+        "endChar": 28
+      },
+      "revId": "ab00a717321a3e65b2c6351b1b14aed90ad73fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a60da0_15c79c30",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-01-30T11:57:58Z",
+      "side": 1,
+      "message": "Max( ..., 1) to ensure progress",
+      "range": {
+        "startLine": 1083,
+        "startChar": 11,
+        "endLine": 1083,
+        "endChar": 62
+      },
+      "revId": "ab00a717321a3e65b2c6351b1b14aed90ad73fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
