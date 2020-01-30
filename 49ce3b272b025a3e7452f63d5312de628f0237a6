@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "211c6155_580d30d8",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-30T17:24:58Z",
+      "side": 1,
+      "message": "Why did you change this constant here?",
+      "range": {
+        "startLine": 447,
+        "startChar": 28,
+        "endLine": 447,
+        "endChar": 29
+      },
+      "revId": "49ce3b272b025a3e7452f63d5312de628f0237a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
