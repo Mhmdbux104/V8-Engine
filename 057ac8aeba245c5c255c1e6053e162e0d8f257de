@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dca60b25_82f46587",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-01-30T08:49:25Z",
+      "side": 1,
+      "message": "nit: Do you mean whitelisted runtime functions? Intrinsics are handled below.",
+      "revId": "057ac8aeba245c5c255c1e6053e162e0d8f257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
