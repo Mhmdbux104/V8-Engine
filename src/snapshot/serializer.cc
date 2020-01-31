@@ -230,8 +230,10 @@ void Serializer::PutBackReference(HeapObject object,
       break;
 
     default:
+      DCHECK_IMPLIES(kEncodeObjectsWithIndices, reference.chunk_offset() == 0);
       sink_.PutInt(reference.chunk_index(), "BackRefChunkIndex");
-      sink_.PutInt(reference.chunk_offset(), "BackRefChunkOffset");
+      if (!kEncodeObjectsWithIndices)
+        sink_.PutInt(reference.chunk_offset(), "BackRefChunkOffset");
       break;
   }
 
