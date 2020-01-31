@@ -51,10 +51,10 @@ class WireBytesRef {
 
 // Static representation of a wasm function.
 struct WasmFunction {
-  FunctionSig* sig;      // signature of the function.
-  uint32_t func_index;   // index into the function table.
-  uint32_t sig_index;    // index into the signature table.
-  WireBytesRef code;     // code of this function.
+  FunctionSig* sig;   // signature of the function.
+  int func_index;     // index into the function table.
+  int sig_index;      // index into the signature table.
+  WireBytesRef code;  // code of this function.
   bool imported;
   bool exported;
 };
@@ -65,7 +65,7 @@ struct WasmGlobal {
   bool mutability;    // {true} if mutable.
   WasmInitExpr init;  // the initialization expression of the global.
   union {
-    uint32_t index;   // index of imported mutable global.
+    int index;        // index of imported mutable global.
     uint32_t offset;  // offset into global memory (if not imported & mutable).
   };
   bool imported;  // true if imported.
@@ -135,14 +135,14 @@ struct WasmImport {
   WireBytesRef module_name;   // module name.
   WireBytesRef field_name;    // import name.
   ImportExportKindCode kind;  // kind of the import.
-  uint32_t index;             // index into the respective space.
+  int index;                  // index into the respective space.
 };
 
 // Static representation of a wasm export.
 struct WasmExport {
   WireBytesRef name;          // exported name.
   ImportExportKindCode kind;  // kind of the export.
-  uint32_t index;             // index into the respective space.
+  int index;                  // index into the respective space.
 };
 
 enum class WasmCompilationHintStrategy : uint8_t {
@@ -236,16 +236,16 @@ struct V8_EXPORT_PRIVATE WasmModule {
   // mutable.
   uint32_t untagged_globals_buffer_size = 0;
   uint32_t tagged_globals_buffer_size = 0;
-  uint32_t num_imported_mutable_globals = 0;
-  uint32_t num_imported_functions = 0;
-  uint32_t num_imported_tables = 0;
-  uint32_t num_declared_functions = 0;  // excluding imported
-  uint32_t num_exported_functions = 0;
-  uint32_t num_declared_data_segments = 0;  // From the DataCount section.
+  int num_imported_mutable_globals = 0;
+  int num_imported_functions = 0;
+  int num_imported_tables = 0;
+  int num_declared_functions = 0;  // excluding imported
+  int num_exported_functions = 0;
+  int num_declared_data_segments = 0;  // from the DataCount section
   WireBytesRef code = {0, 0};
   WireBytesRef name = {0, 0};
   std::vector<FunctionSig*> signatures;  // by signature index
-  std::vector<uint32_t> signature_ids;   // by signature index
+  std::vector<int> signature_ids;        // by signature index
   std::vector<WasmFunction> functions;
   std::vector<WasmDataSegment> data_segments;
   std::vector<WasmTable> tables;
@@ -286,7 +286,7 @@ int GetExportWrapperIndex(const WasmModule* module, const FunctionSig* sig,
 // Return the byte offset of the function identified by the given index.
 // The offset will be relative to the start of the module bytes.
 // Returns -1 if the function index is invalid.
-int GetWasmFunctionOffset(const WasmModule* module, uint32_t func_index);
+int GetWasmFunctionOffset(const WasmModule* module, int func_index);
 
 // Returns the function containing the given byte offset.
 // Returns -1 if the byte offset is not contained in any
@@ -367,8 +367,8 @@ Handle<JSArray> GetCustomSections(Isolate* isolate,
 
 // Get the source position from a given function index and byte offset,
 // for either asm.js or pure Wasm modules.
-int GetSourcePosition(const WasmModule*, uint32_t func_index,
-                      uint32_t byte_offset, bool is_at_number_conversion);
+int GetSourcePosition(const WasmModule*, int func_index, uint32_t byte_offset,
+                      bool is_at_number_conversion);
 
 // Translate function index to the index relative to the first declared (i.e.
 // non-imported) function.

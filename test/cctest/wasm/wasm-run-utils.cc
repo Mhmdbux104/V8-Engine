@@ -106,7 +106,7 @@ uint32_t TestingModuleBuilder::AddFunction(FunctionSig* sig, const char* name,
     // structs from moving.
     test_module_->functions.reserve(kMaxFunctions);
   }
-  uint32_t index = static_cast<uint32_t>(test_module_->functions.size());
+  int index = static_cast<int>(test_module_->functions.size());
   test_module_->functions.push_back({sig, index, 0, {0, 0}, false, false});
   if (type == kImport) {
     DCHECK_EQ(0, test_module_->num_declared_functions);
@@ -307,7 +307,7 @@ const WasmGlobal* TestingModuleBuilder::AddGlobal(ValueType type) {
   byte size = ValueTypes::MemSize(ValueTypes::MachineTypeFor(type));
   global_offset = (global_offset + size - 1) & ~(size - 1);  // align
   test_module_->globals.push_back(
-      {type, true, WasmInitExpr(), {global_offset}, false, false});
+      {type, true, WasmInitExpr(), {.offset = global_offset}, false, false});
   global_offset += size;
   // limit number of globals.
   CHECK_LT(global_offset, kMaxGlobalsSize);

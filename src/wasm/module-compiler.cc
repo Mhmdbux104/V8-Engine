@@ -725,7 +725,7 @@ class CompilationUnitBuilder {
   explicit CompilationUnitBuilder(NativeModule* native_module)
       : native_module_(native_module) {}
 
-  void AddUnits(uint32_t func_index) {
+  void AddUnits(int func_index) {
     if (func_index < native_module_->module()->num_imported_functions) {
       baseline_units_.emplace_back(func_index, ExecutionTier::kNone);
       return;
