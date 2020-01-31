@@ -10,6 +10,7 @@
 #include "src/codegen/code-factory.h"
 #include "src/common/globals.h"
 #include "src/execution/futex-emulation.h"
+#include "src/execution/vm-state-inl.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
 #include "src/numbers/conversions-inl.h"
@@ -227,15 +228,18 @@ BUILTIN(AtomicsWait) {
 
   Handle<JSArrayBuffer> array_buffer = sta->GetBuffer();
 
-  if (sta->type() == kExternalBigInt64Array) {
-    return FutexEmulation::WaitJs64(
-        isolate, array_buffer, GetAddress64(i, sta->byte_offset()),
-        Handle<BigInt>::cast(value)->AsInt64(), timeout_number);
-  } else {
-    DCHECK(sta->type() == kExternalInt32Array);
-    return FutexEmulation::WaitJs32(isolate, array_buffer,
-                                    GetAddress32(i, sta->byte_offset()),
-                                    NumberToInt32(*value), timeout_number);
+  {
+    VMState<ATOMICS_WAIT> state(isolate);
+    if (sta->type() == kExternalBigInt64Array) {
+      return FutexEmulation::WaitJs64(
+          isolate, array_buffer, GetAddress64(i, sta->byte_offset()),
+          Handle<BigInt>::cast(value)->AsInt64(), timeout_number);
+    } else {
+      DCHECK(sta->type() == kExternalInt32Array);
+      return FutexEmulation::WaitJs32(isolate, array_buffer,
+                                      GetAddress32(i, sta->byte_offset()),
+                                      NumberToInt32(*value), timeout_number);
+    }
   }
 }
 
