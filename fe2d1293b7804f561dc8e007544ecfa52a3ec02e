@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d51b59e9_958e2687",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-01-31T11:16:02Z",
+      "side": 1,
+      "message": "Nit: these three `let`s should be `const` per the Google JS style guide. https://google.github.io/styleguide/jsguide.html#features-use-const-and-let",
+      "revId": "fe2d1293b7804f561dc8e007544ecfa52a3ec02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f971b1e_e5ef7383",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-01-31T11:16:02Z",
+      "side": 1,
+      "message": "Slightly more readable:\n\n    [null, ...args]\n\nOr just use `call` instead of `apply` and skip the intermediate array:\n\n    Function.prototype.bind.call(arrayType, null, ...args);",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 83
+      },
+      "revId": "fe2d1293b7804f561dc8e007544ecfa52a3ec02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf494d0_aa7ecc2a",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-01-31T11:16:02Z",
+      "side": 1,
+      "message": "This one too",
+      "revId": "fe2d1293b7804f561dc8e007544ecfa52a3ec02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
