@@ -1001,7 +1001,8 @@ class LiftoffCompiler {
         return unsupported(decoder, kNonTrappingFloatToInt,
                            WasmOpcodes::OpcodeName(opcode));
       default:
-        UNREACHABLE();
+        return unsupported(decoder, kOtherReason,
+                           WasmOpcodes::OpcodeName(opcode));
     }
 #undef CASE_I32_UNOP
 #undef CASE_I64_UNOP
@@ -1339,7 +1340,8 @@ class LiftoffCompiler {
         });
         break;
       default:
-        UNREACHABLE();
+        return unsupported(decoder, kOtherReason,
+                           WasmOpcodes::OpcodeName(opcode));
     }
 #undef CASE_I32_BINOP
 #undef CASE_I32_BINOPI
