@@ -43,6 +43,12 @@
   'wasm-trace-memory-liftoff': [SKIP],
 }], # arch != x64 and arch != ia32 and arch != arm64 and arch != arm
 
+# The nosimd version of trace-memory-liftoff specifically tests sets flags to disable simd support
+# on ia32 and x64 to test no sse. As such, the expect output is different on other archs.
+['arch != x64 and arch != ia32', {
+  'wasm-trace-memory-liftoff-nosimd': [SKIP],
+}], # arch != x64 and arch != ia32
+
 ['variant == code_serializer', {
   # TODO(yangguo): Code serializer output is incompatible with all message
   # tests.
