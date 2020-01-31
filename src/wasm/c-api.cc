@@ -262,7 +262,7 @@ auto Engine::make(own<Config>&& config) -> own<Engine> {
 
 // Stores
 
-StoreImpl::~StoreImpl() {
+OwningStore::~OwningStore() {
 #ifdef DEBUG
   reinterpret_cast<i::Isolate*>(isolate_)->heap()->PreciseCollectAllGarbage(
       i::Heap::kNoGCFlags, i::GarbageCollectionReason::kTesting,
@@ -305,6 +305,8 @@ void* StoreImpl::GetHostInfo(i::Handle<i::Object> key) {
   return i::Managed<ManagedData>::cast(raw).raw()->info;
 }
 
+StoreImpl::~StoreImpl() = default;
+
 template <>
 struct implement<Store> {
   using type = StoreImpl;
@@ -315,7 +317,7 @@ Store::~Store() { impl(this)->~StoreImpl(); }
 void Store::operator delete(void* p) { ::operator delete(p); }
 
 auto Store::make(Engine*) -> own<Store> {
-  auto store = make_own(new (std::nothrow) StoreImpl());
+  auto store = make_own(new (std::nothrow) OwningStore());
   if (!store) return own<Store>();
 
   // Create isolate.
@@ -747,6 +749,7 @@ class RefImpl {
     if (!self) return nullptr;
     i::Isolate* isolate = store->i_isolate();
     self->val_ = isolate->global_handles()->Create(*obj);
+    self->store_ = store;
     return make_own(seal<Ref>(self));
   }
 
@@ -754,7 +757,7 @@ class RefImpl {
 
   own<Ref> copy() const { return make(store(), v8_object()); }
 
-  StoreImpl* store() const { return StoreImpl::get(isolate()); }
+  StoreImpl* store() const { return store_; }
 
   i::Isolate* isolate() const { return val_->GetIsolate(); }
 
@@ -772,7 +775,7 @@ class RefImpl {
   i::Address* location() const {
     return reinterpret_cast<i::Address*>(val_.address());
   }
-
+  StoreImpl* store_;
   i::Handle<i::JSReceiver> val_;
 };
 
@@ -986,6 +989,7 @@ auto Module::make(Store* store_abs, const vec<byte_t>& binary) -> own<Module> {
   if (!isolate->wasm_engine()
            ->SyncCompile(isolate, features, &thrower, bytes)
            .ToHandle(&module)) {
+    std::cerr << thrower.error_msg() << "\n";
     thrower.Reset();  // The API provides no way to expose the error.
     return nullptr;
   }

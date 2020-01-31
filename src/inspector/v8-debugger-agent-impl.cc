@@ -1116,7 +1116,14 @@ Response V8DebuggerAgentImpl::evaluateOnCallFrame(
   }
 
   v8::MaybeLocal<v8::Value> maybeResultValue;
-  {
+
+  if (it->GetScript()->IsWasm()) {
+    auto data = expression.utf8();
+    auto result = it->EvaluateWasm(
+        {reinterpret_cast<const v8::internal::byte*>(data.data()), data.size()},
+        frameOrdinal, /* FIXME */ nullptr);
+    if (!result.IsEmpty()) maybeResultValue = result.ToLocalChecked();
+  } else {
     V8InspectorImpl::EvaluateScope evaluateScope(scope);
     if (timeout.isJust()) {
       response = evaluateScope.setTimeout(timeout.fromJust() / 1000.0);
@@ -1125,6 +1132,7 @@ Response V8DebuggerAgentImpl::evaluateOnCallFrame(
     maybeResultValue = it->Evaluate(toV8String(m_isolate, expression),
                                     throwOnSideEffect.fromMaybe(false));
   }
+
   // Re-initialize after running client's code, as it could have destroyed
   // context or session.
   response = scope.initialize();

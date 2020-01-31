@@ -237,6 +237,7 @@ WasmModuleBuilder::WasmModuleBuilder(Zone* zone)
       signatures_(zone),
       function_imports_(zone),
       global_imports_(zone),
+      memory_imports_(zone),
       exports_(zone),
       functions_(zone),
       tables_(zone),
@@ -341,6 +342,14 @@ uint32_t WasmModuleBuilder::AddImport(Vector<const char> name,
   return static_cast<uint32_t>(function_imports_.size() - 1);
 }
 
+uint32_t WasmModuleBuilder::AddMemoryImport(Vector<const char> name,
+                                            uint32_t min, uint32_t max) {
+  DCHECK(adding_imports_allowed_);
+  auto index = static_cast<uint32_t>(memory_imports_.size());
+  memory_imports_.push_back({name, min, max});
+  return index;
+}
+
 uint32_t WasmModuleBuilder::AddGlobalImport(Vector<const char> name,
                                             ValueType type, bool mutability) {
   global_imports_.push_back(
@@ -419,9 +428,12 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
   }
 
   // == Emit imports ===========================================================
-  if (global_imports_.size() + function_imports_.size() > 0) {
+  if (global_imports_.size() + function_imports_.size() +
+          memory_imports_.size() >
+      0) {
     size_t start = EmitSection(kImportSectionCode, buffer);
-    buffer->write_size(global_imports_.size() + function_imports_.size());
+    buffer->write_size(global_imports_.size() + function_imports_.size() +
+                       memory_imports_.size());
     for (auto import : global_imports_) {
       buffer->write_u32v(0);              // module name (length)
       buffer->write_string(import.name);  // field name
@@ -434,6 +446,14 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
       buffer->write_string(import.name);  // field name
       buffer->write_u8(kExternalFunction);
       buffer->write_u32v(import.sig_index);
+    }
+    for (auto import : memory_imports_) {
+      buffer->write_u32v(0);              // module name (length)
+      buffer->write_string(import.name);  // field name
+      buffer->write_u8(kExternalMemory);
+      buffer->write_u8(1);
+      buffer->write_u32v(import.min);
+      buffer->write_u32v(import.max);
     }
     FixupSection(buffer, start);
   }
@@ -464,7 +484,7 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
   }
 
   // == Emit memory declaration ================================================
-  {
+  if (memory_imports_.empty()) {
     size_t start = EmitSection(kMemorySectionCode, buffer);
     buffer->write_u8(1);  // memory count
     if (has_shared_memory_) {
@@ -566,6 +586,8 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
           buffer->write_size(ex.index + global_imports_.size());
           break;
         case kExternalMemory:
+          buffer->write_size(ex.index + memory_imports_.size());
+          break;
         case kExternalTable:
           // The WasmModuleBuilder doesn't support importing tables or memories
           // yet, so there is no index offset to add.

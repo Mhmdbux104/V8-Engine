@@ -10,7 +10,10 @@
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
+#include "src/execution/frames.h"
 #include "src/execution/isolate.h"
+#include "src/wasm/wasm-debug.h"
+#include "third_party/wasm-api/wasm.hh"
 
 namespace v8 {
 
@@ -185,6 +188,72 @@ v8::MaybeLocal<v8::Value> DebugStackTraceIterator::Evaluate(
     return v8::MaybeLocal<v8::Value>();
   }
   return Utils::ToLocal(value);
+}
+
+static auto decodeBase64(i::Vector<const byte> snippet) {
+  auto toBits = [](char c) {
+    if (c == '/') return 63;
+    if (c == '+') return 62;
+    if (c >= 'A' && c <= 'Z') return c - 'A' + 0;
+    if (c >= 'a' && c <= 'z') return c - 'a' + 26;
+    if (c >= '0' && c <= '9') return c - '0' + 52;
+    CHECK(false);
+  };
+
+  auto pad = std::find(snippet.begin(), snippet.end(), '=');
+  ssize_t paddingLength = snippet.size() - std::distance(snippet.begin(), pad);
+  ssize_t bytesLength = (snippet.size() * 3 + 3) / 4 - paddingLength;
+
+  auto bytes = std::vector<byte>(bytesLength);
+
+  for (ssize_t i = 0, p = 0; i < static_cast<ssize_t>(snippet.size());
+       i += 4, p += 3) {
+    size_t bits = 0;
+    for (size_t j = 0; j < 4; j++) {
+      bits <<= 6;
+      byte c = snippet[i + j];
+      if (c != '=') bits |= toBits(c);
+    }
+    for (ssize_t j = p + 2; j >= p; j--) {
+      if (j < bytesLength) bytes[j] = bits;
+      bits >>= 8;
+    }
+  }
+
+  return bytes;
+}
+
+v8::MaybeLocal<v8::String> DebugStackTraceIterator::EvaluateWasm(
+    internal::Vector<const internal::byte> source, int frame_index,
+    v8::MaybeLocal<v8::String>* error_message) {
+  DCHECK(!Done());
+
+  Handle<Object> value;
+  i::SafeForInterruptsScope safe_for_interrupt_scope(isolate_);
+
+  CHECK(iterator_.is_wasm());
+  iterator_.is_wasm() && iterator_.frame()->is_interpreted();
+  auto summary = FrameSummary::Get(iterator_.frame(), 0);
+  auto wasmSummary = summary.AsWasm();
+  Handle<WasmInstanceObject> instance = wasmSummary.wasm_instance();
+  i::wasm::WasmInterpreter::FramePtr framePtr =
+      instance->debug_info().GetInterpretedFrame(iterator_.frame()->fp(), 0);
+  auto decodedSource = decodeBase64(source);
+
+  Maybe<std::string> error_result = Nothing<std::string>();
+  auto result = v8::internal::wasm::DebugEvaluate(
+      Vector<const byte>(decodedSource.data(), decodedSource.size()), instance,
+      std::move(framePtr), (error_message ? &error_result : nullptr));
+  if (result.is_null()) {
+    if (error_message) {
+      auto* api_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+      *error_message =
+          v8::String::NewFromUtf8(api_isolate, error_result.ToChecked().c_str(),
+                                  v8::NewStringType::kNormal);
+    }
+    return {};
+  }
+  return Utils::ToLocal(result.ToHandleChecked());
 }
 }  // namespace internal
 }  // namespace v8

@@ -22,33 +22,35 @@ namespace wasm {
 
 class StoreImpl {
  public:
-  ~StoreImpl();
+  virtual ~StoreImpl();
 
   v8::Isolate* isolate() const { return isolate_; }
   i::Isolate* i_isolate() const {
     return reinterpret_cast<i::Isolate*>(isolate_);
   }
 
-  v8::Local<v8::Context> context() const { return context_.Get(isolate_); }
-
-  static StoreImpl* get(i::Isolate* isolate) {
-    return static_cast<StoreImpl*>(
-        reinterpret_cast<v8::Isolate*>(isolate)->GetData(0));
-  }
-
   void SetHostInfo(i::Handle<i::Object> object, void* info,
                    void (*finalizer)(void*));
   void* GetHostInfo(i::Handle<i::Object> key);
 
+ protected:
+  v8::Isolate* isolate_ = nullptr;
+  i::Handle<i::JSWeakMap> host_info_map_;
+};
+
+class OwningStore : public StoreImpl {
+ public:
+  ~OwningStore() override;
+
+  v8::Local<v8::Context> context() const { return context_.Get(isolate_); }
+
  private:
   friend own<Store> Store::make(Engine*);
 
-  StoreImpl() {}
+  OwningStore() {}
 
   v8::Isolate::CreateParams create_params_;
-  v8::Isolate* isolate_ = nullptr;
   v8::Eternal<v8::Context> context_;
-  i::Handle<i::JSWeakMap> host_info_map_;
 };
 
 }  // namespace wasm

@@ -1945,6 +1945,10 @@ v8_compiler_sources = [
   "src/compiler/write-barrier-kind.h",
   "src/compiler/zone-stats.cc",
   "src/compiler/zone-stats.h",
+  "src/wasm/c-api.cc",
+  "src/wasm/c-api.h",
+  "third_party/wasm-api/wasm.h",
+  "third_party/wasm-api/wasm.hh"
 ]
 
 # The src/compiler files with optimizations.
@@ -1957,6 +1961,7 @@ v8_source_set("v8_compiler_opt") {
     ":generate_bytecode_builtins_list",
     ":run_torque",
     ":v8_maybe_icu",
+    ":v8_libplatform",
   ]
 
   if (is_debug && !v8_optimized_debug && v8_enable_fast_mksnapshot) {
@@ -1981,6 +1986,7 @@ v8_source_set("v8_compiler") {
     ":generate_bytecode_builtins_list",
     ":run_torque",
     ":v8_maybe_icu",
+    ":v8_libplatform",
   ]
 
   configs = [ ":internal_config" ]

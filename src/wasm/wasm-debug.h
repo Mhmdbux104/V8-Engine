@@ -13,7 +13,12 @@
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/common/globals.h"
+#include "src/execution/isolate.h"
 #include "src/wasm/value-type.h"
+#include "src/wasm/wasm-interpreter.h"
+#include "src/wasm/wasm-objects.h"
+#include "src/wasm/wasm-result.h"
 
 namespace v8 {
 namespace internal {
@@ -22,7 +27,6 @@ template <typename T>
 class Handle;
 class JSObject;
 class WasmInstanceObject;
-
 namespace wasm {
 
 class DebugInfoImpl;
@@ -157,8 +161,12 @@ class DebugInfo {
   std::unique_ptr<DebugInfoImpl> impl_;
 };
 
+MaybeHandle<String> DebugEvaluate(Vector<const byte> snippet,
+                                  Handle<WasmInstanceObject> debuggee_instance,
+                                  WasmInterpreter::FramePtr frame,
+                                  Maybe<std::string>* error_message);
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
-
-#endif  // V8_WASM_WASM_DEBUG_H_
+#endif  //  V8_WASM_WASM_DEBUG_H_

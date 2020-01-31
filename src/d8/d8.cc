@@ -8,6 +8,7 @@
 #include <sys/stat.h>
 
 #include <algorithm>
+#include <cstring>
 #include <fstream>
 #include <iomanip>
 #include <unordered_map>
@@ -2446,6 +2447,14 @@ void Shell::ReadBuffer(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
 // Reads a file into a v8 string.
 Local<String> Shell::ReadFile(Isolate* isolate, const char* name) {
+  if (strcmp(name, "-") == 0) {  // special case for reading from stdin
+    std::cin >> std::noskipws;
+    std::string input(std::istream_iterator<char>{std::cin}, {});
+    return String::NewFromUtf8(isolate, input.data(), NewStringType::kNormal,
+                               static_cast<int>(input.size()))
+        .ToLocalChecked();
+  }
+
   std::unique_ptr<base::OS::MemoryMappedFile> file(
       base::OS::MemoryMappedFile::open(
           name, base::OS::MemoryMappedFile::FileMode::kReadOnly));

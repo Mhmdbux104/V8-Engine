@@ -1,0 +1,7 @@
+Tests wasm debug-evaluate
+Test: TestGetMemory
+Result: 2
+Finished!
+Test: TestGeneratedSnippet
+Result: {"type":"int64_t","name":"I","value":"50"}
+Finished!
