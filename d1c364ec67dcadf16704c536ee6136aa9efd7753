@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e6b8ad66_32a5c74c",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-31T12:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50e55a5_b642aa4f",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef9065ee_2f3e658f",
         "filename": "include/v8-inspector.h",
         "patchSetId": 10
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "Thank you for the explanation, I had no idea there is this subtle difference. Can we put this nice explanation somewhere, e.g. in a comment or a patch description at least?",
       "parentUuid": "d5b788e0_2073c34e",
+      "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a772df57_62f8893e",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-01-31T12:26:55Z",
+      "side": 1,
+      "message": "I\u0027ve updated the patch description.",
+      "parentUuid": "99834133_d07b408f",
       "revId": "d1c364ec67dcadf16704c536ee6136aa9efd7753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
